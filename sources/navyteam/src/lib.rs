@@ -252,7 +252,7 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
                 .and_then(parse_count),
             ..Default::default()
         },
-        genre,
+        genre: None,
         description,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,

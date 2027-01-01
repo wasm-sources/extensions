@@ -440,8 +440,8 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .select(&selector("div.mt-4.flex-wrap > span.rounded-full")?)
         .map(jsoup_text)
         .collect();
-    let genres = genres.join(", ");
-    manga.genre = (!genres.is_empty()).then_some(genres);
+    manga.genre = None;
+    manga.genres = genres;
 
     let span_sel = selector("span")?;
     let badges: Vec<String> = heading
@@ -474,7 +474,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .collect();
     let mut builder = MarkdownDescription::default();
     builder.description(description.as_deref());
-    builder.alt_titles(&alt_titles);
     manga.alt_titles = alt_titles;
     manga.description = builder.build();
     Ok(())
@@ -492,11 +491,7 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
             .map(jsoup_text)
             .ok_or_else(|| SourceError::Other("missing chapter name".to_owned()))?;
         let locked = row.select(&span_sel).any(|span| jsoup_text(span) == "Lock");
-        let name = if locked {
-            format!("🔒 {chapter_name}")
-        } else {
-            chapter_name.clone()
-        };
+        let name = chapter_name.clone();
         let number_str = CHAPTER_NUMBER_RE
             .as_ref()
             .and_then(|regex| regex.find(&chapter_name))

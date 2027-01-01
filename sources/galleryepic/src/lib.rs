@@ -3,7 +3,6 @@ mod wasm;
 
 mod dto;
 mod html;
-mod markdown;
 mod nextjs;
 
 use std::fmt::Write as _;

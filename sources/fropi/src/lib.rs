@@ -281,6 +281,7 @@ struct Chapter {
     season: Option<i32>,
     title: Option<String>,
     translator: Option<String>,
+    thumbnail: Option<Media>,
     access: Access,
     published_at: Option<String>,
 }
@@ -309,7 +310,11 @@ impl Chapter {
                 reason = "Only the legacy chapter_number field requires f32"
             )]
             chapter_number: self.number as f32,
-            scanlator: self.translator,
+            scanlators: self.translator.into_iter().collect(),
+            thumbnail: self.thumbnail.map(|m| ext_common::api::ChapterThumbnail {
+                url: m.url,
+                aspect_ratio: 1.0,
+            }),
             date_upload: self
                 .published_at
                 .as_deref()
@@ -319,21 +324,6 @@ impl Chapter {
         }
     }
 }
-fn rating(value: f64, votes: Option<i64>) -> String {
-    let halves = (0..10).take_while(|i| f64::from(*i) + 0.5 < value).count();
-    let stars = format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    );
-    let number = format!("{:.2}", (value * 100.0).round() / 100.0);
-    let votes = votes.map_or_else(String::new, |v| format!(" ({v})"));
-    format!(
-        "{stars} {}{votes}",
-        number.trim_end_matches('0').trim_end_matches('.')
-    )
-}
 impl Series {
     fn description(&self) -> Option<String> {
         let mut desc = ext_common::markdown::MarkdownDescription::default();
@@ -341,30 +331,13 @@ impl Series {
             .iter()
             .skip(1)
             .find(|p| Some(p.1) == self.age_rating.as_deref())
-            .map(|p| p.0.into());
-        let info = [
-            self.year.map(|v| v.to_string()),
-            age,
-            self.likes.map(|v| format!("{v} likes")),
-            self.views.map(|v| format!("{v} views")),
-        ]
-        .into_iter()
-        .flatten()
-        .collect::<Vec<_>>()
-        .join(" · ");
-        let header = self
-            .rating
-            .map(|v| rating(v, self.votes))
-            .into_iter()
-            .chain(Some(info).filter(|s| !s.is_empty()))
-            .collect::<Vec<_>>()
-            .join("\n");
-        desc.info(&header);
+            .map(|p| p.0);
+        if let Some(age) = age {
+            desc.info(age);
+        }
         if let Some(s) = &self.description {
             desc.description_text(s);
         }
-        desc.field("Publishers", Some(&self.publishers.join(", ")));
-        desc.alt_titles(&self.alt_titles, "Alternative Names");
         desc.build()
     }
     fn manga(self) -> SManga {
@@ -378,13 +351,12 @@ impl Series {
             })
             .map(|p| p.0.into());
         let mut seen = HashSet::new();
-        let genre = kind
+        let genres = kind
             .into_iter()
             .chain(self.genres)
             .chain(self.tags)
             .filter(|s| seen.insert(s.to_lowercase()))
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect();
         SManga {
             url: self.slug,
             title: Some(self.title),
@@ -433,7 +405,7 @@ impl Series {
                 _ => None,
             },
             description,
-            genre: Some(genre).filter(|s| !s.is_empty()),
+            genres,
             status: match self
                 .status
                 .unwrap_or_default()

@@ -170,10 +170,7 @@ async fn popular_to_reader_and_image_bytes() -> Result<(), SourceError> {
     } = source.manga_update(book, vec![], true, true).await?;
     assert_eq!(manga.title.as_deref(), Some("本"));
     assert_eq!(manga.status, STATUS_ONGOING);
-    assert_eq!(
-        manga.description.as_deref(),
-        Some("First.\n\nSecond.\n\n**Alternative Names:**\n- Book\n- Hon")
-    );
+    assert_eq!(manga.description.as_deref(), Some("First.\n\nSecond."));
     assert_eq!(chapters.len(), 2);
     assert_eq!(
         chapters.first().expect("expected test fixture entry").name,

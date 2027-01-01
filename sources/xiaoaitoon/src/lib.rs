@@ -21,7 +21,7 @@ use url::Url;
 
 use crate::date::parse_instant;
 use crate::html::{abs_url, doc_base_url, jsoup_text, parse_selector, strip_domain};
-use crate::markdown::{escape_markdown, to_markdown};
+use crate::markdown::to_markdown;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -145,7 +145,8 @@ impl Xiaoaitoon {
                         .collect()
                 }),
             description: description(doc, base)?,
-            genre: genres(doc)?,
+            genres: genres(doc)?,
+            genre: None,
             status: status(doc)?,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -182,11 +183,7 @@ impl Xiaoaitoon {
                 } else {
                     ext_common::api::ContentAccess::Open
                 },
-                name: if locked {
-                    format!("🔒 {title}")
-                } else {
-                    title
-                },
+                name: title,
                 chapter_number: -1.0,
                 scanlator: None,
                 date_upload: parse_instant(date),
@@ -236,20 +233,17 @@ fn creator(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(Some(creators.join(", ")))
 }
 
-fn genres(doc: &Html) -> Result<Option<String>, SourceError> {
+fn genres(doc: &Html) -> Result<Vec<String>, SourceError> {
     let genre_selector = parse_selector(".series-genres a.genre-tag")?;
-    let names: Vec<String> = doc
+    Ok(doc
         .select(&genre_selector)
-        .map(|tag| jsoup_text(tag))
+        .map(jsoup_text)
         .map(|name| {
             name.strip_prefix('#')
                 .map_or_else(|| name.clone(), str::to_owned)
         })
-        .collect();
-    if names.is_empty() {
-        return Ok(None);
-    }
-    Ok(Some(names.join(", ")))
+        .filter(|name| !name.is_empty())
+        .collect())
 }
 
 fn status(doc: &Html) -> Result<i32, SourceError> {
@@ -264,51 +258,11 @@ fn status(doc: &Html) -> Result<i32, SourceError> {
 
 fn description(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     let summary_selector = parse_selector(".series-summary .summary-text")?;
-    let alt_selector = parse_selector(".series-alt")?;
-    let summary = doc
+    Ok(doc
         .select(&summary_selector)
         .next()
         .map(|element| to_markdown(element, Some(base), false))
-        .filter(|text| !text.trim().is_empty());
-    let alt_titles: Vec<String> =
-        doc.select(&alt_selector)
-            .next()
-            .map_or_else(Vec::new, |element| {
-                jsoup_text(element)
-                    .split(',')
-                    .map(str::trim)
-                    .filter(|title| !title.is_empty())
-                    .map(str::to_owned)
-                    .collect()
-            });
-    let mut sections = Vec::new();
-    if let Some(summary) = summary {
-        sections.push(summary);
-    }
-    if let Some(list) = alt_title_list(&alt_titles) {
-        sections.push(list);
-    }
-    if sections.is_empty() {
-        return Ok(None);
-    }
-    Ok(Some(sections.join("\n\n")))
-}
-
-fn alt_title_list(titles: &[String]) -> Option<String> {
-    let mut seen = Vec::new();
-    let mut items = Vec::new();
-    for title in titles {
-        let title = title.trim();
-        if title.is_empty() || seen.iter().any(|seen| seen == title) {
-            continue;
-        }
-        seen.push(title.to_owned());
-        items.push(format!("- {}", escape_markdown(title)));
-    }
-    if items.is_empty() {
-        return None;
-    }
-    Some(format!("**Alternative Names:**\n{}", items.join("\n")))
+        .filter(|text| !text.trim().is_empty()))
 }
 
 fn sort_value(filters: &[FilterChange]) -> &'static str {
@@ -495,20 +449,6 @@ mod tests {
             ..FilterChange::default()
         };
         assert_eq!(sort_value(&[out_of_range]), "views");
-    }
-
-    #[test]
-    fn lists_alternative_names_once() {
-        let titles = vec![
-            "First".to_owned(),
-            " First ".to_owned(),
-            "Second [x]".to_owned(),
-        ];
-        assert_eq!(
-            alt_title_list(&titles).as_deref(),
-            Some("**Alternative Names:**\n- First\n- Second \\[x\\]")
-        );
-        assert_eq!(alt_title_list(&[]), None);
     }
 
     #[test]

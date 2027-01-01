@@ -410,7 +410,7 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
         .select(&selector("a.badge.bg-primary")?)
         .map(jsoup_text)
         .collect();
-    manga.genre = (!badges.is_empty()).then(|| badges.join(", "));
+    manga.genre = None;
     seen.clear();
     manga.genres = badges
         .into_iter()
@@ -439,15 +439,35 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
 
     let descriptions: Vec<String> = document
         .select(&selector(".description")?)
-        .map(|description| description.text().collect::<String>().trim().to_owned())
+        .map(description_text)
+        .filter(|s| !s.is_empty())
         .collect();
-    manga.description = (!descriptions.is_empty()).then(|| {
-        descriptions.join(
-            "
-",
-        )
-    });
+    manga.description = (!descriptions.is_empty()).then(|| descriptions.join("\n"));
     Ok(())
+}
+
+fn description_text(description: ElementRef<'_>) -> String {
+    let mut out = String::new();
+    let mut stack: Vec<_> = description.children().collect();
+    stack.reverse();
+    while let Some(node) = stack.pop() {
+        match node.value() {
+            scraper::Node::Text(text) => out.push_str(text),
+            scraper::Node::Element(el)
+                if el.name().eq_ignore_ascii_case("h5")
+                    || el.classes().any(|c| c == "section-title") => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {
+                let children: Vec<_> = node.children().collect();
+                stack.extend(children.into_iter().rev());
+            }
+        }
+    }
+    out.trim().to_owned()
 }
 
 fn parse_chapters(document: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, SourceError> {
@@ -644,14 +664,27 @@ impl Source for TruyenHentai18 {
     async fn manga_update(
         &self,
         mut manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
+        if !fetch_details && !fetch_chapters {
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
+        }
         let (document, base) = self.get_document(&self.manga_url(&manga)).await?;
-        apply_details(&mut manga, &document, &base)?;
-        let chapters = parse_chapters(&document, &base, (self.now)())?;
-        manga.initialized = true;
+        if fetch_details {
+            apply_details(&mut manga, &document, &base)?;
+            manga.initialized = true;
+        }
+        let chapters = if fetch_chapters {
+            parse_chapters(&document, &base, (self.now)())?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga,
             chapters,

@@ -69,8 +69,7 @@ impl From<Details> for SManga {
         let genres = std::iter::once(kind)
             .chain(details.genres.into_iter().map(|genre| genre.name))
             .collect::<Vec<_>>();
-        let genre = genres.join(", ");
-        let description = description(details.description.as_deref(), &details.alternative_titles);
+        let description = description(details.description.as_deref());
         let status = match details.status.as_str() {
             "DEVAM_EDIYOR" => 1,
             "TAMAMLANDI" | "SONLANDI" => 2,
@@ -83,7 +82,7 @@ impl From<Details> for SManga {
             original_language: ext_common::metadata::comic_type_language(&details.kind)
                 .map(str::to_owned),
             alt_titles: details.alternative_titles,
-            genre: Some(genre),
+            genre: None,
             description,
             status,
             memo: Map::from_iter([("id".to_owned(), Value::String(details.id))]),
@@ -139,8 +138,7 @@ pub(crate) struct Chapter {
 impl Chapter {
     pub(crate) fn into_chapter(self, slug: &str) -> SChapter {
         let number = self.number.to_string();
-        let prefix = if self.can_read { "" } else { "🔒 " };
-        let mut name = format!("{prefix}Bölüm {number}");
+        let mut name = format!("Bölüm {number}");
         if let Some(title) = self.title
             && !title
                 .get(..8)
@@ -192,8 +190,8 @@ fn parse_date(value: &str) -> i64 {
 static PARAGRAPH_GAP: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?-u:\s*\n\s*\n\s*)").ok());
 
-fn description(html: Option<&str>, alternative_titles: &[String]) -> Option<String> {
-    let mut description = html.map_or_else(String::new, |html| {
+fn description(html: Option<&str>) -> Option<String> {
+    let description = html.map_or_else(String::new, |html| {
         let fragment = Html::parse_fragment(html);
         let mut text = String::new();
         for node in fragment.root_element().descendants() {
@@ -221,13 +219,6 @@ fn description(html: Option<&str>, alternative_titles: &[String]) -> Option<Stri
         }
         text.trim().to_owned()
     });
-    if !alternative_titles.is_empty() {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Alternatif isimler: ");
-        description.push_str(&alternative_titles.join(", "));
-    }
     (!description.trim().is_empty()).then_some(description)
 }
 
@@ -244,12 +235,8 @@ mod tests {
     #[test]
     fn description_preserves_breaks_without_inserting_paragraph_boundaries() {
         assert_eq!(
-            description(
-                Some("<p>A &amp; B<br> line</p><p>end<br> \n <br> next</p>"),
-                &["Another title".to_owned()]
-            )
-            .as_deref(),
-            Some("A & B\n lineend\n\nnext\n\nAlternatif isimler: Another title")
+            description(Some("<p>A &amp; B<br> line</p><p>end<br> \n <br> next</p>")).as_deref(),
+            Some("A & B\n lineend\n\nnext")
         );
     }
 }

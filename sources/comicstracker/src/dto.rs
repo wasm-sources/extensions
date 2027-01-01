@@ -76,7 +76,6 @@ impl EditionPageDto {
                 self.edition.release_date.clone().unwrap_or_default(),
             ),
         ];
-        let description = build_description(&fields);
         SManga {
             extra_info: fields
                 .into_iter()
@@ -91,8 +90,7 @@ impl EditionPageDto {
             thumbnail_url: Some(cover_url(base_url, &self.edition.id)),
             artist: None,
             author: None,
-            description,
-            genre: genre.filter(|genre| !genre.is_empty()),
+            genres: genre.into_iter().collect(),
             status: 2,
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
@@ -141,40 +139,6 @@ fn cover_url(base_url: &str, id: &str) -> String {
     format!("{base_url}/api/image-proxy/french-editions/{id}?w=800")
 }
 
-fn build_description(fields: &[(&str, String)]) -> Option<String> {
-    let sections = fields
-        .iter()
-        .filter_map(|(label, value)| {
-            let value = value.trim();
-            if value.is_empty() {
-                None
-            } else {
-                Some(format!(
-                    "**{}:** {}",
-                    escape_markdown(label),
-                    escape_markdown(value)
-                ))
-            }
-        })
-        .collect::<Vec<_>>();
-    if sections.is_empty() {
-        None
-    } else {
-        Some(sections.join(" · "))
-    }
-}
-
-fn escape_markdown(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for ch in text.chars() {
-        if matches!(ch, '\\' | '*' | '_' | '[' | ']' | '<') {
-            out.push('\\');
-        }
-        out.push(ch);
-    }
-    out
-}
-
 fn parse_date(created_at: Option<&str>) -> i64 {
     let Some(text) = created_at else {
         return 0;
@@ -196,18 +160,5 @@ mod tests {
         assert_eq!(parse_date(Some("2026-06-16")), 1_781_568_000_000);
         assert_eq!(parse_date(Some("2026-06-16T10:00:00Z")), 1_781_568_000_000);
         assert_eq!(parse_date(None), 0);
-    }
-
-    #[test]
-    fn descriptions_join_fields_on_one_line() {
-        assert_eq!(
-            build_description(&[("Sommaire", "A, B".to_owned()), ("ISBN", String::new())])
-                .as_deref(),
-            Some("**Sommaire:** A, B")
-        );
-        assert_eq!(
-            build_description(&[("Sommaire", "A".to_owned()), ("ISBN", "1".to_owned())]).as_deref(),
-            Some("**Sommaire:** A · **ISBN:** 1")
-        );
     }
 }

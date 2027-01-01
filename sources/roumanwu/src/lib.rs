@@ -32,7 +32,6 @@ const UPDATE_SECTION: &str = "最近更新";
 const DATE_PATTERN: &str = "%m/%d/%Y";
 const TAIPEI_OFFSET_SECONDS: i32 = 8 * 3600;
 const STATUS_POSITION: i32 = 1;
-const ALIAS_LABEL: &str = "別名: ";
 const AUTHOR_KEY: &str = "作者";
 const STATUS_KEY: &str = "狀態";
 const REGION_KEY: &str = "地區";
@@ -288,13 +287,7 @@ fn parse_manga_details(document: &Html, final_url: &Url) -> Result<SManga, Sourc
         .select(&selector("div.site-book-synopsis")?)
         .next()
         .map_or_default(jsoup_text);
-    let mut description = String::new();
-    if let Some(ref alias) = alias {
-        description.push_str(ALIAS_LABEL);
-        description.push_str(alias);
-        description.push_str("\n\n");
-    }
-    description.push_str(&synopsis);
+    let description = synopsis;
     let alt_titles = alias.into_iter().collect();
 
     let data = book_data(info)?;
@@ -327,7 +320,7 @@ fn parse_manga_details(document: &Html, final_url: &Url) -> Result<SManga, Sourc
         thumbnail_url: Some(thumbnail_url),
         author,
         description: Some(description),
-        genre: Some(genres.join(", ")),
+        genres,
         status,
         alt_titles,
         ..SManga::default()

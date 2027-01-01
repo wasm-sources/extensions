@@ -1,6 +1,5 @@
 mod dto;
 mod filters;
-mod markdown;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 

@@ -3,7 +3,7 @@ use percent_encoding::percent_decode_str;
 use scraper::{ElementRef, Html, Selector};
 use url::{Position, Url};
 
-use crate::markdown::MarkdownDescription;
+use crate::markdown::to_markdown;
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
@@ -207,11 +207,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga
         .map(text)
         .and_then(|value| value.replace(',', "").parse::<i64>().ok());
     let synopsis = info.select(&selector(".hx-synopsis-text")?).next();
-    let description = MarkdownDescription::builder()
-        .rating(rating, 5, votes)
-        .description(synopsis)
-        .alt_titles(alt_titles.iter().map(String::as_str))
-        .build();
+    let description = synopsis.map(to_markdown).filter(|s| !s.is_empty());
     let update_strategy = if status == 2 {
         UpdateStrategy::OnlyFetchOnce
     } else {
@@ -223,7 +219,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga
         thumbnail_url: thumbnail,
         author: author.clone(),
         artist: author,
-        genre: (!genre.is_empty()).then(|| genre.join(", ")),
+        genres: genre,
         status,
         update_strategy,
         description,

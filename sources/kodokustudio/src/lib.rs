@@ -159,10 +159,9 @@ impl SeriesDto {
 
 impl ChapterEntryDto {
     fn to_chapter(&self) -> SChapter {
-        let prefix = if self.available { "" } else { "🔒 " };
         SChapter {
             url: format!("{}/{}", self.chapter_number, self.language_code),
-            name: format!("{prefix}Chapter {}", self.chapter_number),
+            name: format!("Chapter {}", self.chapter_number),
             chapter_number: self.chapter_number.parse::<f32>().unwrap_or(-1.0),
             number: self
                 .chapter_number
@@ -312,8 +311,10 @@ impl Source for Kodokustudio {
             let (slug, lang) = manga_parts(&manga.url);
             (slug.to_owned(), lang.to_owned())
         };
-        let mut updated = if fetch_details {
-            self.series(&slug).await?.to_manga(&lang)
+        let updated = if fetch_details {
+            let mut details = self.series(&slug).await?.to_manga(&lang);
+            details.initialized = true;
+            details
         } else {
             manga
         };
@@ -331,7 +332,6 @@ impl Source for Kodokustudio {
                 .collect();
             list.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
         }
-        updated.initialized = true;
         Ok(MangaUpdate {
             manga: updated,
             chapters: list,
@@ -434,7 +434,7 @@ mod tests {
         assert_eq!(open.name, "Chapter 34");
         assert_eq!(open.chapter_number, 34.0);
         assert_eq!(open.date_upload, 1_795_219_200_000);
-        assert_eq!(locked.name, "🔒 Chapter 35");
+        assert_eq!(locked.name, "Chapter 35");
         assert_eq!(parse_instant("nonsense"), 0);
         assert_eq!(
             parse_instant("2026-07-23T12:19:38.509903+00:00"),

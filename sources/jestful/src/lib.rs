@@ -246,11 +246,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let rating_selector = parse_selector(".h0rating")?;
     let votes_selector = parse_selector(".rating-reviews-text")?;
 
-    let genre = doc
-        .select(&genre_selector)
-        .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
+    let genres: Vec<String> = doc.select(&genre_selector).map(jsoup_text).collect();
     let status = match doc
         .select(&status_selector)
         .next()
@@ -286,17 +282,11 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .map(jsoup_text)
             .as_deref(),
     );
-    description.rating(score, 5.0, votes);
     let followers_text = meta_value(doc, "Followers")?;
     let magazine = meta_value(doc, "Magazine")?;
     let views_text = meta_value(doc, "Views")?;
     let released = meta_value(doc, "Released")?;
     let alts = alt_titles(doc)?;
-    description.field("Followers", followers_text.as_deref());
-    description.field("Magazine", magazine.as_deref());
-    description.field("Views", views_text.as_deref());
-    description.field("Year", released.as_deref());
-    description.alt_titles(&alts, "Associated Name(s)");
 
     let mut extra_info = Vec::new();
     if let Some(value) = magazine {
@@ -315,7 +305,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     Ok(SManga {
         author: meta_value(doc, "Author")?,
         artist: meta_value(doc, "Artist")?,
-        genre: Some(genre),
+        genres,
         status,
         thumbnail_url,
         description: description.build(),

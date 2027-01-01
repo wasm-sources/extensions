@@ -87,7 +87,6 @@ impl WorkDto {
         let names = self.genre_names(details_genres);
         let mut description = MarkdownDescription::default();
         description.description(self.description.as_deref());
-        description.alt_titles(&self.alt_titles, "Also known as");
         let mut memo = Map::new();
         memo.insert("slug".to_owned(), Value::from(self.slug.clone()));
         SManga {
@@ -104,8 +103,7 @@ impl WorkDto {
             artist: None,
             description: description.build(),
             alt_titles: self.alt_titles.clone(),
-            genres: names.clone(),
-            genre: (!names.is_empty()).then(|| names.join(", ")),
+            genres: names,
             status: match self
                 .status
                 .as_deref()

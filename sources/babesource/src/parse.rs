@@ -52,7 +52,7 @@ struct Aside<'a> {
     genres: Vec<String>,
     dates: Vec<String>,
     counts: Vec<String>,
-    liked: Option<String>,
+    liked: Option<f64>,
     votes: Option<String>,
 }
 
@@ -116,7 +116,7 @@ fn parse_aside<'a>(aside: ElementRef<'a>, base: &Url) -> Result<Aside<'a>, Sourc
         liked: aside
             .select(&progress_selector)
             .next()
-            .map(|progress| format!("{}% liked", progress.attr("value").unwrap_or_default())),
+            .and_then(|progress| progress.attr("value")?.parse().ok()),
         votes: aside.select(&votes_selector).next().map(jsoup_text),
     })
 }
@@ -148,12 +148,10 @@ pub(crate) fn parse_details(
     };
 
     let mut description = Description::default();
-    description.info(&[
-        details.liked.clone(),
-        details.votes.clone(),
-        details.counts.first().map(|count| format!("{count} views")),
-        Some(format!("{} photos", doc.select(&page_selector).count())),
-    ]);
+    description.info(&[Some(format!(
+        "{} photos",
+        doc.select(&page_selector).count()
+    ))]);
     if let (Some(name), Some(paysite)) = (&details.paysite_name, details.paysite) {
         description.links(
             "Paysite",
@@ -167,7 +165,6 @@ pub(crate) fn parse_details(
         .collect();
     description.links("Models", &model_links);
 
-    let genre = (!details.genres.is_empty()).then(|| details.genres.join(", "));
     let author = (!details.models.is_empty()).then(|| {
         details
             .models
@@ -187,20 +184,15 @@ pub(crate) fn parse_details(
         title: Some(title),
         author,
         artist: details.paysite_name.clone(),
-        genre,
+        genres: details.genres,
         description: description.build(),
-        rating: details
-            .liked
-            .as_deref()
-            .and_then(|text| text.strip_suffix("% liked"))
-            .and_then(|value| value.parse::<f64>().ok())
-            .and_then(|value| {
-                let votes = details.votes.as_deref().and_then(|v| {
-                    let digits: String = v.chars().filter(char::is_ascii_digit).collect();
-                    digits.parse::<i32>().ok()
-                });
-                ext_common::metadata::rating_from_scale(value, 100.0, votes)
-            }),
+        rating: details.liked.and_then(|value| {
+            let votes = details.votes.as_deref().and_then(|v| {
+                let digits: String = v.chars().filter(char::is_ascii_digit).collect();
+                digits.parse::<i32>().ok()
+            });
+            ext_common::metadata::rating_from_scale(value, 100.0, votes)
+        }),
         stats: ext_common::api::MangaStats {
             views: details.counts.first().and_then(|value| parse_count(value)),
             ..Default::default()

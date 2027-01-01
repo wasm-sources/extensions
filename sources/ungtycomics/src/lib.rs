@@ -358,7 +358,6 @@ fn manga_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         Some(info) => info.select(&parse_selector("a")?).map(jsoup_text).collect(),
         None => Vec::new(),
     };
-    let genre = (!genres_vec.is_empty()).then(|| genres_vec.join(", "));
     let original_language = genres_vec
         .iter()
         .find_map(|g| ext_common::metadata::comic_type_language(g))
@@ -375,14 +374,14 @@ fn manga_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .map(jsoup_text)
         .and_then(|text| text.parse::<i64>().ok());
     let mut description = MarkdownDescription::default();
-    description.rating(rating, 5.0, votes);
     description.description_html(first(doc, ".comics-description")?, base);
     Ok(SManga {
         url: manga_url.to_owned(),
         title: Some(title),
         thumbnail_url,
         author,
-        genre,
+        genres: genres_vec,
+        genre: None,
         status,
         update_strategy: if status == STATUS_COMPLETED {
             UpdateStrategy::OnlyFetchOnce

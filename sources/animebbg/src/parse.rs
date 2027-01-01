@@ -152,23 +152,16 @@ pub(crate) fn parse_details(
             genres.push(genre);
         }
     }
-    let genre = if genres.is_empty() {
-        None
-    } else {
-        Some(genres.join(", "))
-    };
 
     let synopsis_selector = parse_selector(".abbgFicha-synopsis .bbWrapper")?;
     let alt_selector = parse_selector(".abbgFicha-heroSub span")?;
     let alt_titles: Vec<String> = doc.select(&alt_selector).map(jsoup_text).collect();
     let mut description = Builder::new();
-    description.rating(rating(doc)?, 5);
     description.description(
         doc.select(&synopsis_selector)
             .next()
             .map(|synopsis| element_to_markdown(synopsis, base)),
     );
-    description.alt_titles(&alt_titles);
 
     let cover_selector = parse_selector(".abbgFicha-cover img")?;
     let thumbnail_url = doc
@@ -185,7 +178,6 @@ pub(crate) fn parse_details(
         alt_titles,
         rating: rating(doc)?
             .and_then(|score| ext_common::metadata::rating_from_scale(score, 5.0, None)),
-        genre,
         description: description.build(),
         status: status(doc)?,
         thumbnail_url,
@@ -245,7 +237,6 @@ pub(crate) fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, So
             )),
             scanlators: scanlator.iter().cloned().collect(),
             chapter_number,
-            scanlator,
             date_upload,
             memo: Map::new(),
             ..Default::default()

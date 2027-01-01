@@ -92,14 +92,8 @@ impl Series {
 
     fn to_manga_details(&self) -> SManga {
         let mut manga = self.to_manga();
-        manga.genre = Some(
-            std::iter::once(self.tipo.clone())
-                .flatten()
-                .chain(self.generos.iter().cloned())
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
-        manga.description = Some(self.description());
+        manga.genres = self.tipo.iter().chain(&self.generos).cloned().collect();
+        manga.description.clone_from(&self.sinopsis);
         manga.alt_titles = self.titulo_alternativo.clone().into_iter().collect();
         manga.extra_info = self
             .grupo
@@ -116,29 +110,6 @@ impl Series {
         };
         manga.initialized = true;
         manga
-    }
-
-    fn description(&self) -> String {
-        let mut out = self.sinopsis.clone().unwrap_or_default();
-        if let Some(alternative) = self
-            .titulo_alternativo
-            .as_deref()
-            .filter(|alternative| !alternative.trim().is_empty())
-        {
-            if !out.is_empty() {
-                out.push_str("\n\n");
-            }
-            out.push_str("Nombres alternativos: ");
-            out.push_str(alternative);
-        }
-        if let Some(group) = &self.grupo {
-            if !out.is_empty() {
-                out.push_str("\n\n");
-            }
-            out.push_str("Grupo: ");
-            out.push_str(&group.nombre);
-        }
-        out
     }
 }
 
@@ -377,20 +348,28 @@ impl Source for LectorMangaLat {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = memo_string(&manga.memo, "slug")?;
         let details: SeriesDetails = self.read(&format!("{API_URL}/series/{slug}")).await?;
         let series = details.data;
         Ok(MangaUpdate {
-            manga: series.to_manga_details(),
-            chapters: series
-                .capitulos
-                .iter()
-                .map(|chapter| chapter.to_chapter(&series.slug))
-                .collect(),
+            manga: if fetch_details {
+                series.to_manga_details()
+            } else {
+                manga
+            },
+            chapters: if fetch_chapters {
+                series
+                    .capitulos
+                    .iter()
+                    .map(|chapter| chapter.to_chapter(&series.slug))
+                    .collect()
+            } else {
+                chapters
+            },
             related: None,
         })
     }
@@ -494,7 +473,7 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_join_synopsis_alternative_titles_and_group() {
+    fn details_separate_synopsis_alternative_titles_and_group() {
         let series = Series {
             id: 1,
             slug: "a".to_owned(),
@@ -510,12 +489,14 @@ mod tests {
             }),
             capitulos: Vec::new(),
         };
-        assert_eq!(
-            series.description(),
-            "Sin\n\nNombres alternativos: B\n\nGrupo: G"
-        );
         let manga = series.to_manga_details();
-        assert_eq!(manga.genre.as_deref(), Some("Drama"));
+        assert_eq!(manga.description.as_deref(), Some("Sin"));
+        assert_eq!(manga.alt_titles, ["B"]);
+        assert_eq!(
+            manga.extra_info.first().map(|f| f.value.as_str()),
+            Some("G")
+        );
+        assert_eq!(manga.genres, ["Drama"]);
         assert_eq!(manga.status, COMPLETED);
     }
 }

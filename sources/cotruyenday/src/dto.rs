@@ -168,7 +168,12 @@ impl DetailDto {
             thumbnail_url: self.cover_image.clone(),
             artist: None,
             author: None,
-            description: self.description.clone(),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(ext_common::markdown::escape_markdown),
             banner: self.banner_img.clone().filter(|s| !s.trim().is_empty()),
             stats: ext_common::api::MangaStats {
                 views: self.total_view,
@@ -203,7 +208,6 @@ impl DetailDto {
                     })
             })
             .collect(),
-            genre: Some(genre.join(", ")),
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,

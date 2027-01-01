@@ -6,7 +6,7 @@ use serde::Deserialize;
 
 use ext_common::api::{SManga, SourceError, UpdateStrategy};
 
-use crate::markdown::MarkdownDescription;
+use crate::markdown::element_to_markdown;
 
 static SHORTCODE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\[\w+[^\]]*]").ok());
 
@@ -34,9 +34,7 @@ impl Category {
         let parent = self.embedded.up.first().ok_or_else(empty_list)?;
         let genre = parent.name.trim_end_matches(" Hentai").to_owned();
         let fragment = Html::parse_fragment(&strip_shortcodes(&self.description));
-        let mut description = MarkdownDescription::default();
-        description.field("Images", Some(&self.count.to_string()));
-        description.description_html(fragment.root_element(), None);
+        let description = element_to_markdown(fragment.root_element(), None);
         Ok(SManga {
             url: manga.url.clone(),
             title: manga.title.clone(),
@@ -46,8 +44,8 @@ impl Category {
                 label: "Images".into(),
                 value: self.count.to_string(),
             }],
-            description: description.build(),
-            genre: Some(genre),
+            description: (!description.is_empty()).then_some(description),
+            genres: vec![genre],
             status: 2,
             thumbnail_url: manga.thumbnail_url.clone(),
             update_strategy: UpdateStrategy::OnlyFetchOnce,

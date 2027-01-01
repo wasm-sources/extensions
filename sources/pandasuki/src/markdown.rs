@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Node};
 use url::Url;
 
@@ -47,7 +45,6 @@ const BLOCK_TAGS: &[&str] = &[
 
 pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
-    last_is_inline: bool,
     last_is_rating: bool,
 }
 
@@ -55,7 +52,6 @@ impl MarkdownBuilder {
     pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
-            last_is_inline: false,
             last_is_rating: false,
         }
     }
@@ -65,28 +61,6 @@ impl MarkdownBuilder {
             return;
         };
         self.sections.push(section);
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text.filter(|s| !s.trim().is_empty()) else {
-            return;
-        };
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
         self.last_is_rating = false;
     }
 
@@ -97,27 +71,6 @@ impl MarkdownBuilder {
         keep_newlines: bool,
     ) -> &mut Self {
         self.add(el.map(|node| to_markdown(node, base, keep_newlines)));
-        self
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
-        let formatted = value
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-            .map(|v| format!("**{}:** {}", escape_markdown(label), escape_markdown(v)));
-        self.add_inline(formatted);
-        self
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: Vec<String>, label: &str) -> &mut Self {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .into_iter()
-            .map(|t| t.trim().to_owned())
-            .filter(|t| !t.is_empty() && seen.insert(t.clone()))
-            .map(|t| escape_markdown(&t))
-            .collect();
-        self.add(markdown_list(label, &items));
         self
     }
 
@@ -136,27 +89,6 @@ impl MarkdownBuilder {
         let joined = kept.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&str> = items
-        .iter()
-        .map(String::as_str)
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_markdown_backticks(&escape_markdown_syntax(input))
 }
 
 fn escape_markdown_syntax(input: &str) -> String {
@@ -579,38 +511,4 @@ fn collapse_newlines(input: &str, replacement: &str) -> String {
         }
     }
     out
-}
-
-#[cfg(test)]
-mod tests {
-    use scraper::Html;
-
-    use super::*;
-
-    #[test]
-    fn builds_a_description_field_and_alt_titles() {
-        let base = Url::parse("https://example.org/").unwrap();
-        let doc = Html::parse_document("<div id='d'>Hello <b>world</b></div>");
-        let el = doc
-            .root_element()
-            .select(&scraper::Selector::parse("#d").unwrap())
-            .next();
-        let mut builder = MarkdownBuilder::new();
-        builder
-            .description_html(el, &base, false)
-            .field("Ano", Some("2024"))
-            .alt_titles(vec!["A".to_owned(), "A".to_owned(), "B".to_owned()], "Alt");
-        assert_eq!(
-            builder.build().as_deref(),
-            Some(
-                "Hello **world**
-
-**Ano:** 2024
-
-**Alt:**
-- A
-- B"
-            )
-        );
-    }
 }

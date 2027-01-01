@@ -1,3 +1,4 @@
+#[cfg(test)]
 use std::fmt::Write as _;
 
 use scraper::{ElementRef, Node};
@@ -351,6 +352,7 @@ impl Builder {
         self.last_is_rating = false;
     }
 
+    #[cfg(test)]
     pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
@@ -386,23 +388,6 @@ impl Builder {
         self.add(element.map(|element| element_to_markdown(element, base, keep_newlines)));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !seen.contains(&trimmed) {
-                seen.push(trimmed);
-                lines.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if !lines.is_empty() {
-            let mut out = format!("**{}:**\n", escape_markdown("Alternative Names"));
-            out.push_str(&lines.join("\n"));
-            self.add(Some(out));
-        }
-    }
-
     pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {
@@ -428,6 +413,7 @@ impl Builder {
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before cast"
 )]
+#[cfg(test)]
 fn rating_stars(rating: f64, max: f64) -> String {
     let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
     let full = halves / 2;
@@ -441,6 +427,7 @@ fn rating_stars(rating: f64, max: f64) -> String {
     )
 }
 
+#[cfg(test)]
 fn format_rating_number(value: f64) -> String {
     let rounded = (value * 100.0).round() / 100.0;
     let formatted = format!("{rounded:.2}");

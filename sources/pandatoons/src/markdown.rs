@@ -359,23 +359,6 @@ impl Builder {
         self.add(element.map(|element| element_to_markdown(element, base, keep_newlines)));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !seen.contains(&trimmed) {
-                seen.push(trimmed);
-                lines.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if !lines.is_empty() {
-            let mut out = format!("**{}:**\n", escape_markdown(label));
-            out.push_str(&lines.join("\n"));
-            self.add(Some(out));
-        }
-    }
-
     pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {

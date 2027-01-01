@@ -247,20 +247,7 @@ struct ComicDetailsDto {
 
 impl ComicDetailsDto {
     fn to_smanga(&self) -> SManga {
-        let mut description = self.description.clone();
-        if let Some(alternative) = self
-            .alternative_name
-            .as_deref()
-            .filter(|name| !name.trim().is_empty())
-        {
-            let mut text = description.unwrap_or_else(|| "null".to_owned());
-            if !text.trim().is_empty() {
-                text.push_str("\n\n");
-            }
-            text.push_str("Nombres alternativos: ");
-            text.push_str(alternative);
-            description = Some(text);
-        }
+        let description = self.description.clone();
         let genre: Vec<String> = self
             .genres
             .iter()
@@ -289,9 +276,8 @@ impl ComicDetailsDto {
                 "finalizado" => 2,
                 _ => 0,
             },
-            genres: genre.clone(),
+            genres: genre,
             alt_titles: self.alternative_name.iter().cloned().collect(),
-            genre: Some(genre.join(", ")),
             author: (!authors.is_empty()).then_some(authors),
             artist: (!artists.is_empty()).then_some(artists),
             initialized: true,
@@ -356,14 +342,13 @@ impl ChapterVersionDto {
             name: format!("Capítulo {number}"),
             number: Some(number.to_string()),
             scanlators: if names.is_empty() {
-                vec![scanlator.clone()]
+                vec![scanlator]
             } else {
                 names
             },
             chapter_number: number.to_string().parse().unwrap_or(-1.0),
             date_upload,
             url,
-            scanlator: Some(scanlator),
             ..SChapter::default()
         })
     }

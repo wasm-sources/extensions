@@ -436,45 +436,6 @@ fn synopsis_text(el: ElementRef<'_>) -> String {
     collapsed.trim().to_owned()
 }
 
-fn description(
-    doc: &Html,
-    rating_sel: &Selector,
-    views_sel: &Selector,
-    synopsis_sel: &Selector,
-    alt_sel: &Selector,
-) -> Result<String, SourceError> {
-    let mut info = Vec::new();
-    if let Some(rating) = doc.select(rating_sel).next().and_then(text_or_null) {
-        info.push(format!("★ {rating}"));
-    }
-    info.extend(doc.select(views_sel).next().and_then(text_or_null));
-    info.extend(metadata(doc, "Release")?.into_iter().next());
-    let info = info.join(" · ");
-    let synopsis = doc
-        .select(synopsis_sel)
-        .next()
-        .map(synopsis_text)
-        .filter(|text| !text.is_empty());
-    let alt_titles = doc
-        .select(alt_sel)
-        .next()
-        .and_then(text_or_null)
-        .map(|text| {
-            let lines = text
-                .split(" / ")
-                .map(|name| format!("- {name}"))
-                .collect::<Vec<_>>()
-                .join("\n");
-            format!("**Alternative titles:**\n{lines}")
-        });
-    let parts: Vec<String> = [Some(info), synopsis, alt_titles]
-        .into_iter()
-        .flatten()
-        .filter(|part| !part.is_empty())
-        .collect();
-    let description = parts.join("\n\n");
-    Ok(description)
-}
 fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1#manga-title")?;
     let cover_sel = parse_selector(".detail-cover img")?;
@@ -511,7 +472,11 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
         Some("canceled") => 5,
         _ => 0,
     };
-    let description = description(doc, &rating_sel, &views_sel, &synopsis_sel, &alt_sel)?;
+    let description = doc
+        .select(&synopsis_sel)
+        .next()
+        .map(synopsis_text)
+        .filter(|text| !text.is_empty());
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(title),
@@ -553,8 +518,8 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
                 .and_then(parse_count),
             ..Default::default()
         },
-        description: (!description.is_empty()).then_some(description),
-        genre: (!genre.is_empty()).then(|| genre.join(", ")),
+        description,
+        genres: genre,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,

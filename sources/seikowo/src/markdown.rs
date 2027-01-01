@@ -80,22 +80,6 @@ fn escape_backticks(input: &str) -> String {
         .join("\n")
 }
 
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items
-        .iter()
-        .filter(|item| !item.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
@@ -116,25 +100,6 @@ impl MarkdownDescription {
 
     pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen: Vec<String> = Vec::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| {
-                if seen.iter().any(|seen| seen == title) {
-                    false
-                } else {
-                    seen.push((*title).to_owned());
-                    true
-                }
-            })
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list(label, &items));
     }
 
     pub(crate) fn build(self) -> Option<String> {

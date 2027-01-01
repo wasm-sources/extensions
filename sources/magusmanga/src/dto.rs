@@ -1,10 +1,8 @@
 use chrono::DateTime;
 use ext_common::api::{SChapter, SManga, UpdateStrategy};
-use ext_common::markdown::{MarkdownDescription, escape_markdown, html_to_markdown};
+use ext_common::markdown::MarkdownDescription;
 use serde::Deserialize;
 use serde_json::Map;
-
-use crate::BASE_URL;
 
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
@@ -104,11 +102,7 @@ impl SeriesDto {
             artist: None,
             description: None,
             genre: None,
-            status: if self.status == "DROPPED" {
-                STATUS_CANCELLED
-            } else {
-                status_code(&self.status)
-            },
+            status: status_code(&self.status),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
@@ -156,7 +150,7 @@ impl SeriesDetailsDto {
                     })
                 })
                 .collect(),
-            genre: non_empty(genres.join(", ")),
+            genre: None,
             genres,
             status: status_code(&self.status),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -167,44 +161,11 @@ impl SeriesDetailsDto {
     }
 
     fn build_description(&self) -> Option<String> {
-        let votes = self.stats.review_count;
-        let rating = self
-            .stats
-            .average_rating
-            .and_then(|average| rating_line(average, votes));
-        let released = self
-            .release_date
-            .as_deref()
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| {
-                format!(
-                    "**{}:** {}",
-                    escape_markdown("Released"),
-                    escape_markdown(value)
-                )
-            });
-        let body = self
-            .description
-            .as_deref()
-            .map(|html| html_to_markdown(&strip_invisible(html), BASE_URL, false))
-            .filter(|text| !text.trim().is_empty());
-        let alternatives = self.alternative_titles.as_deref().map(|titles| {
-            let names: Vec<String> = titles.lines().map(str::to_owned).collect();
-            let mut markdown = MarkdownDescription::default();
-            markdown.alt_titles(&names, "Alternative Names");
-            markdown.build()
-        });
-        let mut sections = Vec::new();
-        match (rating, released) {
-            (Some(rating), Some(released)) => sections.push(format!("{rating}\n{released}")),
-            (Some(rating), None) => sections.push(rating),
-            (None, Some(released)) => sections.push(released),
-            (None, None) => {}
+        let mut markdown = MarkdownDescription::default();
+        if let Some(html) = self.description.as_deref() {
+            markdown.description_html(html, "https://magustoon.org", false);
         }
-        sections.extend(body);
-        sections.extend(alternatives.flatten());
-        (!sections.is_empty()).then(|| sections.join("\n\n"))
+        markdown.build()
     }
 }
 
@@ -241,63 +202,12 @@ impl ChapterDto {
     }
 }
 
-fn rating_line(average: f32, votes: i64) -> Option<String> {
-    let rating = f64::from(average);
-    if !rating.is_finite() {
-        return None;
-    }
-    Some(format!(
-        "{} {} ({votes})",
-        rating_stars(rating, 5.0),
-        rating_number(rating)
-    ))
-}
-
-pub(crate) fn strip_invisible(text: &str) -> String {
-    text.chars()
-        .filter(|character| !matches!(character, '\u{200B}' | '\u{AD}'))
-        .collect()
-}
-
-fn rating_number(rating: f64) -> String {
-    let text = format!("{rating:.2}");
-    let trimmed = text.trim_end_matches('0').trim_end_matches('.');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
-fn rating_stars(rating: f64, max: f64) -> String {
-    let scaled = (rating * 10.0 / max - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10 right after"
-    )]
-    let halves = (scaled as i32).clamp(0, 10);
-    let full = usize::try_from(halves / 2).unwrap_or(0);
-    let half = usize::try_from(halves % 2).unwrap_or(0);
-    let empty = usize::try_from(5 - (halves + 1) / 2).unwrap_or(0);
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn capitalize(text: &str) -> String {
-    let mut chars = text.chars();
+fn capitalize(value: &str) -> String {
+    let mut chars = value.chars();
     match chars.next() {
-        Some(first) => first.to_uppercase().chain(chars).collect(),
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
         None => String::new(),
     }
-}
-
-fn non_empty(text: String) -> Option<String> {
-    (!text.is_empty()).then_some(text)
 }
 
 fn status_code(status: &str) -> i32 {

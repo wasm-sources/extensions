@@ -2,7 +2,6 @@
 mod wasm;
 
 mod dto;
-mod markdown;
 mod nextjs;
 
 use std::sync::Arc;
@@ -332,8 +331,12 @@ mod tests {
             manga.thumbnail_url.as_deref(),
             Some("https://img/cover.jpg")
         );
-        assert_eq!(manga.genre.as_deref(), Some("sex comics, porn comics"));
-        assert_eq!(manga.description.as_deref(), Some("**Pages:** 11"));
+        assert_eq!(manga.genres, ["sex comics", "porn comics"]);
+        assert_eq!(manga.description, None);
+        assert_eq!(
+            manga.extra_info.first().map(|f| f.value.as_str()),
+            Some("11")
+        );
         let chapters = comic.to_chapters();
         assert_eq!(chapters.first().unwrap().url, "adopted/issue-2");
         assert_eq!(chapters.first().unwrap().name, "Issue 2");

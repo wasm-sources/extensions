@@ -313,16 +313,10 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         let labels = select_all(doc, ".series-info-grid .label")?;
         let values = select_all(doc, ".series-info-grid .value")?;
         manga.author = info_map(&labels, &values).remove("Издательство");
-        let mut description = String::new();
         manga.alt_titles = title_en.iter().cloned().collect();
-        if let Some(title_en) = title_en.filter(|title| !title.is_empty()) {
-            description.push_str(&title_en);
-            description.push_str("\n\n");
-        }
-        if let Some(element) = select_first(doc, ".series-description")? {
-            description.push_str(&text(element));
-        }
-        manga.description = Some(description);
+        manga.description = select_first(doc, ".series-description")?
+            .map(text)
+            .filter(|s| !s.is_empty());
     }
     manga.initialized = true;
     Ok(manga)

@@ -257,31 +257,7 @@ fn details_genre(details: &MangaDetails) -> Option<String> {
     }
 }
 
-fn details_description(details: &MangaDetails) -> Option<String> {
-    let mut out = String::new();
-    let mut info = Vec::new();
-    if details.rating_count > 0 {
-        info.push(format!(
-            "★ {:.1} ({})",
-            details.rating_avg, details.rating_count
-        ));
-    }
-    if let Some(year) = details.year_release {
-        info.push(year.to_string());
-    }
-    if !info.is_empty() {
-        out.push_str(&info.join(" · "));
-        out.push_str("\n\n");
-    }
-    if let Some(synopsis) = details
-        .synopsis
-        .as_deref()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-    {
-        out.push_str(synopsis);
-        out.push_str("\n\n");
-    }
+fn details_alt_titles(details: &MangaDetails) -> Vec<String> {
     let mut alt_titles: Vec<String> = details.title_original.clone().into_iter().collect();
     alt_titles.extend(
         details
@@ -292,7 +268,7 @@ fn details_description(details: &MangaDetails) -> Option<String> {
             .map(str::to_owned),
     );
     let mut seen = Vec::new();
-    let alt_titles: Vec<String> = alt_titles
+    alt_titles
         .into_iter()
         .map(|title| title.trim().to_owned())
         .filter(|title| !title.is_empty() && *title != details.title)
@@ -304,17 +280,16 @@ fn details_description(details: &MangaDetails) -> Option<String> {
                 true
             }
         })
-        .collect();
-    if !alt_titles.is_empty() {
-        out.push_str("**Títulos alternativos:**\n");
-        for title in alt_titles {
-            out.push_str("- ");
-            out.push_str(&title);
-            out.push('\n');
-        }
-    }
-    let out = out.trim().to_owned();
-    if out.is_empty() { None } else { Some(out) }
+        .collect()
+}
+
+fn details_description(details: &MangaDetails) -> Option<String> {
+    details
+        .synopsis
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
 }
 
 fn details_to_smanga(details: &MangaDetails) -> SManga {
@@ -355,18 +330,7 @@ fn details_to_smanga(details: &MangaDetails) -> SManga {
             .and_then(|score| {
                 ext_common::metadata::rating_from_scale(score, 5.0, Some(details.rating_count))
             }),
-        alt_titles: details
-            .title_original
-            .iter()
-            .cloned()
-            .chain(
-                details
-                    .title_alt
-                    .iter()
-                    .flat_map(|s| s.split('\n'))
-                    .map(str::to_owned),
-            )
-            .collect(),
+        alt_titles: details_alt_titles(details),
         extra_info: [("Año", details.year_release.map(|v| v.to_string()))]
             .into_iter()
             .filter_map(|(label, value)| {
@@ -378,7 +342,7 @@ fn details_to_smanga(details: &MangaDetails) -> SManga {
                     })
             })
             .collect(),
-        genre: details_genre(details),
+        genre: None,
         description: details_description(details),
         memo: memo_id(&details.id),
         ..SManga::default()
@@ -418,12 +382,7 @@ fn to_schapter(item: &ChapterItem, slug: &str) -> SChapter {
             .filter(|s| !s.is_empty())
             .collect(),
         chapter_number: item.chapter_number.to_string().parse().unwrap_or_default(),
-        scanlator: item
-            .group_names
-            .as_deref()
-            .map(str::trim)
-            .filter(|group| !group.is_empty())
-            .map(str::to_owned),
+        scanlator: None,
         date_upload: item
             .published_at
             .as_deref()
@@ -574,7 +533,9 @@ impl Source for SkyMangas {
             chapters
         };
         let mut updated = details.as_ref().map_or(manga, details_to_smanga);
-        updated.initialized = true;
+        if fetch_details {
+            updated.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: updated,
             chapters: chapter_list,
@@ -708,11 +669,10 @@ mod tests {
             rating_count: 12,
             year_release: Some(2024),
         };
+        assert_eq!(details_description(&details).as_deref(), Some("Plot."));
         assert_eq!(
-            details_description(&details).as_deref(),
-            Some(
-                "★ 5.0 (12) · 2024\n\nPlot.\n\n**Títulos alternativos:**\n- Original\n- Alt A\n- Alt B"
-            )
+            details_alt_titles(&details),
+            vec!["Original", "Alt A", "Alt B"]
         );
         assert_eq!(
             details_genre(&details).as_deref(),

@@ -28,6 +28,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_DROPPED: i32 = 7;
 
 const OKHTTP_QUERY_SET: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
@@ -261,7 +262,8 @@ impl ComicDto {
             artist: self.artist.clone(),
             author: self.author.clone(),
             description: self.description.clone(),
-            genre: self.genres.as_ref().map(|genres| genres.join(", ")),
+            genre: None,
+            genres: self.genres.clone().unwrap_or_default(),
             status: status_code(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -276,7 +278,8 @@ fn status_code(status: Option<&str>) -> i32 {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
         Some("hiatus") => STATUS_ON_HIATUS,
-        Some("dropped" | "cancelled") => STATUS_CANCELLED,
+        Some("cancelled") => STATUS_CANCELLED,
+        Some("dropped") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     }
 }

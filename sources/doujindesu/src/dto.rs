@@ -5,7 +5,6 @@ use serde::Deserialize;
 
 use crate::description::build_description;
 
-pub(crate) const UNKNOWN: &str = "Tidak Diketahui";
 const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
 const ON_HIATUS: i32 = 3;
@@ -121,15 +120,8 @@ impl MangaItem {
             _ if self.is_completed() => COMPLETED,
             _ => 0,
         };
-        let genre = term_map.get("genre").map(|genres| {
-            let mut sorted = genres.clone();
-            sorted.sort_by_key(|genre| genre.to_lowercase());
-            sorted
-                .iter()
-                .map(|genre| title_case(genre))
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
+        let mut genres = term_map.get("genre").cloned().unwrap_or_default();
+        genres.sort_by_key(|genre| genre.to_lowercase());
         SManga {
             url: format!("/manga/{}/", self.slug),
             title: Some(self.title.clone()),
@@ -143,6 +135,8 @@ impl MangaItem {
                 .alt_titles
                 .iter()
                 .flat_map(|v| v.split(['|', ',']))
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
                 .map(str::to_owned)
                 .collect(),
             original_language: ext_common::metadata::comic_type_language(&self.kind)
@@ -172,8 +166,8 @@ impl MangaItem {
                     })
             })
             .collect(),
-            description: Some(build_description(self, &term_map)),
-            genre,
+            description: Some(build_description(self, is_manhwa)),
+            genres: genres.iter().map(|g| title_case(g)).collect(),
             status,
             ..SManga::default()
         }
@@ -226,12 +220,6 @@ fn cleaned(names: &[String]) -> Option<Vec<String>> {
         .filter(|name| !name.is_empty() && !name.eq_ignore_ascii_case("N/A"))
         .collect();
     (!kept.is_empty()).then_some(kept)
-}
-
-pub(crate) fn or_unknown(names: Option<&Vec<String>>) -> String {
-    names
-        .and_then(|names| cleaned(names))
-        .map_or_else(|| UNKNOWN.to_owned(), |names| names.join(", "))
 }
 
 pub(crate) fn or_null(names: Option<&Vec<String>>) -> Option<String> {

@@ -194,7 +194,6 @@ impl Manga {
     fn to_smanga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
         description.description(self.description.as_deref());
-        description.alt_titles(&self.alt_title_list(), "Títulos alternativos");
         let genres: Vec<&str> = self
             .kind
             .as_deref()
@@ -208,7 +207,6 @@ impl Manga {
                     .filter(|name| !name.is_empty()),
             )
             .collect();
-        let genre = (!genres.is_empty()).then(|| genres.join(", "));
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -221,7 +219,7 @@ impl Manga {
                 .map(str::to_owned),
             alt_titles: self.alt_title_list(),
             description: description.build(),
-            genre,
+            genres: genres.into_iter().map(str::to_owned).collect(),
             status: parse_status(self.status.as_deref()),
             ..SManga::default()
         }
@@ -846,15 +844,15 @@ mod tests {
             chapters: None,
         };
         let smanga = manga.to_smanga();
-        assert_eq!(smanga.genre.as_deref(), Some("Manhwa, Action, Drama"));
+        assert_eq!(
+            smanga.genres,
+            vec!["Manhwa".to_owned(), "Action".to_owned(), "Drama".to_owned()]
+        );
         assert_eq!(
             smanga.thumbnail_url.as_deref(),
             Some("https://roxinha.online/uploads/a.jpg")
         );
-        assert_eq!(
-            smanga.description.as_deref(),
-            Some("Hello \\*world\\*\n\n**Títulos alternativos:**\n- Original Title\n- Alt One")
-        );
+        assert_eq!(smanga.description.as_deref(), Some("Hello \\*world\\*"));
     }
 
     #[test]

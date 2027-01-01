@@ -248,14 +248,23 @@ impl LxMangaOrg {
             .data
             .chapters
             .iter()
-            .map(|chapter| SChapter {
-                number: pattern
+            .map(|chapter| {
+                let parsed_num = pattern
                     .captures(&chapter.title)
-                    .and_then(|c| c.get(1)?.as_str().parse::<f64>().ok())
-                    .map(ext_common::metadata::chapter_number_string),
-                name: chapter.title.clone(),
-                url: strip_domain(&chapter.link),
-                ..SChapter::default()
+                    .and_then(|c| c.get(1)?.as_str().parse::<f64>().ok());
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "SChapter.chapter_number is f32"
+                )]
+                let chapter_number = parsed_num.map_or(-1.0, |v| v as f32);
+                SChapter {
+                    chapter_number,
+                    number: parsed_num.map(ext_common::metadata::chapter_number_string),
+                    name: chapter.title.clone(),
+                    url: strip_domain(&chapter.link),
+                    ..SChapter::default()
+                }
             })
             .collect())
     }
@@ -554,6 +563,28 @@ fn alternative_titles(doc: &Html, title: &str) -> Result<Vec<String>, SourceErro
     Ok(alt_titles)
 }
 
+fn parse_description(doc: &Html) -> Result<Option<String>, SourceError> {
+    let p_sel = parse_selector("p")?;
+    let paragraphs: Vec<String> = doc
+        .select(&parse_selector("h2.fs-4")?)
+        .find(|h| jsoup_text(*h).contains("Nội Dung Chính"))
+        .and_then(|h| h.parent().and_then(scraper::ElementRef::wrap))
+        .map_or_else(Vec::new, |parent| {
+            parent
+                .select(&p_sel)
+                .map(jsoup_text)
+                .filter(|t| !t.is_empty())
+                .collect()
+        });
+    if paragraphs.is_empty() {
+        Ok(None)
+    } else {
+        let mut builder = ext_common::markdown::MarkdownDescription::default();
+        builder.description_text(&paragraphs.join("\n\n"));
+        Ok(builder.build())
+    }
+}
+
 fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     let mut metadata: Vec<String> = Vec::new();
     for label in DETAIL_LABELS {
@@ -586,7 +617,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         .collect::<Vec<_>>()
         .join(", ");
     let alt_titles = alternative_titles(doc, &title)?;
-    let genre = metadata.join(", ");
     let thumbnail_url = doc
         .select(&parse_selector("img.img-thumbnail[alt]")?)
         .next()
@@ -638,7 +668,8 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         })
         .collect(),
         author: (!author.is_empty()).then_some(author),
-        genre: (!genre.is_empty()).then_some(genre),
+        genre: None,
+        description: parse_description(doc)?,
         thumbnail_url,
         status,
         ..SManga::default()
@@ -721,18 +752,14 @@ impl Source for LxMangaOrg {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        fetch_details: bool,
+        _fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (mut updated, request) = {
             let (doc, base) = self
                 .get_doc(format!("{}{}", self.base_url(), manga.url))
                 .await?;
-            let updated = if fetch_details {
-                parse_details(&doc, &base, &manga)?
-            } else {
-                manga.clone()
-            };
+            let updated = parse_details(&doc, &base, &manga)?;
             let request = if fetch_chapters {
                 chapter_request(&doc, &self.base_url(), &manga.url)?
             } else {

@@ -371,9 +371,6 @@ fn chapter_url(chapter: &SChapter) -> Result<String, SourceError> {
 fn chapter_to_schapter(chapter: &ChapterDto, manga_slug: &str) -> SChapter {
     let chapter_number = chapter.number.to_string().replace(".0", "");
     let mut name = String::new();
-    if chapter.is_premium {
-        name.push_str("🔒 ");
-    }
     name.push_str("Chapitre ");
     name.push_str(&chapter_number);
     if let Some(title) = chapter.title.as_deref() {
@@ -406,17 +403,7 @@ fn chapter_to_schapter(chapter: &ChapterDto, manga_slug: &str) -> SChapter {
 }
 
 fn details_to_smanga(manga: &MangaDto) -> SManga {
-    let description = [
-        manga.description.clone(),
-        manga
-            .alternative_names
-            .as_ref()
-            .map(|names| format!("Noms alternatifs : {names}")),
-    ]
-    .into_iter()
-    .flatten()
-    .collect::<Vec<_>>()
-    .join("\n\n");
+    let description = manga.description.clone().unwrap_or_default();
     SManga {
         url: manga.slug.clone(),
         title: Some(manga.title.clone()),
@@ -427,7 +414,6 @@ fn details_to_smanga(manga: &MangaDto) -> SManga {
         status: status_code(manga.status.as_deref()),
         genres: manga.categories.clone(),
         alt_titles: manga.alternative_names.iter().cloned().collect(),
-        genre: Some(manga.categories.join(", ")),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: memo([("id", manga.id.as_str())]),

@@ -45,18 +45,15 @@ pub(crate) fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SMan
             .split(',')
             .map(str::to_owned),
     );
-    let genre = genre_parts
+    let genres: Vec<String> = genre_parts
         .into_iter()
         .filter(|part| !part.trim().is_empty())
-        .collect::<Vec<_>>()
-        .join(", ");
+        .collect();
     let rating = project
         .rating
         .filter(|_| project.reviews_count.unwrap_or(0) > 0);
     let description = Builder::new()
-        .rating(rating, 5, project.reviews_count)
         .description(project.description.as_deref())
-        .field("Publisher", publisher)
         .build();
     SManga {
         url: format!("/{}/{}", project.category, project.slug),
@@ -78,7 +75,7 @@ pub(crate) fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SMan
             .collect(),
         author: creator,
         description,
-        genre: Some(genre),
+        genres,
         status: status_code(project.status.as_deref()),
         thumbnail_url: storage_url(project.cover.as_deref(), base_url),
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -102,9 +99,6 @@ pub(crate) fn single_chapter(project: &ProjectDetails) -> SChapter {
 
 pub(crate) fn chapter_to_schapter(chapter: &Chapter) -> SChapter {
     let mut name = String::new();
-    if chapter.coins > 0 {
-        name.push_str("🔒 ");
-    }
     name.push_str("Chapter ");
     name.push_str(&chapter_number_text(chapter.number));
     if let Some(title) = chapter.title.as_deref()
@@ -199,7 +193,7 @@ mod tests {
         .expect("chapter");
         let chapter = chapter_to_schapter(&chapter);
         assert_eq!(chapter.url, "/reader/c/366");
-        assert_eq!(chapter.name, "🔒 Chapter 21: À l'autre bout du fil...");
+        assert_eq!(chapter.name, "Chapter 21: À l'autre bout du fil...");
         assert_eq!(chapter.chapter_number, 21.0);
         let plain: Chapter = serde_json::from_str(r#"{"id":1409,"number":0.5}"#).expect("chapter");
         let plain = chapter_to_schapter(&plain);
@@ -214,7 +208,14 @@ mod tests {
         .expect("project");
         let manga = details_to_manga(&project, "https://plumics.com");
         assert_eq!(manga.url, "/manga/s_1");
-        assert_eq!(manga.genre.as_deref(), Some("Manga, Romance, Comedy"));
+        assert_eq!(
+            manga.genres,
+            vec![
+                "Manga".to_owned(),
+                "Romance".to_owned(),
+                "Comedy".to_owned()
+            ]
+        );
         assert_eq!(manga.status, 0);
         assert!(manga.description.is_none());
     }

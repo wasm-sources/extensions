@@ -68,7 +68,10 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
     let author = joined(info, "li.author p.col-xs-8 a")?;
-    let genre = joined(info, "li.kind p.col-xs-8 a")?;
+    let genres = info
+        .select(&parse_selector("li.kind p.col-xs-8 a")?)
+        .map(jsoup_text)
+        .collect();
     let status = status(info)?;
     let thumbnail_selector = parse_selector("div.col-image img")?;
     let thumbnail_url = info
@@ -89,7 +92,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         artist: None,
         author,
         description: description(info, base)?,
-        genre,
+        genres,
         status,
         thumbnail_url,
         alt_titles,
@@ -170,20 +173,8 @@ fn status(info: ElementRef<'_>) -> Result<i32, SourceError> {
 
 fn description(info: ElementRef<'_>, base: &Url) -> Result<Option<String>, SourceError> {
     let paragraph_selector = parse_selector("div.detail-content p")?;
-    let title_selector = parse_selector("h1.title-detail")?;
-    let other_selector = parse_selector("h2.other-name")?;
-    let title = info
-        .select(&title_selector)
-        .next()
-        .map_or_default(jsoup_text);
-    let names = info
-        .select(&other_selector)
-        .next()
-        .map_or_default(|other| split_alt_titles(&jsoup_text(other)));
     let mut description = Description::default();
     description.description_html(info.select(&paragraph_selector).next(), base, true);
-    let titles: Vec<String> = names.into_iter().filter(|name| *name != title).collect();
-    description.alt_titles(&titles, "Alternative Names");
     Ok(description.build())
 }
 

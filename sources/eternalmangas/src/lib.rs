@@ -406,7 +406,7 @@ fn element_with_strong_own_text<'a>(
     }))
 }
 
-fn genre_list(doc: &Html) -> Result<Option<String>, SourceError> {
+fn genre_list(doc: &Html) -> Result<Vec<String>, SourceError> {
     let badge = selector(".badge")?;
     let tags = selector("#tab-sinopsis .em-badge")?;
     let mut genres = Vec::new();
@@ -419,11 +419,7 @@ fn genre_list(doc: &Html) -> Result<Option<String>, SourceError> {
         }
     }
     genres.extend(doc.select(&tags).map(jsoup_text));
-    if genres.is_empty() {
-        Ok(None)
-    } else {
-        Ok(Some(genres.join(", ")))
-    }
+    Ok(genres)
 }
 
 fn parse_status(doc: &Html) -> Result<i32, SourceError> {
@@ -456,18 +452,11 @@ fn alternative_title(doc: &Html) -> Result<Option<String>, SourceError> {
 
 fn parse_description(doc: &Html) -> Result<Option<String>, SourceError> {
     let resume_selector = selector("#resume-content")?;
-    let mut description = doc
+    Ok(doc
         .select(&resume_selector)
         .next()
-        .map_or_default(jsoup_text);
-    if let Some(alt_title) = alternative_title(doc)? {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Título alternativo: ");
-        description.push_str(&alt_title);
-    }
-    Ok((!description.is_empty()).then_some(description))
+        .map(jsoup_text)
+        .filter(|s| !s.is_empty()))
 }
 
 #[derive(Deserialize)]
@@ -501,7 +490,6 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let teams = selector("#tab-sinopsis a[href*='/teams/']")?;
     let payload_selector = selector("script#em-v2-payload")?;
     let groups: Vec<String> = doc.select(&teams).map(jsoup_text).collect();
-    let scanlator = (!groups.is_empty()).then(|| groups.join(", "));
     let raw = doc
         .select(&payload_selector)
         .next()
@@ -517,7 +505,8 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             url: strip_domain(&chapter.url.url),
             name: chapter.title,
             date_upload: parse_timestamp(chapter.published_at.as_deref()),
-            scanlator: scanlator.clone(),
+            scanlators: groups.clone(),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         })
         .collect())
@@ -540,7 +529,7 @@ fn parse_details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> {
             .select(&cover_selector)
             .next()
             .map(|img| abs_url(&base, img, "src")),
-        genre: genre_list(doc)?,
+        genres: genre_list(doc)?,
         status: parse_status(doc)?,
         alt_titles: alternative_title(doc)?.into_iter().collect(),
         description: parse_description(doc)?,

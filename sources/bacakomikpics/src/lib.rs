@@ -426,7 +426,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .filter(|s| !s.is_empty())
         .map(str::to_owned)
         .collect();
-    manga.genre = (!genres.is_empty()).then_some(genres);
     manga.author = synopsis.and_then(|synopsis| field(synopsis, "Author"));
     manga.status = match synopsis
         .and_then(|synopsis| field(synopsis, "Status"))
@@ -444,7 +443,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .and_then(|synopsis| field(synopsis, "Alternatif"))
         .into_iter()
         .collect();
-    description.alt_titles(&alternatives);
     manga.alt_titles = alternatives;
     manga.description = description.build();
     Ok(())

@@ -2,8 +2,6 @@ use ext_common::api::{SManga, UpdateStrategy};
 use scraper::Html;
 use serde::Deserialize;
 
-use crate::markdown::MarkdownBuilder;
-
 pub(crate) const LIST_FIELDS: &str = "id,title,categories,yoast_head_json.og_image";
 pub(crate) const DETAILS_FIELDS: &str =
     "id,title,date_gmt,yoast_head_json.og_image,_links.wp:term,_embedded";
@@ -66,19 +64,19 @@ impl PostDetailsDto {
             .into_iter()
             .partition(|term| TYPES.iter().any(|(_, id)| *id == term.id));
         let author = join_names(&creators);
-        let genre = join_names(&types);
-        let mut builder = MarkdownBuilder::new();
-        builder.field(
-            "Language",
-            &languages.iter().map(|term| term.name()).collect::<Vec<_>>(),
-        );
+        let genres: Vec<String> = types
+            .iter()
+            .map(|term| term.name())
+            .filter(|name| !name.is_empty())
+            .collect();
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.text()),
             artist: None,
             author,
-            description: builder.build(),
-            genre,
+            description: None,
+            genres,
+            genre: None,
             status: 2,
             thumbnail_url: self.yoast_head.as_ref().and_then(YoastHeadDto::cover),
             extra_info: if languages.is_empty() {

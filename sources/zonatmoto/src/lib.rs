@@ -19,18 +19,13 @@ use serde::de::DeserializeOwned;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::dto::{
-    ChapterDetails, ChapterItem, ChapterListResponse, ListingResponse, SingleChapterResponse,
-    SingleMangaResponse, TopViewsResponse,
-};
+use crate::dto::{ChapterItem, Data, List, Manga, Reader};
 use crate::settings::Settings;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const SOURCE_ID: i64 = 1_900_395_790_630_760_038;
 const CDN_URL: &str = "https://cdn.zonatmo.to";
-const CHAPTERS_PER_PAGE: &str = "50";
-
 const OKHTTP_QUERY_SET: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
     .remove(b'.')
@@ -88,16 +83,26 @@ impl ZonatmoTo {
     }
 
     async fn get<T: DeserializeOwned>(&self, url: &str) -> Result<T, SourceError> {
-        let body = self.net.send(Request::get(url)).await?.success()?.text();
+        let body = self
+            .net
+            .send(Request::get(url).header("X-Requested-With", "XMLHttpRequest"))
+            .await?
+            .success()?
+            .text();
         serde_json::from_str(&body).map_err(|error| SourceError::Other(error.to_string()))
     }
 
-    fn to_smangas(&self, items: &[dto::Manga]) -> Vec<SManga> {
+    async fn listing(&self, url: &str) -> Result<MangasPage, SourceError> {
+        let Data { data }: Data<List<Manga>> = self.get(url).await?;
         let uploads = self.uploads_url();
-        items
-            .iter()
-            .filter_map(|manga| manga.to_smanga(filters::GENRES, &uploads))
-            .collect()
+        Ok(MangasPage {
+            mangas: data
+                .items
+                .into_iter()
+                .map(|m| m.into_smanga(&uploads))
+                .collect(),
+            has_next_page: data.pagination.has_next,
+        })
     }
 
     async fn search_page(
@@ -106,99 +111,33 @@ impl ZonatmoTo {
         query: &str,
         changes: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let mut params: Vec<(&str, String)> = vec![("page", page.to_string())];
-        for value in filters::checked(changes, filters::GENRE_POSITION, filters::GENRES) {
-            params.push(("genres[]", value.to_owned()));
-        }
-        for value in filters::checked(changes, filters::TYPE_POSITION, filters::TYPES) {
-            params.push(("type[]", value.to_owned()));
-        }
-        for value in filters::checked(changes, filters::STATUS_POSITION, filters::STATUSES) {
-            params.push(("status[]", value.to_owned()));
-        }
-        let trimmed = query.trim();
-        if trimmed.is_empty() {
-            params.push(("orderBy", "post_modified".to_owned()));
-        } else {
-            params.push(("search", trimmed.to_owned()));
-        }
+        let params = filters::params(page, query, changes);
         let url = format!("{}/listing/manga?{}", self.api_url(), Self::query(&params));
-        let response: ListingResponse = self.get(&url).await?;
-        let data = response.data;
-        let mangas = data
-            .as_ref()
-            .map_or_else(Vec::new, |data| self.to_smangas(&data.items));
-        let has_next_page = data
-            .as_ref()
-            .and_then(|data| data.pagination.as_ref())
-            .is_some_and(dto::Pagination::has_next);
-        Ok(MangasPage {
-            mangas,
-            has_next_page,
-        })
+        self.listing(&url).await
     }
 
     async fn details(&self, manga_url: &str) -> Result<SManga, SourceError> {
-        let response: SingleMangaResponse = self.get(manga_url).await?;
-        let found = response
-            .data
-            .ok_or_else(|| SourceError::Other("Unable to parse manga details".to_owned()))?;
-        self.to_smangas(std::slice::from_ref(&found))
-            .into_iter()
-            .next()
-            .ok_or_else(|| SourceError::Other("Unable to parse manga details".to_owned()))
+        let Data { data }: Data<Manga> = self.get(manga_url).await?;
+        Ok(data.into_smanga(&self.uploads_url()))
     }
 
-    async fn chapters(
-        &self,
-        manga_url: &str,
-        manga_slug: &str,
-    ) -> Result<Vec<SChapter>, SourceError> {
-        let first: ChapterListResponse = self
-            .get(&format!(
-                "{manga_url}/chapters?{}",
-                Self::query(&[
-                    ("page", "1".to_owned()),
-                    ("postsPerPage", CHAPTERS_PER_PAGE.to_owned()),
-                    ("order", "asc".to_owned()),
-                ])
-            ))
+    async fn chapter_page(&self, url: &str, page: i32) -> Result<List<ChapterItem>, SourceError> {
+        let response: Data<List<ChapterItem>> = self
+            .get(&format!("{url}/chapters?page={page}&order=desc"))
             .await?;
-        let total_pages = first
-            .data
-            .as_ref()
-            .and_then(|data| data.pagination.as_ref())
-            .map_or(1, dto::Pagination::total_pages);
-        let mut items: Vec<ChapterItem> = first
-            .data
-            .as_ref()
-            .map_or_else(Vec::new, |data| data.items.clone());
-        for page in 2..=total_pages {
-            let response: ChapterListResponse = self
-                .get(&format!(
-                    "{manga_url}/chapters?{}",
-                    Self::query(&[
-                        ("postsPerPage", CHAPTERS_PER_PAGE.to_owned()),
-                        ("order", "asc".to_owned()),
-                        ("page", page.to_string()),
-                    ])
-                ))
-                .await?;
-            if let Some(data) = response.data {
-                items.extend(data.items);
-            }
+        Ok(response.data)
+    }
+
+    async fn chapters(&self, url: &str, slug: &str) -> Result<Vec<SChapter>, SourceError> {
+        let first = self.chapter_page(url, 1).await?;
+        let mut items = first.items;
+        for page in 2..=first.pagination.total_pages {
+            items.extend(self.chapter_page(url, page).await?.items);
         }
-        let mut seen: Vec<i64> = Vec::new();
-        let mut chapters: Vec<SChapter> = Vec::new();
-        for item in &items {
-            if seen.contains(&item.id) {
-                continue;
-            }
-            seen.push(item.id);
-            chapters.push(item.to_schapter(manga_slug));
-        }
-        chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
-        Ok(chapters)
+        Ok(items
+            .into_iter()
+            .map(|item| item.into_schapter(slug))
+            .collect())
     }
 
     fn cdn_image_url(jit: &str, image: &str) -> String {
@@ -229,24 +168,12 @@ impl Source for ZonatmoTo {
         Ok(self.settings.preferences())
     }
 
-    async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        let url = format!(
-            "{}/tops/views/month?{}",
-            self.api_url(),
-            Self::query(&[
-                ("postType", "any".to_owned()),
-                ("postsPerPage", "50".to_owned()),
-            ])
-        );
-        let response: TopViewsResponse = self.get(&url).await?;
-        let mangas = response
-            .data
-            .as_ref()
-            .map_or_else(Vec::new, |data| self.to_smangas(&data.items));
-        Ok(MangasPage {
-            mangas,
-            has_next_page: false,
-        })
+    async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.listing(&format!(
+            "{}/tops/views/month?page={page}&postsPerPage=50",
+            self.api_url()
+        ))
+        .await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -317,23 +244,16 @@ impl Source for ZonatmoTo {
         let manga_url = manga.map(|manga| format!("{base}/manga/{}", manga.url));
         let chapter_urls = chapters
             .iter()
-            .map(|chapter| Some(chapter_url(&base, &chapter.url)))
+            .map(|chapter| Some(format!("{base}/manga/{}", chapter.url)))
             .collect();
         Ok((manga_url, chapter_urls))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (manga_slug, chapter_slug) = chapter_slugs(&self.base_url(), &chapter.url)?;
-        let response: SingleChapterResponse = self
-            .get(&format!(
-                "{}/single/manga/{manga_slug}/{chapter_slug}",
-                self.api_url()
-            ))
+        let response: Data<Reader> = self
+            .get(&format!("{}/single/manga/{}", self.api_url(), chapter.url))
             .await?;
-        let details: ChapterDetails = response
-            .data
-            .and_then(|data| data.chapter)
-            .ok_or_else(|| SourceError::Other("Unable to parse chapter pages".to_owned()))?;
+        let details = response.data.chapter;
         Ok(details
             .images_sorted()
             .iter()
@@ -382,57 +302,9 @@ impl Source for ZonatmoTo {
     }
 }
 
-fn chapter_slugs(base: &str, url: &str) -> Result<(String, String), SourceError> {
-    let invalid = || SourceError::Other("Unable to parse chapter pages".to_owned());
-    let resolved = Url::parse(base)
-        .map_err(|_error| invalid())?
-        .join(url)
-        .map_err(|_error| invalid())?;
-    let segments: Vec<&str> = resolved
-        .path_segments()
-        .map_or_else(Vec::new, Iterator::collect);
-    let pairs: Vec<&str> = segments
-        .into_iter()
-        .filter(|segment| !segment.is_empty())
-        .collect();
-    match pairs.split_at_checked(pairs.len().saturating_sub(2)) {
-        Some((_, [manga, chapter])) => Ok(((*manga).to_owned(), (*chapter).to_owned())),
-        _ => Err(invalid()),
-    }
-}
-
-fn chapter_url(base: &str, url: &str) -> String {
-    let mut parts = url.splitn(2, '/');
-    let (Some(manga), Some(chapter)) = (parts.next(), parts.next()) else {
-        return base.to_owned();
-    };
-    format!("{base}/manga/{manga}/{chapter}")
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn chapter_urls_need_both_segments() {
-        assert_eq!(
-            chapter_url("https://zonatmo.to", "circles/epilogo#510493"),
-            "https://zonatmo.to/manga/circles/epilogo#510493"
-        );
-        assert_eq!(
-            chapter_url("https://zonatmo.to", "circles"),
-            "https://zonatmo.to"
-        );
-    }
-
-    #[test]
-    fn chapter_slugs_drop_the_fragment_and_the_host() {
-        assert_eq!(
-            chapter_slugs("https://zonatmo.to", "circles/epilogo#510493").unwrap(),
-            ("circles".to_owned(), "epilogo".to_owned())
-        );
-        assert!(chapter_slugs("https://zonatmo.to", "").is_err());
-    }
 
     #[test]
     fn cdn_urls_keep_the_jit_path() {

@@ -221,7 +221,7 @@
 	#comment .lvl:after {position:absolute; content:""; top:45%; right:-9px; width:2px; height:2px; background:#888;}
 	#comment .report_cm_btn {cursor:pointer;}
 	#comment > .report_cm_form {display:none;}
-	#comment .report_cm_form {background:#f9f9f9; padding:15px; border-radius:5px; margin-top:10px;}
+	#comment .report_cm_form {background:#f9f9f9; padding:15px; border-radius:5px; margin-bottom:10px;}
 	#comment .submit_report_cm_bt {margin-right:15px;}
 	#comment .blur_img {padding:20px 0 10px;}
 	#comment .progress.processing {background:#e28327; width:100%;}
@@ -252,6 +252,8 @@
 			<div class="uk-form-row">
 				<textarea class="rp_desc full-width" placeholder="Reason (spamming, spoiling without using spoiler tag,...)"></textarea>
 			</div>
+			<div class="uk-form-row captcha_cm_report">
+							</div>
 			<div class="uk-form-row"><button type="button" class="submit_report_cm_bt uk-button uk-button-primary">Report</button><button type="button" class="cancel_report_cm_bt uk-button">Cancel</button></div>
 		</div>
 	</div>
@@ -346,7 +348,7 @@
 	});
 </script>
 <script src='https://js.hcaptcha.com/1/api.js?onload=CaptchaCallback&render=explicit' async defer></script>
-<script src="https://mangakatana.com/static/js/comments.min.js?ver=1.9.7"></script>				</div>
+<script src="https://mangakatana.com/static/js/comments.min.js?ver=2.0.0"></script>				</div>
 			</div>
 			<div id="col_right" class="uk-width-large-3-10">
 					<div id="hot_book">

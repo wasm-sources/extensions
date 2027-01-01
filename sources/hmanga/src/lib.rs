@@ -2,7 +2,6 @@
 mod wasm;
 
 mod dto;
-mod markdown;
 mod parse;
 
 use std::sync::Arc;

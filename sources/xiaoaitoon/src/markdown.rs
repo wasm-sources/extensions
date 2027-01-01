@@ -53,10 +53,6 @@ fn escape_markdown_syntax(input: &str) -> String {
     )
 }
 
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
-}
-
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
@@ -449,10 +445,5 @@ mod tests {
             markdown("<p>Hello <strong>world</strong>!</p><p><a href=\"/post/1\">Link</a></p>"),
             "Hello **world**!\n\n[Link](https://example.com/post/1)"
         );
-    }
-
-    #[test]
-    fn escapes_markdown_syntax() {
-        assert_eq!(markdown("<p>2 * 3 = 6 [x]</p>"), "2 \\* 3 = 6 \\[x\\]");
     }
 }

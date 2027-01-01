@@ -211,7 +211,6 @@ impl SeriesDetailsDto {
             .map(|kind| capitalize(kind))
             .chain(self.genres.iter().map(|genre| genre.name.clone()))
             .collect::<Vec<_>>();
-        let genre = genres.join(", ");
         let mut manga = SManga {
             url: format!("/series/{}", self.slug),
             title: Some(self.title.clone()),
@@ -262,7 +261,6 @@ impl SeriesDetailsDto {
             .into_iter()
             .filter_map(|(key, id)| id.map(|id| (key, id.to_string())))
             .collect(),
-            genre: Some(genre).filter(|value| !value.is_empty()),
             status: match self.status.as_deref() {
                 Some("releasing") => 1,
                 Some("completed") => 2,
@@ -282,162 +280,6 @@ fn capitalize(value: &str) -> String {
     match chars.next() {
         Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
         None => String::new(),
-    }
-}
-
-fn markdown_stars(rating: f64, max: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the star count is clamped to 0..=10"
-    )]
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as i32;
-    format!(
-        "{}{}{}",
-        "★".repeat(usize::try_from(halves / 2).unwrap_or_default()),
-        "✬".repeat(usize::try_from(halves % 2).unwrap_or_default()),
-        "☆".repeat(usize::try_from(5 - (halves + 1) / 2).unwrap_or_default())
-    )
-}
-
-fn markdown_number(rating: f64) -> String {
-    let mut text = format!("{rating:.2}");
-    if text.contains('.') {
-        while text.ends_with('0') {
-            text.pop();
-        }
-        if text.ends_with('.') {
-            text.pop();
-        }
-    }
-    text
-}
-
-fn escape_inline(text: &str) -> String {
-    let mut escaped = String::with_capacity(text.len());
-    for character in text.chars() {
-        if matches!(character, '\\' | '*' | '_' | '[' | ']' | '<') {
-            escaped.push('\\');
-        }
-        escaped.push(character);
-    }
-    escaped
-}
-
-fn escape_line_start(line: &str) -> String {
-    let escaped = escape_inline(line);
-    let Some(first) = escaped.chars().next() else {
-        return escaped;
-    };
-    let after_first = escaped.chars().nth(1);
-    let starts_list_item =
-        (first == '-' || first == '+') && after_first.is_none_or(char::is_whitespace);
-    let hashes = escaped
-        .chars()
-        .take_while(|character| *character == '#')
-        .count();
-    let starts_heading =
-        (1..=6).contains(&hashes) && escaped.chars().nth(hashes).is_none_or(char::is_whitespace);
-    let only_delimiters = escaped
-        .chars()
-        .all(|character| "-=:|~ \t".contains(character));
-    if first == '>'
-        || starts_list_item
-        || starts_heading
-        || escaped.starts_with("~~~")
-        || only_delimiters
-    {
-        return format!("\\{escaped}");
-    }
-    let digits = escaped.chars().take_while(char::is_ascii_digit).count();
-    if (1..=9).contains(&digits)
-        && matches!(escaped.chars().nth(digits), Some('.' | ')'))
-        && escaped
-            .chars()
-            .nth(digits + 1)
-            .is_none_or(char::is_whitespace)
-    {
-        return format!("{}\\{}", &escaped[..digits], &escaped[digits..]);
-    }
-    escaped
-}
-
-fn escape_markdown(text: &str) -> String {
-    text.lines()
-        .map(|line| escape_line_start(line.trim_start_matches([' ', '\t'])))
-        .collect::<Vec<_>>()
-        .join("\n")
-}
-
-fn markdown_list(label: &str, items: Vec<String>) -> Option<String> {
-    if items.is_empty() {
-        return None;
-    }
-    Some(format!(
-        "**{}:**\n{}",
-        escape_markdown(label),
-        items
-            .into_iter()
-            .map(|item| format!("- {item}"))
-            .collect::<Vec<_>>()
-            .join("\n")
-    ))
-}
-
-#[derive(Default)]
-struct MarkdownBuilder {
-    sections: Vec<String>,
-    last_is_inline: bool,
-    last_is_rating: bool,
-}
-
-impl MarkdownBuilder {
-    fn add(&mut self, section: Option<String>) {
-        if section
-            .as_deref()
-            .is_none_or(|section| section.trim().is_empty())
-        {
-            return;
-        }
-        if let Some(section) = section {
-            self.sections.push(section);
-        }
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text.filter(|text| !text.trim().is_empty()) else {
-            return;
-        };
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" \u{b7} ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    fn build(self) -> Option<String> {
-        let kept = self
-            .sections
-            .into_iter()
-            .filter(|section| !section.trim().is_empty())
-            .collect::<Vec<_>>();
-        if kept.is_empty() {
-            None
-        } else {
-            Some(kept.join("\n\n"))
-        }
     }
 }
 
@@ -465,57 +307,12 @@ fn series_links(details: &SeriesDetailsDto) -> [(&'static str, Option<String>); 
     ]
 }
 fn description(details: &SeriesDetailsDto) -> Option<String> {
-    let mut builder = MarkdownBuilder::default();
-    let rating = details
-        .rating
-        .filter(|rating| rating.is_finite())
-        .map(|rating| {
-            let votes = details
-                .rating_count
-                .map_or_else(String::new, |count| format!(" ({count})"));
-            format!(
-                "{} {}{votes}",
-                markdown_stars(rating, 10.0),
-                markdown_number(rating)
-            )
-        });
-    builder.add(rating);
-    builder.last_is_rating = details.rating.is_some_and(f64::is_finite);
-    builder.add_inline(details.year.map(|year| escape_markdown(&year.to_string())));
-    builder.add(
-        details
-            .description
-            .as_ref()
-            .map(|text| text.trim().to_owned()),
-    );
-    let mut titles: Vec<String> = details
-        .alt_titles
-        .iter()
-        .map(|title| title.trim().to_owned())
-        .filter(|title| !title.is_empty())
-        .collect();
-    let mut unique: Vec<String> = Vec::new();
-    for title in titles.drain(..) {
-        if !unique.contains(&title) {
-            unique.push(title);
-        }
-    }
-    builder.add(markdown_list(
-        "Alternative Names",
-        unique
-            .into_iter()
-            .map(|title| escape_markdown(&title))
-            .collect(),
-    ));
-    let links = series_links(details);
-    builder.add(markdown_list(
-        "Links",
-        links
-            .into_iter()
-            .filter_map(|(text, url)| url.map(|url| format!("[{}]({url})", escape_markdown(text))))
-            .collect(),
-    ));
-    builder.build()
+    details
+        .description
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
 }
 
 fn chapter_number(value: f64) -> f32 {
@@ -586,7 +383,6 @@ impl ChapterDto {
                 scanlators: vec![scan.name.clone()],
                 chapter_number: chapter.chapter_number,
                 date_upload: chapter.date_upload,
-                scanlator: Some(scan.name.clone()),
                 ..SChapter::default()
             })
             .collect()
@@ -1067,15 +863,5 @@ mod tests {
         assert_eq!(regex.replace_all("Chapter 1 Prologue", ""), "Prologue");
         assert_eq!(regex.replace_all("1: Prologue", ""), "Prologue");
         assert_eq!(regex.replace_all("Prologue", ""), "Prologue");
-    }
-
-    #[test]
-    fn ratings_render_stars_and_trimmed_numbers() {
-        assert_eq!(markdown_stars(8.1, 10.0), "★★★★☆");
-        assert_eq!(markdown_stars(10.0, 10.0), "★★★★★");
-        assert_eq!(markdown_stars(0.0, 10.0), "☆☆☆☆☆");
-        assert_eq!(markdown_number(8.1), "8.1");
-        assert_eq!(markdown_number(8.0), "8");
-        assert_eq!(markdown_number(8.55), "8.55");
     }
 }

@@ -108,6 +108,7 @@ struct MangaDetailsDto {
     description: Option<String>,
     #[serde(rename = "type")]
     kind: Option<String>,
+    genre: Option<String>,
     author: Option<String>,
     artist: Option<String>,
     year: Option<i32>,
@@ -134,7 +135,15 @@ impl MangaDetailsDto {
                 .artist
                 .clone()
                 .filter(|artist| !artist.trim().is_empty()),
-            genre,
+            genres: {
+                let mut genres: Vec<_> = genre.into_iter().collect();
+                for value in self.genre.iter().flat_map(|s| s.split(',')).map(str::trim) {
+                    if !value.is_empty() && !genres.iter().any(|g| g == value) {
+                        genres.push(value.to_owned());
+                    }
+                }
+                genres
+            },
             status: match self.status.as_deref() {
                 Some("مستمر") => 1,
                 Some("مكتمل") => 2,
@@ -151,7 +160,6 @@ impl MangaDetailsDto {
             description: markdown_description(
                 self.year.map(|year| year.to_string()),
                 self.description.as_deref(),
-                self.title_en.as_deref(),
             ),
             ..SManga::default()
         }
@@ -206,14 +214,14 @@ impl ChapterDto {
             )]
             chapter_number: self.episode_number as f32,
             date_upload: parse_instant(self.publish_date.as_deref()),
-            scanlator: Some(
+            scanlators: vec![
                 match self.badge_type.as_deref() {
                     Some("translated") => "مترجم",
                     Some("arabic") => "عربي",
                     _ => "إنجليزي",
                 }
                 .to_owned(),
-            ),
+            ],
             memo,
             ..Default::default()
         }
@@ -257,11 +265,7 @@ fn escape_markdown(input: &str) -> String {
     out
 }
 
-fn markdown_description(
-    year: Option<String>,
-    description: Option<&str>,
-    title_en: Option<&str>,
-) -> Option<String> {
+fn markdown_description(year: Option<String>, description: Option<&str>) -> Option<String> {
     let mut sections: Vec<String> = Vec::new();
     if let Some(year) = year.filter(|year| !year.trim().is_empty()) {
         sections.push(year.trim().to_owned());
@@ -271,12 +275,6 @@ fn markdown_description(
         .filter(|description| !description.is_empty())
     {
         sections.push(escape_markdown(description));
-    }
-    if let Some(title) = title_en.map(str::trim).filter(|title| !title.is_empty()) {
-        sections.push(format!(
-            "**Alternative Names:**\n- {}",
-            escape_markdown(title)
-        ));
     }
     if sections.is_empty() {
         None
@@ -650,16 +648,12 @@ mod tests {
     #[test]
     fn descriptions_join_the_sections_with_blank_lines() {
         assert_eq!(
-            markdown_description(
-                Some("2018".to_owned()),
-                Some(" story "),
-                Some("Martial Peak")
-            ),
-            Some("2018\n\nstory\n\n**Alternative Names:**\n- Martial Peak".to_owned())
+            markdown_description(Some("2018".to_owned()), Some(" story "),),
+            Some("2018\n\nstory".to_owned())
         );
-        assert_eq!(markdown_description(None, None, None), None);
+        assert_eq!(markdown_description(None, None), None);
         assert_eq!(
-            markdown_description(None, Some("a *b*"), None),
+            markdown_description(None, Some("a *b*")),
             Some("a \\*b\\*".to_owned())
         );
     }
@@ -677,7 +671,7 @@ mod tests {
         let parsed = chapter.to_schapter("9");
         assert_eq!(parsed.name, "الفصل 7");
         assert_eq!(parsed.url, "1");
-        assert_eq!(parsed.scanlator.as_deref(), Some("مترجم"));
+        assert_eq!(parsed.scanlators, ["مترجم"]);
         assert_eq!(parsed.memo.get("manga").and_then(Value::as_str), Some("9"));
         assert_eq!(parsed.memo.get("number").and_then(Value::as_str), Some("7"));
         assert!(parsed.memo.get("mangadex").is_none());
@@ -696,7 +690,7 @@ mod tests {
         let parsed = chapter.to_schapter("9");
         assert_eq!(parsed.name, "الفصل 12.5 - Extra");
         assert_eq!(parsed.date_upload, 1_659_540_225_000);
-        assert_eq!(parsed.scanlator.as_deref(), Some("عربي"));
+        assert_eq!(parsed.scanlators, ["عربي"]);
         assert_eq!(
             parsed.memo.get("mangadex").and_then(Value::as_str),
             Some("abc")

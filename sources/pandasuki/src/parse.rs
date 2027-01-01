@@ -206,24 +206,11 @@ pub(crate) fn parse_details(
         .select(&cover_sel)
         .next()
         .and_then(|img| image_url(base, img, BASE_URL));
-    let genre = {
-        let joined = each_text(doc, &genre_sel).join(", ");
-        if joined.is_empty() {
-            None
-        } else {
-            Some(joined)
-        }
-    };
+    let genres = each_text(doc, &genre_sel);
     let status = status_code(text_of(post.select(&status_sel).next()));
     let description = {
         let mut builder = MarkdownBuilder::new();
-        builder
-            .description_html(post.select(&description_sel).next(), base, false)
-            .field(
-                "Ano de lançamento",
-                info_value(&infos, "Ano de Lançamento").as_deref(),
-            )
-            .alt_titles(alt_titles.clone(), "Títulos alternativos");
+        builder.description_html(post.select(&description_sel).next(), base, false);
         builder.build()
     };
 
@@ -246,7 +233,7 @@ pub(crate) fn parse_details(
             })
             .collect(),
         description,
-        genre,
+        genres,
         status,
         ..SManga::default()
     })

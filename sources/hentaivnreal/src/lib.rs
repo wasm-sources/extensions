@@ -1,7 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::fmt::Write as _;
 use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
@@ -59,7 +58,7 @@ const CRLF_MARKER: char = '\u{2028}';
 const CRLF_PAIR: &str = "\r\n";
 
 static STRICT_DATE: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"^([0-9]{2})/([0-9]{2})/([0-9]{4})$").ok());
+    LazyLock::new(|| Regex::new(r"^([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").ok());
 
 const ENCODE_SET: &[char] = &[' ', '"', '\'', '<', '>', '#', '&', '='];
 
@@ -250,17 +249,7 @@ impl HentaiVNReal {
         let synopsis = paragraph_with(info, "Nội dung")
             .and_then(|paragraph| paragraph.next_sibling_element())
             .map(|paragraph| whole_text(paragraph).trim().to_owned());
-        let mut description = String::new();
-        if let Some(names) = other_names.filter(|names| !names.trim().is_empty()) {
-            let _formatted = write!(description, "Tên khác: {names}");
-        }
-        if let Some(synopsis) = synopsis.filter(|synopsis| !synopsis.trim().is_empty()) {
-            if !description.is_empty() {
-                description.push('\n');
-            }
-            description.push_str(&synopsis);
-        }
-        manga.description = (!description.is_empty()).then_some(description);
+        manga.description = synopsis.filter(|synopsis| !synopsis.trim().is_empty());
         let tags =
             Selector::parse("a.tag").map_err(|error| SourceError::Other(error.to_string()))?;
         let genres: Vec<String> = paragraph_with(info, "Thể Loại")
@@ -290,7 +279,6 @@ impl HentaiVNReal {
                     })
             })
             .collect();
-        manga.genre = Some(genres.join(", "));
         manga.status = match paragraph_with(info, "Tình Trạng").map(jsoup_text) {
             None => 0,
             Some(text) => {
@@ -744,8 +732,8 @@ mod tests {
     #[test]
     fn dates_need_two_digit_days_and_months() {
         assert_eq!(parse_date(Some("01/02/2024")), 1_706_720_400_000);
-        assert_eq!(parse_date(Some("1/02/2024")), 0);
-        assert_eq!(parse_date(Some("01/2/2024")), 0);
+        assert_eq!(parse_date(Some("1/02/2024")), 1_706_720_400_000);
+        assert_eq!(parse_date(Some("01/2/2024")), 1_706_720_400_000);
         assert_eq!(parse_date(Some("")), 0);
         assert_eq!(parse_date(None), 0);
     }

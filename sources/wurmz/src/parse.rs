@@ -37,25 +37,14 @@ struct Author {
 impl MangaDetails {
     #[must_use]
     pub(crate) fn to_smanga(&self, url: &str) -> SManga {
-        let mut description = self.description.clone().unwrap_or_default();
-        if let Some(alternate) = self
-            .alternate_name
-            .as_deref()
-            .filter(|name| !name.trim().is_empty())
-        {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Nama Alternatif: ");
-            description.push_str(alternate);
-        }
+        let description = self.description.clone().unwrap_or_default();
         SManga {
             url: url.to_owned(),
             title: Some(self.name.clone()),
             description: Some(description),
             thumbnail_url: self.image.clone(),
             author: self.author.as_ref().map(|author| author.name.clone()),
-            genre: self.genre.as_ref().map(|genres| genres.join(", ")),
+            genres: self.genre.clone().unwrap_or_default(),
             alt_titles: self.alternate_name.clone().into_iter().collect(),
             initialized: true,
             ..SManga::default()
@@ -392,18 +381,12 @@ mod tests {
         )
         .unwrap();
         let manga = details.to_smanga("/detail/manhwa/a");
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("D\n\nNama Alternatif: Alt")
-        );
+        assert_eq!(manga.description.as_deref(), Some("D"));
         assert_eq!(manga.author.as_deref(), Some("X"));
-        assert_eq!(manga.genre.as_deref(), Some("a, b"));
+        assert_eq!(manga.genres, vec!["a".to_owned(), "b".to_owned()]);
         let bare: MangaDetails =
             serde_json::from_str(r#"{"name":"A","alternateName":"Alt"}"#).unwrap();
-        assert_eq!(
-            bare.to_smanga("/x").description.as_deref(),
-            Some("Nama Alternatif: Alt")
-        );
+        assert_eq!(bare.to_smanga("/x").description.as_deref(), Some(""));
     }
 
     #[test]

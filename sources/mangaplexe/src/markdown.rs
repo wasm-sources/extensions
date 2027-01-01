@@ -9,10 +9,6 @@ use crate::html::abs_url;
 static MARKDOWN_INDENT: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
 static MARKDOWN_LINE_BREAKS: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n+").ok());
 
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
-}
-
 fn escape_markdown_syntax(input: &str) -> String {
     let without_indent = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
@@ -113,82 +109,6 @@ fn normalize_text_node(raw: &str) -> String {
         out.push(' ');
     }
     out
-}
-
-const SEPARATOR: &str = "---";
-
-#[derive(Default)]
-pub(crate) struct MarkdownDescription {
-    sections: Vec<String>,
-    last_is_inline: bool,
-    last_is_rating: bool,
-}
-
-impl MarkdownDescription {
-    fn add(&mut self, section: Option<String>) {
-        let Some(section) = section else {
-            return;
-        };
-        if section.trim().is_empty() {
-            return;
-        }
-        self.sections.push(section);
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let formatted = value
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value)));
-        self.add_inline(formatted);
-    }
-
-    pub(crate) fn description_html(&mut self, element: ElementRef<'_>, base: Option<&Url>) {
-        self.add(Some(element_to_markdown(element, base)));
-    }
-
-    pub(crate) fn build(self) -> Option<String> {
-        let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
-        for section in self.sections {
-            if section != SEPARATOR || (kept.last().is_some_and(|last| last != SEPARATOR)) {
-                kept.push(section);
-            }
-        }
-        if kept.last().is_some_and(|last| last == SEPARATOR) {
-            kept.pop();
-        }
-        if kept.is_empty() {
-            None
-        } else {
-            Some(kept.join("\n\n"))
-        }
-    }
 }
 
 fn is_block_tag(tag: &str) -> bool {

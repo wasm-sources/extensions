@@ -5,12 +5,55 @@
  },
  "result": [
   {
+   "type": "Sort",
+   "name": "Ordenar por",
+   "values": [
+    "Actualizado recientemente",
+    "Agregado recientemente",
+    "Nombre",
+    "Puntuación",
+    "Capítulos",
+    "Total de imágenes",
+    "Año de inicio",
+    "Año de fin"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
    "type": "Group",
    "name": "Géneros",
    "filters": [
     {
      "type": "CheckBox",
+     "name": "+18",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Academia",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Acción",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Adulto",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Amigos con derechos",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Amigos de la infancia",
      "default": false
     },
     {
@@ -26,6 +69,11 @@
     {
      "type": "CheckBox",
      "name": "Artes Marciales",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "AV",
      "default": false
     },
     {
@@ -60,6 +108,11 @@
     },
     {
      "type": "CheckBox",
+     "name": "Cultivo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Demonios",
      "default": false
     },
@@ -80,6 +133,11 @@
     },
     {
      "type": "CheckBox",
+     "name": "Ejercito",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Extranjero",
      "default": false
     },
@@ -91,6 +149,11 @@
     {
      "type": "CheckBox",
      "name": "Fantasia",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Género Bender",
      "default": false
     },
     {
@@ -110,11 +173,6 @@
     },
     {
      "type": "CheckBox",
-     "name": "Género Bender",
-     "default": false
-    },
-    {
-     "type": "CheckBox",
      "name": "Harem",
      "default": false
     },
@@ -125,7 +183,37 @@
     },
     {
      "type": "CheckBox",
+     "name": "Historias cortas",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Hombres lobo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Horror",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Isekai",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Madrastra",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Madre e hija",
      "default": false
     },
     {
@@ -140,12 +228,27 @@
     },
     {
      "type": "CheckBox",
+     "name": "Milf",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Militar",
      "default": false
     },
     {
      "type": "CheckBox",
      "name": "Misterio",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Mujer casada",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Mujer mayor",
      "default": false
     },
     {
@@ -160,7 +263,17 @@
     },
     {
      "type": "CheckBox",
+     "name": "NTR",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Oeste",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Pareja casada",
      "default": false
     },
     {
@@ -171,6 +284,11 @@
     {
      "type": "CheckBox",
      "name": "Policiaco",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Primer amor",
      "default": false
     },
     {
@@ -200,12 +318,37 @@
     },
     {
      "type": "CheckBox",
+     "name": "Relacion secreta",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Romance",
      "default": false
     },
     {
      "type": "CheckBox",
      "name": "Samurái",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "shōnen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Sin Censura",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Sistema de Niveles",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Smut",
      "default": false
     },
     {
@@ -245,12 +388,27 @@
     },
     {
      "type": "CheckBox",
+     "name": "Universidad",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Vampiros",
      "default": false
     },
     {
      "type": "CheckBox",
+     "name": "Venganza",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
      "name": "Vida Escolar",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Yaoi",
      "default": false
     }
    ]
@@ -298,6 +456,37 @@
   },
   {
    "type": "Group",
+   "name": "Demografía",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Josei",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Kodomo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Seinen",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shoujo",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Shounen",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
    "name": "Estado",
    "filters": [
     {
@@ -321,7 +510,12 @@
      "default": false
     }
    ]
+  },
+  {
+   "type": "TriState",
+   "name": "Erótico",
+   "default": "IGNORE"
   }
  ],
- "recordedAt": 1796587423268
+ "recordedAt": 1798816227721
 }

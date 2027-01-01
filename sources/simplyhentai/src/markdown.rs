@@ -1,73 +1,3 @@
-pub(crate) struct MarkdownBuilder {
-    sections: Vec<String>,
-    last_is_inline: bool,
-}
-
-impl MarkdownBuilder {
-    #[must_use]
-    pub(crate) const fn new() -> Self {
-        Self {
-            sections: Vec::new(),
-            last_is_inline: false,
-        }
-    }
-
-    fn add(&mut self, section: Option<String>) {
-        let Some(section) = section.filter(|value| !value.trim().is_empty()) else {
-            return;
-        };
-        self.sections.push(section);
-        self.last_is_inline = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text.filter(|value| !value.trim().is_empty()) else {
-            return;
-        };
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-    }
-
-    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
-        self.add(text.map(str::trim).map(escape_markdown));
-        self
-    }
-
-    pub(crate) fn field(&mut self, label: &str, values: &[String]) -> &mut Self {
-        let joined = values
-            .iter()
-            .filter(|value| !value.trim().is_empty())
-            .map(|value| value.trim())
-            .collect::<Vec<_>>()
-            .join(", ");
-        let value = (!joined.is_empty()).then(|| {
-            format!(
-                "**{}:** {}",
-                escape_markdown(label),
-                escape_markdown(&joined)
-            )
-        });
-        self.add_inline(value);
-        self
-    }
-
-    #[must_use]
-    pub(crate) fn build(self) -> Option<String> {
-        if self.sections.is_empty() {
-            None
-        } else {
-            Some(self.sections.join("\n\n"))
-        }
-    }
-}
-
 #[must_use]
 pub(crate) fn escape_markdown(input: &str) -> String {
     let syntax = escape_markdown_syntax(input);
@@ -155,26 +85,6 @@ fn escape_markdown_backticks(input: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn builds_fields_on_one_inline_line() {
-        let mut builder = MarkdownBuilder::new();
-        builder.description(None);
-        builder.field("Series", &["To Love Ru".to_owned()]);
-        builder.field("Characters", &["golden darkness".to_owned()]);
-        assert_eq!(
-            builder.build().unwrap(),
-            "**Series:** To Love Ru · **Characters:** golden darkness"
-        );
-    }
-
-    #[test]
-    fn skips_blank_fields_and_descriptions() {
-        let mut builder = MarkdownBuilder::new();
-        builder.description(Some("   "));
-        builder.field("Characters", &[]);
-        assert_eq!(builder.build(), None);
-    }
 
     #[test]
     fn escapes_markdown_syntax() {

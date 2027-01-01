@@ -105,9 +105,7 @@ impl Toonhub {
         vec![Preference::SwitchPreference {
             key: Some(PREF_HIDE_LOCKED.to_owned()),
             title: Some("Hide locked episodes".to_owned()),
-            summary: Some(
-                "Locked episodes (🔒) need a VIP membership or coins on the site.".to_owned(),
-            ),
+            summary: Some("Locked episodes need a VIP membership or coins on the site.".to_owned()),
             visible: true,
             enabled: true,
             current_value: Some(self.is_hiding_locked()),

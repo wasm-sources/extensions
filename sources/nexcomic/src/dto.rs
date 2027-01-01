@@ -94,7 +94,7 @@ impl SeriesDto {
             artist: join_or_none(&self.artists),
             author: join_or_none(&self.authors),
             description: Some(self.build_description()),
-            genre: Some(self.genre_string()),
+            genres: self.genre_list(),
             status: self.parse_status(),
             thumbnail_url: self
                 .avatar
@@ -108,40 +108,37 @@ impl SeriesDto {
                 .as_deref()
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
-            alt_titles: self.alternative_titles.clone(),
+            alt_titles: self
+                .alternative_titles
+                .iter()
+                .filter(|t| *t != &self.title)
+                .cloned()
+                .collect(),
             ..Default::default()
         }
     }
 
-    fn genre_string(&self) -> String {
-        let mut out: Vec<&str> = Vec::new();
+    fn genre_list(&self) -> Vec<String> {
+        let mut out: Vec<String> = Vec::new();
         for item in self
             .kind
             .iter()
-            .map(String::as_str)
-            .chain(self.genres.iter().map(String::as_str))
-            .chain(self.tags.iter().map(String::as_str))
+            .chain(self.genres.iter())
+            .chain(self.tags.iter())
         {
-            if !out.contains(&item) {
-                out.push(item);
+            if !out.contains(item) {
+                out.push(item.clone());
             }
         }
-        out.join(", ")
+        out
     }
 
     fn build_description(&self) -> String {
-        let mut description = self.description.clone().unwrap_or_default();
-        let alternatives: Vec<&str> = self
-            .alternative_titles
-            .iter()
-            .map(String::as_str)
-            .filter(|title| *title != self.title)
-            .collect();
-        if !alternatives.is_empty() {
-            description.push_str("\n\nAlternative Titles:\n");
-            description.push_str(&alternatives.join("\n"));
-        }
-        description.trim().to_owned()
+        self.description
+            .as_deref()
+            .unwrap_or_default()
+            .trim()
+            .to_owned()
     }
 
     fn parse_status(&self) -> i32 {
@@ -246,12 +243,9 @@ mod tests {
             "alternativeTitles": ["T", "Other"]
         }))
         .expect("series");
-        assert_eq!(dto.genre_string(), "Manga, Action, Comedy, Ninja");
+        assert_eq!(dto.genre_list(), vec!["Manga", "Action", "Comedy", "Ninja"]);
         let manga = dto.to_smanga("https://example.test", false);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Alternative Titles:\nOther")
-        );
+        assert_eq!(manga.description.as_deref(), Some(""));
         assert_eq!(manga.status, 0);
     }
 }

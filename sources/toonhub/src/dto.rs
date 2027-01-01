@@ -3,8 +3,6 @@ use serde::Deserialize;
 
 use crate::markdown::MarkdownDescription;
 
-const LOCKED_PREFIX: &str = "🔒 ";
-
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ComicListDto {
@@ -36,12 +34,7 @@ pub(crate) struct ComicDto {
 
 impl ComicDto {
     pub(crate) fn to_smanga(&self) -> SManga {
-        let genre = self
-            .genres
-            .iter()
-            .map(|genre| genre.name.as_str())
-            .collect::<Vec<_>>()
-            .join(", ");
+        let genres: Vec<String> = self.genres.iter().map(|genre| genre.name.clone()).collect();
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.trim().to_owned()),
@@ -50,7 +43,8 @@ impl ComicDto {
                 .iter()
                 .find(|image| image.kind == "thumbnail" && image.size == "original")
                 .map(|image| image.url.clone()),
-            genre: (!genre.is_empty()).then_some(genre),
+            genre: None,
+            genres,
             description: description(self),
             status: match self.status.as_deref() {
                 Some("ongoing") => 1,
@@ -119,14 +113,7 @@ fn extra_info(comic: &ComicDto) -> Vec<ext_common::api::ExtraInfo> {
 fn description(comic: &ComicDto) -> Option<String> {
     let mut builder = MarkdownDescription::new();
     builder.description(comic.description.as_deref());
-    let tags: Vec<String> = comic
-        .tags
-        .iter()
-        .map(|tag| tag.name.replace('_', " "))
-        .collect();
-    builder.field("Tags", Some(&tags.join(", ")));
-    let age_rating = comic.age_rating.map(|rating| format!("{rating}+"));
-    builder.field("Age rating", age_rating.as_deref());
+
     builder.build()
 }
 
@@ -159,11 +146,7 @@ impl EpisodeDto {
             full_name.push_str(": ");
             full_name.push_str(episode_name);
         }
-        let name = if locked {
-            format!("{LOCKED_PREFIX}{full_name}")
-        } else {
-            full_name
-        };
+        let name = full_name;
         SChapter {
             url: format!("/comics/{comic_slug}/{}/", self.slug),
             name,
@@ -281,12 +264,9 @@ mod tests {
             manga.thumbnail_url.as_deref(),
             Some("https://cdn/full.webp")
         );
-        assert_eq!(manga.genre.as_deref(), Some("Comedy, Drama"));
+        assert_eq!(manga.genres, vec!["Comedy".to_owned(), "Drama".to_owned()]);
         assert_eq!(manga.status, 1);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("A quiet mystery.\n\n**Tags:** late sexual bloomer · **Age rating:** 14+")
-        );
+        assert_eq!(manga.description.as_deref(), Some("A quiet mystery."));
     }
 
     #[test]
@@ -297,7 +277,7 @@ mod tests {
         assert_eq!(hidden.first().unwrap().name, "Episode 1");
         let kept = comic(episodes, false).to_schapters(false);
         assert_eq!(kept.len(), 2);
-        assert_eq!(kept.first().unwrap().name, "🔒 Episode 2");
+        assert_eq!(kept.first().unwrap().name, "Episode 2");
         assert_eq!(
             kept.first().unwrap().url,
             "/comics/coat-check-night/episode-2/"

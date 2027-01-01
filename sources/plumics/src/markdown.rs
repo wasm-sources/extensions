@@ -1,4 +1,3 @@
-use std::fmt::Write;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -21,50 +20,12 @@ impl Builder {
         }
     }
 
-    pub(crate) fn rating(mut self, rating: Option<f32>, max: i32, votes: Option<i32>) -> Self {
-        let Some(rating) = rating.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let value = f64::from(rating);
-        let mut text = format!("{} {}", stars(value, max), format_rating(value));
-        if let Some(votes) = votes {
-            let _formatted = write!(text, " ({votes})");
-        }
-        self.sections.push(text);
-        self.last_is_inline = false;
-        self.last_is_rating = true;
-        self
-    }
-
     pub(crate) fn description(mut self, text: Option<&str>) -> Self {
         let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) else {
             return self;
         };
         self.sections.push(escape_markdown(text));
         self.last_is_inline = false;
-        self.last_is_rating = false;
-        self
-    }
-
-    pub(crate) fn field(mut self, label: &str, value: Option<&str>) -> Self {
-        let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
-            return self;
-        };
-        let text = format!("**{}:** {}", escape_markdown(label), escape_markdown(value));
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
         self.last_is_rating = false;
         self
     }
@@ -157,114 +118,9 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub(crate) fn stars(rating: f64, max: i32) -> String {
-    let halves = (rating * 10.0 / f64::from(max) - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10 right after"
-    )]
-    let rounded = halves as i32;
-    let clamped = rounded.clamp(0, 10);
-    let full = clamped / 2;
-    let half = clamped % 2;
-    let empty = 5 - (clamped + 1) / 2;
-    let mut out = String::new();
-    for _ in 0..full {
-        out.push('★');
-    }
-    for _ in 0..half {
-        out.push('✬');
-    }
-    for _ in 0..empty {
-        out.push('☆');
-    }
-    out
-}
-
-pub(crate) fn format_rating(value: f64) -> String {
-    let text = format!("{value}");
-    if text.contains(['e', 'E']) {
-        return trim_zeros(&format!("{value:.2}"));
-    }
-    let negative = text.starts_with('-');
-    let digits: String = text
-        .chars()
-        .filter(|character| character.is_ascii_digit() || *character == '.')
-        .collect();
-    let (int_part, frac_part) = digits.split_once('.').map_or_else(
-        || (digits.clone(), String::new()),
-        |(int, frac)| (int.to_owned(), frac.to_owned()),
-    );
-    let mut frac: Vec<char> = frac_part.chars().collect();
-    while frac.len() < 3 {
-        frac.push('0');
-    }
-    let round_up = frac.get(2).is_some_and(|&d| d >= '5');
-    let mut kept: Vec<char> = int_part.chars().collect();
-    let mut int_len = kept.len();
-    kept.extend(frac.iter().take(2));
-    if round_up {
-        let mut position = kept.len();
-        loop {
-            if position == 0 {
-                kept.insert(0, '1');
-                int_len += 1;
-                break;
-            }
-            position -= 1;
-            let Some(digit) = kept.get_mut(position) else {
-                break;
-            };
-            if *digit == '9' {
-                *digit = '0';
-            } else {
-                let next = u32::from(*digit) - u32::from(b'0') + 1;
-                *digit = char::from_u32(u32::from(b'0') + next).unwrap_or('0');
-                break;
-            }
-        }
-    }
-    let mut out = String::new();
-    if negative {
-        out.push('-');
-    }
-    let (whole, fraction) = kept.split_at(int_len);
-    out.extend(whole);
-    out.push('.');
-    out.extend(fraction);
-    trim_zeros(&out)
-}
-
-fn trim_zeros(text: &str) -> String {
-    let trimmed = text.trim_end_matches('0').trim_end_matches('.');
-    if trimmed.is_empty() || trimmed == "-" {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{Builder, escape_markdown, format_rating, stars};
-
-    #[test]
-    fn formats_the_rating_to_two_decimals() {
-        assert_eq!(format_rating(4.299_999_952_316_284), "4.3");
-        assert_eq!(format_rating(5.0), "5");
-        assert_eq!(format_rating(4.125), "4.13");
-        assert_eq!(format_rating(9.996), "10");
-        assert_eq!(format_rating(0.0), "0");
-    }
-
-    #[test]
-    fn draws_five_stars_with_halves() {
-        assert_eq!(stars(4.299_999_952_316_284, 5), "★★★★✬");
-        assert_eq!(stars(5.0, 5), "★★★★★");
-        assert_eq!(stars(0.0, 5), "☆☆☆☆☆");
-        assert_eq!(stars(7.0, 10), "★★★✬☆");
-    }
+    use super::escape_markdown;
 
     #[test]
     fn escapes_markdown_in_plain_text() {
@@ -277,19 +133,5 @@ mod tests {
             escape_markdown("one `two` three `four"),
             "one \\`two\\` three `four"
         );
-    }
-
-    #[test]
-    fn joins_a_rating_a_description_and_a_field() {
-        let text = Builder::new()
-            .rating(Some(4.3), 5, Some(4))
-            .description(Some("Some text."))
-            .field("Publisher", Some("NEA Éditions"))
-            .build();
-        assert_eq!(
-            text.as_deref(),
-            Some("★★★★✬ 4.3 (4)\n\nSome text.\n\n**Publisher:** NEA Éditions")
-        );
-        assert_eq!(Builder::new().build(), None);
     }
 }

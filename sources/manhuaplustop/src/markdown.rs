@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -52,11 +51,6 @@ fn escape_backticks(input: &str) -> String {
         out.push(ch);
     }
     out
-}
-
-#[must_use]
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
 }
 
 fn encode_markdown_url(url: &str) -> String {
@@ -490,27 +484,6 @@ impl Description {
         self.add(element.map(|element| converter.element(element)));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| seen.insert((*title).to_owned()))
-            .map(escape_markdown)
-            .filter(|title| !title.trim().is_empty())
-            .collect();
-        if items.is_empty() {
-            return;
-        }
-        let mut section = format!("**{}:**", escape_markdown(label));
-        for item in items {
-            section.push_str("\n- ");
-            section.push_str(&item);
-        }
-        self.add(Some(section));
-    }
-
     #[must_use]
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
@@ -552,23 +525,5 @@ mod tests {
         assert_eq!(markdown_of("<p>a<br>b</p>", false), "a\nb");
         assert_eq!(markdown_of("<p>a\nb</p>", true), "a\nb");
         assert_eq!(markdown_of("<p>a\nb</p>", false), "a b");
-    }
-
-    #[test]
-    fn builds_alternative_names_after_the_description() {
-        let mut description = Description::default();
-        description.alt_titles(
-            &[
-                "One".to_owned(),
-                " Two ".to_owned(),
-                "One".to_owned(),
-                String::new(),
-            ],
-            "Alternative Names",
-        );
-        assert_eq!(
-            description.build().as_deref(),
-            Some("**Alternative Names:**\n- One\n- Two")
-        );
     }
 }

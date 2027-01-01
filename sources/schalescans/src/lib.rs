@@ -247,25 +247,6 @@ impl SeriesDetailsDto {
         }
         links
     }
-    fn links(&self) -> Vec<String> {
-        let mut links = Vec::new();
-        if let Some(id) = &self.mangadex_id {
-            links.push(format!("[MangaDex](https://mangadex.org/title/{id})"));
-        }
-        if let Some(id) = self.anilist_id {
-            links.push(format!("[AniList](https://anilist.co/manga/{id})"));
-        }
-        if let Some(id) = self.mal_id {
-            links.push(format!("[MyAnimeList](https://myanimelist.net/manga/{id})"));
-        }
-        for link in self.store_links.iter().flatten() {
-            links.push(format!("[{}]({})", link.label, link.url));
-        }
-        for elsewhere in self.read_elsewhere.iter().flatten() {
-            links.push(elsewhere.render());
-        }
-        links
-    }
 
     fn to_smanga(&self) -> SManga {
         let authors: Vec<&AuthorDto> = self
@@ -282,37 +263,10 @@ impl SeriesDetailsDto {
             .collect();
         let author = join_names(&authors);
         let artist = join_names(&artists);
-        let mut description = self
+        let description = self
             .description
             .as_ref()
             .map_or_else(String::new, |description| description.trim().to_owned());
-        if let Some(alt_titles) = self.alt_titles.as_ref().filter(|titles| !titles.is_empty()) {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Alternative titles:\n");
-            description.push_str(
-                &alt_titles
-                    .iter()
-                    .map(|title| format!("- {title}"))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-            );
-        }
-        let links = self.links();
-        if !links.is_empty() {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Links:\n");
-            description.push_str(
-                &links
-                    .iter()
-                    .map(|link| format!("- {link}"))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-            );
-        }
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -329,7 +283,7 @@ impl SeriesDetailsDto {
             .into_iter()
             .filter_map(|(key, id)| id.map(|id| (key, id.to_string())))
             .collect(),
-            genre: Some(genre_names(&self.series_genres, true).join(", ")),
+            genre: None,
             status: status_code(self.status.as_deref()),
             description: Some(description),
             memo: memo(&self.slug, self.is_r18, None),
@@ -343,20 +297,6 @@ impl SeriesDetailsDto {
             .iter()
             .map(|chapter| chapter.to_schapter(&self.slug, self.is_r18))
             .collect()
-    }
-}
-
-impl ReadElsewhereDto {
-    fn render(&self) -> String {
-        let mut text = format!("[{}]({})", self.label, self.url);
-        if let (Some(from), Some(to)) = (self.from, self.to) {
-            text.push_str(" (Ch. ");
-            text.push_str(&number_text(from));
-            text.push('–');
-            text.push_str(&number_text(to));
-            text.push(')');
-        }
-        text
     }
 }
 

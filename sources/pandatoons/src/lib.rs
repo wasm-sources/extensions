@@ -225,7 +225,6 @@ fn parse_details(
         .filter(|s| !s.is_empty())
         .map(str::to_owned)
         .collect();
-    manga.genre = (!genres.is_empty()).then_some(genres);
     let status_text = fact(detail, "상태")?.map(el_text);
     manga.status = parse_status(status_text.as_deref());
 
@@ -257,7 +256,6 @@ fn parse_details(
         .filter(|text| !text.is_empty())
         .into_iter()
         .collect();
-    md.alt_titles(&alt_titles, "다른 제목");
     manga.alt_titles = alt_titles;
     manga.description = md.build();
     manga.initialized = true;

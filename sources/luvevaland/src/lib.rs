@@ -440,7 +440,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         })
         .collect(),
         description: parse_description(doc),
-        genre,
         status: parse_status(detail_status(doc, detail).as_deref()),
         initialized: true,
         ..SManga::default()

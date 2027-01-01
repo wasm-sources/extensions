@@ -306,24 +306,24 @@ impl Source for Ichijou {
     ) -> Result<MangaUpdate, SourceError> {
         let id = manga.url.clone();
         let groups = self.groups(&id).await?;
-        let mut updated = if fetch_details {
+        let updated = if fetch_details {
             let work: WorkDetails = self.api(&format!("home/works/{id}")).await?;
             let genres: Vec<NamedValue> = self.api(&format!("home/genres/work/{id}")).await?;
             let alternatives: Vec<AlternativeName> = self
                 .api(&format!("home/getAlternativeNames/work/{id}"))
                 .await?;
-            work.to_smanga(&genres, &alternatives, &groups)
+            let mut details = work.to_smanga(&genres, &alternatives, &groups);
+            details.initialized = true;
+            details
         } else {
             manga.clone()
         };
         let chapters = if fetch_chapters {
             let content: WorkContent = self.api(&format!("home/getContentWork/work/{id}")).await?;
-            let scanlator = (!groups.is_empty()).then(|| groups.join(", "));
-            content.to_chapters(&id, &memo_text(&manga.memo, "slug"), scanlator.as_deref())
+            content.to_chapters(&id, &memo_text(&manga.memo, "slug"), &groups)
         } else {
             chapters
         };
-        updated.initialized = true;
         Ok(MangaUpdate {
             manga: updated,
             chapters,

@@ -3,7 +3,6 @@ mod wasm;
 
 mod dto;
 mod html;
-mod markdown;
 
 use std::fmt::Write as _;
 use std::sync::{Arc, LazyLock};
@@ -25,7 +24,6 @@ use crate::html::{
     abs_url, attr_or_none, doc_base_url, info_text, jsoup_text, own_text_or_none, parse_selector,
     text_or_none,
 };
-use crate::markdown::Description;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -232,20 +230,11 @@ fn to_smanga(doc: &Html) -> Result<SManga, SourceError> {
     let mut seen = std::collections::HashSet::new();
     genres.retain(|genre| seen.insert(genre.clone()));
 
-    let mut description = Description::default();
-    description
-        .rating(attr_or_none(Some(info), "data-skor").and_then(|score| score.parse::<f64>().ok()));
     let summary = own_text_or_none(post_body.select(&summary_selector).next())
         .or_else(|| text_or_none(post_body.select(&synopsis_selector).next()));
-    description.description(summary.as_deref());
-    description.field(
-        "Serialization",
-        info_text(post_body.select(&serial_selector).next()).as_deref(),
-    );
     let alt_raw = own_text_or_none(post_body.select(&alt_selector).next())
         .or_else(|| text_or_none(post_body.select(&alt_fallback_selector).next()));
     let alt_titles = alt_raw.map_or_else(Vec::new, |raw| split_alt_titles(&raw));
-    description.alt_titles(&alt_titles);
 
     let status = match info.attr("data-status") {
         Some("Ongoing") => 1,
@@ -259,7 +248,7 @@ fn to_smanga(doc: &Html) -> Result<SManga, SourceError> {
         author: info_text(post_body.select(&author_selector).next()),
         artist: info_text(post_body.select(&artist_selector).next()),
         alt_titles,
-        genres: genres.clone(),
+        genres,
         rating: attr_or_none(Some(info), "data-skor")
             .and_then(|s| s.parse().ok())
             .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None)),
@@ -277,9 +266,10 @@ fn to_smanga(doc: &Html) -> Result<SManga, SourceError> {
                 })
         })
         .collect(),
-        genre: Some(genres.join(", ")),
         status,
-        description: description.build(),
+        description: summary
+            .as_deref()
+            .map(ext_common::markdown::escape_markdown),
         initialized: true,
         ..SManga::default()
     })

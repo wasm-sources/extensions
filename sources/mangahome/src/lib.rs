@@ -1,7 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-mod markdown;
 mod unpacker;
 
 use std::sync::{Arc, Mutex};
@@ -18,8 +17,8 @@ use scraper::{ElementRef, Html, Node, Selector};
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::markdown::MarkdownBuilder;
 use crate::unpacker::unpack;
+use ext_common::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -362,7 +361,12 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         .map(|image| attr_url(base, image, "src"));
     manga.author = links_in(paragraph_with_label(info, "author", false)?)?;
     manga.artist = links_in(paragraph_with_label(info, "artist", false)?)?;
-    manga.genre = links_in(paragraph_with_label(middle, "genre", false)?)?;
+    let links = selector("a")?;
+    manga.genres = paragraph_with_label(middle, "genre", false)?
+        .into_iter()
+        .flat_map(|p| p.select(&links))
+        .map(jsoup_text)
+        .collect();
     manga.status = if is_licensed(doc)? {
         LICENSED
     } else {
@@ -406,7 +410,7 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         .map_or_else(Vec::new, |paragraph| {
             own_text(paragraph).split(';').map(str::to_owned).collect()
         });
-    let mut markdown = MarkdownBuilder::new();
+    let mut markdown = MarkdownDescription::default();
     manga.rating = rating.and_then(|value| {
         ext_common::metadata::rating_from_scale(
             value,
@@ -414,12 +418,13 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
             votes.and_then(|count| i32::try_from(count).ok()),
         )
     });
-    manga.alt_titles.clone_from(&alt_titles);
-    markdown
-        .rating_with(rating, 5.0, votes)
-        .info(&[rank.map(|rank| format!("Rank #{rank}"))])
-        .description_text(summary.as_deref())
-        .alt_titles(alt_titles, "Alternative Names");
+    manga.alt_titles = alt_titles;
+    if let Some(rank) = rank {
+        markdown.info(&format!("Rank #{rank}"));
+    }
+    if let Some(summary) = summary {
+        markdown.description_text(&summary);
+    }
     manga.description = markdown.build();
     Ok(manga)
 }

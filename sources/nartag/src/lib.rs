@@ -137,27 +137,6 @@ fn rating_value(text: &str) -> Option<f64> {
     inner.parse::<f64>().ok().filter(|value| value.is_finite())
 }
 
-fn rating_stars(rating: f64) -> String {
-    let halves = (0..=10_u8)
-        .find(|step| f64::from(*step) >= rating - 0.5)
-        .unwrap_or(10);
-    let full = usize::from(halves / 2);
-    let half = usize::from(halves % 2);
-    let empty = 5 - usize::from(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn rating_text(rating: f64) -> String {
-    let number = format!("{rating:.2}");
-    let trimmed = number.trim_end_matches('0').trim_end_matches('.');
-    format!("{} {trimmed}", rating_stars(rating))
-}
-
 fn parse_status(text: Option<&str>) -> i32 {
     let Some(lowered) = text.map(str::to_lowercase) else {
         return STATUS_UNKNOWN;
@@ -483,7 +462,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         .and_then(|badge| rating_value(&jsoup_text(badge)))
     {
         details.rating = ext_common::metadata::rating_from_scale(rating, 10.0, None);
-        md.info(&rating_text(rating));
     }
     if let Some(summary) = doc.select(&summary_sel).next() {
         md.description_html(&summary.inner_html(), base.as_str(), false);
@@ -507,7 +485,8 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
     details.author = info.get("Autor").cloned().flatten();
     details.artist = info.get("Arte").cloned().flatten();
     details.description = md.build();
-    details.genre = Some(genres.join(", "));
+    details.genre = None;
+    details.genres = genres;
     Ok(details)
 }
 
@@ -797,9 +776,7 @@ mod tests {
     }
 
     #[test]
-    fn ratings_show_stars_and_the_number_without_trailing_zeros() {
-        assert_eq!(rating_text(9.8), "★★★★★ 9.8");
-        assert_eq!(rating_text(7.0), "★★★✬☆ 7");
+    fn ratings_accept_balanced_parentheses() {
         assert_eq!(rating_value("(8.5)"), Some(8.5));
         assert_eq!(rating_value("(8.5"), None);
     }

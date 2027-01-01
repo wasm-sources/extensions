@@ -71,7 +71,7 @@ impl MangaDto {
 
     fn to_smanga_details(&self) -> SManga {
         let mut details = self.to_smanga();
-        details.genre = genre_text(self.manga_type.as_deref(), self.manga_categories.as_deref());
+        details.genres = genre_text(self.manga_type.as_deref(), self.manga_categories.as_deref());
         details.status = self.manga_status.as_deref().map_or(0, status_code);
         details.original_language = self
             .manga_type
@@ -89,10 +89,7 @@ impl MangaDto {
             })
             .into_iter()
             .collect();
-        details.description = markdown_description(
-            self.description.as_deref(),
-            self.manga_start_date.as_deref(),
-        );
+        details.description = markdown_description(self.description.as_deref());
         details
     }
 }
@@ -243,17 +240,16 @@ impl MangaTepesi {
     }
 }
 
-fn genre_text(manga_type: Option<&str>, categories: Option<&str>) -> Option<String> {
+fn genre_text(manga_type: Option<&str>, categories: Option<&str>) -> Vec<String> {
     let mut values: Vec<String> = manga_type.map_or_else(Vec::new, |value| vec![value.to_owned()]);
     values.extend(categories.unwrap_or_default().split(',').map(str::to_owned));
     let mut seen = HashSet::new();
-    let values: Vec<String> = values
+    values
         .into_iter()
         .map(|value| value.trim().to_owned())
         .filter(|value| !value.is_empty())
         .filter(|value| seen.insert(value.clone()))
-        .collect();
-    (!values.is_empty()).then(|| values.join(", "))
+        .collect()
 }
 
 fn status_code(status: &str) -> i32 {
@@ -266,15 +262,11 @@ fn status_code(status: &str) -> i32 {
     }
 }
 
-fn markdown_description(description: Option<&str>, year: Option<&str>) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(text) = description.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(escape_markdown(text));
-    }
-    if let Some(year) = year.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(format!("**Yıl:** {}", escape_markdown(year)));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+fn markdown_description(description: Option<&str>) -> Option<String> {
+    description
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(escape_markdown)
 }
 
 fn escape_markdown(text: &str) -> String {
@@ -492,28 +484,18 @@ mod tests {
 
     #[test]
     fn genres_keep_the_order_and_drop_blanks() {
-        assert_eq!(
-            genre_text(Some("Manhua"), Some("")),
-            Some("Manhua".to_owned())
-        );
+        assert_eq!(genre_text(Some("Manhua"), Some("")), ["Manhua"]);
         assert_eq!(
             genre_text(Some("Manga"), Some("Action, Action, Drama")),
-            Some("Manga, Action, Drama".to_owned())
+            ["Manga", "Action", "Drama"]
         );
-        assert_eq!(genre_text(None, None), None);
+        assert_eq!(genre_text(None, None), Vec::<String>::new());
     }
 
     #[test]
-    fn descriptions_end_with_the_start_year() {
-        assert_eq!(
-            markdown_description(Some("Plot"), Some("2017")).as_deref(),
-            Some("Plot\n\n**Yıl:** 2017")
-        );
-        assert_eq!(
-            markdown_description(None, Some("2017")).as_deref(),
-            Some("**Yıl:** 2017")
-        );
-        assert_eq!(markdown_description(Some(" "), None), None);
+    fn descriptions_omit_blank_text() {
+        assert_eq!(markdown_description(Some("Plot")).as_deref(), Some("Plot"));
+        assert_eq!(markdown_description(Some(" ")), None);
     }
 
     #[test]

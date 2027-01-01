@@ -26,7 +26,7 @@ const SOURCE_ID: i64 = 640_484_333_556_017_983;
 const SOURCE_NAME: &str = "Arven Scans";
 const PREF_SHOW_PAID: &str = "show_paid_chapters";
 const PREF_SUMMARY: &str =
-    "Chapters that cost points on the site are listed with 🔒. They can't be read here.";
+    "Chapters that cost points on the site are listed as locked. They can't be read here.";
 const FILTER_FETCH_HINT: &str = "Tap 'Reset' to load filters";
 const GENRE_HINT: &str = "Genre is ignored when searching, and Sort when a genre is set";
 const SORTS: &[&str] = &["Latest updates", "New"];

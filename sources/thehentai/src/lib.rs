@@ -196,7 +196,6 @@ fn to_manga(document: &Html, base: &Url) -> Result<SManga, SourceError> {
             .find_map(ElementRef::wrap)
             .map_or_default(text);
         let tags = tag_values_of(values, "a")?;
-        description.field(&label, &tags);
         let non_empty: Vec<&str> = tags
             .iter()
             .map(String::as_str)
@@ -214,7 +213,7 @@ fn to_manga(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         thumbnail_url,
         artist: artist.clone(),
         author: artist,
-        genre: join_tags(&genre_values),
+        genres: genre_values,
         description: description.build(),
         extra_info,
         ..SManga::default()

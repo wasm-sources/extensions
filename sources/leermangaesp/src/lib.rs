@@ -287,7 +287,7 @@ fn to_smanga(entry: &MangaEntry) -> Option<SManga> {
             .as_deref()
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         ..SManga::default()
     })
 }
@@ -305,24 +305,6 @@ fn parse_status(text: &str) -> i32 {
     } else {
         0
     }
-}
-
-fn format_rating(score: f32) -> String {
-    let clamped = f64::from(score).clamp(0.0, 5.0);
-    let mut stars = String::new();
-    for i in 0..5u8 {
-        let rem = clamped - f64::from(i);
-        if rem >= 0.75 {
-            stars.push('★');
-        } else if rem >= 0.25 {
-            stars.push('✬');
-        } else {
-            stars.push('☆');
-        }
-    }
-    let num = format!("{score:.2}");
-    let num = num.trim_end_matches('0').trim_end_matches('.');
-    format!("{stars} {num}")
 }
 
 fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
@@ -350,17 +332,11 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .and_then(|u| base.join(u).ok())
         .map(String::from);
     let rating = element_text(doc, "#rating-avg")?
-        .and_then(|t| t.trim().parse::<f32>().ok())
+        .and_then(|t| t.trim().parse::<f64>().ok())
         .filter(|v| *v > 0.0);
     let mut md = ext_common::markdown::MarkdownDescription::default();
-    if let Some(score) = rating {
-        md.info(&format_rating(score));
-    }
-    if let Some(synopsis) = element_text(doc, "#synopsis-text")? {
-        let trimmed = synopsis.trim();
-        if !trimmed.is_empty() {
-            md.description_text(trimmed);
-        }
+    if let Some(synopsis) = doc.select(&selector("#synopsis-text")?).next() {
+        md.description_html(&synopsis.inner_html(), base.as_str(), false);
     }
     let alt_sel = selector(".alternate-titles li")?;
     let alts: Vec<String> = doc
@@ -368,9 +344,6 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .map(jsoup_text)
         .filter(|t| !t.is_empty())
         .collect();
-    if !alts.is_empty() {
-        md.alt_titles(&alts, "Títulos alternativos");
-    }
     let mut genres = Vec::new();
     let body_sel = selector("body")?;
     let mut original_language = None;
@@ -408,10 +381,9 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         thumbnail_url,
         description: md.build(),
         alt_titles: alts,
-        rating: rating
-            .and_then(|score| ext_common::metadata::rating_from_scale(f64::from(score), 5.0, None)),
+        rating: rating.and_then(|score| ext_common::metadata::rating_from_scale(score, 5.0, None)),
         original_language,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status,
         initialized: true,
         ..SManga::default()

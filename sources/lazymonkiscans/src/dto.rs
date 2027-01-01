@@ -45,20 +45,18 @@ impl MangaDto {
     pub(crate) fn to_s_manga_details(&self, id: &str, cover_url: Option<&str>) -> SManga {
         let mut manga = self.to_s_manga(id, cover_url);
         let votes = self.rating_count.unwrap_or(0);
-        let mut sections = Vec::new();
         if votes > 0
             && let Some(rating) = self.rating_avg.filter(|value| value.is_finite())
         {
-            sections.push(rating_text(rating, 5.0, votes));
             manga.rating = ext_common::metadata::rating_from_scale(rating, 5.0, Some(votes));
         }
-        if let Some(description) = self.description.as_deref().map(str::trim)
-            && !description.is_empty()
-        {
-            sections.push(escape_markdown(description));
-        }
-        manga.description = (!sections.is_empty()).then(|| sections.join("\n\n"));
-        manga.genre = Some(self.genres.join(", ")).filter(|joined| !joined.is_empty());
+        manga.description = self
+            .description
+            .as_deref()
+            .map(str::trim)
+            .filter(|text| !text.is_empty())
+            .map(escape_markdown);
+        manga.genres.clone_from(&self.genres);
         manga.status = match self.status.as_deref().map(str::to_lowercase).as_deref() {
             Some("ongoing") => STATUS_ONGOING,
             Some("completed") => STATUS_COMPLETED,
@@ -134,7 +132,10 @@ impl ChapterDto {
             chapter_number,
             number,
             date_upload: millis(self.created_at.as_ref()),
-            scanlator: (self.kind.as_deref() == Some("mtl")).then(|| "MTL".to_owned()),
+            scanlators: (self.kind.as_deref() == Some("mtl"))
+                .then(|| "MTL".to_owned())
+                .into_iter()
+                .collect(),
             ..SChapter::default()
         }
     }
@@ -223,39 +224,6 @@ fn millis(value: Option<&Value>) -> i64 {
     }
 }
 
-fn rating_text(rating: f64, max: f64, votes: i32) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is an integral count clamped to 0..=10"
-    )]
-    let halves = ((rating * 10.0 / max - 0.5).ceil() as i64).clamp(0, 10);
-    let mut stars = String::new();
-    for _ in 0..halves / 2 {
-        stars.push('★');
-    }
-    if halves % 2 == 1 {
-        stars.push('✬');
-    }
-    for _ in 0..5 - (halves + 1) / 2 {
-        stars.push('☆');
-    }
-    format!("{stars} {} ({votes})", number_text(rating))
-}
-
-fn number_text(value: f64) -> String {
-    let mut text = format!("{value:.2}");
-    if text.contains('.') {
-        while text.ends_with('0') {
-            text.pop();
-        }
-        if text.ends_with('.') {
-            text.pop();
-        }
-    }
-    text
-}
-
 fn escape_markdown(text: &str) -> String {
     let mut escaped = String::new();
     for (index, line) in text.split('\n').enumerate() {
@@ -332,7 +300,7 @@ mod tests {
         let chapter = dto.to_s_chapter("c1");
         assert_eq!(chapter.name, "Chapter 12.5: A Title");
         assert_eq!(chapter.chapter_number, 12.5);
-        assert_eq!(chapter.scanlator.as_deref(), Some("MTL"));
+        assert_eq!(chapter.scanlators, ["MTL"]);
         assert_eq!(chapter.date_upload, 1_767_323_045_000);
         assert_eq!(chapter.url, "/?view=reader&manga=m1&chapter=c1");
     }
@@ -348,7 +316,7 @@ mod tests {
         let chapter = dto.to_s_chapter("c2");
         assert_eq!(chapter.name, "Chapter");
         assert_eq!(chapter.chapter_number, -1.0);
-        assert!(chapter.scanlator.is_none());
+        assert_eq!(chapter.scanlators, Vec::<String>::new());
         assert_eq!(chapter.date_upload, 1_700_000_000_000);
     }
 
@@ -374,12 +342,10 @@ mod tests {
         .unwrap();
         let manga = dto.to_s_manga_details("id", None);
         let description = manga.description.unwrap();
-        assert!(description.starts_with("★"), "{description}");
-        assert!(
-            description.ends_with("\\*hi\\*\n\n\\# not a heading"),
-            "{description}"
-        );
-        assert_eq!(manga.genre.as_deref(), Some("Action, Drama"));
+        assert_eq!(description, "\\*hi\\*\n\n\\# not a heading");
+        assert_eq!(manga.rating.unwrap().score, 90);
+        assert_eq!(manga.genres, ["Action", "Drama"]);
+        assert_eq!(manga.genre, None);
         assert_eq!(manga.status, STATUS_ONGOING);
     }
 }

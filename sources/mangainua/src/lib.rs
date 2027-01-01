@@ -179,9 +179,6 @@ impl Mangainua {
         if let Ok(sel) = parse_selector(".mt-genres a") {
             genres.extend(doc.select(&sel).map(text));
         }
-        let mut builder = MarkdownText::default();
-        builder.rating(rating, votes);
-        builder.description(description.as_deref());
         let id = manga
             .memo
             .get("id")
@@ -220,8 +217,7 @@ impl Mangainua {
                 .filter(|v| *v > 0),
                 ..Default::default()
             },
-            description: builder.build(),
-            genre: Some(genres.join(", ")),
+            description: description.as_deref().map(escape_markdown),
             genres,
             status,
             thumbnail_url,
@@ -332,7 +328,9 @@ impl Source for Mangainua {
             chapters
         };
         let mut manga = details.unwrap_or(manga);
-        manga.initialized = true;
+        if fetch_details {
+            manga.initialized = true;
+        }
         Ok(MangaUpdate {
             manga,
             chapters,
@@ -447,9 +445,8 @@ impl Chapter {
                 .ok()
                 .map(ext_common::metadata::chapter_number_string),
             volume: self.tom.parse::<i32>().ok().map(|n| n.to_string()),
-            scanlators: scanlator.iter().cloned().collect(),
+            scanlators: scanlator.into_iter().collect(),
             chapter_number: self.num.parse::<f32>().unwrap_or(-1.0),
-            scanlator,
             date_upload: self.date.saturating_mul(1000),
             memo: Map::new(),
             ..Default::default()
@@ -732,67 +729,6 @@ fn build_search_url(
 
 fn positive(raw: &str) -> Option<i32> {
     raw.trim().parse::<i32>().ok().filter(|value| *value > 0)
-}
-
-#[derive(Default)]
-struct MarkdownText {
-    sections: Vec<String>,
-}
-
-impl MarkdownText {
-    fn add(&mut self, section: Option<String>) {
-        if let Some(section) = section
-            && !section.trim().is_empty()
-        {
-            self.sections.push(section);
-        }
-    }
-
-    fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return;
-        };
-        let votes = votes.map_or_else(String::new, |votes| format!(" ({votes})"));
-        self.add(Some(format!(
-            "{} {}{votes}",
-            rating_stars(value),
-            format_rating(value)
-        )));
-    }
-
-    fn description(&mut self, value: Option<&str>) {
-        self.add(value.map(|text| escape_markdown(text.trim())));
-    }
-
-    fn build(self) -> Option<String> {
-        let joined = self.sections.join("\n\n");
-        (!joined.is_empty()).then_some(joined)
-    }
-}
-
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before cast"
-)]
-fn rating_stars(rating: f64) -> String {
-    let halves = (rating - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5usize.saturating_sub(halves.div_ceil(2)))
-    )
-}
-
-fn format_rating(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let formatted = format!("{rounded:.2}");
-    formatted
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
 }
 
 fn escape_markdown(input: &str) -> String {

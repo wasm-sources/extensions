@@ -164,11 +164,6 @@ pub(crate) fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga
         doc.select(&parse_selector(".detail-genres a")?)
             .map(jsoup_text),
     );
-    let genre = if types.is_empty() {
-        None
-    } else {
-        Some(types.join(", "))
-    };
 
     let mut description = Builder::new();
     description.description(
@@ -182,7 +177,6 @@ pub(crate) fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga
         .map_or_else(Vec::new, |alternative| {
             whole_text(alternative).lines().map(str::to_owned).collect()
         });
-    description.alt_titles(&alt_titles, "Judul alternatif");
 
     Ok(SManga {
         url: path.to_owned(),
@@ -191,7 +185,7 @@ pub(crate) fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga
         author: fact(doc, "Author")?,
         artist: fact(doc, "Artist")?,
         status,
-        genre,
+        genres: types,
         description: description.build(),
         alt_titles,
         original_language,

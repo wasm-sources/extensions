@@ -565,7 +565,6 @@ fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceErro
         .split(" ; ")
         .map(str::to_owned)
         .collect();
-    md.alt_titles(&alt_names, "Alternative Names");
     let status = parse_status(doc.select(&status_sel).next().map(jsoup_text).as_deref());
     let genre = doc
         .select(&genre_sel)
@@ -583,7 +582,6 @@ fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceErro
             .map(str::to_owned)
             .collect(),
         alt_titles: alt_names,
-        genre: Some(genre),
         status,
         thumbnail_url: parse_thumbnail(doc, base)?,
         ..SManga::default()

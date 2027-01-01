@@ -34,11 +34,20 @@
 <meta name="format-detection" content="telephone=no">
 
 <link rel="stylesheet" href="/app.css">
-<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+<link rel="stylesheet" href="/doro.css">
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
+try {
+  for (const key of ['compact','still','quietArt']) {
+    document.documentElement.classList.toggle('ui-' + key, localStorage.getItem('doro.ui.' + key) === '1');
+  }
+} catch {}
+</script>
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
 (() => {
   try {
     const s = JSON.parse(localStorage.getItem('doro.skin.v1') || '{}');
     const root = document.documentElement;
+    root.classList.toggle('calm-ui',!!s.calm);
     const light = s.skin === 'light';
     if (s.skin && s.skin !== 'auto') root.dataset.theme = light ? 'light' : 'dark';
     if (s.skin && !['auto', 'midnight', 'light'].includes(s.skin)) root.dataset.skin = s.skin;
@@ -200,7 +209,7 @@
 <body>
 <div class="skin-bg" aria-hidden="true"></div>
 <header id="site-header"><div class="wrap bar">
-  <a class="brand" href="/">
+  <a class="brand" href="/" aria-label="Doro Toons home">
     <img class="mark" src="/brand/mark-256.png" alt="" width="34" height="34">
     <span class="wordmark">Doro<em>Toons</em></span>
   </a>
@@ -235,9 +244,13 @@
           <i style="background:#0a1420"><em style="background:#22a6f2"></em></i><span>Ocean</span></button><button type="button" role="radio" data-skin="forest" aria-checked="false">
           <i style="background:#0c140f"><em style="background:#2fbf71"></em></i><span>Forest</span></button><button type="button" role="radio" data-skin="rose" aria-checked="false">
           <i style="background:#1a0e14"><em style="background:#ff5c8a"></em></i><span>Sakura</span></button><button type="button" role="radio" data-skin="coffee" aria-checked="false">
-          <i style="background:#17120d"><em style="background:#e0893a"></em></i><span>Coffee</span></button><button type="button" role="radio" data-skin="light" aria-checked="false">
+          <i style="background:#17120d"><em style="background:#e0893a"></em></i><span>Coffee</span></button><button type="button" role="radio" data-skin="plum" aria-checked="false">
+          <i style="background:#170f1b"><em style="background:#e599fa"></em></i><span>Plum</span></button><button type="button" role="radio" data-skin="slate" aria-checked="false">
+          <i style="background:#12161d"><em style="background:#a0baf4"></em></i><span>Slate</span></button><button type="button" role="radio" data-skin="lagoon" aria-checked="false">
+          <i style="background:#081b20"><em style="background:#4ce4cd"></em></i><span>Lagoon</span></button><button type="button" role="radio" data-skin="light" aria-checked="false">
           <i style="background:#f7f6f9"><em style="background:#d81f3a"></em></i><span>Light</span></button>
       </div>
+      <label class="skin-motion"><input type="checkbox" id="skinCalm"> Reduce motion</label>
       <div class="skin-h skin-h2"><b>Background picture</b>
         <label class="skin-switch"><input type="checkbox" id="skinBgOn"><span class="sw"></span></label></div>
       <div class="skin-pic">
@@ -374,7 +387,7 @@
     <div><h3>Community</h3><ul><li><a href="/community">Community</a></li><li><a href="/whats-new">What's new</a></li><li><a href="https://discord.gg/7mz2mkn4eT">Discord server</a></li><li><a href="/register">Create an account</a></li><li><a href="/login">Sign in</a></li></ul></div>
   </div>
   <div class="foot-base">
-    <span>© 2026 Doro Toons</span>
+    <span>© 2027 Doro Toons</span>
     <a href="/sitemap.xml">Sitemap</a>
     <span class="spacer"></span>
     <a class="made-by" href="/about" title="About Doro Toons">
@@ -429,14 +442,18 @@
     <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input name="q" id="srchIn" placeholder="Title, other name, author or artist" autocomplete="off" autocapitalize="off"
       spellcheck="false" enterkeyhint="search" aria-label="Search series" aria-controls="srchList">
+    <button type="button" id="srchClear" aria-label="Clear search" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button type="button" class="srch-x" id="srchClose"><span class="sr">Close search</span><span aria-hidden="true" data-esc>Esc</span></button>
   </form>
+  <div class="jump-bar"><button type="button" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16"/></svg> Series</button><button type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg> Quick jump</button><small>Type &gt; for shortcuts</small></div>
+  <div id="searchBrowse"><a href="/browse?sort=newest"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Latest</a><a href="/browse?sort=popular"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c3 4 6 5.5 6 9a6 6 0 0 1-12 0c0-2 1-3.5 2.5-5 0 1.5.5 2.5 1.5 3 .5-2.5 1-5 2-7z"/></svg> Popular</a><a href="/random"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg> Surprise me</a></div>
+  <template id="jumpLinks"><a class="srch-item jump-link" role="option" href="/library"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15q5-1.8 10 1 5-2.8 10-1V4q-5-1.5-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></svg><span><b>Your library</b><small>Shelves and reading progress</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/settings#look"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.6" r="1.2"/></svg><span><b>Profile Studio</b><small>Frames, banners and name effects</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/community#posts"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></svg><span><b>Discussions</b><small>Post or reply in a channel</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/schedule"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Release schedule</b><small>Upcoming chapters</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/downloads"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Downloads</b><small>Read offline</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/me/panels"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span><b>Saved panels</b><small>Your favourite moments</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/notifications"><svg class="ico" viewBox="0 0 24 24"><path d="M18 16H6l1.4-2.2V10a4.6 4.6 0 0 1 9.2 0v3.8z"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg><span><b>Notifications</b><small>Updates and replies</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg><span><b>Settings</b><small>Manage your account</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/support"><svg class="ico" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-3M3 12h4v6H5q-2 0-2-2zm18 0h-4v6h3"/></svg><span><b>Support</b><small>Report an issue or view tickets</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/help"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17h.01"/></svg><span><b>Help center</b><small>Search common questions</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></template>
   <div class="srch-label" id="srchLabel" aria-live="polite"></div>
   <div class="srch-list" id="srchList" role="listbox" aria-label="Results"></div>
   <div class="srch-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span>
     <a href="/browse?adv=1">Advanced search <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </dialog>
-<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
 (() => {
   const dlg = document.getElementById('srch');
   if (!dlg || !dlg.showModal) return;          // very old browser: the plain form still works
@@ -462,13 +479,27 @@
     at = -1;
     if (!data.items.length) {
       const box = el('div', 'srch-empty');
-      box.append(el('div', '', data.q ? 'Nothing matches “' + data.q + '”.' : 'Nothing to show yet.'));
-      if (data.q) { const a = el('a', '', 'Suggest it to the team'); a.href = '/suggestions'; box.append(a); }
+      box.append(el('div', '', data.q ? 'Nothing matches “' + data.q + '”.' : 'Explore the catalogue'));
+      if(data.mode==='adult'||data.mode==='sfw'||data.hiddenGenres){
+        const why=el('p','',data.mode==='adult'?'Only 18+ titles are included.':data.mode==='sfw'?'Only SFW titles are included.':'Some genres are hidden.');
+        box.append(why);
+        if(data.mode==='adult'){
+          const change=el('form','search-scope');
+          change.method='post';change.action='/content-filter';
+          const back=el('input');back.type='hidden';back.name='back';back.value='/browse?q='+encodeURIComponent(data.q||'');
+          const switcher=el('button','btn btn-ghost','Switch to All & browse');
+          switcher.name='mode';switcher.value='all';change.append(back,switcher);box.append(change);
+        }
+        const settings=el('a','','Review content filters');settings.href='/settings#content';box.append(settings);
+      } else {
+        const more=el('a','',data.q?'Suggest it to the team':'Browse all series');
+        more.href=data.q?'/suggestions':'/browse';box.append(more);
+      }
       list.append(box);
       label.textContent = data.q ? 'No results' : '';
       return;
     }
-    label.textContent = data.q ? (data.items.length === 1 ? '1 match' : 'Top ' + data.items.length + ' matches') : 'Being read this week';
+    label.textContent = data.q ? (data.items.length === 1 ? '1 match' : 'Top ' + data.items.length + ' matches') : data.fallback ? 'Popular series' : 'Being read this week';
     for (const it of data.items) {
       const a = el('a', 'srch-item'); a.href = '/series/' + it.slug; a.setAttribute('role', 'option');
       const im = document.createElement('img'); im.src = it.cover; im.alt = ''; im.loading = 'lazy'; im.width = 44; im.height = 66;
@@ -484,15 +515,30 @@
   };
 
   const load = async (text) => {
+    document.getElementById('searchBrowse').hidden=!!text;
+    document.getElementById('srchClear').hidden=!text;
     if (text === lastQ) return;
+    at=-1;list.replaceChildren();label.textContent='Searching…';
     lastQ = text;
     ctrl?.abort(); ctrl = new AbortController();
+    const jumping=text.startsWith('>');
+    dlg.querySelectorAll('.jump-bar button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(jumping))));
+    if(jumping){
+      const query=text.slice(1).trim().toLowerCase();
+      const links=[...document.getElementById('jumpLinks').content.children].filter(a=>a.textContent.toLowerCase().includes(query));
+      list.replaceChildren(...links.map(a=>a.cloneNode(true)));
+      label.textContent=links.length?'Go to':'No matching shortcuts';
+      mark(0);
+      return;
+    }
     try {
       const res = await fetch('/search/suggest?q=' + encodeURIComponent(text), { signal: ctrl.signal, headers: { accept: 'application/json' } });
       if (!res.ok) throw 0;
       const data = await res.json();
-      if (data.q === input.value.trim()) draw(data);
-    } catch (e) { if (e?.name !== 'AbortError') { lastQ = null; } }
+      if (data.q === input.value.trim().slice(0,80)) draw(data);
+    } catch (e) { if (e?.name !== 'AbortError') { lastQ = null; label.textContent='Search unavailable';
+      const retry=el('button','btn btn-ghost','Try again');
+      retry.onclick=()=>load(input.value.trim());list.replaceChildren(retry); } }
   };
 
   const open = (text) => {
@@ -504,8 +550,19 @@
     load(input.value.trim());
   };
 
-  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(input.value.trim()), 140); });
+  dlg.querySelectorAll('.jump-bar button').forEach((b,i)=>b.onclick=()=>{
+    clearTimeout(timer);input.value=i?'> ':'';input.focus();load(input.value.trim());
+  });
+  list.addEventListener('click',event=>{if(event.target.closest('.jump-link'))dlg.close()});
+  document.getElementById('srchClear').onclick=()=>{clearTimeout(timer);input.value='';load('');input.focus();};
+  input.addEventListener('input', () => { at=-1;clearTimeout(timer); timer = setTimeout(() => load(input.value.trim()), 140); });
   input.addEventListener('keydown', (e) => {
+    if (e.key==='Enter' && input.value.trim().startsWith('>')){
+      e.preventDefault();
+      load(input.value.trim());
+      items()[at]?.click();
+      return;
+    }
     if (e.key === 'ArrowDown') { e.preventDefault(); mark(at + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
     else if (e.key === 'Enter' && at >= 0 && items()[at]) { e.preventDefault(); location.href = items()[at].href; }
@@ -545,7 +602,7 @@
   .peek-a .btn{min-height:36px;font-size:13px;justify-content:center;padding:0 12px}
   .peek-a form{display:contents}
   @media (prefers-reduced-motion:reduce){ .peek{animation:none} }
-</style><script nonce="0c275f123b03d307b89dc15bb011d8b2">
+</style><script nonce="77dc85b5641e817bd0ba033667fa165d">
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const cache = new Map();
@@ -618,7 +675,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 })();
 </script>
-<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
 document.addEventListener('submit', (e) => {
   const ask = e.target.closest('form[data-confirm]')?.dataset.confirm;
   if (ask && !window.confirm(ask)) e.preventDefault();
@@ -669,7 +726,17 @@ document.addEventListener('submit', (e) => {
   // open downwards when there is room, upwards when there is not, and never
   // past the side of the screen. 'toggle' does not bubble, so it is caught on
   // the way down instead.
-  const POPS = '.rep-pop,.mod-pop,.shelf-pop';
+  const POPS = '.rep-pop,.mod-pop,.shelf-pop,.lpk-pop';
+  const activePicks = 'details.shelf-pick[open],details.lpk[open],details:has(> .rep-pop)[open]';
+  document.addEventListener('click', e => document.querySelectorAll(activePicks).forEach(d => {
+    if (!d.contains(e.target)) d.open=false;
+  }));
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape') document.querySelectorAll(activePicks).forEach(d => {
+      d.open=false;
+      d.querySelector('summary')?.focus();
+    });
+  });
   document.addEventListener('toggle', (e) => {
     const d = e.target;
     if (!(d instanceof HTMLDetailsElement) || !d.open) return;
@@ -689,7 +756,7 @@ document.addEventListener('submit', (e) => {
   }, true);
 })();
 </script>
-<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
 (() => {
   const menu = document.getElementById('skinMenu');
   if (!menu) return;
@@ -703,6 +770,8 @@ document.addEventListener('submit', (e) => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
   function apply() {
+    root.classList.toggle('calm-ui',!!S.calm);
+    document.getElementById('skinCalm').checked=!!S.calm;
     const light = S.skin === 'light';
     if (S.skin === 'auto') delete root.dataset.theme; else root.dataset.theme = light ? 'light' : 'dark';
     if (['auto', 'midnight', 'light'].includes(S.skin)) delete root.dataset.skin; else root.dataset.skin = S.skin;
@@ -749,8 +818,8 @@ document.addEventListener('submit', (e) => {
     try { localStorage.removeItem(IMG); } catch {}
     S.bg = false; save(); apply(); note('Picture removed.');
   });
+  document.getElementById('skinCalm').onchange=e=>{S.calm=e.target.checked;save();apply();};
   document.getElementById('skinReset').addEventListener('click', () => {
-    try { localStorage.removeItem(IMG); } catch {}
     S = { ...DEF }; save(); apply(); note('Back to the default look.');
   });
 
@@ -787,7 +856,7 @@ document.addEventListener('submit', (e) => {
   paint();
 })();
 </script>
-<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
 (() => {
   const forms = document.querySelectorAll('form.cf-seg');
   if (!forms.length) return;
@@ -808,10 +877,11 @@ document.addEventListener('submit', (e) => {
 <template id="ndgIcons">
   <i data-n="saver"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></i><i data-n="offline"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M19 13a10 10 0 0 0-2.4-1.6M2 9.5a15 15 0 0 1 4-2.4M22 9.5A15 15 0 0 0 10.5 6M12 20h.01"/></svg></i><i data-n="install"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i>
   <i data-n="signin"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i><i data-n="push"><svg class="ico" viewBox="0 0 24 24"><path d="M18 16H6l1.4-2.2V10a4.6 4.6 0 0 1 9.2 0v3.8z"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></i><i data-n="ok"><svg class="ico" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></i>
+  <i data-n="checkin"><svg class="ico" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8z"/></svg></i><i data-n="tip"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></i>
 </template>
-<script nonce="0c275f123b03d307b89dc15bb011d8b2">
+<script nonce="77dc85b5641e817bd0ba033667fa165d">
 (() => {
-  const ON = {"saver":true,"install":true,"signin":true,"push":true};
+  const ON = {"saver":true,"install":true,"signin":true,"push":true,"checkin":true,"tips":true};
   const SIGNED = false;
   const box = document.getElementById('ndg');
   if (!box) return;
@@ -934,18 +1004,35 @@ document.addEventListener('submit', (e) => {
   }
 
   // ------------------------------------------------------------ invitations
-  // In a chapter they wait for its end; elsewhere for a short while on the page.
+  // Leave the chapter and its end controls free of promotional prompts.
   const invitations = [];
   function whenReady(fn) {
-    if (inReader) {
-      const end = document.getElementById('rdEnd');
-      if (!end || !('IntersectionObserver' in window)) return;
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } });
-      io.observe(end);
-    } else setTimeout(fn, 12000);
+    if (!inReader) setTimeout(fn, 12000);
   }
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+
+  // The daily check-in. Most readers never open Earn XP, so they never learn
+  // that seven days in a row gives a free chapter: this tells them once a day.
+  // It does not check in for them: the button opens the Community page at the
+  // check-in card, so the reader presses it there and sees the rest of the
+  // page on the way. Asked of the site at most once a day here.
+  const today = new Date().toISOString().slice(0, 10);
+  invitations.push(async () => {
+    if (!SIGNED || !ON.checkin || L.get('ci.day', '') === today) return null;
+    let st = null;
+    try { st = await (await fetch('/checkin/state', { headers: { accept: 'application/json' } })).json(); } catch { return null; }
+    if (!st?.signedIn || st.done) { L.set('ci.day', today); return null; }
+    const week = st.n === 7 ? 'Day 7 — today gives a free-chapter ticket' : 'Day ' + st.n + ' of 7 — check in for today';
+    return { key: 'checkin', icon: 'checkin', tone: 'var(--xp)', title: week,
+      text: (st.n === 7 ? 'Check in to get it: one locked chapter of your choice, free, any time this week. Plus +' + st.xp + ' XP.'
+        : 'Check in every day for a week and day 7 gives you a free-chapter ticket. Today: +' + st.xp + ' XP. Miss a day and the week starts over.')
+        + ' Press it on the Community page.',
+      actions: [['Check in on Community', () => {
+        L.set('ci.day', today);
+        location.href = '/community#checkin';
+      }, true], ['Not today', () => { L.set('ci.day', today); hide(); }]] };
+  });
 
   // The app.
   invitations.push(() => {
@@ -997,10 +1084,28 @@ document.addEventListener('submit', (e) => {
       }, true], ['Not now', () => { sleep('push', 7); hide(); }]] };
   });
 
+  // Things most readers never find. One every few days, each shown once.
+  const TIPS = [
+    ['Hold a page to react to it', 'Press and hold any page in a chapter (right-click on a computer) to react to that page or report a problem with it.', null],
+    ['Read without internet', 'The download button on a series page keeps chapters on this device. They open on the plane, in the metro, anywhere.', '/downloads'],
+    ['Badges for how you read', 'Night owl, Binge reader, On fire… see which ones you have and how close you are to the next.', '/xp'],
+    ['Your month, as a story picture', 'Chapters, favourite series, streak and where you rank — saved as an image to share.', '/wrapped'],
+  ];
+  invitations.push(() => {
+    if (!SIGNED || !ON.tips || asleep('tips')) return null;
+    const seen = L.get('tips.seen', []);
+    const i = TIPS.findIndex((t, k) => !seen.includes(k));
+    if (i < 0) return null;
+    const [title, text, href] = TIPS[i];
+    L.set('tips.seen', [...seen, i]); sleep('tips', 3);
+    return { key: 'tips', sleepDays: 3, icon: 'tip', tone: 'var(--info)', title, text,
+      actions: href ? [['Show me', { href }, true], ['Got it', () => hide()]] : [['Got it', () => hide(), true]] };
+  });
+
   if (!sess.get('invited')) {
-    whenReady(() => {
+    whenReady(async () => {
       if (current || sess.get('invited')) return;
-      for (const make of invitations) { const n = make(); if (n) { show(n); break; } }
+      for (const make of invitations) { const n = await make(); if (n) { show(n); break; } }
     });
   }
 })();
@@ -1009,6 +1114,6 @@ document.addEventListener('submit', (e) => {
 
 
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="0c275f123b03d307b89dc15bb011d8b2" data-cf-beacon='{"version":"2024.11.0","token":"9331303eee4b4dc69da2f5ac1bd80de1","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="77dc85b5641e817bd0ba033667fa165d" data-cf-beacon='{"version":"2024.11.0","token":"9331303eee4b4dc69da2f5ac1bd80de1","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -3,8 +3,6 @@ use scraper::Html;
 use serde::Deserialize;
 use serde_json::Map;
 
-use crate::markdown::MarkdownDescription;
-
 #[derive(Deserialize)]
 pub(crate) struct Rendered {
     pub rendered: String,
@@ -78,11 +76,8 @@ impl Post {
                 .collect()
         };
         manga.author = joined(&names("post_tag"));
-        manga.genre = joined(&names("category"));
+        manga.genres = names("category");
         let series = names("series");
-        manga.description = MarkdownDescription::default()
-            .field("Serie", &series)
-            .build();
         if let Some(value) = joined(&series) {
             manga.extra_info = vec![ext_common::api::ExtraInfo {
                 label: "Serie".to_owned(),

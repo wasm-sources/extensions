@@ -310,7 +310,7 @@ fn complete_to_smanga(manga: &CompleteManga) -> SManga {
         title: Some(manga.title.clone()),
         thumbnail_url: Some(format!("{IMAGE_URL}/{}", manga.poster_id)),
         description: manga.description.clone(),
-        genres: genres.clone(),
+        genres,
         rating: manga.rate.and_then(|score| {
             ext_common::metadata::rating_from_scale(
                 score,
@@ -347,7 +347,6 @@ fn complete_to_smanga(manga: &CompleteManga) -> SManga {
                     })
             })
             .collect(),
-        genre: Some(genres.join(", ")),
         artist: manga.artists.as_ref().map(|items| items.join(", ")),
         author: manga.authors.as_ref().map(|items| items.join(", ")),
         status: status_of(manga.title_status.as_deref()),
@@ -679,9 +678,7 @@ fn preference_list(prefs: &Prefs) -> Vec<Preference> {
         Preference::SwitchPreference {
             key: Some(PREF_HIDE_LOCKED.to_owned()),
             title: Some("Приховувати платні розділи".to_owned()),
-            summary: Some(
-                "Може викликати помилки при оновленні. Будуть відмічені іконкою: 🔒".to_owned(),
-            ),
+            summary: Some("Може викликати помилки при оновленні.".to_owned()),
             visible: true,
             enabled: true,
             current_value: Some(prefs.hide_locked),

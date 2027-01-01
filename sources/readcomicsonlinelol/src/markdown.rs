@@ -61,15 +61,8 @@ fn escape_backticks(text: &str) -> String {
 }
 
 #[must_use]
-pub(crate) fn description(text: Option<&str>, publisher: Option<&str>) -> Option<String> {
-    let mut sections: Vec<String> = Vec::new();
-    if let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(escape(text));
-    }
-    if let Some(publisher) = publisher.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(format!("**Publisher:** {}", escape(publisher)));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+pub(crate) fn description(text: Option<&str>) -> Option<String> {
+    text.map(str::trim).filter(|s| !s.is_empty()).map(escape)
 }
 
 #[cfg(test)]
@@ -77,13 +70,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn description_sections_are_separated_by_a_blank_line() {
-        assert_eq!(
-            description(Some("  A story.  "), Some("DC Comics")).as_deref(),
-            Some("A story.\n\n**Publisher:** DC Comics")
-        );
-        assert_eq!(description(None, None), None);
-        assert_eq!(description(Some("   "), None), None);
+    fn description_trims_blank_text() {
+        assert_eq!(description(Some(" A story. ")).as_deref(), Some("A story."));
+        assert_eq!(description(None), None);
+        assert_eq!(description(Some("  ")), None);
     }
 
     #[test]

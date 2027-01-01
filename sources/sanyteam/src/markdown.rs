@@ -16,10 +16,6 @@ static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 static MARKDOWN_BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
-}
-
 fn escape_markdown_syntax(input: &str) -> String {
     let s = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
@@ -430,20 +426,6 @@ impl MarkdownDescription {
         self.add(element.map(|el| element_to_markdown(el, base)));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[&str]) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut items: Vec<String> = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if trimmed.is_empty() || seen.contains(&trimmed) {
-                continue;
-            }
-            seen.push(trimmed);
-            items.push(escape_markdown(trimmed));
-        }
-        self.add(markdown_list("Alternative Names", &items));
-    }
-
     #[must_use]
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
@@ -452,18 +434,6 @@ impl MarkdownDescription {
             Some(self.sections.join("\n\n"))
         }
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    if items.is_empty() {
-        return None;
-    }
-    let lines: Vec<String> = items.iter().map(|item| format!("- {item}")).collect();
-    Some(format!(
-        "**{}:**\n{}",
-        escape_markdown(label),
-        lines.join("\n")
-    ))
 }
 
 #[cfg(test)]

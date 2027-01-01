@@ -107,7 +107,7 @@ impl Manga {
         }
     }
 
-    fn genres(&self) -> String {
+    fn genres(&self) -> Vec<String> {
         let mut genres: Vec<String> = Vec::new();
         match self.kind.as_deref() {
             Some("manga") => genres.push("Manga".to_owned()),
@@ -120,12 +120,11 @@ impl Manga {
                 genres.push(genre.clone());
             }
         }
-        genres.join(", ")
+        genres
     }
 
     pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
-        description.rating(self.rating.filter(|rating| *rating > 0.0), 5.0, None);
         description.description(self.description.as_deref());
         let mut titles: Vec<String> = Vec::new();
         if let Some(title_ar) = &self.title_ar {
@@ -134,7 +133,6 @@ impl Manga {
         titles.extend(self.alt_titles.iter().cloned());
         let lowered = self.title.to_lowercase();
         titles.retain(|title| title.to_lowercase() != lowered);
-        description.alt_titles(&titles, "Alternative Names");
 
         SManga {
             url: self.slug.clone(),
@@ -143,7 +141,7 @@ impl Manga {
             author: valid(self.author.as_ref()),
             artist: valid(self.artist.as_ref()),
             description: description.build(),
-            genre: Some(self.genres()),
+            genres: self.genres(),
             status: self.status(),
             rating: self
                 .rating

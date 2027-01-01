@@ -64,12 +64,6 @@ impl TitleDetails {
             description.push_str("\n\n");
             description.push_str(copyright);
         }
-        if let Some(alt_title) = &self.alt_title
-            && !alt_title.trim().is_empty()
-        {
-            description.push_str("\n\nAlternative Title: ");
-            description.push_str(alt_title);
-        }
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -81,12 +75,9 @@ impl TitleDetails {
                     .join(", ")
             }),
             description: Some(description),
-            genre: self.genres.as_ref().map(|genres| {
-                genres
-                    .iter()
-                    .map(|genre| genre.name.clone())
-                    .collect::<Vec<_>>()
-                    .join(", ")
+            genre: None,
+            genres: self.genres.as_ref().map_or_else(Vec::new, |genres| {
+                genres.iter().map(|genre| genre.name.clone()).collect()
             }),
             thumbnail_url: self.cover_image_url.clone(),
             alt_titles: self
@@ -139,11 +130,7 @@ impl ChapterResources {
 
     #[must_use]
     pub(crate) fn to_schapter(&self) -> SChapter {
-        let name = if self.is_locked() {
-            format!("💳 {}", self.title)
-        } else {
-            self.title.clone()
-        };
+        let name = self.title.clone();
         SChapter {
             url: self.id.clone(),
             name,
@@ -204,7 +191,7 @@ mod tests {
             title: "第12話".to_owned(),
         };
         let s_chapter = chapter.to_schapter();
-        assert_eq!(s_chapter.name, "💳 第12話");
+        assert_eq!(s_chapter.name, "第12話");
         assert_eq!(s_chapter.chapter_number, 12.0);
         assert_eq!(s_chapter.date_upload, 1_711_722_600_000);
         assert!(chapter.is_locked());
@@ -230,6 +217,6 @@ mod tests {
         let manga = details.to_smanga();
         assert_eq!(manga.description.as_deref(), Some("null\n\n(C)X"));
         assert_eq!(manga.author.as_deref(), Some("漫画: わかさこばと"));
-        assert_eq!(manga.genre.as_deref(), Some("恋愛"));
+        assert_eq!(manga.genres, vec!["恋愛".to_owned()]);
     }
 }

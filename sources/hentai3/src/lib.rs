@@ -603,19 +603,12 @@ fn parse_manga_details(
     let title = shorten_title(&full, full_title);
 
     let mut builder = markdown::Builder::new();
-    builder.field("Pages", get_num_pages(doc)?);
-    builder.field_list("Categories", &tag_names(doc, "category")?);
-    builder.field_list("Groups", &tag_names(doc, "groups")?);
-    builder.field_list("Series", &tag_names(doc, "series")?);
-    builder.field_list("Characters", &tag_names(doc, "characters")?);
     builder.field_list("Languages", &tag_names(doc, "language")?);
-    builder.links("Code", &get_codes(doc)?);
     let alt = if full == title {
         Vec::new()
     } else {
         vec![full]
     };
-    builder.alt_titles("Full Title", &alt);
 
     Ok(SManga {
         url: strip_domain(response_url),
@@ -658,7 +651,6 @@ fn parse_manga_details(
                 })
         })
         .collect(),
-        genre: Some(genres.join(", ")),
         genres,
         thumbnail_url: select_first(doc, "#main-info img")?
             .map(|image| image_url(image, response_url)),

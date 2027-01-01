@@ -60,28 +60,6 @@ impl MarkdownDescription {
         self.add(text.map(|value| escape_markdown(value.trim())));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines: Vec<String> = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if title.is_empty() || seen.contains(&title) {
-                continue;
-            }
-            seen.push(title);
-            lines.push(escape_markdown(title));
-        }
-        if lines.is_empty() {
-            return;
-        }
-        let mut list = format!("**{}:**", escape_markdown(label));
-        for line in lines {
-            list.push_str("\n- ");
-            list.push_str(&line);
-        }
-        self.add(Some(list));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
@@ -102,19 +80,5 @@ mod tests {
         assert_eq!(escape_markdown("# heading"), r"\# heading");
         assert_eq!(escape_markdown("1. item"), r"1\. item");
         assert_eq!(escape_markdown("a `pair` of ticks"), "a \\`pair` of ticks");
-    }
-
-    #[test]
-    fn joins_description_and_alt_titles() {
-        let mut builder = MarkdownDescription::default();
-        builder.description(Some(" plain "));
-        builder.alt_titles(
-            &["One".to_owned(), "Two".to_owned(), "One".to_owned()],
-            "Also known as",
-        );
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("plain\n\n**Also known as:**\n- One\n- Two")
-        );
     }
 }

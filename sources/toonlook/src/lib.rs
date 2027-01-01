@@ -178,7 +178,12 @@ impl ToonLook {
         manga.alt_titles = text_or_null(doc.select(&parse_selector(".manga-titles h2")?).next())
             .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect());
         manga.description = Some(description(doc)?);
-        manga.genre = optional_list(doc, ".manga-genres a")?;
+        manga.genres = doc
+            .select(&parse_selector(".manga-genres a")?)
+            .map(jsoup_text)
+            .filter(|s| !s.is_empty())
+            .collect();
+        manga.genre = None;
         manga.author = optional_list(
             doc,
             "div.items-start a[rel=tag][href*='/manga-author/'] > span:first-child",
@@ -290,21 +295,10 @@ fn manga_from_element(element: scraper::ElementRef<'_>, base: &Url) -> Result<SM
 
 fn description(doc: &Html) -> Result<String, SourceError> {
     let content = parse_selector(".manga-desc__content")?;
-    let alternative = parse_selector(".manga-titles h2")?;
-    let mut description = doc
+    Ok(doc
         .select(&content)
         .next()
-        .map_or_else(String::new, jsoup_text);
-    if let Some(titles) = text_or_null(doc.select(&alternative).next()) {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Alternative Titles:\n");
-        for title in titles.split(", ") {
-            let _formatted = writeln!(description, "- {title}");
-        }
-    }
-    Ok(description)
+        .map_or_else(String::new, jsoup_text))
 }
 
 fn optional_list(doc: &Html, css: &str) -> Result<Option<String>, SourceError> {
@@ -584,7 +578,8 @@ impl Source for ToonLook {
         if self.lang() == "all" {
             details.language = ext_common::metadata::to_manga_language(
                 doc.select(&parse_selector("a.chapter-item")?)
-                    .flat_map(languages),
+                    .flat_map(languages)
+                    .filter(|s| !s.is_empty()),
             );
         }
         let chapters = self.parse_chapter_list(&doc, &base)?;

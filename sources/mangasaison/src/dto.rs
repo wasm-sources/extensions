@@ -1,5 +1,4 @@
 use ext_common::api::{SChapter, SManga, SourceError, UpdateStrategy};
-use scraper::Html;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -222,42 +221,17 @@ pub(crate) fn hit_to_manga(hit: &Hit) -> SManga {
 }
 
 pub(crate) fn title_to_manga(title: &BookTitle) -> SManga {
-    let mut description = String::new();
-    if let Some(long) = title.long_description.as_deref() {
-        description.push_str(&html_text(long));
-    }
-    if let Some(kana) = title
-        .title_name_kana
+    let description = title
+        .long_description
         .as_deref()
-        .filter(|kana| !kana.is_empty())
-    {
-        description.push_str("\n\nAlternative Title: ");
-        description.push_str(kana);
-    }
-    if let Some(publisher) = title
-        .publisher_name
-        .as_deref()
-        .filter(|publisher| !publisher.is_empty())
-    {
-        description.push_str("\n\nPublisher: ");
-        description.push_str(publisher);
-    }
-    if let Some(magazine) = title
-        .magazine_name
-        .as_deref()
-        .filter(|magazine| !magazine.is_empty())
-    {
-        description.push_str("\n\nMagazine: ");
-        description.push_str(magazine);
-    }
-    let genre = title
+        .map(|html| ext_common::markdown::html_to_markdown(html, "", false));
+    let genres = title
         .genres
         .as_deref()
         .unwrap_or_default()
         .iter()
         .filter_map(|genre| genre.genre.as_ref()?.name.clone())
-        .collect::<Vec<_>>()
-        .join(", ");
+        .collect();
     SManga {
         url: String::new(),
         title: Some(title.title_name.clone()),
@@ -279,8 +253,8 @@ pub(crate) fn title_to_manga(title: &BookTitle) -> SManga {
                 })
         })
         .collect(),
-        description: Some(description),
-        genre: Some(genre),
+        description,
+        genres,
         status: if title.has_last_volume == Some(true) {
             STATUS_COMPLETED
         } else {
@@ -294,10 +268,8 @@ pub(crate) fn title_to_manga(title: &BookTitle) -> SManga {
 }
 
 pub(crate) fn content_to_chapter(content: &BookContent, date_upload: i64) -> SChapter {
-    let prefix = if content.is_locked() {
-        "🔒 "
-    } else if content.is_preview() {
-        "🔒 (Preview) "
+    let prefix = if content.is_preview() {
+        "(Preview) "
     } else {
         ""
     };
@@ -315,12 +287,6 @@ pub(crate) fn content_to_chapter(content: &BookContent, date_upload: i64) -> SCh
     if let Some(id) = readable_id {
         memo.insert("distributionId".to_owned(), Value::String(id));
     }
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_precision_loss,
-        reason = "SChapter.chapter_number is f32 (ADR-010)"
-    )]
-    let chapter_number = content.volume_no.map_or(-1.0, |volume| volume as f32);
     SChapter {
         content_access: if content.is_locked() || content.is_preview() {
             ext_common::api::ContentAccess::Locked
@@ -330,7 +296,8 @@ pub(crate) fn content_to_chapter(content: &BookContent, date_upload: i64) -> SCh
         volume: content.volume_no.map(|n| n.to_string()),
         url: content.distribution_id.clone(),
         name: format!("{prefix}{}", content.content_name),
-        chapter_number,
+        chapter_number: -1.0,
+        number: Some("nan".to_owned()),
         scanlator: None,
         date_upload,
         memo,
@@ -342,95 +309,9 @@ pub(crate) fn parse_json<T: for<'de> Deserialize<'de>>(body: &[u8]) -> Result<T,
     serde_json::from_slice(body).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-fn html_text(html: &str) -> String {
-    let document = Html::parse_fragment(html);
-    let mut out = String::new();
-    walk(&document, &mut out);
-    normalise(&out)
-}
-
-fn walk(document: &Html, out: &mut String) {
-    for node in document.tree.nodes() {
-        match node.value() {
-            scraper::Node::Text(text) => out.push_str(&text.text),
-            scraper::Node::Element(element) => {
-                let name = element.name();
-                if name == "br" || is_block(name) {
-                    out.push(' ');
-                }
-            }
-            scraper::Node::Document
-            | scraper::Node::Fragment
-            | scraper::Node::Doctype(_)
-            | scraper::Node::Comment(_)
-            | scraper::Node::ProcessingInstruction(_) => {}
-        }
-    }
-}
-
-fn is_block(name: &str) -> bool {
-    matches!(
-        name,
-        "p" | "div"
-            | "li"
-            | "ul"
-            | "ol"
-            | "tr"
-            | "td"
-            | "th"
-            | "table"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "h5"
-            | "h6"
-            | "section"
-            | "article"
-            | "header"
-            | "footer"
-            | "blockquote"
-            | "pre"
-            | "hr"
-    )
-}
-
-pub(crate) fn normalise(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut space = false;
-    for ch in text.chars() {
-        if matches!(ch, ' ' | '\t' | '\n' | '\r' | '\u{c}') {
-            space = !out.is_empty();
-            continue;
-        }
-        if space {
-            out.push(' ');
-            space = false;
-        }
-        out.push(ch);
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn html_text_keeps_ideographic_spaces_and_turns_breaks_into_spaces() {
-        assert_eq!(
-            html_text("ピンポーン！\u{3000}いざ。<br>デリから"),
-            "ピンポーン！\u{3000}いざ。 デリから"
-        );
-        assert_eq!(html_text("<p>a</p><p>b</p>"), "a b");
-        assert_eq!(html_text("  a\n\t b  "), "a b");
-    }
-
-    #[test]
-    fn normalise_collapses_ascii_whitespace_only() {
-        assert_eq!(normalise(" a \u{3000} b "), "a \u{3000} b");
-        assert_eq!(normalise("a\r\n\r\nb"), "a b");
-    }
 
     #[test]
     fn locked_preview_and_free_chapters_are_classified() {
@@ -446,12 +327,12 @@ mod tests {
         };
         assert!(content.is_locked());
         assert!(!content.is_preview());
-        assert_eq!(content_to_chapter(&content, 0).name, "🔒 Chapter");
+        assert_eq!(content_to_chapter(&content, 0).name, "Chapter");
         content.sample_distribution_id = Some("sample".to_owned());
         assert!(!content.is_locked());
         assert!(content.is_preview());
         let chapter = content_to_chapter(&content, 0);
-        assert_eq!(chapter.name, "🔒 (Preview) Chapter");
+        assert_eq!(chapter.name, "(Preview) Chapter");
         assert_eq!(
             chapter.memo.get("distributionId"),
             Some(&Value::from("sample"))
@@ -460,7 +341,8 @@ mod tests {
         content.current_price = Some(0);
         let chapter = content_to_chapter(&content, 0);
         assert_eq!(chapter.name, "Chapter");
-        assert!((chapter.chapter_number - 3.0).abs() < f32::EPSILON);
+        assert_eq!(chapter.volume.as_deref(), Some("3"));
+        assert_eq!(chapter.number.as_deref(), Some("nan"));
         assert!(chapter.memo.is_empty());
     }
 }

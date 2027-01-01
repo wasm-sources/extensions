@@ -94,7 +94,6 @@ pub(crate) struct DetailImage {
 pub(crate) struct ContentWarning {
     pub name: String,
     pub min_age: i64,
-    pub description: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -245,7 +244,7 @@ impl WorkDetails {
             status(self.publication_status.as_ref()),
             &tags,
         );
-        manga.description = Some(self.description(alternatives, groups));
+        manga.description = self.description();
         manga.original_language = self
             .kind
             .code
@@ -296,33 +295,13 @@ impl WorkDetails {
         manga
     }
 
-    fn description(&self, alternatives: &[AlternativeName], groups: &[String]) -> String {
+    fn description(&self) -> Option<String> {
         let mut markdown = MarkdownDescription::default();
         markdown.info(&self.kind.name);
         if let Some(synopsis) = &self.synopsis {
             markdown.description_text(synopsis);
         }
-        let translators = groups.join(", ");
-        markdown.field("Traducción", Some(translators.as_str()));
-        let warnings: Vec<String> = self
-            .work_content_warnings
-            .iter()
-            .map(|warning| {
-                once(format!("{} ({}+)", warning.name, warning.min_age))
-                    .chain(warning.description.clone())
-                    .collect::<Vec<_>>()
-                    .join(": ")
-            })
-            .collect();
-        markdown.alt_titles(&warnings, "Advertencias de contenido");
-        let mut sorted: Vec<&AlternativeName> = alternatives.iter().collect();
-        sorted.sort_by_key(|alternative| alternative.sort_ordex);
-        let names: Vec<String> = sorted
-            .iter()
-            .map(|alternative| alternative.alternative_name.clone())
-            .collect();
-        markdown.alt_titles(&names, "Nombres alternativos");
-        markdown.build().unwrap_or_default()
+        markdown.build()
     }
 }
 
@@ -332,12 +311,12 @@ impl WorkContent {
         &self,
         work_id: &str,
         work_slug: &str,
-        scanlator: Option<&str>,
+        scanlators: &[String],
     ) -> Vec<SChapter> {
         let mut chapters: Vec<SChapter> =
             lector_chapters(self.chapters.as_deref().unwrap_or_default())
                 .into_iter()
-                .map(|chapter| chapter.to_schapter(work_id, work_slug, scanlator, None))
+                .map(|chapter| chapter.to_schapter(work_id, work_slug, scanlators, None))
                 .collect();
         let mut volumes: Vec<&Volume> = self.volumes.iter().flatten().collect();
         volumes.sort_by_key(|volume| volume.order_index);
@@ -346,7 +325,7 @@ impl WorkContent {
                 chapters.push(chapter.to_schapter(
                     work_id,
                     work_slug,
-                    scanlator,
+                    scanlators,
                     volume.display_number.as_deref(),
                 ));
             }
@@ -366,7 +345,7 @@ impl Chapter {
         &self,
         work_id: &str,
         work_slug: &str,
-        scanlator: Option<&str>,
+        scanlators: &[String],
         volume: Option<&str>,
     ) -> SChapter {
         let name = once(volume.map(|volume| format!("Vol. {volume}")))
@@ -398,7 +377,7 @@ impl Chapter {
             volume: volume
                 .and_then(|value| value.parse::<i32>().ok())
                 .map(|value| value.to_string()),
-            scanlator: scanlator.map(str::to_owned),
+            scanlators: scanlators.to_vec(),
             memo,
             ..Default::default()
         }
@@ -448,7 +427,7 @@ fn base_manga(
         artist: None,
         author: None,
         description,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres: genres.to_vec(),
         status,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,

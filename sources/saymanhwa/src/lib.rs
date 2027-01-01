@@ -412,8 +412,7 @@ fn manga_details(
         .collect();
     let mut all_genres: Vec<String> = kind.iter().cloned().collect();
     all_genres.extend(genres);
-    let genre = distinct(&all_genres).join(", ");
-    let genre = (!genre.is_empty()).then_some(genre);
+    let genres = distinct(&all_genres);
 
     let alt_titles = doc
         .select(&selector(".series-v72-alt")?)
@@ -426,7 +425,6 @@ fn manga_details(
         doc.select(&selector(".series-v72-description")?).next(),
         base,
     );
-    builder.alt_titles(alt_titles.clone(), "Alternative Names");
 
     Ok(SManga {
         url: strip_domain(manga_url),
@@ -443,7 +441,8 @@ fn manga_details(
             .map(str::to_owned),
         alt_titles,
         description: builder.build(),
-        genre,
+        genres,
+        genre: None,
         status,
         ..SManga::default()
     })

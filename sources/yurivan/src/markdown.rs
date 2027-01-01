@@ -1,5 +1,3 @@
-use std::fmt::Write as _;
-
 use chrono::DateTime;
 
 const SEPARATOR: &str = "---";
@@ -93,31 +91,6 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before the cast"
-)]
-fn rating_stars(rating: f64, max: f64) -> String {
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5usize.saturating_sub(halves.div_ceil(2)))
-    )
-}
-
-fn format_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let formatted = format!("{rounded:.2}");
-    formatted
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
@@ -129,21 +102,6 @@ impl MarkdownDescription {
             return;
         };
         self.sections.push(section);
-    }
-
-    pub(crate) fn rating(&mut self, value: f64, max: f64, votes: Option<i64>) {
-        if !value.is_finite() {
-            return;
-        }
-        let mut text = format!("{} {}", rating_stars(value, max), format_number(value));
-        if let Some(votes) = votes {
-            let _formatted = write!(text, " ({votes})");
-        }
-        self.add(Some(text));
-    }
-
-    pub(crate) fn separator(&mut self) {
-        self.add(Some(SEPARATOR.to_owned()));
     }
 
     pub(crate) fn description(&mut self, text: Option<&str>) {
@@ -177,22 +135,6 @@ pub(crate) fn parse_instant(raw: Option<&str>) -> i64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn ratings_are_stars_out_of_five() {
-        let mut builder = MarkdownDescription::default();
-        builder.rating(3.87, 5.0, Some(166));
-        builder.separator();
-        builder.description(Some("A shy girl."));
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("★★★★☆ 3.87 (166)\n\n---\n\nA shy girl.")
-        );
-
-        let mut perfect = MarkdownDescription::default();
-        perfect.rating(5.0, 5.0, None);
-        assert_eq!(perfect.build().as_deref(), Some("★★★★★ 5"));
-    }
 
     #[test]
     fn blocks_and_inline_markers_are_escaped() {

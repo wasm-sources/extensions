@@ -2,7 +2,6 @@ mod dates;
 mod dto;
 mod filters;
 mod flight;
-mod markdown;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 

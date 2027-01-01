@@ -189,7 +189,7 @@ fn to_s_manga(series: &SeriesDto, status: i32) -> SManga {
         thumbnail_url: series.image().map(str::to_owned),
         author: series.writer().map(str::to_owned),
         artist: series.illustrator().map(str::to_owned),
-        genre: series.genres(),
+        genres: series.genres().to_vec(),
         status,
         description: series.description(),
         extra_info: series

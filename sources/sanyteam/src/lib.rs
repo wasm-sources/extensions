@@ -174,11 +174,6 @@ impl SanyTeam {
                 genres.push(name);
             }
         }
-        let genre = if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        };
         let status = match Self::info_value(doc, "Tình Trạng")?
             .map(|value| value.to_lowercase())
             .as_deref()
@@ -191,17 +186,15 @@ impl SanyTeam {
             .map_or_else(Vec::new, |value| {
                 value.split(", ").map(str::to_owned).collect()
             });
-        let alt_refs: Vec<&str> = alt_titles.iter().map(String::as_str).collect();
         let mut description = MarkdownDescription::new();
         description.description(doc.select(&description_sel).next(), base);
-        description.alt_titles(&alt_refs);
         Ok(SManga {
             url: path.to_owned(),
             title: Some(jsoup_text(title)),
             artist: None,
             author: Self::info_value(doc, "Tác Giả")?,
             description: description.build(),
-            genre,
+            genres,
             status,
             thumbnail_url: doc
                 .select(&thumb_sel)
@@ -256,7 +249,7 @@ impl SanyTeam {
                 name: jsoup_text(link),
                 chapter_number,
                 number,
-                scanlator: group.clone(),
+                scanlators: group.iter().cloned().collect(),
                 date_upload,
                 memo: Map::new(),
                 ..Default::default()

@@ -1,7 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::fmt::Write as _;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -192,7 +191,7 @@ impl OriYami {
 }
 
 fn manga_item(item: &MangaItem) -> SManga {
-    let genre = item.genres.as_ref().map(|genres| {
+    let genres = item.genres.as_ref().map_or_else(Vec::new, |genres| {
         [item.manga_type.clone()]
             .into_iter()
             .chain(genres.iter().cloned())
@@ -202,13 +201,12 @@ fn manga_item(item: &MangaItem) -> SManga {
                 }
                 out
             })
-            .join(", ")
     });
     SManga {
         url: item.slug.clone(),
         title: Some(item.title.clone()),
         thumbnail_url: item.cover_url.clone(),
-        genre,
+        genres,
         status: parse_status(item.status.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
@@ -275,7 +273,7 @@ fn details_manga(details: &MangaDetails) -> SManga {
         } else {
             Some(details.mangakas.join(", "))
         },
-        genre: Some(genre.join(", ")),
+        genres: genre,
         status: parse_status(details.status.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
@@ -286,48 +284,12 @@ fn details_manga(details: &MangaDetails) -> SManga {
 }
 
 fn description(details: &MangaDetails) -> Option<String> {
-    let mut info: Vec<String> = Vec::new();
-    if details.rating_count > 0 {
-        info.push(format!(
-            "★ {:.1} ({})",
-            details.avg_rating, details.rating_count
-        ));
-    }
-    if let Some(year) = details.release_year {
-        info.push(year.to_string());
-    }
-    if details.has_anime_adaptation {
-        info.push("Has anime".to_owned());
-    }
     let mut out = String::new();
-    if !info.is_empty() {
-        out.push_str(&info.join(" · "));
-        out.push_str("\n\n");
+    if details.has_anime_adaptation {
+        out.push_str("Has anime\n\n");
     }
     if let Some(synopsis) = &details.synopsis {
         out.push_str(synopsis.trim());
-        out.push_str("\n\n");
-    }
-    let alt_names: Vec<String> = details
-        .alternative_names
-        .iter()
-        .map(|name| capitalize_words(collapse_whitespace(name).trim()))
-        .filter(|name| !name.is_empty())
-        .collect();
-    if !alt_names.is_empty() {
-        out.push_str("**Alternative names:**\n");
-        for name in &alt_names {
-            out.push_str("- ");
-            out.push_str(name);
-            out.push('\n');
-        }
-        out.push('\n');
-    }
-    if !details.sources.is_empty() {
-        out.push_str("**Links:**\n");
-        for source in &details.sources {
-            let _formatted = writeln!(out, "- [{}]({})", source.label, source.url);
-        }
     }
     let out = out.trim().to_owned();
     if out.is_empty() { None } else { Some(out) }

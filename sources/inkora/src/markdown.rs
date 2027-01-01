@@ -112,15 +112,6 @@ impl Sections {
         self.last_is_rating = false;
     }
 
-    pub(crate) fn rating(&mut self, text: &str) {
-        if text.trim().is_empty() {
-            return;
-        }
-        self.parts.push(text.to_owned());
-        self.last_is_inline = false;
-        self.last_is_rating = true;
-    }
-
     fn add_inline(&mut self, text: &str) {
         if text.trim().is_empty() {
             return;
@@ -153,28 +144,6 @@ impl Sections {
         self.add_inline(&joined);
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut distinct: Vec<&str> = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if trimmed.is_empty() || distinct.contains(&trimmed) {
-                continue;
-            }
-            distinct.push(trimmed);
-        }
-        if distinct.is_empty() {
-            return;
-        }
-        let lines: Vec<String> = distinct
-            .iter()
-            .map(|title| format!("- {}", escape_markdown(title)))
-            .collect();
-        self.add(Some(&format!(
-            "**Alternative Names:**\n{}",
-            lines.join("\n")
-        )));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.parts.join("\n\n");
         (!joined.is_empty()).then_some(joined)
@@ -186,18 +155,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn joins_rating_and_info_on_one_line() {
-        let mut sections = Sections::new();
-        sections.rating("★★★★☆ 8.45 (48540)");
-        sections.info(&[Some("2018".to_owned())]);
-        sections.add(Some("synopsis"));
-        assert_eq!(
-            sections.build().as_deref(),
-            Some("★★★★☆ 8.45 (48540)\n2018\n\nsynopsis")
-        );
-    }
-
-    #[test]
     fn escapes_markdown_syntax() {
         assert_eq!(
             escape_markdown("*Source: VIZ Media*"),
@@ -205,20 +162,5 @@ mod tests {
         );
         assert_eq!(escape_markdown("# heading"), r"\# heading");
         assert_eq!(escape_markdown("plain"), "plain");
-    }
-
-    #[test]
-    fn lists_alternative_titles_without_blanks_or_repeats() {
-        let mut sections = Sections::new();
-        sections.alt_titles(&[
-            "A".to_owned(),
-            " ".to_owned(),
-            "A".to_owned(),
-            "B".to_owned(),
-        ]);
-        assert_eq!(
-            sections.build().as_deref(),
-            Some("**Alternative Names:**\n- A\n- B")
-        );
     }
 }

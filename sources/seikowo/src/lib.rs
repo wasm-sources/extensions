@@ -34,7 +34,6 @@ const BASE_URL: &str = "https://seikowo-app.blogspot.com";
 const WORKER_API: &str = "https://seikowo.shimakazevn.workers.dev/api/v1/posts";
 const WORKER_BLOG_ID: &str = "5099059547407963215";
 const FEED_BATCH: i32 = 150;
-const PAGE_SIZE: usize = 30;
 const PAGE_STEP: i32 = 30;
 const POPULAR_LIMIT: usize = 10;
 
@@ -177,7 +176,7 @@ impl Seikowo {
         });
         Some(CatalogueEntry {
             post_id,
-            title: html::html_text(&metadata.title),
+            title: metadata.title.clone(),
             url,
             thumbnail_url,
             updated_at: parse_date(entry.updated.as_ref().and_then(|v| v.value.as_deref())),
@@ -458,8 +457,7 @@ fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> S
     let mut memo = Map::new();
     memo.insert("postId".to_owned(), Value::from(post_id.to_owned()));
     let mut description = markdown::MarkdownDescription::default();
-    let decoded_description = metadata.description.as_deref().map(html::html_text);
-    description.description(decoded_description.as_deref());
+    description.description(metadata.description.as_deref());
     let alt_titles: Vec<String> = metadata
         .alternative_titles
         .as_deref()
@@ -467,7 +465,6 @@ fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> S
         .iter()
         .map(|title| html::html_text(title))
         .collect();
-    description.alt_titles(&alt_titles, "Tên khác");
 
     let genres: Vec<String> = metadata
         .tags
@@ -478,7 +475,7 @@ fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> S
         .collect();
     SManga {
         url: url.to_owned(),
-        title: Some(html::html_text(&metadata.title)),
+        title: Some(metadata.title.clone()),
         author: metadata.author.as_deref().map(html::html_text),
         artist: metadata.artist.as_deref().map(html::html_text),
         description: description.build(),
@@ -495,15 +492,7 @@ fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> S
             .any(|s| matches!(s.as_str(), "18+" | "Adult" | "Smut" | "Hentai" | "NSFW"))
             .then_some(ext_common::api::ContentRating::Adults),
         genres,
-        genre: metadata.tags.as_ref().map(|tags| {
-            let joined = tags
-                .iter()
-                .filter(|tag| !is_internal_label(tag))
-                .map(String::as_str)
-                .collect::<Vec<_>>()
-                .join(", ");
-            html::html_text(&joined)
-        }),
+        genre: None,
         memo,
         ..SManga::default()
     }
@@ -597,7 +586,7 @@ impl Source for Seikowo {
                 let relative = Self::to_relative_url(&url)?;
                 Some(SManga {
                     url: relative,
-                    title: Some(html::html_text(&title)),
+                    title: Some(title),
                     thumbnail_url: thumbnail,
                     ..SManga::default()
                 })
@@ -679,23 +668,11 @@ impl Source for Seikowo {
                 filtered.sort_by_key(|entry| std::cmp::Reverse(entry.updated_at));
             }
         }
-        let from = usize::try_from((page - 1) * PAGE_STEP).unwrap_or(0);
-        if from >= filtered.len() {
-            return Ok(MangasPage {
-                mangas: Vec::new(),
-                has_next_page: false,
-            });
-        }
-        let to = (from + PAGE_SIZE).min(filtered.len());
-        let mangas = filtered
-            .get(from..to)
-            .ok_or_else(|| SourceError::Other("invalid filtered index".to_owned()))?
-            .iter()
-            .map(entry_to_manga)
-            .collect();
+        let _ = page;
+        let mangas = filtered.iter().map(entry_to_manga).collect();
         Ok(MangasPage {
             mangas,
-            has_next_page: to < filtered.len(),
+            has_next_page: false,
         })
     }
 

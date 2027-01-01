@@ -110,10 +110,7 @@ pub(crate) struct SeriesDto {
 impl SeriesDto {
     #[must_use]
     pub(crate) fn description(&self) -> Option<String> {
-        crate::markdown::description(
-            self.description.as_deref(),
-            self.publisher.as_ref().map(|person| person.name.as_str()),
-        )
+        crate::markdown::description(self.description.as_deref())
     }
 
     #[must_use]
@@ -142,8 +139,8 @@ impl SeriesDto {
     }
 
     #[must_use]
-    pub(crate) fn genres(&self) -> Option<String> {
-        (!self.genres.is_empty()).then(|| self.genres.join(", "))
+    pub(crate) fn genres(&self) -> &[String] {
+        &self.genres
     }
 }
 

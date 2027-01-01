@@ -288,24 +288,6 @@ fn slug_from_url(url: &str) -> String {
         .to_owned()
 }
 
-fn build_description(comic: &Comic) -> String {
-    let mut out = String::new();
-    let alt_titles = comic.alt_titles();
-    if !alt_titles.is_empty() {
-        out.push_str("Tên khác: ");
-        out.push_str(&alt_titles.join(" / "));
-        out.push_str("\n\n");
-    }
-    if let Some(summary) = comic
-        .summary
-        .as_deref()
-        .filter(|text| !text.trim().is_empty())
-    {
-        out.push_str(summary);
-    }
-    out.trim().to_owned()
-}
-
 fn status_of(comic: &Comic) -> i32 {
     if is_ongoing(comic.status.as_deref()) {
         ONGOING
@@ -437,7 +419,7 @@ impl Source for LeesinComic {
         if let Some(cover) = comic.cover_image.as_deref() {
             updated.thumbnail_url = Some(fix_image_host(cover));
         }
-        updated.genre = Some(comic.genres.join(", "));
+        updated.genre = None;
         updated.genres.clone_from(&comic.genres);
         updated.alt_titles = comic
             .alt_titles()
@@ -472,7 +454,12 @@ impl Source for LeesinComic {
             .collect();
         let authors = comic.authors.join(", ");
         updated.author = (!authors.trim().is_empty()).then_some(authors);
-        updated.description = Some(build_description(&comic));
+        updated.description = comic
+            .summary
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ext_common::markdown::escape_markdown);
         updated.status = status_of(&comic);
         updated.initialized = true;
 

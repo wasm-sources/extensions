@@ -185,7 +185,7 @@ impl SeriesDetailsDto {
                 })
                 .collect(),
             description: self.build_description(),
-            genre: non_empty(genres.join(", ")),
+            genres,
             status: status_code(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -213,38 +213,12 @@ impl SeriesDetailsDto {
         if let Some(html) = self.description_html.as_deref() {
             markdown.description_html(&strip_invisible(html), BASE_URL, false);
         }
-        let alternatives: Vec<String> = self.alt_title.as_deref().map_or_else(Vec::new, |titles| {
-            titles.split(" · ").map(str::to_owned).collect()
-        });
-        markdown.alt_titles(&alternatives, "Alternatif Adlar");
-        let links: Vec<(String, String)> = self
-            .source_credit
-            .iter()
-            .map(|credit| (credit.name.clone(), credit.url.clone().unwrap_or_default()))
-            .collect();
-        markdown.links(&links, "Kaynak");
         let mut sections = Vec::new();
-        match (self.rating_line(), ai) {
-            (Some(rating), Some(ai)) => sections.push(format!("{rating}\n{ai}")),
-            (Some(rating), None) => sections.push(rating),
-            (None, Some(ai)) => sections.push(ai),
-            (None, None) => {}
+        if let Some(ai) = ai {
+            sections.push(ai);
         }
         sections.extend(markdown.build());
         (!sections.is_empty()).then(|| sections.join("\n\n"))
-    }
-
-    fn rating_line(&self) -> Option<String> {
-        if self.rating_count <= 0 {
-            return None;
-        }
-        let average = self.rating_avg.filter(|value| value.is_finite())?;
-        Some(format!(
-            "{} {} ({})",
-            rating_stars(average, 5.0),
-            rating_number(average),
-            self.rating_count
-        ))
     }
 }
 
@@ -298,45 +272,12 @@ fn strip_invisible(text: &str) -> String {
         .collect()
 }
 
-fn rating_number(rating: f64) -> String {
-    let text = format!("{rating:.2}");
-    let trimmed = text.trim_end_matches('0').trim_end_matches('.');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
-fn rating_stars(rating: f64, max: f64) -> String {
-    let scaled = (rating * 10.0 / max - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10 right after"
-    )]
-    let halves = (scaled as i32).clamp(0, 10);
-    let full = usize::try_from(halves / 2).unwrap_or(0);
-    let half = usize::try_from(halves % 2).unwrap_or(0);
-    let empty = usize::try_from(5 - (halves + 1) / 2).unwrap_or(0);
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
 fn capitalize(text: &str) -> String {
     let mut chars = text.chars();
     match chars.next() {
         Some(first) => first.to_uppercase().chain(chars).collect(),
         None => String::new(),
     }
-}
-
-fn non_empty(text: String) -> Option<String> {
-    (!text.is_empty()).then_some(text)
 }
 
 fn status_code(status: Option<&str>) -> i32 {

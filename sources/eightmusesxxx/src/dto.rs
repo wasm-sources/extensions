@@ -1,4 +1,3 @@
-use crate::markdown::MarkdownDescription;
 use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 use serde_json::Map;
@@ -43,12 +42,6 @@ pub(crate) struct ChapterDto {
 
 impl ComicDto {
     pub(crate) fn to_manga(&self) -> SManga {
-        let mut description = MarkdownDescription::default();
-        description.description_text(self.description.as_deref());
-        description.field(
-            "Pages",
-            self.page_count.map(|count| count.to_string()).as_deref(),
-        );
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
@@ -57,12 +50,13 @@ impl ComicDto {
                 .iter()
                 .find(|page| page.label == "cover")
                 .map(|page| page.image_url.clone()),
-            genre: if self.categories.is_empty() {
-                None
-            } else {
-                Some(self.categories.join(", "))
-            },
-            description: description.build(),
+            genres: self.categories.clone(),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(ext_common::markdown::escape_markdown),
             extra_info: self
                 .page_count
                 .map(|count| ext_common::api::ExtraInfo {

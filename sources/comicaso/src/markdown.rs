@@ -318,23 +318,6 @@ impl Builder {
         self.add(text);
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !seen.contains(&trimmed) {
-                seen.push(trimmed);
-                lines.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if !lines.is_empty() {
-            let mut out = format!("**{}:**\n", escape_markdown(label));
-            out.push_str(&lines.join("\n"));
-            self.add(Some(out));
-        }
-    }
-
     pub(crate) fn build(&self) -> Option<String> {
         if self.sections.is_empty() {
             None
@@ -342,10 +325,6 @@ impl Builder {
             Some(self.sections.join("\n\n"))
         }
     }
-}
-
-pub(crate) fn escape_markdown(text: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(text))
 }
 
 fn collapse_whitespace(input: &str) -> String {
@@ -534,15 +513,5 @@ mod tests {
         assert_eq!(markdown("<div>a<br>b</div>", false), "a\nb");
         assert_eq!(markdown("<div>a\nb</div>", true), "a\nb");
         assert_eq!(markdown("<div>a\nb</div>", false), "a b");
-    }
-
-    #[test]
-    fn alt_titles_are_listed_once_with_their_label() {
-        let mut builder = Builder::new();
-        builder.alt_titles(&["Only for Love / 错撩".to_owned()], "Judul alternatif");
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("**Judul alternatif:**\n- Only for Love / 错撩")
-        );
     }
 }

@@ -13,14 +13,6 @@ impl Builder {
         }
     }
 
-    fn add(&mut self, section: Option<String>) {
-        let Some(text) = section.filter(|text| !text.trim().is_empty()) else {
-            return;
-        };
-        self.sections.push(text);
-        self.last_is_inline = false;
-    }
-
     fn add_inline(&mut self, text: Option<String>) {
         let Some(text) = text.filter(|text| !text.trim().is_empty()) else {
             return;
@@ -60,36 +52,6 @@ impl Builder {
         self.field(label, Some(joined));
     }
 
-    pub(crate) fn links(&mut self, label: &str, links: &[(String, String)]) {
-        let items = links
-            .iter()
-            .filter(|(_, url)| !url.trim().is_empty())
-            .map(|(text, url)| format!("[{}]({})", escape_markdown(text), encode_url(url)))
-            .collect::<Vec<_>>();
-        self.add(markdown_list(label, &items));
-    }
-
-    pub(crate) fn alt_titles(&mut self, label: &str, titles: &[String]) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut items = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !seen.contains(&trimmed) {
-                seen.push(trimmed);
-                items.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if items.is_empty() {
-            return;
-        }
-        let mut out = format!("**{}:**", escape_markdown(label));
-        for item in items {
-            out.push('\n');
-            out.push_str(&item);
-        }
-        self.add(Some(out));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {
@@ -113,24 +75,6 @@ impl Default for Builder {
     fn default() -> Self {
         Self::new()
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines = items
-        .iter()
-        .filter(|item| !item.trim().is_empty())
-        .cloned()
-        .collect::<Vec<_>>();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push('\n');
-        out.push_str("- ");
-        out.push_str(&line);
-    }
-    Some(out)
 }
 
 pub(crate) fn escape_markdown(text: &str) -> String {
@@ -224,36 +168,9 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-fn encode_url(url: &str) -> String {
-    url.replace(' ', "%20")
-        .replace('(', "%28")
-        .replace(')', "%29")
-        .replace('`', "%60")
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn fields_share_one_line_and_lists_start_a_section() {
-        let mut builder = Builder::new();
-        builder.field("Pages", Some("36".to_owned()));
-        builder.field_list("Categories", &["Doujinshi".to_owned()]);
-        builder.links(
-            "Code",
-            &[(
-                "3Hentai #1".to_owned(),
-                "https://3hentai.net/d/1".to_owned(),
-            )],
-        );
-        assert_eq!(
-            builder.build().as_deref(),
-            Some(
-                "**Pages:** 36 · **Categories:** Doujinshi\n\n**Code:**\n- [3Hentai #1](https://3hentai.net/d/1)"
-            )
-        );
-    }
 
     #[test]
     fn brackets_are_escaped() {

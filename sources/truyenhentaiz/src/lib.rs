@@ -433,7 +433,10 @@ pub fn parse_status(status: Option<&str>) -> i32 {
         || status.contains("ongoing")
     {
         ONGOING
-    } else if status.contains("hoàn thành") || status.contains("completed") {
+    } else if status.contains("hoàn thành")
+        || status.contains("full")
+        || status.contains("completed")
+    {
         COMPLETED
     } else if status.contains("tạm ngưng") || status.contains("tạm dừng") {
         ON_HIATUS
@@ -526,7 +529,7 @@ fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
             ..Default::default()
         },
         rating: parsed_rating(document),
-        genre,
+        genre: None,
         status: parse_status(status.as_deref()),
         initialized: true,
         ..SManga::default()
@@ -804,14 +807,29 @@ impl Source for TruyenHentaiz {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
+        if !fetch_details && !fetch_chapters {
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
+        }
         let url = self.request_url(&manga.url)?;
         let (document, base) = self.get_document(&url).await?;
-        let details = parse_details(&document, &base, &manga)?;
-        let chapters = parse_chapters(&document, &base, (self.now)())?;
+        let details = if fetch_details {
+            parse_details(&document, &base, &manga)?
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            parse_chapters(&document, &base, (self.now)())?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga: details,
             chapters,
@@ -954,7 +972,7 @@ mod tests {
     fn status_labels_map_to_manga_statuses() {
         assert_eq!(parse_status(None), UNKNOWN);
         assert_eq!(parse_status(Some("Đang tiến hành")), ONGOING);
-        assert_eq!(parse_status(Some("FULL")), UNKNOWN);
+        assert_eq!(parse_status(Some("FULL")), COMPLETED);
         assert_eq!(parse_status(Some("tạm NGƯNG")), ON_HIATUS);
     }
 

@@ -398,9 +398,9 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         }
     }
     let author = info_value(&info, "Writer").map(text);
-    let genre = genre_list(&info);
+    let genres = genre_list(&info);
     let thumbnail = child_first(home, "figure img")?.map(|image| abs_url(base, image, "src"));
-    let description = description(home, &info)?;
+    let description = description(home)?;
     let extra_info = info_value(&info, "Publisher")
         .map(text)
         .filter(|value| !value.trim().is_empty())
@@ -414,7 +414,7 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         title: Some(text(title)),
         thumbnail_url: thumbnail,
         author,
-        genre,
+        genres,
         description,
         extra_info,
         ..SManga::default()
@@ -425,7 +425,7 @@ fn null_pointer() -> SourceError {
     SourceError::Other("java.lang.NullPointerException: null".to_owned())
 }
 
-fn genre_list(info: &HashMap<String, ElementRef<'_>>) -> Option<String> {
+fn genre_list(info: &HashMap<String, ElementRef<'_>>) -> Vec<String> {
     let mut seen = HashSet::new();
     let mut genres = Vec::new();
     for key in ["Theme", "Genre"] {
@@ -438,28 +438,13 @@ fn genre_list(info: &HashMap<String, ElementRef<'_>>) -> Option<String> {
             }
         }
     }
-    let joined = genres.join(", ");
-    (!joined.is_empty()).then_some(joined)
+    genres
 }
 
-fn description(
-    home: ElementRef<'_>,
-    info: &HashMap<String, ElementRef<'_>>,
-) -> Result<Option<String>, SourceError> {
-    let mut sections = Vec::new();
-    if let Some(about) = child_first(home, ".about")? {
-        let text = text(about).trim().to_owned();
-        if !text.is_empty() {
-            sections.push(text);
-        }
-    }
-    if let Some(publisher) = info_value(info, "Publisher").map(text) {
-        let publisher = publisher.trim();
-        if !publisher.is_empty() {
-            sections.push(format!("**Publisher:** {publisher}"));
-        }
-    }
-    Ok((!sections.is_empty()).then(|| sections.join("\n\n")))
+fn description(home: ElementRef<'_>) -> Result<Option<String>, SourceError> {
+    Ok(child_first(home, ".about")?
+        .map(|about| ext_common::markdown::html_to_markdown(&about.inner_html(), BASE_URL, false))
+        .filter(|s| !s.is_empty()))
 }
 
 fn selected_state(filters: &[FilterChange], position: i32) -> i32 {

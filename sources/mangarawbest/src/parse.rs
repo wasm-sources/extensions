@@ -108,8 +108,14 @@ fn image(
         .next()
         .and_then(|img| img.attr(key))
         .filter(|value| !value.is_empty())
-        .and_then(|value| base.join(value).ok())
-        .map(Into::into))
+        .and_then(|value| {
+            let joined = base.join(value).ok()?;
+            Some(if value.contains(' ') {
+                joined.as_str().replace("%20", " ")
+            } else {
+                joined.into()
+            })
+        }))
 }
 
 fn document(response: &Response) -> Result<(Html, Url), SourceError> {
@@ -167,7 +173,7 @@ fn relative_date(text: &str, now: i64) -> Option<i64> {
     now.checked_sub(i64::from(amount) * unit)
 }
 
-fn description(doc: &Html, title: &str, aliases: &str) -> Result<Option<String>, SourceError> {
+fn description(doc: &Html) -> Result<Option<String>, SourceError> {
     let mut builder = MarkdownDescription::default();
     let heading = css(":scope > h3")?;
     let paragraphs = css("p")?;
@@ -186,13 +192,6 @@ fn description(doc: &Html, title: &str, aliases: &str) -> Result<Option<String>,
         }
     }
     builder.description_text(&lines.join("\n\n"));
-    let aliases = aliases
-        .split(',')
-        .map(str::trim)
-        .filter(|alias| *alias != title)
-        .map(str::to_owned)
-        .collect::<Vec<_>>();
-    builder.alt_titles(&aliases, "Alternative Names");
     Ok(builder.build())
 }
 
@@ -228,7 +227,7 @@ pub(crate) fn update(
         .filter(|s| !s.is_empty() && *s != title && seen.insert(*s))
         .map(str::to_owned)
         .collect();
-    manga.description = description(&doc, &title, &field("別名"))?;
+    manga.description = description(&doc)?;
     manga.title = Some(title);
     manga.thumbnail_url = image(&base, info, "img.cover", "src")?;
     manga.initialized = true;

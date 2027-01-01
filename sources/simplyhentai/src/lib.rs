@@ -15,7 +15,7 @@ use serde::Deserialize;
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
 
-use crate::markdown::MarkdownBuilder;
+use crate::markdown::escape_markdown;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -114,15 +114,6 @@ impl ShData {
 
     fn to_s_manga(&self) -> SManga {
         let artist = join_titles(&self.artists);
-        let mut builder = MarkdownBuilder::new();
-        builder.description(self.description.as_deref());
-        builder.field("Series", std::slice::from_ref(&self.series.title));
-        let characters: Vec<String> = self
-            .characters
-            .iter()
-            .map(|tag| tag.title.clone())
-            .collect();
-        builder.field("Characters", &characters);
         let mut extra_info = Vec::new();
         if !self.series.title.trim().is_empty() {
             extra_info.push(ext_common::api::ExtraInfo {
@@ -130,9 +121,10 @@ impl ShData {
                 value: self.series.title.clone(),
             });
         }
-        let joined_chars: Vec<&str> = characters
+        let joined_chars: Vec<&str> = self
+            .characters
             .iter()
-            .map(String::as_str)
+            .map(|tag| tag.title.as_str())
             .filter(|value| !value.trim().is_empty())
             .collect();
         if !joined_chars.is_empty() {
@@ -146,9 +138,14 @@ impl ShData {
             title: Some(self.title.clone()),
             artist: artist.clone(),
             author: artist,
-            description: builder.build(),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|text| !text.is_empty())
+                .map(escape_markdown),
             extra_info,
-            genre: join_titles(&self.tags),
+            genres: self.tags.iter().map(|tag| tag.title.clone()).collect(),
             status: 0,
             thumbnail_url: Some(self.preview.sizes.thumb.clone()),
             ..SManga::default()
@@ -470,7 +467,13 @@ impl Source for Simplyhentai {
             url: format!("{}/all-pages", album.data.path()),
             name: "Chapter".to_owned(),
             chapter_number: -1.0,
-            scanlator: Some(join_titles(&album.data.translators).unwrap_or_default()),
+            number: Some("nan".to_owned()),
+            scanlators: album
+                .data
+                .translators
+                .into_iter()
+                .map(|tag| tag.title)
+                .collect(),
             date_upload: DateTime::parse_from_rfc3339(&album.data.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: Map::new(),

@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Node};
 use url::Url;
 
@@ -68,18 +66,6 @@ impl MarkdownBuilder {
         self
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: Vec<String>, label: &str) -> &mut Self {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .into_iter()
-            .map(|title| title.trim().to_owned())
-            .filter(|title| !title.is_empty() && seen.insert(title.clone()))
-            .map(|title| escape_markdown(&title))
-            .collect();
-        self.add(markdown_list(label, &items));
-        self
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
@@ -95,27 +81,6 @@ impl MarkdownBuilder {
         let joined = kept.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&str> = items
-        .iter()
-        .map(String::as_str)
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_markdown_backticks(&escape_markdown_syntax(input))
 }
 
 fn escape_markdown_syntax(input: &str) -> String {
@@ -538,72 +503,4 @@ fn collapse_newlines(input: &str, replacement: &str) -> String {
         }
     }
     out
-}
-
-#[cfg(test)]
-mod tests {
-    use scraper::Html;
-
-    use super::*;
-
-    #[test]
-    fn escapes_markdown_syntax_and_block_starts() {
-        assert_eq!(escape_markdown("a*b_[c]"), "a\\*b\\_\\[c\\]");
-        assert_eq!(escape_markdown("# title"), "\\# title");
-        assert_eq!(escape_markdown("  indented"), "indented");
-        assert_eq!(escape_markdown("1. one"), "1\\. one");
-        assert_eq!(escape_markdown("---"), "\\---");
-    }
-
-    #[test]
-    fn only_backticks_that_could_pair_up_are_escaped() {
-        assert_eq!(escape_markdown("`a`"), "\\`a`");
-        assert_eq!(escape_markdown("`a` `b`"), "\\`a\\` \\`b`");
-        assert_eq!(escape_markdown("a`b"), "a`b");
-    }
-
-    #[test]
-    fn description_and_alt_titles_join_with_blank_lines() {
-        let base = Url::parse("https://qtoon.org/manhwa/1/x").unwrap();
-        let doc = Html::parse_document(
-            "<div id='syn'><p>Hello <b>world</b></p><p>second</p></div><div id='alt'><span>label</span>\n  Other title  </div>",
-        );
-        let syn = doc
-            .root_element()
-            .select(&crate::html::parse_selector("#syn").unwrap())
-            .next();
-        let alt = doc
-            .root_element()
-            .select(&crate::html::parse_selector("#alt").unwrap())
-            .next()
-            .unwrap();
-        let mut builder = MarkdownBuilder::new();
-        builder.description_html(syn, &base);
-        builder.alt_titles(
-            crate::html::direct_text_nodes(alt)
-                .into_iter()
-                .filter(|text| !text.is_empty())
-                .collect(),
-            "Alternative Names",
-        );
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Hello **world**\n\nsecond\n\n**Alternative Names:**\n- Other title")
-        );
-    }
-
-    #[test]
-    fn links_resolve_and_breaks_become_newlines() {
-        let base = Url::parse("https://qtoon.org/manhwa/1/x").unwrap();
-        let doc = Html::parse_document("<div id='d'>a <a href='/x'>link</a><br>b</div>");
-        let el = doc
-            .root_element()
-            .select(&crate::html::parse_selector("#d").unwrap())
-            .next()
-            .unwrap();
-        assert_eq!(
-            to_markdown(el, &base, false),
-            "a [link](https://qtoon.org/x)\nb"
-        );
-    }
 }

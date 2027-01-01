@@ -1,16 +1,5 @@
 use scraper::{ElementRef, Node};
 
-pub(crate) fn escape(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for (index, line) in text.split('\n').enumerate() {
-        if index > 0 {
-            out.push('\n');
-        }
-        escape_line(line.trim_start_matches([' ', '\t']), &mut out);
-    }
-    escape_backticks(&out)
-}
-
 fn escape_line(line: &str, out: &mut String) {
     let chars: Vec<char> = line.chars().collect();
     let first = chars.first().copied();
@@ -58,22 +47,6 @@ fn escape_line(line: &str, out: &mut String) {
     }
 }
 
-fn escape_backticks(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(position) = rest.find('`') {
-        out.push_str(&rest[..position]);
-        let tail = &rest[position + 1..];
-        if tail.contains('`') {
-            out.push('\\');
-        }
-        out.push('`');
-        rest = tail;
-    }
-    out.push_str(rest);
-    out
-}
-
 fn escape_syntax(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
@@ -83,90 +56,6 @@ fn escape_syntax(text: &str) -> String {
         escape_line(line.trim_start_matches([' ', '\t']), &mut out);
     }
     out
-}
-
-pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "clamped to 0..=10 half stars"
-    )]
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    )
-}
-
-fn decimal(value: f64) -> String {
-    let rounded = format!("{value:.2}");
-    let trimmed = rounded.trim_end_matches('0').trim_end_matches('.');
-    trimmed.to_owned()
-}
-
-pub(crate) struct MarkdownDescription {
-    sections: Vec<String>,
-}
-
-impl MarkdownDescription {
-    pub(crate) fn builder() -> Self {
-        Self {
-            sections: Vec::new(),
-        }
-    }
-
-    fn add(mut self, section: Option<String>) -> Self {
-        let Some(section) = section.filter(|section| !section.trim().is_empty()) else {
-            return self;
-        };
-        self.sections.push(section);
-        self
-    }
-
-    pub(crate) fn rating(self, rating: Option<f64>, max: u8, votes: Option<i64>) -> Self {
-        let Some(value) = rating.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let mut text = format!("{} {}", rating_stars(value, f64::from(max)), decimal(value));
-        if let Some(votes) = votes {
-            text.push_str(" (");
-            text.push_str(&votes.to_string());
-            text.push(')');
-        }
-        self.add(Some(text))
-    }
-
-    pub(crate) fn description(self, element: Option<ElementRef<'_>>) -> Self {
-        self.add(element.map(to_markdown))
-    }
-
-    pub(crate) fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
-        let mut seen: Vec<&str> = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if !title.is_empty() && !seen.contains(&title) {
-                seen.push(title);
-            }
-        }
-        if seen.is_empty() {
-            return self;
-        }
-        let mut list = format!("**{}:**", escape("Alternative Names"));
-        for title in seen {
-            list.push_str("\n- ");
-            list.push_str(&escape(title));
-        }
-        self.add(Some(list))
-    }
-
-    #[must_use]
-    pub(crate) fn build(self) -> Option<String> {
-        let text = self.sections.join("\n\n");
-        (!text.is_empty()).then_some(text)
-    }
 }
 
 fn is_block(name: &str) -> bool {
@@ -436,11 +325,5 @@ mod tests {
             .next()
             .unwrap();
         assert_eq!(to_markdown(element), "one\n**two** *three*");
-    }
-
-    #[test]
-    fn stars_use_the_source_maximum() {
-        assert_eq!(rating_stars(3.6, 5.0), "★★★✬☆");
-        assert_eq!(rating_stars(81.0, 100.0), "★★★★☆");
     }
 }

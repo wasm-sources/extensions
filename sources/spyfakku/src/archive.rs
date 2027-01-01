@@ -133,7 +133,8 @@ impl Archive {
             )),
             artist: self.tags.as_ref().map(|_| self.names("artist").join(", ")),
             author: self.tags.as_ref().map(|_| self.names("circle").join(", ")),
-            genre: Some(self.names("tag").join(", ")),
+            genres: self.names("tag").into_iter().map(str::to_owned).collect(),
+            genre: None,
             status: 2,
             ..SManga::default()
         }
@@ -158,28 +159,6 @@ impl Archive {
         if let Some(description) = &self.description {
             text.description_text(description);
         }
-        for (ns, label) in [
-            ("circle", "Circles"),
-            ("publisher", "Publishers"),
-            ("magazine", "Magazines"),
-            ("event", "Events"),
-            ("parody", "Parodies"),
-        ] {
-            text.field(label, Some(&self.names(ns).join(", ")));
-        }
-        text.field("Pages", Some(&self.pages.to_string()));
-        for (label, date) in [("Released", released), ("Added", added)] {
-            if let Some(date) = date
-                .filter(|d| d.and_utc().timestamp() != 0)
-                .and_then(|d| d.checked_add_signed(Duration::hours(7)))
-            {
-                text.field(
-                    label,
-                    Some(&date.format("%A, %-d %b %Y %H:%M (WIB)").to_string()),
-                );
-            }
-        }
-        text.field("Size", Some(&size(self.size)));
         manga.description = text.build();
         let mut extra_info = Vec::new();
         for (ns, label) in [

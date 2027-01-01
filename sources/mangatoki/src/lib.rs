@@ -1,7 +1,7 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::sync::{LazyLock, Mutex};
+use std::sync::Mutex;
 
 use async_trait::async_trait;
 use ext_common::api::{
@@ -9,7 +9,6 @@ use ext_common::api::{
     SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
 use ext_common::{Net, Request};
-use regex::Regex;
 use serde::Deserialize;
 use tokio::sync::mpsc::Sender;
 use url::Url;
@@ -41,9 +40,6 @@ const SORTS: &[(&str, &str); 5] = &[
 ];
 
 const DESCRIBED_NAMESPACES: &[&str] = &["artist", "group", "series", "character", "type"];
-
-static MARKDOWN_SPECIAL: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"[\\*_\[\]<`]").ok());
 
 #[derive(Deserialize)]
 struct MangaListDto {
@@ -245,13 +241,6 @@ fn readable(text: &str) -> String {
     text.replace('_', " ")
 }
 
-fn escape_markdown(text: &str) -> String {
-    MARKDOWN_SPECIAL.as_ref().map_or_else(
-        || text.to_owned(),
-        |re| re.replace_all(text, "\\$0").into_owned(),
-    )
-}
-
 fn parse_date(created_at: Option<&str>) -> i64 {
     created_at
         .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
@@ -307,7 +296,7 @@ impl MangaDto {
                 })
         })
         .collect();
-        manga.description = self.description();
+        manga.description = None;
         manga.status = COMPLETED;
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
         manga.initialized = true;
@@ -328,46 +317,12 @@ impl MangaDto {
         }
     }
 
-    fn description(&self) -> Option<String> {
-        let fields = [
-            ("Series", self.tag_values("series").join(", ")),
-            ("Characters", self.tag_values("character").join(", ")),
-            ("Groups", self.tag_values("group").join(", ")),
-            ("Type", self.tag_values("type").join(", ")),
-            (
-                "Pages",
-                if self.images.is_empty() {
-                    String::new()
-                } else {
-                    self.images.len().to_string()
-                },
-            ),
-        ];
-        let parts: Vec<String> = fields
-            .into_iter()
-            .filter(|(_, value)| !value.trim().is_empty())
-            .map(|(label, value)| {
-                format!(
-                    "**{}:** {}",
-                    escape_markdown(label),
-                    escape_markdown(value.trim())
-                )
-            })
-            .collect();
-        if parts.is_empty() {
-            None
-        } else {
-            Some(parts.join(" · "))
-        }
-    }
-
     fn to_chapter(&self) -> SChapter {
         SChapter {
             url: self.id.to_string(),
             name: "Chapter".to_owned(),
             chapter_number: -1.0,
             scanlators: self.tag_values("group"),
-            scanlator: non_empty(&self.tag_values("group")),
             date_upload: parse_date(self.created_at.as_deref()),
             ..SChapter::default()
         }
@@ -575,22 +530,6 @@ mod tests {
         );
         assert_eq!(MangaDto::genre_value("group:some_group"), None);
         assert_eq!(MangaDto::genre_value("plain").as_deref(), Some("plain"));
-    }
-
-    #[test]
-    fn description_lists_only_filled_fields() {
-        let dto = MangaDto {
-            id: 1,
-            title: "t".to_owned(),
-            image: None,
-            images: vec!["a".to_owned(), "b".to_owned()],
-            tags: vec!["type:doujinshi".to_owned()],
-            created_at: None,
-        };
-        assert_eq!(
-            dto.description().as_deref(),
-            Some("**Type:** doujinshi · **Pages:** 2")
-        );
     }
 
     #[test]

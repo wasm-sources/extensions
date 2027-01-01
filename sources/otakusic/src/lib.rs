@@ -194,7 +194,19 @@ impl Otakusic {
                     "{CHAPTER_URL_PREFIX}{slug}/{}/{}",
                     chapter.chapter_original_slug, chapter.chapter_slug
                 ),
-                name: format!("Chương {}", chapter.chapter_name()),
+                name: {
+                    let num = chapter.chapter_name();
+                    let num = num.trim();
+                    match chapter
+                        .chapter_title
+                        .as_deref()
+                        .map(str::trim)
+                        .filter(|t| !t.is_empty())
+                    {
+                        Some(title) => format!("Chương {num}: {title}"),
+                        None => format!("Chương {num}"),
+                    }
+                },
                 scanlators: teams.to_vec(),
                 content_access: if chapter.is_locked {
                     ext_common::api::ContentAccess::Locked
@@ -659,9 +671,6 @@ impl Source for Otakusic {
                 };
                 (details, names, id)
             }
-            Err(SourceError::Http { code: 404 }) if !fetch_details => {
-                (manga.clone(), Vec::new(), None)
-            }
             Err(error) => return Err(error),
         };
         let teams = self.translator_names(names, id).await?;
@@ -909,6 +918,7 @@ struct ChapterDto {
     #[serde(default)]
     is_locked: bool,
     chapter_name: Value,
+    chapter_title: Option<String>,
     chapter_slug: String,
     chapter_original_slug: String,
     api_url: Option<String>,

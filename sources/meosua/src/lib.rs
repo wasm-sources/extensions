@@ -161,7 +161,6 @@ impl MeoSua {
             .map_or(0, |parent| parse_status(&jsoup_text(parent)));
         let genre_selector = parse_selector(".tab-story a[href*='/the-loai/']")?;
         let raw: Vec<_> = doc.select(&genre_selector).map(jsoup_text).collect();
-        let genre = (!raw.is_empty()).then(|| raw.join(", "));
         let mut genres = Vec::new();
         for genre in raw {
             if !genre.is_empty() && !genres.contains(&genre) {
@@ -176,13 +175,18 @@ impl MeoSua {
             .next()
             .map(jsoup_text)
             .filter(|text| !text.is_empty())
-            .or_else(|| summary_after_heading(doc));
+            .or_else(|| summary_after_heading(doc))
+            .and_then(|text| {
+                let mut builder = ext_common::markdown::MarkdownDescription::default();
+                builder.description_text(&text);
+                builder.build()
+            });
         Ok(SManga {
             url: manga.url.clone(),
             title: Some(title),
             thumbnail_url,
             description,
-            genre,
+            genre: None,
             original_language: genres
                 .iter()
                 .find_map(|v| ext_common::metadata::comic_type_language(v))
@@ -449,7 +453,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             } else {
                 ext_common::api::ContentAccess::Open
             },
-            name: if locked { format!("🔒 {name}") } else { name },
+            name,
             chapter_number: -1.0,
             scanlator: None,
             date_upload,

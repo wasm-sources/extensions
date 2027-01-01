@@ -6,8 +6,6 @@ use url::Url;
 
 use ext_common::api::{SChapter, SManga, UpdateStrategy};
 
-use crate::markdown::MarkdownDescription;
-
 static SPACES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\s+").ok());
 
 #[derive(Deserialize)]
@@ -90,27 +88,15 @@ struct Name {
 
 impl SeriesDetails {
     pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
-        let genre = join_names(&self.genres);
-        let mut description = MarkdownDescription::default();
-        description.description(self.description.as_deref());
-        description.field("Type", capitalize(self.kind.as_deref()).as_deref());
-        description.field("Origin", capitalize(self.origin.as_deref()).as_deref());
-        description.field_list(
-            "Tags",
-            &self
-                .tags
-                .iter()
-                .map(|tag| tag.name.clone())
-                .collect::<Vec<_>>(),
-        );
+        let mut seen = std::collections::HashSet::new();
         let titles: Vec<String> = self
             .alt_title
             .iter()
             .chain(self.original_title.iter())
             .chain(self.aliases.iter())
-            .cloned()
+            .map(|title| title.trim().to_owned())
+            .filter(|title| !title.is_empty() && seen.insert(title.clone()))
             .collect();
-        description.alt_titles(&titles, "Alternative Names");
         SManga {
             url: String::new(),
             title: Some(self.title.clone()),
@@ -137,8 +123,13 @@ impl SeriesDetails {
                     })
             })
             .collect(),
-            description: description.build(),
-            genre: (!genre.is_empty()).then_some(genre),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(ext_common::markdown::escape_markdown),
+            genres: self.genres.iter().map(|g| g.name.clone()).collect(),
             status: match self.status.as_deref() {
                 Some("ONGOING") => 1,
                 Some("COMPLETED") => 2,

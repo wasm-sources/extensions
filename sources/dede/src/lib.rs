@@ -92,24 +92,6 @@ fn parse_chapter_date(raw: Option<&str>) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-fn format_stars(score: f64) -> String {
-    let clamped = score.clamp(0.0, 5.0);
-    let mut stars = String::new();
-    for i in 0..5u8 {
-        let rem = clamped - f64::from(i);
-        if rem >= 0.75 {
-            stars.push('★');
-        } else if rem >= 0.25 {
-            stars.push('✬');
-        } else {
-            stars.push('☆');
-        }
-    }
-    let num = format!("{score:.2}");
-    let num = num.trim_end_matches('0').trim_end_matches('.');
-    format!("{stars} {num}")
-}
-
 fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     let title_sel = sel(".if-desc-title")?;
     let info_sel = sel(".if-desc-info")?;
@@ -129,7 +111,6 @@ fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-#[expect(clippy::too_many_lines, reason = "extracts all manga detail fields")]
 fn parse_details(doc: &Html, base: &Url, existing: &SManga) -> Result<SManga, SourceError> {
     let title = doc
         .select(&sel(".if-desc__title h1")?)
@@ -174,34 +155,23 @@ fn parse_details(doc: &Html, base: &Url, existing: &SManga) -> Result<SManga, So
         }
     }
     let mut md = MarkdownDescription::default();
-    let mut header_lines = Vec::new();
     let score = doc
         .select(&sel("#rating-score")?)
         .next()
         .map(jsoup_text)
         .and_then(|t| t.parse::<f64>().ok())
         .filter(|v| *v > 0.0);
-    if let Some(score) = score {
-        header_lines.push(format_stars(score));
-    }
     let icon_sel = sel(r#"img[src*="icon-mat2"]"#)?;
     let views_text = doc
         .select(&sel(".if-desc__interact a")?)
         .find(|a| a.select(&icon_sel).next().is_some())
         .map(jsoup_text)
         .filter(|t| !t.is_empty());
-    if let Some(ref views) = views_text {
-        header_lines.push(format!("Lượt xem: {views}"));
-    }
     let likes_text = doc
         .select(&sel("#story-like-btn .count_liked")?)
         .next()
         .map(jsoup_text)
         .filter(|t| !t.is_empty());
-    if !header_lines.is_empty() {
-        md.info(&header_lines.join("\n"));
-    }
-    md.separator();
     let h3_sel = sel(".h3-title")?;
     let desc_sel = sel(".if-left__desc")?;
     if let Some(section) = doc
@@ -220,7 +190,8 @@ fn parse_details(doc: &Html, base: &Url, existing: &SManga) -> Result<SManga, So
         title: Some(title),
         thumbnail_url,
         author,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
+        genre: None,
         status,
         rating: score.and_then(|value| ext_common::metadata::rating_from_scale(value, 5.0, None)),
         description: md.build(),

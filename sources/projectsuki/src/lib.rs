@@ -257,7 +257,13 @@ impl Projectsuki {
             .map(str::to_owned);
         let genre = detail_data(&details.details, BookDetail::Genre)
             .ok_or_else(|| SourceError::Other("missing genre".to_owned()))?;
-        out.genre = Some(genre);
+        out.genres = genre
+            .split(", ")
+            .map(str::trim)
+            .filter(|g| !g.is_empty())
+            .map(str::to_owned)
+            .collect();
+        out.genre = None;
         out.initialized = true;
         Ok(out)
     }
@@ -320,7 +326,8 @@ impl Projectsuki {
                     name: chapter.title,
                     chapter_number: chapter_number_value(number),
                     number: number_f64.map(ext_common::metadata::chapter_number_string),
-                    scanlator: Some(format!("{group} | {}", capitalize(&chapter.language))),
+                    scanlators: vec![format!("{group} | {}", capitalize(&chapter.language))],
+                    scanlator: None,
                     date_upload: chapter.date_added,
                     memo: serde_json::Map::new(),
                     ..Default::default()
@@ -505,11 +512,13 @@ fn description(details: &extract::BookDetails) -> String {
     out.push_str("\n\n");
     out.push_str(DESCRIPTION_DIVIDER);
     out.push_str("\n\n");
-    for (_, processed) in &details.details {
-        out.push_str(&processed.label);
-        out.push_str("  ");
-        out.push_str(processed.data.trim());
-        out.push('\n');
+    for detail in [BookDetail::Status, BookDetail::Origin] {
+        if let Some((_, processed)) = details.details.iter().find(|(kind, _)| *kind == detail) {
+            out.push_str(&processed.label);
+            out.push_str("  ");
+            out.push_str(processed.data.trim());
+            out.push('\n');
+        }
     }
     out
 }

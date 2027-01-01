@@ -34,7 +34,6 @@ const KINDS: &[(&str, &str)] = &[
     ("Oneshot", "oneshot"),
     ("Short Manga", "short-manga"),
     ("Album ảnh", "album-anh"),
-    ("Video", "video"),
 ];
 
 const SORTS: &[(&str, &str)] = &[("Mới nhất", ""), ("Xem nhiều nhất", "views")];
@@ -318,7 +317,7 @@ impl Source for SinhSieuSao {
         let Ok(work_id) = manga.url.parse::<i32>() else {
             return Ok(MangaUpdate {
                 manga: SManga {
-                    initialized: true,
+                    initialized: manga.initialized || fetch_details,
                     ..manga
                 },
                 chapters,
@@ -336,15 +335,17 @@ impl Source for SinhSieuSao {
         } else {
             chapters
         };
-        let mut details = if fetch_details {
-            work.to_smanga()
+        let details = if fetch_details {
+            SManga {
+                initialized: true,
+                ..work.to_smanga()
+            }
         } else {
             SManga {
                 memo: work.to_memo(),
                 ..manga
             }
         };
-        details.initialized = true;
         Ok(MangaUpdate {
             manga: details,
             chapters: updated_chapters,

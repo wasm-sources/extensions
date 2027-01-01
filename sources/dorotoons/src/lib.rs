@@ -172,7 +172,8 @@ impl Dorotoons {
             url,
             title: Some(title),
             thumbnail_url,
-            genre,
+            genre: None,
+            genres: genre.into_iter().collect(),
             status: parse_status(status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -207,7 +208,6 @@ impl Dorotoons {
             }
             fresh
         });
-        let genre = Some(genres.join(", ")).filter(|joined| !joined.is_empty());
         let status = parse_status(fact(document, "Status").as_deref());
         let score = main
             .select(&parse_selector(".sp-stat-score b")?)
@@ -226,7 +226,6 @@ impl Dorotoons {
                     .and_then(|count| count.parse::<i64>().ok())
             });
         let mut description = Builder::new();
-        description.rating(score, 5.0, votes);
         description.info(&[
             fact(document, "Released"),
             fact(document, "New chapters").map(|value| format!("New chapters {value}")),
@@ -240,13 +239,13 @@ impl Dorotoons {
             .select(&parse_selector(".aka-list > span")?)
             .map(jsoup_text)
             .collect();
-        description.alt_titles(&alt_titles);
         Ok(SManga {
             url: String::new(),
             title: Some(title),
             thumbnail_url,
             description: description.build(),
-            genre,
+            genre: None,
+            genres,
             status,
             original_language: fact(document, "Type")
                 .as_deref()
@@ -289,11 +288,7 @@ impl Dorotoons {
                 .select(&parse_selector(".ch-main > b")?)
                 .next()
                 .map_or_default(jsoup_text);
-            let mut name = String::new();
-            if locked {
-                name.push_str("🔒 ");
-            }
-            name.push_str(&main);
+            let mut name = main;
             if let Some(title) = text_or_null(link.select(&parse_selector(".ch-title")?).next()) {
                 name.push_str(" - ");
                 name.push_str(&title);
@@ -391,7 +386,8 @@ impl Dorotoons {
                 key: Some(PREF_SHOW_LOCKED.to_owned()),
                 title: Some("Show early access chapters".to_owned()),
                 summary: Some(
-                    "Coin chapters, marked 🔒. Unlock them in WebView to read them.".to_owned(),
+                    "Coin chapters are listed as locked. Unlock them in WebView to read them."
+                        .to_owned(),
                 ),
                 visible: true,
                 enabled: true,
@@ -485,7 +481,7 @@ fn parse_status(status: Option<&str>) -> i32 {
         Some("ongoing") => 1,
         Some("completed") => 2,
         Some("hiatus") => 6,
-        Some("dropped") => 5,
+        Some("dropped") => 7,
         _ => 0,
     }
 }

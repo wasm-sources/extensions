@@ -75,35 +75,17 @@ impl Details {
 
     fn into_manga(self) -> SManga {
         let mut desc = MarkdownDescription::default();
-        if let Some(value) = self.rating.filter(|v| *v > 0.0) {
-            let halves = (value - 0.5).ceil();
-            let stars: String = (0..5)
-                .map(|i| {
-                    let low = f64::from(i * 2);
-                    if halves > low + 1.0 {
-                        '★'
-                    } else if halves > low {
-                        '✬'
-                    } else {
-                        '☆'
-                    }
-                })
-                .collect();
-            desc.info(&format!("{stars} {}", (value * 10.0).round() / 10.0));
-        }
         if let Some(text) = self.ai_description.or(self.description) {
             desc.description_text(&text);
         }
-        let mut alt_titles = Vec::new();
-        if let Some(alt) = self.alt_title {
-            let titles = alt
-                .replace(" / ", ",")
+        let title_lower = self.entry.title.trim().to_lowercase();
+        let alt_titles = self.alt_title.map_or_default(|alt| {
+            alt.replace(" / ", ",")
                 .split([',', ';'])
-                .map(str::to_owned)
-                .collect::<Vec<_>>();
-            desc.alt_titles(&titles, "Alternative Titles");
-            alt_titles = titles;
-        }
+                .map(|s| s.trim().to_owned())
+                .filter(|s| !s.is_empty() && s.to_lowercase() != title_lower)
+                .collect::<Vec<_>>()
+        });
         let author = self
             .authors
             .iter()
@@ -139,7 +121,7 @@ impl Details {
             .filter(|s| !s.is_empty())
             .map(str::to_owned)
             .collect();
-        manga.genre = (!genres.is_empty()).then_some(genres);
+        manga.genre = None;
         manga.memo.insert("mangaId".into(), json!(id));
         manga.initialized = true;
         manga

@@ -160,7 +160,7 @@ fn manga_status(status: Option<&str>) -> i32 {
     match status {
         Some("Ongoing") => 1,
         Some("Completed") => 2,
-        Some("Dropped") => 5,
+        Some("Dropped") => 7,
         _ => 0,
     }
 }
@@ -201,16 +201,19 @@ fn chapter_number_text(chapter: f32) -> String {
 }
 
 fn to_manga(attributes: &MangaAttributes) -> SManga {
-    let genre = attributes.categories.as_ref().map(|categories| {
-        let mut values = categories.clone();
-        if attributes.longstrip == Some(true) {
-            values.push("Longstrip".to_owned());
-        }
-        if attributes.oneshot == Some(true) {
-            values.push("Oneshot".to_owned());
-        }
-        values.join(", ")
-    });
+    let genres = attributes
+        .categories
+        .as_ref()
+        .map_or_else(Vec::new, |categories| {
+            let mut values = categories.clone();
+            if attributes.longstrip == Some(true) {
+                values.push("Longstrip".to_owned());
+            }
+            if attributes.oneshot == Some(true) {
+                values.push("Oneshot".to_owned());
+            }
+            values
+        });
     SManga {
         url: format!("/manga/{}", attributes.slug),
         title: Some(attributes.title.clone()),
@@ -222,7 +225,8 @@ fn to_manga(attributes: &MangaAttributes) -> SManga {
         author: attributes.author.clone(),
         status: manga_status(attributes.status.as_deref()),
         description: attributes.synopsis.clone(),
-        genre,
+        genre: None,
+        genres,
         ..SManga::default()
     }
 }

@@ -279,15 +279,15 @@ impl VinaHentai {
                         .and_then(|e| parse_count(&jsoup_text(e))),
                     likes: None,
                 },
-                date_upload: match parse_relative_date(date.as_deref(), now) {
-                    0 => element
-                        .select(&time_sel)
-                        .next()
-                        .and_then(|e| e.attr("datetime"))
-                        .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
-                        .map_or(0, |d| d.timestamp_millis()),
-                    relative => relative,
-                },
+                date_upload: element
+                    .select(&time_sel)
+                    .next()
+                    .and_then(|e| e.attr("datetime"))
+                    .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
+                    .map_or_else(
+                        || parse_relative_date(date.as_deref(), now),
+                        |d| d.timestamp_millis(),
+                    ),
                 ..SChapter::default()
             };
             if chapters.iter().any(|existing| existing.url == chapter.url) {
@@ -492,18 +492,45 @@ fn cover_image(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     Ok(cover)
 }
 
+fn parse_description(doc: &Html) -> Option<String> {
+    let sel = selector("#manga-description-section .text-txt-secondary").ok()?;
+    let el = doc.select(&sel).next()?;
+    let raw: String = el.text().collect();
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let mut builder = ext_common::markdown::MarkdownDescription::default();
+    builder.description_text(trimmed);
+    builder.build()
+}
+
+fn parse_authors(el: Option<scraper::ElementRef<'_>>) -> Result<Option<String>, SourceError> {
+    let author_sel = selector("a[href^='/authors/']")?;
+    let trunc_sel = selector("span.truncate")?;
+    let author_list: Vec<String> = el.map_or_else(Vec::new, |el| {
+        el.select(&author_sel)
+            .map(|a| {
+                a.select(&trunc_sel)
+                    .next()
+                    .map(jsoup_text)
+                    .filter(|t| !t.is_empty())
+                    .unwrap_or_else(|| jsoup_text(a))
+            })
+            .filter(|t| !t.is_empty() && !t.starts_with('+'))
+            .collect()
+    });
+    Ok((!author_list.is_empty()).then(|| author_list.join(", ")))
+}
+
 fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = doc
         .select(&selector("h1")?)
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
-    let author = joined_link_text(doc, "a[href^='/authors/']")?;
-    let genre = joined_link_text(doc, "a[href^='/genres/']")?;
     let cover = cover_image(doc, base)?;
-    let description = selector("#manga-description-section .text-txt-secondary")
-        .ok()
-        .and_then(|sel| doc.select(&sel).next().map(jsoup_text));
+    let description = parse_description(doc);
     let body_text = doc
         .select(&selector("body")?)
         .next()
@@ -514,6 +541,15 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .find(|e| jsoup_text(*e) == s)
             .and_then(|e| e.next_siblings().find_map(scraper::ElementRef::wrap))
     };
+    let author = parse_authors(label("Tác giả:"))?;
+    let genre_sel = selector("a[href^='/genres/']")?;
+    let genres: Vec<String> = label("Thể loại:").map_or_else(Vec::new, |el| {
+        el.select(&genre_sel)
+            .map(jsoup_text)
+            .filter(|t| !t.is_empty() && !t.starts_with('+'))
+            .collect()
+    });
+    let genre: Option<String> = None;
     let status = publication_status(&label("Tình trạng:").map_or(body_text, jsoup_text));
     let count = |css: &str| -> Result<Option<i64>, SourceError> {
         Ok(doc
@@ -521,11 +557,6 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .next()
             .and_then(|e| parse_count(&jsoup_text(e))))
     };
-    let genres: Vec<_> = genre
-        .iter()
-        .flat_map(|g| g.split(", "))
-        .map(str::to_owned)
-        .collect();
     let time = selector("time")?;
     let alt_titles = doc
         .select(&selector("h1 + div")?)
@@ -587,16 +618,6 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         initialized: true,
         ..SManga::default()
     })
-}
-
-fn joined_link_text(doc: &Html, css: &str) -> Result<Option<String>, SourceError> {
-    let sel = selector(css)?;
-    let names: Vec<String> = doc
-        .select(&sel)
-        .map(jsoup_text)
-        .filter(|name| !name.starts_with('+'))
-        .collect();
-    Ok(Some(names.join(", ")).filter(|joined| !joined.is_empty()))
 }
 
 fn parse_relative_date(raw: Option<&str>, now_ms: i64) -> i64 {

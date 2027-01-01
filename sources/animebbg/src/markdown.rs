@@ -287,36 +287,8 @@ impl Builder {
         self.sections.push(text);
     }
 
-    pub(crate) fn rating(&mut self, value: Option<f64>, max: i32) {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return;
-        };
-        self.add(Some(format!(
-            "{} {}",
-            rating_stars(value, max),
-            format_rating(value)
-        )));
-    }
-
     pub(crate) fn description(&mut self, text: Option<String>) {
         self.add(text);
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !seen.contains(&trimmed) {
-                seen.push(trimmed);
-                lines.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if !lines.is_empty() {
-            let mut out = format!("**{}:**\n", escape_markdown("Alternative Names"));
-            out.push_str(&lines.join("\n"));
-            self.add(Some(out));
-        }
     }
 
     pub(crate) fn build(&self) -> Option<String> {
@@ -336,33 +308,6 @@ impl Builder {
             Some(kept.join("\n\n"))
         }
     }
-}
-
-fn rating_stars(rating: f64, max: i32) -> String {
-    let halves = (rating * 10.0 / f64::from(max) - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "the value is clamped to 0..=10 before the cast"
-    )]
-    let halves = halves.clamp(0.0, 10.0) as usize;
-    let mut out = String::new();
-    out.push_str(&"★".repeat(halves / 2));
-    out.push_str(&"✬".repeat(halves % 2));
-    out.push_str(&"☆".repeat(5 - halves.div_ceil(2)));
-    out
-}
-
-fn format_rating(value: f64) -> String {
-    let scaled = (value * 100.0).round() / 100.0;
-    let text = format!("{scaled:.2}");
-    let trimmed = text.trim_end_matches('0').trim_end_matches('.');
-    trimmed.to_owned()
-}
-
-pub(crate) fn escape_markdown(text: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(text))
 }
 
 fn collapse_whitespace(input: &str) -> String {
@@ -550,25 +495,5 @@ mod tests {
     #[test]
     fn line_breaks_are_kept() {
         assert_eq!(markdown("<div>a<br>b</div>"), "a\nb");
-    }
-
-    #[test]
-    fn rating_renders_stars_and_a_short_number() {
-        let mut builder = Builder::new();
-        builder.rating(Some(5.0), 5);
-        assert_eq!(builder.build().as_deref(), Some("★★★★★ 5"));
-        let mut builder = Builder::new();
-        builder.rating(Some(4.4), 5);
-        assert_eq!(builder.build().as_deref(), Some("★★★★✬ 4.4"));
-    }
-
-    #[test]
-    fn alt_titles_are_listed_once() {
-        let mut builder = Builder::new();
-        builder.alt_titles(&["A".to_owned(), " A ".to_owned(), "B".to_owned()]);
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("**Alternative Names:**\n- A\n- B")
-        );
     }
 }

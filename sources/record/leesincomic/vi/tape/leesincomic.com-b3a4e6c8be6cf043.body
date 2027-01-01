@@ -27,12 +27,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-qUAP5QVm.js"></script>
+    <script type="module" crossorigin src="/assets/index-C3wnhSFa.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-EFu0_Jvp.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-icons-CeX2OZr6.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-utils-kQOEitfy.js">
     <link rel="modulepreload" crossorigin href="/assets/initial-comics-data-nl12DTGP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-DTwNAW3j.css">
+    
+    <script>(function(s){s.dataset.zone='12618152',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    
   </head>
   <body class="bg-[#0f1117] text-slate-100 antialiased selection:bg-amber-500 selection:text-black">
     <div id="root"></div>
@@ -156,7 +159,7 @@
     const ads = [
         {
             name: "shopee",
-            url: "https://s.shopee.vn/W7fs3pWWo",
+            url: "https://s.shopee.vn/8VBLegfO6M",
             firstDelay: 5000,
             interval: 180000
         },
@@ -217,33 +220,34 @@
 
     var loaded = false;
 
-    function activateAd() {
-        if (loaded) return;
+    function activateAd(event) {
+        if (loaded || !event.isTrusted) return;
 
         var isChapter =
             /^\/truyen\/[^/]+\/chap-\d+(?:\.\d+)?\/?$/
             .test(window.location.pathname);
 
         if (!isChapter) return;
+        if (document.visibilityState !== "visible") return;
 
         loaded = true;
 
-        (function(s){
-            s.dataset.zone = '10000127';
-            s.src = 'https://al5sm.com/tag.min.js';
-        })([document.documentElement, document.body]
-            .filter(Boolean)
-            .pop()
-            .appendChild(document.createElement('script')));
+        document.removeEventListener("click", activateAd);
+
+        var s = document.createElement("script");
+        s.id = "monetag-chapter-12345710";
+        s.dataset.zone = "12345710";
+        s.src = "https://al5sm.com/tag.min.js";
+        s.async = true;
+
+        document.body.appendChild(s);
     }
 
-    activateAd();
-
-    window.addEventListener("popstate", activateAd);
-
-    setInterval(activateAd, 500);
+    document.addEventListener("click", activateAd, {
+        passive: true
+    });
 })();
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65dd87c9f33e82b',t:'MTc5NjU4Njg5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65dd87c9f33e82b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a732899cef6efdc4',t:'MTc5ODgxNzEzNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a732899cef6efdc4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

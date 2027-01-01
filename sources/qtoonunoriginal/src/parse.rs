@@ -139,7 +139,6 @@ pub(crate) fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError
         .collect();
     let mut builder = MarkdownBuilder::new();
     builder.description_html(doc.select(&parse_selector("#syn-clamp")?).next(), base);
-    builder.alt_titles(alt.clone(), "Alternative Names");
     Ok(SManga {
         title: Some(jsoup_text(title)),
         thumbnail_url: doc
@@ -162,7 +161,6 @@ pub(crate) fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError
             .filter(|s| !s.is_empty())
             .map(str::to_owned)
             .collect(),
-        genre: join_distinct_or_none(&chips),
         status,
         description: builder.build(),
         ..SManga::default()

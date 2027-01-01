@@ -24,7 +24,7 @@ use tokio::sync::mpsc::Sender;
 use crate::dto::{ChapterData, JsonLd, LibraryEntry, Series};
 use crate::flight::{extract_document, extract_stream, has_keys, is_list_of};
 use crate::html::{own_text, script_data, selector, text};
-use crate::markdown::MarkdownDescription;
+use crate::markdown::escape_markdown;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -255,13 +255,9 @@ fn to_s_chapter(chapter: &crate::dto::Chapter, locked: bool) -> SChapter {
     SChapter {
         url: format!("/chapter/{}", chapter.id),
         name: label,
-        memo: if locked {
-            [("locked".into(), serde_json::Value::Bool(true))]
-                .into_iter()
-                .collect()
-        } else {
-            serde_json::Map::new()
-        },
+        memo: [("locked".into(), serde_json::Value::Bool(locked))]
+            .into_iter()
+            .collect(),
         number: Some(ext_common::metadata::chapter_number_string(
             chapter.number(),
         )),
@@ -294,17 +290,7 @@ fn series_to_s_manga(
     let mut genres: Vec<String> = vec![content_type_name(path)];
     genres.extend(series.tags.iter().cloned());
     let mut seen = std::collections::HashSet::new();
-    let genre = genres
-        .into_iter()
-        .filter(|genre| seen.insert(genre.to_lowercase()))
-        .collect::<Vec<_>>()
-        .join(", ");
-
-    let mut description = MarkdownDescription::default();
-    description.description(series.synopsis());
-    description.field("Translator", series.translator());
-    description.alt_titles(&info.alternate_name);
-
+    genres.retain(|genre| seen.insert(genre.to_lowercase()));
     Ok(SManga {
         url: path.to_owned(),
         title: Some(title),
@@ -328,8 +314,12 @@ fn series_to_s_manga(
                     })
             })
             .collect(),
-        description: description.build(),
-        genre: Some(genre),
+        description: series
+            .synopsis()
+            .map(str::trim)
+            .filter(|text| !text.is_empty())
+            .map(escape_markdown),
+        genres,
         status: creative_status(info.creative_work_status.as_deref()),
         initialized: true,
         ..SManga::default()
@@ -479,12 +469,7 @@ impl Source for MangaThNet {
             .memo
             .get("locked")
             .and_then(serde_json::Value::as_bool)
-            .unwrap_or_else(|| {
-                matches!(
-                    chapter.content_access,
-                    ext_common::api::ContentAccess::Locked
-                ) || chapter.name.starts_with('🔒')
-            })
+            == Some(true)
         {
             return Ok(Vec::new());
         }

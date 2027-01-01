@@ -4,8 +4,6 @@ use ext_common::api::{SManga, SourceError, UpdateStrategy};
 use serde::Deserialize;
 use serde_json::Value;
 
-use crate::markdown::MarkdownDescription;
-
 pub(crate) const IMAGE_CDN: &str = "https://static.galleryepic.xyz/image";
 
 #[derive(Deserialize)]
@@ -195,13 +193,12 @@ impl Gallery {
                         })
                 })
                 .collect();
-                manga.genre = join_not_null([parody, Some(character)]);
+                manga.genres = [parody, Some(character)]
+                    .into_iter()
+                    .flatten()
+                    .map(str::to_owned)
+                    .collect();
                 manga.thumbnail_url = Some(cover(&dto.cover));
-                manga.description = MarkdownDescription::default()
-                    .field("Cosplayer", coser)
-                    .field("Character", character)
-                    .field("Published", published(&dto.created_at))
-                    .build();
                 manga.status = 2;
                 manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
             }
@@ -239,25 +236,13 @@ impl Gallery {
                         })
                 })
                 .collect();
-                manga.genre = series.map(str::to_owned);
+                manga.genres = series.into_iter().map(str::to_owned).collect();
                 manga.thumbnail_url = Some(cover(&dto.cover));
-                manga.description = MarkdownDescription::default()
-                    .fields("Model", &models)
-                    .field("Series", series.unwrap_or_default())
-                    .field("Published", published(&dto.created_at))
-                    .build();
                 manga.status = 2;
                 manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
             }
         }
-        manga.genres = manga
-            .genre
-            .as_deref()
-            .unwrap_or_default()
-            .split(", ")
-            .filter(|s| !s.is_empty())
-            .map(str::to_owned)
-            .collect();
+        manga.description = None;
         Ok(manga)
     }
 }
@@ -270,9 +255,4 @@ fn published(created_at: &str) -> &str {
     created_at
         .split_once('T')
         .map_or(created_at, |(date, _)| date)
-}
-
-fn join_not_null<const N: usize>(values: [Option<&str>; N]) -> Option<String> {
-    let text = values.into_iter().flatten().collect::<Vec<_>>().join(", ");
-    (!text.is_empty()).then_some(text)
 }

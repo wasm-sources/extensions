@@ -1,10 +1,8 @@
-use std::collections::BTreeMap;
-use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 use regex::Regex;
 
-use crate::dto::{MangaItem, or_unknown};
+use crate::dto::MangaItem;
 use crate::html::{document_text, inner_html, unescape_entities};
 
 pub(crate) static ASCII_WHITESPACE: LazyLock<Option<Regex>> =
@@ -24,10 +22,7 @@ pub(crate) fn split_whitespace(value: &str) -> Vec<&str> {
     )
 }
 
-pub(crate) fn build_description(
-    item: &MangaItem,
-    term_map: &BTreeMap<String, Vec<String>>,
-) -> String {
+pub(crate) fn build_description(item: &MangaItem, is_manhwa: bool) -> String {
     let mut out = String::new();
     match cleaned_lines(item.description.as_deref()) {
         Some(lines) => {
@@ -43,36 +38,13 @@ pub(crate) fn build_description(
         }
         None => out.push_str("\n\nTidak ada deskripsi yang tersedia bosque"),
     }
-    out.push_str("\n\n");
-    let is_manhwa = item.kind.eq_ignore_ascii_case("manhwa")
-        || term_map.get("series").is_some_and(|series| {
-            series
-                .iter()
-                .any(|name| name.eq_ignore_ascii_case("Manhwa"))
-        });
     if !is_manhwa {
-        let _formatted = writeln!(out, "**Tipe:** {}", capitalize(&item.kind));
-        let _formatted = writeln!(out, "**Group:** {}", or_unknown(term_map.get("group")));
-        let _formatted = writeln!(
-            out,
-            "**Karakter:** {}",
-            or_unknown(term_map.get("character"))
-        );
-    }
-    if let Some(series) = term_map.get("series") {
-        let _formatted = writeln!(out, "**Seri:** {}", series.join(", "));
-    }
-    if let Some(alts) = item
-        .alt_titles
-        .as_deref()
-        .filter(|alts| !alts.trim().is_empty())
-    {
-        let formatted: Vec<&str> = alts
-            .split(['|', ','])
-            .map(str::trim)
-            .filter(|alt| !alt.is_empty())
-            .collect();
-        let _formatted = write!(out, "**Judul Alternatif:** {}", formatted.join(", "));
+        let mut chars = item.kind.chars();
+        out.push_str("\n\n**Tipe:** ");
+        if let Some(first) = chars.next() {
+            out.extend(first.to_uppercase());
+        }
+        out.push_str(chars.as_str());
     }
     out.trim().to_owned()
 }
@@ -115,11 +87,4 @@ fn cleaned_lines(description: Option<&str>) -> Option<Vec<String>> {
         .filter(|line| !line.trim().is_empty())
         .collect();
     (!kept.is_empty()).then_some(kept)
-}
-
-fn capitalize(value: &str) -> String {
-    let mut chars = value.chars();
-    chars.next().map_or_else(String::new, |first| {
-        first.to_uppercase().collect::<String>() + chars.as_str()
-    })
 }

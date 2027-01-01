@@ -70,10 +70,6 @@ impl ComicSeriesDto {
             _ => 0,
         };
         let mut builder = MarkdownDescription::default();
-        if let Some(rating) = &self.aggregate_rating {
-            builder.rating(rating.rating_value, 5.0, Some(rating.rating_count));
-        }
-        builder.separator();
         builder.description(self.description.as_deref());
         SManga {
             url: id.to_owned(),
@@ -101,7 +97,7 @@ impl ComicSeriesDto {
                 .filter(|s| !s.is_empty())
                 .map(str::to_owned)
                 .collect(),
-            genre: self.keywords.clone(),
+            genre: None,
             status,
             description: builder.build(),
             ..SManga::default()

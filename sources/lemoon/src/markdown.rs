@@ -50,7 +50,6 @@ fn escape_backticks(input: &str) -> String {
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_inline: bool,
 }
 
 impl MarkdownDescription {
@@ -62,37 +61,10 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
     }
 
     pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let formatted = value
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value)));
-        self.add_inline(formatted);
     }
 
     pub(crate) fn build(self) -> Option<String> {
@@ -109,17 +81,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_description_is_followed_by_the_language_field() {
-        let mut builder = MarkdownDescription::default();
-        builder.description(Some("Apollo, the God of the Sun."));
-        builder.field("Language", Some("English"));
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Apollo, the God of the Sun.\n\n**Language:** English")
-        );
-    }
-
-    #[test]
     fn markdown_syntax_in_the_description_is_escaped() {
         let mut builder = MarkdownDescription::default();
         builder.description(Some("**bold** # heading"));
@@ -132,13 +93,5 @@ mod tests {
         builder.description(Some("# heading\ntext"));
         let built = builder.build();
         assert_eq!(built.as_deref(), Some("\\# heading\ntext"));
-    }
-
-    #[test]
-    fn a_missing_description_leaves_only_the_field() {
-        let mut builder = MarkdownDescription::default();
-        builder.description(None);
-        builder.field("Language", Some("English"));
-        assert_eq!(builder.build().as_deref(), Some("**Language:** English"));
     }
 }

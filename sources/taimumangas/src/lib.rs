@@ -480,17 +480,7 @@ impl SeriesDetail {
                     .join(", "),
             )
         };
-        let genre = if self.genres.is_empty() {
-            None
-        } else {
-            Some(
-                self.genres
-                    .iter()
-                    .map(|genre| genre.name.as_str())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            )
-        };
+
         let mut description = String::new();
         if let Some(synopsis) = self.synopsis.filter(|synopsis| !synopsis.trim().is_empty()) {
             description.push_str(&synopsis);
@@ -532,7 +522,7 @@ impl SeriesDetail {
             description: (!description.is_empty()).then_some(description),
             original_language,
             genres: self.genres.iter().map(|g| g.name.clone()).collect(),
-            genre,
+            genre: None,
             status: parse_status(self.status.as_deref()),
             thumbnail_url: self.cover,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -727,7 +717,7 @@ fn parse_status(status: Option<&str>) -> i32 {
         Some("ongoing") => 1,
         Some("finished") => 2,
         Some("hiatus") => 6,
-        Some("dropped") => 5,
+        Some("dropped") => 7,
         _ => 0,
     }
 }

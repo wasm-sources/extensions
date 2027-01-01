@@ -269,7 +269,7 @@ impl ThienThaiTruyen {
             .into_iter()
             .filter(|label| seen.insert(label.clone()))
             .collect();
-        manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+        manga.genre = None;
         manga.original_language = Self::info_value(document, "Loại")?
             .as_deref()
             .and_then(ext_common::metadata::comic_type_language)

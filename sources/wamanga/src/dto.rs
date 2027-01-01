@@ -121,9 +121,15 @@ impl MangaDetails {
             thumbnail_url: absolute_url(self.cover_url.as_deref(), base_url),
             author: credit_list(self.authors.as_deref()),
             artist: credit_list(self.artists.as_deref()),
-            genre: Some(self.genres.join(", ")),
+            genres: self.genres.clone(),
+            genre: None,
             status: status_of(self.status_title.as_deref()),
-            description: Some(self.build_description()),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|d| !d.is_empty())
+                .map(str::to_owned),
             alt_titles,
             stats: ext_common::api::MangaStats {
                 views: self.views,
@@ -135,61 +141,6 @@ impl MangaDetails {
             ..SManga::default()
         }
     }
-
-    fn build_description(&self) -> String {
-        let mut out = String::new();
-        if let Some(description) = self.description.as_deref()
-            && !description.trim().is_empty()
-        {
-            out.push_str(description.trim());
-        }
-        let mut stats = Vec::new();
-        if let Some(views) = self.views {
-            stats.push(format!("Просмотров: {}", format_count(views)));
-        }
-        if let Some(likes) = self.likes {
-            stats.push(format!("Лайков: {}", format_count(likes)));
-        }
-        if let Some(year) = self.year {
-            stats.push(format!("Год выпуска: {year}"));
-        }
-        if let Some(rating) = self.pegi_rating.as_deref()
-            && !rating.trim().is_empty()
-        {
-            stats.push(format!("Возрастное ограничение: {rating}"));
-        }
-        if !stats.is_empty() {
-            out.push_str("\n\n");
-            out.push_str(&stats.join("\n"));
-        }
-        let alternates = self.clean_alternate_titles();
-        if !alternates.is_empty() {
-            out.push_str("\n\nАльтернативные названия:");
-            for title in &alternates {
-                out.push_str("\n• ");
-                out.push_str(title);
-            }
-        }
-        out.trim().to_owned()
-    }
-
-    fn clean_alternate_titles(&self) -> Vec<String> {
-        let excluded = [self.slug.as_str(), self.title.trim()];
-        let mut titles: Vec<String> = Vec::new();
-        for title in self
-            .alternate_titles
-            .iter()
-            .map(String::as_str)
-            .chain(self.title_english.as_deref())
-            .map(str::trim)
-            .filter(|title| !title.is_empty() && !excluded.contains(title))
-        {
-            if !titles.iter().any(|seen| seen == title) {
-                titles.push(title.to_owned());
-            }
-        }
-        titles
-    }
 }
 
 fn status_of(status_title: Option<&str>) -> i32 {
@@ -200,28 +151,6 @@ fn status_of(status_title: Option<&str>) -> i32 {
         Some("discontinued" | "cancelled") => STATUS_CANCELLED,
         Some("abandoned") => 7,
         _ => STATUS_UNKNOWN,
-    }
-}
-
-fn format_count(count: i64) -> String {
-    if count >= 1_000_000 {
-        let millions = count / 1_000_000;
-        let tenths = (count % 1_000_000) / 100_000;
-        if tenths == 0 {
-            format!("{millions}M")
-        } else {
-            format!("{millions}.{tenths}M")
-        }
-    } else if count >= 1_000 {
-        let thousands = count / 1_000;
-        let tenths = (count % 1_000) / 100;
-        if tenths == 0 {
-            format!("{thousands}K")
-        } else {
-            format!("{thousands}.{tenths}K")
-        }
-    } else {
-        count.to_string()
     }
 }
 
@@ -355,42 +284,6 @@ pub(crate) fn related_memo(related: &[SManga]) -> Map<String, Value> {
 mod tests {
     use super::*;
     use serde_json::json;
-
-    fn details(value: Value) -> MangaDetails {
-        serde_json::from_value(value).expect("details")
-    }
-
-    #[test]
-    fn abbreviates_counts_like_the_original() {
-        assert_eq!(format_count(999), "999");
-        assert_eq!(format_count(1_400), "1.4K");
-        assert_eq!(format_count(65_648), "65.6K");
-        assert_eq!(format_count(1_424_015), "1.4M");
-        assert_eq!(format_count(2_000_000), "2M");
-    }
-
-    #[test]
-    fn builds_the_description_from_stats_and_alternate_titles() {
-        let manga = details(json!({
-            "slug": "slug",
-            "title": "Title",
-            "titleEnglish": "English",
-            "type": "manga",
-            "year": 2024,
-            "description": "  body  ",
-            "alternateTitles": ["slug", " Title ", "Alt"],
-            "genres": ["A", "B"],
-            "likes": 65_648,
-            "views": 1_424_015,
-            "pegiRating": "18+",
-            "chapters": [],
-        }));
-        assert_eq!(
-            manga.build_description(),
-            "body\n\nПросмотров: 1.4M\nЛайков: 65.6K\nГод выпуска: 2024\nВозрастное ограничение: 18+\n\nАльтернативные названия:\n• Alt\n• English"
-        );
-        assert_eq!(manga.to_smanga("https://x").genre.as_deref(), Some("A, B"));
-    }
 
     #[test]
     fn maps_status_titles() {

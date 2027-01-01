@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US" class="group/html bg-body text-gray-300 dark" prefix="og: https://ogp.me/ns#">
+<html lang="en" class="group/html bg-body text-gray-300 dark" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,8 +79,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
-<link rel='stylesheet' id='mangora-tailwind-css' href='https://toonlook.com/wp-content/themes/mangora/assets/css/tailwind.min.css?ver=1779798912' media='all' />
+<link rel='stylesheet' id='mangora-tailwind-css' href='https://toonlook.com/wp-content/themes/mangora/assets/css/tailwind.min.css?ver=1796557340' media='all' />
 <style id="mangora-tailwind-inline-css">
+
+        .mangora-browse-container { max-width: 1600px; margin-left: auto; margin-right: auto; padding: 2.5rem 1rem; }
+        .mangora-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 2rem; padding: 1rem; background-color: rgb(var(--gray-900) / 1); border-radius: 0.5rem; }
+        .mangora-filter-icon { display: inline-block; width: 1.25em; height: 1em; flex: none; vertical-align: -0.125em; }
+        @media (min-width: 640px) {
+            .mangora-browse-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+        }
+        @media (min-width: 1024px) {
+            .mangora-browse-container { padding-left: 2rem; padding-right: 2rem; }
+        }
+    
 
         .btn--rounded,.btn--rounded:focus { background-color: rgb(var(--color-primary)); }
         .btn--rounded:hover { background-color: rgb(var(--color-primary) / 0.85); }
@@ -207,7 +218,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             display: inline-block;
             padding: 1px 6px;
             border-radius: 4px;
-            background-color: rgb(var(--color-primary));
+            background-color: rgb(var(--color-secondary));
             color: #fff;
             font-size: 10px;
             font-weight: 700;
@@ -242,7 +253,13 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     
 /*# sourceURL=mangora-tailwind-inline-css */
 </style>
-<script data-wp-strategy="defer" defer id="mangora-icons-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/icons.min.js?ver=1784269347"></script>
+<link rel='stylesheet' id='mangora-footer-css' href='https://toonlook.com/wp-content/themes/mangora/assets/css/footer.css?ver=1798530363' media='all' />
+<link rel='stylesheet' id='mangora-continue-reading-css' href='https://toonlook.com/wp-content/themes/mangora/assets/css/continue-reading.css?ver=1798603413' media='all' />
+<link rel='stylesheet' id='mangora-desktop-install-css' href='https://toonlook.com/wp-content/themes/mangora/assets/css/desktop-install.css?ver=1798757430' media='(min-width: 1024px)' />
+<link rel='stylesheet' id='mangora-install-card-css' href='https://toonlook.com/wp-content/themes/mangora/assets/css/install-card.css?ver=1798739872' media='all' />
+<script data-wp-strategy="defer" defer id="mangora-icons-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/icons.min.js?ver=1796557340"></script>
+<script data-wp-strategy="defer" defer id="mangora-pwa-analytics-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/pwa-analytics.js?ver=1798762584"></script>
+<script data-wp-strategy="defer" defer id="mangora-install-card-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/install-card.js?ver=1798754398"></script>
 
 <!-- Google tag (gtag.js) snippet added by Site Kit -->
 <!-- Google Analytics snippet added by Site Kit -->
@@ -258,7 +275,49 @@ gtag("config", "GT-NM2968VP");
 </script>
 <link rel="https://api.w.org/" href="https://toonlook.com/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://toonlook.com/xmlrpc.php?rsd" />
 <meta name="generator" content="WordPress 7.1.1" />
-<meta name="generator" content="Site Kit by Google 1.184.0" /><style id="mangora-settings-css">:root,html{--color-primary:249 115 22;--color-secondary:151 108 247;}#mangoraNoticeBar:has(.tg-notice){padding:16px!important;border:1px solid rgb(var(--color-secondary)/.25);border-radius:12px!important;background:rgb(var(--color-secondary)/.05)!important;gap:0!important}#mangoraNoticeBar:has(.tg-notice)>i,#mangoraNoticeBar:has(.tg-notice)>svg,#mangoraNoticeBar:has(.tg-notice)>button{display:none!important}#mangoraNoticeBar:has(.tg-notice)>span{display:block;width:100%;min-width:0}.tg-notice{display:flex;align-items:center;flex-wrap:nowrap;gap:12px}.tg-notice-icon{display:inline-block;width:18px;height:18px;flex-shrink:0;background:rgb(var(--color-secondary));mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9L2 9Z'/%3E%3Cpath d='M22 2 11 13'/%3E%3C/svg%3E") center/contain no-repeat}.tg-notice-text{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.tg-notice-text strong{display:block;color:rgb(var(--gray-200));font-size:14px;font-weight:600}.tg-notice-text>span{display:block;margin-top:3px;color:rgb(var(--gray-400));font-size:12px}.tg-notice .tg-notice-button{display:inline-flex;align-items:center;flex-shrink:0;gap:6px;margin-left:auto;padding:12px 16px;border-radius:9px;background:rgb(var(--color-secondary));color:#fff;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}.tg-notice .tg-notice-button:hover{opacity:.9}.tg-notice-button .tg-notice-icon{width:14px;height:14px;background:#fff}body:has(#readingNavTop) #main>div:has(>#mangoraNoticeBar):has(.tg-notice){display:none!important}
+<meta name="generator" content="Site Kit by Google 1.184.0" />    <link rel="manifest" href="https://toonlook.com/wp-content/themes/mangora/manifest.json">
+    <meta name="theme-color" content="#0a0d16" id="mangora-theme-color">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ToonLook">
+    <link rel="apple-touch-icon" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/icon-192.png">
+    <link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/640x1136-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/640x1136-light.png" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/750x1334-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/750x1334-light.png" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1242x2208-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1242x2208-light.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1125x2436-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1125x2436-light.png" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/828x1792-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/828x1792-light.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1242x2688-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1242x2688-light.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1170x2532-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1170x2532-light.png" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1284x2778-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1284x2778-light.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1179x2556-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1179x2556-light.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1290x2796-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1290x2796-light.png" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1206x2622-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1206x2622-light.png" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1320x2868-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1320x2868-light.png" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1260x2736-dark.png" data-mangora-light="https://toonlook.com/wp-content/themes/mangora/assets/pwa/ios-splash/1260x2736-light.png" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <script id="mangora-pwa-color">
+    (() => {
+        const root = document.documentElement;
+        const meta = document.getElementById('mangora-theme-color');
+        const splashes = Array.from(document.querySelectorAll('link[rel="apple-touch-startup-image"][data-mangora-light]'),
+            link => ({ link, dark: link.href, light: link.dataset.mangoraLight }));
+        const syncColor = () => {
+            const color = getComputedStyle(root).backgroundColor;
+            if (color !== 'rgba(0, 0, 0, 0)' && meta.content !== color) {
+                meta.content = color;
+            }
+            const isDark = root.classList.contains('dark');
+            for (const { link, dark, light } of splashes) {
+                const src = isDark ? dark : light;
+                if (link.href !== src) link.href = src;
+            }
+        };
+        syncColor();
+        window.addEventListener('pageshow', syncColor);
+        new MutationObserver(syncColor).observe(root, { attributes: true, attributeFilter: ['class'] });
+    })();
+    </script>
+    <style id="mangora-settings-css">:root,html{--color-primary:151 108 247;--color-secondary:249 115 22;}#mangoraNoticeBar:has(.tg-notice){padding:16px!important;border:1px solid rgb(var(--color-secondary)/.25);border-radius:12px!important;background:rgb(var(--color-secondary)/.05)!important;gap:0!important}#mangoraNoticeBar:has(.tg-notice)>i,#mangoraNoticeBar:has(.tg-notice)>svg,#mangoraNoticeBar:has(.tg-notice)>button{display:none!important}#mangoraNoticeBar:has(.tg-notice)>span{display:block;width:100%;min-width:0}.tg-notice{display:flex;align-items:center;flex-wrap:nowrap;gap:12px}.tg-notice-icon{display:inline-block;width:18px;height:18px;flex-shrink:0;background:rgb(var(--color-secondary));mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9L2 9Z'/%3E%3Cpath d='M22 2 11 13'/%3E%3C/svg%3E") center/contain no-repeat}.tg-notice-text{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.tg-notice-text strong{display:block;color:rgb(var(--gray-200));font-size:14px;font-weight:600}.tg-notice-text>span{display:block;margin-top:3px;color:rgb(var(--gray-400));font-size:12px}.tg-notice .tg-notice-button{display:inline-flex;align-items:center;flex-shrink:0;gap:6px;margin-left:auto;padding:12px 16px;border-radius:9px;background:rgb(var(--color-secondary));color:#fff;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}.tg-notice .tg-notice-button:hover{opacity:.9}.tg-notice-button .tg-notice-icon{width:14px;height:14px;background:#fff}body:has(#readingNavTop) #main>div:has(>#mangoraNoticeBar):has(.tg-notice){display:none!important}
 
 #mangora-sidebar a[href="https://cosplayalbum.com/"] > i,
 #mangora-sidebar a[href="https://cosplayalbum.com/"] > svg {
@@ -330,13 +389,51 @@ gtag("config", "GT-NM2968VP");
 
     <!-- Main Navigation -->
     <nav class="flex-1 overflow-y-auto overflow-x-hidden">
-        <ul id="menu-menu-1" class="menu fill-gray-300 text-gray-300 flex flex-col gap-1"><li class="menu-item"><a href="https://toonlook.com/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-house text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Home</span></a></li><li class="menu-item"><a href="https://toonlook.com/manhwa/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-table-cells-large text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Manhwa List</span></a></li><li class="menu-item"><a href="https://toonlook.com/top-manhwa/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-trophy text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Top manhwa</span></a></li><li class="menu-item menu-item-has-children"><a href="#" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800 group/parent-menu sub-menu-toggle-btn"><i class="fa-solid fa-list-ol text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Index</span><button type="button" aria-label="Dropdown Toggle" class="ml-auto block rotate-180 group-data-[collapse=yes]/parent-menu:rotate-0 transform transition duration-100 ease-in w-6 h-6 flex-center-center lg:group-[.sidebar-minimized]/html:hidden"><i class="fa-solid fa-angle-down text-xs text-gray-500"></i></button></a><ul class="sub-menu flex flex-col gap-1 collapsable collapsed h-0 overflow-hidden transition-[height] duration-300 ease-in-out"><li class="menu-item"><a href="https://toonlook.com/genre-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-layer-group text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Genre index</span></a></li><li class="menu-item"><a href="https://toonlook.com/tag-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-tag text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Tag index</span></a></li><li class="menu-item"><a href="https://toonlook.com/artist-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-paintbrush text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Artist index</span></a></li><li class="menu-item"><a href="https://toonlook.com/author-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-pen-fancy text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Author index</span></a></li><li class="menu-item"><a href="https://toonlook.com/publisher-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-copyright text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Publisher index</span></a></li></ul></li><li class="menu-item"><a href="https://toonlook.com/?random_manga=1" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-shuffle text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Random</span></a></li><li class="menu-item"><a href="https://toonlook.com/history/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-clock-rotate-left text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">History</span></a></li><li class="menu-item"><a href="https://cosplayalbum.com/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-circle-dot text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Cosplayalbum</span></a></li></ul>    </nav>
+        <ul id="menu-menu-1" class="menu fill-gray-300 text-gray-300 flex flex-col gap-1"><li class="menu-item"><a href="https://toonlook.com/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-house text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Home</span></a></li><li class="menu-item"><a href="https://toonlook.com/manhwa/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800 bg-gray-800 text-primary fill-primary"><i class="fa-solid fa-table-cells-large text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Manhwa List</span></a></li><li class="menu-item"><a href="https://toonlook.com/top-manhwa/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-trophy text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Top manhwa</span></a></li><li class="menu-item menu-item-has-children"><a href="#" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800 group/parent-menu sub-menu-toggle-btn"><i class="fa-solid fa-list-ol text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Index</span><button type="button" aria-label="Dropdown Toggle" class="ml-auto block rotate-180 group-data-[collapse=yes]/parent-menu:rotate-0 transform transition duration-100 ease-in w-6 h-6 flex-center-center lg:group-[.sidebar-minimized]/html:hidden"><i class="fa-solid fa-angle-down text-xs text-gray-500"></i></button></a><ul class="sub-menu flex flex-col gap-1 collapsable collapsed h-0 overflow-hidden transition-[height] duration-300 ease-in-out"><li class="menu-item"><a href="https://toonlook.com/genre-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-layer-group text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Genre index</span></a></li><li class="menu-item"><a href="https://toonlook.com/tag-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-tag text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Tag index</span></a></li><li class="menu-item"><a href="https://toonlook.com/artist-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-paintbrush text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Artist index</span></a></li><li class="menu-item"><a href="https://toonlook.com/author-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-pen-fancy text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Author index</span></a></li><li class="menu-item"><a href="https://toonlook.com/publisher-index/" class="rounded-lg flex justify-start items-center py-3 my-1 hover:bg-gray-800 pl-8 pr-5 transition"><i class="fa-solid fa-copyright text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Publisher index</span></a></li></ul></li><li class="menu-item"><a href="https://toonlook.com/?random_manga=1" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-shuffle text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">Random</span></a></li><li class="menu-item"><a href="https://toonlook.com/history/" class="rounded-lg flex justify-start items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800"><i class="fa-solid fa-clock-rotate-left text-xl flex-center-center shrink-0 w-6 h-6"></i><span class="ml-2 block text-nowrap overflow-hidden lg:group-[.sidebar-minimized]/html:opacity-0">History</span></a></li></ul><button id="desktop-install-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="desktop-install"
+    aria-label="Get the App" title="Get the App"
+    class="w-full rounded-lg items-center py-3 my-1 font-medium px-5 transition hover:bg-gray-800 text-gray-300">
+    <svg width="24" height="24" class="shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>
+    <span class="ml-2 text-nowrap overflow-hidden">Get the App</span>
+    <svg width="16" height="16" class="ml-auto shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</button>
+<dialog id="desktop-install" aria-labelledby="desktop-install-title" aria-describedby="desktop-install-instructions"
+    data-module="https://toonlook.com/wp-content/themes/mangora/assets/pwa/qr-code.js?ver=1798757256" data-path="/app/"
+    data-lang="en" data-scope="archive">
+    <div class="desktop-install-panel">
+        <form method="dialog"><button autofocus aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        <div class="desktop-install-brand text-xl font-bold"><img alt="" loading="lazy" width="38" height="38" src="https://toonlook.com/wp-content/themes/mangora/assets/pwa/icon-192.png">Toonlook</div>
+        <h2 id="desktop-install-title" class="text-xl font-bold">Your Comics. One Tap Away.</h2>
+        <p class="text-sm font-medium">Free Today. Free Forever.</p>
+        <div class="desktop-install-code">
+            <canvas width="200" height="200" role="img" aria-label="Toonlook installation QR code" hidden></canvas>
+            <span role="status">Generating QR code…</span>
+        </div>
+        <p id="desktop-install-instructions" class="font-semibold" data-error="Copy the link below and open it on your phone.">Scan with your phone to install</p>
+        <div class="desktop-install-platforms text-sm font-medium"><span>iOS</span><span>Android</span></div>
+        <button class="desktop-install-copy text-sm font-semibold" type="button" data-copied="Link copied!">
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m10 14 4-4m-5 0-3 3a4 4 0 0 0 5.7 5.7l3-3M15 14l3-3a4 4 0 0 0-5.7-5.7l-3 3"/></svg>
+            <span aria-live="polite">Copy Install Link</span>
+        </button>
+        <input type="text" readonly hidden aria-label="Copy install link manually">
+    </div>
+</dialog>
+    </nav>
 
     <!-- Sidebar Footer -->
     <div class="shrink-0 mt-4 pt-4 border-t border-gray-800
         lg:group-[.sidebar-minimized]/html:hidden">
 
         <!-- Mobile only: Dark/Light + Language toggles -->
+                            <button id="mangora-sidebar-install" type="button" hidden
+                class="lg:hidden items-center gap-2 rounded-full text-sm font-semibold text-primary transition"
+                data-scope="archive"
+                data-name="Toonlook App"
+                data-guide="https://toonlook.com/wp-content/themes/mangora/assets/pwa/pwa-install.bundle.js?ver=0.7.0"
+                data-help="Open in Safari and tap Share → Add to Home Screen → Add.">
+                <img width="28" height="28" loading="lazy" alt="" src="https://toonlook.com/wp-content/themes/mangora/assets/pwa/icon-192.png">
+                <span>Install App</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
+            </button>
                 <div class="lg:hidden grid grid-cols-2 gap-2 px-3 mb-3">
             <button id="darkLightToggleBtnSidebar" type="button"
                 class="flex items-center justify-center gap-2 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-medium transition"
@@ -345,17 +442,17 @@ gtag("config", "GT-NM2968VP");
                 <i class="fa-solid fa-moon hidden dark:block"></i>
                 <span id="themeLabelSidebar"></span>
             </button>
-            <button id="uiLangToggleBtnSidebar" type="button"
-                data-lang="en"
+            <a id="uiLangToggleBtnSidebar"
+                href="https://toonlook.com/zh/manhwa/?sortby=rating"                data-lang="en"
                 class="flex items-center justify-center gap-1.5 h-9 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-medium transition"
                 aria-label="Switch language">
                 <span class="leading-none"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/tw.svg" alt="繁體中文" class="mangora-flag mangora-flag--ui" loading="lazy" decoding="async" /></span>
                 <span>繁中</span>
-            </button>
+            </a>
         </div>
 
         <p class="text-xsm text-gray-500 px-3">
-            © 2026 All rights reserved | <a href="/sitemap_index.xml">Sitemap</a>        </p>
+            © 2027 All rights reserved | <a href="/sitemap_index.xml">Sitemap</a>        </p>
     </div>
 </aside>
 
@@ -448,13 +545,13 @@ gtag("config", "GT-NM2968VP");
         </a>
 
         <!-- UI Language toggle — desktop only -->
-                <button id="uiLangToggleBtn" type="button"
-            data-lang="en"
+                <a id="uiLangToggleBtn"
+            href="https://toonlook.com/zh/manhwa/?sortby=rating"            data-lang="en"
             class="hidden lg:flex items-center justify-center gap-1.5 h-10 px-3 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-medium transition"
             aria-label="Switch language">
             <span class="leading-none"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/tw.svg" alt="繁體中文" class="mangora-flag mangora-flag--ui" loading="lazy" decoding="async" /></span>
             <span>繁中</span>
-        </button>
+        </a>
 
         <!-- History link — desktop only -->
         <a href="https://toonlook.com/history/"
@@ -513,7 +610,7 @@ gtag("config", "GT-NM2968VP");
   <span class="tg-notice-icon" aria-hidden="true"></span>
   <span class="tg-notice-text">
     <strong>Telegram Official Channel</strong>
-    <span>Get chapter updates and share your feedback.</span>
+    <span>⚠️⚠️Because of DMCA, if you don't want to lose track of us, please join our channel.</span>
   </span>
   <a class="tg-notice-button" href="https://t.me/toonlook" target="_blank" rel="noopener noreferrer">Join <span class="tg-notice-icon" aria-hidden="true"></span></a>
 </span></span>
@@ -524,106 +621,123 @@ gtag("config", "GT-NM2968VP");
                     </div>
     </div>
     <div class="main-wrapper relative m-auto">
-
 <section class="main-content text-md group-[.quick-search-active]/body:hidden">
-
     <div class="w-full overflow-x-hidden">
-        <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px] py-10">
-
-                        <h1 class="text-2xl 2xl:text-3xl font-bold text-gray-200 mb-6">
-                All Manhwa            </h1>
-
-                        <div class="flex flex-wrap items-center gap-3 mb-8 p-4 bg-gray-900 rounded-lg">
-
-                                <div class="relative group/dd">
-                    <button class="flex items-center gap-2 text-sm text-gray-300 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md transition">
-                        <i class="fa-solid fa-sort text-gray-500"></i>
-                        <span>Rating</span>
-                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs ml-1"></i>
-                    </button>
-                    <div class="absolute top-full left-0 w-48 z-20 hidden group-hover/dd:block pt-1">
-                        <div class="bg-gray-800 rounded-md shadow-lg">
-                                                    <a href="/manhwa/?sortby=latest"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Latest Release                            </a>
-                                                    <a href="/manhwa/?sortby=new"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                New Manhwa                            </a>
-                                                    <a href="/manhwa/?sortby=az"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                A-Z                            </a>
-                                                    <a href="/manhwa/?sortby=rating"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-primary">
-                                Rating                            </a>
-                                                    <a href="/manhwa/?sortby=bookmarks"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Bookmarks                            </a>
-                                                    <a href="/manhwa/?sortby=daily_top"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Daily Views                            </a>
-                                                    <a href="/manhwa/?sortby=weekly_top"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Weekly Views                            </a>
-                                                    <a href="/manhwa/?sortby=monthly_top"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Monthly Views                            </a>
-                                                    <a href="/manhwa/?sortby=yearly_top"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Yearly Views                            </a>
-                                                    <a href="/manhwa/?sortby=all_top"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                All-time Views                            </a>
-                                                </div>
-                    </div>
-                </div>
-
-                                <div class="flex rounded-md overflow-hidden border border-gray-700">
-                    <a href="/manhwa/?sortby=rating&#038;order=desc"
-                       class="px-3 py-2 text-sm transition bg-primary text-white">
-                        <i class="fa-solid fa-arrow-down-wide-short"></i>
-                    </a>
-                    <a href="/manhwa/?sortby=rating&#038;order=asc"
-                       class="px-3 py-2 text-sm transition bg-gray-800 text-gray-400 hover:bg-gray-700">
-                        <i class="fa-solid fa-arrow-up-wide-short"></i>
-                    </a>
-                </div>
-
-                                <div class="relative group/dds">
-                    <button class="flex items-center gap-2 text-sm text-gray-300 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md transition">
-                        <i class="fa-solid fa-circle text-xsm text-gray-500"></i>
-                        <span>All Status</span>
-                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs ml-1"></i>
-                    </button>
-                    <div class="absolute top-full left-0 w-40 z-20 hidden group-hover/dds:block pt-1">
-                        <div class="bg-gray-800 rounded-md shadow-lg">
-                                                    <a href="/manhwa/?sortby=rating"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-primary">
-                                All Status                            </a>
-                                                    <a href="/manhwa/?sortby=rating&#038;status=ongoing"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Ongoing                            </a>
-                                                    <a href="/manhwa/?sortby=rating&#038;status=completed"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Completed                            </a>
-                                                    <a href="/manhwa/?sortby=rating&#038;status=hiatus"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Hiatus                            </a>
-                                                    <a href="/manhwa/?sortby=rating&#038;status=dropped"
-                               class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
-                                Dropped                            </a>
-                                                </div>
-                    </div>
-                </div>
-
-                                
-                                <span class="ml-auto text-sm text-gray-500">
-                    3,012 manhwa                </span>
-
-            </div><!-- filter bar -->
-
-                        
+        <div class="mangora-browse-container">
+            <h1 class="text-2xl 2xl:text-3xl font-bold text-gray-200 mb-6">
+                All Manhwa                (3K)
+            </h1>
+                <section hidden class="continue-reading" data-continue-reading="archive" data-ui-lang="en">
+        <div class="flex items-center gap-2">
+            <h2>
+                <button type="button" class="continue-reading__toggle flex items-center gap-2 text-2xl 2xl:text-3xl font-bold text-gray-200" aria-expanded="true" aria-controls="resume-track">
+                    <img src="https://toonlook.com/wp-content/uploads/2026/12/resume.svg" class="w-10 h-10 shrink-0 object-contain" alt="" aria-hidden="true">                    <span><span class="text-secondary">Continue</span> Reading</span>
+                    <span class="continue-reading__chevron text-sm text-gray-400"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+                </button>
+            </h2>
+            <a data-resume-view-all class="ml-auto text-sm text-gray-300 hover:text-primary" href="https://toonlook.com/history/">View All</a>
+            <div class="continue-reading__arrows" hidden>
+                                    <button type="button" class="bg-gray-800 rounded-full hover:text-primary" aria-controls="resume-track" aria-label="Previous books"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+                                    <button type="button" class="bg-gray-800 rounded-full hover:text-primary" aria-controls="resume-track" aria-label="Next books"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+                            </div>
+        </div>
+        <div id="resume-track" class="continue-reading__track" ></div>
+        <script id="mangora-resume-layout" data-cfasync="false" data-nowprocket>
+        (() => {
+            const root = document.querySelector('[data-continue-reading]');
+            if (!root || !root.hidden) return;
+            const track = root.querySelector('#resume-track');
+            const loggedIn = document.body.classList.contains('logged-in');
+            let count = 0, latest = 0;
+            try {
+                const saved = JSON.parse(localStorage.getItem('mangora_history') || '{}');
+                for (const [id, value] of Object.entries(saved)) {
+                    const [chapter, , time] = String(value).split(',');
+                    if (!(id > 0 && chapter > 0 && time >= 0)) continue;
+                    count++;
+                    latest = Math.max(latest, Number(time));
+                }
+            } catch {}
+            if (!count && !loggedIn) return;
+            try {
+                const hint = JSON.parse(sessionStorage.getItem('mangora_resume_layout'));
+                if (hint && hint.loggedIn === loggedIn && hint.total === count && hint.latest === latest) {
+                    count = hint.visible;
+                }
+            } catch {}
+            if (!count) return;
+            track.setAttribute('aria-busy', 'true');
+            for (let index = 0; index < Math.min(count, 4); index++) {
+                const placeholder = document.createElement('span');
+                placeholder.className = 'continue-reading__card continue-reading__placeholder rounded-lg bg-gray-900';
+                placeholder.setAttribute('aria-hidden', 'true');
+                track.appendChild(placeholder);
+            }
+            root.hidden = false;
+        })();
+        </script>
+    </section>
+                <div class="mangora-filter-bar">
+    <details data-mangora-language-filter class="relative"><summary class="flex items-center gap-2 text-sm text-gray-300 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md transition cursor-pointer">All Languages <i class="mangora-filter-icon fa-solid fa-chevron-down text-xs"></i></summary><div class="absolute top-full left-0 w-48 z-20 pt-1"><div class="bg-gray-800 rounded-md shadow-lg"><a data-chapter-language="all" class="block px-4 py-2 text-sm hover:bg-gray-700 text-primary" href="https://toonlook.com/manhwa/?sortby=rating&#038;chapter_lang=all">All Languages</a><a data-chapter-language="en" class="block px-4 py-2 text-sm hover:bg-gray-700 text-gray-300" href="https://toonlook.com/manhwa/?sortby=rating&#038;chapter_lang=en">English</a><a data-chapter-language="zh" class="block px-4 py-2 text-sm hover:bg-gray-700 text-gray-300" href="https://toonlook.com/manhwa/?sortby=rating&#038;chapter_lang=zh">中文</a></div></div></details>    <div class="relative group/dd">
+        <button class="flex items-center gap-2 text-sm text-gray-300 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md transition">
+            <i class="mangora-filter-icon fa-solid fa-sort text-gray-500"></i>
+            <span>Rating</span>
+            <i class="mangora-filter-icon fa-solid fa-chevron-down text-gray-500 text-xs ml-1"></i>
+        </button>
+        <div class="absolute top-full left-0 w-48 z-20 hidden group-hover/dd:block pt-1">
+            <div class="bg-gray-800 rounded-md shadow-lg">
+                                    <a href="/manhwa/?sortby=latest"
+                       class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                        Release                    </a>
+                                    <a href="/manhwa/?sortby=new"
+                       class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                        New                    </a>
+                                    <a href="/manhwa/?sortby=az"
+                       class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                        A-Z                    </a>
+                                    <a href="/manhwa/?sortby=rating"
+                       class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-primary">
+                        Rating                    </a>
+                                    <a href="/manhwa/?sortby=bookmarks"
+                       class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                        Bookmarks                    </a>
+                                    <a href="/manhwa/?sortby=all_top"
+                       class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                        Views                    </a>
+                            </div>
+        </div>
+    </div>
+                    <div class="relative group/dds">
+            <button class="flex items-center gap-2 text-sm text-gray-300 bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md transition">
+                <i class="mangora-filter-icon fa-solid fa-circle text-xsm text-gray-500"></i>
+                <span>All Status</span>
+                <i class="mangora-filter-icon fa-solid fa-chevron-down text-gray-500 text-xs ml-1"></i>
+            </button>
+            <div class="absolute top-full left-0 w-40 z-20 hidden group-hover/dds:block pt-1">
+                <div class="bg-gray-800 rounded-md shadow-lg">
+                                            <a href="/manhwa/?sortby=rating"
+                           class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-primary">
+                            All Status                        </a>
+                                            <a href="/manhwa/?sortby=rating&#038;status=ongoing"
+                           class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                            Ongoing                        </a>
+                                            <a href="/manhwa/?sortby=rating&#038;status=completed"
+                           class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                            Completed                        </a>
+                                            <a href="/manhwa/?sortby=rating&#038;status=hiatus"
+                           class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                            Hiatus                        </a>
+                                            <a href="/manhwa/?sortby=rating&#038;status=dropped"
+                           class="block px-4 py-2 text-sm hover:bg-gray-700 transition text-gray-300">
+                            Dropped                        </a>
+                                    </div>
+            </div>
+        </div>
+            <span class="ml-auto text-sm text-gray-500">
+        3K manhwa    </span>
+</div>
                 <div class="manga-grid grid mb-10">
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -710,9 +824,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/doomed/131-chapter-72/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/doomed/131-chapter-72/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 72 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     09/06/26                                </span>
@@ -720,9 +834,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/doomed/131-chapter-71/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/doomed/131-chapter-71/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 71                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     09/06/26                                </span>
@@ -737,7 +851,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -824,9 +938,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/sow/204-chapter-15/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/sow/204-chapter-15/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 15 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     09/06/26                                </span>
@@ -834,9 +948,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/sow/204-chapter-14/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/sow/204-chapter-14/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 14                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     09/06/26                                </span>
@@ -851,7 +965,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -938,9 +1052,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/young-girl/444-chapter-73/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/young-girl/444-chapter-73/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 73 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     09/06/26                                </span>
@@ -948,9 +1062,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/young-girl/444-chapter-72/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/young-girl/444-chapter-72/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 72                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     09/06/26                                </span>
@@ -965,7 +1079,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1052,9 +1166,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/forbidden-fruit/581-chapter-38/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/forbidden-fruit/581-chapter-38/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 38 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     12/06/26                                </span>
@@ -1062,9 +1176,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/forbidden-fruit/581-chapter-37/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/forbidden-fruit/581-chapter-37/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 37                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     12/06/26                                </span>
@@ -1079,7 +1193,117 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
+    <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
+
+        <div class="manga-item__mid relative">
+
+                            <div class="absolute flex items-center z-10" style="top:0.25rem;left:0.25rem;gap:0.125rem;">
+                                            <span class="text-xl leading-none" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--card" loading="lazy" decoding="async" /></span>
+                                            <span class="text-xl leading-none" title="中文"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/tw.svg" alt="中文" class="mangora-flag mangora-flag--card" loading="lazy" decoding="async" /></span>
+                                    </div>
+            
+                        
+            
+            <div class="manga-item__img">
+                                                        <img
+                        width="227" height="320"
+                        class="manga-item__img-inner"
+                        loading="lazy"
+                        decoding="async"
+                                                src="https://toonlook.com/img/cover/black-love.webp"
+                        srcset="https://toonlook.com/img/cover/black-love-350.webp 350w, https://toonlook.com/img/cover/black-love-500.webp 500w, https://toonlook.com/img/cover/black-love-700.webp 700w, https://toonlook.com/img/cover/black-love.webp 1280w"                        sizes="(max-width: 639px) 45vw, (max-width: 767px) 30vw, (max-width: 1279px) 23vw, (max-width: 1535px) 18vw, 215px"
+                        alt="Black Love"
+                    />
+                            </div>
+
+            <div class="manga-item__detail text-xs leading-tight absolute-full opacity-0 invisible group-hover/manga-item:opacity-100 group-hover/manga-item:visible text-neutral-100 bg-slate-950 bg-opacity-60 transition ease-in-out duration-300 py-3 px-2 text-center flex-center-center flex-col z-10">
+
+                                    <div class="alt-title line-clamp-2 mb-1">Geomeunsarang, 검은사랑</div>
+                
+                                    <div class="author-artist line-clamp-1 my-1"><span>TAIRA</span></div>
+                
+                                    <div class="manga-item__genres flex justify-center flex-wrap gap-1 max-h-[3rem] sm:max-h-[2.5rem] xl:max-h-[3rem] overflow-y-auto my-1">
+                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Adult                            </span>
+                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Drama                            </span>
+                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Hentai                            </span>
+                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Romance                            </span>
+                                            </div>
+                
+                                    <div class="manga-item__tags flex justify-center flex-wrap gap-1 max-h-[4.3rem] sm:max-h-[3.55rem] xl:max-h-[4.3rem] overflow-y-auto my-1">
+                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Blackmail                            </span>
+                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Modeling                            </span>
+                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
+                                Rape                            </span>
+                                            </div>
+                
+                <a href="https://toonlook.com/manhwa/black-love/"
+                   class="btn--solid bg-primary rounded-full py-1.5 pl-8 pr-8 mt-3 hover:pl-6 hover:pr-10 transition-[padding] flex items-center relative group/btn">
+                    <span class="text-xsm">Read</span>
+                    <span class="rounded-full w-[1em] h-[1em] flex-center-center absolute right-1 bg-gray-950/30 p-3 opacity-0 group-hover/btn:opacity-100 transition duration-300">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+            </div><!-- .manga-item__detail -->
+
+        </div><!-- .manga-item__mid -->
+
+        <div class="manga-item__bottom grow bg-gray-900 flex flex-col gap-1.5">
+            <div class="flex flex-col gap-1.5 p-2">
+
+                <h3 class="h-10 flex-center-center text-center">
+                    <a href="https://toonlook.com/manhwa/black-love/"
+                       class="manga-item__link leading-5 text-gray-50 font-medium line-clamp-2 text-sm hover:text-primary transition">
+                        Black Love                    </a>
+                </h3>
+
+                <div class="flex items-center gap-2">
+                    <div class="manga-item__rating flex items-center gap-1">
+                        <i class="fa-solid fa-star text-orange-500 text-sm"></i>
+                        <span class="text-sm pt-0.5 text-gray-300">5.0</span>
+                    </div>
+                    <span class="manga-status ml-auto flex items-center gap-1 text-xsm text-gray-400" data-status="completed">
+                        <span class="manga-status__dot w-2 h-2 rounded-full shrink-0"></span>
+                        <span class="manga-status__label">Completed</span>
+                    </span>
+                </div>
+
+                                    <div class="flex flex-col gap-1">
+                                                    <a href="https://toonlook.com/manhwa/black-love/672-chapter-72/"
+                               class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                    Chapter 72 - The End                                </span>
+                                <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
+                                    12/06/26                                </span>
+                                <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
+                                    <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
+                                </span>
+                            </a>
+                                                    <a href="https://toonlook.com/manhwa/black-love/672-chapter-71/"
+                               class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                    Chapter 71                                </span>
+                                <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
+                                    12/06/26                                </span>
+                                <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
+                                    <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
+                                </span>
+                            </a>
+                                            </div>
+                
+            </div>
+        </div><!-- .manga-item__bottom -->
+
+    </div><!-- .manga-item__wrapper -->
+</div><!-- .manga-item -->
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1166,9 +1390,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/what-does-the-fox-say/1971-chapter-132/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/what-does-the-fox-say/1971-chapter-132/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 132 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     12/06/26                                </span>
@@ -1176,9 +1400,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/what-does-the-fox-say/1971-chapter-131/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/what-does-the-fox-say/1971-chapter-131/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 131                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     12/06/26                                </span>
@@ -1193,7 +1417,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1276,9 +1500,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/one-room-hero/2173-chapter-79/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/one-room-hero/2173-chapter-79/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 79 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     13/06/26                                </span>
@@ -1286,9 +1510,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/one-room-hero/2173-chapter-78/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/one-room-hero/2173-chapter-78/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 78                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     13/06/26                                </span>
@@ -1303,7 +1527,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1386,9 +1610,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/stand-up/2813-chapter-153/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/stand-up/2813-chapter-153/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 153 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     13/06/26                                </span>
@@ -1396,9 +1620,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/stand-up/2813-chapter-152/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/stand-up/2813-chapter-152/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 152                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     13/06/26                                </span>
@@ -1413,7 +1637,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1496,9 +1720,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/miss-provocative/3250-chapter-75/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/miss-provocative/3250-chapter-75/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 75 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     13/06/26                                </span>
@@ -1506,9 +1730,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/miss-provocative/3250-chapter-74/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/miss-provocative/3250-chapter-74/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 74                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     13/06/26                                </span>
@@ -1523,7 +1747,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1600,9 +1824,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/do-it-one-more-time/3919-chapter-100/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/do-it-one-more-time/3919-chapter-100/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 100 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     15/06/26                                </span>
@@ -1610,9 +1834,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/do-it-one-more-time/3919-chapter-99/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/do-it-one-more-time/3919-chapter-99/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 99                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     15/06/26                                </span>
@@ -1627,7 +1851,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1710,9 +1934,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/sextealer/4502-chapter-68/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/sextealer/4502-chapter-68/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 68 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     15/06/26                                </span>
@@ -1720,9 +1944,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/sextealer/4502-chapter-67/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/sextealer/4502-chapter-67/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 67                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     15/06/26                                </span>
@@ -1737,7 +1961,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1820,22 +2044,22 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/perfect-half/4943-chapter-218/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/perfect-half/4943-chapter-219/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
-                                    Chapter 218                                </span>
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                    Chapter 219                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
-                                    01/12/26                                </span>
+                                    12/12/26                                </span>
                                 <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/perfect-half/4943-chapter-217/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/perfect-half/4943-chapter-218/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
-                                    Chapter 217                                </span>
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                    Chapter 218                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
-                                    11/11/26                                </span>
+                                    01/12/26                                </span>
                                 <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
@@ -1847,7 +2071,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -1930,9 +2154,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/ms-mystic/5370-chapter-97/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/ms-mystic/5370-chapter-97/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 97 - Side Story 8 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -1940,9 +2164,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/ms-mystic/5370-chapter-96/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/ms-mystic/5370-chapter-96/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 96 - Side Story 7                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -1957,7 +2181,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2040,9 +2264,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/capture/7294-chapter-69/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/capture/7294-chapter-69/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 69 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2050,9 +2274,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/capture/7294-chapter-68/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/capture/7294-chapter-68/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 68                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2067,7 +2291,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2150,9 +2374,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/uncle/7606-chapter-24/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/uncle/7606-chapter-24/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 24 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2160,9 +2384,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/uncle/7606-chapter-23/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/uncle/7606-chapter-23/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 23                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2177,7 +2401,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2260,9 +2484,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/narakarana/7666-chapter-23-5/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/narakarana/7666-chapter-23-5/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 23x5 - Season 1 Review                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2270,9 +2494,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/narakarana/7666-chapter-23/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/narakarana/7666-chapter-23/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 23 - Season 1 Finale                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2287,7 +2511,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2368,9 +2592,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/the-island/7908-chapter-44/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/the-island/7908-chapter-44/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 44 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2378,9 +2602,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/the-island/7908-chapter-43/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/the-island/7908-chapter-43/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 43                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2395,7 +2619,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2478,9 +2702,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/the-girl-that-wet-the-wall/8096-chapter-61/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/the-girl-that-wet-the-wall/8096-chapter-61/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 61 - Side Story 8 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2488,9 +2712,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/the-girl-that-wet-the-wall/8096-chapter-60/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/the-girl-that-wet-the-wall/8096-chapter-60/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 60 - Side Story 7                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2505,7 +2729,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2588,9 +2812,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/mind-reader/8297-chapter-51/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/mind-reader/8297-chapter-51/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 51 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2598,9 +2822,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/mind-reader/8297-chapter-50/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/mind-reader/8297-chapter-50/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 50                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2615,7 +2839,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2692,9 +2916,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/brothel/8640-chapter-48/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/brothel/8640-chapter-48/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 48 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2702,9 +2926,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/brothel/8640-chapter-47/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/brothel/8640-chapter-47/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 47                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2719,7 +2943,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2802,9 +3026,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/moonlight-garden/9488-chapter-98/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/moonlight-garden/9488-chapter-98/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 98 - Epilogue 3 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2812,9 +3036,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/moonlight-garden/9488-chapter-97/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/moonlight-garden/9488-chapter-97/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 97 - Epilogue 2                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2829,7 +3053,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -2912,9 +3136,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/hadomae/9591-chapter-52/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/hadomae/9591-chapter-52/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 52 - Epilogue                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2922,9 +3146,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/hadomae/9591-chapter-51/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/hadomae/9591-chapter-51/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 51 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -2939,7 +3163,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -3022,20 +3246,20 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/a-pervert-s-daily-life/10234-chapter-144/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/a-pervert-s-daily-life/10234-chapter-144-1/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
-                                    Chapter 144 - Perverts&#039; Daily Lives 4 - 20                                </span>
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                    Chapter 144x1 - Epilogue                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
                                 <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/a-pervert-s-daily-life/10234-chapter-144-1/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/a-pervert-s-daily-life/10234-chapter-144/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
-                                    Chapter 144x1 - Epilogue                                </span>
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                    Chapter 144 - Perverts&#039; Daily Lives 4 - 20                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
                                 <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
@@ -3049,7 +3273,7 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
+                    <div class="manga-item loop-item group/manga-item">
     <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
 
         <div class="manga-item__mid relative">
@@ -3132,9 +3356,9 @@ gtag("config", "GT-NM2968VP");
                 </div>
 
                                     <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/hidden-feeling/10486-chapter-64/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/hidden-feeling/10486-chapter-64/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 64 - The End                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -3142,9 +3366,9 @@ gtag("config", "GT-NM2968VP");
                                     <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
                                 </span>
                             </a>
-                                                    <a href="https://toonlook.com/manhwa/hidden-feeling/10486-chapter-63/?lang=en"
+                                                    <a href="https://toonlook.com/manhwa/hidden-feeling/10486-chapter-63/"
                                class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
+                                <span class="shrink-0 inline-flex" style="width:18px;height:12px;overflow:hidden" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--chapter" loading="lazy" decoding="async" /></span>                                <span class="chapter-name line-clamp-1 grow text-gray-200">
                                     Chapter 63                                </span>
                                 <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
                                     16/06/26                                </span>
@@ -3159,134 +3383,15 @@ gtag("config", "GT-NM2968VP");
 
     </div><!-- .manga-item__wrapper -->
 </div><!-- .manga-item -->
-                                            <div class="manga-item loop-item group/manga-item">
-    <div class="manga-item__wrapper rounded-md overflow-hidden flex-col">
-
-        <div class="manga-item__mid relative">
-
-                            <div class="absolute flex items-center z-10" style="top:0.25rem;left:0.25rem;gap:0.125rem;">
-                                            <span class="text-xl leading-none" title="English"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/us.svg" alt="English" class="mangora-flag mangora-flag--card" loading="lazy" decoding="async" /></span>
-                                            <span class="text-xl leading-none" title="中文"><img src="https://toonlook.com/wp-content/themes/mangora/assets/img/flags/tw.svg" alt="中文" class="mangora-flag mangora-flag--card" loading="lazy" decoding="async" /></span>
-                                    </div>
-            
-                        
-            
-            <div class="manga-item__img">
-                                                        <img
-                        width="227" height="320"
-                        class="manga-item__img-inner"
-                        loading="lazy"
-                        decoding="async"
-                                                src="https://toonlook.com/img/cover/secret-world-of-martial-arts.webp"
-                        srcset="https://toonlook.com/img/cover/secret-world-of-martial-arts-350.webp 350w, https://toonlook.com/img/cover/secret-world-of-martial-arts-500.webp 500w, https://toonlook.com/img/cover/secret-world-of-martial-arts-700.webp 700w, https://toonlook.com/img/cover/secret-world-of-martial-arts.webp 1280w"                        sizes="(max-width: 639px) 45vw, (max-width: 767px) 30vw, (max-width: 1279px) 23vw, (max-width: 1535px) 18vw, 215px"
-                        alt="Secret World of Martial Arts"
-                    />
-                            </div>
-
-            <div class="manga-item__detail text-xs leading-tight absolute-full opacity-0 invisible group-hover/manga-item:opacity-100 group-hover/manga-item:visible text-neutral-100 bg-slate-950 bg-opacity-60 transition ease-in-out duration-300 py-3 px-2 text-center flex-center-center flex-col z-10">
-
-                                    <div class="alt-title line-clamp-2 mb-1">Sexy Gosu, Sexy Masters, 性感的高手们, 性感的高手們, 섹시한 고수들</div>
-                
-                                    <div class="author-artist line-clamp-1 my-1"><span>Hyeopaengma</span></div>
-                
-                                    <div class="manga-item__genres flex justify-center flex-wrap gap-1 max-h-[3rem] sm:max-h-[2.5rem] xl:max-h-[3rem] overflow-y-auto my-1">
-                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Action                            </span>
-                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Adult                            </span>
-                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Drama                            </span>
-                                                    <span class="rounded-full border border-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Fantasy                            </span>
-                                            </div>
-                
-                                    <div class="manga-item__tags flex justify-center flex-wrap gap-1 max-h-[4.3rem] sm:max-h-[3.55rem] xl:max-h-[4.3rem] overflow-y-auto my-1">
-                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Defloration                            </span>
-                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Full Color 2.8K                            </span>
-                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Harem Ending                            </span>
-                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Male Protagonist                            </span>
-                                                    <span class="rounded-full bg-secondary text-white px-2 py-0.5 sm:px-1.5 sm:py-0 xl:py-0.5 xl:px-2">
-                                Martial Arts                            </span>
-                                            </div>
-                
-                <a href="https://toonlook.com/manhwa/secret-world-of-martial-arts/"
-                   class="btn--solid bg-primary rounded-full py-1.5 pl-8 pr-8 mt-3 hover:pl-6 hover:pr-10 transition-[padding] flex items-center relative group/btn">
-                    <span class="text-xsm">Read</span>
-                    <span class="rounded-full w-[1em] h-[1em] flex-center-center absolute right-1 bg-gray-950/30 p-3 opacity-0 group-hover/btn:opacity-100 transition duration-300">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-            </div><!-- .manga-item__detail -->
-
-        </div><!-- .manga-item__mid -->
-
-        <div class="manga-item__bottom grow bg-gray-900 flex flex-col gap-1.5">
-            <div class="flex flex-col gap-1.5 p-2">
-
-                <h3 class="h-10 flex-center-center text-center">
-                    <a href="https://toonlook.com/manhwa/secret-world-of-martial-arts/"
-                       class="manga-item__link leading-5 text-gray-50 font-medium line-clamp-2 text-sm hover:text-primary transition">
-                        Secret World of Martial Arts                    </a>
-                </h3>
-
-                <div class="flex items-center gap-2">
-                    <div class="manga-item__rating flex items-center gap-1">
-                        <i class="fa-solid fa-star text-orange-500 text-sm"></i>
-                        <span class="text-sm pt-0.5 text-gray-300">5.0</span>
-                    </div>
-                    <span class="manga-status ml-auto flex items-center gap-1 text-xsm text-gray-400" data-status="completed">
-                        <span class="manga-status__dot w-2 h-2 rounded-full shrink-0"></span>
-                        <span class="manga-status__label">Completed</span>
-                    </span>
-                </div>
-
-                                    <div class="flex flex-col gap-1">
-                                                    <a href="https://toonlook.com/manhwa/secret-world-of-martial-arts/10649-chapter-46/?lang=en"
-                               class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
-                                    Chapter 46 - The End                                </span>
-                                <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
-                                    16/06/26                                </span>
-                                <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
-                                    <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
-                                </span>
-                            </a>
-                                                    <a href="https://toonlook.com/manhwa/secret-world-of-martial-arts/10649-chapter-45/?lang=en"
-                               class="chapter-item group/chapter p-2 bg-gray-800 bg-opacity-80 border-2 border-gray-800/80 rounded-md text-xsm flex items-center relative overflow-hidden hover:bg-transparent hover:border-primary transition gap-3">
-                                <span class="chapter-name line-clamp-1 grow text-gray-200">
-                                    Chapter 45                                </span>
-                                <span class="chapter-timestamp shrink-0 tracking-tight text-gray-400 ml-auto relative -translate-y-0 transition group-hover/chapter:-translate-y-[200%] duration-200 will-change-transform">
-                                    16/06/26                                </span>
-                                <span class="chapter-icon absolute right-1.5 top-1/2 translate-y-[200%] transition group-hover/chapter:-translate-y-1/2 duration-200 will-change-transform">
-                                    <i class="fa-solid fa-circle-arrow-right text-base text-primary"></i>
-                                </span>
-                            </a>
-                                            </div>
-                
             </div>
-        </div><!-- .manga-item__bottom -->
-
-    </div><!-- .manga-item__wrapper -->
-</div><!-- .manga-item -->
-                                    </div>
-
-                <div class="flex justify-center mt-6"><div class="flex flex-wrap items-center justify-center gap-1"><span class="page-numbers current">1</span>
+    <div class="flex justify-center mt-6"><div class="flex flex-wrap items-center justify-center gap-1"><span class="page-numbers current">1</span>
 <a class="page-numbers" href="https://toonlook.com/manhwa/page/2/?sortby=rating">2</a>
 <a class="page-numbers" href="https://toonlook.com/manhwa/page/3/?sortby=rating">3</a>
 <span class="page-numbers dots">&hellip;</span>
 <a class="page-numbers" href="https://toonlook.com/manhwa/page/126/?sortby=rating">126</a>
-<a class="next page-numbers" href="https://toonlook.com/manhwa/page/2/?sortby=rating"><span class="sr-only">Next page</span><i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></div></div>
-            
-        </div><!-- container -->
+<a class="next page-numbers" href="https://toonlook.com/manhwa/page/2/?sortby=rating"><span class="sr-only">Next page</span><i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></div></div>        </div>
     </div>
-
 </section>
-
 <section id="quickSearchSection"
     class="
         fixed top-0 right-0 bottom-0 overflow-y-auto bg-body
@@ -3362,11 +3467,16 @@ gtag("config", "GT-NM2968VP");
 </section>
     </div><!-- .main-wrapper -->
 
-        <footer class="border-t border-gray-800 py-6 mt-8">
-        <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-[1600px]">
-                                                    <div class="mt-3 text-sm text-gray-500"><a href="https://pornsites.xxx/">Pornsites</a></div>
-                    </div>
-    </footer>
+        <footer class="mg-footer" role="contentinfo">
+                        <div class="mg-footer-inner">
+                                        <nav aria-label="Footer navigation"><ul id="menu-footer-menu" class="mg-footer-menu"><li id="menu-item-131206" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-131206"><a href="https://toonlook.com/legal-disclaimer/">Legal Disclaimer</a></li>
+<li id="menu-item-131205" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-131205"><a href="https://toonlook.com/privacy-policy-2/">Privacy Policy</a></li>
+<li id="menu-item-131204" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-131204"><a href="https://toonlook.com/digital-millennium-copyright-act/">DMCA</a></li>
+<li id="menu-item-131203" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-131203"><a href="https://toonlook.com/about-us/">About Us</a></li>
+</ul></nav>
+                                        <div class="mg-footer-friends"><a href="https://pornsites.xxx/">Pornsites</a></div>
+                                </div>
+            </footer>
     
 </main><!-- #main -->
 
@@ -3725,7 +3835,7 @@ gtag("config", "GT-NM2968VP");
                     </div>
 
                     <form id="formReport" class="flex flex-col gap-4" novalidate>
-                        <input type="hidden" name="nonce" value="94b56e7d74">
+                        <input type="hidden" name="nonce" value="c74ab0088d">
                         <input type="hidden" id="reportMangaId" name="manga_id" value="">
                         <input type="hidden" id="reportChapterId" name="chapter_id" value="0">
 
@@ -3795,7 +3905,31 @@ gtag("config", "GT-NM2968VP");
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/mangora/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
-<script id="rocket-browser-checker-js-after">
+        <aside id="mangora-install" hidden aria-labelledby="mangora-install-title"
+            data-scope="archive"
+            data-delay="2"
+            data-duration="8"
+            data-cooldown="1"
+            data-guide="https://toonlook.com/wp-content/themes/mangora/assets/pwa/pwa-install.bundle.js?ver=0.7.0"
+            data-help="Open in Safari and tap Share → Add to Home Screen → Add.">
+            <img width="44" height="44" loading="lazy" alt="" src="https://toonlook.com/wp-content/themes/mangora/assets/pwa/icon-192.png">
+            <div class="install-copy">
+                <strong id="mangora-install-title">Toonlook App</strong>
+                <span>Free forever. One tap away.</span>
+            </div>
+            <button class="install-action bg-primary" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
+                <span>Install</span>
+            </button>
+            <button class="install-close" type="button" aria-label="Dismiss for today">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <circle cx="13" cy="13" r="11.5" opacity=".18"/>
+                    <circle class="install-ring" cx="13" cy="13" r="11.5" pathLength="100" transform="rotate(-90 13 13)"/>
+                    <path d="m9 9 8 8m0-8-8 8"/>
+                </svg>
+            </button>
+        </aside>
+        <script id="rocket-browser-checker-js-after">
 "use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
 //# sourceURL=rocket-browser-checker-js-after
 </script>
@@ -3811,10 +3945,12 @@ var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?
 //# sourceURL=rocket-preload-links-js-after
 </script>
 <script id="mangora-boot-js-extra">
-var mangoraData = {"ajaxUrl":"https://toonlook.com/wp-admin/admin-ajax.php","nonce":"94b56e7d74","isLoggedIn":"","currentId":"130586","text":{"errTitle":"An error occurred","errNoIssueType":"Please select an issue type.","errNeedDetails":"Please add a short description so we can fix it faster.","reportSent":"Report Sent!","bookmarked":"Bookmarked!","unbookmarked":"Removed from bookmarks.","read":"Read","noChaptersYet":"No chapters yet","dark":"Dark","light":"Light"}};
+var mangoraData = {"ajaxUrl":"https://toonlook.com/wp-admin/admin-ajax.php","nonce":"c74ab0088d","isLoggedIn":"","currentId":"130812","text":{"errTitle":"An error occurred","errNoIssueType":"Please select an issue type.","errNeedDetails":"Please add a short description so we can fix it faster.","reportSent":"Report Sent!","bookmarked":"Bookmarked!","unbookmarked":"Removed from bookmarks.","read":"Read","noChaptersYet":"No chapters yet","dark":"Dark","light":"Light"}};
 //# sourceURL=mangora-boot-js-extra
 </script>
-<script data-wp-strategy="defer" defer id="mangora-boot-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/boot.js?ver=1788103085"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65eaf2b082b967f',t:'MTc5NjU5NTY5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65eaf2b082b967f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"dedb0900a5774c75889c7e58f5434e62","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script data-wp-strategy="defer" defer id="mangora-boot-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/boot.js?ver=1796685562"></script>
+<script data-wp-strategy="defer" defer id="mangora-continue-reading-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/continue-reading.js?ver=1798604737"></script>
+<script data-wp-strategy="defer" defer id="mangora-desktop-install-js" src="https://toonlook.com/wp-content/themes/mangora/assets/js/desktop-install.js?ver=1798757430"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a732a3d6aa92ce43',t:'MTc5ODgxODIxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a732a3d6aa92ce43',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"dedb0900a5774c75889c7e58f5434e62","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

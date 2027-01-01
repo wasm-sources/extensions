@@ -9,7 +9,26 @@ pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
 }
 
 pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
-    let raw: String = el.text().collect();
+    let mut raw = String::new();
+    for node in el.descendants() {
+        match node.value() {
+            scraper::Node::Text(text) => raw.push_str(text),
+            scraper::Node::Element(element)
+                if matches!(
+                    element.name(),
+                    "p" | "br" | "div" | "li" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "tr"
+                ) =>
+            {
+                raw.push(' ');
+            }
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
+        }
+    }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 

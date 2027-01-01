@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Node};
 use url::Url;
 
@@ -70,43 +68,10 @@ impl MarkdownBuilder {
         self
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: Vec<String>, label: &str) -> &mut Self {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .into_iter()
-            .map(|title| title.trim().to_owned())
-            .filter(|title| !title.is_empty() && seen.insert(title.clone()))
-            .map(|title| escape_markdown(&title))
-            .collect();
-        self.add(markdown_list(label, &items));
-        self
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&str> = items
-        .iter()
-        .map(String::as_str)
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_markdown_backticks(&escape_markdown_syntax(input))
 }
 
 fn escape_markdown_syntax(input: &str) -> String {
@@ -541,24 +506,12 @@ fn collapse_newlines(input: &str, replacement: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use scraper::{Html, Selector};
+    use scraper::Html;
 
     use super::*;
 
     fn base() -> Url {
         Url::parse("https://example.org/").unwrap()
-    }
-
-    #[test]
-    fn escapes_markdown_syntax() {
-        assert_eq!(
-            escape_markdown("  *hello* `a` `b`"),
-            r"\*hello\* \`a\` \`b`"
-        );
-        assert_eq!(
-            escape_markdown("1. item\n# heading"),
-            "1\\. item\n\\# heading"
-        );
     }
 
     #[test]
@@ -570,22 +523,6 @@ mod tests {
         assert_eq!(
             to_markdown(element, &base(), false),
             "Hello **world**\n\n- One"
-        );
-    }
-
-    #[test]
-    fn builds_alt_titles_after_the_description() {
-        let doc = Html::parse_document("<div><p>Synopsis</p></div>");
-        let element = doc.select(&Selector::parse("p").unwrap()).next().unwrap();
-        let mut builder = MarkdownBuilder::new();
-        builder.description_html(Some(element), &base());
-        builder.alt_titles(
-            vec!["Alt A".to_owned(), "Alt A".to_owned()],
-            "Alternative Names",
-        );
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Synopsis\n\n**Alternative Names:**\n- Alt A")
         );
     }
 }

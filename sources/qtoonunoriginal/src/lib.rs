@@ -287,17 +287,33 @@ impl Source for QtoonUnoriginal {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
+        if !fetch_details && !fetch_chapters {
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
+        }
         let url = Url::parse(&format!("{BASE_URL}{}", manga.url))
             .map_err(|error| SourceError::Other(error.to_string()))?;
         let (doc, base) = self.series_page(&url).await?;
-        let mut details = parse_series(&doc, &base)?;
-        details.url.clone_from(&manga.url);
-        details.initialized = true;
-        let chapters = parse_chapters(&doc, &self.lang)?;
+        let details = if fetch_details {
+            let mut details = parse_series(&doc, &base)?;
+            details.url.clone_from(&manga.url);
+            details.initialized = true;
+            details
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            parse_chapters(&doc, &self.lang)?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga: details,
             chapters,

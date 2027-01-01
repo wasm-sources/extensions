@@ -92,10 +92,6 @@ fn normalise_text_node(text: &str) -> String {
     out
 }
 
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
-}
-
 fn append_text(out: &mut String, text: &str) {
     if text.starts_with(' ') {
         out.push(' ');
@@ -352,7 +348,6 @@ pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String
 #[derive(Default)]
 pub(crate) struct Description {
     sections: Vec<String>,
-    last_is_inline: bool,
 }
 
 impl Description {
@@ -364,42 +359,10 @@ impl Description {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
     }
 
     pub(crate) fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|el| element_to_markdown(el, base)));
-    }
-
-    pub(crate) fn field(&mut self, label: &str, values: &[String]) {
-        let joined = values
-            .iter()
-            .filter(|value| !value.trim().is_empty())
-            .map(|value| escape_markdown(value.trim()))
-            .collect::<Vec<_>>()
-            .join(", ");
-        if joined.is_empty() {
-            return;
-        }
-        self.add_inline(Some(format!("**{}:** {joined}", escape_markdown(label))));
     }
 
     pub(crate) fn build(self) -> Option<String> {
@@ -433,18 +396,5 @@ mod tests {
     fn collapses_whitespace_and_keeps_line_breaks() {
         assert_eq!(markdown("<div>  a  b <br>c  </div>"), "a b\nc");
         assert_eq!(markdown("<div><p>one</p><p>two</p></div>"), "one\n\ntwo");
-    }
-
-    #[test]
-    fn escapes_markdown_and_builds_fields() {
-        assert_eq!(escape_markdown("[tag] *x*"), "\\[tag\\] \\*x\\*");
-        let mut builder = Description::default();
-        builder.field("Parodies", &["original".to_owned()]);
-        builder.field("Pages", &["12".to_owned()]);
-        builder.field("Groups", &[" ".to_owned()]);
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("**Parodies:** original · **Pages:** 12")
-        );
     }
 }

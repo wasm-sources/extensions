@@ -4,7 +4,6 @@ use serde::Deserialize;
 use ext_common::api::{SChapter, SManga, SourceError, UpdateStrategy};
 
 use crate::html::{abs_url, element_text, parse_selector};
-use crate::markdown::MarkdownDescription;
 use crate::text::{is_arabic, to_original_size};
 
 const SERIES_SUFFIX: &str = "- القصة";
@@ -119,23 +118,19 @@ impl Entry {
             .trim()
             .to_owned();
         let series_label = self.series_label();
-        let genres: Vec<&str> = self
+        let genres = self
             .labels()
             .into_iter()
             .filter(|label| Some(*label) != series_label)
+            .map(str::to_owned)
             .collect();
-        let genre = if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        };
         Ok(SManga {
             url: self.path()?,
             title: Some(title),
             artist: None,
             author: None,
             description: None,
-            genre,
+            genres,
             status: 0,
             thumbnail_url: self
                 .thumbnail
@@ -174,8 +169,6 @@ impl Entry {
                     .map_or_else(|| story.clone(), |(before, _)| before.to_owned())
             },
         );
-        let mut description = MarkdownDescription::default();
-        description.description(Some(story.trim()));
         let title = manga.title.clone().unwrap_or_default();
         let alternatives = [
             names
@@ -195,9 +188,9 @@ impl Entry {
             !alternative.is_empty() && alternative.to_lowercase() != title.to_lowercase()
         })
         .collect::<Vec<_>>();
-        description.alt_titles(&alternatives, "Alternative Names");
         manga.alt_titles = alternatives;
-        manga.description = description.build();
+        manga.description =
+            (!story.trim().is_empty()).then(|| ext_common::markdown::escape_markdown(story.trim()));
         if let Some(image) = fragment.select(&parse_selector("img")?).next() {
             manga.thumbnail_url = Some(to_original_size(&abs_url(image, "src", None)));
         }

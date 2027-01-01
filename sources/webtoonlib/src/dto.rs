@@ -60,16 +60,6 @@ impl Series {
     }
     fn description(&self) -> Option<String> {
         let mut md = MarkdownDescription::default();
-        if let Some(score) = self.rating.filter(|r| *r > 0.0) {
-            let halves = (0..10).filter(|i| score > f64::from(*i) + 0.5).count();
-            md.description_text(&format!(
-                "{}{}{} {}",
-                "★".repeat(halves / 2),
-                "✬".repeat(halves % 2),
-                "☆".repeat(5 - halves.div_ceil(2)),
-                (score * 10.0).round() / 10.0
-            ));
-        }
         if let Some(html) = self
             .detailed_summary
             .as_deref()
@@ -78,10 +68,6 @@ impl Series {
         {
             md.description_html(html, crate::BASE, false);
         }
-        md.field("Publisher", self.publisher.as_deref());
-        md.alt_titles(self.alternative_title.as_slice(), "Alternative Names");
-        let links = self.links();
-        md.links(&links, "Links");
         md.build()
     }
 
@@ -137,7 +123,7 @@ impl Series {
             .into_iter()
             .filter_map(|(key, id)| id.map(|id| (key, id.to_string())))
             .collect(),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genre: None,
             genres,
             status: match self.status.as_deref() {
                 Some("ongoing") => 1,

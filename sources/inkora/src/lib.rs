@@ -183,10 +183,9 @@ impl InfoDto {
             alt_titles: self
                 .alt_titles
                 .iter()
-                .filter(|s| **s != self.title)
+                .filter(|s| !s.eq_ignore_ascii_case(&self.title))
                 .cloned()
                 .collect(),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
             genres,
             status: match self.status.as_deref() {
                 Some("releasing" | "ongoing") => ONGOING_STATUS,
@@ -218,16 +217,6 @@ impl InfoDto {
 
     fn build_description(&self) -> Option<String> {
         let mut sections = Sections::new();
-        if let Some(rating) = self.rating.filter(|rating| rating.is_finite()) {
-            let votes = self
-                .rating_count
-                .map_or_else(String::new, |count| format!(" ({count})"));
-            sections.rating(&format!(
-                "{} {}{votes}",
-                rating_stars(rating),
-                decimal(rating)
-            ));
-        }
         sections.info(&[self.year.map(|year| year.to_string())]);
         sections.add(
             self.description
@@ -235,13 +224,6 @@ impl InfoDto {
                 .map(|text| escape_markdown(text.trim()))
                 .as_deref(),
         );
-        let alternatives: Vec<String> = self
-            .alt_titles
-            .iter()
-            .filter(|title| **title != self.title)
-            .cloned()
-            .collect();
-        sections.alt_titles(&alternatives);
         sections.build()
     }
 
@@ -282,7 +264,6 @@ impl ChapterDto {
                 .chapter_number
                 .and_then(|n| n.to_string().parse().ok())
                 .unwrap_or(-1.0),
-            scanlator: self.scan_group.as_ref().map(|group| group.name.clone()),
             date_upload: self.release_date.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
             ..Default::default()
@@ -305,28 +286,6 @@ fn uppercase_first(text: &str) -> String {
     chars.next().map_or_else(String::new, |first| {
         first.to_uppercase().collect::<String>() + chars.as_str()
     })
-}
-
-fn rating_stars(rating: f64) -> String {
-    let halves = (rating - 0.5_f64).ceil().clamp(0.0, 10.0);
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "the value is clamped to 0..=10 before the cast"
-    )]
-    let halves = halves as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    )
-}
-
-fn decimal(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    format!("{rounded}")
 }
 
 fn parse_instant(raw: &str) -> i64 {
@@ -726,16 +685,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn formats_ratings_like_the_original() {
-        assert_eq!(decimal(8.446_055_714_285_71), "8.45");
-        assert_eq!(decimal(8.0), "8");
-        assert_eq!(decimal(7.25), "7.25");
-        assert_eq!(rating_stars(8.446_055_714_285_71), "★★★★☆");
-        assert_eq!(rating_stars(10.0), "★★★★★");
-        assert_eq!(rating_stars(0.0), "☆☆☆☆☆");
-    }
-
-    #[test]
     fn builds_chapter_names_and_urls() {
         let chapter = ChapterDto {
             id: "mkt-chainsaw-man.21890~c232".to_owned(),
@@ -753,7 +702,6 @@ mod tests {
         assert_eq!(chapter.number.as_deref(), Some("232"));
         assert_eq!(chapter.scanlators, ["MangaKatana"]);
         assert_eq!(chapter.chapter_number, 232.0);
-        assert_eq!(chapter.scanlator.as_deref(), Some("MangaKatana"));
         assert_eq!(
             Inkora::chapter_url(&chapter),
             "https://inkora.spacely.tech/manhwa/al-105778/read/mkt-chainsaw-man.21890~c232"
@@ -828,9 +776,7 @@ mod tests {
         };
         assert_eq!(
             info.build_description().as_deref(),
-            Some(
-                "★★★★☆ 8.45 (48540)\n2018\n\n\\*Source: VIZ Media\\*\n\n**Alternative Names:**\n- CSM"
-            )
+            Some("2018\n\n\\*Source: VIZ Media\\*")
         );
         let manga = info.to_smanga();
         assert_eq!(manga.original_language.as_deref(), Some("ja"));
@@ -840,7 +786,6 @@ mod tests {
             manga.rating.map(|r| (r.score, r.votes)),
             Some((84, Some(48_540)))
         );
-        assert_eq!(manga.genre.as_deref(), Some("Manga, Action, Award winning"));
         assert_eq!(manga.author.as_deref(), Some("Tatsuki Fujimoto"));
         assert_eq!(manga.artist, None);
         assert_eq!(manga.status, COMPLETED_STATUS);

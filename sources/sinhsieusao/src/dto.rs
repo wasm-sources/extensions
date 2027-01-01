@@ -20,6 +20,7 @@ impl WorksResponse {
             .items
             .unwrap_or_default()
             .iter()
+            .filter(|work| work.kind != "video")
             .map(Work::to_smanga)
             .collect();
         let has_next = self.meta.pagy.page < self.meta.pagy.pages;
@@ -50,6 +51,7 @@ impl TopWorksResponse {
         self.items
             .unwrap_or_default()
             .iter()
+            .filter(|work| work.kind != "video")
             .map(Work::to_smanga)
             .collect()
     }
@@ -94,9 +96,13 @@ impl Work {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
             author: self.author_name.clone(),
-            description: self.description.clone(),
+            description: self.description.as_deref().and_then(|value| {
+                let mut builder = ext_common::markdown::MarkdownDescription::default();
+                builder.description_text(value);
+                builder.build()
+            }),
             thumbnail_url: self.cover_url.clone(),
-            genre: Some(genres.join(", ")),
+            genre: None,
             original_language: self
                 .workable_type
                 .as_deref()
@@ -235,8 +241,6 @@ impl Chapter {
             .as_deref()
             .filter(|name| !name.trim().is_empty())
             .map_or_else(|| format!("Chapter {}", self.number), str::to_owned);
-        let mut memo = Map::new();
-        memo.insert("chapterId".to_owned(), Value::from(self.id));
         SChapter {
             url: format!("/works/{work_id}/chapters/{}", self.id),
             name: display_name,
@@ -251,7 +255,6 @@ impl Chapter {
             },
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             date_upload: instant_millis(self.created_at.as_deref()),
-            memo,
             ..SChapter::default()
         }
     }
@@ -386,9 +389,12 @@ mod tests {
     fn genre_joins_tags_and_stays_empty_without_them() {
         let tagged =
             work(r#"{"id":1,"kind":"manga","name":"a","tags":[{"name":"x"},{"name":"y"}]}"#);
-        assert_eq!(tagged.to_smanga().genre.as_deref(), Some("x, y"));
+        assert_eq!(
+            tagged.to_smanga().genres,
+            vec!["x".to_owned(), "y".to_owned()]
+        );
         let untagged = work(r#"{"id":1,"kind":"manga","name":"a"}"#);
-        assert_eq!(untagged.to_smanga().genre.as_deref(), Some(""));
+        assert_eq!(untagged.to_smanga().genres, Vec::<String>::new());
     }
 
     #[test]

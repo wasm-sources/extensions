@@ -95,3 +95,15 @@ pub(crate) const GENRES: &[(i32, &str)] = &[
     (23, "Vida Escolar"),
     (12876, "Yaoi"),
 ];
+
+pub(crate) const STATUSES: &[(i32, &str)] = &[
+    (12, "Publicándose"),
+    (12856, "Publicándose"),
+    (12866, "Publicándose"),
+    (12869, "Publicándose"),
+    (19, "Finalizado"),
+    (12874, "Finalizado"),
+    (174, "Pausado"),
+    (12922, "Pausado"),
+    (198, "Cancelado"),
+];

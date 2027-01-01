@@ -299,7 +299,6 @@ fn manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         .collect();
     if !genres.is_empty() {
         details.genres.clone_from(&genres);
-        details.genre = Some(genres.join(", "));
     }
     details.status = marked_meta(info, &parse_selector("span")?, "Status")
         .first()
@@ -340,7 +339,6 @@ fn description(
     details: &mut SManga,
 ) -> Result<Option<String>, SourceError> {
     let title = details.title.as_deref();
-    let mut facts = Vec::new();
     for script in doc.select(&parse_selector(r#"script[type="application/ld+json"]"#)?) {
         let raw = script.text().collect::<String>();
         let linked: LinkedData = serde_json::from_str(&raw)
@@ -353,7 +351,6 @@ fn description(
                 linked.best_rating.unwrap_or(5.0),
                 None,
             );
-            facts.push(format!("**Rating:** {}", kotlin_double(rating)));
             break;
         }
     }
@@ -361,14 +358,9 @@ fn description(
         let views = jsoup_text(*views);
         if !views.is_empty() {
             details.stats.views = parse_count(&views);
-            facts.push(format!("**Views:** {views}"));
         }
     }
     let mut out = String::new();
-    if !facts.is_empty() {
-        out.push_str(&facts.join(" · "));
-        out.push_str("\n\n");
-    }
     if let Some(content) = doc.select(&parse_selector(".summary .content")?).next() {
         let raw = whole_text_with_breaks(content);
         let joined = raw.lines().map(str::trim).collect::<Vec<_>>().join("\n");
@@ -379,7 +371,6 @@ fn description(
         let synopsis = collapsed.trim();
         if !synopsis.is_empty() {
             out.push_str(synopsis);
-            out.push_str("\n\n");
         }
     }
     if let Some(alternatives) = info.select(&parse_selector(".name h2")?).next() {
@@ -393,20 +384,10 @@ fn description(
             .collect();
         if !names.is_empty() {
             details.alt_titles.clone_from(&names);
-            out.push_str("**Alternative titles:** ");
-            out.push_str(&names.join(" · "));
         }
     }
     let trimmed = out.trim();
     Ok((!trimmed.is_empty()).then(|| trimmed.to_owned()))
-}
-
-fn kotlin_double(value: f64) -> String {
-    if value.fract() == 0.0 {
-        format!("{value:.1}")
-    } else {
-        value.to_string()
-    }
 }
 
 fn whole_text_with_breaks(element: ElementRef<'_>) -> String {
@@ -850,11 +831,5 @@ mod tests {
             .next()
             .unwrap();
         assert_eq!(whole_text_with_breaks(element), "a\nbc");
-    }
-
-    #[test]
-    fn formats_ratings_like_kotlin_doubles() {
-        assert_eq!(kotlin_double(4.0), "4.0");
-        assert_eq!(kotlin_double(4.25), "4.25");
     }
 }

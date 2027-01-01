@@ -1,5 +1,4 @@
 mod html;
-mod markdown;
 mod nextjs;
 
 #[cfg(target_arch = "wasm32")]
@@ -20,7 +19,6 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::html::{abs_url, base_url, own_text, select, strip_domain, text, unescape_entities};
-use crate::markdown::Description;
 use crate::nextjs::Reader;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -220,20 +218,13 @@ fn to_manga(document: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
     } else {
         joined(&artists)
     };
-    let mut description = Description::default();
-    description.field("Parodies", &info(document, "Parodies")?);
-    description.field("Characters", &info(document, "Characters")?);
-    description.field("Groups", &groups);
-    description.field("Languages", &info(document, "Languages")?);
-    description.field("Category", &info(document, "Category")?);
-    description.field("Pages", &[pages_field(document)?]);
     Ok(SManga {
         url: path.to_owned(),
         title: Some(text(title)),
         thumbnail_url,
         artist: joined(&artists),
         author,
-        genre: joined(&info(document, "Tags")?),
+        genres: info(document, "Tags")?,
         extra_info: [
             ("Parodies", Some(info(document, "Parodies")?.join(", "))),
             ("Characters", Some(info(document, "Characters")?.join(", "))),
@@ -252,7 +243,6 @@ fn to_manga(document: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
                 })
         })
         .collect(),
-        description: description.build(),
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         ..SManga::default()
@@ -366,7 +356,8 @@ impl Source for HentaiRun {
         let chapter = SChapter {
             url: format!("/view/{id}/1/"),
             name: "Chapter".to_owned(),
-            scanlator: joined(&groups),
+            scanlators: groups,
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         };
         let mut details = to_manga(&document, &base, &manga.url)?;

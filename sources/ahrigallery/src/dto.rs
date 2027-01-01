@@ -96,8 +96,8 @@ impl ComicData {
                     .cloned(),
             )
             .collect::<Vec<_>>();
-        manga.genre = (!genre.is_empty()).then(|| genre.join(", "));
-        manga.description = self.description(&tag_names, votes);
+        manga.genres = genre;
+        manga.description = self.description();
         manga.stats = ext_common::api::MangaStats {
             likes: self
                 .num_fav
@@ -146,31 +146,11 @@ impl ComicData {
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
     }
 
-    fn description(&self, tag_names: &HashMap<String, Vec<String>>, votes: i64) -> Option<String> {
-        let score = self
-            .score
-            .as_deref()
-            .and_then(|score| score.parse::<f64>().ok())
-            .filter(|_| votes > 0);
+    fn description(&self) -> Option<String> {
         let pages = format!("{} pages", self.imgs.len());
         let language = self.language.first().map(|language| language.name.as_str());
-        let alt_titles = self
-            .title_jp
-            .as_ref()
-            .map(|_| vec![unescape_entities(&self.title)]);
         let mut builder = MarkdownDescription::default();
-        builder.rating(score, Some(votes));
         builder.info(&[language, Some(&pages)]);
-        builder.field("Favorites", self.num_fav.as_deref());
-        builder.field_values(
-            "Parodies",
-            tag_names.get("parody").map_or(&[], Vec::as_slice),
-        );
-        builder.field_values(
-            "Characters",
-            tag_names.get("character").map_or(&[], Vec::as_slice),
-        );
-        builder.alt_titles(alt_titles.as_deref().unwrap_or(&[]));
         builder.build()
     }
 

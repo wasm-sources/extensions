@@ -57,21 +57,9 @@ impl Work {
                 genres.push(name);
             }
         }
-        let alt_titles = self.alternative_title.clone().into_iter().collect();
-        let scan_name = self.scan.as_ref().and_then(|s| s.name.clone());
-        let mut description = Vec::new();
-        if let Some(text) = nonblank(self.description) {
-            description.push(escape_markdown(text.trim()));
-        }
-        if let Some(title) = nonblank(self.alternative_title) {
-            description.push(format!(
-                "**Título alternativo:**\n- {}",
-                escape_markdown(title.trim())
-            ));
-        }
-        if let Some(scan) = nonblank(self.scan.and_then(|scan| scan.name)) {
-            description.push(format!("**Scan:** {}", escape_markdown(scan.trim())));
-        }
+        let alt_titles = self.alternative_title.into_iter().collect();
+        let scan_name = self.scan.and_then(|s| s.name);
+        let description = nonblank(self.description).map(|text| escape_markdown(text.trim()));
         SManga {
             url: self.slug,
             title: Some(self.title),
@@ -95,8 +83,8 @@ impl Work {
                         })
                 })
                 .collect(),
-            description: (!description.is_empty()).then(|| description.join("\n\n")),
-            genre: Some(genres.join(", ")),
+            description,
+            genres,
             status: match self.status.as_deref() {
                 Some("RELEASING") => 1,
                 Some("COMPLETED") => 2,

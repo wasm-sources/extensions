@@ -298,13 +298,6 @@ impl Desu {
             Some("one_shot") => "Ваншот",
             _ => "Манга",
         };
-        let genres = details.genres.as_ref().map_or_else(String::new, |genres| {
-            genres
-                .iter()
-                .map(|genre| genre.name.clone())
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
         let authors = details.authors.as_ref().map(|authors| {
             authors
                 .iter()
@@ -318,13 +311,6 @@ impl Desu {
         } else {
             details.name.clone()
         };
-        let description = Self::description(details, russian_first);
-        let genre = format!("{category}, {age}, {genres}")
-            .split(", ")
-            .filter(|part| !part.is_empty())
-            .map(str::trim)
-            .collect::<Vec<_>>()
-            .join(", ");
         let status = match details.trans_status.as_deref() {
             Some("continued") => 1,
             Some("completed") => 2,
@@ -340,11 +326,11 @@ impl Desu {
             thumbnail_url: details.cover.preview.clone(),
             author: authors,
             artist: None,
-            description: Some(description),
-            genres: genre
-                .split(", ")
-                .filter(|s| !s.is_empty())
-                .map(str::to_owned)
+            description: details.description.clone(),
+            genres: [category.to_owned(), age]
+                .into_iter()
+                .filter(|v| !v.is_empty())
+                .chain(details.genres.iter().flatten().map(|g| g.name.clone()))
                 .collect(),
             alt_titles: std::iter::once(if russian_first {
                 details.name.clone()
@@ -374,7 +360,6 @@ impl Desu {
                             .and_then(|v| i32::try_from(v).ok()),
                     )
                 }),
-            genre: if genre.is_empty() { None } else { Some(genre) },
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -383,41 +368,6 @@ impl Desu {
         }
     }
 
-    fn description(details: &MangaDet, russian_first: bool) -> String {
-        let rating = details
-            .score
-            .as_ref()
-            .and_then(|score| score.value)
-            .unwrap_or(0.0);
-        let votes = details
-            .score
-            .as_ref()
-            .and_then(|score| score.votes)
-            .unwrap_or(0);
-        let alt_names = details
-            .synonyms
-            .as_ref()
-            .map_or_else(String::new, |synonyms| {
-                if synonyms.is_empty() {
-                    String::new()
-                } else {
-                    format!("Альтернативные названия:\n{}\n\n", synonyms.join(" / "))
-                }
-            });
-        format!(
-            "{}\n{} {} (голосов: {})\n{}{}",
-            if russian_first {
-                &details.name
-            } else {
-                &details.russian
-            },
-            rating_stars(f64::from(rating)),
-            rating,
-            votes,
-            alt_names,
-            details.description.as_deref().unwrap_or("null")
-        )
-    }
     async fn search_by_query(&self, page: i32, query: &str) -> Result<MangasPage, SourceError> {
         if page > 1 {
             return Ok(MangasPage {
@@ -546,22 +496,6 @@ fn id_from_href(href: &str) -> Option<String> {
 
 fn first_non_empty(first: String, second: String) -> String {
     if first.is_empty() { second } else { first }
-}
-
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before cast"
-)]
-fn rating_stars(rating: f64) -> String {
-    let halves = (rating - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    )
 }
 
 fn form_encode(value: &str) -> String {

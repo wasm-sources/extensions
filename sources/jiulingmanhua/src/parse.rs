@@ -96,9 +96,11 @@ pub(crate) fn details(document: &Html, base: &Url) -> Result<(SManga, Vec<SChapt
         title: Some(title),
         thumbnail_url,
         author,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status,
-        description: markdown_description(summary, &alt_titles),
+        description: summary
+            .filter(|s| !s.is_empty())
+            .map(|s| ext_common::markdown::escape_markdown(&s)),
         alt_titles,
         original_language: match info(document, "地区")?.map(text).as_deref() {
             Some("日本" | "日漫") => Some("ja"),
@@ -111,22 +113,6 @@ pub(crate) fn details(document: &Html, base: &Url) -> Result<(SManga, Vec<SChapt
         ..SManga::default()
     };
     Ok((manga, chapters(document, base)?))
-}
-
-fn markdown_description(summary: Option<String>, alt_titles: &[String]) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(summary) = summary.filter(|summary| !summary.is_empty()) {
-        sections.push(summary);
-    }
-    if !alt_titles.is_empty() {
-        let bullets = alt_titles
-            .iter()
-            .map(|title| format!("- {title}"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        sections.push(format!("**别名:**\n{bullets}"));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
 }
 
 fn info<'a>(document: &'a Html, label: &str) -> Result<Option<ElementRef<'a>>, SourceError> {

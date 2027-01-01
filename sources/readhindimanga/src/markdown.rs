@@ -135,28 +135,6 @@ impl Sections {
         self.add_inline(&joined);
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut distinct: Vec<&str> = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if trimmed.is_empty() || distinct.contains(&trimmed) {
-                continue;
-            }
-            distinct.push(trimmed);
-        }
-        if distinct.is_empty() {
-            return;
-        }
-        let lines: Vec<String> = distinct
-            .iter()
-            .map(|title| format!("- {}", escape_markdown(title)))
-            .collect();
-        self.add(Some(&format!(
-            "**Alternative Names:**\n{}",
-            lines.join("\n")
-        )));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
@@ -183,10 +161,9 @@ mod tests {
         let mut sections = Sections::new();
         sections.add(Some("synopsis"));
         sections.info(&[Some("2020".to_owned()), Some("Manhwa".to_owned())]);
-        sections.alt_titles(&["A".to_owned(), "B".to_owned(), "A".to_owned()]);
         assert_eq!(
             sections.build().as_deref(),
-            Some("synopsis\n\n2020 · Manhwa\n\n**Alternative Names:**\n- A\n- B")
+            Some("synopsis\n\n2020 · Manhwa")
         );
     }
 

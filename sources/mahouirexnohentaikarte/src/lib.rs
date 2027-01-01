@@ -182,31 +182,25 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         }
     }
     manga.author = info_value(doc, "Author")?;
-    manga.genre = Some(
-        doc.select(selector(&GENRES, "h1 ~ ul li")?)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genres = doc
+        .select(selector(&GENRES, "h1 ~ ul li")?)
+        .map(jsoup_text)
+        .collect();
     manga.status = match info_value(doc, "Status")?.map(|status| status.to_lowercase()) {
         Some(status) if status == "on going" || status == "ongoing" => 1,
         Some(status) if status == "completed" => 2,
         Some(status) if status == "hiatus" => 3,
         _ => 0,
     };
-    let mut description = doc
+    manga.description = doc
         .select(selector(&SYNOPSIS, ".synopsis")?)
         .next()
-        .map_or_else(String::new, jsoup_text);
-    if let Some(alternative) = doc.select(selector(&ALT_TITLE, "h1 + p")?).next() {
-        let alt = jsoup_text(alternative);
-        description.push_str("\n\nAlternative titles: ");
-        description.push_str(&alt);
-        if !alt.trim().is_empty() {
-            manga.alt_titles.push(alt);
-        }
-    }
-    manga.description = Some(description.trim().to_owned());
+        .map(jsoup_text);
+    manga.alt_titles = doc
+        .select(selector(&ALT_TITLE, "h1 + p")?)
+        .take(1)
+        .map(jsoup_text)
+        .collect();
     Ok(manga)
 }
 
@@ -229,6 +223,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                     str::to_owned,
                 );
             SChapter {
+                number: Some("nan".to_owned()),
                 url: strip_domain(&abs_url(base, link, "href")),
                 name,
                 date_upload: link
@@ -311,15 +306,24 @@ impl Source for Mahouirexnohentaikarte {
 
     async fn manga_update(
         &self,
-        _manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        manga: SManga,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.details().await?;
-        let mut manga = parse_details(&doc, &base)?;
-        manga.initialized = true;
-        let chapters = parse_chapters(&doc, &base)?;
+        let manga = if fetch_details {
+            let mut details = parse_details(&doc, &base)?;
+            details.initialized = true;
+            details
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            parse_chapters(&doc, &base)?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga,
             chapters,

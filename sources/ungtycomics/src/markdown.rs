@@ -1,4 +1,3 @@
-use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -75,17 +74,6 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return;
-        };
-        let mut text = format!("{} {}", rating_stars(value, max), rating_number(value));
-        if let Some(votes) = votes {
-            let _formatted = write!(text, " ({votes})");
-        }
-        self.add(Some(text));
-    }
-
     pub(crate) fn description_html(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|element| element_to_markdown(element, base)));
     }
@@ -101,32 +89,6 @@ impl MarkdownDescription {
             ))
         }
     }
-}
-
-fn rating_stars(rating: f64, max: f64) -> String {
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0);
-    let mut out = String::with_capacity(5);
-    for position in 0..5_u32 {
-        let full = f64::from(position * 2 + 2);
-        let half = f64::from(position * 2 + 1);
-        if halves >= full {
-            out.push('\u{2605}');
-        } else if (halves - half).abs() < f64::EPSILON {
-            out.push('\u{272c}');
-        } else {
-            out.push('\u{2606}');
-        }
-    }
-    out
-}
-
-fn rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let formatted = format!("{rounded:.2}");
-    formatted
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
 }
 
 pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
@@ -528,19 +490,6 @@ mod tests {
             markdown_of("<p><a href=\"http://x.com\">site</a></p>"),
             "[site](http://x.com)"
         );
-    }
-
-    #[test]
-    fn ratings_render_as_stars_and_votes() {
-        let mut builder = MarkdownDescription::default();
-        builder.rating(Some(4.8), 5.0, Some(491));
-        assert_eq!(builder.build().as_deref(), Some("★★★★★ 4.8 (491)"));
-        let mut builder = MarkdownDescription::default();
-        builder.rating(Some(3.0), 5.0, None);
-        assert_eq!(builder.build().as_deref(), Some("★★★☆☆ 3"));
-        let mut builder = MarkdownDescription::default();
-        builder.rating(None, 5.0, Some(1));
-        assert_eq!(builder.build(), None);
     }
 
     #[test]

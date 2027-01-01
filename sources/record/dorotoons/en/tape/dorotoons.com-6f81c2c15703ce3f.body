@@ -35,11 +35,20 @@
 <meta name="format-detection" content="telephone=no">
 
 <link rel="stylesheet" href="/app.css">
-<script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+<link rel="stylesheet" href="/doro.css">
+<script nonce="423fef758180915372f8d7bcc55a80ed">
+try {
+  for (const key of ['compact','still','quietArt']) {
+    document.documentElement.classList.toggle('ui-' + key, localStorage.getItem('doro.ui.' + key) === '1');
+  }
+} catch {}
+</script>
+<script nonce="423fef758180915372f8d7bcc55a80ed">
 (() => {
   try {
     const s = JSON.parse(localStorage.getItem('doro.skin.v1') || '{}');
     const root = document.documentElement;
+    root.classList.toggle('calm-ui',!!s.calm);
     const light = s.skin === 'light';
     if (s.skin && s.skin !== 'auto') root.dataset.theme = light ? 'light' : 'dark';
     if (s.skin && !['auto', 'midnight', 'light'].includes(s.skin)) root.dataset.skin = s.skin;
@@ -381,7 +390,7 @@
 <body>
 <div class="skin-bg" aria-hidden="true"></div>
 <header id="site-header"><div class="wrap bar">
-  <a class="brand" href="/">
+  <a class="brand" href="/" aria-label="Doro Toons home">
     <img class="mark" src="/brand/mark-256.png" alt="" width="34" height="34">
     <span class="wordmark">Doro<em>Toons</em></span>
   </a>
@@ -416,9 +425,13 @@
           <i style="background:#0a1420"><em style="background:#22a6f2"></em></i><span>Ocean</span></button><button type="button" role="radio" data-skin="forest" aria-checked="false">
           <i style="background:#0c140f"><em style="background:#2fbf71"></em></i><span>Forest</span></button><button type="button" role="radio" data-skin="rose" aria-checked="false">
           <i style="background:#1a0e14"><em style="background:#ff5c8a"></em></i><span>Sakura</span></button><button type="button" role="radio" data-skin="coffee" aria-checked="false">
-          <i style="background:#17120d"><em style="background:#e0893a"></em></i><span>Coffee</span></button><button type="button" role="radio" data-skin="light" aria-checked="false">
+          <i style="background:#17120d"><em style="background:#e0893a"></em></i><span>Coffee</span></button><button type="button" role="radio" data-skin="plum" aria-checked="false">
+          <i style="background:#170f1b"><em style="background:#e599fa"></em></i><span>Plum</span></button><button type="button" role="radio" data-skin="slate" aria-checked="false">
+          <i style="background:#12161d"><em style="background:#a0baf4"></em></i><span>Slate</span></button><button type="button" role="radio" data-skin="lagoon" aria-checked="false">
+          <i style="background:#081b20"><em style="background:#4ce4cd"></em></i><span>Lagoon</span></button><button type="button" role="radio" data-skin="light" aria-checked="false">
           <i style="background:#f7f6f9"><em style="background:#d81f3a"></em></i><span>Light</span></button>
       </div>
+      <label class="skin-motion"><input type="checkbox" id="skinCalm"> Reduce motion</label>
       <div class="skin-h skin-h2"><b>Background picture</b>
         <label class="skin-switch"><input type="checkbox" id="skinBgOn"><span class="sw"></span></label></div>
       <div class="skin-pic">
@@ -443,14 +456,14 @@
 <main><div class="wrap">
     <div class="sec-head">
       <h2>Series</h2>
-      <span class="note">95 series</span>
+      <span class="note">142 series</span>
     </div>
 
     <form class="adv" method="get" action="/browse" id="adv">
       <div class="filter-bar">
         <label class="filter-search">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input name="q" value="" placeholder="Search by title, other names, author or artist…" aria-label="Search series">
+          <input name="q" value="" placeholder="Title or creator…" aria-label="Search by title, other names, author or artist">
           <button type="submit">Search</button>
         </label>
         <button type="button" class="adv-toggle" id="advToggle" aria-expanded="false" aria-controls="advPanel">
@@ -470,83 +483,100 @@
         </div>
         <div class="gchips" id="gchips">
           <button type="button" class="gchip" data-slug="romance" data-state=""
-              aria-pressed="false">Romance<small>82</small></button><button type="button" class="gchip" data-slug="drama" data-state=""
-              aria-pressed="false">Drama<small>81</small></button><button type="button" class="gchip" data-slug="adult" data-state=""
-              aria-pressed="false">Adult<small>68</small></button><button type="button" class="gchip" data-slug="smut" data-state=""
-              aria-pressed="false">Smut<small>68</small></button><button type="button" class="gchip" data-slug="mature" data-state=""
-              aria-pressed="false">Mature<small>61</small></button><button type="button" class="gchip" data-slug="fantasy" data-state=""
-              aria-pressed="false">Fantasy<small>20</small></button><button type="button" class="gchip" data-slug="bl" data-state=""
-              aria-pressed="false">BL<small>17</small></button><button type="button" class="gchip" data-slug="comedy" data-state=""
-              aria-pressed="false">Comedy<small>12</small></button><button type="button" class="gchip" data-slug="slice-of-life" data-state=""
+              aria-pressed="false">Romance<small>127</small></button><button type="button" class="gchip" data-slug="drama" data-state=""
+              aria-pressed="false">Drama<small>116</small></button><button type="button" class="gchip" data-slug="smut" data-state=""
+              aria-pressed="false">Smut<small>110</small></button><button type="button" class="gchip" data-slug="adult" data-state=""
+              aria-pressed="false">Adult<small>109</small></button><button type="button" class="gchip" data-slug="mature" data-state=""
+              aria-pressed="false">Mature<small>92</small></button><button type="button" class="gchip" data-slug="fantasy" data-state=""
+              aria-pressed="false">Fantasy<small>25</small></button><button type="button" class="gchip" data-slug="bl" data-state=""
+              aria-pressed="false">BL<small>24</small></button><button type="button" class="gchip" data-slug="comedy" data-state=""
+              aria-pressed="false">Comedy<small>24</small></button><button type="button" class="gchip" data-slug="romantic" data-state=""
+              aria-pressed="false">Romantic<small>14</small></button><button type="button" class="gchip" data-slug="slice-of-life" data-state=""
               aria-pressed="false">Slice of life<small>9</small></button><button type="button" class="gchip" data-slug="supernatural" data-state=""
-              aria-pressed="false">Supernatural<small>8</small></button><button type="button" class="gchip" data-slug="harem" data-state=""
-              aria-pressed="false">Harem<small>5</small></button><button type="button" class="gchip" data-slug="historical" data-state=""
+              aria-pressed="false">Supernatural<small>9</small></button><button type="button" class="gchip" data-slug="gl" data-state=""
+              aria-pressed="false">GL<small>7</small></button><button type="button" class="gchip" data-slug="harem" data-state=""
+              aria-pressed="false">Harem<small>6</small></button><button type="button" class="gchip" data-slug="josei" data-state=""
+              aria-pressed="false">Josei<small>6</small></button><button type="button" class="gchip" data-slug="school-life" data-state=""
+              aria-pressed="false">School life<small>6</small></button><button type="button" class="gchip" data-slug="hardcore" data-state=""
+              aria-pressed="false">Hardcore<small>5</small></button><button type="button" class="gchip" data-slug="historical" data-state=""
               aria-pressed="false">Historical<small>4</small></button><button type="button" class="gchip" data-slug="isekai" data-state=""
-              aria-pressed="false">Isekai<small>4</small></button><button type="button" class="gchip" data-slug="josei" data-state=""
-              aria-pressed="false">Josei<small>4</small></button><button type="button" class="gchip" data-slug="milf" data-state=""
+              aria-pressed="false">Isekai<small>4</small></button><button type="button" class="gchip" data-slug="milf" data-state=""
               aria-pressed="false">Milf<small>4</small></button><button type="button" class="gchip" data-slug="psychological" data-state=""
-              aria-pressed="false">Psychological<small>4</small></button><button type="button" class="gchip" data-slug="romantic" data-state=""
-              aria-pressed="false">Romantic<small>4</small></button><button type="button" class="gchip" data-slug="shaman" data-state=""
-              aria-pressed="false">shaman<small>4</small></button><button type="button" class="gchip" data-slug="hardcore" data-state=""
-              aria-pressed="false">Hardcore<small>3</small></button><button type="button" class="gchip" data-slug="jealousy" data-state=""
+              aria-pressed="false">Psychological<small>4</small></button><button type="button" class="gchip" data-slug="shaman" data-state=""
+              aria-pressed="false">shaman<small>4</small></button><button type="button" class="gchip" data-slug="capable-fl" data-state=""
+              aria-pressed="false">Capable FL<small>3</small></button><button type="button" class="gchip" data-slug="capable-ml" data-state=""
+              aria-pressed="false">Capable ML<small>3</small></button><button type="button" class="gchip" data-slug="childhood-friends" data-state=""
+              aria-pressed="false">Childhood Friends<small>3</small></button><button type="button" class="gchip" data-slug="dirty-talk" data-state=""
+              aria-pressed="false">Dirty talk<small>3</small></button><button type="button" class="gchip" data-slug="innocent-fl" data-state=""
+              aria-pressed="false">Innocent FL<small>3</small></button><button type="button" class="gchip" data-slug="jealousy" data-state=""
               aria-pressed="false">Jealousy<small>3</small></button><button type="button" class="gchip" data-slug="mystery" data-state=""
               aria-pressed="false">Mystery<small>3</small></button><button type="button" class="gchip" data-slug="ntr" data-state=""
-              aria-pressed="false">NTR<small>3</small></button><button type="button" class="gchip" data-slug="school-life" data-state=""
-              aria-pressed="false">School life<small>3</small></button><button type="button" class="gchip" data-slug="cohabitation" data-state=""
+              aria-pressed="false">NTR<small>3</small></button><button type="button" class="gchip" data-slug="campus-life" data-state=""
+              aria-pressed="false">Campus Life<small>2</small></button><button type="button" class="gchip" data-slug="cohabitation" data-state=""
               aria-pressed="false">Cohabitation<small>2</small></button><button type="button" class="gchip" data-slug="enemies-to-lovers" data-state=""
-              aria-pressed="false">Enemies to Lovers<small>2</small></button><button type="button" class="gchip" data-slug="family" data-state=""
-              aria-pressed="false">Family<small>2</small></button><button type="button" class="gchip" data-slug="gender-bender" data-state=""
-              aria-pressed="false">Gender Bender<small>2</small></button><button type="button" class="gchip" data-slug="innocent-fl" data-state=""
-              aria-pressed="false">Innocent FL<small>2</small></button><button type="button" class="gchip" data-slug="married-woman" data-state=""
-              aria-pressed="false">Married woman<small>2</small></button><button type="button" class="gchip" data-slug="modern" data-state=""
+              aria-pressed="false">Enemies to Lovers<small>2</small></button><button type="button" class="gchip" data-slug="explicit" data-state=""
+              aria-pressed="false">Explicit<small>2</small></button><button type="button" class="gchip" data-slug="family" data-state=""
+              aria-pressed="false">Family<small>2</small></button><button type="button" class="gchip" data-slug="forward-ml" data-state=""
+              aria-pressed="false">Forward ML<small>2</small></button><button type="button" class="gchip" data-slug="gender-bender" data-state=""
+              aria-pressed="false">Gender Bender<small>2</small></button><button type="button" class="gchip" data-slug="married-woman" data-state=""
+              aria-pressed="false">Married woman<small>2</small></button><button type="button" class="gchip" data-slug="model-student-fl" data-state=""
+              aria-pressed="false">Model Student FL<small>2</small></button><button type="button" class="gchip" data-slug="modern" data-state=""
               aria-pressed="false">Modern<small>2</small></button><button type="button" class="gchip" data-slug="mother" data-state=""
               aria-pressed="false">Mother<small>2</small></button><button type="button" class="gchip" data-slug="office-romance" data-state=""
               aria-pressed="false">Office Romance<small>2</small></button><button type="button" class="gchip" data-slug="older-women" data-state=""
-              aria-pressed="false">Older women<small>2</small></button><button type="button" class="gchip" data-slug="short-story" data-state=""
+              aria-pressed="false">Older women<small>2</small></button><button type="button" class="gchip" data-slug="secret-relationship" data-state=""
+              aria-pressed="false">Secret Relationship<small>2</small></button><button type="button" class="gchip" data-slug="short-story" data-state=""
               aria-pressed="false">Short Story<small>2</small></button><button type="button" class="gchip" data-slug="shoujo" data-state=""
               aria-pressed="false">Shoujo<small>2</small></button><button type="button" class="gchip" data-slug="thriller" data-state=""
-              aria-pressed="false">Thriller<small>2</small></button><button type="button" class="gchip" data-slug="18" data-state=""
+              aria-pressed="false">Thriller<small>2</small></button><button type="button" class="gchip" data-slug="unrequited-love" data-state=""
+              aria-pressed="false">Unrequited Love<small>2</small></button><button type="button" class="gchip" data-slug="succubus" data-state=""
+              aria-pressed="false">succubus<small>2</small></button><button type="button" class="gchip" data-slug="18" data-state=""
               aria-pressed="false">18+<small>1</small></button><button type="button" class="gchip" data-slug="action" data-state=""
               aria-pressed="false">Action<small>1</small></button><button type="button" class="gchip" data-slug="adultwebtoon" data-state=""
-              aria-pressed="false">AdultWebtoon<small>1</small></button><button type="button" class="gchip" data-slug="afterlife" data-state=""
+              aria-pressed="false">AdultWebtoon<small>1</small></button><button type="button" class="gchip" data-slug="affectionate-ml" data-state=""
+              aria-pressed="false">Affectionate ML<small>1</small></button><button type="button" class="gchip" data-slug="afterlife" data-state=""
               aria-pressed="false">Afterlife<small>1</small></button><button type="button" class="gchip" data-slug="ajumma" data-state=""
-              aria-pressed="false">Ajumma<small>1</small></button><button type="button" class="gchip" data-slug="alpha-gong" data-state=""
+              aria-pressed="false">Ajumma<small>1</small></button><button type="button" class="gchip" data-slug="aloof-fl" data-state=""
+              aria-pressed="false">Aloof FL<small>1</small></button><button type="button" class="gchip" data-slug="alpha-gong" data-state=""
               aria-pressed="false">Alpha Gong<small>1</small></button><button type="button" class="gchip" data-slug="angel" data-state=""
               aria-pressed="false">Angel<small>1</small></button><button type="button" class="gchip" data-slug="another-world" data-state=""
               aria-pressed="false">Another World<small>1</small></button><button type="button" class="gchip" data-slug="arranged-marriage" data-state=""
-              aria-pressed="false">Arranged marriage<small>1</small></button><button type="button" class="gchip" data-slug="based-on-a-novel" data-state=""
+              aria-pressed="false">Arranged marriage<small>1</small></button><button type="button" class="gchip" data-slug="bad-boy" data-state=""
+              aria-pressed="false">Bad Boy<small>1</small></button><button type="button" class="gchip" data-slug="based-on-a-novel" data-state=""
               aria-pressed="false">Based on a Novel<small>1</small></button><button type="button" class="gchip" data-slug="betrayal" data-state=""
               aria-pressed="false">Betrayal<small>1</small></button><button type="button" class="gchip" data-slug="campus" data-state=""
-              aria-pressed="false">Campus<small>1</small></button><button type="button" class="gchip" data-slug="campus-life" data-state=""
-              aria-pressed="false">Campus Life<small>1</small></button><button type="button" class="gchip" data-slug="capable-fl" data-state=""
-              aria-pressed="false">Capable FL<small>1</small></button><button type="button" class="gchip" data-slug="capable-ml" data-state=""
-              aria-pressed="false">Capable ML<small>1</small></button><button type="button" class="gchip" data-slug="caretaking" data-state=""
+              aria-pressed="false">Campus<small>1</small></button><button type="button" class="gchip" data-slug="caretaking" data-state=""
               aria-pressed="false">Caretaking<small>1</small></button><button type="button" class="gchip" data-slug="cheating" data-state=""
-              aria-pressed="false">Cheating<small>1</small></button><button type="button" class="gchip" data-slug="cold-ml" data-state=""
+              aria-pressed="false">Cheating<small>1</small></button><button type="button" class="gchip" data-slug="coercion" data-state=""
+              aria-pressed="false">Coercion<small>1</small></button><button type="button" class="gchip" data-slug="cold-ml" data-state=""
               aria-pressed="false">Cold ML<small>1</small></button><button type="button" class="gchip" data-slug="competent-leads" data-state=""
               aria-pressed="false">Competent Leads<small>1</small></button><button type="button" class="gchip" data-slug="competent-male-lead" data-state=""
               aria-pressed="false">Competent Male Lead<small>1</small></button><button type="button" class="gchip" data-slug="completed" data-state=""
               aria-pressed="false">Completed<small>1</small></button><button type="button" class="gchip" data-slug="contract-relationship" data-state=""
               aria-pressed="false">Contract relationship<small>1</small></button><button type="button" class="gchip" data-slug="crossdressing" data-state=""
-              aria-pressed="false">Crossdressing<small>1</small></button><button type="button" class="gchip" data-slug="devoted-male-lead" data-state=""
-              aria-pressed="false">Devoted Male Lead<small>1</small></button><button type="button" class="gchip" data-slug="dirty-talk" data-state=""
-              aria-pressed="false">Dirty talk<small>1</small></button><button type="button" class="gchip" data-slug="dirtytalk" data-state=""
+              aria-pressed="false">Crossdressing<small>1</small></button><button type="button" class="gchip" data-slug="demon" data-state=""
+              aria-pressed="false">Demon<small>1</small></button><button type="button" class="gchip" data-slug="devoted-ml" data-state=""
+              aria-pressed="false">Devoted ML<small>1</small></button><button type="button" class="gchip" data-slug="devoted-male-lead" data-state=""
+              aria-pressed="false">Devoted Male Lead<small>1</small></button><button type="button" class="gchip" data-slug="dirtytalk" data-state=""
               aria-pressed="false">DirtyTalk<small>1</small></button><button type="button" class="gchip" data-slug="eastern-fantasy" data-state=""
               aria-pressed="false">Eastern Fantasy<small>1</small></button><button type="button" class="gchip" data-slug="easygoing-female-lead" data-state=""
               aria-pressed="false">Easygoing Female Lead<small>1</small></button><button type="button" class="gchip" data-slug="ecchi" data-state=""
               aria-pressed="false">Ecchi<small>1</small></button><button type="button" class="gchip" data-slug="erotica" data-state=""
-              aria-pressed="false">Erotica<small>1</small></button><button type="button" class="gchip" data-slug="explicit" data-state=""
-              aria-pressed="false">Explicit<small>1</small></button><button type="button" class="gchip" data-slug="fantasy-romance" data-state=""
+              aria-pressed="false">Erotica<small>1</small></button><button type="button" class="gchip" data-slug="fantasy-romance" data-state=""
               aria-pressed="false">Fantasyو Romance<small>1</small></button><button type="button" class="gchip" data-slug="first-love" data-state=""
               aria-pressed="false">First Love<small>1</small></button><button type="button" class="gchip" data-slug="first-time" data-state=""
               aria-pressed="false">First time<small>1</small></button><button type="button" class="gchip" data-slug="fluffy" data-state=""
               aria-pressed="false">Fluffy<small>1</small></button><button type="button" class="gchip" data-slug="forced-proximity" data-state=""
               aria-pressed="false">Forced Proximity<small>1</small></button><button type="button" class="gchip" data-slug="forward-fl" data-state=""
-              aria-pressed="false">Forward FL<small>1</small></button><button type="button" class="gchip" data-slug="forward-ml" data-state=""
-              aria-pressed="false">Forward ML<small>1</small></button><button type="button" class="gchip" data-slug="golden-retriever-ml" data-state=""
+              aria-pressed="false">Forward FL<small>1</small></button><button type="button" class="gchip" data-slug="friends" data-state=""
+              aria-pressed="false">Friends<small>1</small></button><button type="button" class="gchip" data-slug="friends-to-lovers" data-state=""
+              aria-pressed="false">Friends to lovers<small>1</small></button><button type="button" class="gchip" data-slug="golden-retriever-ml" data-state=""
               aria-pressed="false">Golden retriever ML<small>1</small></button><button type="button" class="gchip" data-slug="hentai" data-state=""
-              aria-pressed="false">Hentai<small>1</small></button><button type="button" class="gchip" data-slug="horror" data-state=""
-              aria-pressed="false">Horror<small>1</small></button><button type="button" class="gchip" data-slug="infidelity" data-state=""
+              aria-pressed="false">Hentai<small>1</small></button><button type="button" class="gchip" data-slug="high-stamina-ml" data-state=""
+              aria-pressed="false">High Stamina ML<small>1</small></button><button type="button" class="gchip" data-slug="horror" data-state=""
+              aria-pressed="false">Horror<small>1</small></button><button type="button" class="gchip" data-slug="humiliation" data-state=""
+              aria-pressed="false">Humiliation<small>1</small></button><button type="button" class="gchip" data-slug="indifferent-ml" data-state=""
+              aria-pressed="false">Indifferent ML<small>1</small></button><button type="button" class="gchip" data-slug="infidelity" data-state=""
               aria-pressed="false">Infidelity<small>1</small></button><button type="button" class="gchip" data-slug="innocent-female-lead" data-state=""
               aria-pressed="false">Innocent Female Lead<small>1</small></button><button type="button" class="gchip" data-slug="insatiable-ml" data-state=""
               aria-pressed="false">Insatiable ML<small>1</small></button><button type="button" class="gchip" data-slug="jealous" data-state=""
@@ -566,37 +596,44 @@
               aria-pressed="false">Note book<small>1</small></button><button type="button" class="gchip" data-slug="obsessive" data-state=""
               aria-pressed="false">Obsessive<small>1</small></button><button type="button" class="gchip" data-slug="obsessive-male-lead" data-state=""
               aria-pressed="false">Obsessive Male Lead<small>1</small></button><button type="button" class="gchip" data-slug="office-lady" data-state=""
-              aria-pressed="false">Office Lady<small>1</small></button><button type="button" class="gchip" data-slug="older-su" data-state=""
+              aria-pressed="false">Office Lady<small>1</small></button><button type="button" class="gchip" data-slug="older-bottom" data-state=""
+              aria-pressed="false">Older Bottom<small>1</small></button><button type="button" class="gchip" data-slug="older-su" data-state=""
               aria-pressed="false">Older Su<small>1</small></button><button type="button" class="gchip" data-slug="older-woman" data-state=""
               aria-pressed="false">Older Woman<small>1</small></button><button type="button" class="gchip" data-slug="omegaverse" data-state=""
               aria-pressed="false">Omegaverse<small>1</small></button><button type="button" class="gchip" data-slug="possessive" data-state=""
               aria-pressed="false">Possessive<small>1</small></button><button type="button" class="gchip" data-slug="possessiveness" data-state=""
               aria-pressed="false">Possessiveness<small>1</small></button><button type="button" class="gchip" data-slug="pregnancy" data-state=""
               aria-pressed="false">Pregnancy<small>1</small></button><button type="button" class="gchip" data-slug="provocative" data-state=""
-              aria-pressed="false">Provocative<small>1</small></button><button type="button" class="gchip" data-slug="reincarnation" data-state=""
+              aria-pressed="false">Provocative<small>1</small></button><button type="button" class="gchip" data-slug="puppy-like-ml" data-state=""
+              aria-pressed="false">Puppy-like ML<small>1</small></button><button type="button" class="gchip" data-slug="reincarnation" data-state=""
               aria-pressed="false">Reincarnation<small>1</small></button><button type="button" class="gchip" data-slug="relationship" data-state=""
               aria-pressed="false">Relationship<small>1</small></button><button type="button" class="gchip" data-slug="reverse" data-state=""
-              aria-pressed="false">Reverse<small>1</small></button><button type="button" class="gchip" data-slug="romantic-comedy" data-state=""
+              aria-pressed="false">Reverse<small>1</small></button><button type="button" class="gchip" data-slug="rom-com" data-state=""
+              aria-pressed="false">Rom-com<small>1</small></button><button type="button" class="gchip" data-slug="romane" data-state=""
+              aria-pressed="false">Romane<small>1</small></button><button type="button" class="gchip" data-slug="romantic-comedy" data-state=""
               aria-pressed="false">Romantic Comedy<small>1</small></button><button type="button" class="gchip" data-slug="royalty" data-state=""
-              aria-pressed="false">Royalty<small>1</small></button><button type="button" class="gchip" data-slug="secret-relationship" data-state=""
-              aria-pressed="false">Secret Relationship<small>1</small></button><button type="button" class="gchip" data-slug="seduction" data-state=""
+              aria-pressed="false">Royalty<small>1</small></button><button type="button" class="gchip" data-slug="scheming-ml" data-state=""
+              aria-pressed="false">Scheming ML<small>1</small></button><button type="button" class="gchip" data-slug="seduction" data-state=""
               aria-pressed="false">Seduction<small>1</small></button><button type="button" class="gchip" data-slug="seductive-male-lead" data-state=""
               aria-pressed="false">Seductive Male Lead<small>1</small></button><button type="button" class="gchip" data-slug="self-defense" data-state=""
               aria-pressed="false">Self Defense<small>1</small></button><button type="button" class="gchip" data-slug="setting" data-state=""
               aria-pressed="false">Setting<small>1</small></button><button type="button" class="gchip" data-slug="sexual-tension" data-state=""
-              aria-pressed="false">Sexual Tension<small>1</small></button><button type="button" class="gchip" data-slug="sisters" data-state=""
+              aria-pressed="false">Sexual Tension<small>1</small></button><button type="button" class="gchip" data-slug="shapeshifter" data-state=""
+              aria-pressed="false">Shapeshifter<small>1</small></button><button type="button" class="gchip" data-slug="shojo" data-state=""
+              aria-pressed="false">Shojo<small>1</small></button><button type="button" class="gchip" data-slug="sisters" data-state=""
               aria-pressed="false">Sisters<small>1</small></button><button type="button" class="gchip" data-slug="sports" data-state=""
-              aria-pressed="false">Sports<small>1</small></button><button type="button" class="gchip" data-slug="sunshine-female-lead" data-state=""
+              aria-pressed="false">Sports<small>1</small></button><button type="button" class="gchip" data-slug="student-teacher-relationship" data-state=""
+              aria-pressed="false">Student-Teacher Relationship<small>1</small></button><button type="button" class="gchip" data-slug="sunshine-female-lead" data-state=""
               aria-pressed="false">Sunshine Female Lead<small>1</small></button><button type="button" class="gchip" data-slug="sweet" data-state=""
               aria-pressed="false">Sweet<small>1</small></button><button type="button" class="gchip" data-slug="sweet-ml" data-state=""
               aria-pressed="false">Sweet ML<small>1</small></button><button type="button" class="gchip" data-slug="sweet-male-lead" data-state=""
               aria-pressed="false">Sweet Male Lead<small>1</small></button><button type="button" class="gchip" data-slug="system" data-state=""
               aria-pressed="false">System<small>1</small></button><button type="button" class="gchip" data-slug="teacher" data-state=""
               aria-pressed="false">Teacher<small>1</small></button><button type="button" class="gchip" data-slug="trapped-together" data-state=""
-              aria-pressed="false">Trapped Together<small>1</small></button><button type="button" class="gchip" data-slug="unrequited-love" data-state=""
-              aria-pressed="false">Unrequited Love<small>1</small></button><button type="button" class="gchip" data-slug="virgin-female-lead" data-state=""
+              aria-pressed="false">Trapped Together<small>1</small></button><button type="button" class="gchip" data-slug="virgin-female-lead" data-state=""
               aria-pressed="false">Virgin Female Lead<small>1</small></button><button type="button" class="gchip" data-slug="western" data-state=""
-              aria-pressed="false">Western<small>1</small></button><button type="button" class="gchip" data-slug="younger-gong" data-state=""
+              aria-pressed="false">Western<small>1</small></button><button type="button" class="gchip" data-slug="young-top" data-state=""
+              aria-pressed="false">Young Top<small>1</small></button><button type="button" class="gchip" data-slug="younger-gong" data-state=""
               aria-pressed="false">Younger Gong<small>1</small></button><button type="button" class="gchip" data-slug="younger-man" data-state=""
               aria-pressed="false">Younger Man<small>1</small></button><button type="button" class="gchip" data-slug="hate" data-state=""
               aria-pressed="false">hate<small>1</small></button><button type="button" class="gchip" data-slug="istorical" data-state=""
@@ -604,8 +641,7 @@
               aria-pressed="false">man of ruse<small>1</small></button><button type="button" class="gchip" data-slug="military" data-state=""
               aria-pressed="false">military<small>1</small></button><button type="button" class="gchip" data-slug="picky-girl" data-state=""
               aria-pressed="false">picky girl<small>1</small></button><button type="button" class="gchip" data-slug="stimulating" data-state=""
-              aria-pressed="false">stimulating<small>1</small></button><button type="button" class="gchip" data-slug="succubus" data-state=""
-              aria-pressed="false">succubus<small>1</small></button>
+              aria-pressed="false">stimulating<small>1</small></button>
         </div>
         <div id="ghidden">
           
@@ -636,12 +672,13 @@
     </form>
 
     <div class="result-line">
-      <span class="count">Showing 24 of 95 · page 1 of 4</span>
+      <button type="button" id="density" aria-pressed="false" hidden><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg> Compact</button>
+      <span class="count">Showing 24 of 142 · page 1 of 6</span>
       
       
     </div>
 
-    <div class="grid">
+    <div class="grid" id="catalog">
   <div class="card">
     <a class="card-cover" href="/series/there-are-neighbors-behind-the-hole">
       <img src="/img/series/there-are-neighbors-behind-the-hole/cover-1793816259284.webp" alt="There Are Neighbors Behind the Hole" loading="lazy" width="300" height="450">
@@ -653,7 +690,7 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="9,772 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>9,772</span>
+        <span class="cov-views" title="23,050 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>23.1K</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
@@ -661,165 +698,14 @@
       <a href="/series/there-are-neighbors-behind-the-hole"><h3>There Are Neighbors Behind the Hole</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/there-are-neighbors-behind-the-hole/9">
+        <a class="mini-ch" href="/series/there-are-neighbors-behind-the-hole/9.5">
+            <b>Ch. 9.5</b>
+            
+            <span class="when">17d</span>
+          </a><a class="mini-ch" href="/series/there-are-neighbors-behind-the-hole/9">
             <b>Ch. 9</b>
-            <span class="lock">◉ 75</span>
-            <span class="when">2d</span>
-          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/there-are-neighbors-behind-the-hole/8">
-            <b>Ch. 8</b>
             
-            <span class="when">12d</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/an-idol-managers-diary">
-      <img src="/img/series/an-idol-managers-diary/cover-1793596577879.webp" alt="An Idol Manager&#39;s Diary" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="883 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>883</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/an-idol-managers-diary"><h3>An Idol Manager&#39;s Diary</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/an-idol-managers-diary/8">
-            <b>Ch. 8</b>
-            
-            <span class="when">4 Nov 2026</span>
-          </a><a class="mini-ch" href="/series/an-idol-managers-diary/7">
-            <b>Ch. 7</b>
-            
-            <span class="when">2 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/my-snake-like-bias-is-obsessed-with-me">
-      <img src="/img/series/my-snake-like-bias-is-obsessed-with-me/cover-1793638109033.jpg" alt="My Snake-like Bias Is Obsessed With Me" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="5,211 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>5,211</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/my-snake-like-bias-is-obsessed-with-me"><h3>My Snake-like Bias Is Obsessed With Me</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/my-snake-like-bias-is-obsessed-with-me/8">
-            <b>Ch. 8</b>
-            
-            <span class="when">6d</span>
-          </a><a class="mini-ch" href="/series/my-snake-like-bias-is-obsessed-with-me/7">
-            <b>Ch. 7</b>
-            
-            <span class="when">13d</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/do-not-touch-the-chaste-priest">
-      <img src="/img/series/do-not-touch-the-chaste-priest/cover-1793719407793.webp" alt="Do Not Touch the Chaste Priest" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="3,737 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>3,737</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/do-not-touch-the-chaste-priest"><h3>Do Not Touch the Chaste Priest</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/do-not-touch-the-chaste-priest/12">
-            <b>Ch. 12</b>
-            <span class="lock">◉ 75</span>
-            <span class="when">5d</span>
-          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/do-not-touch-the-chaste-priest/10">
-            <b>Ch. 10</b>
-            
-            <span class="when">12d</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/wireless-onahole">
-      <img src="/img/series/wireless-onahole/cover-1793818055521.jpg" alt="Wireless Onahole" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="5,638 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>5,638</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/wireless-onahole"><h3>Wireless Onahole</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/wireless-onahole/133">
-            <b>Ch. 133</b>
-            <span class="lock">◉ 50</span>
-            <span class="when">2d</span>
-          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/wireless-onahole/132">
-            <b>Ch. 132</b>
-            
-            <span class="when">8d</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/the-knight-and-the-witch">
-      <img src="/img/series/the-knight-and-the-witch/cover-1793830648827.jpg" alt="The Knight and the Witch" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="757 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>757</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/the-knight-and-the-witch"><h3>The Knight and the Witch</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/the-knight-and-the-witch/45">
-            <b>Ch. 45</b>
-            
-            <span class="when">4 Nov 2026</span>
+            <span class="when">27d</span>
           </a>
       </div>
     </div>
@@ -835,7 +721,7 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="3,964 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>3,964</span>
+        <span class="cov-views" title="5,436 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>5,436</span>
         <span class="cov-status st-completed">completed</span>
       </span>
     </a>
@@ -866,7 +752,7 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="7,517 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>7,517</span>
+        <span class="cov-views" title="17,117 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>17.1K</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
@@ -874,14 +760,200 @@
       <a href="/series/surviving-as-the-serial-killers-wife"><h3>Surviving as the Serial Killer&#39;s Wife</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/surviving-as-the-serial-killers-wife/22.5">
-            <b>Ch. 22.5</b>
+        <a class="mini-ch" href="/series/surviving-as-the-serial-killers-wife/25">
+            <b>Ch. 25</b>
+            <span class="lock">◉ 75</span>
+            <span class="when">1d</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/surviving-as-the-serial-killers-wife/24">
+            <b>Ch. 24</b>
+            
+            <span class="when">8d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/past-life-of-the-arrogant-northern-duke">
+      <img src="/img/series/past-life-of-the-arrogant-northern-duke/cover-1796826880237.png" alt="Past Life of the Arrogant Northern Duke" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="1,948 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>1,948</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/past-life-of-the-arrogant-northern-duke"><h3>Past Life of the Arrogant Northern Duke</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/past-life-of-the-arrogant-northern-duke/5">
+            <b>Ch. 5</b>
+            
+            <span class="when">22d</span>
+          </a><a class="mini-ch" href="/series/past-life-of-the-arrogant-northern-duke/4">
+            <b>Ch. 4</b>
+            
+            <span class="when">22d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/an-idol-managers-diary">
+      <img src="/img/series/an-idol-managers-diary/cover-1793596577879.webp" alt="An Idol Manager&#39;s Diary" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="1,493 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>1,493</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/an-idol-managers-diary"><h3>An Idol Manager&#39;s Diary</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/an-idol-managers-diary/8">
+            <b>Ch. 8</b>
+            
+            <span class="when">4 Nov 2026</span>
+          </a><a class="mini-ch" href="/series/an-idol-managers-diary/7">
+            <b>Ch. 7</b>
+            
+            <span class="when">2 Nov 2026</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/my-snake-like-bias-is-obsessed-with-me">
+      <img src="/img/series/my-snake-like-bias-is-obsessed-with-me/cover-1793638109033.jpg" alt="My Snake-like Bias Is Obsessed With Me" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="11,628 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>11.6K</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/my-snake-like-bias-is-obsessed-with-me"><h3>My Snake-like Bias Is Obsessed With Me</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/my-snake-like-bias-is-obsessed-with-me/12">
+            <b>Ch. 12</b>
+            <span class="lock">◉ 75</span>
+            <span class="when">4d</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/my-snake-like-bias-is-obsessed-with-me/11">
+            <b>Ch. 11</b>
+            
+            <span class="when">11d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/do-not-touch-the-chaste-priest">
+      <img src="/img/series/do-not-touch-the-chaste-priest/cover-1793719407793.webp" alt="Do Not Touch the Chaste Priest" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="7,267 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>7,267</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/do-not-touch-the-chaste-priest"><h3>Do Not Touch the Chaste Priest</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/do-not-touch-the-chaste-priest/16">
+            <b>Ch. 16</b>
+            <span class="lock">◉ 75</span>
+            <span class="when">3d</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/do-not-touch-the-chaste-priest/15">
+            <b>Ch. 15</b>
             
             <span class="when">3d</span>
-          </a><a class="mini-ch" href="/series/surviving-as-the-serial-killers-wife/22">
-            <b>Ch. 22</b>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/wireless-onahole">
+      <img src="/img/series/wireless-onahole/cover-1793818055521.jpg" alt="Wireless Onahole" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="9,643 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>9,643</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/wireless-onahole"><h3>Wireless Onahole</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/wireless-onahole/135">
+            <b>Ch. 135</b>
             
-            <span class="when">10d</span>
+            <span class="when">18d</span>
+          </a><a class="mini-ch" href="/series/wireless-onahole/134">
+            <b>Ch. 134</b>
+            
+            <span class="when">21d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/the-knight-and-the-witch">
+      <img src="/img/series/the-knight-and-the-witch/cover-1793830648827.jpg" alt="The Knight and the Witch" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="8,331 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>8,331</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/the-knight-and-the-witch"><h3>The Knight and the Witch</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/the-knight-and-the-witch/54">
+            <b>Ch. 54</b>
+            
+            <span class="when">1d</span>
+          </a><a class="mini-ch" href="/series/the-knight-and-the-witch/53">
+            <b>Ch. 53</b>
+            
+            <span class="when">8d</span>
           </a>
       </div>
     </div>
@@ -897,7 +969,7 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="5,412 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>5,412</span>
+        <span class="cov-views" title="10,847 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>10.8K</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
@@ -905,14 +977,45 @@
       <a href="/series/cherry-trap"><h3>Cherry Trap</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/cherry-trap/16">
-            <b>Ch. 16</b>
-            <span class="lock">◉ 75</span>
-            <span class="when">1d</span>
-          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/cherry-trap/15">
-            <b>Ch. 15</b>
+        <a class="mini-ch" href="/series/cherry-trap/19">
+            <b>Ch. 19</b>
             
-            <span class="when">8d</span>
+            <span class="when">6d</span>
+          </a><a class="mini-ch" href="/series/cherry-trap/18">
+            <b>Ch. 18</b>
+            
+            <span class="when">12d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/humiliation-sunbae">
+      <img src="/img/series/humiliation-sunbae/cover-1794074295174.webp" alt="Humiliation Sunbae" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="16,938 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>16.9K</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/humiliation-sunbae"><h3>Humiliation Sunbae</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/humiliation-sunbae/13">
+            <b>Ch. 13</b>
+            
+            <span class="when">5d</span>
+          </a><a class="mini-ch" href="/series/humiliation-sunbae/12">
+            <b>Ch. 12</b>
+            
+            <span class="when">12d</span>
           </a>
       </div>
     </div>
@@ -928,22 +1031,53 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="846 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>846</span>
-        <span class="cov-status st-ongoing">ongoing</span>
+        <span class="cov-views" title="2,958 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>2,958</span>
+        <span class="cov-status st-hiatus">hiatus</span>
       </span>
     </a>
     <div class="card-body">
       <a href="/series/seal-princes-rebellion-diary"><h3>Seal Prince&#39;s Rebellion Diary</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/seal-princes-rebellion-diary/10">
-            <b>Ch. 10</b>
+        <a class="mini-ch" href="/series/seal-princes-rebellion-diary/12.5">
+            <b>Ch. 12.5</b>
             
-            <span class="when">6d</span>
-          </a><a class="mini-ch" href="/series/seal-princes-rebellion-diary/9">
-            <b>Ch. 9</b>
+            <span class="when">11d</span>
+          </a><a class="mini-ch" href="/series/seal-princes-rebellion-diary/12">
+            <b>Ch. 12</b>
+            
+            <span class="when">18d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/girl-friend-partner">
+      <img src="/img/series/girl-friend-partner/cover-1794320422674.png" alt="(Girl)friend + Partner = ?" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="2,701 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>2,701</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/girl-friend-partner"><h3>(Girl)friend + Partner = ?</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/girl-friend-partner/13">
+            <b>Ch. 13</b>
             <span class="lock">◉ 75</span>
-            <span class="when">13d</span>
+            <span class="when">10 Nov 2026</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/girl-friend-partner/12">
+            <b>Ch. 12</b>
+            
+            <span class="when">10 Nov 2026</span>
           </a>
       </div>
     </div>
@@ -959,7 +1093,7 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="390 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>390</span>
+        <span class="cov-views" title="626 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>626</span>
         <span class="cov-status st-completed">completed</span>
       </span>
     </a>
@@ -970,11 +1104,11 @@
         <a class="mini-ch" href="/series/are-angels-really-like-this/4">
             <b>Ch. 4</b>
             <span class="lock">◉ 75</span>
-            <span class="when">23d</span>
+            <span class="when">13 Nov 2026</span>
           </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/are-angels-really-like-this/3">
             <b>Ch. 3</b>
             
-            <span class="when">23d</span>
+            <span class="when">13 Nov 2026</span>
           </a>
       </div>
     </div>
@@ -990,7 +1124,7 @@
       </span>
       <span class="cov-bottom">
         <span class="cov-score">★ 5.0</span>
-        <span class="cov-views" title="926 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>926</span>
+        <span class="cov-views" title="3,195 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>3,195</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
@@ -1000,19 +1134,19 @@
       <div class="card-chapters">
         <a class="mini-ch" href="/series/please-attack-me/7">
             <b>Ch. 7</b>
-            <span class="lock">◉ 75</span>
-            <span class="when">12d</span>
-          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/please-attack-me/6">
+            
+            <span class="when">24 Nov 2026</span>
+          </a><a class="mini-ch" href="/series/please-attack-me/6">
             <b>Ch. 6</b>
             
-            <span class="when">19d</span>
+            <span class="when">17 Nov 2026</span>
           </a>
       </div>
     </div>
   </div>
   <div class="card">
-    <a class="card-cover" href="/series/the-ancient-relic-ate-his-xx">
-      <img src="/img/series/the-ancient-relic-ate-his-xx/cover-1793370624409.png" alt="The Ancient Relic Ate His XX" loading="lazy" width="300" height="450">
+    <a class="card-cover" href="/series/when-did-you-grow-up-like-this">
+      <img src="/img/series/when-did-you-grow-up-like-this/cover-1795182418379.png" alt="When Did You Grow Up Like This?" loading="lazy" width="300" height="450">
       <span class="cov-fade"></span>
       <span class="cov-top">
         <span class="cov-kind kd-manhwa">manhwa</span>
@@ -1020,142 +1154,30 @@
         
       </span>
       <span class="cov-bottom">
-        
-        <span class="cov-views" title="1,481 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>1,481</span>
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="794 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>794</span>
         <span class="cov-status st-completed">completed</span>
       </span>
     </a>
     <div class="card-body">
-      <a href="/series/the-ancient-relic-ate-his-xx"><h3>The Ancient Relic Ate His XX</h3></a>
+      <a href="/series/when-did-you-grow-up-like-this"><h3>When Did You Grow Up Like This?</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/the-ancient-relic-ate-his-xx/7">
+        <a class="mini-ch" href="/series/when-did-you-grow-up-like-this/7">
             <b>Ch. 7</b>
             
-            <span class="when">30 Oct 2026</span>
-          </a><a class="mini-ch" href="/series/the-ancient-relic-ate-his-xx/6">
+            <span class="when">20 Nov 2026</span>
+          </a><a class="mini-ch" href="/series/when-did-you-grow-up-like-this/6">
             <b>Ch. 6</b>
             
-            <span class="when">30 Oct 2026</span>
+            <span class="when">20 Nov 2026</span>
           </a>
       </div>
     </div>
   </div>
   <div class="card">
-    <a class="card-cover" href="/series/dirt-cheap">
-      <img src="/img/series/dirt-cheap/cover-1793458440941.png" alt="Dirt Cheap" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="2,858 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>2,858</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/dirt-cheap"><h3>Dirt Cheap</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/dirt-cheap/8">
-            <b>Ch. 8</b>
-            
-            <span class="when">28d</span>
-          </a><a class="mini-ch" href="/series/dirt-cheap/7">
-            <b>Ch. 7</b>
-            
-            <span class="when">28d</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/that-piece-of-trash-was-me">
-      <img src="/img/series/that-piece-of-trash-was-me/cover-1793538848243.png" alt="That Piece Of Trash Was Me" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="296 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>296</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/that-piece-of-trash-was-me"><h3>That Piece Of Trash Was Me</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/that-piece-of-trash-was-me/47">
-            <b>Ch. 47</b>
-            
-            <span class="when">1 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/a-bad-example-of-a-perfect-curse">
-      <img src="/img/series/a-bad-example-of-a-perfect-curse/cover-1793541755495.png" alt="A bad example of a perfect course" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="342 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>342</span>
-        <span class="cov-status st-dropped">dropped</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/a-bad-example-of-a-perfect-curse"><h3>A bad example of a perfect course</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/a-bad-example-of-a-perfect-curse/46">
-            <b>Ch. 46</b>
-            
-            <span class="when">1 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/your-closet-monster">
-      <img src="/img/series/your-closet-monster/cover-1793544504788.png" alt="Your Closet Monster" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="451 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>451</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/your-closet-monster"><h3>Your Closet Monster</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/your-closet-monster/23">
-            <b>Ch. 23</b>
-            
-            <span class="when">1 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/first-class-to-the-abyss">
-      <img src="/img/series/first-class-to-the-abyss/cover-1793562269293.jpg" alt="First Class to the Abyss" loading="lazy" width="300" height="450">
+    <a class="card-cover" href="/series/my-dear-captor">
+      <img src="/img/series/my-dear-captor/cover-1795441726445.webp" alt="My Dear Captor" loading="lazy" width="300" height="450">
       <span class="cov-fade"></span>
       <span class="cov-top">
         <span class="cov-kind kd-manhwa">manhwa</span>
@@ -1163,30 +1185,123 @@
         
       </span>
       <span class="cov-bottom">
-        
-        <span class="cov-views" title="1,104 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>1,104</span>
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="954 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>954</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
     <div class="card-body">
-      <a href="/series/first-class-to-the-abyss"><h3>First Class to the Abyss</h3></a>
+      <a href="/series/my-dear-captor"><h3>My Dear Captor</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/first-class-to-the-abyss/9">
+        <a class="mini-ch" href="/series/my-dear-captor/7">
+            <b>Ch. 7</b>
+            
+            <span class="when">23 Nov 2026</span>
+          </a><a class="mini-ch" href="/series/my-dear-captor/6">
+            <b>Ch. 6</b>
+            
+            <span class="when">23 Nov 2026</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/heart-pounding-oppa">
+      <img src="/img/series/heart-pounding-oppa/cover-1796053644337.png" alt="Heart-Pounding Oppa" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="3,343 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>3,343</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/heart-pounding-oppa"><h3>Heart-Pounding Oppa</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/heart-pounding-oppa/8">
+            <b>Ch. 8</b>
+            
+            <span class="when">30 Nov 2026</span>
+          </a><a class="mini-ch" href="/series/heart-pounding-oppa/7">
+            <b>Ch. 7</b>
+            
+            <span class="when">30 Nov 2026</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/fistang-waves-romance">
+      <img src="/img/series/fistang-waves-romance/cover-1797085196425.webp" alt="Fistang Waves Romance" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="3,892 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>3,892</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/fistang-waves-romance"><h3>Fistang Waves Romance</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/fistang-waves-romance/4">
+            <b>Ch. 4</b>
+            <span class="lock">◉ 75</span>
+            <span class="when">6d</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/fistang-waves-romance/3">
+            <b>Ch. 3</b>
+            
+            <span class="when">20d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/surrounded-by-the-movers">
+      <img src="/img/series/surrounded-by-the-movers/cover-1797451352142.webp" alt="Surrounded by the Movers" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="5,915 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>5,915</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/surrounded-by-the-movers"><h3>Surrounded by the Movers</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/surrounded-by-the-movers/9">
             <b>Ch. 9</b>
             
-            <span class="when">6 Nov 2026</span>
-          </a><a class="mini-ch" href="/series/first-class-to-the-abyss/8">
+            <span class="when">15d</span>
+          </a><a class="mini-ch" href="/series/surrounded-by-the-movers/8">
             <b>Ch. 8</b>
             
-            <span class="when">1 Nov 2026</span>
+            <span class="when">15d</span>
           </a>
       </div>
     </div>
   </div>
   <div class="card">
-    <a class="card-cover" href="/series/im-a-vampire">
-      <img src="/img/series/im-a-vampire/cover-1793572729158.webp" alt="I’m a Vampire" loading="lazy" width="300" height="450">
+    <a class="card-cover" href="/series/a-wolf-has-appeared">
+      <img src="/img/series/a-wolf-has-appeared/cover-1797460042220.webp" alt="A Wolf Has Appeared!" loading="lazy" width="300" height="450">
       <span class="cov-fade"></span>
       <span class="cov-top">
         <span class="cov-kind kd-manhwa">manhwa</span>
@@ -1194,92 +1309,30 @@
         
       </span>
       <span class="cov-bottom">
-        
-        <span class="cov-views" title="699 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>699</span>
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="2,072 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>2,072</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
     <div class="card-body">
-      <a href="/series/im-a-vampire"><h3>I’m a Vampire</h3></a>
+      <a href="/series/a-wolf-has-appeared"><h3>A Wolf Has Appeared!</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/im-a-vampire/50">
-            <b>Ch. 50</b>
-            
-            <span class="when">5 Nov 2026</span>
-          </a><a class="mini-ch" href="/series/im-a-vampire/49">
-            <b>Ch. 49</b>
-            
-            <span class="when">1 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/my-ideal-type-is-my-friends-mom">
-      <img src="/img/series/my-ideal-type-is-my-friends-mom/cover-1793578192187.jpg" alt="My Ideal Type Is My Friend&#39;s Mom" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="547 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>547</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/my-ideal-type-is-my-friends-mom"><h3>My Ideal Type Is My Friend&#39;s Mom</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/my-ideal-type-is-my-friends-mom/18">
-            <b>Ch. 18</b>
-            
-            <span class="when">6 Nov 2026</span>
-          </a><a class="mini-ch" href="/series/my-ideal-type-is-my-friends-mom/17">
-            <b>Ch. 17</b>
-            
-            <span class="when">2 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/perverted-pure-love">
-      <img src="/img/series/perverted-pure-love/cover-1793587387530.webp" alt="Perverted Pure Love" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="462 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>462</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/perverted-pure-love"><h3>Perverted Pure Love</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/perverted-pure-love/33">
-            <b>Ch. 33</b>
-            
+        <a class="mini-ch" href="/series/a-wolf-has-appeared/5">
+            <b>Ch. 5</b>
+            <span class="lock">◉ 75</span>
             <span class="when">1d</span>
-          </a><a class="mini-ch" href="/series/perverted-pure-love/32">
-            <b>Ch. 32</b>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/a-wolf-has-appeared/4">
+            <b>Ch. 4</b>
             
-            <span class="when">1d</span>
+            <span class="when">9d</span>
           </a>
       </div>
     </div>
   </div>
   <div class="card">
-    <a class="card-cover" href="/series/confessional-sex-affairs">
-      <img src="/img/series/confessional-sex-affairs/cover-1793592042860.jpg" alt="Confessional Sex" loading="lazy" width="300" height="450">
+    <a class="card-cover" href="/series/calculated-deep-sleep-service">
+      <img src="/img/series/calculated-deep-sleep-service/cover-1797776337982.webp" alt="Calculated Deep Sleep Service" loading="lazy" width="300" height="450">
       <span class="cov-fade"></span>
       <span class="cov-top">
         <span class="cov-kind kd-manhwa">manhwa</span>
@@ -1287,88 +1340,106 @@
         
       </span>
       <span class="cov-bottom">
-        
-        <span class="cov-views" title="473 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>473</span>
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="1,984 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>1,984</span>
         <span class="cov-status st-ongoing">ongoing</span>
       </span>
     </a>
     <div class="card-body">
-      <a href="/series/confessional-sex-affairs"><h3>Confessional Sex</h3></a>
+      <a href="/series/calculated-deep-sleep-service"><h3>Calculated Deep Sleep Service</h3></a>
       
       <div class="card-chapters">
-        <a class="mini-ch" href="/series/confessional-sex-affairs/7">
+        <a class="mini-ch" href="/series/calculated-deep-sleep-service/3">
+            <b>Ch. 3</b>
+            <span class="lock">◉ 75</span>
+            <span class="when">11d</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/calculated-deep-sleep-service/2">
+            <b>Ch. 2</b>
+            
+            <span class="when">12d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/sugar-shock">
+      <img src="/img/series/sugar-shock/cover-1798299559655.png" alt="Sugar Shock" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 5.0</span>
+        <span class="cov-views" title="2,987 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>2,987</span>
+        <span class="cov-status st-ongoing">ongoing</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/sugar-shock"><h3>Sugar Shock</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/sugar-shock/9">
+            <b>Ch. 9</b>
+            <span class="lock">◉ 75</span>
+            <span class="when">5d</span>
+          </a><span class="mini-sep" aria-hidden="true"></span><a class="mini-ch" href="/series/sugar-shock/7">
             <b>Ch. 7</b>
             
-            <span class="when">2 Nov 2026</span>
-          </a><a class="mini-ch" href="/series/confessional-sex-affairs/5">
+            <span class="when">5d</span>
+          </a>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <a class="card-cover" href="/series/my-one-night-stand-was-my-fianc">
+      <img src="/img/series/my-one-night-stand-was-my-fianc/cover-1796565659818.png" alt="My One-Night Stand Was My Fiancé" loading="lazy" width="300" height="450">
+      <span class="cov-fade"></span>
+      <span class="cov-top">
+        <span class="cov-kind kd-manhwa">manhwa</span>
+        <span class="r-chip r-adult">18+</span>
+        
+      </span>
+      <span class="cov-bottom">
+        <span class="cov-score">★ 4.5</span>
+        <span class="cov-views" title="1,259 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>1,259</span>
+        <span class="cov-status st-completed">completed</span>
+      </span>
+    </a>
+    <div class="card-body">
+      <a href="/series/my-one-night-stand-was-my-fianc"><h3>My One-Night Stand Was My Fiancé</h3></a>
+      
+      <div class="card-chapters">
+        <a class="mini-ch" href="/series/my-one-night-stand-was-my-fianc/5">
             <b>Ch. 5</b>
             
-            <span class="when">2 Nov 2026</span>
+            <span class="when">26d</span>
+          </a><a class="mini-ch" href="/series/my-one-night-stand-was-my-fianc/4">
+            <b>Ch. 4</b>
+            
+            <span class="when">26d</span>
           </a>
       </div>
     </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/the-professors-secret-account">
-      <img src="/img/series/the-professors-secret-account/cover-1793668429614.webp" alt="The Professor&#39;s Secret Account" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="605 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>605</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/the-professors-secret-account"><h3>The Professor&#39;s Secret Account</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/the-professors-secret-account/56">
-            <b>Ch. 56</b>
-            
-            <span class="when">3 Nov 2026</span>
-          </a><a class="mini-ch" href="/series/the-professors-secret-account/55">
-            <b>Ch. 55</b>
-            
-            <span class="when">3 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <a class="card-cover" href="/series/i-only-went-for-a-health-check-up">
-      <img src="/img/series/i-only-went-for-a-health-check-up/cover-1793673521423.jpg" alt="I Only Went for a Health Check-up" loading="lazy" width="300" height="450">
-      <span class="cov-fade"></span>
-      <span class="cov-top">
-        <span class="cov-kind kd-manhwa">manhwa</span>
-        <span class="r-chip r-adult">18+</span>
-        
-      </span>
-      <span class="cov-bottom">
-        
-        <span class="cov-views" title="968 views"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg>968</span>
-        <span class="cov-status st-ongoing">ongoing</span>
-      </span>
-    </a>
-    <div class="card-body">
-      <a href="/series/i-only-went-for-a-health-check-up"><h3>I Only Went for a Health Check-up</h3></a>
-      
-      <div class="card-chapters">
-        <a class="mini-ch" href="/series/i-only-went-for-a-health-check-up/19">
-            <b>Ch. 19</b>
-            
-            <span class="when">3 Nov 2026</span>
-          </a>
-      </div>
-    </div>
-  </div></div><div class="pager"><span class="here">1</span><a href="/browse?sort=rated&page=2">2</a><a href="/browse?sort=rated&page=3">3</a><a href="/browse?sort=rated&page=4">4</a></div>
+  </div></div><div class="pager"><span class="here">1</span><a href="/browse?sort=rated&page=2">2</a><a href="/browse?sort=rated&page=3">3</a><span class="gap">…</span><a href="/browse?sort=rated&page=6">6</a></div>
   </div></main>
-  <script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+  <script nonce="423fef758180915372f8d7bcc55a80ed">
   (() => {
+    const density = document.getElementById('density');
+    if (density) {
+      const compact = value => {
+        document.getElementById('catalog').classList.toggle('dense', value);
+        density.setAttribute('aria-pressed', String(value));
+      };
+      density.hidden = false;
+      try { compact(localStorage.getItem('doro.dense') === '1'); } catch {}
+      density.onclick = () => {
+        const value = density.getAttribute('aria-pressed') !== 'true';
+        compact(value);
+        try { localStorage.setItem('doro.dense', value ? '1' : '0'); } catch {}
+      };
+    }
     const form = document.getElementById('adv'), panel = document.getElementById('advPanel');
     const toggle = document.getElementById('advToggle'), hidden = document.getElementById('ghidden');
     toggle.addEventListener('click', () => {
@@ -1504,7 +1575,7 @@
     <div><h3>Community</h3><ul><li><a href="/community">Community</a></li><li><a href="/whats-new">What's new</a></li><li><a href="https://discord.gg/7mz2mkn4eT">Discord server</a></li><li><a href="/register">Create an account</a></li><li><a href="/login">Sign in</a></li></ul></div>
   </div>
   <div class="foot-base">
-    <span>© 2026 Doro Toons</span>
+    <span>© 2027 Doro Toons</span>
     <a href="/sitemap.xml">Sitemap</a>
     <span class="spacer"></span>
     <a class="made-by" href="/about" title="About Doro Toons">
@@ -1559,14 +1630,18 @@
     <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input name="q" id="srchIn" placeholder="Title, other name, author or artist" autocomplete="off" autocapitalize="off"
       spellcheck="false" enterkeyhint="search" aria-label="Search series" aria-controls="srchList">
+    <button type="button" id="srchClear" aria-label="Clear search" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button type="button" class="srch-x" id="srchClose"><span class="sr">Close search</span><span aria-hidden="true" data-esc>Esc</span></button>
   </form>
+  <div class="jump-bar"><button type="button" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16"/></svg> Series</button><button type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg> Quick jump</button><small>Type &gt; for shortcuts</small></div>
+  <div id="searchBrowse"><a href="/browse?sort=newest"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Latest</a><a href="/browse?sort=popular"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c3 4 6 5.5 6 9a6 6 0 0 1-12 0c0-2 1-3.5 2.5-5 0 1.5.5 2.5 1.5 3 .5-2.5 1-5 2-7z"/></svg> Popular</a><a href="/random"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg> Surprise me</a></div>
+  <template id="jumpLinks"><a class="srch-item jump-link" role="option" href="/library"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15q5-1.8 10 1 5-2.8 10-1V4q-5-1.5-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></svg><span><b>Your library</b><small>Shelves and reading progress</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/settings#look"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.6" r="1.2"/></svg><span><b>Profile Studio</b><small>Frames, banners and name effects</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/community#posts"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></svg><span><b>Discussions</b><small>Post or reply in a channel</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/schedule"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Release schedule</b><small>Upcoming chapters</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/downloads"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Downloads</b><small>Read offline</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/me/panels"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg><span><b>Saved panels</b><small>Your favourite moments</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/notifications"><svg class="ico" viewBox="0 0 24 24"><path d="M18 16H6l1.4-2.2V10a4.6 4.6 0 0 1 9.2 0v3.8z"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg><span><b>Notifications</b><small>Updates and replies</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></svg><span><b>Settings</b><small>Manage your account</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/support"><svg class="ico" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-3M3 12h4v6H5q-2 0-2-2zm18 0h-4v6h3"/></svg><span><b>Support</b><small>Report an issue or view tickets</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="srch-item jump-link" role="option" href="/help"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17h.01"/></svg><span><b>Help center</b><small>Search common questions</small></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></template>
   <div class="srch-label" id="srchLabel" aria-live="polite"></div>
   <div class="srch-list" id="srchList" role="listbox" aria-label="Results"></div>
   <div class="srch-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span>
     <a href="/browse?adv=1">Advanced search <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </dialog>
-<script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+<script nonce="423fef758180915372f8d7bcc55a80ed">
 (() => {
   const dlg = document.getElementById('srch');
   if (!dlg || !dlg.showModal) return;          // very old browser: the plain form still works
@@ -1592,13 +1667,27 @@
     at = -1;
     if (!data.items.length) {
       const box = el('div', 'srch-empty');
-      box.append(el('div', '', data.q ? 'Nothing matches “' + data.q + '”.' : 'Nothing to show yet.'));
-      if (data.q) { const a = el('a', '', 'Suggest it to the team'); a.href = '/suggestions'; box.append(a); }
+      box.append(el('div', '', data.q ? 'Nothing matches “' + data.q + '”.' : 'Explore the catalogue'));
+      if(data.mode==='adult'||data.mode==='sfw'||data.hiddenGenres){
+        const why=el('p','',data.mode==='adult'?'Only 18+ titles are included.':data.mode==='sfw'?'Only SFW titles are included.':'Some genres are hidden.');
+        box.append(why);
+        if(data.mode==='adult'){
+          const change=el('form','search-scope');
+          change.method='post';change.action='/content-filter';
+          const back=el('input');back.type='hidden';back.name='back';back.value='/browse?q='+encodeURIComponent(data.q||'');
+          const switcher=el('button','btn btn-ghost','Switch to All & browse');
+          switcher.name='mode';switcher.value='all';change.append(back,switcher);box.append(change);
+        }
+        const settings=el('a','','Review content filters');settings.href='/settings#content';box.append(settings);
+      } else {
+        const more=el('a','',data.q?'Suggest it to the team':'Browse all series');
+        more.href=data.q?'/suggestions':'/browse';box.append(more);
+      }
       list.append(box);
       label.textContent = data.q ? 'No results' : '';
       return;
     }
-    label.textContent = data.q ? (data.items.length === 1 ? '1 match' : 'Top ' + data.items.length + ' matches') : 'Being read this week';
+    label.textContent = data.q ? (data.items.length === 1 ? '1 match' : 'Top ' + data.items.length + ' matches') : data.fallback ? 'Popular series' : 'Being read this week';
     for (const it of data.items) {
       const a = el('a', 'srch-item'); a.href = '/series/' + it.slug; a.setAttribute('role', 'option');
       const im = document.createElement('img'); im.src = it.cover; im.alt = ''; im.loading = 'lazy'; im.width = 44; im.height = 66;
@@ -1614,15 +1703,30 @@
   };
 
   const load = async (text) => {
+    document.getElementById('searchBrowse').hidden=!!text;
+    document.getElementById('srchClear').hidden=!text;
     if (text === lastQ) return;
+    at=-1;list.replaceChildren();label.textContent='Searching…';
     lastQ = text;
     ctrl?.abort(); ctrl = new AbortController();
+    const jumping=text.startsWith('>');
+    dlg.querySelectorAll('.jump-bar button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(jumping))));
+    if(jumping){
+      const query=text.slice(1).trim().toLowerCase();
+      const links=[...document.getElementById('jumpLinks').content.children].filter(a=>a.textContent.toLowerCase().includes(query));
+      list.replaceChildren(...links.map(a=>a.cloneNode(true)));
+      label.textContent=links.length?'Go to':'No matching shortcuts';
+      mark(0);
+      return;
+    }
     try {
       const res = await fetch('/search/suggest?q=' + encodeURIComponent(text), { signal: ctrl.signal, headers: { accept: 'application/json' } });
       if (!res.ok) throw 0;
       const data = await res.json();
-      if (data.q === input.value.trim()) draw(data);
-    } catch (e) { if (e?.name !== 'AbortError') { lastQ = null; } }
+      if (data.q === input.value.trim().slice(0,80)) draw(data);
+    } catch (e) { if (e?.name !== 'AbortError') { lastQ = null; label.textContent='Search unavailable';
+      const retry=el('button','btn btn-ghost','Try again');
+      retry.onclick=()=>load(input.value.trim());list.replaceChildren(retry); } }
   };
 
   const open = (text) => {
@@ -1634,8 +1738,19 @@
     load(input.value.trim());
   };
 
-  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => load(input.value.trim()), 140); });
+  dlg.querySelectorAll('.jump-bar button').forEach((b,i)=>b.onclick=()=>{
+    clearTimeout(timer);input.value=i?'> ':'';input.focus();load(input.value.trim());
+  });
+  list.addEventListener('click',event=>{if(event.target.closest('.jump-link'))dlg.close()});
+  document.getElementById('srchClear').onclick=()=>{clearTimeout(timer);input.value='';load('');input.focus();};
+  input.addEventListener('input', () => { at=-1;clearTimeout(timer); timer = setTimeout(() => load(input.value.trim()), 140); });
   input.addEventListener('keydown', (e) => {
+    if (e.key==='Enter' && input.value.trim().startsWith('>')){
+      e.preventDefault();
+      load(input.value.trim());
+      items()[at]?.click();
+      return;
+    }
     if (e.key === 'ArrowDown') { e.preventDefault(); mark(at + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
     else if (e.key === 'Enter' && at >= 0 && items()[at]) { e.preventDefault(); location.href = items()[at].href; }
@@ -1675,7 +1790,7 @@
   .peek-a .btn{min-height:36px;font-size:13px;justify-content:center;padding:0 12px}
   .peek-a form{display:contents}
   @media (prefers-reduced-motion:reduce){ .peek{animation:none} }
-</style><script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+</style><script nonce="423fef758180915372f8d7bcc55a80ed">
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const cache = new Map();
@@ -1748,7 +1863,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 })();
 </script>
-<script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+<script nonce="423fef758180915372f8d7bcc55a80ed">
 document.addEventListener('submit', (e) => {
   const ask = e.target.closest('form[data-confirm]')?.dataset.confirm;
   if (ask && !window.confirm(ask)) e.preventDefault();
@@ -1799,7 +1914,17 @@ document.addEventListener('submit', (e) => {
   // open downwards when there is room, upwards when there is not, and never
   // past the side of the screen. 'toggle' does not bubble, so it is caught on
   // the way down instead.
-  const POPS = '.rep-pop,.mod-pop,.shelf-pop';
+  const POPS = '.rep-pop,.mod-pop,.shelf-pop,.lpk-pop';
+  const activePicks = 'details.shelf-pick[open],details.lpk[open],details:has(> .rep-pop)[open]';
+  document.addEventListener('click', e => document.querySelectorAll(activePicks).forEach(d => {
+    if (!d.contains(e.target)) d.open=false;
+  }));
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape') document.querySelectorAll(activePicks).forEach(d => {
+      d.open=false;
+      d.querySelector('summary')?.focus();
+    });
+  });
   document.addEventListener('toggle', (e) => {
     const d = e.target;
     if (!(d instanceof HTMLDetailsElement) || !d.open) return;
@@ -1819,7 +1944,7 @@ document.addEventListener('submit', (e) => {
   }, true);
 })();
 </script>
-<script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+<script nonce="423fef758180915372f8d7bcc55a80ed">
 (() => {
   const menu = document.getElementById('skinMenu');
   if (!menu) return;
@@ -1833,6 +1958,8 @@ document.addEventListener('submit', (e) => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
   function apply() {
+    root.classList.toggle('calm-ui',!!S.calm);
+    document.getElementById('skinCalm').checked=!!S.calm;
     const light = S.skin === 'light';
     if (S.skin === 'auto') delete root.dataset.theme; else root.dataset.theme = light ? 'light' : 'dark';
     if (['auto', 'midnight', 'light'].includes(S.skin)) delete root.dataset.skin; else root.dataset.skin = S.skin;
@@ -1879,8 +2006,8 @@ document.addEventListener('submit', (e) => {
     try { localStorage.removeItem(IMG); } catch {}
     S.bg = false; save(); apply(); note('Picture removed.');
   });
+  document.getElementById('skinCalm').onchange=e=>{S.calm=e.target.checked;save();apply();};
   document.getElementById('skinReset').addEventListener('click', () => {
-    try { localStorage.removeItem(IMG); } catch {}
     S = { ...DEF }; save(); apply(); note('Back to the default look.');
   });
 
@@ -1917,7 +2044,7 @@ document.addEventListener('submit', (e) => {
   paint();
 })();
 </script>
-<script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+<script nonce="423fef758180915372f8d7bcc55a80ed">
 (() => {
   const forms = document.querySelectorAll('form.cf-seg');
   if (!forms.length) return;
@@ -1938,10 +2065,11 @@ document.addEventListener('submit', (e) => {
 <template id="ndgIcons">
   <i data-n="saver"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></i><i data-n="offline"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.6M19 13a10 10 0 0 0-2.4-1.6M2 9.5a15 15 0 0 1 4-2.4M22 9.5A15 15 0 0 0 10.5 6M12 20h.01"/></svg></i><i data-n="install"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i>
   <i data-n="signin"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></i><i data-n="push"><svg class="ico" viewBox="0 0 24 24"><path d="M18 16H6l1.4-2.2V10a4.6 4.6 0 0 1 9.2 0v3.8z"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg></i><i data-n="ok"><svg class="ico" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></i>
+  <i data-n="checkin"><svg class="ico" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8z"/></svg></i><i data-n="tip"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></i>
 </template>
-<script nonce="cdd0ad486dd71c88de4c81aee4410b77">
+<script nonce="423fef758180915372f8d7bcc55a80ed">
 (() => {
-  const ON = {"saver":true,"install":true,"signin":true,"push":true};
+  const ON = {"saver":true,"install":true,"signin":true,"push":true,"checkin":true,"tips":true};
   const SIGNED = false;
   const box = document.getElementById('ndg');
   if (!box) return;
@@ -2064,18 +2192,35 @@ document.addEventListener('submit', (e) => {
   }
 
   // ------------------------------------------------------------ invitations
-  // In a chapter they wait for its end; elsewhere for a short while on the page.
+  // Leave the chapter and its end controls free of promotional prompts.
   const invitations = [];
   function whenReady(fn) {
-    if (inReader) {
-      const end = document.getElementById('rdEnd');
-      if (!end || !('IntersectionObserver' in window)) return;
-      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } });
-      io.observe(end);
-    } else setTimeout(fn, 12000);
+    if (!inReader) setTimeout(fn, 12000);
   }
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+
+  // The daily check-in. Most readers never open Earn XP, so they never learn
+  // that seven days in a row gives a free chapter: this tells them once a day.
+  // It does not check in for them: the button opens the Community page at the
+  // check-in card, so the reader presses it there and sees the rest of the
+  // page on the way. Asked of the site at most once a day here.
+  const today = new Date().toISOString().slice(0, 10);
+  invitations.push(async () => {
+    if (!SIGNED || !ON.checkin || L.get('ci.day', '') === today) return null;
+    let st = null;
+    try { st = await (await fetch('/checkin/state', { headers: { accept: 'application/json' } })).json(); } catch { return null; }
+    if (!st?.signedIn || st.done) { L.set('ci.day', today); return null; }
+    const week = st.n === 7 ? 'Day 7 — today gives a free-chapter ticket' : 'Day ' + st.n + ' of 7 — check in for today';
+    return { key: 'checkin', icon: 'checkin', tone: 'var(--xp)', title: week,
+      text: (st.n === 7 ? 'Check in to get it: one locked chapter of your choice, free, any time this week. Plus +' + st.xp + ' XP.'
+        : 'Check in every day for a week and day 7 gives you a free-chapter ticket. Today: +' + st.xp + ' XP. Miss a day and the week starts over.')
+        + ' Press it on the Community page.',
+      actions: [['Check in on Community', () => {
+        L.set('ci.day', today);
+        location.href = '/community#checkin';
+      }, true], ['Not today', () => { L.set('ci.day', today); hide(); }]] };
+  });
 
   // The app.
   invitations.push(() => {
@@ -2127,10 +2272,28 @@ document.addEventListener('submit', (e) => {
       }, true], ['Not now', () => { sleep('push', 7); hide(); }]] };
   });
 
+  // Things most readers never find. One every few days, each shown once.
+  const TIPS = [
+    ['Hold a page to react to it', 'Press and hold any page in a chapter (right-click on a computer) to react to that page or report a problem with it.', null],
+    ['Read without internet', 'The download button on a series page keeps chapters on this device. They open on the plane, in the metro, anywhere.', '/downloads'],
+    ['Badges for how you read', 'Night owl, Binge reader, On fire… see which ones you have and how close you are to the next.', '/xp'],
+    ['Your month, as a story picture', 'Chapters, favourite series, streak and where you rank — saved as an image to share.', '/wrapped'],
+  ];
+  invitations.push(() => {
+    if (!SIGNED || !ON.tips || asleep('tips')) return null;
+    const seen = L.get('tips.seen', []);
+    const i = TIPS.findIndex((t, k) => !seen.includes(k));
+    if (i < 0) return null;
+    const [title, text, href] = TIPS[i];
+    L.set('tips.seen', [...seen, i]); sleep('tips', 3);
+    return { key: 'tips', sleepDays: 3, icon: 'tip', tone: 'var(--info)', title, text,
+      actions: href ? [['Show me', { href }, true], ['Got it', () => hide()]] : [['Got it', () => hide(), true]] };
+  });
+
   if (!sess.get('invited')) {
-    whenReady(() => {
+    whenReady(async () => {
       if (current || sess.get('invited')) return;
-      for (const make of invitations) { const n = make(); if (n) { show(n); break; } }
+      for (const make of invitations) { const n = await make(); if (n) { show(n); break; } }
     });
   }
 })();
@@ -2139,6 +2302,6 @@ document.addEventListener('submit', (e) => {
 
 
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="cdd0ad486dd71c88de4c81aee4410b77" data-cf-beacon='{"version":"2024.11.0","token":"9331303eee4b4dc69da2f5ac1bd80de1","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="423fef758180915372f8d7bcc55a80ed" data-cf-beacon='{"version":"2024.11.0","token":"9331303eee4b4dc69da2f5ac1bd80de1","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

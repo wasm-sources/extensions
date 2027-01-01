@@ -101,25 +101,6 @@ impl MarkdownDescription {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut names: Vec<String> = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !names.iter().any(|existing| existing == trimmed) {
-                names.push(trimmed.to_owned());
-            }
-        }
-        if names.is_empty() {
-            return;
-        }
-        let lines = names
-            .iter()
-            .map(|name| format!("- {}", escape_markdown(name)))
-            .collect::<Vec<_>>()
-            .join("\n");
-        self.add(Some(format!("**{}:**\n{lines}", escape_markdown(label))));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)

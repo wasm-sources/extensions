@@ -288,11 +288,6 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .map(el_text)
         .collect::<Vec<_>>()
         .join(", ");
-    let genre = doc
-        .select(&genre_sel)
-        .map(el_text)
-        .collect::<Vec<_>>()
-        .join(", ");
     let description = doc
         .select(&desc_sel)
         .map(|container| {
@@ -349,7 +344,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
                 .and_then(parse_count),
         },
         extra_info: extra_info(doc)?,
-        genre: Some(genre),
+        genre: None,
         description: Some(description),
         thumbnail_url,
         status: parse_status(&status_text),
@@ -689,6 +684,7 @@ impl Source for TruyenQQ {
         let (doc, base) = self.get_doc(&page_url).await?;
         let manga = if fetch_details {
             SManga {
+                url: manga.url,
                 memo: manga.memo,
                 ..parse_manga_details(&doc, &base)?
             }

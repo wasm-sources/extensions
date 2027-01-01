@@ -1,165 +1,144 @@
-use ext_common::api::{Filter, FilterChange};
+use crate::labels::{DEMOGRAPHIES, GENRES, STATUSES, TYPES};
+use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
-pub(crate) const GENRES: &[(&str, &str)] = &[
-    ("Acción", "2"),
-    ("Animación", "6198"),
-    ("Apocalíptico", "861"),
-    ("Artes Marciales", "26"),
-    ("Aventura", "3"),
-    ("Boys Love", "103"),
-    ("Ciberpunk", "356"),
-    ("Ciencia Ficción", "21"),
-    ("Comedia", "4"),
-    ("Crimen", "41"),
-    ("Demonios", "88"),
-    ("Deporte", "37"),
-    ("Drama", "15"),
-    ("Ecchi", "32"),
-    ("Extranjero", "1168"),
-    ("Familia", "1027"),
-    ("Fantasia", "5"),
-    ("Girls Love", "22"),
-    ("Gore", "181"),
-    ("Guerra", "1109"),
-    ("Género Bender", "183"),
-    ("Harem", "8"),
-    ("Historia", "81"),
-    ("Horror", "82"),
-    ("Magia", "6"),
-    ("Mecha", "144"),
-    ("Militar", "342"),
-    ("Misterio", "40"),
-    ("Musica", "403"),
-    ("Niños", "219"),
-    ("Oeste", "141"),
-    ("Parodia", "820"),
-    ("Policiaco", "111"),
-    ("Psicológico", "36"),
-    ("Realidad", "147"),
-    ("Realidad Virtual", "27"),
-    ("Recuentos de la vida", "33"),
-    ("Reencarnación", "60"),
-    ("Romance", "16"),
-    ("Samurái", "99"),
-    ("Sobrenatural", "7"),
-    ("Superpoderes", "116"),
-    ("Supervivencia", "112"),
-    ("Telenovela", "470"),
-    ("Thriller", "49"),
-    ("Tragedia", "46"),
-    ("Traps", "1464"),
-    ("Vampiros", "345"),
-    ("Vida Escolar", "23"),
+const SORTS: &[(&str, &str)] = &[
+    ("Actualizado recientemente", "last_chapter_date"),
+    ("Agregado recientemente", "manga_id"),
+    ("Nombre", "title"),
+    ("Puntuación", "score"),
+    ("Capítulos", "total_chapters"),
+    ("Total de imágenes", "total_images"),
+    ("Año de inicio", "year_start"),
+    ("Año de fin", "year_end"),
 ];
 
-pub(crate) const STATUSES: &[(&str, &str)] = &[
-    ("Publicándose", "12"),
-    ("Finalizado", "19"),
-    ("Pausado", "174"),
-    ("Cancelado", "198"),
+type Terms = &'static [(i32, &'static str)];
+
+const GROUPS: &[(&str, &str, Terms)] = &[
+    ("Géneros", "genres[]", GENRES),
+    ("Tipo", "type[]", TYPES),
+    ("Demografía", "demography[]", DEMOGRAPHIES),
+    ("Estado", "status[]", STATUSES),
 ];
 
-pub(crate) const TYPES: &[(&str, &str)] = &[
-    ("Doujinshi", "207"),
-    ("Manga", "14"),
-    ("Manhua", "31"),
-    ("Manhwa", "87"),
-    ("Novela", "214"),
-    ("OEL", "976"),
-    ("One shot", "12312"),
-];
-
-pub(crate) const GENRE_POSITION: usize = 0;
-pub(crate) const TYPE_POSITION: usize = 1;
-pub(crate) const STATUS_POSITION: usize = 2;
-
-fn group(name: &str, table: &[(&str, &str)]) -> Filter {
-    Filter::Group {
-        name: name.to_owned(),
-        filters: table
-            .iter()
-            .map(|(label, _)| Filter::CheckBox {
-                name: (*label).to_owned(),
-                default: false,
-            })
-            .collect(),
-    }
+fn groups(terms: Terms) -> impl Iterator<Item = Terms> {
+    terms.chunk_by(|a, b| a.1 == b.1)
 }
 
-#[must_use]
 pub(crate) fn filters() -> Vec<Filter> {
-    vec![
-        group("Géneros", GENRES),
-        group("Tipo", TYPES),
-        group("Estado", STATUSES),
-    ]
+    let mut list = vec![Filter::Sort {
+        name: "Ordenar por".to_owned(),
+        values: SORTS.iter().map(|(label, _)| (*label).to_owned()).collect(),
+        default: Some(SortSelection {
+            index: 0,
+            ascending: false,
+        }),
+    }];
+    for &(name, _, terms) in GROUPS {
+        list.push(Filter::Group {
+            name: name.to_owned(),
+            filters: groups(terms)
+                .filter_map(|ids| ids.first())
+                .map(|(_, label)| Filter::CheckBox {
+                    name: (*label).to_owned(),
+                    default: false,
+                })
+                .collect(),
+        });
+    }
+    list.push(Filter::TriState {
+        name: "Erótico".to_owned(),
+        default: TriState::Ignore,
+    });
+    list
 }
 
-#[must_use]
-pub(crate) fn checked(
+pub(crate) fn params(
+    page: i32,
+    query: &str,
     changes: &[FilterChange],
-    position: usize,
-    table: &'static [(&'static str, &'static str)],
-) -> Vec<&'static str> {
-    let mut values: Vec<(usize, &'static str)> = Vec::new();
-    for change in changes {
-        if usize::try_from(change.position).ok() != Some(position) {
-            continue;
-        }
-        let Some(child) = change.group_change.as_deref() else {
-            continue;
-        };
-        if child.check_box_state != Some(true) {
-            continue;
-        }
-        let Ok(index) = usize::try_from(child.position) else {
-            continue;
-        };
-        if let Some((_, value)) = table.get(index) {
-            values.push((index, value));
+) -> Vec<(&'static str, String)> {
+    let sort = changes
+        .iter()
+        .rev()
+        .find(|c| c.position == 0)
+        .and_then(|c| c.sort_state);
+    let key = sort
+        .and_then(|s| usize::try_from(s.index).ok())
+        .and_then(|i| SORTS.get(i))
+        .map_or("last_chapter_date", |s| s.1);
+    let order = if sort.is_some_and(|s| s.ascending) {
+        "asc"
+    } else {
+        "desc"
+    };
+    let mut params = vec![
+        ("page", page.to_string()),
+        ("postsPerPage", "30".to_owned()),
+        ("search", query.to_owned()),
+        ("orderBy", key.to_owned()),
+        ("order", order.to_owned()),
+    ];
+    for (position, &(_, parameter, terms)) in (1..).zip(GROUPS) {
+        for (index, ids) in (0..).zip(groups(terms)) {
+            let checked = changes
+                .iter()
+                .rev()
+                .filter(|c| c.position == position)
+                .filter_map(|c| c.group_change.as_deref())
+                .find(|c| c.position == index)
+                .and_then(|c| c.check_box_state);
+            if checked == Some(true) {
+                params.extend(ids.iter().map(|(id, _)| (parameter, id.to_string())));
+            }
         }
     }
-    values.sort_by_key(|(index, _)| *index);
-    values.dedup_by_key(|(index, _)| *index);
-    values.into_iter().map(|(_, value)| value).collect()
+    match changes
+        .iter()
+        .rev()
+        .find(|c| c.position == 5)
+        .and_then(|c| c.tri_state)
+    {
+        Some(TriState::Include) => params.push(("erotic", "1".to_owned())),
+        Some(TriState::Exclude) => params.push(("erotic", "0".to_owned())),
+        Some(TriState::Ignore) | None => {}
+    }
+    params
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn group_change(position: i32, child: i32, checked: bool) -> FilterChange {
-        FilterChange {
-            position,
-            group_change: Some(Box::new(FilterChange {
-                position: child,
-                check_box_state: Some(checked),
+    #[test]
+    fn grouped_terms_include_all_ids() {
+        let changes = [
+            FilterChange {
+                position: 2,
+                group_change: Some(Box::new(FilterChange {
+                    position: 4,
+                    check_box_state: Some(true),
+                    ..FilterChange::default()
+                })),
                 ..FilterChange::default()
-            })),
-            ..FilterChange::default()
-        }
-    }
-
-    #[test]
-    fn only_checked_children_are_collected_in_order() {
-        let changes = vec![
-            group_change(0, 2, true),
-            group_change(0, 0, true),
-            group_change(0, 1, false),
+            },
+            FilterChange {
+                position: 5,
+                tri_state: Some(TriState::Exclude),
+                ..FilterChange::default()
+            },
         ];
-        assert_eq!(checked(&changes, GENRE_POSITION, GENRES), vec!["2", "861"]);
-        assert_eq!(checked(&changes, TYPE_POSITION, TYPES), Vec::<&str>::new());
-    }
-
-    #[test]
-    fn the_filter_list_mirrors_the_original_groups() {
-        let list = filters();
-        assert_eq!(list.len(), 3);
-        assert!(
-            matches!(list.first().unwrap(), Filter::Group { name, filters } if name == "Géneros" && filters.len() == GENRES.len())
-        );
-        assert!(
-            matches!(list.get(2).unwrap(), Filter::Group { name, filters } if name == "Estado" && filters.len() == STATUSES.len())
+        let values = params(1, "", &changes);
+        assert_eq!(
+            values.get(5..),
+            Some(
+                [
+                    ("type[]", "214".to_owned()),
+                    ("type[]", "12920".to_owned()),
+                    ("erotic", "0".to_owned())
+                ]
+                .as_slice()
+            )
         );
     }
 }

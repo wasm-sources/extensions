@@ -321,17 +321,7 @@ fn details(v: &Value) -> Result<SManga, SourceError> {
     }) {
         desc.description_text(s);
     }
-    let alt = v["alt_title"].as_str().unwrap_or_default();
-    if !alt.trim().is_empty() {
-        desc.alt_titles(&[alt.to_owned()], "Judul Alternatif");
-    }
-    desc.links(
-        &[(
-            "MangaDex".into(),
-            format!("https://mangadex.org/title/{id}"),
-        )],
-        "Tautan",
-    );
+    let alt = v["alt_title"].as_str().unwrap_or_default().trim();
     let kind = match v["language"].as_str() {
         Some("ja") => Some("Manga"),
         Some("ko") => Some("Manhwa"),
@@ -350,9 +340,11 @@ fn details(v: &Value) -> Result<SManga, SourceError> {
         .chain(strings(v, "tags"))
         .map(str::to_owned)
         .collect::<Vec<_>>();
-    let genre = genres.join(", ");
     Ok(SManga {
-        alt_titles: vec![alt.to_owned()],
+        alt_titles: (!alt.is_empty())
+            .then(|| alt.to_owned())
+            .into_iter()
+            .collect(),
         original_language: v["language"]
             .as_str()
             .filter(|s| !s.is_empty())
@@ -370,7 +362,7 @@ fn details(v: &Value) -> Result<SManga, SourceError> {
         artist: joined(v, "artist"),
         description: desc.build(),
         genres,
-        genre: (!genre.is_empty()).then_some(genre),
+        genre: None,
         status: match v["status"].as_str() {
             Some("ongoing") => 1,
             Some("completed") => 2,
@@ -403,10 +395,7 @@ fn chapter(v: &Value) -> Result<SChapter, SourceError> {
             .map(str::to_owned)
             .into_iter()
             .collect(),
-        scanlator: v["scanlator"]
-            .as_str()
-            .filter(|s| !s.is_empty())
-            .map(str::to_owned),
+        scanlator: None,
         date_upload: chrono::DateTime::parse_from_rfc3339(&string(v, "created_at")?)
             .map_or(0, |t| t.timestamp_millis()),
         ..SChapter::default()

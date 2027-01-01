@@ -126,9 +126,7 @@ impl NexusMangas {
 
     async fn work(&self, slug: &str) -> Result<SManga, SourceError> {
         let works: Vec<Work> = json(&self.get(&query::detail(slug), false).await?)?;
-        let mut manga = works.into_iter().next().ok_or_else(io)?.manga();
-        manga.initialized = true;
-        Ok(manga)
+        works.into_iter().next().map(Work::manga).ok_or_else(io)
     }
 
     async fn chapters(&self, slug: &str) -> Result<Vec<SChapter>, SourceError> {
@@ -329,13 +327,7 @@ impl Source for NexusMangas {
             let mut mangas = Vec::new();
             if let Some(slug) = work_slug(&url) {
                 let manga = self.work(&slug).await?;
-                if !manga
-                    .genre
-                    .as_deref()
-                    .unwrap_or_default()
-                    .split(", ")
-                    .any(|genre| genre == "Novel")
-                {
+                if !manga.genres.iter().any(|genre| genre == "Novel") {
                     mangas.push(manga);
                 }
             }
@@ -368,13 +360,13 @@ impl Source for NexusMangas {
         let slug = manga.url.clone();
         if fetch_details {
             manga = self.work(&slug).await?;
+            manga.initialized = true;
         }
         let chapters = if fetch_chapters {
             self.chapters(&slug).await?
         } else {
             chapters
         };
-        manga.initialized = true;
         Ok(MangaUpdate {
             manga,
             chapters,

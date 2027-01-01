@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -48,22 +47,6 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items
-        .iter()
-        .filter(|item| !item.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
@@ -81,51 +64,11 @@ impl MarkdownDescription {
         self.add(text.map(|value| escape_markdown(value.trim())));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| seen.insert((*title).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list("Alternative Names", &items));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
             Some(self.sections.join("\n\n"))
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn escapes_markdown_syntax() {
-        assert_eq!(
-            escape_markdown("  *hello* `a` `b`"),
-            r"\*hello\* \`a\` \`b`"
-        );
-        assert_eq!(
-            escape_markdown("1. item\n# heading"),
-            "1\\. item\n\\# heading"
-        );
-    }
-
-    #[test]
-    fn builds_the_description_and_alt_titles() {
-        let mut builder = MarkdownDescription::default();
-        builder.description(Some("  Synopsis  "));
-        builder.alt_titles(&["Alt One".to_owned(), " Alt One ".to_owned()]);
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Synopsis\n\n**Alternative Names:**\n- Alt One")
-        );
     }
 }

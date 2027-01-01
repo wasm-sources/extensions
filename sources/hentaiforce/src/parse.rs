@@ -12,7 +12,6 @@ use crate::html::{
     abs_url, attr_or_null, contains_own_text, jsoup_text, next_page_selector, own_text,
     parse_selector,
 };
-use crate::markdown::Description;
 
 const GALLERY_SELECTOR: &str = ".listing-galleries-container .gallery";
 const GALLERY_LINK_SELECTOR: &str = ".gallery-name a";
@@ -64,14 +63,13 @@ pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, Sour
             genres.push(tag);
         }
     }
-    let genre = non_empty(&genres.join(", "));
     Ok(SManga {
         url: String::new(),
         title: Some(title),
         artist: artist.clone(),
         author: artist,
-        description: description(info)?,
-        genre,
+        description: None,
+        genres,
         status: 2,
         thumbnail_url,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -213,16 +211,6 @@ fn field(info: ElementRef<'_>, label: &str) -> Result<Option<String>, SourceErro
     let text = own_text(container);
     let value = text.strip_prefix(&needle).unwrap_or(&text).trim();
     Ok(non_empty(value))
-}
-
-fn description(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
-    let mut description = Description::default();
-    for label in ["Parodies", "Characters", "Languages"] {
-        let values = links(info, label)?.join(", ");
-        description.field(label, Some(&values));
-    }
-    description.field("Pages", field(info, "Pages")?.as_deref());
-    Ok(description.build())
 }
 
 fn extra_info(info: ElementRef<'_>) -> Result<Vec<ext_common::api::ExtraInfo>, SourceError> {

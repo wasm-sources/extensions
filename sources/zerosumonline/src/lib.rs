@@ -98,18 +98,19 @@ impl ZerosumOnline {
 }
 
 fn title_to_manga(title: &ApiTitle) -> SManga {
-    let mut description = title.description.clone().unwrap_or_default();
-    if let Some(alt) = title.alt_title.as_ref().filter(|alt| !alt.is_empty()) {
-        description.push_str("\n\nAlternative Title: ");
-        description.push_str(alt);
-    }
     SManga {
         url: format!("/detail/{}", title.slug),
         title: Some(title.name.clone()),
         artist: None,
         author: title.authors.clone(),
-        description: Some(description),
-        alt_titles: title.alt_title.iter().cloned().collect(),
+        description: title.description.clone(),
+        alt_titles: title
+            .alt_title
+            .iter()
+            .map(|value| value.trim())
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned)
+            .collect(),
         genre: None,
         status: 0,
         thumbnail_url: title.thumbnail.clone(),
@@ -301,7 +302,7 @@ mod tests {
     }
 
     #[test]
-    fn alt_titles_are_appended_to_the_description() {
+    fn alt_titles_are_separate_from_the_description() {
         let title = ApiTitle {
             slug: "s".to_owned(),
             name: "n".to_owned(),
@@ -311,10 +312,8 @@ mod tests {
             thumbnail: None,
         };
         let manga = title_to_manga(&title);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("text\n\nAlternative Title: alt")
-        );
+        assert_eq!(manga.description.as_deref(), Some("text"));
+        assert_eq!(manga.alt_titles, ["alt"]);
         assert_eq!(manga.url, "/detail/s");
     }
 }

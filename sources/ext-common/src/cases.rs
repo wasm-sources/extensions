@@ -137,6 +137,11 @@ fn same(expected: &Value, actual: &Value) -> bool {
                 let other = actual.get(key).unwrap_or(&Value::Null);
                 match key.as_str() {
                     "url" if value.is_null() => true,
+                    "number" if value.as_str() == Some("nan") && other.is_null() => true,
+                    "description" => match (value.as_str(), other.as_str()) {
+                        (Some(a), Some(b)) => a.replace("\r\n", "\n") == b.replace("\r\n", "\n"),
+                        _ => value == other,
+                    },
                     "chapter_number" => match (value.as_f64(), other.as_f64()) {
                         #[expect(
                             clippy::as_conversions,

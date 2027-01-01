@@ -173,7 +173,6 @@ fn comic_to_manga(comic: ComicDto) -> SManga {
 fn details_to_manga(dto: &ComicDetailsDto) -> SManga {
     let mut description = MarkdownDescription::default();
     description.description(dto.description());
-    description.field("Language", Some(&language_name(dto.locale())));
     let genre = dto
         .categories()
         .iter()
@@ -211,7 +210,6 @@ fn details_to_manga(dto: &ComicDetailsDto) -> SManga {
                     })
             })
             .collect(),
-        genre: if genre.is_empty() { None } else { Some(genre) },
         status,
         update_strategy: if status == 2 {
             UpdateStrategy::OnlyFetchOnce
@@ -407,10 +405,7 @@ impl Source for Lemoon {
         let details = if fetch_details {
             self.get_details(&manga.url).await?
         } else {
-            SManga {
-                initialized: true,
-                ..manga.clone()
-            }
+            manga.clone()
         };
         let chapters = if fetch_chapters {
             self.get_episodes(&manga.url).await?
@@ -524,11 +519,8 @@ mod tests {
         let dto: ComicDetailsDto = serde_json::from_str(json).unwrap();
         let manga = details_to_manga(&dto);
         assert_eq!(manga.status, 1);
-        assert_eq!(manga.genre.as_deref(), Some("Boys Love"));
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("A description.\n\n**Language:** English")
-        );
+        assert_eq!(manga.genres, vec!["Boys Love".to_owned()]);
+        assert_eq!(manga.description.as_deref(), Some("A description."));
         assert_eq!(manga.update_strategy, UpdateStrategy::AlwaysUpdate);
     }
 }

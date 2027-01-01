@@ -1,23 +1,97 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html data-asset-version="36" data-image-asset-version="29" xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <script data-cfasync="false">
+    // A reachable image origin (even a 404) rules out a host-wide DNS block.
+    (() => {
+        const checks = new Map(), reachable = new Set(), restricted = new Set();
+        const fallback = '/images-unavailable.svg';
+        const warning = '/images-blocked.svg';
+        const gallery = img => img instanceof HTMLImageElement &&
+            (img.getAttribute('onerror') || '').includes('images-unavailable.svg');
+        document.addEventListener('securitypolicyviolation', event => {
+            try { restricted.add(new URL(event.blockedURI).origin); } catch {}
+        });
+        document.addEventListener('load', event => {
+            const img = event.target;
+            if (gallery(img) && img.naturalWidth) reachable.add(new URL(img.currentSrc || img.src, location.href).origin);
+        }, true);
+
+        async function probe(url) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3500);
+            try {
+                await fetch(url, {method:'HEAD', mode:'no-cors', credentials:'omit',
+                    redirect:'follow', referrerPolicy:'no-referrer', cache:'no-store', signal:controller.signal});
+                return 'response';
+            } catch (err) {
+                return !controller.signal.aborted && err.name === 'TypeError' ? 'failed' : 'unknown';
+            } finally { clearTimeout(timer); }
+        }
+
+        async function suspect(url) {
+            if (await probe(url.href) !== 'failed' || reachable.has(url.origin)) return false;
+            if (await probe(fallback) !== 'response' || restricted.has(url.origin)) return false;
+            return await probe(url.origin + '/') === 'failed';
+        }
+
+        document.addEventListener('error', event => {
+            const img = event.target;
+            if (!gallery(img) || !navigator.onLine || !window.fetch || !window.AbortController) return;
+            const url = new URL(img.currentSrc || img.src, location.href);
+            if (url.protocol !== 'https:' || url.hostname === location.hostname ||
+                reachable.has(url.origin) || restricted.has(url.origin)) return;
+            // The existing inline handler still supplies the original local fallback immediately.
+            if (!checks.has(url.origin)) checks.set(url.origin, suspect(url).catch(() => false));
+            checks.get(url.origin).then(blocked => {
+                if (!blocked || !navigator.onLine || reachable.has(url.origin) ||
+                    restricted.has(url.origin) || !img.isConnected) return;
+                const current = new URL(img.src);
+                if (current.origin !== location.origin || current.pathname !== fallback) return;
+                const original = img.src;
+                img.onerror = () => {
+                    img.onerror = null;
+                    if (img.src === location.origin + warning) img.src = original;
+                };
+                img.src = warning;
+            });
+        }, true);
+    })();
+    </script>
+            <link rel="preconnect" href="https://white-wolf-media.com" data-wwm-early>
+        <link rel="icon" href="/gfx/mhg-head.png?v=29">
+                                                <link rel="canonical" href="https://myhentaigallery.com/a/20251">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="format-detection" content="telephone=no">
 
-<title>    The Joy Of Breeding Hentai Comic - My Hentai Gallery
-</title>
+<title>The Joy Of Breeding – Hentai Comic – My Hentai Gallery</title>
+                <meta name="description" content="Read all 39 pages of The Joy Of Breeding or browse the thumbnails to jump to a page.">
+                        <meta property="og:site_name" content="My Hentai Gallery">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myhentaigallery.com/a/20251">
+<meta property="og:title" content="The Joy Of Breeding – Hentai Comic – My Hentai Gallery">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Joy Of Breeding – Hentai Comic – My Hentai Gallery">
+    <meta property="og:description" content="Read all 39 pages of The Joy Of Breeding or browse the thumbnails to jump to a page.">
+    <meta name="twitter:description" content="Read all 39 pages of The Joy Of Breeding or browse the thumbnails to jump to a page.">
+<meta property="og:image" content="https://myhentaigallery.com/gfx/mhg-share.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Hentai Gallery">
+<meta name="twitter:image" content="https://myhentaigallery.com/gfx/mhg-share.png?v=29">
+<meta name="twitter:image:alt" content="My Hentai Gallery">
 
-    <meta name="description"
-          content="Read The Joy Of Breeding HD Porn Comic | The Joy Of Breeding HD Hentai Comic | The Joy Of Breeding HD Hentai Comics | My Hentai Gallery">
-
-<meta name="Keywords"
-content="hentai, comics, porn, breast , expansion, gay, futanari, dickgirl, lesbian, rape, pregnant, gender , milf, teen, gangbang, rape, superheroes, tentacles, incest, bending">
-
-                <link rel="stylesheet" href="/build/app.ab679ac1.css">
+                                                                <script id="mhg-breadcrumbs" type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"name":"Home","item":"https:\/\/myhentaigallery.com\/","@type":"ListItem","position":1},{"name":"The Joy Of Breeding","item":"https:\/\/myhentaigallery.com\/a\/20251","@type":"ListItem","position":2}]}</script>
     
-</head>
+                        <link rel="stylesheet" href="/build/app.ab679ac1.css?v=36">
+            <style>.member-tier{background:var(--tier-color,transparent);color:var(--tier-ink,inherit)}</style>
+    
+<link rel="stylesheet" href="/css/mhg-ios16.css">
+<script defer src="/js/mhg-iphone.js" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
+        <link rel="stylesheet" href="/css/inbox.css?v=36">
+        </head>
 
 <body>
 
@@ -31,283 +105,149 @@ content="hentai, comics, porn, breast , expansion, gay, futanari, dickgirl, lesb
         <div class="container">
             <div class="logo">
                         <a href="/">
-                                <img src="/gfx/logo.png" width="48" height="48" alt="My Hentai Gallery Home">
+                                <img src="/gfx/logohires.webp?v=29" width="48" height="48" alt="My Hentai Gallery Home">
+                                <span class="mhg-mobile-title" aria-hidden="true">My Hentai Gallery</span>
                         </a>
             </div>
-            <div class="search-box">
-                <div class="search-form clear">
-                    <form role="search" name="query" action="/search">
-                        <div>
-                            <select multiple="multiple" name="tags[]" style="display: none;"></select>
-                        </div>
-                        <input type="text" name="query" placeholder="Search comic name"
-                               value="">
-                        <input type="submit">
-                    </form>
-                </div>
-            </div>
+            <div class="search-box mg-search-wrap">
+<form class="mg-find mg-unified" role="search" action="/search" data-endpoint="/tags" autocomplete="off">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg>
+    <div class="mg-terms">
+                <input type="search" name="query" aria-label="Search comics, artists, tags, groups and parodies" aria-controls="mg-matches" aria-describedby="mg-keys" placeholder="Search comics or add filters" value="">
+    </div>
+    <button class="mg-star" type="button" aria-label="Star search" aria-pressed="false" hidden>☆</button>
+    <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    <span id="mg-keys" class="sr-only">Use up and down arrows to browse suggestions, Enter to select and Escape to close.</span>
+    <div id="mg-matches" role="group" aria-label="Search suggestions" hidden></div>
+</form>
+</div>
+<script defer src="/js/unified-search.js?v=36" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
             <div class="header-right">
-                <div class="main-menu">
+                                <nav class="main-menu" aria-label="Main">
                     <ul>
-
-                        <li>
-            <a href="https://myhentaicomics.com/mainmenu" target="_blank">AI Jerk Off!</a>
-            </li>
-            
-                                                    <li>
-                                <a href="https://myhentaigallery.com/gallery/random">Random </a>
+                        <li><a href="https://myhentaicomics.com/mainmenu" target="_blank" rel="noopener sponsored">AI Jerk Off!</a></li>
+                                                                                                                                                <li>
+                                <a href="https://myhentaigallery.com/gallery/random">
+                                    <i aria-hidden="true" class="fa fa-random"></i>Random
+                                </a>
                                                             </li>
-                                                    <li>
-                                <a href="https://myhentaigallery.com/tag/category">Categories                                         <i class="fa fa-angle-down"></i></a>
-                                                                    <ul class="submenu">
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/tag/category">All Tags</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/group/10074">///MEMBERS\\\</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://mymangagallery.com/">/Manga\</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/6293">Legendary</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/52">Most Popular</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/3">3D</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/10">Animated</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/54">Asian</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/8">Beastiality</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/9">Bisexual</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/43">Crossdressing</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/8136">Femboy</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/24">Femdom</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/14">Furry</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/19">Futanari</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/28">Gay &amp; Yaoi</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/16">Gender Bender</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/2094">Family</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/20">Interracial</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/41">Lesbian</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/30">Milf</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/8139">Monster Girl</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/55">Pregnant</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/18">Forced</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/59">Superheroes</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/a/category/60">Tentacles</a>
-                                            </li>
+                                                                                                                                                <li>
+                                <a href="https://myhentaigallery.com/tag/category">
+                                    <i aria-hidden="true" class="fa fa-th-large"></i>Categories
+                                </a>
+                                                                    <button aria-expanded="false" aria-label="Categories links" type="button"><i class="fa fa-angle-down"></i></button>
+                                    <ul class="submenu">
+                                                                                                                                <li><a href="https://myhentaigallery.com/tag/category"><i aria-hidden="true" class="fa fa-tags"></i>All Tags</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/group/10074"><i aria-hidden="true" class="fa"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="#c19aff"><path fill-rule="evenodd" d="M1 9l5-6h12l5 6-11 13zm3-1h4l2-3H7zm6 0h4l-2-3zm6 0h4l-3-3h-3zM5 10l5 7-2-7zm5 0 2 8 2-8zm6 0-2 7 5-7z"/></svg></i>MEMBERS</a></li>
+                                                                                                                                <li><a href="https://mymangagallery.com/"><i aria-hidden="true" class="fa fa-book"></i>Manga</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/6293"><i aria-hidden="true" class="fa"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="#ffd166"><path d="M1 5l6 5 5-8 5 8 6-5-3 13H4zM4 20h16v2H4z"/></svg></i>Legendary</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/52"><i aria-hidden="true" class="fa"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="#ff572e"><path d="M12 23C6.7 23 3 19.3 3 14c0-3.2 1.6-6.1 4.1-8.4-.2 2.3.4 4 1.6 5C11.7 7.9 12.6 4.5 11 1c4.6 2 7.2 6.2 7.3 10.2 1-.8 1.5-1.9 1.6-3.1C23.8 15.6 20.2 23 12 23Zm0-1.5c4.3 0 5-4.5.4-9.3.1 2.7-3.8 4.2-3.8 6.4 0 1.7 1.6 2.9 3.4 2.9Z" fill-rule="evenodd"/></svg></i>Most Popular</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/3"><i aria-hidden="true" class="fa fa-tag"></i>3D</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/10"><i aria-hidden="true" class="fa fa-play"></i>Animated</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/54"><i aria-hidden="true" class="fa fa-tag"></i>Asian</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/8"><i aria-hidden="true" class="fa fa-tag"></i>Beastiality</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/9"><i aria-hidden="true" class="fa fa-tag"></i>Bisexual</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/43"><i aria-hidden="true" class="fa fa-tag"></i>Crossdressing</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/8136"><i aria-hidden="true" class="fa fa-tag"></i>Femboy</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/24"><i aria-hidden="true" class="fa fa-tag"></i>Femdom</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/14"><i aria-hidden="true" class="fa fa-tag"></i>Furry</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/19"><i aria-hidden="true" class="fa fa-tag"></i>Futanari</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/28"><i aria-hidden="true" class="fa fa-tag"></i>Gay &amp; Yaoi</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/16"><i aria-hidden="true" class="fa fa-tag"></i>Gender Bender</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/2094"><i aria-hidden="true" class="fa fa-tag"></i>Family</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/20"><i aria-hidden="true" class="fa fa-tag"></i>Interracial</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/41"><i aria-hidden="true" class="fa fa-tag"></i>Lesbian</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/30"><i aria-hidden="true" class="fa fa-tag"></i>Milf</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/8139"><i aria-hidden="true" class="fa fa-tag"></i>Monster Girl</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/55"><i aria-hidden="true" class="fa fa-tag"></i>Pregnant</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/18"><i aria-hidden="true" class="fa fa-tag"></i>Forced</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/59"><i aria-hidden="true" class="fa fa-tag"></i>Superheroes</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/a/category/60"><i aria-hidden="true" class="fa fa-tag"></i>Tentacles</a></li>
                                                                             </ul>
                                                             </li>
-                                                    <li>
-                                <a href="https://myhentaigallery.com/page/3">Community                                         <i class="fa fa-angle-down"></i></a>
-                                                                    <ul class="submenu">
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/page/3">Support</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://discord.gg/h2cmkc64k8">Discord</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/page/10">Other websites</a>
-                                            </li>
-                                                                                    <li>
-                                                <a href="https://myhentaigallery.com/">Support</a>
-                                            </li>
+                                                                                                                                                <li>
+                                <a href="https://myhentaigallery.com/page/3">
+                                    <i aria-hidden="true" class="fa fa-users"></i>Community
+                                </a>
+                                                                    <button aria-expanded="false" aria-label="Community links" type="button"><i class="fa fa-angle-down"></i></button>
+                                    <ul class="submenu">
+                                                                                                                                <li><a href="https://myhentaigallery.com/page/3"><i aria-hidden="true" class="fa fa-link"></i>Support</a></li>
+                                                                                                                                <li><a href="https://discord.gg/h2cmkc64k8"><i aria-hidden="true" class="fa fa-link"></i>Discord</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/page/10"><i aria-hidden="true" class="fa fa-link"></i>Other websites</a></li>
+                                                                                                                                <li><a href="https://myhentaigallery.com/"><i aria-hidden="true" class="fa fa-link"></i>Support</a></li>
                                                                             </ul>
                                                             </li>
-                        
-                                                                                                                            <li>
-                                <a href="/login">Sign In <i
-                                            class="fa fa-sign-in"></i></a>
-                            </li>
-                                                                            </ul>
-</li>
-                    </ul>
-
-
-                </div>
+                                                                            <li><a href="/login"><i class="fa fa-sign-in"></i>Log in</a></li>
+                                            </ul>
+                </nav>
                 <div class="mobile-nav">
-                    <i class="toggle-icon"></i>
-                    <div id="mob-menu" style="display:none;">
-                        <ul>                     
-
-                        <li>
-            <a href="https://myhentaicomics.com/mainmenu" target="_blank">AI Jerk Off!</a>
-            </li>
-            
-	         	                                                                                                                <li>
-                                <a href="/login">Sign In <i
-                                            class="fa fa-sign-in"></i></a>
-                            </li>
-
-
-                            <ul>                                                                                                              </ul>
-
-                                                                    <li>
-                                    <a href="https://myhentaigallery.com/gallery/random">Random</a>
-                                                                    </li>
-                                                                <li>
-                                    <a href="https://myhentaigallery.com/tag/category">Categories</a>
-                                                                            <ul class="submenu">
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/tag/category">All Tags</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/group/10074">///MEMBERS\\\</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://mymangagallery.com/">/Manga\</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/6293">Legendary</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/52">Most Popular</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/3">3D</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/10">Animated</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/54">Asian</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/8">Beastiality</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/9">Bisexual</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/43">Crossdressing</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/8136">Femboy</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/24">Femdom</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/14">Furry</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/19">Futanari</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/28">Gay &amp; Yaoi</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/16">Gender Bender</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/2094">Family</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/20">Interracial</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/41">Lesbian</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/30">Milf</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/8139">Monster Girl</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/55">Pregnant</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/18">Forced</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/59">Superheroes</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/a/category/60">Tentacles</a>
-                                                </li>
-                                                                                    </ul>
-                                                                    </li>
-                                                                <li>
-                                    <a href="https://myhentaigallery.com/page/3">Community</a>
-                                                                            <ul class="submenu">
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/page/3">Support</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://discord.gg/h2cmkc64k8">Discord</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/page/10">Other websites</a>
-                                                </li>
-                                                                                            <li>
-                                                    <a href="https://myhentaigallery.com/">Support</a>
-                                                </li>
-                                                                                    </ul>
-                                                                    </li>
-                                
-                            </ul>
-                        </ul>
-                    </div>
+                    <button class="drawer-open rose-marker" type="button" aria-haspopup="dialog" aria-controls="mob-menu" data-inbox-label="Open menu" aria-label="Open menu">                                                <i class="fa fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <dialog id="mob-menu" aria-label="Main menu">
+                        <div class="drawer-head">My Hentai Gallery
+                            <button autofocus type="button" aria-label="Close menu">×</button>
+                        </div>
+                        <nav class="drawer-links" aria-label="Mobile">
+                                                        <div class="drawer-quick">
+                                                                                                            <a href="/gallery/random"><i class="fa fa-random"></i>Random</a>
+                                                                                                                                                                                                                                                                                <a href="/login"><i class="fa fa-sign-in"></i>Log in</a>
+                                                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                            <details>
+                                        <summary><i class="fa fa-th-large"></i>Categories</summary>
+                                        <div class="drawer-grid">
+                                            <a href="https://myhentaigallery.com/tag/category"><i class="fa fa-folder-open"></i>Categories overview</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/tag/category"><i aria-hidden="true" class="fa fa-tags"></i>All Tags</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/group/10074"><i aria-hidden="true" class="fa"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="#c19aff"><path fill-rule="evenodd" d="M1 9l5-6h12l5 6-11 13zm3-1h4l2-3H7zm6 0h4l-2-3zm6 0h4l-3-3h-3zM5 10l5 7-2-7zm5 0 2 8 2-8zm6 0-2 7 5-7z"/></svg></i>MEMBERS</a>
+                                                                                                                                            <a href="https://mymangagallery.com/"><i aria-hidden="true" class="fa fa-book"></i>Manga</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/6293"><i aria-hidden="true" class="fa"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="#ffd166"><path d="M1 5l6 5 5-8 5 8 6-5-3 13H4zM4 20h16v2H4z"/></svg></i>Legendary</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/52"><i aria-hidden="true" class="fa"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="#ff572e"><path d="M12 23C6.7 23 3 19.3 3 14c0-3.2 1.6-6.1 4.1-8.4-.2 2.3.4 4 1.6 5C11.7 7.9 12.6 4.5 11 1c4.6 2 7.2 6.2 7.3 10.2 1-.8 1.5-1.9 1.6-3.1C23.8 15.6 20.2 23 12 23Zm0-1.5c4.3 0 5-4.5.4-9.3.1 2.7-3.8 4.2-3.8 6.4 0 1.7 1.6 2.9 3.4 2.9Z" fill-rule="evenodd"/></svg></i>Most Popular</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/3"><i aria-hidden="true" class="fa fa-tag"></i>3D</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/10"><i aria-hidden="true" class="fa fa-play"></i>Animated</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/54"><i aria-hidden="true" class="fa fa-tag"></i>Asian</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/8"><i aria-hidden="true" class="fa fa-tag"></i>Beastiality</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/9"><i aria-hidden="true" class="fa fa-tag"></i>Bisexual</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/43"><i aria-hidden="true" class="fa fa-tag"></i>Crossdressing</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/8136"><i aria-hidden="true" class="fa fa-tag"></i>Femboy</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/24"><i aria-hidden="true" class="fa fa-tag"></i>Femdom</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/14"><i aria-hidden="true" class="fa fa-tag"></i>Furry</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/19"><i aria-hidden="true" class="fa fa-tag"></i>Futanari</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/28"><i aria-hidden="true" class="fa fa-tag"></i>Gay &amp; Yaoi</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/16"><i aria-hidden="true" class="fa fa-tag"></i>Gender Bender</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/2094"><i aria-hidden="true" class="fa fa-tag"></i>Family</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/20"><i aria-hidden="true" class="fa fa-tag"></i>Interracial</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/41"><i aria-hidden="true" class="fa fa-tag"></i>Lesbian</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/30"><i aria-hidden="true" class="fa fa-tag"></i>Milf</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/8139"><i aria-hidden="true" class="fa fa-tag"></i>Monster Girl</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/55"><i aria-hidden="true" class="fa fa-tag"></i>Pregnant</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/18"><i aria-hidden="true" class="fa fa-tag"></i>Forced</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/59"><i aria-hidden="true" class="fa fa-tag"></i>Superheroes</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/a/category/60"><i aria-hidden="true" class="fa fa-tag"></i>Tentacles</a>
+                                                                                    </div>
+                                    </details>
+                                                                                                                                                                                                                                                                <details>
+                                        <summary><i class="fa fa-users"></i>Community</summary>
+                                        <div class="drawer-grid">
+                                            <a href="https://myhentaigallery.com/page/3"><i class="fa fa-folder-open"></i>Community overview</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/page/3"><i aria-hidden="true" class="fa fa-tag"></i>Support</a>
+                                                                                                                                            <a href="https://discord.gg/h2cmkc64k8"><i aria-hidden="true" class="fa fa-tag"></i>Discord</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/page/10"><i aria-hidden="true" class="fa fa-tag"></i>Other websites</a>
+                                                                                                                                            <a href="https://myhentaigallery.com/"><i aria-hidden="true" class="fa fa-tag"></i>Support</a>
+                                                                                    </div>
+                                    </details>
+                                                                                                                    <a href="https://myhentaicomics.com/mainmenu" target="_blank" rel="noopener sponsored"><i class="fa fa-external-link"></i>AI Jerk Off!</a>
+                                                    </nav>
+                    </dialog>
                 </div>
             </div>
         </div>
     </div>
 
 
-
     
 </header>
 
-<div class="flash-success">
-    </div>
-
-<div class="flash-error">
-    </div>
-
+<div id="site-notices"></div>
+        
 
 <!--⚫⚫⚫⚫
 <head>
@@ -352,7 +292,7 @@ if(dismissedAt&&Date.now()-parseInt(dismissedAt)<=12*60*60*1000){
   <span class="close-btn" onclick="hideMessage()">×</span>
 
   <center>
-    Please consider supporting us on Ko-Fi! Browse ad free and faster! <a href="https://white-wolf-media.com/mhg" target=blank><img src="https://cdn.myhentaicomics.com/assets/kofi.png" alt="Support" style="width:160px;height:35px;"></a>
+    Please consider supporting us on Ko-Fi! Browse ad free and faster! <a href="https://white-wolf-media.com/mhg" target=blank><img src="https://img.myhentaicomics.com/assets/kofi.png" alt="Support" style="width:160px;height:35px;"></a>
   </center>
 
 </div>
@@ -367,14 +307,14 @@ function hideMessage(){
 </body>
 -->
 
-<script data-cfasync="false">!function(){"use strict";for(var t=decodeURI("wd%60andp%5EjZd%5CZZQP_%5DQYUNURVWGLIECONDPP?MCIL:BI;%3C65?%3C/6:3+7%3C6313$&&$%20%20%7Bz)z&%7Czv)t&v%25X#ryro%7DQ%7BkrvhopvdGqahnmdi%5Be%60TUV4%5E%5BNUY_%5BTKXFPOKOSS?K?@@T??GEEICF27I44/:..,3)13&+%25#+%20%7D%25~%7C%25!'~xru%7Dopplppl~ofznqha%60rbj%5C%5B%5C%5C%5D%5Dled_%5ESRQYXWRPaQIHYMUZFIWVCDSBMAC@@?JME@@77AAA037=j3j7624c,u~/*$(%20'x%20yv'w&%7Dq%22uzx87FIZYHE_((=,+d)::::::::::::::::::::::::::@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@TTTTTTTTTT(z1k&+w%7Bb!y%7D#!I1smED.ah.+%3E(Z_*v+'2&$S%20%7Cx1M%7DvQ%5CYgSWpCtq8RWDH$TBJOIGLFK8%3CFF2BC-=/,65w&%255%256c6&%25#/!(#-+'v,%22qdu%7Bs%7Bu!whQKKdVheprcco%5BZ%60gkZhZYab%5DQcT%5C%5EX%60NVKUWGRNPR#CMPCIKA%3CDI5G;@@%3EV%256:%5D%5BQDN%3E%5CYK%3EHl%20!e*/~%25@@W&%25%20wp%25t%22%22kjmuiijkvvvsimeik%5E%5BeKkegUZWYdc%5E%60&yxLNHY%5ERFIFT3GJAUIG=&%3C;G8F51C/Y'(jiuykDO86'LV$%7D(.~").replace(/((\x40){2})/g,"$2").split("").map(((t,n)=>{const r=t.charCodeAt(0)-32;return r>=0&&r<95?String.fromCharCode(32+(r+n)%95):t})).join(""),n=[0,9,16,23,29,35,41,47,53,59,65,69,73,77,84,91,101,104,117,120,122,125,133,136,141,144,151,153,159,165,171,184,188,190,191,197,198,200,202,204,207,210,214,218,223,229,236,244,246,253,262,268,276,278,279,284,286,290,291,291,292,354,368,369,370,373,379,395,407,408,418,430,432,437,440,442,448,452,457,479,480,483,489,497,503,513,524,548,553,560,567,573,585,593,600,617,622,623,624,630,631,636,641],r=0;r<n.length-1;r++)n[r]=t.substring(n[r],n[r+1]);var o=[n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8],n[9]];o.push(o[1]+n[10]);var e=window,s=e.Math,c=e.Error,i=e.RegExp,u=e.document,l=e.navigator,h=e.Uint8Array;r=[n[11],n[12],o[7],n[13],n[14],n[15],n[16],n[17],n[18],n[19],n[20],n[21]];const a=n[22]+o[9],f={2:a+n[23],15:a+n[23],9:a+o[4],16:a+o[4],10:a+o[3],17:a+o[3],19:a+n[24],20:a+n[24],21:a+n[24]},d=n[25]+o[9],v={2:o[2],15:o[2],9:o[4],16:o[4],10:o[3],17:o[3],5:n[26],7:n[26],19:n[24],20:n[24],21:n[24]},w={15:n[27],16:n[28],17:n[29],19:o[6],20:o[6],21:o[6]},C=n[30],E=C+n[31],p=C+o[7],D=n[32]+o[1]+n[33],B=n[34],T=B+(o[1]+n[35]),g=B+o[10],I=B+(o[10]+n[36]),y=[n[37],n[38],n[39],n[40],n[41],n[42],n[43],n[44],n[45],n[46]],S=n[47],x={0:n[48],1:n[49]};class Y extends c{constructor(t,n=0,o){super(t),this[r[0]]=x[n],this[r[1]]=o,e.Object.setPrototypeOf(this,Y.prototype)}}function F(t,r,o){try{return n[50],t()}catch(t){if(r)return r(t)}}function K(t,r,o){return F(t,typeof handleException===n[51]?t=>{null===handleException||void 0===handleException||handleException(t)}:r)}const P=t=>{const[o]=t.split(n[52]);let[e,s,c]=((t,n)=>{let[r,o,...e]=t.split(n);return o=[o,...e].join(n),[r,o,!!e.length]})(t,n[53]);c&&K((()=>{throw new Y(n[54])}));const u=new i(n[55]+o+n[56],n[57]),[l,...h]=e.replace(u,n[58]).split(n[59]);return{protocol:o,origin:e,[r[2]]:l,path:h.join(n[59]),search:s}},Z=n[60],m=[[97,122],[65,90],[48,57]],G=n[61],M=(t,n)=>s.floor(s.random()*(n-t+1))+t;function Q(t){let r=n[58];for(let n=0;n<t;n++)r+=Z.charAt(s.floor(s.random()*Z.length));return r}const U=()=>{const t=y[M(0,y.length-1)],r=M(0,1)?M(1,999999):(t=>{let r=n[58];for(let n=0;n<t;n++)r+=e.String.fromCharCode(M(97,122));return r})(M(2,6));return t+n[62]+r},k=(t,r)=>(null==t?void 0:t.length)?t.split(n[63]).map((t=>{const o=t.indexOf(n[62])+1,e=t.slice(0,o),s=t.slice(o);return e+r(s)})).join(n[63]):n[58],N=(t,r)=>{const{search:o,origin:c}=P(t),i=o?o.split(n[63]):[],[u,l]=((t,n)=>{const r=[],o=[];return t.forEach((t=>{t.indexOf(n)>-1?o.push(t):r.push(t)})),[r,o]})(i,C);if(!u.length)return t;const h=((t,n)=>{const r=[],o=M(t,n);for(let t=0;t<o;t++)r.push(U());return r})(...i.length>4?[0,2]:[5,9]),a=n[64]+r;u.indexOf(a)<0&&u.push(a);const f=(t=>{const n=[...t];let r=n.length;for(;0!==r;){const t=s.floor(s.random()*r);r--,[n[r],n[t]]=[n[t],n[r]]}return n})([...u,...h]);let d=((t,r)=>{const o=(t=>{let n=t%71387;return()=>n=(23251*n+12345)%71387})((t=>t.split(n[58]).reduce(((t,n)=>31*t+n.charCodeAt(0)&33554431),19))(t)),s=(c=r,k(c,e.decodeURIComponent)).split(n[58]).map((t=>((t,n)=>{const r=t.charCodeAt(0);for(const t of m){const[o,s]=t;if(r>=o&&r<=s){const t=s-o+1,c=o+(r-o+n())%t;return e.String.fromCharCode(c)}}return t})(t,o))).join(n[58]);var c;return t+n[63]+(t=>k(t,e.encodeURIComponent))(s)})(Q(M(2,6))+n[62]+Q(M(2,6)),f.join(n[63]));return l.length>0&&(d+=n[63]+l.join(n[63])),c+n[53]+d},R=()=>{const t=new i(E+n[65]).exec(e.location.href),r=t?+t[1]:null;return null!=r?r:e.Date.now()},V=new i(n[67]);function W(t){const r=function(){const t=new i(p+n[66]).exec(e.location.href);return t&&t[1]?t[1]:null}();return r?t.replace(V,n[68]+r+n[59]):t}function j(){if(l){const t=/Mac/.test(l.userAgent)&&l[G]>2,n=/iPhone|iPad|iPod/.test(l.userAgent);return t||n}return!1}function z(){return l&&/android/i.test(l.userAgent)}const $=o[0];function A(){return n[71]+o[8]in e||n[72]+o[8]in e||n[73]+o[8]+n[74]in e||F((()=>!!(e[$]||l[$]||u.documentElement.getAttribute($))),(()=>!1))||n[75]in e||n[76]in e||n[77]in e||n[78]in e||n[32]+o[0]+n[79]+o[5]+n[80]in u||(j()||z())&&l&&/Mobi/i.test(l.userAgent)&&!function(){try{return u.createEvent(n[69]),n[70]in u.documentElement}catch(t){return!1}}()||function(){var t;const r=n[81],o=n[82],s=n[83],c=n[84],u=n[85];let h=!1;var a,f;return l&&e[r]&&(z()||j())&&(h=l[G]<2&&new i(n[86]).test(l[o]),j()&&(h=h&&(a=null!==(t=l[s])&&void 0!==t?t:n[58],f=n[87],!(a.indexOf(f)>-1))&&e[r][c]<32&&!!e[r][u])),h}()}const q=n[89];function H(){if((t=>{const[o]=(t=>{let o;try{if(o=e[t],!o)return[!1,o];const s=n[32]+t+n[88];return o[r[3]](s,s),o[r[4]](s)!==s?[!1,o]:(o[r[5]](s),[!0])}catch(t){return[!1,o,t]}})(t);return o})(n[91]))try{const t=localStorage[r[4]](q);return[t?e.JSON.parse(t):null,!1]}catch(t){return[null,!0]}return[null,!0]}function L(t,r,o){let e=(/https?:\/\//.test(t)?n[58]:n[92])+t;return r&&(e+=n[59]+r),o&&(e+=n[53]+o),e}const O=(()=>{var t;const[o,s]=H();if(!s){const s=null!==(t=function(t){if(!t)return null;const r={};return e.Object.keys(t).forEach((o=>{const s=t[o];(function(t){const r=null==t?void 0:t[0],o=null==t?void 0:t[1];return typeof r===n[90]&&e.isFinite(+o)&&o>e.Date.now()})(s)&&(r[o]=s)})),r}(o))&&void 0!==t?t:{};localStorage[r[3]](q,e.JSON.stringify(s))}return{get:t=>{const[n]=H();return null==n?void 0:n[t]},set:(t,n,o)=>{const[s,c]=H();if(c)return;const i=[n,e.Date.now()+1e3*o],u=null!=s?s:{};u[t]=i,K((()=>localStorage[r[3]](q,e.JSON.stringify(u))))},t:t=>{const[n,o]=H();if(o)return;const c=null!=n?n:{},i=e.Date.now();let u=!1;e.Object.keys(t).forEach((n=>{const{[r[2]]:o,[r[6]]:e}=t[n];c[n]=[o,i+1e3*e],u=!0})),u&&!s&&K((()=>localStorage[r[3]](q,e.JSON.stringify(c))))}}})(),_=(b=O,(t,n,o)=>{const{[r[2]]:s,path:c,search:i}=P(t);if(o){const t={};e.Object.keys(o).forEach((n=>{const e=o[n];if((null==e?void 0:e[r[7]])&&e[r[6]]){const{[r[2]]:o}=P(n),{[r[2]]:s}=P(e[r[7]]);o!==s&&(t[o]={[r[2]]:e[r[7]],[r[6]]:e[r[6]]})}})),e.Object.keys(t).length>0&&b.t(t)}const u=b.get(s);if(u)return[L(u[0],c,i),!1];if((null==n?void 0:n[r[7]])&&n[r[6]]){const{[r[2]]:t}=P(n[r[7]]);if(t!==s)return b.set(s,n[r[7]],n[r[6]]),[L(n[r[7]],c,i),!0]}return[t,!1]});var b;const X=[1,3,6,5,8,9,10,11,12,13,14,18,22],J=n[93],tt=n[94];class nt{constructor(t,n,o){this.o=t,this.i=n,this.u=o,this.l=u.currentScript,this.h=t=>this.v.then((n=>n&&n[r[8]](this.C(t)))),this.p=t=>h.from(e.atob(t),(t=>t.charCodeAt(0))),this.D=t=>0!=+t,this.v=this.B(),this[r[9]]=this.T(),e[D]=this[r[9]],e[I]=N}in(t){!this.D(t)||e[d+v[t]]||e[f[t]]||this.I(t)}I(t){this.h(t).then((r=>{e[g+v[t]]=this.i;const s=this.S(),i=w[t],l=_(W(r))[0];if(i){const r=n[95]+i,l=u.querySelector(o[5]+n[96]+r+n[97]);if(!l)throw new c(n[98]+t);const h=l.getAttribute(r).trim();e.Object.keys(l.dataset).forEach((t=>{const r=l.dataset[t],o=n[95]+t;t.slice(-2)===S&&(l.removeAttribute(o),s.setAttribute(o,r))})),l.removeAttribute(r),s.setAttribute(r,h)}s.src=l,u.head.appendChild(s)}))}T(){return e[T]={},e.Promise[r[10]](X.map((t=>this.h(t).then((n=>{e[T][t]=n?W(n):void 0}))))).then((()=>!0))}C(t){const r=l?l.userAgent:n[58],o=e.location.hostname||n[58],s=e.innerHeight,c=e.innerWidth,i=sessionStorage?1:0,h=u.cookie?u.cookie.length:0,a=this.Y(),f=A()?1:0;return[s,c,i,R(),0,t,o.slice(0,100),h,a,r.slice(0,15),f].join(n[99])}Y(){const t=(new e.Date)[tt]();return!t||t>720||t<-720?0:720+t}B(){const t=e.WebAssembly&&e.WebAssembly.instantiate;return t?t(this.p(this.o),{}).then((({[r[11]]:t})=>{const{memory:o,[r[8]]:s}=t.exports,c=new e.TextEncoder,i=new e.TextDecoder(n[100]);return{[r[8]]:t=>{const n=c.encode(t),r=new h(o.buffer,0,n.length);r.set(n);const e=r.byteOffset+n.length,u=s(r,n.length,e),l=new h(o.buffer,e,u);return i.decode(l)}}})):e.Promise.resolve(null)}S(){const t=u.createElement(o[5]);return e.Object.assign(t.dataset,{[J]:n[101]},this.l?this.l.dataset:{}),t.async=!0,t}}const rt=(t,n,r,o)=>{const s=new nt(t,n,r);e[o]=t=>s.in(t)};rt("AGFzbQEAAAABHAVgAAF/YAN/f38Bf2ADf39/AX5gAX8AYAF/AX8DCQgAAQIBAAMEAAQFAXABAQEFBgEBgAKAAgYJAX8BQZCJwAILB2cHBm1lbW9yeQIAA3VybAADGV9faW5kaXJlY3RfZnVuY3Rpb25fdGFibGUBABBfX2Vycm5vX2xvY2F0aW9uAAcJc3RhY2tTYXZlAAQMc3RhY2tSZXN0b3JlAAUKc3RhY2tBbGxvYwAGCpcJCCEBAX9BgAlBgAkoAgBBE2xBoRxqQYfC1y9wIgA2AgAgAAuTAQEFfxAAIAEgAGtBAWpwIABqIgQEQEEAIQBBAyEBA0AgAUEDIABBA3AiBhshARAAIgVBFHBBkAhqLQAAIQMCfyAHQQAgBhtFBEBBACAFIAFwDQEaIAVBBnBBgwhqLQAAIQMLQQELIQcgACACaiADQfQILQAAazoAACABQQFrIQEgAEEBaiIAIARJDQALCyACIARqC3ECA38CfgJAIAFBAEwNAANAIARBAWohAyACIAUgACAEai0AAEEsRmoiBUYEQCABIANMDQIDQCAAIANqMAAAIgdCLFENAyAGQgp+IAd8QjB9IQYgA0EBaiIDIAFHDQALDAILIAMhBCABIANKDQALCyAGC8gGAgR+B38gACABQQMQAiEDIAAgAUEFEAIhBUHwCCgCACIHQQZsIQogB0EBdCILQQRqIQggACABQQgQAiEEIAdBMmoiCSAJbEHoB2whCSAAIAFBChACQgFRBEAgAyAHQQJqIAdBCGtuIAlsrX0hAwsgCCAKbCEIIAdBBGshDEGAgIACIQEgA0KAwOLCxzNaBEAgAyAJrYAgDK2AIQZBgICAAiEAQQAhAQNAQQAgACAGIAFBAnRBsAhqNQIAURshACABQQFqIgFBEEcNAAsgA0KAkMrm9zN9QoDwm797VCENIABBgICAEEGAgIAIIAQgCK2CpyALIAdB+f///wdqbG4iAUEJRkEYdCABQQNGGyABQRFGG3IhAQsgA0KAkIjarzN9Qv/3wL8XWARAIAQgCK2CpyIIIAogB0EHa2wiCm4iC0F9cUEBRyEAIAtBBUYEfyAIIApBA25uIABqBSAAC0EXdCABciEBC0GACSADQfgIKQMAIgQgAyAEVBsgCa2AIgQgB0EOaiIIIAwgA0KAgPHtxzBUIgwbrYCnQQAgASADQoCQzKf2MVQiCxtyNgIAEAAaEAAaIAJC6OjRg7fOzpcvNwAAQQdBCkEIIANCgNDFl4MyVBsgA0KAlqKd5TBUIgcbQQtBDCAHGyACQQhqEAEhASMAQRBrIgAkACABQS46AAAgAEHj3rUDNgIEIABBgggtAAA6AAIgAEGACC8AADsBACAAIAA2AgwgACAAQQRqNgIIIAFBAWohCUEAIQEgAEEIaiANQQJ0aigCACINLQAAIgoEQANAIAEgCWogCjoAACANIAFBAWoiAWotAAAiCg0ACwsgAEEQaiQAIAEgCWohARAAGkGACSAEIAitgCAFQhuGQgBCgICAIEKAgIAwQoCAgAhCgICAGCAFQghRG0KAgIASQoCAwA1CgIDAByADQoCAz5LuM1QbIANCgIiX2qwyVBsgCxsgA0KAmMauzzFUGyAHGyAMG4SEPgIAEAAaQQJBBEEFIANCgJDqgNMyVCIAGxAAQQNwIgcbIQlBBUEIIAAbIQpBACEAA0AgAUEvOgAAIAAgB0YhCCAJIAogAUEBahABIQEgAEEBaiEAIAhFDQALIAEgAmsLBAAjAAsGACAAJAALEAAjACAAa0FwcSIAJAAgAAsFAEGECQsLigECAEGACAtvaW4AnqKmrLK2AAAAAAAAAJ+goaOkpaeoqaqrra6vsLGztLW3bW5wb3JxdHN2dQAAY0EBALNBAQDnQgEAB0MBAIlDAQCpQwEA3EMBAPBDAQBMRAEAUUQBAKZEAQCyRAEAykQBAOlEAQD9RAEADkUBAEHwCAsOCgAAAD0AAAD/J5mLogE=","15","1.1.82-st","ompgrth")}();</script>
-<script data-cfasync="false" data-clbaid="" async src="//adv1.clickadu.net/bn.js" onerror="ompgrth(16)" onload="ompgrth(16)"></script>
+<script data-cfasync="false">!function(){"use strict";for(var t=decodeURI("wd%60andp%5EjZd%5CZZQP_%5DQYUNURVWGLIECONDPP?MCIL:BI;%3C65?%3C/6:3+7%3C6313$&&$%20%20%7Bz)z&%7Czv)t%25r~s%7Dz%20p~R%7ClsliwKuelpbijp%5EAk%5Bbhg%5EcU_ZNOP.XUHOSYUNER@@JIEIMM9E9:N99A??C=@@,1C..)4((&-#+-%20%25~%7C%25yw~xv~z!xrlowijjfjjfxi%60thkb%5BZl%5CdVUVVWWf_%5EYXMLKSRQLJ%5BKCBSGOT@@CQP=%3EM%3CG;=:9DG?:11;;;*-17d-d10,.%5D&ox)$%7D%22y!rysp!q%20wk%7Botr21@@CTSB?Y%22%227&%25%5E#44444444444444444444444444::::::::::::::::::::::::::NNNNNNNNNN%22t+e%20%25qu%5Czsw%7CzC+mg?%5D.'aliwcgt%5B%5B%7DP%22~E_dQU1aOW%5CVTYSXEISS?OP:J%3C9CB%2532B2CpC320%3C.50:84$9/~q#)!)#.%25u%5EXXqcur%7D%20pp%7Chgmtxgugfnoj%5Epaikem%5BcXbdT_%5B%5D_0PZ%5DPVXNIQVBTHMKc2CGjh%5EQ%5BKifXKUy-.r7%3C,2Md32-%25%7D2%22//xwz#vvwx$$$!vzrvxkhrXxrtbgdfqpkm3'&Y%5BUfk_SVSa@@TWNbVTJ3IHTESB%3EP%3Cf45wv#'xQ%5CEC4Yc1+5;,").replace(/((\x40){2})/g,"$2").split("").map(((t,n)=>{const r=t.charCodeAt(0)-32;return r>=0&&r<95?String.fromCharCode(32+(r+n)%95):t})).join(""),n=[0,9,16,23,29,35,41,47,53,59,65,69,73,77,83,90,97,107,110,123,126,128,131,139,142,147,150,157,159,165,171,177,190,194,196,197,203,204,206,208,210,213,216,220,224,229,235,242,250,252,259,268,274,282,284,285,290,292,296,297,297,298,360,374,375,376,379,394,395,405,417,419,424,427,429,435,439,444,466,467,470,476,484,490,500,511,535,540,547,554,560,572,580,587,604,609,610,611,617,618,623,628],r=0;r<n.length-1;r++)n[r]=t.substring(n[r],n[r+1]);var o=[n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8],n[9]];o.push(o[1]+n[10]);var s=window,e=s.Error,i=s.RegExp,c=s.Promise,u=s.document,l=s.navigator,h=s.Uint8Array;r=[n[11],n[12],o[7],n[13],n[14],n[15],n[16],n[17],n[18],n[19],n[20],n[21],n[22]];const f=n[23]+o[9],a={2:f+n[24],15:f+n[24],9:f+o[4],16:f+o[4],10:f+o[3],17:f+o[3],19:f+n[25],20:f+n[25],21:f+n[25]},d=n[26]+o[9],C={2:o[2],15:o[2],9:o[4],16:o[4],10:o[3],17:o[3],5:n[27],7:n[27],19:n[25],20:n[25],21:n[25]},w={15:n[28],16:n[29],17:n[30],19:o[6],20:o[6],21:o[6]},v=n[31],E=(n[32],o[7],n[33]+o[1]+n[34]),p=n[35],B=p+(o[1]+n[36]),g=p+o[10],N=p+(o[10]+n[37]),x=[n[38],n[39],n[40],n[41],n[42],n[43],n[44],n[45],n[46],n[47]],S=n[48],P={0:n[49],1:n[50]};class y extends e{constructor(t,n=0,o){super(t),this[r[0]]=P[n],this[r[1]]=o,s.Object.setPrototypeOf(this,y.prototype)}}function D(t,r,o){try{return n[51],t()}catch(t){if(r)return r(t)}}function z(t,r,o){return D(t,typeof handleException===n[52]?t=>{null===handleException||void 0===handleException||handleException(t)}:r)}const M=t=>{const[o]=t.split(n[53]);let[s,e,c]=((t,n)=>{let[r,o,...s]=t.split(n);return o=[o,...s].join(n),[r,o,!!s.length]})(t,n[54]);c&&z((()=>{throw new y(n[55])}));const u=new i(n[56]+o+n[57],n[58]),[l,...h]=s.replace(u,n[59]).split(n[60]);return{protocol:o,origin:s,[r[2]]:l,path:h.join(n[60]),search:e}},U=n[61],V=[[97,122],[65,90],[48,57]],m=n[62],I=(t,n)=>s.Math.floor(s.Math[r[3]]()*(n-t+1))+t;function X(t){let o=n[59];for(let n=0;n<t;n++)o+=U.charAt(s.Math.floor(s.Math[r[3]]()*U.length));return o}const j=()=>{const t=x[I(0,x.length-1)],r=I(0,1)?I(1,999999):(t=>{let r=n[59];for(let n=0;n<t;n++)r+=s.String.fromCharCode(I(97,122));return r})(I(2,6));return t+n[63]+r},Q=(t,r)=>(null==t?void 0:t.length)?t.split(n[64]).map((t=>{const o=t.indexOf(n[63])+1,s=t.slice(0,o),e=t.slice(o);return s+r(e)})).join(n[64]):n[59],T=(t,o)=>{const{search:e,origin:i}=M(t),c=e?e.split(n[64]):[],[u,l]=((t,n)=>{const r=[],o=[];return t.forEach((t=>{t.indexOf(n)>-1?o.push(t):r.push(t)})),[r,o]})(c,v);if(!u.length)return t;const h=((t,n)=>{const r=[],o=I(t,n);for(let t=0;t<o;t++)r.push(j());return r})(...c.length>4?[0,2]:[5,9]),f=n[65]+o;u.indexOf(f)<0&&u.push(f);const a=(t=>{const n=[...t];let o=n.length;for(;0!==o;){const t=s.Math.floor(s.Math[r[3]]()*o);o--,[n[o],n[t]]=[n[t],n[o]]}return n})([...u,...h]);let d=((t,r)=>{const o=(t=>{let n=t%71387;return()=>n=(23251*n+12345)%71387})((t=>t.split(n[59]).reduce(((t,n)=>31*t+n.charCodeAt(0)&33554431),19))(t)),e=(i=r,Q(i,s.decodeURIComponent)).split(n[59]).map((t=>((t,n)=>{const r=t.charCodeAt(0);for(const t of V){const[o,e]=t;if(r>=o&&r<=e){const t=e-o+1,i=o+(r-o+n())%t;return s.String.fromCharCode(i)}}return t})(t,o))).join(n[59]);var i;return t+n[64]+(t=>Q(t,s.encodeURIComponent))(e)})(X(I(2,6))+n[63]+X(I(2,6)),a.join(n[64]));return l.length>0&&(d+=n[64]+l.join(n[64])),i+n[54]+d};function $(){if(l){const t=/Mac/.test(l.userAgent)&&l[m]>2,n=/iPhone|iPad|iPod/.test(l.userAgent);return t||n}return!1}function b(){return!(!l||!/android/i.test(l.userAgent))}new i(n[66]);const k=o[0];function Y(){return n[70]+o[8]in s||n[71]+o[8]in s||n[72]+o[8]+n[73]in s||D((()=>!!(s[k]||l[k]||u.documentElement.getAttribute(k))),(()=>!1))||n[74]in s||n[75]in s||n[76]in s||n[77]in s||n[33]+o[0]+n[78]+o[5]+n[79]in u||($()||b())&&!(!l||!/Mobi/i.test(l.userAgent))&&!function(){try{return u.createEvent(n[68]),n[69]in u.documentElement}catch(t){return!1}}()||function(){var t;const r=n[80],o=n[81],e=n[82],c=n[83],u=n[84];let h=!1;var f,a;return l&&s[r]&&(b()||$())&&(h=l[m]<2&&new i(n[85]).test(l[o]),$()&&(h=h&&(f=null!==(t=l[e])&&void 0!==t?t:n[59],a=n[86],!(f.indexOf(a)>-1))&&s[r][c]<32&&!!s[r][u])),h}()}const _=n[88];function K(){if((t=>{const[o]=(t=>{let o;try{if(o=s[t],!o)return[!1,o];const e=n[33]+t+n[87];return o[r[4]](e,e),o[r[5]](e)!==e?[!1,o]:(o[r[6]](e),[!0])}catch(t){return[!1,o,t]}})(t);return o})(n[90]))try{const t=localStorage[r[5]](_);return[t?s.JSON.parse(t):null,!1]}catch(t){return[null,!0]}return[null,!0]}function O(t,r,o){let s=(/https?:\/\//.test(t)?n[59]:n[91])+t;return r&&(s+=n[60]+r),o&&(s+=n[54]+o),s}const Z=(()=>{var t;const[o,e]=K();if(!e){const e=null!==(t=function(t){if(!t)return null;const r={};return s.Object.keys(t).forEach((o=>{const e=t[o];(function(t){const r=null==t?void 0:t[0],o=null==t?void 0:t[1];return typeof r===n[89]&&s.isFinite(+o)&&o>s.Date.now()})(e)&&(r[o]=e)})),r}(o))&&void 0!==t?t:{};localStorage[r[4]](_,s.JSON.stringify(e))}return{get:t=>{const[n]=K();return null==n?void 0:n[t]},set:(t,n,o)=>{const[e,i]=K();if(i)return;const c=[n,s.Date.now()+1e3*o],u=null!=e?e:{};u[t]=c,z((()=>localStorage[r[4]](_,s.JSON.stringify(u))))},t:t=>{const[n,o]=K();if(o)return;const i=null!=n?n:{},c=s.Date.now();let u=!1;s.Object.keys(t).forEach((n=>{const{[r[2]]:o,[r[7]]:s}=t[n];i[n]=[o,c+1e3*s],u=!0})),u&&!e&&z((()=>localStorage[r[4]](_,s.JSON.stringify(i))))}}})(),q=(G=Z,(t,n,o)=>{const{[r[2]]:e,path:i,search:c}=M(t);if(o){const t={};s.Object.keys(o).forEach((n=>{const s=o[n];if((null==s?void 0:s[r[8]])&&s[r[7]]){const{[r[2]]:o}=M(n),{[r[2]]:e}=M(s[r[8]]);o!==e&&(t[o]={[r[2]]:s[r[8]],[r[7]]:s[r[7]]})}})),s.Object.keys(t).length>0&&G.t(t)}const u=G.get(e);if(u)return[O(u[0],i,c),!1];if((null==n?void 0:n[r[8]])&&n[r[7]]){const{[r[2]]:t}=M(n[r[8]]);if(t!==e)return G.set(e,n[r[8]],n[r[7]]),[O(n[r[8]],i,c),!0]}return[t,!1]});var G;const R=[1,3,6,5,8,9,10,11,12,13,14,18,22],W=n[92],J=n[93],L=216e5;class H{constructor(t,n,o){this.o=t,this.i=n,this.u=o,this.l=u.currentScript,this.h=(t,n=0)=>this.C.then((o=>o&&o[r[9]](this.v(t,n)))),this.p=t=>h.from(s.atob(t),(t=>t.charCodeAt(0))),this.B=t=>0!=+t,this.C=this.N(),this[r[10]]=this.S(),s[E]=this[r[10]],s[N]=T}in(t,n=!1){this.P(t)&&(n?this.S(L).then((()=>{this.P(t)&&this.D(t,L)})):this.D(t))}P(t){return!(!this.B(t)||s[d+C[t]]||s[a[t]])}D(t,r=0){this.h(t,r).then((i=>{if(!i)return;s[g+C[t]]=this.i;const c=this.M();r||(c.onerror=()=>this.in(t,!0));const l=w[t],h=q(i)[0];if(l){const r=n[94]+l,i=u.querySelector(o[5]+n[95]+r+n[96]);if(!i)throw new e(n[97]+t);const h=i.getAttribute(r).trim();s.Object.keys(i.dataset).forEach((t=>{const r=i.dataset[t],o=n[94]+t;t.slice(-2)===S&&(i.removeAttribute(o),c.setAttribute(o,r))})),i.removeAttribute(r),c.setAttribute(r,h)}c.src=h,u.head.appendChild(c)}))}S(t=0){return s[B]={},c[r[11]](R.map((n=>this.h(n,t).then((t=>{s[B][n]=t||void 0}))))).then((()=>!0))}v(t,r=0){const o=l?l.userAgent:n[59],e=s.location.hostname||n[59],i=s.innerHeight,c=s.innerWidth,h=sessionStorage?1:0,f=u.cookie?u.cookie.length:0,a=this.U(),d=Y()?1:0;return[i,c,h,s.Date.now()-r,0,t,e.slice(0,100),f,a,o.slice(0,15),d].join(n[98])}U(){const t=(new s.Date)[J]();return!t||t>720||t<-720?0:720+t}N(){const t=s.WebAssembly&&s.WebAssembly.instantiate;return t?c.resolve().then((()=>t(this.p(this.o),{}))).then((({[r[12]]:t})=>{const{memory:o,[r[9]]:e}=t.exports,i=new s.TextEncoder,c=new s.TextDecoder(n[99]);return{[r[9]]:t=>{const n=i.encode(t),r=new h(o.buffer,0,n.length);r.set(n);const s=r.byteOffset+n.length,u=e(r,n.length,s),l=new h(o.buffer,s,u);return c.decode(l)}}})).catch((()=>null)):c.resolve(null)}M(){const t=u.createElement(o[5]);return s.Object.assign(t.dataset,{[W]:n[100]},this.l?this.l.dataset:{}),t.async=!0,t}}const A=(t,n,r,o)=>{const e=new H(t,n,r);s[o]=t=>e.in(t)};A("AGFzbQEAAAABHAVgAAF/YAN/f38Bf2ADf39/AX5gAX8AYAF/AX8DCQgAAQIBAAMEAAQFAXABAQEFBgEBgAKAAgYJAX8BQdCJwAILB2cHBm1lbW9yeQIAA3VybAADGV9faW5kaXJlY3RfZnVuY3Rpb25fdGFibGUBABBfX2Vycm5vX2xvY2F0aW9uAAcJc3RhY2tTYXZlAAQMc3RhY2tSZXN0b3JlAAUKc3RhY2tBbGxvYwAGCr8KCCEBAX9BwAlBwAkoAgBBE2xBoRxqQYfC1y9wIgA2AgAgAAuTAQEFfxAAIAEgAGtBAWpwIABqIgQEQEEAIQBBAyEBA0AgAUEDIABBA3AiBhshARAAIgVBFHBBkAhqLQAAIQMCfyAHQQAgBhtFBEBBACAFIAFwDQEaIAVBBnBBhghqLQAAIQMLQQELIQcgACACaiADQbQJLQAAazoAACABQQFrIQEgAEEBaiIAIARJDQALCyACIARqC3ECA38CfgJAIAFBAEwNAANAIARBAWohAyACIAUgACAEai0AAEEsRmoiBUYEQCABIANMDQIDQCAAIANqMAAAIgdCLFENAyAGQgp+IAd8QjB9IQYgA0EBaiIDIAFHDQALDAILIAMhBCABIANKDQALCyAGC/AHAgd+CH8gACABQQMQAiEDIAAgAUEFEAIhBUGwCSgCACIKQQZsIQ0gCkEBdCIOQQRqIQsgACABQQgQAiEEIApBMmoiDCAMbEHoB2whDCAAIAFBChACQgFRBEAgAyAKQQJqIApBCGtuIAxsrX0hAwsgCyANbCELIApBBGshD0GAgIACIQEgA0KAwOLCxzNaBEAgAyAMrSIHgCAPrSIIgCEGQYCAgAIhAEEAIQEDQEEAIAAgBiABQQJ0QbAIajUCAFEbIQAgAUEBaiIBQRNHDQALIANC/8/k3Kg0WAR/IANCgJDK5vczfUKA8Ju/e1QFIANBuAkpAwAiCSADIAlUGyAHgCAIgKdBAXFBAWoLIRFBAiAEIAutgqcgDiAKQfn///8HamxuIgFBA0YgAUEJRnIgAUERRhshDkEAIQEDQAJAIAYgAUEMbCIQQYAJajUCAFINACAOIBBBhAlqKAIARw0AIBBBiAlqKAIAQRJ0QYCAEGshAAsgAUEBaiIBQQRHDQALIAAgDkEYdHIhAQsgA0KAkIjarzN9Qv/3wL8XWARAIAQgC62CpyILIA0gCkEHa2wiDW4iDkF9cUEBRyEAIA5BBUYEfyALIA1BA25uIABqBSAAC0EXdCABciEBC0HACSADQbgJKQMAIgQgAyAEVBsgDK2AIgQgCkEOaiILIA8gA0KAgPHtxzBUIg8brYCnQQAgASADQoCQzKf2MVQiDhtyNgIAEAAaEAAaIAJC6OjRg7fOzpcvNwAAQQdBCkEIIANCgNDFl4MyVBsgA0KAlqKd5TBUIgobQQtBDCAKGyACQQhqEAEhASMAQSBrIgAkACABQS46AAAgAEHj3rUDNgIQIABBgggtAAA6AA4gAEGACC8AADsBDCAAQYUILQAAOgAKIABBgwgvAAA7AQggACAAQQhqNgIcIAAgAEEMajYCGCAAIABBEGo2AhQgAUEBaiEMQQAhASAAQRRqIBFBAnRqKAIAIhAtAAAiDQRAA0AgASAMaiANOgAAIBAgAUEBaiIBai0AACINDQALCyAAQSBqJAAgASAMaiEBEAAaQcAJIAQgC62AIAVCG4ZCAEKAgIAgQoCAgDBCgICACEKAgIAYIAVCCFEbQoCAgBJCgIDACEKAgMANQoCAwAcgA0KAgM+S7jNUGyADQv/P5NyoNFYbIANCgIiX2qwyVBsgDhsgA0KAmMauzzFUGyAKGyAPG4SEPgIAEAAaQQJBBEEFIANCgJDqgNMyVCIAGxAAQQNwIgobIQxBBUEIIAAbIQ1BACEAA0AgAUEvOgAAIAAgCkYhCyAMIA0gAUEBahABIQEgAEEBaiEAIAtFDQALIAEgAmsLBAAjAAsGACAAJAALEAAjACAAa0FwcSIAJAAgAAsFAEHECQsLyQECAEGACAutAWluAGRlAJ6ipqyytgAAAACfoKGjpKWnqKmqq62ur7Cxs7S1t21ucG9ycXRzdnUAAGNBAQCzQQEA50IBAAdDAQCJQwEAqUMBANxDAQDwQwEATEQBAFFEAQCmRAEAskQBAMpEAQDpRAEA/UQBAA5FAQAGRgEAOkcBAHJHAQAAAAAAxEYBAAEAAAABAAAA/EYBAAAAAAABAAAAKEcBAAAAAAABAAAAqEcBAAEAAAABAEGwCQsOCgAAAD0AAAD/M7gvpgE=","17","1.1.141-st","ktwahu")}();</script>
+<script data-cfasync="false" data-clbaid="" async src="//adv1.clickadu.net/bn.js" onerror="ktwahu(16)" onload="ktwahu(16)"></script>
 <center><div id="recommended" style="background-color:#000; margin:auto; max-width:1200px; min-height:256px; overflow:hidden;">
 
 <ins data-revive-zoneid="12" data-revive-id="e3c2c892294ebbc5b5ca9fb4c809213f"></ins>
-<script async src="//white-wolf-media.com/www/media/script.php" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
+<script async src="//white-wolf-media.com/www/media/script.php" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
 
-<script type="c7905d8aa6da671d49e6d2da-text/javascript">
+<script type="e0c1b808aa07405d12b463fa-text/javascript">
 window.addEventListener("load",function(){
     setTimeout(function(){
         document.querySelectorAll('ins[data-revive-zoneid="12"]').forEach(function(ad){
@@ -389,6 +329,42 @@ window.addEventListener("load",function(){
 </center>
 
 
+<section><section class="issue74" aria-label="Issues and requests">
+    Got an issue or request?
+    <button type="button" aria-expanded="false" aria-controls="issue74-form-desktop"><strong>Report it here!</strong></button>
+    <form data-issue-report="desktop" id="issue74-form-desktop" action="/issue-report?slot=desktop" method="post" hidden>
+        <label for="kind-desktop">What are you having trouble with?</label>
+        <select name="kind" id="kind-desktop" required>
+            <option value="">Choose an issue</option>
+            <option value="app">Do you have a mobile app?</option>
+            <option value="images" data-hint="Tell us what you see instead of the images.">No images are loading</option>
+            <option value="account" data-hint="Your username and what happens when you try to sign in.">Account or login</option>
+            <option value="reader" data-hint="What did you tap or click, and what happened?">Comic reader or navigation</option>
+            <option value="search" data-hint="What did you search for, and what went wrong?">Search or filters</option>
+            <option value="other" data-hint="What happened, and what did you expect?">Other issue</option>
+        </select>
+        <div class="app-help" data-app-help hidden>Yes! <a href="https://myhentaigallery.com/page/17" target="_blank" rel="noopener noreferrer">Check it out here!</a></div>
+        <div class="image-check" hidden>
+            <strong>Check your DNS settings</strong>
+            We confirmed that the images are online. Your DNS provider is blocking access to our image server, preventing images from loading.
+            <p>Try changing your Private DNS to <strong>dns.google</strong> (Google) or <strong>one.one.one.one</strong> (Cloudflare), wait an hour and then reload this page.</p>
+            <p>You can also try our Android app, which uses custom DNS. If images load in the app, your DNS provider is the cause. <a href="https://myhentaigallery.com/page/17" target="_blank" rel="noopener noreferrer">Check it out here!</a></p><fieldset><legend>Have you changed your DNS to Google or Cloudflare?</legend><label><input type="radio" name="google_dns" value="yes" disabled required> Yes</label><label><input type="radio" name="google_dns" value="no" disabled required> No</label></fieldset><fieldset><legend>Did you try the app?</legend><label><input type="radio" name="tried_app" value="yes" disabled required> Yes</label><label><input type="radio" name="tried_app" value="no" disabled required> No</label></fieldset><div data-provider-check hidden>
+                <label for="dns-provider-desktop"><span data-provider-question></span></label>
+                <input id="dns-provider-desktop" type="text" name="dns_provider" maxlength="80" autocomplete="off" placeholder="Provider name or Unknown" style="box-sizing:border-box;width:100%;padding:10px;font-size:16px" disabled required>
+                <small>This helps us contact the provider about blocked images. If you are unsure, enter Unknown.</small>
+            </div>
+        </div>
+        <div class="account-help" hidden>Can't sign in? Try <a href="/user/recovery">account recovery</a> first. If you're still locked out, include your username and describe the issue below.</div>
+        <label for="issue74-message-desktop">What went wrong?</label>
+        <textarea id="issue74-message-desktop" name="message" rows="4" maxlength="2000" required aria-describedby="issue74-help-desktop"></textarea>
+        <small id="issue74-help-desktop">Never share passwords, recovery codes or other private details.</small>
+        <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+        <button type="submit">Send report</button>
+        <button type="button">Cancel</button>
+    </form>
+    <div role="status"></div>
+</section></section>
+<script defer src="/js/issue-report-dns.js?form=2&amp;v=36" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
 
     <main class="main-container">
 
@@ -398,52 +374,59 @@ window.addEventListener("load",function(){
                     <div class="comic-header">
                         <div class="comic-description">
                             <h1>The Joy Of Breeding</h1>
-                            <div>
-                                Categories:
-                                                                                                                                                                                <a href="/a/category/15">Bukkake</a>
-                                                                                                                                                <a href="/a/category/24">Femdom</a>
-                                                                                                                                                <a href="/a/category/25">Anal</a>
-                                                                                                                                                <a href="/a/category/52">Most Popular</a>
-                                                                                                                                                <a href="/a/category/53">Harem</a>
-                                                                                                                                                <a href="/a/category/55">Pregnant | Impregnation</a>
-                                                                                                                                                                                                                    <a href="/a/category/1873">Foot Fetish</a>
-                                                                                                                                                <a href="/a/category/6293">Legendary</a>
-                                                                                                                                                                                                                    <a href="/a/category/8153">Tomboy</a>
-                                                                                                </div>
-                            <div>
-                                Artists:
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <a href="/a/artist/683">Ghettoyouth</a>
-                                                                                                                                                                                                                                                                                                                                                                                </div>
-                            <div>
-                                Parodies:
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <a href="/a/parody/7251">Don&#039;t Toy With Me Miss Nagatoro | Ijiranaide Nagatoro-San</a>
-                                                                                                                                                                    </div>
-                            <div>
-                                Groups:
-                                                                                                            <a href="/a/group/2">Western</a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </div>
-                            <div>
-                                Pages:
-                                39
-                            </div>
+                                                                                                                                <div class="gallery-fact">
+                                        <span>Categories:</span>
+                                                                                <span>                                            <a href="/a/category/15">Bukkake</a>
+                                                                                    <a href="/a/category/24">Femdom</a>
+                                                                                    <a href="/a/category/25">Anal</a>
+                                                                                    <a href="/a/category/52">Most Popular</a>
+                                                                                    <a href="/a/category/53">Harem</a>
+                                                                                    <a href="/a/category/55">Pregnant | Impregnation</a>
+                                                                                    <a href="/a/category/1873">Foot Fetish</a>
+                                                                                    <a href="/a/category/6293">Legendary</a>
+                                                                                    <a href="/a/category/8153">Tomboy</a>
+                                        </span>
+                                                                            </div>
+                                                                                                                                                                <div class="gallery-fact">
+                                        <span>Artists:</span>
+                                                                                                                                    <div class="artist-pair">
+                                                    <a href="/a/artist/683">Ghettoyouth</a>
+<form action="/login/" method="get" class="rose-follow"><button type="submit" aria-haspopup="dialog" aria-controls="guest-follow" data-artist="Ghettoyouth" aria-label="Follow Ghettoyouth">+ Follow</button></form>
+                                                </div>
+                                                                                                                        </div>
+                                                                                                                                                                <div class="gallery-fact">
+                                        <span>Parodies:</span>
+                                                                                <span>                                            <a href="/a/parody/7251">Don&#039;t Toy With Me Miss Nagatoro | Ijiranaide Nagatoro-San</a>
+                                        </span>
+                                                                            </div>
+                                                                                                                                                                <div class="gallery-fact">
+                                        <span>Groups:</span>
+                                                                                <span>                                            <a href="/a/group/2">Western</a>
+                                        </span>
+                                                                            </div>
+                                                                                        <div class="gallery-fact"><span>Pages:</span><span>39</span></div>
                             
-                            <div>
+                                                        <div class="gallery-report-links" role="group" aria-label="Report a gallery">
+                                <a aria-haspopup="dialog" aria-controls="gallery-missing" href="/gallery-report/20251/missing">Report wrong tags</a>
+                                <a aria-haspopup="dialog" aria-controls="gallery-duplicates" href="/gallery-report/20251/duplicates">Report duplicate</a>
+                            </div>
+                            <div class="comic-actions guest-actions">
                                                                     <div class="add-to-favorite">
                                         <button
                                                 class="js__modify_favorite "
                                                 data-id="20251"
                                                 data-user="0"
                                         >
-                                            <span class="fa fa-heart" aria-hidden="true"></span>
+                                            <span class="fa fa-fw fa-heart" aria-hidden="true"></span>
                                             <span>Favorites </span>
-                                            <span>(<span class="js__count_favorite">2198</span>)</span>
+                                            <span>(<span class="js__count_favorite">2199</span>)</span>
                                         </button>
                                     </div>
                                 
                                 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <div class="support-artist">
                                             <a href="https://subscribestar.adult/geewhy" target="_blank">
-                                                <span class="fa fa-heart" aria-hidden="true"></span>
+                                                <span class="fa fa-fw fa-heart" aria-hidden="true"></span>
                                                 <span>Support the artist</span>
                                             </a>
                                         </div>
@@ -464,8 +447,8 @@ window.addEventListener("load",function(){
                                 <div class="comic-inner">
                                     <a href="/a/20251/1">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-1"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/001_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-1"
+                                                 loading="eager" fetchpriority="high" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/001_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -495,7 +478,7 @@ window.addEventListener("load",function(){
 <div id="revive-container">
 <div class="revive-wrap">
 <ins data-revive-zoneid="34" data-revive-id="e3c2c892294ebbc5b5ca9fb4c809213f"></ins>
-<script async src="//white-wolf-media.com/www/media/script.php" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
+<script async src="//white-wolf-media.com/www/media/script.php" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
 </div>
 <div class="native-text">Create Your AI Slut 🫦💦</div>
 </div>
@@ -503,7 +486,7 @@ window.addEventListener("load",function(){
 
 </div>
 
-<script type="c7905d8aa6da671d49e6d2da-text/javascript">
+<script type="e0c1b808aa07405d12b463fa-text/javascript">
 window.addEventListener("load",function(){
 setTimeout(function(){
 document.querySelectorAll('ins[data-revive-zoneid="34"]').forEach(function(ad){
@@ -529,8 +512,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/2">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-2"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/002_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-2"
+                                                 loading="eager" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/002_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -545,8 +528,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/3">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-3"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/003_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-3"
+                                                 loading="eager" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/003_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -561,8 +544,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/4">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-4"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/004_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-4"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/004_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -577,8 +560,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/5">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-5"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/005_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-5"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/005_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -593,8 +576,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/6">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-6"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/006_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-6"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/006_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -609,8 +592,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/7">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-7"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/007_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-7"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/007_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -625,8 +608,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/8">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-8"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/008_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-8"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/008_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -641,8 +624,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/9">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-9"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/009_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-9"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/009_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -657,8 +640,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/10">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-10"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/010_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-10"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/010_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -673,8 +656,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/11">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-11"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/011_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-11"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/011_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -689,8 +672,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/12">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-12"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/012_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-12"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/012_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -705,8 +688,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/13">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-13"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/013_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-13"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/013_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -721,8 +704,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/14">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-14"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/014_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-14"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/014_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -737,8 +720,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/15">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-15"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/015_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-15"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/015_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -753,8 +736,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/16">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-16"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/016_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-16"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/016_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -769,8 +752,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/17">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-17"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/017_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-17"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/017_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -785,8 +768,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/18">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-18"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/018_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-18"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/018_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -801,8 +784,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/19">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-19"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/019_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-19"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/019_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -817,8 +800,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/20">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-20"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/020_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-20"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/020_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -833,8 +816,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/21">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-21"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/021_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-21"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/021_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -849,8 +832,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/22">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-22"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/022_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-22"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/022_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -865,8 +848,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/23">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-23"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/023_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-23"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/023_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -881,8 +864,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/24">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-24"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/024_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-24"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/024_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -897,8 +880,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/25">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-25"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/025_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-25"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/025_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -913,8 +896,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/26">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-26"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/026_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-26"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/026_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -929,8 +912,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/27">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-27"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/027_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-27"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/027_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -945,8 +928,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/28">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-28"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/028_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-28"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/028_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -961,8 +944,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/29">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-29"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/029_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-29"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/029_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -977,8 +960,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/30">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-30"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/030_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-30"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/030_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -993,8 +976,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/31">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-31"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/031_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-31"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/031_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1009,8 +992,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/32">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-32"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/032_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-32"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/032_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1025,8 +1008,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/33">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-33"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/033_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-33"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/033_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1041,8 +1024,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/34">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-34"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/034_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-34"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/034_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1057,8 +1040,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/35">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-35"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/035_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-35"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/035_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1073,8 +1056,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/36">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-36"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/036_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-36"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/036_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1089,8 +1072,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/37">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-37"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/037_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-37"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/037_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1105,8 +1088,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/38">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-38"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/038_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-38"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/038_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1121,8 +1104,8 @@ if(reviveLink)reviveLink.click();
                                 <div class="comic-inner">
                                     <a href="/a/20251/39">
                                         <div class="comic-thumb">
-                                            <img aria-label="The Joy Of Breeding-39"
-                                                 src="https://cdn.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/039_11.jpg?22"
+                                            <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49"></script><img aria-label="The Joy Of Breeding-39"
+                                                 loading="lazy" onerror="this.onerror=null;this.src='/images-unavailable.svg?v=36'" src="https://img.myhentaicomics.com/mhc/images/The Joy Of Breeding/thumbnail/039_11.jpg?29"
                                                  decoding="async"
                                                  width="350"
                                                  height="490"
@@ -1135,8 +1118,7 @@ if(reviveLink)reviveLink.click();
                                                         
                                             </ul>
                     <div class="cp">
-                        All fictitious characters drawn are 18+ unless mentioned otherwise, If so, please report it! <a
-                                href="https://myhentaigallery.com/page/16">Report realistic CP here!</a>
+                        All fictitious characters drawn are 18+ unless mentioned otherwise, If so, please report it! <a class="gallery-safety-report" aria-haspopup="dialog" aria-controls="gallery-safety" href="/gallery-report/20251/safety">Safety report</a>
                     </div>
                 </center>
                 </div>
@@ -1146,9 +1128,9 @@ if(reviveLink)reviveLink.click();
 <center><div style="min-height:250px;max-width:600px;overflow:hidden;">
 
 <ins data-revive-zoneid="16" data-revive-id="e3c2c892294ebbc5b5ca9fb4c809213f"></ins>
-<script async src="//white-wolf-media.com/www/media/script.php" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
+<script async src="//white-wolf-media.com/www/media/script.php" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
 
-<script type="c7905d8aa6da671d49e6d2da-text/javascript">
+<script type="e0c1b808aa07405d12b463fa-text/javascript">
 window.addEventListener("load",function(){
     setTimeout(function(){
         document.querySelectorAll('ins[data-revive-zoneid="16"]').forEach(function(ad){
@@ -1173,43 +1155,74 @@ window.addEventListener("load",function(){
 <div id="Wrapper">
 
 <ins data-revive-zoneid="13" data-revive-id="e3c2c892294ebbc5b5ca9fb4c809213f"></ins>
-<script async src="//white-wolf-media.com/www/media/script.php" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
+<script async src="//white-wolf-media.com/www/media/script.php" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
 
 </div>
 </div>
 </div>
 
-<script type="c7905d8aa6da671d49e6d2da-text/javascript">
+<script type="e0c1b808aa07405d12b463fa-text/javascript">
 (function(){const S="Slider",T=30*60*1000,K="SliderClosedUntil",E=document.getElementById(S);if(!localStorage.getItem(K)||Date.now()>=Number(localStorage.getItem(K)))setTimeout(()=>E.style.display="block",1000);document.getElementById("SliderClose").addEventListener("click",function(){E.style.display="none";localStorage.setItem(K,Date.now()+T)})})();
 </script>
 
-<script type="c7905d8aa6da671d49e6d2da-text/javascript">
+<script type="e0c1b808aa07405d12b463fa-text/javascript">
 window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll('ins[data-revive-zoneid="13"]').forEach(function(ad){if(!ad||ad.innerHTML.trim()==="")ad.outerHTML='<iframe src="https://myhentaicomics.com/maincandy" width="300" height="250" frameborder="0" scrolling="no"></iframe>'})},1600)});
 </script>
 
 </center>
 
 
-
-<center><div class="comments-sec">
-
-<h3><i class="fa fa-comments color-icon"></i> Post a comment</h3><div class="row"><p><a class="login-comment" href="/login/">Login</a> or <a class="login-comment" href="/register/">register</a> to post a comment.
-						</p></div>
-</div></center>
-
-
-                                <div>
-                    <input type="hidden" id="isCommentPage" value="1">
-                    <input type="hidden" id="moduleName" value="Gallery">
-                    <input type="hidden" id="moduleId" value="20251">
-                    
-                    <ul class="outer-comment" id="comments-container" style="display: none"></ul>
-                </div>
+<section class="discussion comment-panel" aria-label="Comments">
+    <h2>Comments <span id="thread-count"></span></h2>
+    <div class="gallery-report-links" role="group" aria-label="Report a gallery">
+                                <a aria-haspopup="dialog" aria-controls="gallery-missing" href="/gallery-report/20251/missing">Report wrong tags</a>
+                                <a aria-haspopup="dialog" aria-controls="gallery-duplicates" href="/gallery-report/20251/duplicates">Report duplicate</a>
+                            </div>            <input type="hidden" id="moduleName" value="Gallery">
+        <input type="hidden" id="moduleId" value="20251">
+                    <p class="comment-signin"><a href="/login/">Log in</a> or <a href="/register/">Register</a> to post a comment.</p>
+                <p id="thread-status" role="status">Loading comments…</p>
+    <ul class="thread-list" id="comments-container" data-viewer="0"></ul>
+</section>
 
             </div>
         </div>
     </main>
 
+<dialog id="gallery-missing" class="rose-inbox gallery-report-panel" aria-labelledby="missing-title">
+    <header><h2 id="missing-title">Report wrong tags</h2><button type="button" data-close aria-label="Close">×</button></header>
+        <p>Log in to report missing or wrong tags.</p>
+    <div class="report-actions"><a class="rose-go" href="/login/">Log in</a><button type="button" data-close>Cancel</button></div>
+    </dialog>
+<dialog id="gallery-duplicates" class="rose-inbox gallery-report-panel" aria-labelledby="duplicates-title">
+    <header><h2 id="duplicates-title">Report duplicate</h2><button type="button" data-close aria-label="Close">×</button></header>
+        <p>Log in to report a duplicate gallery.</p>
+    <div class="report-actions"><a class="rose-go" href="/login/">Log in</a><button type="button" data-close>Cancel</button></div>
+    </dialog>
+<div id="artist-support-tip" role="tooltip" hidden>We haven’t found a support link for this artist yet. If you know one, please share it in the comments.</div>
+<script src="/js/artist-support.js?v=36" defer type="e0c1b808aa07405d12b463fa-text/javascript"></script>
+<script src="/js/gallery-report.js?v=36" defer type="e0c1b808aa07405d12b463fa-text/javascript"></script>
+<dialog id="guest-follow" class="rose-inbox gallery-report-panel" aria-labelledby="guest-follow-title">
+<header><h2 id="guest-follow-title">Follow artist</h2><button type="button" data-close aria-label="Close">×</button></header>
+<p>Log in or create an account to follow <strong data-artist-name>this artist</strong> and see their latest comics in Following.</p>
+<div class="report-actions"><a class="rose-go" href="/login/">Log in</a><a class="rose-go" href="/register/">Create account</a></div>
+</dialog>
+<dialog id="gallery-safety" class="rose-inbox gallery-report-panel" aria-labelledby="safety-title">
+    <header><h2 id="safety-title">Safety report</h2><button type="button" data-close aria-label="Close safety report">×</button></header>
+    <form action="/gallery-report/20251/safety" method="post">
+                    <fieldset><legend>Does the depiction look so realistic that you cannot tell it apart from reality?</legend>
+<label><input type="radio" name="realistic" value="yes" required> Yes</label><label><input type="radio" name="realistic" value="no" required> No</label><label><input type="radio" name="realistic" value="unsure" required> Unsure</label></fieldset>
+<fieldset><legend>Is an age below 18 explicitly mentioned?</legend>
+<label><input type="radio" name="age" value="yes" required> Yes</label><label><input type="radio" name="age" value="no" required> No</label><label><input type="radio" name="age" value="unsure" required> Unsure</label></fieldset>
+<label for="report-page" data-page-label>Which page mentions the age or shows the concerning depiction?</label>
+<input id="report-page" type="number" name="page" inputmode="numeric" min="1" max="39" required placeholder="1–39">
+<label for="report-note">Additional information (optional)</label>
+<textarea id="report-note" name="note" maxlength="800" rows="3"></textarea>
+
+                <div class="report-actions"><button type="submit">Send report</button><button type="button" data-close>Cancel</button></div>
+    </form>
+    <p role="status" tabindex="-1" hidden></p>
+</dialog>
+<script src="/js/safety-dialog.js?v=36" defer type="e0c1b808aa07405d12b463fa-text/javascript"></script>
     <footer>
         
     <footer class="footer-container">
@@ -1218,9 +1231,9 @@ window.addEventListener("load",function(){setTimeout(function(){document.querySe
                         <center><div style="margin:auto; margin-bottom:-5px; min-height:256px; overflow:hidden;">
 
 <ins data-revive-zoneid="14" data-revive-id="e3c2c892294ebbc5b5ca9fb4c809213f"></ins>
-<script async src="//white-wolf-media.com/www/media/script.php" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
+<script async src="//white-wolf-media.com/www/media/script.php" type="e0c1b808aa07405d12b463fa-text/javascript"></script>
 
-<script type="c7905d8aa6da671d49e6d2da-text/javascript">
+<script type="e0c1b808aa07405d12b463fa-text/javascript">
 window.addEventListener("load",function(){
     setTimeout(function(){
         document.querySelectorAll('ins[data-revive-zoneid="14"]').forEach(function(ad){
@@ -1232,7 +1245,6 @@ window.addEventListener("load",function(){
 });
 </script>
 </center>
-                        
 
             
         <div class="footer-bottom">
@@ -1242,15 +1254,13 @@ window.addEventListener("load",function(){
                 <div class="footer-links">
 
                     <ul>
-                        <li><a href="/page/9">2257</a></li>
-                        <li><a href="/page/4">DMCA</a></li>
-                        <li><a href="https://myhentaigallery.com/page/17">Mobile App</a></li>
+                        <li><a href="/page/9"><i class="fa fa-file-text-o" aria-hidden="true"></i> 2257</a></li>
+                        <li><a href="/page/4"><i class="fa fa-shield" aria-hidden="true"></i> DMCA</a></li>
+                        <li><a href="https://myhentaigallery.com/page/17"><i class="fa fa-mobile" aria-hidden="true"></i> Mobile App</a></li>
                     </ul>
-<center>
-<ul>
+<p class="footer-note">
 All characters depicted are 18 years of age or older unless explicitly stated otherwise. If you encounter content that contradicts this, please report it.
-</ul>
-</center>
+</p>
                 </div>
 
             </div>
@@ -1259,23 +1269,16 @@ All characters depicted are 18 years of age or older unless explicitly stated ot
 
     </footer>
 
-
     </footer>
 
-    <script type="text/javascript" data-cfasync="false" src="/js/jquery-2.1.4.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/autosize.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/dropzone.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/bootstrap.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/jquery.collagePlus.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/select2.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/slick.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/jquery.bxslider.js"></script>
-    <script src="/bundles/fosjsrouting/js/router.js" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
-    <script src="/js/routing?callback=fos.Router.setData" type="c7905d8aa6da671d49e6d2da-text/javascript"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/alertify.min.js"></script>
-    <script type="text/javascript" data-cfasync="false" src="/js/main.js"></script>
+<script defer data-cfasync="false" src="/js/notices.js?v=36"></script>
+<script defer data-cfasync="false" src="/js/site-controls.js?v=36"></script>
+            <script defer data-cfasync="false" src="/js/jquery-2.1.4.min.js?v=36"></script>
+                    <script defer data-cfasync="false" src="/bundles/fosjsrouting/js/router.js?v=36"></script>
+        <script defer data-cfasync="false" src="/js/routing?callback=fos.Router.setData"></script>
+                <script defer data-cfasync="false" src="/js/main-badges222.js?v=36"></script>
+    
 
-
-<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="c7905d8aa6da671d49e6d2da-|49" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65dcb30e8759c7b',t:'MTc5NjU4NjM1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65dcb30e8759c7b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d5e1daf58359408391a4a4199c565e01","spa":2}' crossorigin="anonymous"></script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="e0c1b808aa07405d12b463fa-|49" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73292b68f297d30',t:'MTc5ODgxNzUwOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73292b68f297d30',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d5e1daf58359408391a4a4199c565e01","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

@@ -125,12 +125,10 @@ impl MangaDto {
                 .map(str::to_owned),
             alt_titles: self.alt_titles(),
             description: self.build_description(),
-            genre: Some(
-                self.genres
-                    .as_deref()
-                    .map_or_else(|| without_type_tags(&[]), without_type_tags)
-                    .join(", "),
-            ),
+            genres: self
+                .genres
+                .as_deref()
+                .map_or_else(Vec::new, without_type_tags),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
                 Some("completed") => COMPLETED_STATUS,
                 Some("ongoing") => ONGOING_STATUS,
@@ -155,7 +153,6 @@ impl MangaDto {
             self.year.map(|year| year.to_string()),
             self.kind.as_deref().map(uppercase_first),
         ]);
-        sections.alt_titles(&self.alt_titles());
         sections.build()
     }
 
@@ -163,6 +160,7 @@ impl MangaDto {
         self.alt_title.as_deref().map_or_else(Vec::new, |raw| {
             raw.split(" / ")
                 .map(|title| title.strip_prefix('?').unwrap_or(title).trim().to_owned())
+                .filter(|title| !title.is_empty() && !title.eq_ignore_ascii_case(&self.title))
                 .collect()
         })
     }
@@ -714,13 +712,11 @@ mod tests {
         let manga = manga();
         assert_eq!(
             manga.build_description().as_deref(),
-            Some(
-                "A short English synopsis is not available yet.\n\n**Alternative Names:**\n- Nano Machine\n- Machine\n- ナノマシン"
-            )
+            Some("A short English synopsis is not available yet.")
         );
         let details = manga.to_smanga();
         assert_eq!(details.author.as_deref(), Some(""));
-        assert_eq!(details.genre.as_deref(), Some("Action"));
+        assert_eq!(details.genres, vec!["Action".to_owned()]);
         assert_eq!(details.status, ONGOING_STATUS);
     }
 

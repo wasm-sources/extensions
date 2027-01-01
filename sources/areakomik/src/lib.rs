@@ -363,7 +363,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         artist: None,
         author,
         description,
-        genre: Some(genres.join(", ")).filter(|genre| !genre.is_empty()),
+        genres,
         status: match meta_value(document, "Status")?
             .map(|status| status.to_lowercase())
             .as_deref()
@@ -388,14 +388,7 @@ fn build_description(document: &Html) -> Result<Option<String>, SourceError> {
         .map(jsoup_text)
         .filter(|text| !text.contains(SYNOPSIS_INTRO) && text != SYNOPSIS_OUTRO)
         .collect::<Vec<_>>();
-    let mut description = paragraphs.join("\n\n");
-    if let Some(alternative) = meta_value(document, "Alternatif")? {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Judul alternatif: ");
-        description.push_str(&alternative);
-    }
+    let description = paragraphs.join("\n\n");
     Ok(Some(description).filter(|text| !text.is_empty()))
 }
 

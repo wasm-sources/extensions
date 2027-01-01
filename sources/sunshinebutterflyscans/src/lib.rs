@@ -30,7 +30,6 @@ const AES_KEY: &str = "YX+1nM4KgfaYwNE3/MPcTg==";
 const AES_IV: &str = "279GjT2Xu9LZBkI4zLzIAg==";
 const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
-const CANCELLED: i32 = 5;
 const LICENSED: i32 = 3;
 
 const STATUSES: [(&str, &str); 5] = [
@@ -72,14 +71,6 @@ struct EntryDto {
 
 impl EntryDto {
     fn to_smanga(&self) -> SManga {
-        let mut description = String::new();
-        if !self.project_desc.is_empty() {
-            description.push_str(&self.project_desc);
-        }
-        if !self.alt_name.is_empty() {
-            description.push_str("\n\nAlternative name: ");
-            description.push_str(&self.alt_name);
-        }
         SManga {
             url: format!("/projects?n={}", self.project_name),
             title: Some(self.series.clone()),
@@ -94,8 +85,8 @@ impl EntryDto {
                 .filter(|s| !s.is_empty())
                 .map(str::to_owned)
                 .collect(),
-            description: Some(description),
-            genre: non_empty(&self.project_tags).map(|tags| tags.replace(',', ", ")),
+            description: non_empty(&self.project_desc),
+            genre: None,
             status: parse_status(&self.project_status),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -358,7 +349,7 @@ fn parse_status(status: &str) -> i32 {
     match status {
         "current" => ONGOING,
         "complete" => COMPLETED,
-        "dropped" => CANCELLED,
+        "dropped" => 7,
         "licensed" => LICENSED,
         _ => 0,
     }
@@ -619,7 +610,7 @@ mod tests {
     fn statuses_match_the_project_field() {
         assert_eq!(parse_status("current"), 1);
         assert_eq!(parse_status("complete"), 2);
-        assert_eq!(parse_status("dropped"), 5);
+        assert_eq!(parse_status("dropped"), 7);
         assert_eq!(parse_status("licensed"), 3);
         assert_eq!(parse_status(""), 0);
     }

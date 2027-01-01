@@ -134,8 +134,8 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
                 })
         })
         .collect(),
-        description: Some(description(doc)?),
-        genre: Some(genre.join(", ")),
+        description: None,
+        genres: genre,
         status: 2,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -143,24 +143,6 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         memo: Map::new(),
         ..Default::default()
     })
-}
-
-fn description(doc: &Html) -> Result<String, SourceError> {
-    let mut out = String::new();
-    for (needle, label) in [("groups", "Groups:"), ("parodies", "Parodies:")] {
-        let texts = linked_texts(doc, needle)?;
-        if texts.is_empty() {
-            continue;
-        }
-        if !out.is_empty() {
-            out.push_str("\n\n");
-        }
-        out.push_str(label);
-        out.push('\n');
-        let lines: Vec<String> = texts.iter().map(|text| format!("- {text}")).collect();
-        out.push_str(&lines.join("\n"));
-    }
-    Ok(out)
 }
 
 pub(crate) fn chapter(document_url: &str) -> SChapter {

@@ -33,6 +33,15 @@ A login prompt for a paid chapter does not by itself block public chapters. Simi
 
 ## Port log
 
+### 2027-01-01 Upstream sync to `a7ee4751fb` (tachiyomix 1.7)
+
+Synced the workspace from `216ab6d473` to `a7ee4751fb` (427 upstream commits, 854 upstream extension directories touched; 1,842 total upstream extensions vs 1,455 local packages across 770 standalone crates and 685 shared theme-engine sites). See [UPSTREAM-SYNC-a7ee4751fb.md](UPSTREAM-SYNC-a7ee4751fb.md) for the full breakdown:
+
+- Removed 4 discontinued extensions (`dilib`, `hangtruyenonline`, `eromuse/eightmuses`, `mangathemesia/rizzcomic`).
+- Synced 56 theme engines, 70 functional standalone crates, and 320 metadata/chapter standalone crates to tachiyomix 1.7.
+- Live re-recorded and upgraded 112 standalone crates to pure 1.7 recorded cases (27 crates kept on 1.6 tapes due to live Cloudflare/Byparr HTTP 500, empty popular pages, geo/UA blocks, or replay timestamp drift).
+- Full workspace verification passed (`python3 scripts/check.py`: formatting, zero-comment check, ruff/ty/biome/tsc, native and `wasm32-wasip2` Clippy with `-D warnings`, and all 6,758 workspace tests).
+
 ### 2026-12-27 WebView sweep (23 extensions ported across 16 crates)
 
 Audited all 55 WebView-classified upstream extensions against `216ab6d473` (using Byparr where Cloudflare challenges applied) and ported all 23 recordable extensions across 16 crates (420 verified original-host cases plus `TapeWebView` and crypto unit tests):

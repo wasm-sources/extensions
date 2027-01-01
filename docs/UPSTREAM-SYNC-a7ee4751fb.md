@@ -1,0 +1,262 @@
+Upstream sync: a7ee4751fb
+
+Compared with extensions-source at 216ab6d473; the source checkout was pulled to a7ee4751fb (427 upstream commits).
+
+Upstream extension directories in the delta: 854
+Rust crates and theme sites removed for upstream deletions (`83f80e42d`): `dilib`, `hangtruyenonline`, `eromuse/eightmuses`, `mangathemesia/rizzcomic`.
+
+Rust updates applied:
+- Infrastructure & tachiyomix 1.7 host/record support (`b1153f9c3`, `e3ae9119d`, `413f33c53`): bumped `suwayomi-source-api`, added `ext-common` structured metadata (`genres`, `alt_titles`, `rating`, `extra_info`, `external_links`, `trackers`, `stats`, `original_language`, `content_rating`, `scanlators`, `number`, `content_access`), and hardened host recording, staged publication, and offline replay checks.
+- Theme engines & site descriptors (`7dcb2b875`): synced all 56 shared theme engines and site descriptors to `a7ee4751fb`.
+- Functional standalone extensions (`7a84f05c1`): synced 70 standalone crates with upstream functional/domain/parsing changes.
+- Standalone tachiyomix 1.7 metadata & chapter batches (`c74dd0aaa`, `ca6bfdfa8`, `6f2058d9c`, `fd3f32218`, `fd5dc1ab6`, `e91157423`): synced 320 standalone crates across 6 filtered batches.
+- Live 1.7 re-recording & cleanup (`d70a25cb1`): live re-recorded 112 standalone crates against upstream 1.7 JARs (19/20 Priority 1 + 93/117 Priority 2), removed temporary 1.6 compatibility fallbacks (`genre: None`, `scanlator: None`, legacy markdown description blocks, locked-chapter emoji prefixes, `DROPPED = 7`, case-insensitive `alt_titles` filtering, and `fetch_details`/`fetch_chapters` gating), and verified all 6,758 workspace tests plus native and `wasm32-wasip2` Clippy (`-D warnings`).
+
+Re-recorded 1.7 crates (112)
+
+- ahrigallery
+- animebbg
+- areakomik
+- arvenscansnet
+- babesource
+- bacakomikpics
+- baramangaonline
+- bocchimanga
+- cerisescans
+- chikari
+- comicaso
+- comicstracker
+- coronaex
+- cotruyenday
+- dede
+- desirescans
+- desu
+- dorotoons
+- doujindesu
+- eightmusesxxx
+- eternalmangas
+- fropi
+- galleryepic
+- hentai18
+- hentai3
+- hentaiforce
+- hentairun
+- hentaivnreal
+- hmanga
+- honeymanga
+- hyakuro
+- ichijou
+- inkora
+- jestful
+- jiulingmanhua
+- kaliscansorg
+- kawiimanga
+- kodokustudio
+- lazymonkiscans
+- lectormangalat
+- leermangaesp
+- leesincomic
+- lemoon
+- luvevaland
+- lxmangaorg
+- magusmanga
+- mahouirexnohentaikarte
+- mangaar
+- mangahome
+- mangainua
+- mangakatana
+- mangaorigin
+- mangaplexe
+- mangarawbest
+- mangasaison
+- mangatepesi
+- mangathnet
+- mangatoki
+- manhuaplustop
+- manhuatop
+- manhwaweb
+- meosua
+- myhentaigallery
+- nartag
+- navyteam
+- nexcomic
+- nexusmangas
+- ocecomic
+- okutoon
+- oriyami
+- ortegascans
+- otakusic
+- pandasuki
+- pandatoons
+- plumics
+- projectsuki
+- qtoonunoriginal
+- readcomicsonlinelol
+- readhindimanga
+- reimanga
+- roumanwu
+- roxinha
+- sanyteam
+- saymanhwa
+- schalescans
+- seikowo
+- simplyhentai
+- sinhsieusao
+- skymangas
+- spyfakku
+- sunshinebutterflyscans
+- susunova
+- taimumangas
+- thehentai
+- thienthaitruyen
+- thrivemoe
+- toonhub
+- toonlook
+- toontaku
+- truyenhentai18
+- truyenhentaiz
+- truyenqq
+- ungtycomics
+- unicomics
+- vinahentai
+- wamanga
+- webtoonlib
+- wurmz
+- xiaoaitoon
+- yurivan
+- zerosumonline
+- zonatmoto
+
+Crates kept on 1.6 recordings (27)
+
+Their `sources/record/record.py` JAR entries remain on their last working 1.6 recordings and their Rust implementations retain 1.6 compatibility where needed:
+
+- `vihentai`: Priority 1 — Byparr solver HTTP 500 during live 1.7 capture; jar reverted to v1.6.6
+- `cosmicscansid`: Image session requires private local state; portable recording kept on 1.6
+- `bilimanga`: Live server-side desktop-UA block prevents fresh capture; kept on 1.6
+- `argoscomics`: Priority 2 — `source.mangaUpdate` failed for selected manga during live recording
+- `babesrater`: Priority 2 — Byparr solver HTTP 500
+- `comix`: Priority 2 — `source.popular` timed out after 180s
+- `faichisubs`: Priority 2 — Byparr solver HTTP 500
+- `fokascans`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `hentairead`: Priority 2 — Byparr solver HTTP 500
+- `keikomik`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `keroscans`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `mangaball`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `mangacloud`: Priority 2 — source did not load language `ar`
+- `mangadex`: Priority 2 — `en/12-page-list` replay mismatch during live capture
+- `mangadiyari`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `mangaruu`: Priority 2 — Byparr solver HTTP 500
+- `manhwa18dash`: Priority 2 — Byparr solver HTTP 500
+- `manhwaread`: Priority 2 — Byparr solver HTTP 500
+- `manhwashot`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `mimi`: Priority 2 — Byparr solver HTTP 500
+- `myhentaicomics`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `niadd`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `pandachaika`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `rule34`: Priority 2 — Byparr solver HTTP 500
+- `submanhwa`: Priority 2 — replay tape miss on `GET /biblioteca?search=love&sort=popular&page=1`
+- `vietmanhwa`: Priority 2 — `source.popular` page 1 failed or returned no manga
+- `xipimanhua`: Priority 2 — replay tape miss due to dynamic cache-buster `_=<timestamp>` query parameter
+
+New upstream extensions without Rust crates (99)
+
+- all/bomtoon
+- all/coda
+- all/hotleak
+- all/indianmanga
+- all/karhscans
+- all/mangaplustv
+- all/palscans
+- all/pratilipicomics
+- all/simplycosplay
+- all/twitter
+- ar/iimanga
+- ar/mangarabi
+- en/comicimanga
+- en/cyrisia
+- en/lezhincomics
+- en/likemangas
+- en/mangablaze
+- en/mangamikan
+- en/manhwatoons
+- en/nyraxmanga
+- en/pornhwapro
+- en/spiderscans
+- en/underdogsscans
+- es/capibaracomic
+- es/capibaracomics
+- es/rdmanhua
+- es/tvymanga
+- es/zonatmonet
+- fr/kioon
+- fr/lelscannet
+- fr/mugiwaranostreaming
+- fr/onvatrad
+- fr/toonaki
+- fr/toonkr
+- fr/twatt
+- he/mangashelf
+- hi/indimanga
+- id/komikdex
+- id/yukomik
+- it/beyondtheataraxia
+- ja/beltoon
+- ja/jmangaat
+- ja/spoilerplusac
+- ja/wanpanman
+- ja/yawarakaspirits
+- ka/manraku
+- ko/anytoon
+- ko/comictt
+- ko/goraetoon
+- ko/kakaopage
+- ko/manakor
+- ko/mcomics
+- ko/mootoon
+- ko/mrblue
+- ko/newtoon
+- ko/qtoon
+- ko/toomics
+- ko/toptoon
+- pl/boliblog
+- pt/acervoeremita
+- pt/soloscanlator
+- ro/romanga
+- ru/mangalove
+- th/bkkmanga
+- th/comicgo
+- th/doujinb
+- th/haremmanga
+- th/kurotoon
+- th/mangathaiplus
+- th/upmanga
+- tr/adonisfansub
+- tr/astreascans
+- tr/dxdfansub
+- tr/floresscans
+- tr/lethescans
+- tr/merlinshoujo
+- tr/nabimanga
+- tr/nairatoon
+- tr/noxsubs
+- tr/okuscans
+- tr/saficizgi
+- tr/snscoeur
+- tr/turkcemanga
+- uk/mangashelter
+- uk/uamanga
+- vi/mtoon
+- vi/truyentranh3q
+- vi/vivicomi
+- vi/yuriland
+- zh/aymry
+- zh/dingmanhua
+- zh/guoman8
+- zh/laimanhua
+- zh/manmanapp
+- zh/mkzhan
+- zh/mojoin
+- zh/renta
+- zh/wmanhua
+- zh/yibenmanhua

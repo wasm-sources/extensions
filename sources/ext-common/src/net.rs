@@ -1,5 +1,6 @@
 use std::fmt::Write;
-use std::path::PathBuf;
+use std::io;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use serde::Deserialize;
@@ -24,6 +25,8 @@ impl std::fmt::Debug for Net {
 
 #[derive(Deserialize)]
 struct TapeMeta {
+    method: String,
+    request: String,
     url: String,
     code: u16,
     headers: Vec<(String, String)>,
@@ -177,72 +180,78 @@ fn cache_key(url: &str) -> Option<String> {
     Some(format!("{host}{path}?{}", kept.join("&")))
 }
 
-#[derive(Deserialize)]
-struct TapeRequest {
-    method: String,
-    request: String,
-    code: u16,
-}
-
-fn cached_recording(dir: &std::path::Path, request: &Request) -> Option<String> {
+fn cached_recording(dir: &Path, request: &Request) -> io::Result<Option<String>> {
     if request.method != "GET" {
-        return None;
+        return Ok(None);
     }
-    let key = cache_key(&request.url)?;
-    let (host, _, _) = split_url(&request.url)?;
+    let (Some(key), Some((host, _, _))) = (cache_key(&request.url), split_url(&request.url)) else {
+        return Ok(None);
+    };
     let prefix = format!("{host}-");
-    let mut matches: Vec<(String, u16)> = std::fs::read_dir(dir)
-        .ok()?
-        .filter_map(Result::ok)
-        .filter_map(|entry| {
-            let path = entry.path();
-            let stem = path.file_stem()?.to_str()?.to_owned();
-            if path.extension()? != "json" || !stem.starts_with(&prefix) {
-                return None;
-            }
-            let meta: TapeRequest =
-                serde_json::from_str(&std::fs::read_to_string(&path).ok()?).ok()?;
-            (meta.method == "GET" && cache_key(&meta.request).as_deref() == Some(key.as_str()))
-                .then_some((stem, meta.code))
-        })
-        .collect();
-    matches.sort();
-    let (first, status) = matches.first()?.clone();
-    if !(matches!(status, 200 | 404) || host == "hipapi1.s3file.top" && status == 400) {
-        return None;
-    }
-    let body = std::fs::read(dir.join(format!("{first}.body"))).ok()?;
-    for (name, code) in matches.iter().skip(1) {
-        if *code != status || std::fs::read(dir.join(format!("{name}.body"))).ok()? != body {
-            return None;
+    let mut matches = Vec::new();
+    for entry in std::fs::read_dir(dir)? {
+        let path = entry?.path();
+        let Some(stem) = path.file_stem().and_then(|name| name.to_str()) else {
+            continue;
+        };
+        if path.extension().is_none_or(|ext| ext != "json") || !stem.starts_with(&prefix) {
+            continue;
+        }
+        let meta: TapeMeta = serde_json::from_slice(&std::fs::read(&path)?)?;
+        if meta.method == "GET" && cache_key(&meta.request).as_ref() == Some(&key) {
+            matches.push((stem.to_owned(), meta.code));
         }
     }
-    Some(first)
+    matches.sort();
+    let Some((first, status)) = matches.first() else {
+        return Ok(None);
+    };
+    if !(matches!(status, 200 | 404) || host == "hipapi1.s3file.top" && *status == 400) {
+        return Ok(None);
+    }
+    let body = std::fs::read(dir.join(format!("{first}.body")))?;
+    for (name, code) in matches.iter().skip(1) {
+        if code != status || std::fs::read(dir.join(format!("{name}.body")))? != body {
+            return Ok(None);
+        }
+    }
+    Ok(Some(first.clone()))
 }
 
-fn tape(dir: &std::path::Path, request: &Request) -> Result<Response, SourceError> {
+pub(crate) const TAPE_ERROR: &str = "tape: ";
+
+fn tape(dir: &Path, request: &Request) -> Result<Response, SourceError> {
     let exact = tape_name(request);
-    let name = if dir.join(format!("{exact}.json")).exists() {
-        exact
-    } else {
-        cached_recording(dir, request).unwrap_or(exact)
-    };
-    let missing = || SourceError::Io {
-        host_unreachable: false,
-    };
-    let meta = std::fs::read_to_string(dir.join(format!("{name}.json"))).map_err(|_error| {
+    read_tape(dir, request, &exact).map_err(|error| {
         SourceError::Other(format!(
-            "tape: no recording for {} {}",
-            request.method, request.url
+            "{TAPE_ERROR}{}: {error}",
+            dir.join(exact).display()
         ))
-    })?;
-    let meta: TapeMeta = serde_json::from_str(&meta).map_err(|_error| missing())?;
-    let body = std::fs::read(dir.join(format!("{name}.body"))).map_err(|_error| missing())?;
+    })
+}
+
+fn read_tape(dir: &Path, request: &Request, exact: &str) -> io::Result<Response> {
+    let fallback = if dir.join(format!("{exact}.json")).try_exists()? {
+        None
+    } else {
+        cached_recording(dir, request)?
+    };
+    let name = fallback.as_deref().unwrap_or(exact);
+    let meta: TapeMeta = serde_json::from_slice(&std::fs::read(dir.join(format!("{name}.json")))?)?;
+    if meta.method != request.method
+        || (fallback.is_none() && meta.request != request.url)
+        || !(100..=599).contains(&meta.code)
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "invalid tape metadata",
+        ));
+    }
     Ok(Response {
         code: meta.code,
         url: meta.url,
         headers: meta.headers,
-        body,
+        body: std::fs::read(dir.join(format!("{name}.body")))?,
     })
 }
 

@@ -166,11 +166,7 @@ pub(crate) fn element_image_url(base: &Url, el: ElementRef<'_>) -> String {
 }
 
 pub(crate) fn site_url(base_url: &str, path: &str) -> String {
-    format!(
-        "{}/{}",
-        base_url.trim_end_matches('/'),
-        path.trim_start_matches('/')
-    )
+    format!("{}/{path}", base_url.trim_end_matches('/'))
 }
 
 pub(crate) fn query_param(url: &Url, key: &str) -> Option<String> {

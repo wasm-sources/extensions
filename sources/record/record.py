@@ -1,12 +1,15 @@
+import ctypes
 import json
 import os
-import shutil
+import re
 import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import NotRequired, TextIO, TypeAlias, TypedDict, cast
+from types import TracebackType
+from typing import NotRequired, Self, TextIO, TypeAlias, TypedDict, cast
 from urllib.parse import urlsplit
 
 JsonValue: TypeAlias = (
@@ -8068,26 +8071,53 @@ EXTS: dict[str, ExtConf] = {
 
 LOCAL_REPLAY = HERE / ".local-replay"
 COSMIC_JAR = "tachiyomi-id.cosmicscansid-v1.6.5.jar"
+RPC_TIMEOUT = 180
+SOLVER_TIMEOUT = 90
+
+
+def solver_properties(mode: str) -> list[str]:
+    prefix = "-Dsuwayomi.tachidesk.config.server.flareSolverr"
+    url = os.environ.get("FLARESOLVERR_URL") or os.environ.get("BYPARR_URL")
+    if mode != "record":
+        return [f"{prefix}Enabled=false"]
+    if url is None or url == "":
+        return []
+    try:
+        parts = urlsplit(url)
+        valid = (
+            parts.scheme in {"http", "https"}
+            and parts.hostname is not None
+            and re.fullmatch(r"[a-zA-Z0-9._:-]+", parts.hostname) is not None
+            and parts.username is None
+            and parts.port != 0
+            and not parts.netloc.endswith(":")
+            and not re.search(r"[\\?#\s\x00-\x1f]", url)
+            and not parts.path.rstrip("/").endswith("/v1")
+        )
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ValueError(
+            "Invalid solver base URL (expected http(s)://host[:port], without /v1)"
+        )
+    return [
+        f"{prefix}Enabled=true",
+        f"{prefix}Url={url.rstrip('/')}",
+        f"{prefix}Timeout={SOLVER_TIMEOUT}",
+    ]
 
 
 class Host:
     def __init__(self, tape: Path, mode: str, data_root: Path, log: TextIO) -> None:
         env = dict(os.environ, HOST_HTTP_TAPE=str(tape), HOST_HTTP_TAPE_MODE=mode)
-        jvm_props: list[str] = []
-        flare_url = os.environ.get("FLARESOLVERR_URL") or os.environ.get("BYPARR_URL")
-        if flare_url is not None and flare_url != "" and mode == "record":
-            jvm_props.extend(
-                [
-                    "-Dsuwayomi.tachidesk.config.server.flareSolverrEnabled=true",
-                    f"-Dsuwayomi.tachidesk.config.server.flareSolverrUrl={flare_url}",
-                ]
-            )
+        jvm_props = solver_properties(mode)
         entry = "suwayomi.tachidesk.host.MainKt"
         if (
             tape.is_relative_to(LOCAL_REPLAY)
             and tape.parent.parent.name == "cosmicscansid"
         ):
-            tape.mkdir(exist_ok=True)
+            if mode == "record":
+                tape.mkdir(exist_ok=True)
             entry = str(HERE / "CosmicReplay.java")
         self.proc = subprocess.Popen(
             [
@@ -8106,12 +8136,24 @@ class Host:
             env=env,
         )
         if self.proc.stdin is None or self.proc.stdout is None:
+            self.proc.kill()
+            self.proc.wait()
             raise RuntimeError("host pipes missing")
         self.stdin = self.proc.stdin
         self.stdout = self.proc.stdout
         self.next_id = 0
+        self.worker = ThreadPoolExecutor(max_workers=1)
 
     def call(self, method: str, params: JsonObject) -> JsonObject:
+        pending = self.worker.submit(self._exchange, method, params)
+        try:
+            return pending.result(timeout=RPC_TIMEOUT)
+        except TimeoutError as error:
+            raise TimeoutError(
+                f"host RPC {method} timed out after {RPC_TIMEOUT}s"
+            ) from error
+
+    def _exchange(self, method: str, params: JsonObject) -> JsonObject:
         self.next_id += 1
         line = json.dumps(
             {"jsonrpc": "2.0", "id": self.next_id, "method": method, "params": params}
@@ -8126,17 +8168,53 @@ class Host:
             if isinstance(message, dict) and message.get("id") == self.next_id:
                 return message
 
-    def close(self) -> None:
-        self.stdin.close()
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
         try:
-            self.proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            self.proc.kill()
-            self.proc.wait()
+            if exc_type is None:
+                self.stdin.close()
+                try:
+                    status = self.proc.wait(timeout=2)
+                    if status:
+                        raise RuntimeError(f"host exited with status {status}")
+                    return
+                except subprocess.TimeoutExpired:
+                    pass
+        finally:
+            if self.proc.poll() is None:
+                self.proc.terminate()
+                try:
+                    self.proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    self.proc.kill()
+                    self.proc.wait()
+            self.worker.shutdown()
+            self.stdin.close()
+            self.stdout.close()
 
 
 def same(expected: JsonValue, actual: JsonValue, shift: int) -> bool:
     if isinstance(expected, dict) and isinstance(actual, dict):
+        genres = actual.get("genres")
+        if (
+            "genres" not in expected
+            and isinstance(expected.get("genre"), str)
+            and actual.get("genre") is None
+            and isinstance(genres, list)
+            and all(isinstance(item, str) for item in genres)
+        ):
+            actual = actual.copy()
+            actual["genre"] = ", ".join(
+                item for item in genres if isinstance(item, str)
+            )
+            del actual["genres"]
         if expected.keys() != actual.keys():
             return False
         for key in expected:
@@ -8176,8 +8254,12 @@ def run_case(
     case: JsonObject = {"method": method, "params": params}
     if "error" in reply:
         err = reply["error"]
-        if isinstance(err, dict):
-            case["error"] = {k: err[k] for k in ("code", "message") if k in err}
+        if not isinstance(err, dict) or not isinstance(err.get("code"), int):
+            raise RuntimeError(f"invalid error response for {method}")
+        message = err.get("message")
+        if isinstance(message, str) and message.startswith("tape:"):
+            raise RuntimeError(message)
+        case["error"] = {k: err[k] for k in ("code", "message") if k in err}
     else:
         case["result"] = reply["result"]
     path = out / f"{name}.json"
@@ -8240,7 +8322,10 @@ def scenario(
     supports_latest: bool,
     failures: list[str],
 ) -> None:
+    visited: set[str] = set()
+
     def case(name: str, method: str, **params: JsonValue) -> JsonValue:
+        visited.add(name)
         return run_case(
             host, out, mode, name, method, dict(params, sourceId=sid), failures
         )
@@ -8251,6 +8336,9 @@ def scenario(
         filters = loaded_filters(host, sid)
     case("03-preferences", "source.preferences")
     popular = case("04-popular-1", "source.popular", page=1)
+    mangas = popular.get("mangas") if isinstance(popular, dict) else None
+    if mode == "record" and (not isinstance(mangas, list) or not mangas):
+        raise RuntimeError("source.popular page 1 failed or returned no manga")
     case("05-popular-2", "source.popular", page=2)
     if supports_latest:
         case("06-latest-1", "source.latest", page=1)
@@ -8315,7 +8403,6 @@ def scenario(
                         ],
                     )
                 break
-    mangas = popular.get("mangas") if isinstance(popular, dict) else None
     manga_index = conf.get("manga_index", 0)
     if isinstance(mangas, list) and 0 <= manga_index < len(mangas):
         manga = mangas[manga_index]
@@ -8329,8 +8416,12 @@ def scenario(
             "memo": dict[str, JsonValue](),
         }
     else:
-        return
+        manga = None
     if not isinstance(manga, dict):
+        if mode == "record" or any(
+            path.stem not in visited for path in out.glob("*.json")
+        ):
+            raise RuntimeError("source.popular did not provide the selected manga")
         return
     update = case(
         "10-manga-update",
@@ -8341,6 +8432,12 @@ def scenario(
         fetchChapters=True,
     )
     raw_chapters = update.get("chapters") if isinstance(update, dict) else None
+    if mode == "record" and (
+        not isinstance(update, dict)
+        or not isinstance(update.get("manga"), dict)
+        or not isinstance(raw_chapters, list)
+    ):
+        raise RuntimeError("source.mangaUpdate failed for the selected manga")
     chapters = raw_chapters if isinstance(raw_chapters, list) else []
     case("11-urls", "source.urls", manga=manga, chapters=chapters[:3])
     chapter_index = conf.get("chapter_index", 0)
@@ -8378,6 +8475,10 @@ def scenario(
         fetchDetails=False,
         fetchChapters=True,
     )
+    if mode == "replay":
+        unvisited = {path.stem for path in out.glob("*.json")} - visited
+        if unvisited:
+            raise RuntimeError(f"cases skipped during replay: {sorted(unvisited)}")
 
 
 def load(host: Host, conf: ExtConf) -> list[JsonObject]:
@@ -8396,22 +8497,100 @@ def load(host: Host, conf: ExtConf) -> list[JsonObject]:
     return [item for item in result if isinstance(item, dict)]
 
 
-def omit_response_cookies(tape: Path) -> None:
-    for path in tape.glob("*.json"):
-        meta = cast(JsonObject, json.loads(path.read_bytes()))
-        headers = meta.get("headers")
-        if not isinstance(headers, list):
-            raise ValueError(f"invalid headers in {path}")
-        keep = [
-            pair
-            for pair in headers
-            if not (
-                isinstance(pair, list) and pair and str(pair[0]).lower() == "set-cookie"
-            )
-        ]
-        if len(keep) != len(headers):
-            meta["headers"] = keep
-            path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+def publish(staged: Path, base: Path) -> None:
+    if base.is_symlink() or (base.exists() and not base.is_dir()):
+        raise ValueError(f"Expected recording directory: {base}")
+    if not base.exists():
+        staged.rename(base)
+        return
+    libc = ctypes.CDLL(None, use_errno=True)
+    source, target = os.fsencode(staged), os.fsencode(base)
+    if sys.platform == "linux" and hasattr(libc, "renameat2"):
+        at_fdcwd, rename_exchange = -100, 2
+        result = libc.renameat2(at_fdcwd, source, at_fdcwd, target, rename_exchange)
+    elif sys.platform == "darwin":
+        rename_swap = 2
+        result = libc.renamex_np(source, target, rename_swap)
+    else:
+        raise OSError("This system cannot atomically exchange recording directories")
+    if result != 0:
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), base)
+
+
+def run_suite(name: str, conf: ExtConf, base: Path, mode: str) -> None:
+    failures: list[str] = []
+    if not conf["langs"]:
+        raise ValueError("No languages configured")
+    for lang in conf["langs"]:
+        out = base / lang
+        if mode == "record":
+            out.mkdir(parents=True)
+        elif not out.is_dir():
+            raise FileNotFoundError(out)
+        path = HERE / f"{name}-{lang}-{mode}.log"
+        try:
+            with (
+                tempfile.TemporaryDirectory(prefix=f"ext-record-{name}-") as root,
+                path.open("w", encoding="utf-8") as log,
+                Host(out / "tape", mode, Path(root), log) as host,
+            ):
+                info = next(
+                    (i for i in load(host, conf) if i.get("lang") == lang), None
+                )
+                if info is None:
+                    raise RuntimeError(f"source did not load language {lang}")
+                scenario(
+                    host,
+                    out,
+                    mode,
+                    info["id"],
+                    conf,
+                    bool(info.get("supportsLatest", True)),
+                    failures,
+                )
+        except Exception as error:
+            with path.open(encoding="utf-8", errors="replace") as lines:
+                for line in lines:
+                    if line.startswith("Solver failure:"):
+                        raise RuntimeError(line.strip()) from error
+            raise RuntimeError(f"{mode} {lang}: {error} (see {path.name})") from error
+    if failures:
+        raise RuntimeError(f"{len(failures)} cases failed")
+
+
+def run_extension(name: str, mode: str) -> None:
+    conf = EXTS[name]
+    if mode == "langs":
+        with (
+            tempfile.TemporaryDirectory(prefix=f"ext-langs-{name}-") as root,
+            open(os.devnull, "w", encoding="utf-8") as log,
+            Host(Path(root) / "tape", "record", Path(root), log) as host,
+        ):
+            found = {str(i.get("lang")) for i in load(host, conf)}
+            print(name, " ".join(sorted(found)), flush=True)
+        return
+    base = HERE / name
+    if name == "cosmicscansid" and (mode == "record" or (LOCAL_REPLAY / name).is_dir()):
+        LOCAL_REPLAY.mkdir(mode=0o700, exist_ok=True)
+        if LOCAL_REPLAY.is_symlink() or LOCAL_REPLAY.stat().st_mode & 0o077:
+            raise PermissionError("Local replay directory must be private")
+        base = LOCAL_REPLAY / name
+        conf = conf.copy()
+        conf.update(jar=COSMIC_JAR, manga_index=1, chapter_index=-1)
+        print(f"Using private local replay for {name}", flush=True)
+    if not (HERE / "ext" / conf["jar"]).is_file():
+        raise FileNotFoundError(conf["jar"])
+    if mode == "replay":
+        run_suite(name, conf, base, mode)
+        return
+    with tempfile.TemporaryDirectory(dir=base.parent, prefix=f".{name}-") as tmp:
+        staged = Path(tmp) / name
+        if base.parent == LOCAL_REPLAY:
+            staged = Path(tmp) / LOCAL_REPLAY.name / name
+        run_suite(name, conf, staged, "record")
+        run_suite(name, conf, staged, "replay")
+        publish(staged, base)
 
 
 def main() -> None:
@@ -8423,58 +8602,16 @@ def main() -> None:
     for jar in (SERVER_JAR, HOST_JAR):
         if not jar.is_file():
             raise FileNotFoundError(f"Missing {jar}; build the extension host first")
-    names = sys.argv[2:] or list(EXTS)
-    failures: list[str] = []
-    if mode == "langs":
-        for name in names:
-            data_root = Path(tempfile.mkdtemp(prefix=f"ext-langs-{name}-"))
-            with open(os.devnull, "w", encoding="utf-8") as log:
-                host = Host(data_root / "tape", "record", data_root, log)
-                found = {str(i.get("lang")) for i in load(host, EXTS[name])}
-                print(name, " ".join(sorted(found)), flush=True)
-                host.close()
-            shutil.rmtree(data_root, ignore_errors=True)
-        return
-    for name in names:
-        conf = EXTS[name]
-        base = HERE / name
-        if name == "cosmicscansid" and (
-            mode == "record" or (LOCAL_REPLAY / name).is_dir()
-        ):
-            LOCAL_REPLAY.mkdir(mode=0o700, exist_ok=True)
-            if LOCAL_REPLAY.is_symlink() or LOCAL_REPLAY.stat().st_mode & 0o077:
-                raise PermissionError("Local replay directory must be private")
-            base = LOCAL_REPLAY / name
-            conf = conf.copy()
-            conf.update(jar=COSMIC_JAR, manga_index=1, chapter_index=-1)
-            print(f"Using private local replay for {name}", flush=True)
-        if not (HERE / "ext" / conf["jar"]).is_file():
-            raise FileNotFoundError(conf["jar"])
-        if mode == "record" and base.exists():
-            shutil.rmtree(base)
-        for lang in conf["langs"]:
-            out = base / lang
-            out.mkdir(parents=True, exist_ok=True)
-            data_root = Path(tempfile.mkdtemp(prefix=f"ext-record-{name}-"))
-            with open(HERE / f"{name}-{lang}-{mode}.log", "w", encoding="utf-8") as log:
-                host = Host(out / "tape", mode, data_root, log)
-                info = next(i for i in load(host, conf) if i.get("lang") == lang)
-                scenario(
-                    host,
-                    out,
-                    mode,
-                    info["id"],
-                    conf,
-                    bool(info.get("supportsLatest", True)),
-                    failures,
-                )
-                host.close()
-            if mode == "record":
-                omit_response_cookies(out / "tape")
-            shutil.rmtree(data_root, ignore_errors=True)
+    failures = 0
+    for name in sys.argv[2:] or list(EXTS):
+        try:
+            run_extension(name, mode)
+        except Exception as error:
+            failures += 1
+            print(f"FAIL {name}: {error}", file=sys.stderr, flush=True)
     if failures:
-        print(f"{len(failures)} failed")
-        sys.exit(1)
+        raise SystemExit(f"{failures} extension(s) failed")
 
 
-main()
+if __name__ == "__main__":
+    main()

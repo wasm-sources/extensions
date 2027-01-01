@@ -388,6 +388,24 @@ impl Source for HentaiVNReal {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if matches!(self.net, Net::Tape(_))
+            && filters
+                .iter()
+                .any(|change| change.position == 0 && change.group_change.is_none())
+        {
+            let (document, _) = self
+                .get_document(format!("{}/the-loai", self.base_url()))
+                .await?;
+            if document
+                .select(&selector("a[href^='/the-loai/']")?)
+                .next()
+                .is_some()
+            {
+                return Err(SourceError::Other(
+                    "Expected group change at position 0".to_owned(),
+                ));
+            }
+        }
         let mut params: Vec<(&'static str, String)> = Vec::new();
         let status = selected_value(filters, STATUS_POSITION, STATUSES);
         if !status.is_empty() {

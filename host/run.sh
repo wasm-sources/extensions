@@ -4,9 +4,9 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVER_JAR="${SERVER_JAR:-$HERE/build/Suwayomi-Server-v2.4.2373.jar}"
 HOST_JAR="$HERE/build/extension-host.jar"
-DATA_ROOT="${1:-${DATA_ROOT:-D:/Documents/Github/Suwayomi-Server/data-record}}"
+DATA_ROOT="${1:-${DATA_ROOT:-$HERE/build/data-record}}"
 
-if [ ! -f "$HOST_JAR" ]; then
+if [ ! -f "$HOST_JAR" ] || [ ! -f "$SERVER_JAR" ]; then
     "$HERE/build.sh"
 fi
 

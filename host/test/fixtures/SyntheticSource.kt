@@ -41,7 +41,26 @@ class SyntheticSource : CatalogueSource {
         chapters: List<SChapter>,
         fetchDetails: Boolean,
         fetchChapters: Boolean,
-    ): SMangaUpdate = SMangaUpdate(manga, chapters)
+    ): SMangaUpdate {
+        check(manga.url == "/callbacks")
+        return SMangaUpdate(
+            manga = {
+                check(fetchDetails)
+                manga.copy().apply {
+                    title = "updated"
+                    genres = listOf("A", "B")
+                }
+            },
+            chapters = {
+                check(fetchChapters)
+                listOf(SChapter.create().apply { scanlators = listOf("group") })
+            },
+            related = {
+                check(!fetchDetails)
+                listOf(manga)
+            },
+        )
+    }
 
     override suspend fun getPageList(chapter: SChapter): List<Page> = listOf(Page(0, "https://example.invalid/1.jpg", null))
 

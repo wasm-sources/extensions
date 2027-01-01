@@ -13,6 +13,7 @@ import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.model.UpdateStrategy
+import eu.kanade.tachiyomi.source.model.wireGenres
 import eu.kanade.tachiyomi.source.online.HttpSource
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -60,7 +61,7 @@ internal fun smangaToJson(manga: SManga): JsonObject =
                 },
             )
         }
-        safe { manga.genres }?.takeIf { it.isNotEmpty() }?.let { list ->
+        safe { manga.wireGenres() }?.takeIf { it.isNotEmpty() }?.let { list ->
             put("genres", buildJsonArray { list.forEach { add(JsonPrimitive(it)) } })
         }
         safe { manga.externalLinks }?.takeIf { it.isNotEmpty() }?.let { list ->
@@ -119,8 +120,8 @@ internal fun smangaToJson(manga: SManga): JsonObject =
 
 internal fun schapterToJson(chapter: SChapter): JsonObject =
     buildJsonObject {
-        put("url", safe { chapter.url })
-        put("name", safe { chapter.name })
+        put("url", safe { chapter.url }.orEmpty())
+        put("name", safe { chapter.name }.orEmpty())
         put("chapter_number", safe { chapter.chapter_number } ?: -1f)
         put("scanlator", safe { chapter.scanlator })
         put("date_upload", safe { chapter.date_upload } ?: 0L)
@@ -399,8 +400,8 @@ internal fun smangaFromJson(obj: JsonObject): SManga {
 
 internal fun schapterFromJson(obj: JsonObject): SChapter {
     val chapter = SChapter.create()
-    obj["url"]?.optString()?.let { chapter.url = it }
-    obj["name"]?.optString()?.let { chapter.name = it }
+    chapter.url = obj["url"]?.optString().orEmpty()
+    chapter.name = obj["name"]?.optString().orEmpty()
     chapter.chapter_number = obj["chapter_number"]?.optFloat() ?: -1f
     chapter.scanlator = obj["scanlator"]?.optString()
     chapter.date_upload = obj["date_upload"]?.optLong() ?: 0L

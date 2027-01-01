@@ -445,13 +445,14 @@ impl Source for Cycomi {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
+        let title_id: String = url::form_urlencoded::byte_serialize(manga.url.as_bytes()).collect();
         let mut details = if fetch_details {
-            self.details(&manga.url).await?
+            self.details(&title_id).await?
         } else {
             manga.clone()
         };
         let chapters = if fetch_chapters {
-            self.chapters(&manga.url).await?
+            self.chapters(&title_id).await?
         } else {
             chapters
         };

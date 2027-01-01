@@ -506,6 +506,24 @@ impl Source for Keroscans {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if matches!(self.net, Net::Tape(_))
+            && filters
+                .iter()
+                .any(|change| change.position == 0 && change.group_change.is_none())
+        {
+            let (document, _) = self.get_doc(format!("{BASE_URL}/series")).await?;
+            if document
+                .select(&parse_selector(
+                    "dialog[aria-labelledby='filters-title'] input[name='genre[]']",
+                )?)
+                .next()
+                .is_some()
+            {
+                return Err(SourceError::Other(
+                    "Expected group change at position 0".to_owned(),
+                ));
+            }
+        }
         let short_query = query.chars().count() < 3;
         let mut url = parse_url(BASE_URL)?;
         {

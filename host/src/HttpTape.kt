@@ -2,6 +2,7 @@ package suwayomi.tachidesk.host
 
 import eu.kanade.tachiyomi.network.NetworkHelper
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.int
@@ -10,6 +11,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import okhttp3.Headers
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -20,6 +23,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
+import suwayomi.tachidesk.server.serverConfig
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -27,11 +31,42 @@ import java.security.MessageDigest
 class HttpTape(
     private val dir: File,
     private val replay: Boolean,
+    private val solver: HttpUrl,
 ) : Interceptor {
     private val json = Json { prettyPrint = true }
 
+    private val sensitive = setOf("set-cookie", "cookie", "authorization", "proxy-authorization")
+
+    fun installOn(builder: OkHttpClient.Builder) {
+        builder.interceptors().add(0, this)
+    }
+
+    private fun isSolver(url: HttpUrl): Boolean =
+        solver.scheme == url.scheme && solver.host == url.host &&
+            solver.port == url.port && solver.encodedPath.trimEnd('/') == url.encodedPath.trimEnd('/')
+
+    private fun solverResponse(chain: Interceptor.Chain): Response {
+        if (replay) throw IOException("tape: solver unavailable during replay")
+        val response = try {
+            chain.proceed(chain.request())
+        } catch (error: IOException) {
+            System.err.println("Solver failure: ${error.javaClass.simpleName}")
+            throw error
+        }
+        if (!response.isSuccessful) {
+            System.err.println("Solver failure: HTTP ${response.code}")
+        } else {
+            val preview = response.peekBody(4096).string()
+            if (Regex("""^\s*\{\s*"status"\s*:\s*"error"\s*[,}]""").containsMatchIn(preview)) {
+                System.err.println("Solver failure: solver returned an error")
+            }
+        }
+        return response
+    }
+
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
+        if (isSolver(request.url)) return solverResponse(chain)
         val exact = tapeName(request)
         val name = when {
             !replay || File(dir, "$exact.json").exists() -> exact
@@ -41,6 +76,7 @@ class HttpTape(
         val body = File(dir, "$name.body")
         if (replay || meta.exists()) return play(request, meta, body)
         val response = chain.proceed(request)
+        if (isSolver(response.request.url)) return response
         val bytes = response.body.bytes()
         dir.mkdirs()
         body.writeBytes(bytes)
@@ -56,7 +92,14 @@ class HttpTape(
                     put(
                         "headers",
                         buildJsonArray {
-                            response.headers.forEach { (k, v) -> add(buildJsonArray { add(kotlinx.serialization.json.JsonPrimitive(k)); add(kotlinx.serialization.json.JsonPrimitive(v)) }) }
+                            response.headers.forEach { (key, value) ->
+                                if (key.lowercase() !in sensitive) {
+                                    add(buildJsonArray {
+                                        add(JsonPrimitive(key))
+                                        add(JsonPrimitive(value))
+                                    })
+                                }
+                            }
                         },
                     )
                 },
@@ -157,6 +200,8 @@ fun installHttpTape() {
             it.isAccessible = true
             it.invoke(network) as OkHttpClient.Builder
         }
-    val client = builder.addInterceptor(HttpTape(File(dir), replay)).build()
+    val solver = "${serverConfig.flareSolverrUrl.value.trimEnd('/')}/v1".toHttpUrl()
+    HttpTape(File(dir), replay, solver).installOn(builder)
+    val client = builder.build()
     NetworkHelper::class.java.getDeclaredField("client\$delegate").apply { isAccessible = true }.set(network, lazyOf(client))
 }

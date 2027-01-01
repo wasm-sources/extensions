@@ -12,6 +12,7 @@ import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.source.sourcePreferences
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -213,21 +214,26 @@ class Host(
         val source = resolveSource(sourceId(params), params)
         val manga = smangaFromJson(requiredObject(params, "manga"))
         val chapters = chaptersParam(params)
-        val update =
-            source.getMangaUpdate(
-                manga,
-                chapters,
-                params["fetchDetails"]?.optBool() ?: false,
-                params["fetchChapters"]?.optBool() ?: false,
-            )
-        val resolvedManga = update.resolveManga()
-        val resolvedChapters = update.resolveChapters()
-        val resolvedRelated = update.resolveRelated()
+        val fetchDetails = params["fetchDetails"]?.optBool() ?: false
+        val fetchChapters = params["fetchChapters"]?.optBool() ?: false
+        val fetchRelated = params["fetchRelated"]?.optBool() ?: false
         return buildJsonObject {
-            put("manga", smangaToJson(resolvedManga))
-            put("chapters", chaptersToJson(resolvedChapters))
-            resolvedRelated?.let { list ->
-                put("related", buildJsonArray { list.forEach { add(smangaToJson(it)) } })
+            if (!fetchDetails) put("manga", smangaToJson(manga))
+            if (!fetchChapters) put("chapters", chaptersToJson(chapters))
+            if (!fetchDetails && !fetchChapters && !fetchRelated) return@buildJsonObject
+            val update = source.getMangaUpdate(manga, chapters, fetchDetails, fetchChapters)
+            if (fetchDetails) put("manga", smangaToJson(update.resolveManga()))
+            if (fetchChapters) put("chapters", chaptersToJson(update.resolveChapters()))
+            if (fetchRelated) {
+                try {
+                    update.resolveRelated()?.let { list ->
+                        put("related", buildJsonArray { list.forEach { add(smangaToJson(it)) } })
+                    }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    writer.notifyLog("warn", "Related manga unavailable: ${error.javaClass.simpleName}")
+                }
             }
         }
     }

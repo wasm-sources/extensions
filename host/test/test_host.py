@@ -7,17 +7,19 @@ import threading
 import time
 import zipfile
 from pathlib import Path
-from typing import cast
+from typing import TypeAlias, cast
 
-type JsonValue = (
-    bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
+JsonValue: TypeAlias = (
+    bool | int | float | str | list["JsonValue"] | dict[str, "JsonValue"] | None
 )
-type JsonObject = dict[str, JsonValue]
-type RequestId = int | str | None
+JsonObject: TypeAlias = dict[str, JsonValue]
+RequestId: TypeAlias = int | str | None
 
 SERVER_JAR = os.environ.get(
     "SERVER_JAR",
-    "D:/Documents/Github/Suwayomi-Server/server/build/Suwayomi-Server-v2.4.2512.jar",
+    str(
+        Path(__file__).resolve().parents[1] / "build" / "Suwayomi-Server-v2.4.2373.jar"
+    ),
 )
 HOST_JAR = os.environ.get(
     "HOST_JAR",
@@ -26,9 +28,6 @@ HOST_JAR = os.environ.get(
 FIXTURE_JAR = os.environ.get(
     "FIXTURE_JAR",
     str(Path(__file__).resolve().parent / "fixtures" / "build" / "synthetic.jar"),
-)
-DATA_ROOT = os.environ.get("DATA_ROOT") or tempfile.mkdtemp(
-    prefix="suwayomi-host-test-"
 )
 EXT_JAR = os.environ.get("EXT_JAR")
 EXT_CLASS = os.environ.get("EXT_CLASS")
@@ -161,12 +160,16 @@ def main() -> int:
         print(f"missing fixture jar: {FIXTURE_JAR}", file=sys.stderr)
         return 2
 
-    os.makedirs(os.path.join(DATA_ROOT, "extensions"), exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="suwayomi-host-test-") as root:
+        return run_host(os.environ.get("DATA_ROOT") or root)
 
-    separator = ";" if os.name == "nt" else ":"
-    classpath = separator.join([SERVER_JAR, HOST_JAR])
+
+def run_host(root: str) -> int:
+    (Path(root) / "extensions").mkdir(parents=True, exist_ok=True)
+
+    classpath = os.pathsep.join([HOST_JAR, SERVER_JAR])
     process = subprocess.Popen(
-        ["java", "-cp", classpath, "suwayomi.tachidesk.host.MainKt", DATA_ROOT],
+        ["java", "-cp", classpath, "suwayomi.tachidesk.host.MainKt", root],
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -182,14 +185,15 @@ def main() -> int:
         failures.append(str(error))
     finally:
         try:
-            if process.stdin is not None:
-                process.stdin.close()
-        except Exception:
-            pass
-        try:
-            process.wait(timeout=15)
-        except Exception:
-            process.kill()
+            client.stdin.close()
+            process.wait(timeout=3)
+        except (BrokenPipeError, subprocess.TimeoutExpired):
+            process.terminate()
+            try:
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
         if client.bad_lines:
             print(f"FAIL malformed host stdout lines: {client.bad_lines[:3]}")
             failures.append("host wrote non-JSON to stdout")
@@ -415,6 +419,8 @@ def run_tests(client: Client) -> None:
         str(update),
     )
 
+    test_callbacks(client, chapter)
+
     for method, request_id in (
         ("source.imageUrl", 20),
         ("source.fetchImage", 21),
@@ -460,7 +466,8 @@ def run_tests(client: Client) -> None:
             ' android:versionName="1.4.2">'
             '<uses-feature android:name="tachiyomi.extension"/>'
             '<application android:label="Tachiyomi: Sample">'
-            '<meta-data android:name="tachiyomi.extension.class" android:value=".Sample"/>'
+            '<meta-data android:name="tachiyomi.extension.class" '
+            'android:value=".Sample"/>'
             '<meta-data android:name="tachiyomi.extension.nsfw" android:value="0"/>'
             "</application>"
             "</manifest>"
@@ -497,7 +504,8 @@ def run_tests(client: Client) -> None:
         )
         check(
             "jar.inspect signatureHash null",
-            "signatureHash" in inspected_res and inspected_res.get("signatureHash") is None,
+            "signatureHash" in inspected_res
+            and inspected_res.get("signatureHash") is None,
             str(inspected),
         )
 
@@ -509,6 +517,52 @@ def run_tests(client: Client) -> None:
             "SKIP real extension (no EXT_JAR/EXT_CLASS; "
             "none installed under data-record/extensions)"
         )
+
+
+def test_callbacks(client: Client, chapter: JsonObject) -> None:
+    params: JsonObject = {
+        "sourceId": SYNTHETIC_ID,
+        "manga": {"url": "/callbacks", "title": "original"},
+        "chapters": [chapter],
+    }
+    details = client.call(51, "source.mangaUpdate", dict(params, fetchDetails=True))
+    result = result_dict(details)
+    manga = as_dict(result.get("manga"))
+    check(
+        "details only, explicit genres and no related callback",
+        manga.get("title") == "updated"
+        and manga.get("genres") == ["A", "B"]
+        and result.get("chapters") == [chapter]
+        and "related" not in result,
+        str(details),
+    )
+    chapters = client.call(52, "source.mangaUpdate", dict(params, fetchChapters=True))
+    result = result_dict(chapters)
+    items = as_list(result.get("chapters"))
+    check(
+        "chapters only, missing strings and 1.7 fields",
+        as_dict(result.get("manga")).get("title") == "original"
+        and len(items) == 1
+        and as_dict(items[0]).get("name") == ""
+        and as_dict(items[0]).get("url") == ""
+        and as_dict(items[0]).get("scanlators") == ["group"],
+        str(chapters),
+    )
+    related = client.call(53, "source.mangaUpdate", dict(params, fetchRelated=True))
+    check(
+        "requested related manga",
+        len(as_list(result_dict(related).get("related"))) == 1,
+        str(related),
+    )
+    optional = client.call(
+        54, "source.mangaUpdate", dict(params, fetchDetails=True, fetchRelated=True)
+    )
+    check(
+        "optional related failure preserves update",
+        as_dict(result_dict(optional).get("manga")).get("title") == "updated"
+        and "related" not in result_dict(optional),
+        str(optional),
+    )
 
 
 if __name__ == "__main__":

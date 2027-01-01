@@ -382,7 +382,13 @@ impl Source for NaverComic {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let title = title_id(&manga.url);
+        let title = Url::parse(BASE_URL)
+            .and_then(|base| base.join(&manga.url))
+            .map_err(|error| SourceError::Other(error.to_string()))?
+            .query_pairs()
+            .find(|(key, _)| key == "titleId")
+            .map(|(_, value)| value.into_owned())
+            .ok_or_else(|| SourceError::Other("missing titleId".to_owned()))?;
         let updated = if fetch_details {
             let url = format!("{BASE_URL}/api/article/list/info?titleId={title}");
             let parsed: Manga = self.read(&url).await?;

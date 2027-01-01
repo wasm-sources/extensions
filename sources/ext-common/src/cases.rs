@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 use serde_json::Value;
@@ -21,21 +21,34 @@ struct Case {
     recorded_at: i64,
 }
 
+fn case_paths(dir: &Path) -> std::io::Result<Vec<PathBuf>> {
+    let mut names = Vec::new();
+    for entry in std::fs::read_dir(dir)? {
+        let path = entry?.path();
+        if path.extension().is_some_and(|ext| ext == "json") {
+            names.push(path);
+        }
+    }
+    if names.is_empty() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "no JSON cases",
+        ));
+    }
+    names.sort();
+    Ok(names)
+}
+
 pub async fn run_cases<S, F>(dir: &Path, make: F) -> Result<Vec<CaseFailure>, String>
 where
     S: Source,
     F: Fn(i64) -> S,
 {
-    let mut names: Vec<_> = std::fs::read_dir(dir)
-        .map_err(|error| format!("{}: {error}", dir.display()))?
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.extension().is_some_and(|ext| ext == "json"))
-        .collect();
-    names.sort();
+    let names = case_paths(dir).map_err(|error| format!("{}: {error}", dir.display()))?;
     let mut failures = Vec::new();
     for path in names {
-        let text = std::fs::read_to_string(&path).map_err(|error| error.to_string())?;
+        let text = std::fs::read_to_string(&path)
+            .map_err(|error| format!("{}: {error}", path.display()))?;
         let case: Case =
             serde_json::from_str(&text).map_err(|error| format!("{}: {error}", path.display()))?;
         let source = make(case.recorded_at);
@@ -72,6 +85,9 @@ fn error_json(error: &SourceError) -> Value {
 fn matches(expected: &Result<Value, Value>, actual: &Result<Value, SourceError>) -> bool {
     match (expected, actual) {
         (Ok(expected), Ok(actual)) => same(expected, actual),
+        (_, Err(SourceError::Other(message))) if message.starts_with(crate::net::TAPE_ERROR) => {
+            false
+        }
         (Err(expected), Err(actual)) => {
             let got = error_json(actual);
             expected.get("code") == got.get("code")
@@ -207,5 +223,54 @@ async fn call<S: Source>(source: &S, method: &str, params: &Value) -> Result<Val
             json(&source.set_preference(position, value).await?)
         }
         other => Err(SourceError::Other(format!("unknown case method {other}"))),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Net, Request};
+    use serde_json::json;
+
+    #[tokio::test]
+    async fn broken_recordings_never_match_source_errors() {
+        let dir = std::env::temp_dir().join(format!("ext-common-cases-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        assert_eq!(
+            case_paths(&dir).unwrap_err().kind(),
+            std::io::ErrorKind::InvalidData
+        );
+        let request = Request::get("https://example.invalid/");
+        let path = dir.join(format!("{}.json", crate::net::tape_name(&request)));
+        let net = Net::Tape(dir.clone());
+        let valid = json!({
+            "method": "GET", "request": request.url, "url": request.url,
+            "code": 200, "headers": []
+        });
+        for contents in [None, Some("{".to_owned()), Some(valid.to_string())] {
+            if let Some(contents) = contents {
+                std::fs::write(&path, contents).unwrap();
+            }
+            let actual = net
+                .send(Request::get(&request.url))
+                .await
+                .map(|_| Value::Null);
+            for code in [-32000, -32002] {
+                assert!(!matches(&Err(json!({"code":code})), &actual));
+            }
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+        assert!(matches(
+            &Err(json!({"code":-32000})),
+            &Err(SourceError::Other("source".to_owned()))
+        ));
+    }
+
+    #[test]
+    fn legacy_cases_allow_new_fields_but_compare_recorded_ones() {
+        let legacy = json!({"title":"title"});
+        let current = json!({"title":"title","genres":["a"]});
+        assert!(same(&legacy, &current));
+        assert!(!same(&current, &json!({"title":"title","genres":["b"]})));
     }
 }

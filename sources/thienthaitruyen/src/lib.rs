@@ -399,6 +399,24 @@ impl Source for ThienThaiTruyen {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if matches!(self.net, Net::Tape(_))
+            && filters
+                .iter()
+                .any(|change| change.position == 0 && change.group_change.is_none())
+        {
+            let (document, _) = self
+                .get_document(format!("{}/tim-kiem-nang-cao", self.base_url()))
+                .await?;
+            if document
+                .select(&selector("#genres-filter input[name='genres[]'][value]")?)
+                .next()
+                .is_some()
+            {
+                return Err(SourceError::Other(
+                    "Expected group change at position 0".to_owned(),
+                ));
+            }
+        }
         let status = selected_value(filters, STATUS_POSITION, STATUSES);
         let sort = selected_value(filters, SORT_POSITION, SORTS);
         let url = search_url(

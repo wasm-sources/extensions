@@ -28,6 +28,8 @@ interface SManga : Serializable {
     @Deprecated("Provide SManga.genres instead")
     var genre: String?
     var genres: List<String>
+        get() = genre.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        set(value) { genre = value.joinToString(", ") }
     var externalLinks: List<ExternalLink>
     var extraInfo: List<ExtraInfo>
     var trackers: Map<Tracker, String>
@@ -53,7 +55,7 @@ interface SManga : Serializable {
             copy.rating = rating
             copy.description = description
             copy.genre = genre
-            copy.genres = genres
+            wireGenres()?.let { copy.genres = it }
             copy.externalLinks = externalLinks
             copy.extraInfo = extraInfo
             copy.trackers = trackers
@@ -128,6 +130,9 @@ interface SManga : Serializable {
     }
 }
 
+internal fun SManga.wireGenres(): List<String>? =
+    if (this is SMangaImpl) explicitGenres else genres
+
 class SMangaImpl : SManga {
     override lateinit var url: String
     override lateinit var title: String
@@ -144,7 +149,11 @@ class SMangaImpl : SManga {
     override var description: String? = null
     @Deprecated("Provide SManga.genres instead")
     override var genre: String? = null
-    override var genres: List<String> = emptyList()
+    internal var explicitGenres: List<String>? = null
+        private set
+    override var genres: List<String>
+        get() = explicitGenres ?: super.genres
+        set(value) { explicitGenres = value }
     override var externalLinks: List<SManga.ExternalLink> = emptyList()
     override var extraInfo: List<SManga.ExtraInfo> = emptyList()
     override var trackers: Map<SManga.Tracker, String> = emptyMap()
@@ -242,6 +251,8 @@ open class Page(
 ) : ProgressListener {
     var musicKey: String? = null
 
+    constructor() : this(0)
+
     constructor(
         url: String = "",
         imageUrl: String? = null,
@@ -271,9 +282,9 @@ open class Page(
 
 @Suppress("UNUSED")
 class SMangaUpdate(
-    private val mangaProvider: suspend () -> SManga,
-    private val chaptersProvider: suspend () -> List<SChapter>,
-    private val relatedProvider: (suspend () -> List<SManga>)? = null,
+    val manga: suspend () -> SManga,
+    val chapters: suspend () -> List<SChapter>,
+    val related: (suspend () -> List<SManga>)? = null,
 ) {
     private var cachedManga: SManga? = null
     private var cachedChapters: List<SChapter>? = null
@@ -303,15 +314,15 @@ class SMangaUpdate(
         cachedManga = manga
     }
 
-    val manga: SManga
-        get() = cachedManga ?: runBlocking { resolveManga() }
+    @JvmName("getManga")
+    fun getMangaLegacy(): SManga = cachedManga ?: runBlocking { resolveManga() }
 
-    val chapters: List<SChapter>
-        get() = cachedChapters ?: runBlocking { resolveChapters() }
+    @JvmName("getChapters")
+    fun getChaptersLegacy(): List<SChapter> = cachedChapters ?: runBlocking { resolveChapters() }
 
-    suspend fun resolveManga(): SManga = cachedManga ?: mangaProvider().also { cachedManga = it }
+    suspend fun resolveManga(): SManga = cachedManga ?: manga().also { cachedManga = it }
 
-    suspend fun resolveChapters(): List<SChapter> = cachedChapters ?: chaptersProvider().also { cachedChapters = it }
+    suspend fun resolveChapters(): List<SChapter> = cachedChapters ?: chapters().also { cachedChapters = it }
 
-    suspend fun resolveRelated(): List<SManga>? = relatedProvider?.invoke()
+    suspend fun resolveRelated(): List<SManga>? = related?.invoke()
 }

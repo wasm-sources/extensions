@@ -115,6 +115,14 @@ pub(crate) struct BookDetailData {
 
 #[derive(Deserialize)]
 pub(crate) struct BookDetail {
+    #[serde(rename = "altInfo", default)]
+    alt_info: Vec<AltInfo>,
+    #[serde(rename = "_count")]
+    count: Option<Counts>,
+    #[serde(rename = "postedBy")]
+    posted_by: Option<Poster>,
+    #[serde(rename = "isAdult", default)]
+    adult: bool,
     #[serde(rename = "bookId")]
     id: i32,
     info: BookInfo,
@@ -128,10 +136,43 @@ pub(crate) struct BookDetail {
     tags: Vec<Tag>,
 }
 
+#[derive(Deserialize)]
+struct AltInfo {
+    title: Option<String>,
+}
+#[derive(Deserialize)]
+struct Counts {
+    views: Option<i64>,
+    followers: Option<i64>,
+    chapters: Option<i32>,
+}
+#[derive(Deserialize)]
+struct Poster {
+    name: Option<String>,
+    team: Option<Team>,
+}
+#[derive(Deserialize)]
+struct Team {
+    team: Option<AuthorInfo>,
+}
+impl Poster {
+    fn team_name(&self) -> Option<String> {
+        self.team
+            .as_ref()
+            .and_then(|t| t.team.as_ref())
+            .and_then(|t| t.name.as_ref())
+            .or(self.name.as_ref())
+            .map(|s| s.trim().to_owned())
+    }
+}
+
 impl BookDetailResponse {
     #[must_use]
     pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let book = &self.data.book;
+        let mut seen = std::collections::HashSet::new();
+        let count = book.count.as_ref();
+        let genres: Vec<_> = book.tags.iter().map(|t| t.name.clone()).collect();
         SManga {
             url: format!("/books/{}", book.id),
             title: Some(book.info.title.trim().to_owned()),
@@ -148,13 +189,50 @@ impl BookDetailResponse {
                     .join(", "),
             ),
             description: book.description.clone(),
-            genre: Some(
-                book.tags
-                    .iter()
-                    .map(|tag| tag.name.clone())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            ),
+            genre: Some(genres.join(", ")),
+            original_language: genres
+                .iter()
+                .find_map(|v| ext_common::metadata::comic_type_language(v))
+                .map(str::to_owned),
+            genres,
+            content_rating: book.adult.then_some(ext_common::api::ContentRating::Adults),
+            alt_titles: book
+                .alt_info
+                .iter()
+                .filter_map(|a| a.title.as_deref())
+                .map(str::trim)
+                .filter(|s| {
+                    !s.is_empty()
+                        && !s.eq_ignore_ascii_case(book.info.title.trim())
+                        && seen.insert(*s)
+                })
+                .map(str::to_owned)
+                .collect(),
+            stats: ext_common::api::MangaStats {
+                views: count.and_then(|c| c.views),
+                followers: count.and_then(|c| c.followers),
+                likes: None,
+            },
+            extra_info: [
+                (
+                    "Số chương",
+                    count.and_then(|c| c.chapters).map(|v| v.to_string()),
+                ),
+                (
+                    "Nhóm dịch",
+                    book.posted_by.as_ref().and_then(Poster::team_name),
+                ),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
             ..SManga::default()
         }
     }
@@ -179,6 +257,10 @@ pub(crate) struct Tag {
 
 #[derive(Deserialize)]
 pub(crate) struct Chapter {
+    #[serde(rename = "_count")]
+    count: Option<Counts>,
+    #[serde(rename = "postedBy")]
+    posted_by: Option<AuthorInfo>,
     #[serde(default)]
     title: Option<String>,
     #[serde(rename = "chapterId")]
@@ -200,6 +282,21 @@ impl Chapter {
         SChapter {
             url: format!("/books/{book_id}/{}", self.id),
             name,
+            number: self
+                .number
+                .parse()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
+            scanlators: self
+                .posted_by
+                .iter()
+                .filter_map(|p| p.name.clone())
+                .filter(|s| !s.trim().is_empty())
+                .collect(),
+            stats: ext_common::api::ChapterStats {
+                views: self.count.as_ref().and_then(|c| c.views),
+                likes: None,
+            },
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             date_upload: parse_instant(self.created_at.as_deref()),
             ..SChapter::default()
@@ -302,6 +399,8 @@ mod tests {
     #[test]
     fn chapters_fall_back_to_a_numbered_name() {
         let chapter = Chapter {
+            count: None,
+            posted_by: None,
             title: Some(String::new()),
             id: 3,
             number: "11".to_owned(),

@@ -90,6 +90,7 @@ fn formatted(e: ElementRef<'_>, separator: &str) -> String {
 }
 
 fn description(
+    links: &mut Vec<ext_common::api::ExternalLink>,
     root: ElementRef<'_>,
     base: &Url,
     sections: &[String],
@@ -121,6 +122,11 @@ fn description(
         link.path_segments_mut()
             .map_err(|()| SourceError::NotFound)?
             .push(&format!("{query}.html"));
+        links.push(ext_common::api::ExternalLink {
+            label: "跳轉至「哔哩轻小说」上的同名小說".into(),
+            url: link.to_string(),
+            language: None,
+        });
         md.links(
             &[("跳轉至「哔哩轻小说」上的同名小說".into(), link.into())],
             "輕小說",
@@ -140,6 +146,7 @@ pub(crate) fn details(
     if let Some(e) = first(root, ".aui-ver-form") {
         return Err(other(text(e)));
     }
+    let mut external_links = Vec::new();
     let mut genres: Vec<_> = doc.select(&css(".tag-small")?).map(text).collect();
     let mut status = STATUS_UNKNOWN;
     for meta in doc.select(&css(".book-meta em")?).map(text) {
@@ -161,7 +168,13 @@ pub(crate) fn details(
         url: base[Position::BeforePath..].into(),
         title: Some(text(required(root, ".book-title")?)),
         thumbnail_url: first(root, ".book-cover").and_then(|e| absolute(&base, e, "src")),
-        description: description(root, &base, sections)?,
+        description: description(&mut external_links, root, &base, sections)?,
+        external_links,
+        alt_titles: first(root, ".backupname")
+            .filter(|_| sections.iter().any(|v| v == "B"))
+            .map(text)
+            .into_iter()
+            .collect(),
         author: first(root, ".illname").map(text).or_else(|| artist.clone()),
         artist,
         status,

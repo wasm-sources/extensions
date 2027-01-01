@@ -195,32 +195,7 @@ fn join_genres(genres: Option<&Vec<String>>) -> Option<String> {
 
 const DESCRIPTION_SEPARATOR: &str = "---";
 
-fn rating_stars(rating: f64) -> String {
-    let halves = (0..=10_u8)
-        .find(|step| f64::from(*step) >= rating - 0.5)
-        .unwrap_or(10);
-    let full = usize::from(halves / 2);
-    let half = usize::from(halves % 2);
-    let empty = 5 - usize::from(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn rating_text(rating: f64) -> String {
-    let number = format!("{rating:.2}");
-    let trimmed = number.trim_end_matches('0').trim_end_matches('.');
-    format!("{} {trimmed}", rating_stars(rating))
-}
-
-fn build_description(
-    rating: Option<f64>,
-    facts: &[Option<&str>],
-    synopsis: Option<&str>,
-) -> Option<String> {
+fn build_description(facts: &[Option<&str>], synopsis: Option<&str>) -> Option<String> {
     let facts_line = facts
         .iter()
         .flatten()
@@ -229,15 +204,7 @@ fn build_description(
         .map(escape_markdown)
         .collect::<Vec<_>>()
         .join(" · ");
-    let head = match (
-        rating.filter(|value| value.is_finite()),
-        facts_line.is_empty(),
-    ) {
-        (Some(rating), false) => Some(format!("{}\n{facts_line}", rating_text(rating))),
-        (Some(rating), true) => Some(rating_text(rating)),
-        (None, false) => Some(facts_line),
-        (None, true) => None,
-    };
+    let head = (!facts_line.is_empty()).then_some(facts_line);
     let synopsis = synopsis
         .map(str::trim)
         .filter(|text| !text.is_empty())
@@ -280,7 +247,7 @@ impl MangaDto {
             thumbnail_url: self.cover.clone(),
             genre: join_genres(self.genres.as_ref()),
             status: status_code(self.status.as_deref()),
-            description: build_description(None, &[self.r#type.as_deref()], None),
+            description: build_description(&[self.r#type.as_deref()], None),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             ..SManga::default()
         }
@@ -297,8 +264,14 @@ impl MangaDetailDto {
             url: format!("/series/{slug}"),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover.clone(),
+            original_language: self
+                .r#type
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: rating
+                .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None)),
             description: build_description(
-                rating,
                 &[
                     self.r#type.as_deref(),
                     self.published.as_deref(),
@@ -309,7 +282,16 @@ impl MangaDetailDto {
             genre: join_genres(self.genre.as_ref()),
             author: self.author.clone(),
             artist: self.artist.clone(),
-            status: status_code(self.status.as_deref()),
+            status: if self
+                .status
+                .as_deref()
+                .is_some_and(|s| s.eq_ignore_ascii_case("dropped"))
+            {
+                7
+            } else {
+                status_code(self.status.as_deref())
+            },
+
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             ..SManga::default()

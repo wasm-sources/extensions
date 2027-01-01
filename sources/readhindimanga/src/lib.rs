@@ -118,6 +118,12 @@ impl MangaDto {
             thumbnail_url: Some(format!("{BASE_URL}/api/vault/stream/cover/{}", self.slug)),
             author: Some(clean_names(self.authors.as_deref())),
             artist: Some(clean_names(self.artists.as_deref())),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self.alt_titles(),
             description: self.build_description(),
             genre: Some(
                 self.genres
@@ -165,6 +171,7 @@ impl MangaDto {
 impl ApiChapterDto {
     fn to_schapter(&self, slug: &str) -> SChapter {
         SChapter {
+            number: self.number.map(ext_common::metadata::chapter_number_string),
             url: format!("/manga/{slug}/chapter/{}", self.id),
             name: self.title.clone(),
             #[expect(

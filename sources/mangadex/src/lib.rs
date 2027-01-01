@@ -563,14 +563,34 @@ impl MangaDex {
         let first_covers = self
             .fetch_first_volume_covers(std::slice::from_ref(&manga_dto), prefs)
             .await;
-        Ok(self.to_detailed_smanga(
+        let mut details = self.to_detailed_smanga(
             &manga_dto,
             &aggregate.volumes,
             first_covers.get(&manga_dto.id).map(String::as_str),
             prefs,
-        ))
+        );
+        if let Ok(response) = self
+            .get_json::<dto::StatisticsResponse>(&format!("{API_URL}/statistics/manga/{manga_id}"))
+            .await
+            && let Some(stats) = response.statistics.get(&manga_id)
+        {
+            details.stats.followers = Some(stats.follows);
+            let votes = stats
+                .rating
+                .distribution
+                .values()
+                .copied()
+                .fold(0_i32, i32::saturating_add);
+            if votes > 0 {
+                details.rating = ext_common::metadata::rating_from_scale(
+                    stats.rating.bayesian,
+                    10.0,
+                    Some(votes),
+                );
+            }
+        }
+        Ok(details)
     }
-
     fn to_detailed_smanga(
         &self,
         dto: &MangaDto,
@@ -613,11 +633,7 @@ impl MangaDex {
             }
         }
         genres.extend(non_genres);
-        let genre = genres
-            .into_iter()
-            .filter(|item| !item.is_empty())
-            .collect::<Vec<_>>()
-            .join(", ");
+        genres.retain(|v| !v.is_empty());
 
         let alt_titles: Vec<String> = attr
             .title
@@ -645,9 +661,101 @@ impl MangaDex {
         base.author = relationship_names(&dto.relationships, AUTHOR);
         base.artist = relationship_names(&dto.relationships, ARTIST);
         base.status = publication_status(attr, volumes);
-        base.genre = Some(genre);
+        base.genre = Some(genres.join(", "));
+        base.genres = genres;
+        base.alt_titles = alt_titles;
+        self.apply_metadata(&mut base, attr, final_chapter);
         base.initialized = true;
         base
+    }
+
+    fn apply_metadata(&self, manga: &mut SManga, attr: &MangaAttributesDto, final_chapter: String) {
+        use ext_common::api::{ContentRating, ExtraInfo, ReadingMode};
+        manga.original_language = Some(language_tag(&attr.original_language));
+        if self.dex_lang == ALL_LANGUAGES {
+            let tags: Vec<_> = attr
+                .available_translated_languages
+                .iter()
+                .flatten()
+                .map(|s| language_tag(s))
+                .collect();
+            manga.language =
+                ext_common::metadata::to_manga_language(tags.iter().map(String::as_str));
+        }
+        manga.content_rating = match attr.content_rating.as_str() {
+            "safe" => Some(ContentRating::Everyone),
+            "suggestive" => Some(ContentRating::Teen),
+            "erotica" => Some(ContentRating::Mature),
+            "pornographic" => Some(ContentRating::Adults),
+            _ => None,
+        };
+        if attr
+            .tags
+            .iter()
+            .any(|t| t.id == "3e2b8dae-350e-4ab8-a8ce-016e844b9f0d")
+        {
+            manga.reading_mode = Some(ReadingMode::LongStrip);
+        }
+        manga.extra_info = [
+            ("sort_year", attr.year.map(|v| v.to_string())),
+            ("final_chapter", Some(final_chapter)),
+        ]
+        .into_iter()
+        .filter_map(|(key, value)| {
+            Some(ExtraInfo {
+                label: self.intl.get(key),
+                value: value.filter(|s| !s.is_empty())?,
+            })
+        })
+        .collect();
+        if let Some(links) = &attr.links {
+            self.apply_links(manga, links);
+        }
+    }
+    fn apply_links(&self, manga: &mut SManga, links: &LocalizedString) {
+        use ext_common::api::{ExternalLink, MangaTracker};
+        manga.external_links = [
+            ("raw", self.intl.get("official_raw")),
+            ("engtl", self.intl.get("official_english")),
+            ("bw", "BookWalker".into()),
+            ("amz", "Amazon".into()),
+            ("cdj", "CDJapan".into()),
+            ("ebj", "eBookJapan".into()),
+        ]
+        .into_iter()
+        .filter_map(|(key, label)| {
+            let value = links.get(key).filter(|v| !v.is_empty())?;
+            let url = if key == "bw" {
+                format!("https://bookwalker.jp/{value}")
+            } else {
+                value.to_owned()
+            };
+            Some(ExternalLink {
+                label,
+                url,
+                language: None,
+            })
+        })
+        .collect();
+        manga.trackers = [
+            ("al", MangaTracker::AniList),
+            ("mal", MangaTracker::MyAnimeList),
+            ("kt", MangaTracker::Kitsu),
+            ("mu", MangaTracker::MangaUpdates),
+            ("ap", MangaTracker::AnimePlanet),
+            ("nu", MangaTracker::NovelUpdates),
+        ]
+        .into_iter()
+        .filter_map(|(key, tracker)| {
+            let value = links.get(key).filter(|v| !v.is_empty())?;
+            let id = match key {
+                "kt" if value.parse::<i32>().is_err() => return None,
+                "mu" => i64::from_str_radix(value, 36).ok()?.to_string(),
+                _ => value.to_owned(),
+            };
+            Some((tracker, id))
+        })
+        .collect();
     }
 
     async fn fetch_chapters(
@@ -718,21 +826,29 @@ impl MangaDex {
             .iter()
             .filter(|rel| rel.rel_type == SCANLATION_GROUP && rel.id != NO_GROUP_UUID)
             .filter_map(|rel| rel.attributes.as_ref()?.name.as_deref())
-            .collect::<Vec<_>>()
-            .join(" & ");
+            .collect::<Vec<_>>();
         let uploaders = dto
             .relationships
             .iter()
             .filter(|rel| rel.rel_type == USER)
             .filter_map(|rel| rel.attributes.as_ref()?.username.as_deref())
-            .collect::<Vec<_>>()
-            .join(" & ");
+            .collect::<Vec<_>>();
         let credits = if !groups.is_empty() {
-            groups
+            groups.join(" & ")
         } else if !uploaders.is_empty() {
-            self.intl.format_str("uploaded_by", &uploaders)
+            self.intl.format_str("uploaded_by", &uploaders.join(" & "))
         } else {
             self.intl.get("no_group")
+        };
+        let scanlators = if !groups.is_empty() {
+            groups.into_iter().map(str::to_owned).collect()
+        } else if !uploaders.is_empty() {
+            uploaders
+                .into_iter()
+                .map(|u| self.intl.format_str("uploaded_by", u))
+                .collect()
+        } else {
+            vec![self.intl.get("no_group")]
         };
         let unavailable_prefix = if attr.is_unavailable {
             format!("{} - ", self.intl.get("chapter_unavailable_prefix"))
@@ -767,6 +883,27 @@ impl MangaDex {
             url: format!("/chapter/{}", dto.id),
             name,
             chapter_number: -1.0,
+            scanlators,
+            volume: attr
+                .volume
+                .as_deref()
+                .and_then(|s| s.parse::<i32>().ok())
+                .map(|v| v.to_string()),
+            number: attr
+                .chapter
+                .as_deref()
+                .and_then(|s| s.parse().ok())
+                .map(ext_common::metadata::chapter_number_string),
+            language: (self.dex_lang == ALL_LANGUAGES)
+                .then(|| language_tag(&attr.translated_language)),
+            note: attr
+                .is_unavailable
+                .then(|| self.intl.get("chapter_unavailable")),
+            content_access: if attr.is_unavailable {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             scanlator: Some(format!("{language_prefix}{unavailable_prefix}{credits}")),
             date_upload,
             memo,
@@ -1060,6 +1197,18 @@ fn api_request(url: &str) -> Request {
         .header("Extra", "Android/14 Tachiyomi/1.0 MangaDex/1.4.7 Keiyoushi")
 }
 
+fn language_tag(code: &str) -> String {
+    match code {
+        "zh-hk" => "zh-Hant".into(),
+        "es-la" => "es-419".into(),
+        "ja-ro" | "ko-ro" | "zh-ro" => format!("{}-Latn", code.split('-').next().unwrap_or(code)),
+        _ => code.split_once('-').map_or_else(
+            || code.to_lowercase(),
+            |(lang, region)| format!("{}-{}", lang.to_lowercase(), region.to_uppercase()),
+        ),
+    }
+}
+
 fn manga_list_url(page: i32) -> Result<Url, SourceError> {
     let mut url = parse_url(&format!("{API_URL}/manga"))?;
     {
@@ -1295,4 +1444,96 @@ fn decode_entity(entity: &str) -> Option<char> {
         _ => return None,
     };
     Some(ch)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ext_common::api::{ContentAccess, MangaTracker, ReadingMode};
+    fn source() -> MangaDex {
+        MangaDex::new("all", Net::Tape(std::path::PathBuf::new()), Arc::new(|| 0))
+    }
+    #[test]
+    fn links_languages_and_reading_mode() {
+        let attr: MangaAttributesDto = serde_json::from_value(serde_json::json!({
+            "title": {},
+            "altTitles": [],
+            "description": {},
+            "originalLanguage": "zh-hk",
+            "availableTranslatedLanguages": [
+                "es-la",
+                null,
+                "en"
+            ],
+            "year": 2026,
+            "status": "ongoing",
+            "contentRating": "safe",
+            "links": {
+                "mu": "1z",
+                "kt": "slug",
+                "bw": "series/1",
+                "mal": "42"
+            },
+            "tags": [
+                {
+                    "id": "3e2b8dae-350e-4ab8-a8ce-016e844b9f0d",
+                    "attributes": {
+                        "group": "format"
+                    }
+                }
+            ]
+        }))
+        .unwrap();
+        let mut manga = SManga::default();
+        source().apply_metadata(&mut manga, &attr, String::new());
+        assert_eq!(manga.original_language.as_deref(), Some("zh-Hant"));
+        assert_eq!(manga.language.as_deref(), Some("mul"));
+        assert_eq!(manga.reading_mode, Some(ReadingMode::LongStrip));
+        assert_eq!(
+            manga
+                .trackers
+                .get(&MangaTracker::MangaUpdates)
+                .map(String::as_str),
+            Some("71")
+        );
+        assert!(!manga.trackers.contains_key(&MangaTracker::Kitsu));
+        assert_eq!(
+            manga.external_links.first().unwrap().url,
+            "https://bookwalker.jp/series/1"
+        );
+        assert_eq!(manga.extra_info.len(), 1);
+    }
+    #[test]
+    fn unavailable_chapter_keeps_language_number_and_credits() {
+        let dto: ChapterDto = serde_json::from_value(serde_json::json!({
+            "id": "example",
+            "attributes": {
+                "volume": "2",
+                "chapter": "4.50",
+                "translatedLanguage": "es-la",
+                "isUnavailable": true,
+                "pages": 0,
+                "publishAt": "",
+                "updatedAt": "",
+                "readableAt": ""
+            },
+            "relationships": [
+                {
+                    "id": "group",
+                    "type": "scanlation_group",
+                    "attributes": {
+                        "name": "Team"
+                    }
+                }
+            ]
+        }))
+        .unwrap();
+        let chapter = source().to_schapter(&dto);
+        assert_eq!(chapter.language.as_deref(), Some("es-419"));
+        assert_eq!(chapter.scanlators, ["Team"]);
+        assert_eq!(chapter.number.as_deref(), Some("4.5"));
+        assert_eq!(chapter.volume.as_deref(), Some("2"));
+        assert!(matches!(chapter.content_access, ContentAccess::Locked));
+        assert!(chapter.note.is_some());
+    }
 }

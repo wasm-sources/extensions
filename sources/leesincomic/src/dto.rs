@@ -42,6 +42,14 @@ pub(crate) struct CatalogComic {
 
 #[derive(Deserialize)]
 pub(crate) struct Comic {
+    pub banner_image: Option<String>,
+    pub team_name: Option<String>,
+    pub views: Option<i64>,
+    pub likes: Option<i64>,
+    pub follows: Option<i64>,
+    pub rating: Option<f64>,
+    pub rating_count: Option<i32>,
+    pub is_18_plus: Option<i32>,
     #[serde(default)]
     pub slug: String,
     #[serde(default)]
@@ -77,6 +85,10 @@ fn parse_alt_titles(other_names: Option<&str>) -> Vec<String> {
 
 #[derive(Deserialize)]
 pub(crate) struct Chapter {
+    pub views: Option<i64>,
+    #[serde(rename = "teamName")]
+    pub team_name_camel: Option<String>,
+    pub team_name: Option<String>,
     #[serde(default, rename = "chapter_number")]
     pub number_snake: Option<f64>,
     #[serde(default, rename = "chapterNumber")]

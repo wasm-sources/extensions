@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -63,22 +62,6 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items
-        .iter()
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
@@ -141,19 +124,6 @@ impl MarkdownDescription {
         base: &Url,
     ) -> &mut Self {
         self.add(element.map(|element| element_to_markdown(element, base)));
-        self
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| seen.insert((*title).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list(label, &items));
         self
     }
 

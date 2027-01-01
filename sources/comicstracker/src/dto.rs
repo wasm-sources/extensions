@@ -68,15 +68,24 @@ impl EditionPageDto {
                     .unwrap_or_default()
                     .to_owned()
             });
-        let description = build_description(&[
+        let fields = [
             ("Sommaire", self.edition.labels.join(", ")),
             ("ISBN", self.edition.isbn.clone().unwrap_or_default()),
             (
                 "Sortie",
                 self.edition.release_date.clone().unwrap_or_default(),
             ),
-        ]);
+        ];
+        let description = build_description(&fields);
         SManga {
+            extra_info: fields
+                .into_iter()
+                .filter(|(_, v)| !v.trim().is_empty())
+                .map(|(label, value)| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+                .collect(),
             url,
             title: Some(self.edition.french_title.clone()),
             thumbnail_url: Some(cover_url(base_url, &self.edition.id)),

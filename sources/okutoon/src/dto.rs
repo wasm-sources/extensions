@@ -94,8 +94,8 @@ pub(crate) struct SourceCreditDto {
 pub(crate) struct ChapterDto {
     pub slug: String,
     pub title: String,
-    #[serde(rename = "sort_number", default = "default_sort_number")]
-    pub sort_number: f32,
+    #[serde(rename = "sort_number")]
+    pub sort_number: Option<f64>,
     #[serde(rename = "created_at")]
     pub created_at: Option<String>,
     #[serde(rename = "is_ai_translated", default)]
@@ -116,10 +116,6 @@ pub(crate) struct ChapterData {
 pub(crate) struct PageDto {
     #[serde(rename = "image_url")]
     pub image_url: String,
-}
-
-fn default_sort_number() -> f32 {
-    -1.0
 }
 
 impl SeriesDto {
@@ -156,6 +152,38 @@ impl SeriesDetailsDto {
             thumbnail_url: self.cover_url.clone(),
             author,
             artist: None,
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: self
+                .rating_avg
+                .filter(|_| self.rating_count > 0)
+                .and_then(|score| {
+                    ext_common::metadata::rating_from_scale(
+                        score,
+                        5.0,
+                        i32::try_from(self.rating_count).ok(),
+                    )
+                }),
+            alt_titles: self
+                .alt_title
+                .iter()
+                .flat_map(|v| v.split(" · "))
+                .map(str::to_owned)
+                .collect(),
+            external_links: self
+                .source_credit
+                .iter()
+                .filter_map(|s| {
+                    Some(ext_common::api::ExternalLink {
+                        label: s.name.clone(),
+                        url: s.url.clone()?,
+                        language: None,
+                    })
+                })
+                .collect(),
             description: self.build_description(),
             genre: non_empty(genres.join(", ")),
             status: status_code(self.status.as_deref()),
@@ -235,7 +263,15 @@ impl ChapterDto {
         SChapter {
             url: format!("/{series_slug}/{}", self.slug),
             name,
-            chapter_number: self.sort_number,
+            number: self
+                .sort_number
+                .map(ext_common::metadata::chapter_number_string),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "Only the legacy chapter_number field requires f32"
+            )]
+            chapter_number: self.sort_number.map_or(-1.0, |v| v as f32),
             scanlator: group.map(str::to_owned),
             date_upload: self
                 .created_at

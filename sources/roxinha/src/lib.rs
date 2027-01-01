@@ -93,7 +93,7 @@ struct Manga {
 struct Chapter {
     id: i64,
     #[serde(default, rename = "chapterNumber")]
-    number: Option<f32>,
+    number: Option<f64>,
     #[serde(default)]
     title: Option<String>,
     #[serde(default, rename = "createdAt")]
@@ -133,9 +133,8 @@ fn parse_status(status: Option<&str>) -> i32 {
         Some("completed" | "complete" | "finished" | "finished_publishing" | "completo") => {
             STATUS_COMPLETED
         }
-        Some("cancelled" | "canceled" | "dropped" | "discontinued" | "cancelado" | "dropado") => {
-            STATUS_CANCELLED
-        }
+        Some("dropped" | "dropado") => 7,
+        Some("cancelled" | "canceled" | "discontinued" | "cancelado") => STATUS_CANCELLED,
         Some("hiatus" | "on_hiatus" | "hiato") => STATUS_ON_HIATUS,
         _ => STATUS_UNKNOWN,
     }
@@ -215,6 +214,12 @@ impl Manga {
             title: Some(self.title.clone()),
             thumbnail_url: self.cover.as_deref().and_then(resolve_base_url),
             author: self.author.clone(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self.alt_title_list(),
             description: description.build(),
             genre,
             status: parse_status(self.status.as_deref()),
@@ -230,7 +235,15 @@ impl Manga {
             .map(|chapter| SChapter {
                 url: chapter.id.to_string(),
                 name: chapter_name(chapter),
-                chapter_number: chapter.number.unwrap_or(-1.0),
+                number: chapter
+                    .number
+                    .map(ext_common::metadata::chapter_number_string),
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "Only the legacy chapter_number field requires f32"
+                )]
+                chapter_number: chapter.number.map_or(-1.0, |v| v as f32),
                 date_upload: chapter.created_at.as_deref().map_or(0, parse_instant),
                 ..SChapter::default()
             })
@@ -794,7 +807,7 @@ mod tests {
 
     #[test]
     fn names_chapters_like_the_original() {
-        let chapter = |title: Option<&str>, number: Option<f32>| Chapter {
+        let chapter = |title: Option<&str>, number: Option<f64>| Chapter {
             id: 1,
             number,
             title: title.map(str::to_owned),

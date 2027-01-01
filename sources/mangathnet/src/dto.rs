@@ -81,13 +81,13 @@ impl Series {
 pub(crate) struct Chapter {
     pub id: String,
     #[serde(rename = "chapterNumber")]
-    number: f32,
+    number: f64,
     title: Option<String>,
     published_at: Option<String>,
 }
 
 impl Chapter {
-    pub(crate) fn number(&self) -> f32 {
+    pub(crate) fn number(&self) -> f64 {
         self.number
     }
 

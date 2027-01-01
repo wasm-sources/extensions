@@ -223,7 +223,7 @@ pub(crate) fn parse_details(
                 "Ano de lançamento",
                 info_value(&infos, "Ano de Lançamento").as_deref(),
             )
-            .alt_titles(alt_titles, "Títulos alternativos");
+            .alt_titles(alt_titles.clone(), "Títulos alternativos");
         builder.build()
     };
 
@@ -233,6 +233,18 @@ pub(crate) fn parse_details(
         thumbnail_url,
         artist: info_value(&infos, "Arte"),
         author: info_value(&infos, "Roteiro"),
+        alt_titles,
+        extra_info: [("Ano de lançamento", info_value(&infos, "Ano de Lançamento"))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
         description,
         genre,
         status,

@@ -254,12 +254,28 @@ fn to_s_chapter(chapter: &crate::dto::Chapter, locked: bool) -> SChapter {
     let label = chapter.label();
     SChapter {
         url: format!("/chapter/{}", chapter.id),
-        name: if locked {
-            format!("🔒 {label}")
+        name: label,
+        memo: if locked {
+            [("locked".into(), serde_json::Value::Bool(true))]
+                .into_iter()
+                .collect()
         } else {
-            label
+            serde_json::Map::new()
         },
-        chapter_number: chapter.number(),
+        number: Some(ext_common::metadata::chapter_number_string(
+            chapter.number(),
+        )),
+        content_access: if locked {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Only the legacy chapter_number field requires f32"
+        )]
+        chapter_number: chapter.number() as f32,
         date_upload: parse_date(chapter.published_at()),
         ..SChapter::default()
     }
@@ -295,6 +311,23 @@ fn series_to_s_manga(
         thumbnail_url: info.image.as_deref().map(resize_image),
         author: info.author.as_ref().map(|author| author.name.clone()),
         artist,
+        original_language: path
+            .split('/')
+            .nth(1)
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        alt_titles: info.alternate_name.clone(),
+        extra_info: [("Translator", series.translator().map(str::to_owned))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
         description: description.build(),
         genre: Some(genre),
         status: creative_status(info.creative_work_status.as_deref()),
@@ -442,7 +475,17 @@ impl Source for MangaThNet {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        if chapter.name.starts_with('🔒') {
+        if chapter
+            .memo
+            .get("locked")
+            .and_then(serde_json::Value::as_bool)
+            .unwrap_or_else(|| {
+                matches!(
+                    chapter.content_access,
+                    ext_common::api::ContentAccess::Locked
+                ) || chapter.name.starts_with('🔒')
+            })
+        {
             return Ok(Vec::new());
         }
         let id = chapter.url.rsplit('/').next().unwrap_or_default();

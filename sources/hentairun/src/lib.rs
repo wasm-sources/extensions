@@ -234,6 +234,24 @@ fn to_manga(document: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
         artist: joined(&artists),
         author,
         genre: joined(&info(document, "Tags")?),
+        extra_info: [
+            ("Parodies", Some(info(document, "Parodies")?.join(", "))),
+            ("Characters", Some(info(document, "Characters")?.join(", "))),
+            ("Groups", Some(info(document, "Groups")?.join(", "))),
+            ("Pages", Some(pages_field(document)?)),
+            ("Languages", Some(info(document, "Languages")?.join(", "))),
+            ("Category", Some(info(document, "Category")?.join(", "))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|v| !v.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect(),
         description: description.build(),
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -352,6 +370,25 @@ impl Source for HentaiRun {
             ..SChapter::default()
         };
         let mut details = to_manga(&document, &base, &manga.url)?;
+        if self.lang == "all" {
+            details.language = ext_common::metadata::to_manga_language(
+                info(&document, "Languages")?.iter().filter_map(|v| {
+                    match v.to_lowercase().as_str() {
+                        "english" => Some("en"),
+                        "japanese" => Some("ja"),
+                        "spanish" => Some("es"),
+                        "french" => Some("fr"),
+                        "korean" => Some("ko"),
+                        "german" => Some("de"),
+                        "russian" => Some("ru"),
+                        "chinese" => Some("zh"),
+                        "portuguese" => Some("pt"),
+                        "italian" => Some("it"),
+                        _ => None,
+                    }
+                }),
+            );
+        }
         details.initialized = true;
         Ok(MangaUpdate {
             manga: details,

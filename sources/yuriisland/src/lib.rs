@@ -132,7 +132,7 @@ impl Source for YuriIsland {
                 let mut max = HashMap::new();
                 for c in &catalog.chapters {
                     max.entry(&c.work_id)
-                        .and_modify(|n: &mut f32| *n = n.max(c.number))
+                        .and_modify(|n: &mut f64| *n = n.max(c.number))
                         .or_insert(c.number);
                 }
                 let count = |w: &Work| max.get(&w.id).copied().unwrap_or_default();
@@ -164,7 +164,13 @@ impl Source for YuriIsland {
             .map(|c| SChapter {
                 url: c.id,
                 name: c.title,
-                chapter_number: c.number,
+                number: Some(ext_common::metadata::chapter_number_string(c.number)),
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "Only the legacy chapter_number field requires f32"
+                )]
+                chapter_number: c.number as f32,
                 date_upload: c.updated,
                 memo: [("pages".to_owned(), serde_json::json!(c.pages))]
                     .into_iter()
@@ -260,7 +266,7 @@ struct Work {
 struct Chapter {
     id: String,
     work_id: String,
-    number: f32,
+    number: f64,
     title: String,
     updated: i64,
     pages: Vec<String>,

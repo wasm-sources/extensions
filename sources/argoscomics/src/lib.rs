@@ -267,10 +267,12 @@ impl MangaDetailsDto {
             description.push_str(&self.alt_titles.join(", "));
             description.push('\n');
         }
+
         SManga {
             title: Some(self.title.clone()),
             thumbnail_url: Some(self.thumbnail.clone()),
             status: details_status(&self.status),
+            alt_titles: self.alt_titles.clone(),
             description: Some(description),
             genre: joined_names(&self.genders),
             author: joined_names(&self.authors),
@@ -300,7 +302,13 @@ impl VolumeChapterDto {
             .map(|chapter| SChapter {
                 url: format!("{path}/capitulo/{}", kotlin_float(chapter.number)),
                 name: kotlin_float(chapter.number),
-                chapter_number: chapter.number,
+                number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "Only the legacy chapter_number field requires f32"
+                )]
+                chapter_number: chapter.number as f32,
                 date_upload: parse_date(&chapter.created_at),
                 ..SChapter::default()
             })
@@ -321,7 +329,7 @@ fn joined_names(values: &[crate::dto::NamedValue]) -> Option<String> {
     }
 }
 
-fn kotlin_float(value: f32) -> String {
+fn kotlin_float(value: f64) -> String {
     format!("{value:?}")
 }
 
@@ -355,7 +363,8 @@ fn list_status(status: &str) -> i32 {
 
 fn details_status(status: &str) -> i32 {
     match status.to_lowercase().as_str() {
-        "active" | "up_to_date" | "coming_soon" => STATUS_ONGOING,
+        "active" | "up_to_date" => STATUS_ONGOING,
+        "coming_soon" => 8,
         "hiatus" => STATUS_ON_HIATUS,
         "finished" => STATUS_COMPLETED,
         _ => 0,
@@ -636,7 +645,8 @@ mod tests {
             manga.description.as_deref(),
             Some("Plot\n\nTitulos alternativos: A, B\n")
         );
-        assert_eq!(manga.status, STATUS_ONGOING);
+        assert_eq!(manga.alt_titles, ["A", "B"]);
+        assert_eq!(manga.status, 8);
         assert_eq!(manga.genre.as_deref(), Some("Action"));
         assert_eq!(list_status("UP_TO_DATE"), STATUS_ONGOING);
         assert_eq!(list_status("Hiatus"), STATUS_ON_HIATUS);

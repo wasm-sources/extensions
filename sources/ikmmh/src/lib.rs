@@ -308,6 +308,7 @@ struct ChapterListDto {
 
 #[derive(Deserialize)]
 struct ChapterDto {
+    num: Option<f64>,
     url: String,
     name: String,
     #[serde(default)]
@@ -357,6 +358,10 @@ fn chapters_from(dto: &ChapterListDto) -> Vec<SChapter> {
         .map(|(index, chapter)| SChapter {
             url: chapter.url.clone(),
             name: chapter.name.clone(),
+            number: Some(chapter.num.map_or_else(
+                || (total - index).to_string(),
+                ext_common::metadata::chapter_number_string,
+            )),
             chapter_number: (total - index) as f32,
             scanlator: None,
             date_upload: parse_chapter_date(chapter.stime.as_deref()),
@@ -684,16 +689,19 @@ mod tests {
                 ChapterDto {
                     url: "/chapter/1/3.html".to_owned(),
                     name: "3".to_owned(),
+                    num: Some(2.5),
                     stime: Some("2026/12/06".to_owned()),
                 },
                 ChapterDto {
                     url: "/chapter/1/2.html".to_owned(),
                     name: "2".to_owned(),
+                    num: None,
                     stime: None,
                 },
             ],
         };
         let chapters = chapters_from(&dto);
+        assert_eq!(chapters.first().unwrap().number.as_deref(), Some("2.5"));
         assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
         assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
         assert_eq!(chapters.get(1).unwrap().date_upload, 0);

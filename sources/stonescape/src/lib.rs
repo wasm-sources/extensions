@@ -188,7 +188,8 @@ impl SeriesDto {
             "ongoing" => 1,
             "completed" => 2,
             "hiatus" => 6,
-            "dropped" | "cancelled" => 5,
+            "dropped" => 7,
+            "cancelled" => 5,
             _ => 0,
         };
         manga.author.clone_from(&self.author);
@@ -241,6 +242,10 @@ impl ChapterDto {
             url: format!("/series/{series_slug}/ch-{formatted}#{}", self.chapter_id),
             name: format!("Chapter {formatted}{suffix}"),
             date_upload: self.created_at.as_deref().map_or(0, parse_instant),
+            number: formatted
+                .parse()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
             chapter_number: formatted.parse::<f32>().unwrap_or(-1.0),
             thumbnail: self.thumbnail_url.as_deref().and_then(|path| {
                 ChapterThumbnail::clamped(format!("{BASE_URL}{path}"), 202.0 / 120.0)

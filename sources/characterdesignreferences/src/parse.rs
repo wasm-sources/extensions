@@ -291,21 +291,15 @@ pub(crate) fn parse_details(
         description.description_html(Some(element), base);
     }
 
-    let mut captions = Vec::new();
-    let first_gallery = parse_selector(GALLERY)?;
-    if let Some(gallery) = body.select(&first_gallery).next() {
-        let caption_selector = parse_selector(".image-slide-title")?;
-        for caption in gallery.select(&caption_selector) {
-            captions.push(
-                jsoup_text(caption)
-                    .replace('\u{200E}', "")
-                    .trim()
-                    .to_owned(),
-            );
-        }
-    }
-    description.alt_titles(&captions, "Artists");
-
+    let captions: Vec<_> = body
+        .select(&parse_selector(&format!("{GALLERY} .image-slide-title"))?)
+        .map(|caption| {
+            jsoup_text(caption)
+                .replace('\u{200E}', "")
+                .trim()
+                .to_owned()
+        })
+        .collect();
     let title = unescape_entities(&item.title);
     let author = if section.title_is_artist {
         Some(title.clone())
@@ -325,6 +319,17 @@ pub(crate) fn parse_details(
         title: Some(title),
         author,
         genre: Some(distinct(genres).join(", ")),
+        extra_info: [("Artists", Some(distinct(captions).join(", ")))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
         description: description.build(),
         thumbnail_url: item
             .asset_url

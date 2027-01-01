@@ -99,6 +99,14 @@ pub(crate) fn details(document: &Html, base: &Url) -> Result<(SManga, Vec<SChapt
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
         description: markdown_description(summary, &alt_titles),
+        alt_titles,
+        original_language: match info(document, "地区")?.map(text).as_deref() {
+            Some("日本" | "日漫") => Some("ja"),
+            Some("韩国" | "韩漫") => Some("ko"),
+            Some("国漫" | "国产" | "大陆" | "内地" | "中国" | "港台") => Some("zh"),
+            _ => None,
+        }
+        .map(str::to_owned),
         initialized: true,
         ..SManga::default()
     };

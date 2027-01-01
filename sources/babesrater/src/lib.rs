@@ -249,7 +249,7 @@ fn parse_listing(
         .collect()
 }
 
-fn rating(root: ElementRef<'_>) -> Option<String> {
+fn score(root: ElementRef<'_>) -> Option<(f64, i32)> {
     let votes = first(root, "#bio [itemprop=ratingExplanation]").map(own_text)?;
     let votes = votes
         .split(|ch: char| !ch.is_ascii_digit())
@@ -263,6 +263,10 @@ fn rating(root: ElementRef<'_>) -> Option<String> {
     if votes <= 0 || !value.is_finite() {
         return None;
     }
+    Some((value, votes))
+}
+fn rating(root: ElementRef<'_>) -> Option<String> {
+    let (value, votes) = score(root)?;
     let halves = (value - 0.5).ceil();
     let stars: String = (0..5)
         .map(|index| {
@@ -281,6 +285,21 @@ fn rating(root: ElementRef<'_>) -> Option<String> {
     Some(format!("{stars} {number} ({votes})"))
 }
 
+fn aliases(root: ElementRef<'_>) -> Vec<String> {
+    if let Some(alias) = first(root, "#nudePictures p.alias").map(text) {
+        let aliases = alias
+            .split_once(" is also known as ")
+            .map_or(alias.as_str(), |(_, rest)| rest);
+        let mut seen = std::collections::HashSet::new();
+        return aliases
+            .split(", ")
+            .map(str::trim)
+            .filter(|alias| !alias.is_empty() && seen.insert(*alias))
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
+    }
+    Vec::new()
+}
 fn description(root: ElementRef<'_>) -> Option<String> {
     let mut sections = Vec::new();
     let facts = first(root, "#nudePictures .numpics")
@@ -312,20 +331,12 @@ fn description(root: ElementRef<'_>) -> Option<String> {
     if !stats.is_empty() {
         sections.push(format!("**Bio:**\n{}", stats.join("\n")));
     }
-    if let Some(alias) = first(root, "#nudePictures p.alias").map(text) {
-        let aliases = alias
-            .split_once(" is also known as ")
-            .map_or(alias.as_str(), |(_, rest)| rest);
-        let mut seen = std::collections::HashSet::new();
-        let names = aliases
-            .split(", ")
-            .map(str::trim)
-            .filter(|alias| !alias.is_empty() && seen.insert(*alias))
-            .map(markdown::escape_markdown)
-            .collect::<Vec<_>>();
-        if !names.is_empty() {
-            sections.push(format!("**Alternative Names:**\n- {}", names.join("\n- ")));
-        }
+    let names = aliases(root)
+        .iter()
+        .map(|s| markdown::escape_markdown(s))
+        .collect::<Vec<_>>();
+    if !names.is_empty() {
+        sections.push(format!("**Alternative Names:**\n- {}", names.join("\n- ")));
     }
     (!sections.is_empty()).then(|| sections.join("\n\n"))
 }
@@ -395,6 +406,7 @@ fn parse_chapters(
     )]
     for (index, chapter) in chapters.iter_mut().enumerate() {
         chapter.chapter_number = (index + 1) as f32;
+        chapter.number = Some((index + 1).to_string());
     }
     chapters.reverse();
     Ok(chapters)
@@ -497,6 +509,10 @@ impl Source for BabesRater {
         manga.thumbnail_url =
             first(root, "meta[property='og:image']").map(|img| absolute(img, "content", &base));
         manga.description = description(root);
+        manga.rating = score(root).and_then(|(value, votes)| {
+            ext_common::metadata::rating_from_scale(value, 10.0, Some(votes))
+        });
+        manga.alt_titles = aliases(root);
         manga.initialized = true;
         Ok(MangaUpdate {
             manga,

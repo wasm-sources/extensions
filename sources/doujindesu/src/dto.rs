@@ -59,7 +59,7 @@ pub(crate) struct MangaItem {
 pub(crate) struct Chapter {
     pub id: String,
     #[serde(rename = "chapter_number")]
-    pub number: f32,
+    pub number: f64,
     #[serde(rename = "created_at")]
     pub created_at: String,
     #[expect(dead_code, reason = "the original DTO parses it without using it")]
@@ -100,6 +100,10 @@ impl MangaItem {
 
     pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let term_map = self.term_map();
+        let is_manhwa = self.kind.eq_ignore_ascii_case("manhwa")
+            || term_map
+                .get("series")
+                .is_some_and(|v| v.iter().any(|s| s.eq_ignore_ascii_case("manhwa")));
         let author = self
             .author
             .as_deref()
@@ -135,6 +139,39 @@ impl MangaItem {
                 self.cover_url.clone()
             }),
             author,
+            alt_titles: self
+                .alt_titles
+                .iter()
+                .flat_map(|v| v.split(['|', ',']))
+                .map(str::to_owned)
+                .collect(),
+            original_language: ext_common::metadata::comic_type_language(&self.kind)
+                .map(str::to_owned),
+            extra_info: [
+                (
+                    "Group",
+                    (!is_manhwa)
+                        .then(|| or_null(term_map.get("group")))
+                        .flatten(),
+                ),
+                (
+                    "Karakter",
+                    (!is_manhwa)
+                        .then(|| or_null(term_map.get("character")))
+                        .flatten(),
+                ),
+                ("Seri", term_map.get("series").map(|v| v.join(", "))),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
             description: Some(build_description(self, &term_map)),
             genre,
             status,
@@ -149,14 +186,20 @@ impl Chapter {
         SChapter {
             url: self.id.clone(),
             name: format!("Chapter {number}{}", if is_last { " END" } else { "" }),
-            chapter_number: self.number,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "Only the legacy chapter_number field requires f32"
+            )]
+            chapter_number: self.number as f32,
             date_upload: crate::parse_instant(&self.created_at),
             ..SChapter::default()
         }
     }
 }
 
-fn format_number(number: f32) -> String {
+fn format_number(number: f64) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }

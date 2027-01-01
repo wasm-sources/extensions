@@ -238,7 +238,7 @@ fn format_chapter_number(number: Option<f64>) -> String {
     number.to_string()
 }
 
-fn to_chapter(chapter: &Chapter, comic_slug: &str) -> SChapter {
+fn to_chapter(chapter: &Chapter, comic_slug: &str, team: Option<&String>) -> SChapter {
     let number = format_chapter_number(chapter.number());
     let date_source = chapter.created().or_else(|| chapter.updated());
     SChapter {
@@ -248,6 +248,22 @@ fn to_chapter(chapter: &Chapter, comic_slug: &str) -> SChapter {
             .clone()
             .unwrap_or_else(|| format!("Chương {number}")),
         date_upload: parse_api_date(date_source),
+        number: chapter
+            .number()
+            .map(ext_common::metadata::chapter_number_string),
+        scanlators: chapter
+            .team_name
+            .as_ref()
+            .or(chapter.team_name_camel.as_ref())
+            .filter(|s| !s.trim().is_empty())
+            .or(team)
+            .cloned()
+            .into_iter()
+            .collect(),
+        stats: ext_common::api::ChapterStats {
+            views: chapter.views,
+            likes: None,
+        },
         chapter_number: chapter.number().map_or(-1.0, to_f32),
         scanlator: None,
         memo: Map::new(),
@@ -422,6 +438,38 @@ impl Source for LeesinComic {
             updated.thumbnail_url = Some(fix_image_host(cover));
         }
         updated.genre = Some(comic.genres.join(", "));
+        updated.genres.clone_from(&comic.genres);
+        updated.alt_titles = comic
+            .alt_titles()
+            .into_iter()
+            .filter(|s| !s.trim().is_empty())
+            .collect();
+        updated.banner = comic.banner_image.as_deref().map(fix_image_host);
+        updated.original_language = comic
+            .genres
+            .iter()
+            .find_map(|g| ext_common::metadata::comic_type_language(g))
+            .map(str::to_owned);
+        updated.content_rating = (comic.is_18_plus == Some(1)
+            || comic.genres.iter().any(|g| g == "18+"))
+        .then_some(ext_common::api::ContentRating::Adults);
+        updated.rating = comic
+            .rating
+            .filter(|v| *v > 0.0)
+            .and_then(|v| ext_common::metadata::rating_from_scale(v, 5.0, comic.rating_count));
+        updated.stats = ext_common::api::MangaStats {
+            views: comic.views,
+            likes: comic.likes,
+            followers: comic.follows,
+        };
+        let team = comic.team_name.as_ref().filter(|s| !s.trim().is_empty());
+        updated.extra_info = team
+            .into_iter()
+            .map(|v| ext_common::api::ExtraInfo {
+                label: "Nhóm dịch".into(),
+                value: v.clone(),
+            })
+            .collect();
         let authors = comic.authors.join(", ");
         updated.author = (!authors.trim().is_empty()).then_some(authors);
         updated.description = Some(build_description(&comic));
@@ -437,7 +485,7 @@ impl Source for LeesinComic {
         });
         let chapters = chapters
             .into_iter()
-            .map(|chapter| to_chapter(chapter, &comic.slug))
+            .map(|chapter| to_chapter(chapter, &comic.slug, team))
             .collect();
         Ok(MangaUpdate {
             manga: updated,

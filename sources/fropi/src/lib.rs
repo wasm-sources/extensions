@@ -277,7 +277,7 @@ struct Update {
 #[serde(rename_all = "camelCase")]
 struct Chapter {
     id: String,
-    number: f32,
+    number: f64,
     season: Option<i32>,
     title: Option<String>,
     translator: Option<String>,
@@ -290,15 +290,25 @@ struct Access {
 }
 impl Chapter {
     fn chapter(self, slug: &str) -> SChapter {
-        let lock = if self.access.locked { "🔒 " } else { "" };
         let season = self
             .season
             .map_or_else(String::new, |s| format!("Season {s} "));
         let title = self.title.map_or_else(String::new, |s| format!(": {s}"));
         SChapter {
             url: format!("{slug}/{}", self.id),
-            name: format!("{lock}{season}Chapter {}{title}", self.number),
-            chapter_number: self.number,
+            content_access: if self.access.locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
+            name: format!("{season}Chapter {}{title}", self.number),
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "Only the legacy chapter_number field requires f32"
+            )]
+            chapter_number: self.number as f32,
             scanlator: self.translator,
             date_upload: self
                 .published_at
@@ -325,7 +335,7 @@ fn rating(value: f64, votes: Option<i64>) -> String {
     )
 }
 impl Series {
-    fn manga(self) -> SManga {
+    fn description(&self) -> Option<String> {
         let mut desc = ext_common::markdown::MarkdownDescription::default();
         let age = filters::AGES
             .iter()
@@ -355,6 +365,10 @@ impl Series {
         }
         desc.field("Publishers", Some(&self.publishers.join(", ")));
         desc.alt_titles(&self.alt_titles, "Alternative Names");
+        desc.build()
+    }
+    fn manga(self) -> SManga {
+        let description = self.description();
         let kind = filters::TYPES
             .iter()
             .find(|p| {
@@ -377,7 +391,48 @@ impl Series {
             thumbnail_url: self.cover.map(|c| c.url),
             author: Some(self.authors.join(", ")).filter(|s| !s.is_empty()),
             artist: Some(self.artists.join(", ")).filter(|s| !s.is_empty()),
-            description: desc.build(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: self.rating.and_then(|score| {
+                ext_common::metadata::rating_from_scale(
+                    score,
+                    10.0,
+                    self.votes.and_then(|v| i32::try_from(v).ok()),
+                )
+            }),
+            extra_info: [
+                ("Year", self.year.map(|v| v.to_string())),
+                ("Publishers", Some(self.publishers.join(", "))),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+            alt_titles: self.alt_titles,
+            stats: ext_common::api::MangaStats {
+                views: self.views,
+                likes: self.likes,
+                followers: None,
+            },
+            content_rating: match self.age_rating.as_deref() {
+                Some("all_ages") => Some(ext_common::api::ContentRating::Everyone),
+                Some("teen_13" | "teen_15" | "teen_16") => {
+                    Some(ext_common::api::ContentRating::Teen)
+                }
+                Some("mature_18") => Some(ext_common::api::ContentRating::Mature),
+                Some("adult_21") => Some(ext_common::api::ContentRating::Adults),
+                _ => None,
+            },
+            description,
             genre: Some(genre).filter(|s| !s.is_empty()),
             status: match self
                 .status

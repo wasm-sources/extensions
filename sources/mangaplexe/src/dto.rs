@@ -42,6 +42,10 @@ impl Category {
             title: manga.title.clone(),
             artist: None,
             author: None,
+            extra_info: vec![ext_common::api::ExtraInfo {
+                label: "Images".into(),
+                value: self.count.to_string(),
+            }],
             description: description.build(),
             genre: Some(genre),
             status: 2,

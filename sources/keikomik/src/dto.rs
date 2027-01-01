@@ -117,6 +117,15 @@ impl SeriesDto {
             thumbnail_url: self.image,
             artist: None,
             author: self.author.filter(|author| !author.trim().is_empty()),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: self
+                .rate
+                .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None)),
+            alt_titles: alt_titles.into_iter().map(str::to_owned).collect(),
             description,
             genre: Some(genre).filter(|genre| !genre.is_empty()),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
@@ -152,6 +161,7 @@ impl ChapterDto {
         SChapter {
             url: format!("/chapter/{slug}-chapter-{number}"),
             name: format!("Chapter {number}"),
+            number: Some(ext_common::metadata::chapter_number_string(self.id)),
             chapter_number,
             scanlator: None,
             date_upload: self.create_at.unwrap_or(0),

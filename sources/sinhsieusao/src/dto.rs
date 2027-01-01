@@ -57,6 +57,10 @@ impl TopWorksResponse {
 
 #[derive(Deserialize)]
 pub(crate) struct Work {
+    horizontal_cover_url: Option<String>,
+    names: Option<Vec<WorkTag>>,
+    views_count: Option<i64>,
+    workable_type: Option<String>,
     pub id: i32,
     kind: String,
     name: String,
@@ -84,21 +88,62 @@ impl Work {
 
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
+        let mut seen = std::collections::HashSet::new();
+        let genres: Vec<_> = self.tags.iter().flatten().map(|t| t.name.clone()).collect();
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
             author: self.author_name.clone(),
             description: self.description.clone(),
             thumbnail_url: self.cover_url.clone(),
-            genre: Some(
-                self.tags
-                    .as_deref()
-                    .unwrap_or_default()
-                    .iter()
-                    .map(|tag| tag.name.as_str())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            ),
+            genre: Some(genres.join(", ")),
+            original_language: self
+                .workable_type
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .or_else(|| {
+                    genres
+                        .iter()
+                        .find_map(|v| ext_common::metadata::comic_type_language(v))
+                })
+                .map(str::to_owned),
+            genres,
+            content_rating: Some(ext_common::api::ContentRating::Adults),
+            banner: self
+                .horizontal_cover_url
+                .clone()
+                .filter(|s| !s.trim().is_empty()),
+            alt_titles: self
+                .names
+                .iter()
+                .flatten()
+                .map(|a| a.name.trim())
+                .filter(|s| {
+                    !s.is_empty() && !s.eq_ignore_ascii_case(self.name.trim()) && seen.insert(*s)
+                })
+                .map(str::to_owned)
+                .collect(),
+            stats: ext_common::api::MangaStats {
+                views: self.views_count,
+                ..Default::default()
+            },
+            extra_info: [(
+                "Số chương",
+                self.metadata
+                    .as_ref()
+                    .and_then(|m| m.chapters_count)
+                    .map(|v| v.to_string()),
+            )]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
             status: self.status_code(),
             memo: self.to_memo(),
             ..SManga::default()
@@ -171,6 +216,7 @@ impl Manga {
 
 #[derive(Deserialize)]
 struct Chapter {
+    views_count: Option<i64>,
     id: i32,
     #[serde(default)]
     name: Option<String>,
@@ -194,6 +240,15 @@ impl Chapter {
         SChapter {
             url: format!("/works/{work_id}/chapters/{}", self.id),
             name: display_name,
+            number: self
+                .number
+                .parse()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
+            stats: ext_common::api::ChapterStats {
+                views: self.views_count,
+                likes: None,
+            },
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             date_upload: instant_millis(self.created_at.as_deref()),
             memo,
@@ -274,6 +329,7 @@ impl Album {
         SChapter {
             url: format!("/works/{work_id}"),
             name: "Oneshot".to_owned(),
+            number: Some("1".into()),
             chapter_number: 1.0,
             date_upload: instant_millis(self.updated_at.as_deref()),
             memo,

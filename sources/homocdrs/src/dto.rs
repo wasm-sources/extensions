@@ -6,7 +6,7 @@ use ext_common::api::{SChapter, SManga, UpdateStrategy};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
-use crate::markdown::MarkdownDescription;
+use crate::markdown::escape_markdown;
 
 const R2_ORIGIN: &str = "https://pub-3a1dddd315de495ba2d6c9a173eba726.r2.dev";
 
@@ -87,15 +87,9 @@ impl SeriesDto {
             .warning_text
             .as_deref()
             .filter(|value| !value.trim().is_empty());
-        let mut md = MarkdownDescription::default();
-        md.description(self.synopsis.as_deref());
-        md.alt_titles(&alt_titles);
-        md.field("Año", year.as_deref());
-        md.field("Editorial", publisher);
-        md.field("Advertencia", warning);
         let status = match self.status.as_deref().unwrap_or_default() {
             "Finalizado" => 2,
-            "Próximamente" => 0,
+            "Próximamente" => 8,
             _ => 1,
         };
         let update_strategy = if kind == "oneshot" {
@@ -110,7 +104,28 @@ impl SeriesDto {
             author,
             artist,
             genre: Some(genre),
-            description: md.build(),
+            alt_titles,
+            extra_info: [
+                ("Año", year),
+                ("Editorial", publisher.map(str::to_owned)),
+                ("Advertencia", warning.map(str::to_owned)),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+            description: self
+                .synopsis
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(escape_markdown),
             status,
             update_strategy,
             initialized: false,
@@ -164,6 +179,8 @@ impl ChapterDto {
         SChapter {
             url: self.id.clone(),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            volume: volume.map(|v| v.to_string()),
             chapter_number,
             scanlator: None,
             date_upload: self.date(),

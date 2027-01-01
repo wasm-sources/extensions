@@ -227,6 +227,15 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga
         status,
         update_strategy,
         description,
+
+        alt_titles,
+        rating: rating.and_then(|score| {
+            ext_common::metadata::rating_from_scale(
+                score,
+                5.0,
+                votes.and_then(|v| i32::try_from(v).ok()),
+            )
+        }),
         ..SManga::default()
     })
 }

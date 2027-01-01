@@ -34,22 +34,7 @@ fn manga(v: &Value, detail: bool) -> SManga {
             }
         }
     }
-    let mut description = string(v, "description");
-    if let Some(alt) = string(v, "altTitle") {
-        let items = alt
-            .split(", ")
-            .map(|s| format!("- {s}"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        if !items.is_empty() {
-            let d = description.get_or_insert_with(String::new);
-            if !d.is_empty() {
-                d.push_str("\n\n");
-            }
-            d.push_str("**Alternative Names:**\n");
-            d.push_str(&items);
-        }
-    }
+    let description = string(v, "description");
     SManga {
         url: format!("/{}", v["slug"].as_str().unwrap_or_default()),
         title: string(v, "title"),
@@ -58,6 +43,12 @@ fn manga(v: &Value, detail: bool) -> SManga {
             .or_else(|| string(v, "coverUrl").map(|s| format!("{BASE}{s}"))),
         author: detail.then(|| string(v, "author")).flatten(),
         artist: detail.then(|| string(v, "artist")).flatten(),
+        alt_titles: string(v, "altTitle")
+            .filter(|_| detail)
+            .iter()
+            .flat_map(|s| s.split(", "))
+            .map(str::to_owned)
+            .collect(),
         description: detail.then_some(description).flatten(),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         initialized: detail,
@@ -216,6 +207,7 @@ impl Source for PunkRecords {
                         SChapter {
                             url: format!("{}/{}", m.url, c["slug"].as_str().unwrap_or_default()),
                             name,
+                            number: Some(ext_common::metadata::chapter_number_string(n)),
                             chapter_number: serde_json::from_value(c["number"].clone())
                                 .unwrap_or_default(),
                             date_upload: date(c, "publishedAt"),

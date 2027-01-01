@@ -198,6 +198,10 @@ impl KomikAV {
         let type_sel = parse_selector("div.rounded-l-full")?;
         let manga_type = doc.select(&type_sel).next().map(jsoup_text);
         let genre_sel = parse_selector(r#"a[href^="/tax/genre/"]"#)?;
+        manga.original_language = manga_type
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
         let mut genres: Vec<String> = manga_type.into_iter().collect();
         genres.extend(doc.select(&genre_sel).map(jsoup_text));
         manga.genre = Some(genres.join(", "));

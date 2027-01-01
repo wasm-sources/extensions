@@ -282,7 +282,6 @@ pub(crate) fn manga_details(mut manga: SManga, doc: &Document) -> Result<SManga,
     }
     let alt_titles = first(root, ".main-head .alternative")?
         .map_or_else(Vec::new, |el| split_alt_titles(&text_of(el), &title));
-    md.alt_titles(&alt_titles, "Alternative Names");
 
     manga.title = Some(title);
     manga.thumbnail_url = thumbnail;
@@ -291,6 +290,7 @@ pub(crate) fn manga_details(mut manga: SManga, doc: &Document) -> Result<SManga,
     manga.genre = Some(distinct.join(", "));
     manga.status = status;
     manga.description = md.build();
+    manga.alt_titles = alt_titles;
     manga.update_strategy = if chapter_count == 1 && status == STATUS_COMPLETED {
         UpdateStrategy::OnlyFetchOnce
     } else {

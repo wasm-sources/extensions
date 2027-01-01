@@ -101,7 +101,7 @@ struct RatingDto {
 #[serde(rename_all = "camelCase")]
 struct MangaDetailsDto {
     m: MangaDto,
-    chapters: Vec<f32>,
+    chapters: Vec<f64>,
     ch_dates: HashMap<String, i64>,
     ch_levels: HashMap<String, String>,
     rating: RatingDto,
@@ -162,6 +162,20 @@ impl MangaDetailsDto {
             thumbnail_url: Some(self.m.cover.clone()),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
             status,
+            original_language: self
+                .m
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self
+                .m
+                .alt_titles
+                .iter()
+                .flat_map(|s| s.split(','))
+                .map(str::to_owned)
+                .collect(),
+            rating: ext_common::metadata::rating_from_scale(f64::from(self.rating.avg), 5.0, None),
             description: md.build(),
             initialized: true,
             ..SManga::default()
@@ -179,16 +193,22 @@ impl MangaDetailsDto {
                     return None;
                 }
                 let name = match level {
-                    Some("login") => format!("🔒 Capítulo {key} (Login)"),
-                    Some("vip") => format!("🔒 Capítulo {key} (VIP)"),
-                    Some("pago") => format!("🔒 Capítulo {key} (VIP de pago)"),
+                    Some("login") => format!("Capítulo {key} (Login)"),
+                    Some("vip") => format!("Capítulo {key} (VIP)"),
+                    Some("pago") => format!("Capítulo {key} (VIP de pago)"),
                     _ => format!("Capítulo {key}"),
                 };
                 let date_upload = self.ch_dates.get(key).copied().unwrap_or(0) * 1000;
                 Some(SChapter {
                     url: format!("/manga/{}/capitulo-{key}/", self.m.slug),
                     name,
-                    chapter_number: num,
+                    number: Some(ext_common::metadata::chapter_number_string(num)),
+                    content_access: if matches!(level, Some("login" | "vip" | "pago")) {
+                        ext_common::api::ContentAccess::Locked
+                    } else {
+                        ext_common::api::ContentAccess::Open
+                    },
+                    chapter_number: raw.parse().unwrap_or(-1.0),
                     date_upload,
                     ..SChapter::default()
                 })

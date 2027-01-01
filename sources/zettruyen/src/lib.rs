@@ -134,6 +134,8 @@ struct ChapterData {
 #[derive(Deserialize, Default)]
 #[serde(default)]
 struct ChapterDto {
+    chapter_num: Option<f64>,
+    view: Option<i64>,
     chapter_name: String,
     chapter_slug: String,
     updated_at: Option<String>,
@@ -462,21 +464,7 @@ fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
 }
 
 fn strip_origin(url: &str) -> String {
-    Url::parse(url).map_or_else(
-        |_| url.to_owned(),
-        |parsed| {
-            let mut out = parsed.path().to_owned();
-            if let Some(query) = parsed.query() {
-                out.push('?');
-                out.push_str(query);
-            }
-            if let Some(fragment) = parsed.fragment() {
-                out.push('#');
-                out.push_str(fragment);
-            }
-            out
-        },
-    )
+    Url::parse(url).map_or_else(|_| url.to_owned(), |parsed| parsed.path().to_owned())
 }
 
 fn parse_manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
@@ -524,7 +512,7 @@ fn inside_header(element: ElementRef<'_>) -> bool {
         .any(|ancestor| ancestor.value().name() == "header")
 }
 
-fn genres_value(doc: &Html) -> Result<Option<String>, SourceError> {
+fn genres_value(doc: &Html) -> Result<Option<Vec<String>>, SourceError> {
     let label_sel = selector("div, span")?;
     let anchor_sel = selector("a")?;
     let Some(label) = doc
@@ -533,13 +521,8 @@ fn genres_value(doc: &Html) -> Result<Option<String>, SourceError> {
     else {
         return Ok(None);
     };
-    Ok(next_element_sibling(label).map(|sibling| {
-        sibling
-            .select(&anchor_sel)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ")
-    }))
+    Ok(next_element_sibling(label)
+        .map(|sibling| sibling.select(&anchor_sel).map(jsoup_text).collect()))
 }
 
 fn parse_status(status: Option<&str>) -> i32 {
@@ -556,6 +539,67 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && c != '.' && c != ',')
+        .unwrap_or(raw.len());
+    let number = raw.get(..end)?;
+    let suffix = raw
+        .get(end..)?
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric())
+        .next()?;
+    let multiplier = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1e3,
+        "M" => 1e6,
+        "B" => 1e9,
+        _ => return number.replace([',', '.'], "").parse().ok(),
+    };
+    let value = (number.replace(',', ".").parse::<f64>().ok()? * multiplier).round();
+    value.to_string().parse().ok()
+}
+fn rating(doc: &Html) -> Result<Option<ext_common::api::MangaRating>, SourceError> {
+    let votes = doc
+        .select(&selector("script[type='application/ld+json']")?)
+        .find_map(|s| {
+            let html = s.inner_html();
+            let raw = html
+                .split_once("\"ratingCount\"")?
+                .1
+                .trim_start()
+                .strip_prefix(':')?
+                .trim_start();
+            raw.split(|c: char| !c.is_ascii_digit())
+                .next()?
+                .parse()
+                .ok()
+        });
+    Ok(doc
+        .select(&selector("p.text-rating")?)
+        .next()
+        .map(jsoup_text)
+        .and_then(|s| s.split('/').next()?.trim().parse().ok())
+        .and_then(|v| ext_common::metadata::rating_from_scale(v, 5.0, votes)))
+}
+fn age_rating(age: &str) -> Option<ext_common::api::ContentRating> {
+    use ext_common::api::ContentRating;
+    let number = age
+        .split_once('+')?
+        .0
+        .rsplit(|c: char| !c.is_ascii_digit())
+        .next()?
+        .parse::<u32>()
+        .ok()?;
+    Some(match number {
+        18.. => ContentRating::Adults,
+        16.. => ContentRating::Mature,
+        13.. => ContentRating::Teen,
+        _ => ContentRating::Everyone,
+    })
+}
+
 fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = selector("h1")?;
     let thumb_sel = selector("img[src*=\"/thumb/\"]")?;
@@ -565,15 +609,70 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
+    let mut seen = std::collections::HashSet::new();
+    let genre = genres_value(doc)?;
+    let genres = genre.clone().unwrap_or_default();
+    let mut extra_info = Vec::new();
+    for label in [
+        "Loại",
+        "Nhóm dịch",
+        "Tổng số chap",
+        "Ngày tạo",
+        "Cập nhật",
+        "Độ tuổi",
+    ] {
+        if let Some(value) = info_value(doc, label)? {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value,
+            });
+        }
+    }
+    let alt_titles = info_value(doc, "Tên khác")?
+        .iter()
+        .flat_map(|s| s.split(','))
+        .map(str::trim)
+        .filter(|s| {
+            !s.is_empty()
+                && s.to_lowercase() != "đang cập nhật"
+                && *s != title
+                && seen.insert((*s).to_owned())
+        })
+        .map(str::to_owned)
+        .collect();
     Ok(SManga {
         title: Some(title),
         thumbnail_url: doc
             .select(&thumb_sel)
             .next()
             .map(|img| abs_url(base, img, "src")),
-        author: info_value(doc, "Tác giả")?,
+        author: info_value(doc, "Tác giả")?.filter(|s| s.to_lowercase() != "đang cập nhật"),
         status: parse_status(info_value(doc, "Trạng thái")?.as_deref()),
-        genre: genres_value(doc)?,
+        genre: genre.map(|v| v.join(", ")),
+        alt_titles,
+        extra_info,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .or(info_value(doc, "Loại")?
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language))
+            .map(str::to_owned),
+        genres,
+        content_rating: info_value(doc, "Độ tuổi")?.as_deref().and_then(age_rating),
+        rating: rating(doc)?,
+        stats: ext_common::api::MangaStats {
+            views: info_value(doc, "Lượt xem")?
+                .as_deref()
+                .and_then(parse_count),
+            followers: doc
+                .select(&selector("p")?)
+                .map(jsoup_text)
+                .find(|s| s.starts_with("Đã theo dõi bởi"))
+                .as_deref()
+                .and_then(parse_count),
+            likes: None,
+        },
         description: doc
             .select(&description_sel)
             .next()
@@ -591,6 +690,13 @@ fn parse_chapter_list(data: &ChapterData, slug: &str) -> Vec<SChapter> {
                 "/truyen-tranh/{slug}/{}",
                 chapter.chapter_slug.replace("chapter-", "chuong-")
             ),
+            number: chapter
+                .chapter_num
+                .map(ext_common::metadata::chapter_number_string),
+            stats: ext_common::api::ChapterStats {
+                views: chapter.view,
+                likes: None,
+            },
             name: chapter.chapter_name.clone(),
             date_upload: chapter
                 .updated_at
@@ -709,13 +815,25 @@ impl Source for ZetTruyen {
                 .get_doc(&format!("{}{}", self.base_url(), manga.url))
                 .await?;
             let mut parsed = parse_details(&doc, &base)?;
+            parsed.url.clone_from(&manga.url);
             parsed.initialized = true;
             Some(parsed)
         } else {
             None
         };
         let fetched_chapters = if fetch_chapters {
-            Some(self.fetch_all_chapters(&slug).await?)
+            let mut fetched = self.fetch_all_chapters(&slug).await?;
+            if let Some(team) = details
+                .iter()
+                .chain(std::iter::once(&manga))
+                .flat_map(|m| &m.extra_info)
+                .find(|i| i.label == "Nhóm dịch")
+            {
+                for chapter in &mut fetched {
+                    chapter.scanlators = vec![team.value.clone()];
+                }
+            }
+            Some(fetched)
         } else {
             None
         };
@@ -838,6 +956,8 @@ mod tests {
     fn chapter_slugs_lose_the_chapter_prefix() {
         let data = ChapterData {
             chapters: vec![ChapterDto {
+                chapter_num: Some(322.0),
+                view: Some(17),
                 chapter_name: "Chapter 322".to_owned(),
                 chapter_slug: "chapter-322".to_owned(),
                 updated_at: Some("2026-06-04T13:17:09.000000Z".to_owned()),

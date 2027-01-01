@@ -106,7 +106,7 @@ fn status_code(status: Option<&str>) -> i32 {
         Some("ACTIVE" | "UP_TO_DATE") => 1,
         Some("FINISHED") => 2,
         Some("HIATUS") => 6,
-        Some("DROPPED") => 5,
+        Some("DROPPED") => 7,
         _ => 0,
     }
 }
@@ -145,13 +145,12 @@ impl ChapterDto {
     }
 
     #[must_use]
+    pub(crate) fn locked(&self) -> bool {
+        matches!(self.access_type.as_deref(), Some("VIP_ONLY" | "COINS"))
+    }
+    #[must_use]
     pub(crate) fn chapter_name(&self) -> String {
-        let lock = matches!(self.access_type.as_deref(), Some("VIP_ONLY" | "COINS"));
-        if lock {
-            format!("🔒 Capítulo {}", self.content())
-        } else {
-            format!("Capítulo {}", self.content())
-        }
+        format!("Capítulo {}", self.content())
     }
 
     #[must_use]

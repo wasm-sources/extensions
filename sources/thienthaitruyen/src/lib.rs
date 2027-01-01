@@ -45,6 +45,29 @@ const POPULAR_SORT: usize = 1;
 
 const ENCODE_SET: &[char] = &[' ', '"', '\'', '<', '>', '#', '&', '='];
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && c != '.' && c != ',')
+        .unwrap_or(raw.len());
+    let number = raw.get(..end)?;
+    let suffix = raw
+        .get(end..)?
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric())
+        .next()?;
+    let multiplier = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1e3,
+        "M" => 1e6,
+        "B" => 1e9,
+        _ => return number.replace([',', '.'], "").parse().ok(),
+    };
+    let value = (number.replace(',', ".").parse::<f64>().ok()? * multiplier).round();
+    value.to_string().parse().ok()
+}
+static SCORE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"([0-9]+(?:[.,][0-9]+)?)\s*/\s*10").ok());
 static NUMBER: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[0-9]+").ok());
 static DATE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$").ok());
@@ -114,6 +137,7 @@ fn origin(url: &Url) -> String {
 }
 
 pub struct ThienThaiTruyen {
+    genres: Mutex<Vec<(String, String)>>,
     info: SourceInfo,
     settings: Settings,
     net: Net,
@@ -134,6 +158,7 @@ impl ThienThaiTruyen {
                 base_url: Some(DEFAULT_BASE_URL.to_owned()),
                 home_url: Some(DEFAULT_BASE_URL.to_owned()),
             },
+            genres: Mutex::default(),
             settings: Settings::new(),
             net,
             now,
@@ -142,6 +167,32 @@ impl ThienThaiTruyen {
 
     fn base_url(&self) -> String {
         self.settings.base_url()
+    }
+
+    fn cached_genres(&self) -> Result<Vec<(String, String)>, SourceError> {
+        self.genres
+            .lock()
+            .map(|v| v.clone())
+            .map_err(|error| SourceError::Other(format!("Genre cache unavailable: {error}")))
+    }
+    async fn load_genres(&self) -> Result<Vec<(String, String)>, SourceError> {
+        let (doc, _) = self
+            .get_document(format!("{}/tim-kiem-nang-cao", self.base_url()))
+            .await?;
+        let mut seen = HashSet::new();
+        let values: Vec<_> = doc
+            .select(&selector("#genres-filter input[name='genres[]'][value]")?)
+            .filter_map(|el| {
+                let name = jsoup_text(el.parent().and_then(ElementRef::wrap)?);
+                let value = el.attr("value")?;
+                (!name.is_empty() && seen.insert(value)).then(|| (name, value.to_owned()))
+            })
+            .collect();
+        self.genres
+            .lock()
+            .map_err(|error| SourceError::Other(format!("Genre cache unavailable: {error}")))?
+            .clone_from(&values);
+        Ok(values)
     }
 
     fn manga_url(&self, manga: &SManga) -> String {
@@ -219,6 +270,51 @@ impl ThienThaiTruyen {
             .filter(|label| seen.insert(label.clone()))
             .collect();
         manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+        manga.original_language = Self::info_value(document, "Loại")?
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .or_else(|| {
+                genres
+                    .iter()
+                    .find_map(|s| ext_common::metadata::comic_type_language(s))
+            })
+            .map(str::to_owned);
+        manga.genres = genres;
+        manga.content_rating = Some(ext_common::api::ContentRating::Adults);
+        manga.rating = document
+            .select(&selector("p.text-sm.text-white")?)
+            .map(jsoup_text)
+            .filter_map(|v| {
+                SCORE
+                    .as_ref()?
+                    .captures(&v)?
+                    .get(1)?
+                    .as_str()
+                    .replace(',', ".")
+                    .parse::<f64>()
+                    .ok()
+            })
+            .find(|v| *v > 0.0 && *v <= 10.0)
+            .and_then(|v| ext_common::metadata::rating_from_scale(v, 10.0, None));
+        manga.stats.views = Self::info_value(document, "Lượt xem")?
+            .as_deref()
+            .and_then(parse_count);
+        manga.stats.followers = document
+            .select(&selector("p")?)
+            .map(jsoup_text)
+            .find(|s| s.starts_with("Theo dõi bởi"))
+            .as_deref()
+            .and_then(parse_count);
+        manga.extra_info.clear();
+        for label in ["Nhóm dịch", "Ngày cập nhật"] {
+            if let Some(value) = Self::info_value(document, label)?.filter(|v| !v.trim().is_empty())
+            {
+                manga.extra_info.push(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                });
+            }
+        }
         manga.status = match Self::info_value(document, "Trạng thái")?.as_deref() {
             None => 0,
             Some(text) => {
@@ -247,6 +343,13 @@ impl ThienThaiTruyen {
     }
 
     fn parse_chapters(&self, document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+        let scanlators: Vec<_> = Self::info_value(document, "Nhóm dịch")?
+            .iter()
+            .flat_map(|s| s.split(','))
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
         let rows = selector("div.chapter-items > a.flex.justify-between.items-center.w-full")?;
         let now_ms = (self.now)();
         let mut chapters = Vec::new();
@@ -274,6 +377,7 @@ impl ThienThaiTruyen {
             chapters.push(SChapter {
                 url: strip_domain(&self.base_url(), &url),
                 name,
+                scanlators: scanlators.clone(),
                 date_upload: parse_chapter_date(date.as_deref(), now_ms),
                 ..SChapter::default()
             });
@@ -343,16 +447,32 @@ impl Source for ThienThaiTruyen {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(vec![
-            select_filter("Trạng thái", STATUSES),
-            select_filter("Sắp xếp theo", SORTS),
-            Filter::Separator {
+        let genres = self.cached_genres()?;
+        let mut filters = Vec::new();
+        if !genres.is_empty() {
+            filters.push(Filter::Group {
+                name: "Thể loại".into(),
+                filters: genres
+                    .iter()
+                    .map(|(name, _)| Filter::CheckBox {
+                        name: name.clone(),
+                        default: false,
+                    })
+                    .collect(),
+            });
+        }
+        filters.push(select_filter("Trạng thái", STATUSES));
+        filters.push(select_filter("Sắp xếp theo", SORTS));
+        if genres.is_empty() {
+            filters.push(Filter::Separator {
                 name: String::new(),
-            },
-            Filter::Header {
-                name: FILTER_HINT.to_owned(),
-            },
-        ])
+            });
+            filters.push(Filter::Header {
+                name: FILTER_HINT.into(),
+            });
+            self.load_genres().await?;
+        }
+        Ok(filters)
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -365,6 +485,10 @@ impl Source for ThienThaiTruyen {
         value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
         self.settings.set(position, value);
+        self.genres
+            .lock()
+            .map_err(|error| SourceError::Other(format!("Genre cache unavailable: {error}")))?
+            .clear();
         Ok(self.settings.preferences())
     }
 
@@ -399,26 +523,26 @@ impl Source for ThienThaiTruyen {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if matches!(self.net, Net::Tape(_))
-            && filters
-                .iter()
-                .any(|change| change.position == 0 && change.group_change.is_none())
-        {
-            let (document, _) = self
-                .get_document(format!("{}/tim-kiem-nang-cao", self.base_url()))
-                .await?;
-            if document
-                .select(&selector("#genres-filter input[name='genres[]'][value]")?)
-                .next()
-                .is_some()
-            {
-                return Err(SourceError::Other(
-                    "Expected group change at position 0".to_owned(),
-                ));
+        let mut genres = self.cached_genres()?;
+        if genres.is_empty() && filters.iter().any(|c| c.position == 0) {
+            genres = self.load_genres().await?;
+        }
+        let offset = i32::from(!genres.is_empty());
+        let mut selected = vec![false; genres.len()];
+        if !genres.is_empty() {
+            for change in filters.iter().filter(|c| c.position == 0) {
+                let item = change.group_change.as_ref().ok_or_else(|| {
+                    SourceError::Other("Expected group change at position 0".into())
+                })?;
+                if let Ok(i) = usize::try_from(item.position)
+                    && let Some(slot) = selected.get_mut(i)
+                {
+                    *slot = item.check_box_state.unwrap_or(false);
+                }
             }
         }
-        let status = selected_value(filters, STATUS_POSITION, STATUSES);
-        let sort = selected_value(filters, SORT_POSITION, SORTS);
+        let status = selected_value(filters, STATUS_POSITION + offset, STATUSES);
+        let sort = selected_value(filters, SORT_POSITION + offset, SORTS);
         let url = search_url(
             &self.base_url(),
             query,
@@ -426,9 +550,30 @@ impl Source for ThienThaiTruyen {
             if sort.is_empty() { "latest" } else { &sort },
             page,
         );
-        self.get_list(url).await
+        let url = if query.trim().is_empty() && selected.contains(&true) {
+            let params = genres
+                .iter()
+                .zip(selected)
+                .filter(|(_, checked)| *checked)
+                .map(|((_, value), _)| format!("genres={}", encode_query(value)))
+                .collect::<Vec<_>>()
+                .join("&");
+            url.replacen('?', &format!("?{params}&"), 1)
+        } else {
+            url
+        };
+        match self.get_list(url).await {
+            Err(_) if !query.trim().is_empty() => {
+                self.get_list(format!(
+                    "{}/tim-kiem-nang-cao?name={}&status=all&sort=latest&page={page}",
+                    self.base_url(),
+                    encode_query(query)
+                ))
+                .await
+            }
+            result => result,
+        }
     }
-
     async fn manga_update(
         &self,
         mut manga: SManga,
@@ -591,8 +736,10 @@ fn resolve_url(base: &Url, value: &str) -> String {
 }
 
 fn strip_domain(base_url: &str, url: &str) -> String {
-    url.strip_prefix(base_url)
-        .map_or_else(|| url.to_owned(), str::to_owned)
+    Url::parse(url).map_or_else(
+        |_| url.strip_prefix(base_url).unwrap_or(url).to_owned(),
+        |u| u.path().to_owned(),
+    )
 }
 
 fn encode_query(value: &str) -> String {
@@ -611,11 +758,12 @@ fn encode_query(value: &str) -> String {
 
 fn search_url(base_url: &str, query: &str, status: &str, sort: &str, page: i32) -> String {
     let mut pairs: Vec<(String, String)> = Vec::new();
-    if !query.trim().is_empty() {
+    if query.trim().is_empty() {
+        pairs.push(("status".to_owned(), status.to_owned()));
+        pairs.push(("sort".to_owned(), sort.to_owned()));
+    } else {
         pairs.push(("name".to_owned(), query.to_owned()));
     }
-    pairs.push(("status".to_owned(), status.to_owned()));
-    pairs.push(("sort".to_owned(), sort.to_owned()));
     pairs.push(("page".to_owned(), page.to_string()));
     let query: Vec<String> = pairs
         .iter()
@@ -718,7 +866,7 @@ mod tests {
         );
         assert_eq!(
             search_url(DEFAULT_BASE_URL, "love", "all", "latest", 2),
-            "https://thienthaitruyen17.com/tim-kiem-nang-cao?name=love&status=all&sort=latest&page=2"
+            "https://thienthaitruyen17.com/tim-kiem-nang-cao?name=love&page=2"
         );
     }
 

@@ -426,7 +426,7 @@ fn manga_details(
         doc.select(&selector(".series-v72-description")?).next(),
         base,
     );
-    builder.alt_titles(alt_titles, "Alternative Names");
+    builder.alt_titles(alt_titles.clone(), "Alternative Names");
 
     Ok(SManga {
         url: strip_domain(manga_url),
@@ -437,6 +437,11 @@ fn manga_details(
             .map(|image| abs_url(base, image, "src")),
         author,
         artist,
+        original_language: kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        alt_titles,
         description: builder.build(),
         genre,
         status,
@@ -522,11 +527,12 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             .map_or(0, |date| parse_instant(&date));
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, row, "href")),
-            name: if is_vip {
-                format!("🔒 {chapter_name}")
+            content_access: if is_vip {
+                ext_common::api::ContentAccess::Locked
             } else {
-                chapter_name
+                ext_common::api::ContentAccess::Open
             },
+            name: chapter_name,
             date_upload,
             ..SChapter::default()
         });

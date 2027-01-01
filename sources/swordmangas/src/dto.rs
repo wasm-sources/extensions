@@ -68,6 +68,11 @@ impl SeriesDto {
             title: Some(title),
             artist: None,
             author: None,
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
             description,
             genre: (!genre.is_empty()).then_some(genre),
             status: self.status_code(),
@@ -97,7 +102,7 @@ impl SeriesDto {
 
 #[derive(Deserialize)]
 pub(crate) struct ChapterDto {
-    number: f32,
+    number: f64,
     title: String,
     #[serde(default)]
     date: Option<String>,
@@ -113,15 +118,22 @@ fn default_true() -> bool {
 
 impl ChapterDto {
     pub(crate) fn to_schapter(&self, slug: &str) -> SChapter {
-        let name = if self.is_paid && !self.can_read {
-            format!("\u{1f512} {}", self.title)
-        } else {
-            self.title.clone()
-        };
+        let name = self.title.clone();
         SChapter {
             url: format!("{slug}/{}", chapter_slug(self.number)),
             name,
-            chapter_number: self.number,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            content_access: if self.is_paid && !self.can_read {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "Only the legacy chapter_number field requires f32"
+            )]
+            chapter_number: self.number as f32,
             scanlator: None,
             date_upload: parse_instant_ms(self.date.as_deref()),
             memo: Map::new(),
@@ -136,7 +148,7 @@ pub(crate) struct ReaderDto {
     pub initial_chapter_data: HashMap<String, Vec<String>>,
 }
 
-pub(crate) fn chapter_slug(number: f32) -> String {
+pub(crate) fn chapter_slug(number: f64) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
@@ -153,7 +165,7 @@ mod tests {
     use super::*;
 
     fn chapter(
-        number: f32,
+        number: f64,
         title: &str,
         date: Option<&str>,
         is_paid: bool,
@@ -187,9 +199,13 @@ mod tests {
     }
 
     #[test]
-    fn locked_chapters_are_prefixed() {
+    fn paid_chapters_report_access_separately() {
         let locked = chapter(2.0, "Capítulo 2", None, true, false).to_schapter("slug");
-        assert_eq!(locked.name, "\u{1f512} Capítulo 2");
+        assert_eq!(locked.name, "Capítulo 2");
+        assert!(matches!(
+            locked.content_access,
+            ext_common::api::ContentAccess::Locked
+        ));
         let open = chapter(2.0, "Capítulo 2", None, true, true).to_schapter("slug");
         assert_eq!(open.name, "Capítulo 2");
     }

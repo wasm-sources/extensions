@@ -210,12 +210,21 @@ pub(crate) fn details(slug: &str, document: &Html, base: &Url) -> Result<SManga,
         Some("Completed") => 2,
         _ => 0,
     };
+    let votes =
+        first_text(info, "#rate-count")?.and_then(|s| s.trim_matches(['(', ')']).parse().ok());
     Ok(SManga {
         url: slug.to_owned(),
         title,
         thumbnail_url: thumbnail,
         author: facts.get("Author").cloned(),
         artist: facts.get("Illustrator").cloned(),
+        alt_titles: info
+            .select(&selector(".aka div span")?)
+            .map(jsoup_text)
+            .collect(),
+        rating: first_text(info, "#rate-avg")?
+            .and_then(|s| s.parse().ok())
+            .and_then(|score| ext_common::metadata::rating_from_scale(score, 5.0, votes)),
         description: description(info, base)?,
         genre: non_empty(&genres.join(", ")),
         status,
@@ -247,71 +256,16 @@ fn facts(document: &Html) -> Result<HashMap<String, String>, SourceError> {
 }
 
 fn description(info: ElementRef<'_>, base: &Url) -> Result<Option<String>, SourceError> {
-    let rating = rating_line(info)?;
     let mut markdown = MarkdownDescription::default();
     if let Some(synopsis) = info.select(&selector("#synopsis .text")?).next() {
         markdown.description_html(&synopsis.html(), base.as_str(), false);
     }
-    let alt_titles: Vec<String> = info
-        .select(&selector(".aka div span")?)
-        .map(jsoup_text)
-        .collect();
-    markdown.alt_titles(&alt_titles, "Alternative Names");
-    let body = markdown.build();
-    let sections: Vec<String> = rating.into_iter().chain(body).collect();
-    Ok((!sections.is_empty()).then(|| sections.join("\n\n")))
+    Ok(markdown.build())
 }
-
-fn rating_line(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
-    let average = first_text(info, "#rate-avg")?
-        .and_then(|text| text.parse::<f64>().ok())
-        .filter(|rating| rating.is_finite());
-    let votes = first_text(info, "#rate-count")?
-        .map(|text| text.trim_matches(|c| c == '(' || c == ')').to_owned())
-        .and_then(|text| text.parse::<i64>().ok());
-    Ok(average.map(|rating| match votes {
-        Some(votes) => format!(
-            "{} {} ({votes})",
-            rating_stars(rating, 5.0),
-            rating_number(rating)
-        ),
-        None => format!("{} {}", rating_stars(rating, 5.0), rating_number(rating)),
-    }))
-}
-
-fn rating_number(rating: f64) -> String {
-    let text = format!("{rating:.2}");
-    let trimmed = text.trim_end_matches('0').trim_end_matches('.');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
-fn rating_stars(rating: f64, max: f64) -> String {
-    let scaled = (rating * 10.0 / max - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10 right after"
-    )]
-    let halves = (scaled as i32).clamp(0, 10);
-    let full = usize::try_from(halves / 2).unwrap_or(0);
-    let half = usize::try_from(halves % 2).unwrap_or(0);
-    let empty = usize::try_from(5 - (halves + 1) / 2).unwrap_or(0);
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
 pub(crate) struct ChapterRow {
     pub id: String,
     pub name: String,
-    pub chapter_number: f32,
+    pub chapter_number: Option<f64>,
 }
 
 pub(crate) fn series_page(
@@ -339,11 +293,15 @@ pub(crate) fn chapter_ids(rows: &[ChapterRow]) -> Vec<String> {
 
 pub(crate) fn chapters(
     slug: &str,
-    rows: Vec<ChapterRow>,
+    mut rows: Vec<ChapterRow>,
     dates: &HashMap<String, i64>,
 ) -> Vec<SChapter> {
-    let mut chapters: Vec<SChapter> = rows
-        .into_iter()
+    rows.sort_by(|a, b| {
+        b.chapter_number
+            .unwrap_or(f64::NEG_INFINITY)
+            .total_cmp(&a.chapter_number.unwrap_or(f64::NEG_INFINITY))
+    });
+    rows.into_iter()
         .map(|row| {
             let mut memo = Map::new();
             memo.insert("seriesSlug".to_owned(), Value::String(slug.to_owned()));
@@ -351,15 +309,21 @@ pub(crate) fn chapters(
                 date_upload: dates.get(&row.id).copied().unwrap_or(0),
                 url: row.id,
                 name: row.name,
-                chapter_number: row.chapter_number,
+                number: row
+                    .chapter_number
+                    .map(ext_common::metadata::chapter_number_string),
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "Only the legacy chapter_number field requires f32"
+                )]
+                chapter_number: row.chapter_number.map_or(-1.0, |v| v as f32),
                 scanlator: None,
                 memo,
                 ..Default::default()
             }
         })
-        .collect();
-    chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
-    chapters
+        .collect()
 }
 
 fn chapter_row(row: ElementRef<'_>) -> Result<ChapterRow, SourceError> {
@@ -369,8 +333,8 @@ fn chapter_row(row: ElementRef<'_>) -> Result<ChapterRow, SourceError> {
     let chapter_number = attr(row, "data-text")
         .rsplit(' ')
         .next()
-        .and_then(|number| number.parse::<f32>().ok())
-        .unwrap_or(-1.0);
+        .and_then(|number| number.parse::<f64>().ok())
+        .filter(|v| v.is_finite());
     Ok(ChapterRow {
         id: attr(row, "data-id").to_owned(),
         name: name.join(" - "),
@@ -428,12 +392,19 @@ mod tests {
     }
 
     #[test]
-    fn rating_line_formats_stars_number_and_votes() {
-        assert_eq!(rating_number(4.5), "4.5");
-        assert_eq!(rating_number(4.0), "4");
-        assert_eq!(rating_stars(5.0, 5.0), "★★★★★");
+    fn chapter_order_uses_the_full_number() {
+        let rows = [None, Some(2.000_000_01), Some(2.000_000_02)]
+            .into_iter()
+            .map(|chapter_number| ChapterRow {
+                id: String::new(),
+                name: String::new(),
+                chapter_number,
+            })
+            .collect();
+        let list = chapters("series", rows, &HashMap::new());
+        assert_eq!(list.first().unwrap().number.as_deref(), Some("2.00000002"));
+        assert_eq!(list.last().unwrap().number, None);
     }
-
     #[test]
     fn gmt_dates_parse_to_milliseconds() {
         assert_eq!(parse_gmt("1970-01-01T00:00:01"), 1000);

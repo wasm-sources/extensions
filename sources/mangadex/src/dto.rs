@@ -72,6 +72,10 @@ impl MangaDto {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct MangaAttributesDto {
+    #[serde(default)]
+    pub available_translated_languages: Vec<Option<String>>,
+    pub year: Option<i32>,
+    pub links: Option<LocalizedString>,
     pub title: LocalizedString,
     pub alt_titles: Vec<LocalizedString>,
     pub description: LocalizedString,
@@ -85,6 +89,21 @@ pub(crate) struct MangaAttributesDto {
     pub publication_demographic: Option<String>,
     pub status: String,
     pub tags: Vec<TagDto>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct StatisticsResponse {
+    pub statistics: HashMap<String, Statistics>,
+}
+#[derive(Deserialize)]
+pub(crate) struct Statistics {
+    pub follows: i64,
+    pub rating: Rating,
+}
+#[derive(Deserialize)]
+pub(crate) struct Rating {
+    pub bayesian: f64,
+    pub distribution: HashMap<String, i32>,
 }
 
 #[derive(Deserialize)]

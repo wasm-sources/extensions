@@ -323,6 +323,11 @@ fn chapters_from(dto: &MangaPageDto, manga_url: &str) -> Vec<SChapter> {
     chapters
         .into_iter()
         .map(|chapter| SChapter {
+            content_access: if chapter.locked() {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             url: format!("{manga_url}/capitulo/{}", chapter.content()),
             name: chapter.chapter_name(),
             date_upload: chapter.date_upload(),
@@ -651,11 +656,12 @@ mod tests {
     }
 
     #[test]
-    fn chapter_names_carry_the_lock_marker() {
+    fn chapter_access_is_separate_from_the_name() {
         let chapter: dto::ChapterDto =
             serde_json::from_value(serde_json::json!({"title": 12, "accessType": "COINS"}))
                 .expect("chapter");
-        assert_eq!(chapter.chapter_name(), "🔒 Capítulo 12");
+        assert!(chapter.locked());
+        assert_eq!(chapter.chapter_name(), "Capítulo 12");
         assert_eq!(chapter.content(), "12");
         assert!((chapter.number() - 12.0).abs() < f32::EPSILON);
     }

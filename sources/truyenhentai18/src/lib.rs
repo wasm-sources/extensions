@@ -23,6 +23,46 @@ const SOURCE_ID: i64 = 6_484_094_278_517_548_634;
 const OVERRIDE_BASE_URL_PREF: &str = "overrideBaseUrl";
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && c != '.' && c != ',')
+        .unwrap_or(raw.len());
+    let number = raw.get(..end)?;
+    let suffix = raw
+        .get(end..)?
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric())
+        .next()?;
+    let multiplier = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1e3,
+        "M" => 1e6,
+        "B" => 1e9,
+        _ => return number.replace([',', '.'], "").parse().ok(),
+    };
+    let value = (number.replace(',', ".").parse::<f64>().ok()? * multiplier).round();
+    value.to_string().parse().ok()
+}
+static SCORE: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r"([0-9]+(?:[.,][0-9]+)?)\s*/\s*5\s*-\s*\(\s*([0-9.,]+)\s*bình chọn\)").ok()
+});
+fn parse_rating(document: &Html) -> Option<ext_common::api::MangaRating> {
+    let html = document.html();
+    let captures = SCORE.as_ref()?.captures(&html)?;
+    let score = captures
+        .get(1)?
+        .as_str()
+        .replace(',', ".")
+        .parse::<f64>()
+        .ok()?;
+    let votes = i32::try_from(parse_count(captures.get(2)?.as_str())?).ok()?;
+    if score <= 0.0 || votes <= 0 {
+        return None;
+    }
+    ext_common::metadata::rating_from_scale(score, 5.0, Some(votes))
+}
+
 static DATE_NUMBER_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\d+").ok());
 
 struct Settings {
@@ -230,18 +270,7 @@ fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
 fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
-        |parsed| {
-            let mut out = percent_decode(parsed.path());
-            if let Some(query) = parsed.query() {
-                out.push('?');
-                out.push_str(&percent_decode(query));
-            }
-            if let Some(fragment) = parsed.fragment() {
-                out.push('#');
-                out.push_str(&percent_decode(fragment));
-            }
-            out
-        },
+        |parsed| percent_decode(parsed.path()),
     )
 }
 
@@ -325,6 +354,47 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing h1".to_owned()))?;
+    let mut seen = std::collections::HashSet::new();
+    manga.alt_titles = document
+        .select(&selector("h1.manga-title + p")?)
+        .next()
+        .map(jsoup_text)
+        .iter()
+        .flat_map(|s| s.split(','))
+        .map(str::trim)
+        .filter(|s| {
+            !s.is_empty()
+                && s.to_lowercase() != title.to_lowercase()
+                && seen.insert((*s).to_owned())
+        })
+        .map(str::to_owned)
+        .collect();
+    manga.original_language = match document
+        .select(&selector("a[href*='/country/']")?)
+        .next()
+        .map(jsoup_text)
+        .as_deref()
+    {
+        Some("Nhật Bản") => Some("ja"),
+        Some("Hàn Quốc") => Some("ko"),
+        Some("Trung Quốc") => Some("zh"),
+        _ => None,
+    }
+    .map(str::to_owned);
+    manga.content_rating = Some(ext_common::api::ContentRating::Adults);
+    manga.rating = parse_rating(document);
+    manga.stats.views = document
+        .select(&selector(".meta-item span")?)
+        .map(jsoup_text)
+        .find(|s| s.contains("Lượt xem:"))
+        .as_deref()
+        .and_then(parse_count);
+    manga.stats.likes = document
+        .select(&selector("em")?)
+        .map(jsoup_text)
+        .find(|s| s.contains("người đã yêu thích"))
+        .as_deref()
+        .and_then(parse_count);
     manga.title = Some(title);
 
     let cover = match document.select(&selector("img.manga-cover")?).next() {
@@ -341,6 +411,11 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
         .map(jsoup_text)
         .collect();
     manga.genre = (!badges.is_empty()).then(|| badges.join(", "));
+    seen.clear();
+    manga.genres = badges
+        .into_iter()
+        .filter(|s| !s.is_empty() && seen.insert(s.clone()))
+        .collect();
 
     let mut status = 0;
     let mut author = None;
@@ -390,6 +465,14 @@ fn parse_chapters(document: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>
             name: jsoup_text(link),
             chapter_number: -1.0,
             scanlator: None,
+            stats: ext_common::api::ChapterStats {
+                views: item
+                    .select(&date_sel)
+                    .next()
+                    .map(jsoup_text)
+                    .and_then(|s| s.split('•').next().and_then(parse_count)),
+                likes: None,
+            },
             date_upload: parse_relative_date(
                 item.select(&date_sel).next().map(jsoup_text).as_deref(),
                 now,

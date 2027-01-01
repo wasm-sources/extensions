@@ -560,13 +560,9 @@ mod tests {
         assert_eq!(manga.genre.as_deref(), Some("Oneshot, Drama"));
         assert_eq!(manga.status, 2);
         assert_eq!(manga.update_strategy, UpdateStrategy::OnlyFetchOnce);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some(
-                "Synopsis\n\n**Alternative Names:**\n- Alt\n\n**Año:** 2024 · **Editorial:** Editorial X · **Advertencia:** 18+"
-            )
-        );
-
+        assert_eq!(manga.description.as_deref(), Some("Synopsis"));
+        assert_eq!(manga.alt_titles, ["Alt"]);
+        assert_eq!(manga.extra_info.len(), 3);
         let chapter = ChapterDto {
             id: "ch-1".to_owned(),
             series_id: "obra-1".to_owned(),

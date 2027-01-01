@@ -26,7 +26,7 @@ const RATE_PERMITS: usize = 2;
 const RATE_WINDOW_SECS: u64 = 1;
 const SHOW_LOCKED_PREF: &str = "show_locked_chapters";
 const FILTER_HINT_ES: &str = "Pulse 'Restablecer' para cargar los filtros";
-const LOCKED_PREFIX: &str = "🔒 ";
+
 const LOCKED_CHAPTERS_ES: &str = "Todos los capítulos están bloqueados: activa \"Mostrar capítulos bloqueados\" en los ajustes de la fuente";
 const LOCKED_READER_ES: &str = "Capítulo bloqueado: desbloquéalo con el anuncio en WebView";
 const SORT_LABELS: &[&str] = &["Más visto", "Actualizado", "Mejor valorado", "A-Z"];
@@ -475,12 +475,14 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
     let info = info_rows(doc)?;
     let status_text = info.get("Estado").cloned().flatten();
 
+    let mut details = manga.clone();
     let mut md = MarkdownDescription::default();
     if let Some(rating) = doc
         .select(&rating_sel)
         .next()
         .and_then(|badge| rating_value(&jsoup_text(badge)))
     {
+        details.rating = ext_common::metadata::rating_from_scale(rating, 10.0, None);
         md.info(&rating_text(rating));
     }
     if let Some(summary) = doc.select(&summary_sel).next() {
@@ -496,7 +498,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         genres.extend(list.split(',').map(|genre| genre.trim().to_owned()));
     }
 
-    let mut details = manga.clone();
     details.title = Some(title);
     details.thumbnail_url = doc
         .select(&thumb_sel)
@@ -540,11 +541,16 @@ fn collect_chapters(
         };
         out.push(SChapter {
             url,
-            name: if locked {
-                format!("{LOCKED_PREFIX}{label}")
+            name: label.to_owned(),
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
             } else {
-                label.to_owned()
+                ext_common::api::ContentAccess::Open
             },
+            number: row
+                .attr("data-chapter-num")
+                .and_then(|s| s.parse().ok())
+                .map(ext_common::metadata::chapter_number_string),
             chapter_number: row
                 .attr("data-chapter-num")
                 .and_then(|value| value.parse::<f32>().ok())

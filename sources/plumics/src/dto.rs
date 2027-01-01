@@ -79,7 +79,7 @@ impl ChapterList {
 #[derive(Deserialize)]
 pub(crate) struct Chapter {
     pub id: i64,
-    pub number: f32,
+    pub number: f64,
     #[serde(default)]
     pub title: Option<String>,
     #[serde(default)]

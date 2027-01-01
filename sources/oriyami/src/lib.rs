@@ -233,6 +233,42 @@ fn details_manga(details: &MangaDetails) -> SManga {
         url: details.slug.clone(),
         title: Some(details.title.clone()),
         thumbnail_url: details.cover_url.clone(),
+        extra_info: [("Year", details.release_year.map(|v| v.to_string()))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+        alt_titles: details
+            .alternative_names
+            .iter()
+            .map(|name| capitalize_words(collapse_whitespace(name).trim()))
+            .collect(),
+        external_links: details
+            .sources
+            .iter()
+            .map(|s| ext_common::api::ExternalLink {
+                label: s.label.clone(),
+                url: s.url.clone(),
+                language: None,
+            })
+            .collect(),
+        rating: if details.rating_count > 0 {
+            ext_common::metadata::rating_from_scale(
+                details.avg_rating,
+                5.0,
+                Some(details.rating_count),
+            )
+        } else {
+            None
+        },
+        original_language: ext_common::metadata::comic_type_language(&details.manga_type)
+            .map(str::to_owned),
         description: description(details),
         author: if details.mangakas.is_empty() {
             None

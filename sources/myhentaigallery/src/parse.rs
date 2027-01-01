@@ -120,6 +120,20 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         title: Some(title),
         artist: Some(artists.join(", ")),
         author: None,
+        extra_info: [
+            ("Groups", Some(linked_texts(doc, "groups")?.join(", "))),
+            ("Parodies", Some(parodies.join(", "))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|v| !v.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect(),
         description: Some(description(doc)?),
         genre: Some(genre.join(", ")),
         status: 2,

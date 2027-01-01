@@ -160,9 +160,17 @@ impl Mangainua {
         let status = match select_first(&doc, ".mt-status a").map(text).as_deref() {
             Some("Триває") => 1,
             Some("Заморожено") => 6,
-            Some("Покинуто") => 5,
+            Some("Покинуто") => 7,
             Some("Закінчений") => 2,
             _ => 0,
+        };
+        let status = if doc
+            .select(&parse_selector(".mt-tags-row .mt-tag--warn")?)
+            .any(|e| text(e).contains("Ліцензовано"))
+        {
+            3
+        } else {
+            status
         };
         let mut genres = Vec::new();
         if let Some(kind) = select_first(&doc, ".mt-tag--type").map(text) {
@@ -178,8 +186,7 @@ impl Mangainua {
             .memo
             .get("id")
             .and_then(Value::as_str)
-            .unwrap_or_default()
-            .to_owned();
+            .map_or_else(|| manga_id_from_url(&manga.url), str::to_owned);
         let mut memo = Map::new();
         memo.insert("id".to_owned(), Value::String(id));
         Ok(SManga {
@@ -187,8 +194,35 @@ impl Mangainua {
             title: Some(title),
             artist: None,
             author: None,
+            rating: rating
+                .filter(|s| *s > 0.0 && votes != Some(0))
+                .and_then(|score| {
+                    ext_common::metadata::rating_from_scale(
+                        score,
+                        10.0,
+                        votes.and_then(|v| i32::try_from(v).ok()),
+                    )
+                }),
+            original_language: match select_first(&doc, ".mt-tag--type").map(text).as_deref() {
+                Some("Манґа" | "Доджінші") => Some("ja"),
+                Some("Манхва" | "Вебманхва") => Some("ko"),
+                Some("Маньхва" | "Вебманьхва") => Some("zh"),
+                Some("Мальопис") => Some("uk"),
+                _ => None,
+            }
+            .map(str::to_owned),
+            stats: ext_common::api::MangaStats {
+                followers: Some(
+                    doc.select(&parse_selector(".mt-userlists .value")?)
+                        .filter_map(|e| text(e).parse::<i64>().ok())
+                        .sum(),
+                )
+                .filter(|v| *v > 0),
+                ..Default::default()
+            },
             description: builder.build(),
             genre: Some(genres.join(", ")),
+            genres,
             status,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -287,7 +321,7 @@ impl Source for Mangainua {
             .get("id")
             .and_then(Value::as_str)
             .map_or_else(|| manga_id_from_url(&manga.url), str::to_owned);
-        let details = if fetch_details {
+        let details = if fetch_details || manga.memo.get("id").and_then(Value::as_str).is_none() {
             Some(self.fetch_manga(&manga).await?)
         } else {
             None
@@ -395,7 +429,8 @@ struct Chapter {
 
 impl Chapter {
     fn into_schapter(self) -> SChapter {
-        let url = Url::parse(&self.link)
+        let url = Url::parse(BASE_URL)
+            .and_then(|base| base.join(&self.link))
             .map_or_else(|_| self.link.clone(), |parsed| parsed.path().to_owned());
         let scanlator = (!self.team.is_empty()).then_some(self.team.clone());
         let mut name = format!("Том {} Розділ {}", self.tom, self.num);
@@ -406,6 +441,13 @@ impl Chapter {
         SChapter {
             url,
             name,
+            number: self
+                .num
+                .parse()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
+            volume: self.tom.parse::<i32>().ok().map(|n| n.to_string()),
+            scanlators: scanlator.iter().cloned().collect(),
             chapter_number: self.num.parse::<f32>().unwrap_or(-1.0),
             scanlator,
             date_upload: self.date.saturating_mul(1000),

@@ -434,7 +434,8 @@ fn parse_status(doc: &Html) -> Result<i32, SourceError> {
         "en emisión" => STATUS_ONGOING,
         "finalizado" => STATUS_COMPLETED,
         "pausado" => STATUS_ON_HIATUS,
-        "cancelado" | "abandonado" => STATUS_CANCELLED,
+        "cancelado" => STATUS_CANCELLED,
+        "abandonado" => 7,
         _ => 0,
     })
 }
@@ -541,6 +542,7 @@ fn parse_details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> {
             .map(|img| abs_url(&base, img, "src")),
         genre: genre_list(doc)?,
         status: parse_status(doc)?,
+        alt_titles: alternative_title(doc)?.into_iter().collect(),
         description: parse_description(doc)?,
         initialized: true,
         update_strategy: UpdateStrategy::AlwaysUpdate,

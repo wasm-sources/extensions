@@ -71,7 +71,7 @@ pub(crate) struct ChapterListDto {
 #[derive(Deserialize)]
 pub(crate) struct ChapterDto {
     #[serde(rename = "title")]
-    pub number: f32,
+    pub number: f64,
     #[serde(rename = "created_at")]
     pub created_at: String,
 }

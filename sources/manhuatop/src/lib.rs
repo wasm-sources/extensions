@@ -344,6 +344,50 @@ fn parse_instant(text: Option<&str>) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
+#[cfg(test)]
+mod metadata_tests {
+    use super::*;
+    #[test]
+    fn counts_and_votes_are_scaled_separately() {
+        assert_eq!(parse_count("2,7k views"), Some(2700));
+        assert_eq!(parse_count("119.111"), Some(119_111));
+        assert_eq!(parse_count("no votes"), None);
+        let rating = parse_rating("4.4 out of 5 from 8 votes").unwrap();
+        assert_eq!(rating.score, 88);
+        assert_eq!(rating.votes, Some(8));
+    }
+}
+
+fn parse_rating(title: &str) -> Option<ext_common::api::MangaRating> {
+    let (score, rest) = title.split_once(" out of ")?;
+    let (max, votes) = rest.split_once(" from ")?;
+    ext_common::metadata::rating_from_scale(
+        score.parse().ok()?,
+        max.parse().ok()?,
+        Some(votes.split_whitespace().next()?.parse().ok()?),
+    )
+}
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && c != '.' && c != ',')
+        .unwrap_or(raw.len());
+    let number = raw.get(..end)?;
+    let suffix = raw
+        .get(end..)?
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric())
+        .next()?;
+    let multiplier = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1e3,
+        "M" => 1e6,
+        "B" => 1e9,
+        _ => return number.replace([',', '.'], "").parse().ok(),
+    };
+    let value = (number.replace(',', ".").parse::<f64>().ok()? * multiplier).round();
+    value.to_string().parse().ok()
+}
 fn metadata(doc: &Html, name: &str) -> Result<Vec<String>, SourceError> {
     let term_sel = parse_selector(".metadata-list dt")?;
     let link_sel = parse_selector("dd a")?;
@@ -392,6 +436,45 @@ fn synopsis_text(el: ElementRef<'_>) -> String {
     collapsed.trim().to_owned()
 }
 
+fn description(
+    doc: &Html,
+    rating_sel: &Selector,
+    views_sel: &Selector,
+    synopsis_sel: &Selector,
+    alt_sel: &Selector,
+) -> Result<String, SourceError> {
+    let mut info = Vec::new();
+    if let Some(rating) = doc.select(rating_sel).next().and_then(text_or_null) {
+        info.push(format!("★ {rating}"));
+    }
+    info.extend(doc.select(views_sel).next().and_then(text_or_null));
+    info.extend(metadata(doc, "Release")?.into_iter().next());
+    let info = info.join(" · ");
+    let synopsis = doc
+        .select(synopsis_sel)
+        .next()
+        .map(synopsis_text)
+        .filter(|text| !text.is_empty());
+    let alt_titles = doc
+        .select(alt_sel)
+        .next()
+        .and_then(text_or_null)
+        .map(|text| {
+            let lines = text
+                .split(" / ")
+                .map(|name| format!("- {name}"))
+                .collect::<Vec<_>>()
+                .join("\n");
+            format!("**Alternative titles:**\n{lines}")
+        });
+    let parts: Vec<String> = [Some(info), synopsis, alt_titles]
+        .into_iter()
+        .flatten()
+        .filter(|part| !part.is_empty())
+        .collect();
+    let description = parts.join("\n\n");
+    Ok(description)
+}
 fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1#manga-title")?;
     let cover_sel = parse_selector(".detail-cover img")?;
@@ -428,42 +511,48 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
         Some("canceled") => 5,
         _ => 0,
     };
-    let mut info = Vec::new();
-    if let Some(rating) = doc.select(&rating_sel).next().and_then(text_or_null) {
-        info.push(format!("★ {rating}"));
-    }
-    info.extend(doc.select(&views_sel).next().and_then(text_or_null));
-    info.extend(metadata(doc, "Release")?.into_iter().next());
-    let info = info.join(" · ");
-    let synopsis = doc
-        .select(&synopsis_sel)
-        .next()
-        .map(synopsis_text)
-        .filter(|text| !text.is_empty());
-    let alt_titles = doc
-        .select(&alt_sel)
-        .next()
-        .and_then(text_or_null)
-        .map(|text| {
-            let lines = text
-                .split(" / ")
-                .map(|name| format!("- {name}"))
-                .collect::<Vec<_>>()
-                .join("\n");
-            format!("**Alternative titles:**\n{lines}")
-        });
-    let parts: Vec<String> = [Some(info), synopsis, alt_titles]
-        .into_iter()
-        .flatten()
-        .filter(|part| !part.is_empty())
-        .collect();
-    let description = parts.join("\n\n");
+    let description = description(doc, &rating_sel, &views_sel, &synopsis_sel, &alt_sel)?;
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(title),
         thumbnail_url,
         artist: (!artist.is_empty()).then(|| artist.join(", ")),
         author: (!author.is_empty()).then(|| author.join(", ")),
+        original_language: metadata(doc, "Type")?
+            .first()
+            .map(String::as_str)
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        extra_info: [("Release", metadata(doc, "Release")?.into_iter().next())]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+        alt_titles: doc
+            .select(&alt_sel)
+            .next()
+            .and_then(text_or_null)
+            .map_or_else(Vec::new, |t| t.split(" / ").map(str::to_owned).collect()),
+        rating: doc
+            .select(&rating_sel)
+            .next()
+            .and_then(|e| e.attr("title"))
+            .and_then(parse_rating),
+        stats: ext_common::api::MangaStats {
+            views: doc
+                .select(&views_sel)
+                .next()
+                .and_then(text_or_null)
+                .as_deref()
+                .and_then(parse_count),
+            ..Default::default()
+        },
         description: (!description.is_empty()).then_some(description),
         genre: (!genre.is_empty()).then(|| genre.join(", ")),
         status,

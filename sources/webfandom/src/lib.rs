@@ -126,7 +126,13 @@ impl Source for Webfandom {
                 .map(|c| SChapter {
                     url: c.slug,
                     name: format!("Том {} Глава {}", c.volume, c.number),
-                    chapter_number: c.number,
+                    number: Some(ext_common::metadata::chapter_number_string(c.number)),
+                    #[expect(
+                        clippy::as_conversions,
+                        clippy::cast_possible_truncation,
+                        reason = "Only the legacy chapter_number field requires f32"
+                    )]
+                    chapter_number: c.number as f32,
                     date_upload: chrono::DateTime::parse_from_rfc3339(&c.date_create)
                         .map_or(0, |d| d.timestamp_millis()),
                     ..SChapter::default()
@@ -246,7 +252,7 @@ struct Chapter {
     slug: String,
     volume: i32,
     #[serde(rename = "chapter")]
-    number: f32,
+    number: f64,
     date_create: String,
 }
 #[derive(Deserialize)]

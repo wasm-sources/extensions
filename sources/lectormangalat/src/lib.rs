@@ -100,6 +100,15 @@ impl Series {
                 .join(", "),
         );
         manga.description = Some(self.description());
+        manga.alt_titles = self.titulo_alternativo.clone().into_iter().collect();
+        manga.extra_info = self
+            .grupo
+            .iter()
+            .map(|g| ext_common::api::ExtraInfo {
+                label: "Grupo".into(),
+                value: g.nombre.clone(),
+            })
+            .collect();
         manga.status = match self.estado.as_deref().map(str::to_lowercase).as_deref() {
             Some("en emisión") => ONGOING,
             Some("finalizado") => COMPLETED,
@@ -172,6 +181,10 @@ impl Chapter {
         SChapter {
             url: self.id.to_string(),
             name,
+            number: number
+                .parse()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
             chapter_number: number.parse::<f32>().unwrap_or(-1.0),
             date_upload: self
                 .publicado_en

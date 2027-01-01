@@ -135,6 +135,15 @@ impl Xiaoaitoon {
             thumbnail_url,
             artist: None,
             author: creator(doc)?,
+            alt_titles: doc
+                .select(&parse_selector(".series-alt")?)
+                .next()
+                .map_or_else(Vec::new, |el| {
+                    jsoup_text(el)
+                        .split(',')
+                        .map(|v| v.trim().to_owned())
+                        .collect()
+                }),
             description: description(doc, base)?,
             genre: genres(doc)?,
             status: status(doc)?,
@@ -168,6 +177,11 @@ impl Xiaoaitoon {
                 .and_then(|time| time.attr("datetime"));
             chapters.push(SChapter {
                 url: strip_domain(&abs_url(base, link, "href")),
+                content_access: if locked {
+                    ext_common::api::ContentAccess::Locked
+                } else {
+                    ext_common::api::ContentAccess::Open
+                },
                 name: if locked {
                     format!("🔒 {title}")
                 } else {

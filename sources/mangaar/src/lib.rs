@@ -142,6 +142,12 @@ impl MangaDetailsDto {
                 Some("ملغي") => 5,
                 _ => 0,
             },
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self.title_en.clone().into_iter().collect(),
             description: markdown_description(
                 self.year.map(|year| year.to_string()),
                 self.description.as_deref(),
@@ -160,7 +166,7 @@ struct ChapterListDto {
 #[derive(Deserialize)]
 struct ChapterDto {
     id: i64,
-    episode_number: f32,
+    episode_number: f64,
     mangadex_chapter_id: Option<String>,
     title: Option<String>,
     publish_date: Option<String>,
@@ -190,7 +196,15 @@ impl ChapterDto {
         SChapter {
             url: self.id.to_string(),
             name,
-            chapter_number: self.episode_number,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.episode_number,
+            )),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "Only the legacy chapter_number field requires f32"
+            )]
+            chapter_number: self.episode_number as f32,
             date_upload: parse_instant(self.publish_date.as_deref()),
             scanlator: Some(
                 match self.badge_type.as_deref() {
@@ -221,7 +235,7 @@ struct ProxyPageDto {
     url: String,
 }
 
-fn episode_number_text(number: f32) -> String {
+fn episode_number_text(number: f64) -> String {
     let text = format!("{number}");
     match text.strip_suffix(".0") {
         Some(trimmed) => trimmed.to_owned(),

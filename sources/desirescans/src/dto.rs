@@ -116,13 +116,34 @@ impl SeriesDetails {
             title: Some(self.title.clone()),
             artist: None,
             author: None,
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: titles,
+            extra_info: [
+                ("Type", capitalize(self.kind.as_deref())),
+                ("Origin", capitalize(self.origin.as_deref())),
+                ("Tags", Some(join_names(&self.tags))),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
             description: description.build(),
             genre: (!genre.is_empty()).then_some(genre),
             status: match self.status.as_deref() {
                 Some("ONGOING") => 1,
                 Some("COMPLETED") => 2,
                 Some("HIATUS") => 6,
-                Some("DROPPED") => 5,
+                Some("DROPPED") => 7,
                 _ => 0,
             },
             thumbnail_url: resolve(base_url, self.cover_image.as_deref()),
@@ -192,14 +213,15 @@ impl Chapter {
             })
             .filter(|title| !title.trim().is_empty())
             .unwrap_or_else(|| format!("Chapter {number}"));
-        let name = if self.has_access {
-            name
-        } else {
-            format!("🔒 {name}")
-        };
         SChapter {
             url: format!("/series/comic/{series_slug}/chapter/{number}"),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            content_access: if self.has_access {
+                ext_common::api::ContentAccess::Open
+            } else {
+                ext_common::api::ContentAccess::Locked
+            },
             chapter_number: self.number as f32,
             scanlator: None,
             date_upload: self

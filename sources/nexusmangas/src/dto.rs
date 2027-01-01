@@ -57,6 +57,8 @@ impl Work {
                 genres.push(name);
             }
         }
+        let alt_titles = self.alternative_title.clone().into_iter().collect();
+        let scan_name = self.scan.as_ref().and_then(|s| s.name.clone());
         let mut description = Vec::new();
         if let Some(text) = nonblank(self.description) {
             description.push(escape_markdown(text.trim()));
@@ -76,6 +78,23 @@ impl Work {
             author: nonblank(self.author),
             artist: nonblank(self.artist),
             thumbnail_url: nonblank(self.cover_url).as_deref().map(query::cover),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles,
+            extra_info: [("Scan", scan_name)]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|v| !v.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
             description: (!description.is_empty()).then(|| description.join("\n\n")),
             genre: Some(genres.join(", ")),
             status: match self.status.as_deref() {
@@ -93,7 +112,7 @@ impl Work {
 #[derive(Deserialize)]
 pub(crate) struct Chapter {
     id: String,
-    number: Option<f32>,
+    number: Option<f64>,
     #[serde(rename = "chapter_label")]
     label: Option<String>,
     title: Option<String>,
@@ -122,7 +141,13 @@ impl Chapter {
         Ok(SChapter {
             url,
             name,
-            chapter_number: self.number.unwrap_or(-1.0),
+            number: self.number.map(ext_common::metadata::chapter_number_string),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "Only the legacy chapter_number field requires f32"
+            )]
+            chapter_number: self.number.map_or(-1.0, |v| v as f32),
             date_upload: self
                 .published_at
                 .as_deref()
@@ -133,7 +158,7 @@ impl Chapter {
     }
 }
 
-fn chapter_number(number: f32) -> String {
+fn chapter_number(number: f64) -> String {
     let magnitude = number.abs();
     if number == 0.0 || (0.001..10_000_000.0).contains(&magnitude) || !number.is_finite() {
         return number.to_string();

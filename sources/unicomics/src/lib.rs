@@ -314,6 +314,7 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         let values = select_all(doc, ".series-info-grid .value")?;
         manga.author = info_map(&labels, &values).remove("Издательство");
         let mut description = String::new();
+        manga.alt_titles = title_en.iter().cloned().collect();
         if let Some(title_en) = title_en.filter(|title| !title.is_empty()) {
             description.push_str(&title_en);
             description.push_str("\n\n");
@@ -327,13 +328,12 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     Ok(manga)
 }
 
-fn chapter_number(name: &str) -> f32 {
+fn chapter_number(name: &str) -> Option<f64> {
     CHAPTER_NUMBER_REGEX
         .as_ref()
         .and_then(|regex| regex.captures(name))
         .and_then(|captures| captures.get(1))
-        .and_then(|number| number.as_str().parse::<f32>().ok())
-        .unwrap_or(-1.0)
+        .and_then(|number| number.as_str().parse().ok())
 }
 
 fn chapter_from(card: ElementRef<'_>, base: &Url) -> SChapter {
@@ -366,7 +366,13 @@ fn chapter_from(card: ElementRef<'_>, base: &Url) -> SChapter {
     };
     SChapter {
         url: path_of(base, &read_url),
-        chapter_number: chapter_number(&name),
+        number: chapter_number(&name).map(ext_common::metadata::chapter_number_string),
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Only the legacy chapter_number field requires f32"
+        )]
+        chapter_number: chapter_number(&name).map_or(-1.0, |v| v as f32),
         name,
         ..SChapter::default()
     }
@@ -399,7 +405,13 @@ fn issue_chapter(doc: &Html, manga: &SManga) -> SChapter {
         } else {
             url
         },
-        chapter_number: chapter_number(&name),
+        number: chapter_number(&name).map(ext_common::metadata::chapter_number_string),
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Only the legacy chapter_number field requires f32"
+        )]
+        chapter_number: chapter_number(&name).map_or(-1.0, |v| v as f32),
         name,
         ..SChapter::default()
     }
@@ -591,9 +603,9 @@ mod tests {
 
     #[test]
     fn chapter_numbers_come_from_the_marker() {
-        assert_eq!(chapter_number("Выпуск № 12.5"), 12.5);
-        assert_eq!(chapter_number("Выпуск №12"), 12.0);
-        assert_eq!(chapter_number("One shot"), -1.0);
+        assert_eq!(chapter_number("Выпуск № 12.5"), Some(12.5));
+        assert_eq!(chapter_number("Выпуск №12"), Some(12.0));
+        assert_eq!(chapter_number("One shot"), None);
     }
 
     #[test]

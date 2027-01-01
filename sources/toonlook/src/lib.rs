@@ -175,6 +175,8 @@ impl ToonLook {
             .next()
             .map(|image| abs_url(base, image, "src"));
 
+        manga.alt_titles = text_or_null(doc.select(&parse_selector(".manga-titles h2")?).next())
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect());
         manga.description = Some(description(doc)?);
         manga.genre = optional_list(doc, ".manga-genres a")?;
         manga.author = optional_list(
@@ -323,7 +325,7 @@ fn status_of(doc: &Html) -> Result<i32, SourceError> {
         "ongoing" => 1,
         "completed" => 2,
         "hiatus" => 3,
-        "dropped" => 4,
+        "dropped" => 7,
         _ => 0,
     })
 }
@@ -578,7 +580,13 @@ impl Source for ToonLook {
     ) -> Result<MangaUpdate, SourceError> {
         let slug = manga.url.clone();
         let (doc, base) = self.gallery_doc(&slug).await?;
-        let details = Self::parse_manga_details(&doc, &base, &slug)?;
+        let mut details = Self::parse_manga_details(&doc, &base, &slug)?;
+        if self.lang() == "all" {
+            details.language = ext_common::metadata::to_manga_language(
+                doc.select(&parse_selector("a.chapter-item")?)
+                    .flat_map(languages),
+            );
+        }
         let chapters = self.parse_chapter_list(&doc, &base)?;
         Ok(MangaUpdate {
             manga: details,

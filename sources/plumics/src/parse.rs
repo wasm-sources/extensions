@@ -62,6 +62,20 @@ pub(crate) fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SMan
         url: format!("/{}/{}", project.category, project.slug),
         title: Some(project.name.clone()),
         artist: None,
+        rating: rating.map(f64::from).and_then(|score| {
+            ext_common::metadata::rating_from_scale(score, 5.0, project.reviews_count)
+        }),
+        extra_info: [("Publisher", publisher.map(str::to_owned))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|v| !v.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
         author: creator,
         description,
         genre: Some(genre),
@@ -100,9 +114,20 @@ pub(crate) fn chapter_to_schapter(chapter: &Chapter) -> SChapter {
         name.push_str(title.trim());
     }
     SChapter {
+        content_access: if chapter.coins > 0 {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
         url: format!("/reader/c/{}", chapter.id),
         name,
-        chapter_number: chapter.number,
+        number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Only the legacy chapter_number field requires f32"
+        )]
+        chapter_number: chapter.number as f32,
         scanlator: None,
         date_upload: parse_instant(chapter.published_at.as_deref()),
         memo: Map::new(),
@@ -147,7 +172,7 @@ fn status_code(status: Option<&str>) -> i32 {
     }
 }
 
-fn chapter_number_text(number: f32) -> String {
+fn chapter_number_text(number: f64) -> String {
     let text = format!("{number}");
     text.strip_suffix(".0")
         .map_or_else(|| text.clone(), str::to_owned)

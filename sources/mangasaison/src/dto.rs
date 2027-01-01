@@ -264,6 +264,21 @@ pub(crate) fn title_to_manga(title: &BookTitle) -> SManga {
         thumbnail_url: title.thumbnail.clone(),
         artist: None,
         author: title.author_names.as_ref().map(|names| names.join(", ")),
+        alt_titles: title.title_name_kana.clone().into_iter().collect(),
+        extra_info: [
+            ("Publisher", title.publisher_name.clone()),
+            ("Magazine", title.magazine_name.clone()),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|v| !v.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect(),
         description: Some(description),
         genre: Some(genre),
         status: if title.has_last_volume == Some(true) {
@@ -307,6 +322,12 @@ pub(crate) fn content_to_chapter(content: &BookContent, date_upload: i64) -> SCh
     )]
     let chapter_number = content.volume_no.map_or(-1.0, |volume| volume as f32);
     SChapter {
+        content_access: if content.is_locked() || content.is_preview() {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
+        volume: content.volume_no.map(|n| n.to_string()),
         url: content.distribution_id.clone(),
         name: format!("{prefix}{}", content.content_name),
         chapter_number,

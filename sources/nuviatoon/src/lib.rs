@@ -48,7 +48,7 @@ const RATINGS: [(&str, &str); 3] = [("Any", ""), ("4★ and up", "4"), ("3★ an
 
 const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
-const CANCELLED: i32 = 5;
+const DROPPED: i32 = 7;
 const ON_HIATUS: i32 = 6;
 
 struct Prefs {
@@ -130,7 +130,7 @@ struct GenreOptionDto {
 struct ChapterDto {
     id: String,
     title: Option<String>,
-    number: Option<f32>,
+    number: Option<f64>,
     published_at: Option<String>,
     #[serde(default)]
     price_coins: i32,
@@ -143,7 +143,7 @@ impl ChapterDto {
 
     fn to_schapter(&self, slug: &str) -> SChapter {
         let number_string = self.number.map_or_else(String::new, number_text);
-        let base = self
+        let name = self
             .title
             .as_deref()
             .filter(|title| !title.trim().is_empty())
@@ -151,11 +151,7 @@ impl ChapterDto {
                 || format!("Chapter {number_string}").trim().to_owned(),
                 str::to_owned,
             );
-        let name = if self.is_locked() {
-            format!("🔒 {base}")
-        } else {
-            base
-        };
+
         let mut memo = Map::new();
         memo.insert(
             "chapterId".to_owned(),
@@ -164,7 +160,18 @@ impl ChapterDto {
         SChapter {
             url: format!("{slug}/chapter/{number_string}"),
             name,
-            chapter_number: self.number.unwrap_or(-1.0),
+            number: self.number.map(|n| n.to_string()),
+            content_access: if self.is_locked() {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+            )]
+            chapter_number: self.number.unwrap_or(-1.0) as f32,
             scanlator: None,
             date_upload: self.published_at.as_deref().map_or(0, parse_instant),
             memo,
@@ -184,6 +191,18 @@ impl ComicDto {
                 .or_else(|| self.cover_thumb_url.clone()),
             author: self.author.clone(),
             artist: self.artist.clone(),
+            rating: self
+                .rating_avg
+                .filter(|_| self.rating_count > 0)
+                .and_then(|v| {
+                    ext_common::metadata::rating_from_scale(v, 5., Some(self.rating_count))
+                }),
+            alt_titles: self.alt_titles.clone().unwrap_or_default(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
             description: self.build_description(),
             genre: self.build_genre(),
             status: parse_status(self.series_status.as_deref()),
@@ -491,7 +510,7 @@ fn parse_status(status: Option<&str>) -> i32 {
         Some("ongoing") => ONGOING,
         Some("completed") => COMPLETED,
         Some("hiatus") => ON_HIATUS,
-        Some("dropped") => CANCELLED,
+        Some("dropped") => DROPPED,
         _ => 0,
     }
 }
@@ -504,7 +523,7 @@ fn format_rating(rating: f64) -> String {
         .to_owned()
 }
 
-fn number_text(number: f32) -> String {
+fn number_text(number: f64) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
@@ -710,7 +729,7 @@ mod tests {
         assert_eq!(parse_status(Some("ONGOING")), 1);
         assert_eq!(parse_status(Some("Completed")), 2);
         assert_eq!(parse_status(Some("hiatus")), 6);
-        assert_eq!(parse_status(Some("dropped")), 5);
+        assert_eq!(parse_status(Some("dropped")), 7);
         assert_eq!(parse_status(None), 0);
     }
 

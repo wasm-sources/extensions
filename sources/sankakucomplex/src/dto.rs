@@ -294,6 +294,12 @@ impl SeriesDetails {
             } else {
                 STATUS_ONGOING
             },
+            alt_titles: self
+                .name_ja
+                .iter()
+                .filter(|v| **v != self.name)
+                .cloned()
+                .collect(),
             description: description.build(),
             ..manga.clone()
         }
@@ -326,6 +332,7 @@ impl SeriesPool {
         SChapter {
             url: format!("/books/{}", self.id),
             name,
+            number: Some(self.sequence.to_string()),
             chapter_number: sequence_number(self.sequence),
             date_upload: self.created_at.parse::<i64>().unwrap_or_default() * 1000,
             ..SChapter::default()
@@ -405,6 +412,12 @@ impl Pool {
                 .cloned()
                 .collect::<Vec<_>>(),
         );
+        let alt_titles = self
+            .name_ja
+            .iter()
+            .filter(|v| **v != title)
+            .cloned()
+            .collect();
         Ok(SManga {
             title: Some(title),
             thumbnail_url: self
@@ -414,6 +427,29 @@ impl Pool {
             author: names_of(&tags, TAG_ARTIST),
             artist: names_of(&tags, TAG_ARTIST),
             genre: genres(&tags),
+            alt_titles,
+            content_rating: match self.rating.as_deref() {
+                Some("s") => Some(ext_common::api::ContentRating::Everyone),
+                Some("q") => Some(ext_common::api::ContentRating::Mature),
+                Some("e") => Some(ext_common::api::ContentRating::Adults),
+                _ => None,
+            },
+            stats: ext_common::api::MangaStats {
+                likes: self.fav_count.filter(|n| *n > 0).map(i64::from),
+                ..Default::default()
+            },
+            extra_info: [
+                ("Circle", names_of(&tags, TAG_STUDIO)),
+                ("Characters", names_of(&tags, TAG_CHARACTER)),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             description: description.build(),
             ..manga.clone()

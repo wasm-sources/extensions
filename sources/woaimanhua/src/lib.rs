@@ -260,6 +260,7 @@ fn details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceError> {
             .filter(|url| !url.is_empty()),
         artist: None,
         author: info(doc, "作者")?,
+        alt_titles: info(doc, "别名")?.into_iter().collect(),
         description: if sections.is_empty() {
             None
         } else {
@@ -300,15 +301,20 @@ fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
         let locked = item.select(&lock_selector).next().is_some();
         parsed.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
-            name: if locked {
-                format!("🔒 {title}")
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
             } else {
-                title
+                ext_common::api::ContentAccess::Open
             },
+            name: title,
             chapter_number: -1.0,
             scanlator: None,
             date_upload: if index == 0 { updated } else { 0 },
-            memo: Map::new(),
+            memo: if locked {
+                Map::from_iter([("locked".into(), serde_json::Value::Bool(true))])
+            } else {
+                Map::new()
+            },
             ..Default::default()
         });
     }
@@ -463,7 +469,14 @@ impl Source for Woaimanhua {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        if chapter.name.starts_with("🔒") {
+        if chapter
+            .memo
+            .get("locked")
+            .and_then(serde_json::Value::as_bool)
+            == Some(true)
+            || chapter.content_access == ext_common::api::ContentAccess::Locked
+            || chapter.name.starts_with("🔒")
+        {
             return Ok(Vec::new());
         }
         let url = Url::parse(&format!("{BASE_URL}{}", chapter.url))

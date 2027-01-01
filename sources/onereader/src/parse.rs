@@ -36,6 +36,51 @@ pub(crate) fn to_smanga(work: &Work) -> SManga {
         artist: work.artist.clone().filter(|value| !value.is_empty()),
         genre: (!joined.is_empty()).then_some(joined),
         status: status_of(work.status.as_deref()),
+        alt_titles: [
+            work.original_name.clone(),
+            work.english_title.clone(),
+            work.native_title.clone(),
+        ]
+        .into_iter()
+        .flatten()
+        .collect(),
+        original_language: work
+            .kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        extra_info: [
+            ("País de origem", work.origin_country.clone()),
+            ("Ano", work.release_year.map(|v| v.to_string())),
+            (
+                "Editora",
+                work.publisher.as_ref().and_then(|p| p.name.clone()),
+            ),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect(),
+        external_links: work
+            .publisher
+            .iter()
+            .filter_map(|p| {
+                let url = p.work_url.clone()?;
+                Some(ext_common::api::ExternalLink {
+                    label: p
+                        .name
+                        .clone()
+                        .filter(|v| !v.trim().is_empty())
+                        .unwrap_or_else(|| url.clone()),
+                    url,
+                    language: None,
+                })
+            })
+            .collect(),
         description: description(work),
         ..SManga::default()
     }
@@ -143,11 +188,7 @@ pub(crate) fn posted_at_millis(posted_at: Option<&str>) -> i64 {
 pub(crate) fn to_schapter(chapter: &Chapter, manga_key: &str) -> SChapter {
     let number = display_number(chapter.number);
     let chapter_name = format!("Capítulo {number}");
-    let mut name = String::new();
-    if chapter.access_locked {
-        name.push_str("🔒 ");
-    }
-    name.push_str(&chapter_name);
+    let mut name = chapter_name.clone();
     if let Some(title) = chapter.title.as_deref()
         && !title.is_empty()
         && title != chapter_name
@@ -162,6 +203,12 @@ pub(crate) fn to_schapter(chapter: &Chapter, manga_key: &str) -> SChapter {
     SChapter {
         url: format!("{manga_key}/{number}"),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+        content_access: if chapter.access_locked {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
         #[expect(
             clippy::as_conversions,
             clippy::cast_possible_truncation,
@@ -224,7 +271,8 @@ mod tests {
         .expect("chapter");
         let built = to_schapter(&parsed, "key");
         assert_eq!(built.url, "key/58");
-        assert_eq!(built.name, "🔒 Capítulo 58: Final");
+        assert_eq!(built.name, "Capítulo 58: Final");
+        assert_eq!(built.content_access, ext_common::api::ContentAccess::Locked);
         assert_eq!(built.date_upload, 1_795_894_080_000);
         assert_eq!(built.memo.get("locked"), Some(&json!(true)));
     }

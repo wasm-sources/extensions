@@ -110,7 +110,7 @@ impl Details {
         let mut description = unescape(self.description.as_deref().unwrap_or_default())
             .trim()
             .to_owned();
-        if let Some(alt) = self.alternative.filter(|s| !s.trim().is_empty()) {
+        if let Some(alt) = self.alternative.as_ref().filter(|s| !s.trim().is_empty()) {
             if !description.is_empty() {
                 description.push_str("\n\n");
             }
@@ -138,6 +138,7 @@ impl Details {
             artist: names(self.artists),
             genre: names(genres),
             description: Some(description),
+            alt_titles: self.alternative.into_iter().collect(),
             status: match self.status.as_deref() {
                 Some("on-going") => STATUS_ONGOING,
                 Some("completed") => STATUS_COMPLETED,

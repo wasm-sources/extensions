@@ -48,7 +48,7 @@ pub(crate) struct ChapterDto {
     pub slug: String,
     pub name: String,
     pub title: Option<String>,
-    pub number: f32,
+    pub number: f64,
     pub published_at: Option<String>,
     pub locked: bool,
     #[serde(default)]

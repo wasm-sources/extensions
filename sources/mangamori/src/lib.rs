@@ -264,6 +264,14 @@ fn description_of(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
+fn stat(doc: &Html, icon: &str) -> Result<Option<String>, SourceError> {
+    Ok(doc
+        .select(&parse_selector(&format!(
+            "span.inline-flex:has(svg.lucide-{icon}) span.font-semibold"
+        ))?)
+        .next()
+        .map(jsoup_text))
+}
 fn parse_details(doc: &Html, base: &Url, slug: &str) -> Result<Option<SManga>, SourceError> {
     let Some(title_element) = doc.select(&parse_selector("h1")?).next() else {
         return Ok(None);
@@ -297,6 +305,22 @@ fn parse_details(doc: &Html, base: &Url, slug: &str) -> Result<Option<SManga>, S
         title: Some(jsoup_text(title_element)),
         thumbnail_url,
         author,
+        stats: ext_common::api::MangaStats {
+            views: stat(doc, "eye")?.as_deref().and_then(parse_count),
+            ..Default::default()
+        },
+        extra_info: [
+            ("Số chương", stat(doc, "book-open")?),
+            ("Cập nhật", stat(doc, "calendar")?),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect(),
         description: description_of(doc)?,
         status,
         ..SManga::default()
@@ -574,6 +598,28 @@ fn custom_base_url(text: &str) -> String {
     }
 }
 
+fn parse_count(raw: &str) -> Option<i64> {
+    let value = raw.trim().trim_start_matches(|c: char| !c.is_ascii_digit());
+    let (digits, suffix) = value.split_at(
+        value
+            .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+            .unwrap_or(value.len()),
+    );
+    let scale = match suffix
+        .trim()
+        .chars()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+    {
+        'k' => 1000,
+        'm' => 1_000_000,
+        'b' => 1_000_000_000,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * f64::from(scale);
+    format!("{value:.0}").parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

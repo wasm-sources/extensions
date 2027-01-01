@@ -54,8 +54,7 @@ impl Work {
             .into_iter()
             .chain(self.tags)
             .map(|tag| tag.nome)
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         SManga {
             url: self.slug,
             title: Some(self.nome),
@@ -66,7 +65,14 @@ impl Work {
                 self.descricao.as_deref(),
                 self.titulos_alternativos.as_deref(),
             ),
-            genre: Some(genre),
+            alt_titles: self
+                .titulos_alternativos
+                .as_deref()
+                .into_iter()
+                .flat_map(|v| v.split('|').map(str::to_owned))
+                .collect(),
+            genre: Some(genre.join(", ")),
+            genres: genre,
             status: match self.status.as_deref() {
                 Some("em_lancamento") => 1,
                 Some("finalizado") => 2,
@@ -83,7 +89,7 @@ impl Work {
 #[derive(Deserialize)]
 pub(crate) struct Chapter {
     id: i32,
-    numero: f32,
+    numero: f64,
     nome: String,
     #[serde(rename = "lancadoEm")]
     lancado_em: Option<String>,
@@ -100,7 +106,18 @@ impl Chapter {
             } else {
                 format!("🔒 {}", self.nome)
             },
-            chapter_number: self.numero,
+            number: Some(self.numero.to_string()),
+            content_access: if self.free {
+                ext_common::api::ContentAccess::Open
+            } else {
+                ext_common::api::ContentAccess::Locked
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+            )]
+            chapter_number: self.numero as f32,
             scanlator: None,
             date_upload: parse_date(self.lancado_em.as_deref()),
             memo: id_memo(self.id),
@@ -154,8 +171,8 @@ fn parse_date(value: Option<&str>) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-fn chapter_number(number: f32) -> String {
-    const DECIMAL_RANGE: Range<f32> = 0.001..10_000_000.0;
+fn chapter_number(number: f64) -> String {
+    const DECIMAL_RANGE: Range<f64> = 0.001..10_000_000.0;
     if number == 0.0 || DECIMAL_RANGE.contains(&number.abs()) {
         return number.to_string();
     }

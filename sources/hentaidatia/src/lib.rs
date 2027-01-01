@@ -353,6 +353,16 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
     description.field("Paródia", Some(&parody));
     let translator = post_item(document, "Tradutor")?.join(", ");
     description.field("Tradutor", Some(&translator));
+    manga.alt_titles = original.into_iter().collect();
+    manga.extra_info = [("Paródia", Some(parody)), ("Tradutor", Some(translator))]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect();
     manga.description = description.build();
     manga.status = 2;
     manga.update_strategy = UpdateStrategy::OnlyFetchOnce;

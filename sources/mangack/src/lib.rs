@@ -432,13 +432,16 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let status_slug = classes
         .iter()
         .find_map(|class| class.strip_prefix("manga-status-"));
-    let description = build_description(doc, article);
+    let metadata = build_description(doc, article);
     Ok(SManga {
         url: String::new(),
         title: Some(title),
         artist: None,
         author: None,
-        description,
+        description: metadata.description,
+        stats: metadata.stats,
+        alt_titles: metadata.alt_titles,
+        extra_info: metadata.extra_info,
         genre: (!genre.is_empty()).then_some(genre),
         status: parse_status(status_slug),
         thumbnail_url,
@@ -449,7 +452,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-fn build_description(doc: &Html, article: Option<ElementRef<'_>>) -> Option<String> {
+fn build_description(doc: &Html, article: Option<ElementRef<'_>>) -> SManga {
     let synopsis = select_first(doc, r#"meta[property="og:description"]"#)
         .and_then(|meta| meta.attr("content").map(str::trim).map(str::to_owned))
         .filter(|synopsis| !synopsis.is_empty());
@@ -489,6 +492,11 @@ fn build_description(doc: &Html, article: Option<ElementRef<'_>>) -> Option<Stri
     };
     let followers = follow("followers");
     let views = follow("views");
+    let stats = ext_common::api::MangaStats {
+        views: views.as_deref().and_then(parse_count),
+        followers: followers.as_deref().and_then(parse_count),
+        likes: None,
+    };
     let mut parts = Vec::new();
     if let Some(synopsis) = synopsis {
         parts.push(synopsis);
@@ -506,7 +514,21 @@ fn build_description(doc: &Html, article: Option<ElementRef<'_>>) -> Option<Stri
         parts.push(value);
     }
     let joined = parts.join("\n\n");
-    (!joined.is_empty()).then_some(joined)
+    SManga {
+        description: (!joined.is_empty()).then_some(joined),
+        stats,
+        alt_titles: lookup("Alternative").into_iter().collect(),
+        extra_info: [("Year", lookup("Realized in"))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
+        ..SManga::default()
+    }
 }
 
 fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Vec<SChapter> {
@@ -548,7 +570,8 @@ fn parse_status(slug: Option<&str>) -> i32 {
         Some("ongoing" | "publishing" | "updating") => 1,
         Some("completed" | "complete" | "finished") => 2,
         Some("hiatus" | "on-hiatus" | "on-hold") => 6,
-        Some("cancelled" | "canceled" | "dropped") => 5,
+        Some("cancelled" | "canceled") => 5,
+        Some("dropped") => 7,
         _ => 0,
     }
 }
@@ -817,6 +840,28 @@ fn decode_entities(input: &str) -> String {
         .into_owned()
 }
 
+fn parse_count(raw: &str) -> Option<i64> {
+    let value = raw.trim().trim_start_matches(|c: char| !c.is_ascii_digit());
+    let (digits, suffix) = value.split_at(
+        value
+            .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+            .unwrap_or(value.len()),
+    );
+    let scale = match suffix
+        .trim()
+        .chars()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+    {
+        'k' => 1000,
+        'm' => 1_000_000,
+        'b' => 1_000_000_000,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * f64::from(scale);
+    format!("{value:.0}").parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -31,6 +31,7 @@ pub(crate) fn to_chapters(
                     &group.label,
                     group.number(),
                     group.created_at,
+                    group.vol,
                     scanlators,
                 )
             })
@@ -115,7 +116,9 @@ fn deduplicate(in_lang: &[Language<'_>], scanlators: &HashMap<String, String>) -
                 .map(|(group, _)| group.created_at)
                 .max()
                 .unwrap_or_default();
-            Some(chapter(variant, &label, number, date, scanlators))
+            Some(chapter(
+                variant, &label, number, date, first.vol, scanlators,
+            ))
         })
         .collect()
 }
@@ -123,8 +126,9 @@ fn deduplicate(in_lang: &[Language<'_>], scanlators: &HashMap<String, String>) -
 fn chapter(
     variant: &VariantDto,
     label: &str,
-    number: f32,
+    number: f64,
     date: i64,
+    volume: Option<f64>,
     scanlators: &HashMap<String, String>,
 ) -> SChapter {
     let mut memo = Map::new();
@@ -133,7 +137,19 @@ fn chapter(
         url: variant.id.to_string(),
         name: label.to_owned(),
         date_upload: date,
-        chapter_number: number,
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+        )]
+        chapter_number: number as f32,
+        number: (number >= 0.).then(|| number.to_string()),
+        volume: volume.map(|v| v.trunc().to_string()),
+        scanlators: scanlators
+            .get(&variant.s.to_string())
+            .cloned()
+            .into_iter()
+            .collect(),
         scanlator: scanlators.get(&variant.s.to_string()).cloned(),
         memo,
         ..Default::default()

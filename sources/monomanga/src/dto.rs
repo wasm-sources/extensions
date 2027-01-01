@@ -54,7 +54,7 @@ pub(crate) struct VolumeDto {
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterDto {
     #[serde(default)]
-    pub chapter_number: Option<f32>,
+    pub chapter_number: Option<f64>,
     #[serde(default)]
     pub title: String,
     pub slug: String,
@@ -80,7 +80,14 @@ impl ChapterDto {
 
     #[must_use]
     pub(crate) fn chapter_number(&self) -> f32 {
-        self.chapter_number.unwrap_or(-1.0)
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+        )]
+        {
+            self.chapter_number.unwrap_or(-1.0) as f32
+        }
     }
 
     #[must_use]
@@ -93,7 +100,7 @@ impl ChapterDto {
 }
 
 #[must_use]
-pub(crate) fn kotlin_float(value: f32) -> String {
+pub(crate) fn kotlin_float(value: f64) -> String {
     let text = if value.fract() == 0.0 {
         format!("{value:.1}")
     } else {
@@ -131,7 +138,7 @@ pub(crate) struct ChapterContentDto {
 mod tests {
     use super::*;
 
-    fn chapter(number: Option<f32>, title: &str) -> ChapterDto {
+    fn chapter(number: Option<f64>, title: &str) -> ChapterDto {
         ChapterDto {
             chapter_number: number,
             title: title.to_owned(),

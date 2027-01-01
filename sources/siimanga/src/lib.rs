@@ -410,11 +410,7 @@ fn is_locked(chapter: &ChapterDto, now: i64) -> bool {
 }
 
 fn to_schapter(chapter: &ChapterDto, manga_path: &str, now: i64) -> SChapter {
-    let mut name = String::new();
-    if is_locked(chapter, now) {
-        name.push_str("🔒 ");
-    }
-    name.push_str(&chapter.name);
+    let mut name = chapter.name.clone();
     if let Some(title) = chapter
         .title
         .as_deref()
@@ -431,7 +427,18 @@ fn to_schapter(chapter: &ChapterDto, manga_path: &str, now: i64) -> SChapter {
     SChapter {
         url: chapter.slug.clone(),
         name,
-        chapter_number: chapter.number,
+        number: Some(chapter.number.to_string()),
+        content_access: if is_locked(chapter, now) {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+        )]
+        chapter_number: chapter.number as f32,
         date_upload: chapter.published_at.as_deref().map_or(0, instant_ms),
         memo,
         ..SChapter::default()
@@ -452,6 +459,16 @@ fn apply_details(comic: &ComicDto, manga: &mut SManga) -> Result<(), SourceError
     );
     builder.description_html(comic.synopsis.as_deref(), &base);
     builder.alt_titles(&comic.alternative_titles);
+    manga.alt_titles.clone_from(&comic.alternative_titles);
+    manga.original_language = comic
+        .comic_type
+        .as_deref()
+        .and_then(ext_common::metadata::comic_type_language)
+        .map(str::to_owned);
+    manga.rating = comic
+        .rating_avg
+        .filter(|_| comic.rating_count > 0)
+        .and_then(|v| ext_common::metadata::rating_from_scale(v, 5., Some(comic.rating_count)));
     manga.description = builder.build();
     Ok(())
 }

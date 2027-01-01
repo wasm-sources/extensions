@@ -156,6 +156,7 @@ fn details(doc: &Html, base: &Url, fid: &str) -> Result<SManga, SourceError> {
             .map(|image| abs_url(base, image, "src")),
         artist: None,
         author: None,
+        alt_titles,
         description: if sections.is_empty() {
             None
         } else {
@@ -202,6 +203,11 @@ fn chapter_list(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
         .map(|entry| SChapter {
             url: dto::long(entry.get(1)).to_string(),
             name: dto::string(entry.get(2)),
+            number: dto::string(entry.first())
+                .parse::<f64>()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
+            scanlators: translator.iter().cloned().collect(),
             chapter_number: dto::string(entry.first()).parse::<f32>().unwrap_or(-1.0),
             scanlator: translator.clone(),
             date_upload: dto::long(entry.get(5)) * 1000,

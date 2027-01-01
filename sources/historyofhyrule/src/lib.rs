@@ -202,10 +202,15 @@ fn parse_details(
         .find(|(label, _)| AUTHOR_LABEL.as_ref().is_some_and(|re| re.is_match(label)))
         .map(|(_, value)| value.clone());
     let mut builder = MarkdownBuilder::default().info(version);
+    let mut extra_info = Vec::new();
     for (label, value) in &all_fields {
         if label == "Title" || AUTHOR_LABEL.as_ref().is_some_and(|re| re.is_match(label)) {
             continue;
         }
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: label.clone(),
+            value: value.clone(),
+        });
         builder = builder.field(label, value);
     }
     Ok(SManga {
@@ -217,6 +222,7 @@ fn parse_details(
             .next()
             .map(|img| abs_url(base, img, "src")),
         description: builder.build(),
+        extra_info,
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,

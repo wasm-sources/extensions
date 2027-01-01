@@ -136,21 +136,32 @@ fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
             .next()
             .map(|image| abs_url(base, image, "src"))
     });
+    let (description, publisher) = description(document)?;
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(jsoup_text(title)),
         author,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         thumbnail_url: thumbnail,
-        description: description(document)?,
+        description,
+        extra_info: [("Publisher", publisher)]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
         initialized: true,
         ..SManga::default()
     })
 }
 
-fn description(document: &Html) -> Result<Option<String>, SourceError> {
+fn description(document: &Html) -> Result<(Option<String>, Option<String>), SourceError> {
     let Some(info) = document.select(&selector(".info_text")?).next() else {
-        return Ok(None);
+        return Ok((None, None));
     };
     let mut paragraphs = Vec::new();
     for child in info.children().filter_map(ElementRef::wrap) {
@@ -176,7 +187,7 @@ fn description(document: &Html) -> Result<Option<String>, SourceError> {
     builder
         .description(Some(&text))
         .field("Publisher", publisher.as_deref());
-    Ok(builder.build())
+    Ok((builder.build(), publisher))
 }
 
 fn page_count(document: &Html) -> Result<i64, SourceError> {
@@ -215,6 +226,11 @@ fn chapters_of(document: &Html, series_id: &str) -> Result<Vec<SChapter>, Source
             let name = jsoup_text(title);
             Ok(SChapter {
                 url: format!("/Webtoon/episodeview/{series_id}/{episode}/1/1/asc"),
+                content_access: if locked {
+                    ext_common::api::ContentAccess::Locked
+                } else {
+                    ext_common::api::ContentAccess::Open
+                },
                 name: if locked { format!("🔒 {name}") } else { name },
                 memo: if locked {
                     Map::from_iter([("locked".to_owned(), Value::Bool(true))])

@@ -97,6 +97,13 @@ pub(crate) fn format(input: Option<&str>) -> String {
 }
 
 #[must_use]
+pub(crate) fn chapter_number(input: Option<&str>) -> Option<String> {
+    parse(input)
+        .chapter
+        .parse()
+        .ok()
+        .map(ext_common::metadata::chapter_number_string)
+}
 pub(crate) fn number(input: Option<&str>) -> f32 {
     let parsed = parse(input);
     if parsed.chapter.is_empty() {

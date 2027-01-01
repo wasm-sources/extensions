@@ -93,6 +93,13 @@ impl MangaDetailsDto {
             thumbnail_url: self.cover_image.clone(),
             author: self.author.clone().filter(|author| !author.is_empty()),
             artist: self.artist.clone().filter(|artist| !artist.is_empty()),
+            genres: self.genres.clone(),
+            alt_titles: self
+                .alternative_name
+                .as_deref()
+                .into_iter()
+                .flat_map(|v| v.split(", ").map(str::to_owned))
+                .collect(),
             description: description.build(),
             genre: (!genre.is_empty()).then_some(genre),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
@@ -122,6 +129,11 @@ impl ChapterDto {
     pub(crate) fn to_schapter(&self) -> SChapter {
         let mut chapter = SChapter {
             url: format!("/chapter/{}", self.slug),
+            number: self
+                .chapter_number
+                .as_deref()
+                .and_then(|v| v.parse().ok())
+                .map(ext_common::metadata::chapter_number_string),
             name: self.title.clone(),
             date_upload: self.created_at.as_deref().map_or(0, parse_instant),
             ..SChapter::default()

@@ -93,7 +93,7 @@ fn to_smanga(series: &Series) -> Option<SManga> {
 fn status_of(series: &Series) -> i32 {
     match series.status.to_lowercase().as_str() {
         "ongoing" => 1,
-        "dropped" => 5,
+        "dropped" => 7,
         "hiatus" => 6,
         "completed" => 2,
         _ => 0,
@@ -150,6 +150,8 @@ fn to_smanga_details(series: &Series) -> Result<SManga, SourceError> {
         thumbnail_url: Some(thumbnail_url(series, id)),
         description,
         genre: Some(genres.join(", ")),
+        genres,
+        alt_titles: series.alt_titles.clone().unwrap_or_default(),
         author: series.author.as_ref().map(|authors| authors.join(", ")),
         artist: series.artist.as_ref().map(|artists| artists.join(", ")),
         status: status_of(series),
@@ -172,6 +174,7 @@ fn to_schapter(chapter: &Chapter) -> SChapter {
     SChapter {
         url: format!("/series/{}/{}", chapter.series_id, chapter.token),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(value)),
         chapter_number: chapter_number(value),
         scanlator: None,
         date_upload: chapter.release_date.saturating_mul(1000),

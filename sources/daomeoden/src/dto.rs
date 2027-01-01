@@ -92,6 +92,13 @@ impl DetailResponse {
 #[derive(Default, Deserialize)]
 pub(crate) struct Detail {
     #[serde(default)]
+    authors: Vec<Named>,
+    #[serde(default)]
+    is_adult: bool,
+    statics: Option<Statics>,
+    views: Option<i64>,
+    bookmarks: Option<i64>,
+    #[serde(default)]
     name: String,
     #[serde(default)]
     title: String,
@@ -109,6 +116,10 @@ pub(crate) struct Detail {
     tags: Vec<Named>,
 }
 
+#[derive(Deserialize)]
+struct Statics {
+    views_all: Option<i64>,
+}
 impl Detail {
     #[must_use]
     pub(crate) fn into_smanga(self, manga_url: &str) -> ext_common::api::SManga {
@@ -124,9 +135,30 @@ impl Detail {
             title: Some(pick(&self.name, &self.title)),
             thumbnail_url: self.images.cover_url.clone(),
             status: parse_status(self.status.as_ref().map(|status| status.name.as_str())),
-            author: self
-                .author
-                .filter(|author| !author.trim().is_empty() && author != "Đang cập nhật"),
+            original_language: genres
+                .iter()
+                .find_map(|v| ext_common::metadata::comic_type_language(v))
+                .map(str::to_owned),
+            genres,
+            content_rating: self
+                .is_adult
+                .then_some(ext_common::api::ContentRating::Adults),
+            stats: ext_common::api::MangaStats {
+                views: self.statics.and_then(|s| s.views_all).or(self.views),
+                followers: self.bookmarks,
+                likes: None,
+            },
+            author: Some(
+                self.authors
+                    .iter()
+                    .map(|v| v.name.trim())
+                    .filter(|n| !n.is_empty())
+                    .collect::<Vec<_>>()
+                    .join(", "),
+            )
+            .filter(|s| !s.is_empty())
+            .or(self.author)
+            .filter(|author| !author.trim().is_empty() && author != "Đang cập nhật"),
             genre: (!genre.is_empty()).then_some(genre),
             description: self.description.as_deref().map(html_text),
             ..ext_common::api::SManga::default()
@@ -152,7 +184,8 @@ impl ChapterList {
 #[derive(Default, Deserialize)]
 pub(crate) struct Chapter {
     #[serde(default)]
-    number: f32,
+    number: f64,
+    views: Option<i64>,
     #[serde(default)]
     title: String,
     #[serde(default)]
@@ -170,7 +203,17 @@ impl Chapter {
             } else {
                 self.title.clone()
             },
-            chapter_number: self.number,
+            number: Some(self.number.to_string()),
+            stats: ext_common::api::ChapterStats {
+                views: self.views,
+                likes: None,
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+            )]
+            chapter_number: self.number as f32,
             date_upload: parse_chapter_date(self.updated_at.as_deref()),
             ..SChapter::default()
         }
@@ -217,7 +260,8 @@ pub(crate) fn parse_status(status: Option<&str>) -> i32 {
             "ongoing" | "đang ra" => ONGOING,
             "completed" | "hoàn thành" | "full" => COMPLETED,
             "hiatus" | "tạm ngưng" => ON_HIATUS,
-            "cancelled" | "dropped" | "drop" => CANCELLED,
+            "cancelled" => CANCELLED,
+            "dropped" | "drop" => 7,
             _ => 0,
         },
         None => 0,
@@ -242,7 +286,7 @@ mod tests {
         assert_eq!(parse_status(Some("Đang ra")), ONGOING);
         assert_eq!(parse_status(Some(" full ")), COMPLETED);
         assert_eq!(parse_status(Some("Tạm ngưng")), ON_HIATUS);
-        assert_eq!(parse_status(Some("Dropped")), CANCELLED);
+        assert_eq!(parse_status(Some("Dropped")), 7);
         assert_eq!(parse_status(Some("???")), 0);
         assert_eq!(parse_status(None), 0);
     }

@@ -434,6 +434,7 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
                 .collect::<Vec<_>>()
         });
     manga.description = markdown_description(plot, &alt);
+    manga.alt_titles = alt;
     manga.initialized = true;
     Ok(())
 }

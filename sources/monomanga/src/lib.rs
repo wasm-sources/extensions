@@ -29,7 +29,7 @@ const PAGE_LIMIT: i64 = 100;
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
-const STATUS_CANCELLED: i32 = 5;
+const STATUS_DROPPED: i32 = 7;
 const STATUS_ON_HIATUS: i32 = 6;
 
 pub struct MonoManga {
@@ -212,6 +212,7 @@ fn to_chapter(chapter: &ChapterDto, manga_slug: &str) -> SChapter {
     SChapter {
         url: format!("/manga/{manga_slug}/{}", chapter.slug),
         name: chapter.chapter_name(),
+        number: chapter.chapter_number.map(|n| n.to_string()),
         chapter_number: chapter.chapter_number(),
         date_upload: chapter.date_upload(),
         ..SChapter::default()
@@ -230,15 +231,21 @@ fn details(dto: &MangaPageDto) -> SManga {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
         Some("hiatus") => STATUS_ON_HIATUS,
-        Some("dropped") => STATUS_CANCELLED,
+        Some("dropped") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     };
     SManga {
         title: Some(manga.name.clone()),
         author: manga.author.clone(),
         artist: manga.artist.clone(),
+        original_language: manga
+            .kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         description: manga.summary.clone(),
         genre: Some(tags.join(", ")),
+        genres: tags,
         status,
         thumbnail_url: manga.cover_image.as_deref().map(|cover| {
             if cover.starts_with("http") {

@@ -232,6 +232,10 @@ fn parse_details(document: &Html, base_url: &str) -> Result<SManga, SourceError>
         title: Some(title),
         thumbnail_url,
         genre,
+        stats: ext_common::api::MangaStats {
+            views: views.as_deref().and_then(parse_count),
+            ..Default::default()
+        },
         description: md.build(),
         initialized: true,
         ..SManga::default()
@@ -749,4 +753,27 @@ impl Source for RawLazy {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
     }
+}
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let value = raw.trim().trim_start_matches(|c: char| !c.is_ascii_digit());
+    let (digits, suffix) = value.split_at(
+        value
+            .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+            .unwrap_or(value.len()),
+    );
+    let scale = match suffix
+        .trim()
+        .chars()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+    {
+        'k' => 1000,
+        'm' => 1_000_000,
+        'b' => 1_000_000_000,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * f64::from(scale);
+    format!("{value:.0}").parse().ok()
 }

@@ -147,6 +147,15 @@ impl OfficialWork {
             title: Some(self.name.clone()),
             description: description.build(),
             author: self.author.clone(),
+            extra_info: [("掲載誌", self.magazine.as_ref().map(|v| v.name.clone()))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    Some(ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value: value.filter(|v| !v.trim().is_empty())?,
+                    })
+                })
+                .collect(),
             genre: genre_names(self.categories.as_ref(), self.tags.as_ref()),
             thumbnail_url: self.image.as_ref().and_then(|image| image.main_big.clone()),
             ..SManga::default()
@@ -216,6 +225,11 @@ impl Episode {
         };
         SChapter {
             url: self.id.to_string(),
+            content_access: if self.is_locked() {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             name: format!("{lock}{}{subtitle}", self.numbering_title),
             date_upload: self.read_start_at.unwrap_or_default(),
             ..SChapter::default()
@@ -259,6 +273,11 @@ impl Variant {
         let lock = if self.is_locked() { "🔒 " } else { "" };
         SChapter {
             url: self.sku.clone(),
+            content_access: if self.is_locked() {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             name: format!("{lock}{}", self.name),
             date_upload: self.permit_start_on.unwrap_or_default(),
             ..SChapter::default()

@@ -164,6 +164,11 @@ pub(crate) fn chapter(slug: &str, item: &ChapterItem, now: i64) -> SChapter {
     SChapter {
         url: format!("/leer/{slug}/capitulo-{number}"),
         name,
+        number: item
+            .number
+            .parse::<f64>()
+            .ok()
+            .map(ext_common::metadata::chapter_number_string),
         chapter_number: item.number.parse().unwrap_or(0.0),
         scanlator: None,
         date_upload: relative_date(item.published_at.as_deref(), now),

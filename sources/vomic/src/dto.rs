@@ -107,8 +107,14 @@ impl Manga {
             thumbnail_url: self.cover.clone(),
             artist: None,
             author: self.author.clone(),
+            stats: ext_common::api::MangaStats {
+                views: Some(i64::from(self.views)),
+                likes: Some(i64::from(self.likes)),
+                followers: None,
+            },
             description: description.build(),
             genre: (!genre.is_empty()).then(|| genre.join(", ")),
+            genres: genre,
             status: match self.process.as_deref() {
                 Some("连载中") => 1,
                 Some("已完结") => 2,

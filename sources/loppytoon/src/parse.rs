@@ -146,7 +146,8 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
     let author = row_value(doc, "Tác giả")?;
-    let genre = genre(doc)?;
+    let genres = genre(doc)?;
+    let genre = genres.join(", ");
     let thumbnail_url = doc
         .select(&parse_selector(
             ".info-cover img.main-img, .info-cover img:not(.blur-bg), img.cover-image",
@@ -155,7 +156,7 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         .map(|img| normalize_thumbnail(&abs_url(base, img, "src")));
     let alt_name = alt_name(doc)?;
     let description_text = description_text(doc)?;
-    let description = match alt_name {
+    let description = match &alt_name {
         Some(alt_name) if !alt_name.is_empty() => {
             format!("Tên khác: {alt_name}\n{description_text}")
         }
@@ -168,6 +169,29 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         artist: None,
         author,
         description: Some(description),
+        alt_titles: alt_name.into_iter().collect(),
+        original_language: genres
+            .iter()
+            .find_map(|v| ext_common::metadata::comic_type_language(v))
+            .map(str::to_owned),
+        content_rating: genres
+            .iter()
+            .any(|v| matches!(v.to_lowercase().as_str(), "18+" | "adult" | "smut"))
+            .then_some(ext_common::api::ContentRating::Adults),
+        genres,
+        stats: ext_common::api::MangaStats {
+            views: row_value(doc, "Lượt xem")?.as_deref().and_then(parse_count),
+            ..Default::default()
+        },
+        extra_info: [("Nhóm dịch", Some(scanlators(doc)?.join(", ")))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
         genre: Some(genre),
         status,
         thumbnail_url,
@@ -189,6 +213,24 @@ fn status_from(text: &str) -> i32 {
     }
 }
 
+pub(crate) fn scanlators(doc: &Html) -> Result<Vec<String>, SourceError> {
+    let labels = parse_selector(".info-label")?;
+    let values = parse_selector(".info-value, .info-value a")?;
+    let mut names = Vec::new();
+    for row in doc.select(&parse_selector(".info-row")?) {
+        if row
+            .select(&labels)
+            .any(|v| contains(&jsoup_text(v), "Nhóm dịch"))
+        {
+            for name in row.select(&values).map(jsoup_text) {
+                if !name.is_empty() && !names.contains(&name) {
+                    names.push(name);
+                }
+            }
+        }
+    }
+    Ok(names)
+}
 fn row_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     let row_selector = parse_selector("div.info-row")?;
     let label_selector = parse_selector(".info-label")?;
@@ -217,18 +259,18 @@ fn contains(haystack: &str, needle: &str) -> bool {
     haystack.to_lowercase().contains(&needle.to_lowercase())
 }
 
-fn genre(doc: &Html) -> Result<String, SourceError> {
+fn genre(doc: &Html) -> Result<Vec<String>, SourceError> {
     let selector =
         parse_selector(".tags a[href*='/the-loai/'], a[href*='/the-loai/'], .manga-tags a.tag")?;
     let mut names: Vec<String> = Vec::new();
     for link in doc.select(&selector) {
         let name = jsoup_text(link);
         let name = name.strip_prefix('#').unwrap_or(&name).trim().to_owned();
-        if !name.is_empty() && !names.contains(&name) {
+        if name != "Thể Loại" && !name.is_empty() && !names.contains(&name) {
             names.push(name);
         }
     }
-    Ok(names.join(", "))
+    Ok(names)
 }
 
 fn alt_name(doc: &Html) -> Result<Option<String>, SourceError> {
@@ -306,6 +348,12 @@ fn chapter_from_element(element: ElementRef<'_>, base: &Url, now_millis: i64) ->
     Some(SChapter {
         url: strip_domain(&chapter_url),
         name: heading,
+        thumbnail: element
+            .select(&Selector::parse(".episode-cover img, img").ok()?)
+            .next()
+            .and_then(|el| {
+                ext_common::api::ChapterThumbnail::clamped(abs_url(base, el, "src"), 1.0)
+            }),
         chapter_number: -1.0,
         scanlator: None,
         date_upload: parse_date(date_text.as_deref(), now_millis),
@@ -336,6 +384,28 @@ pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
+fn parse_count(raw: &str) -> Option<i64> {
+    let value = raw.trim().trim_start_matches(|c: char| !c.is_ascii_digit());
+    let (digits, suffix) = value.split_at(
+        value
+            .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+            .unwrap_or(value.len()),
+    );
+    let scale = match suffix
+        .trim()
+        .chars()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+    {
+        'k' => 1000,
+        'm' => 1_000_000,
+        'b' => 1_000_000_000,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * f64::from(scale);
+    format!("{value:.0}").parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

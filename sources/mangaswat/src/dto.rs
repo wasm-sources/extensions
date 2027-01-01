@@ -124,6 +124,12 @@ impl MangaDetailsDto {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
             thumbnail_url: Some(to_app_host(&self.poster.medium)),
+            alt_titles: self
+                .alternative
+                .as_deref()
+                .into_iter()
+                .flat_map(|v| v.split('|').map(str::to_owned))
+                .collect(),
             description: build_description(self.story.as_deref(), self.alternative.as_deref()),
             genre: Some(genre.join(", ")),
             author: self.author.as_ref().map(|author| author.name.clone()),

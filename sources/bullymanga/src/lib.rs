@@ -187,10 +187,20 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
             .collect::<Vec<_>>()
             .join(", "),
     );
+    manga.original_language = doc
+        .select(&css("a.d-type")?)
+        .next()
+        .and_then(|v| match text(v).as_str() {
+            "มังงะ" => Some("ja"),
+            "มังงะเกาหลี" => Some("ko"),
+            "มังงะจีน" => Some("zh"),
+            _ => None,
+        })
+        .map(str::to_owned);
     manga.initialized = true;
     Ok(manga)
 }
-fn number(name: &str) -> f32 {
+fn number(name: &str) -> f64 {
     let rest = name.trim_start_matches(|c: char| !c.is_ascii_digit());
     let int = rest
         .split(|c: char| !c.is_ascii_digit())
@@ -363,7 +373,8 @@ impl Source for BullyManga {
                 );
                 Some(SChapter {
                     url: path_of(&base, el)?,
-                    chapter_number: number(&name),
+                    number: (number(&name) >= 0.).then(||ext_common::metadata::chapter_number_string(number(&name))),
+                    #[expect(clippy::as_conversions,clippy::cast_possible_truncation,reason="The legacy chapter_number field requires f32 alongside the full precision number")]chapter_number: number(&name) as f32,
                     name,
                     ..SChapter::default()
                 })

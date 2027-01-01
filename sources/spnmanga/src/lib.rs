@@ -296,6 +296,10 @@ impl SpnManga {
             .next()
             .map(jsoup_text)
             .map(|text| text.split("·").next().unwrap_or_default().trim().to_owned());
+        let original_language = type_name
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
         let mut genres: Vec<String> = type_name.into_iter().collect();
         genres.extend(detail.select(&chip_sel).map(jsoup_text));
         let status = match detail
@@ -325,7 +329,10 @@ impl SpnManga {
             thumbnail_url,
             author: meta_value(detail, "Story"),
             artist: meta_value(detail, "Art"),
+            original_language,
+            alt_titles,
             genre: Some(genres.join(", ")).filter(|genre| !genre.is_empty()),
+            genres,
             status,
             description,
             update_strategy: UpdateStrategy::AlwaysUpdate,

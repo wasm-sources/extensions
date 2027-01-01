@@ -86,6 +86,14 @@ impl EntryDto {
             thumbnail_url: Some(format!("{CDN_URL}{}", self.project_thumb)),
             author: non_empty(&self.project_author),
             artist: non_empty(&self.project_artist),
+            alt_titles: non_empty(&self.alt_name).into_iter().collect(),
+            genres: self
+                .project_tags
+                .split(',')
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect(),
             description: Some(description),
             genre: non_empty(&self.project_tags).map(|tags| tags.replace(',', ", ")),
             status: parse_status(&self.project_status),
@@ -104,6 +112,7 @@ impl EntryDto {
         SChapter {
             url: format!("/read?series={}&num={}", self.project_name, self.num),
             name: self.chapter_name.clone(),
+            number: Some(self.num.to_string()),
             chapter_number: self.num as f32,
             scanlator: None,
             date_upload: self

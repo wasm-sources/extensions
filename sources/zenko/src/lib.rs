@@ -239,10 +239,34 @@ fn translation_status(status: &str) -> i32 {
         "ongoing" => 1,
         "finished" => 2,
         "paused" => 6,
+        "coming_soon" => 8,
         _ => 0,
     }
 }
 
+fn extra(item: &MangaDetails) -> Vec<ext_common::api::ExtraInfo> {
+    let status = match item.status.as_deref().map(str::to_lowercase).as_deref() {
+        Some("coming_soon") => "Скоро",
+        Some("ongoing") => "Видається",
+        Some("paused") => "Призупинено",
+        Some("finished") => "Завершено",
+        _ => "Невідомо",
+    };
+    let total = item
+        .total_chapter_count
+        .filter(|v| *v > 0)
+        .map_or_else(|| "-".into(), |v| v.to_string());
+    vec![
+        ext_common::api::ExtraInfo {
+            label: "Статус тайтлу".into(),
+            value: status.into(),
+        },
+        ext_common::api::ExtraInfo {
+            label: "Прогрес перекладу".into(),
+            value: format!("{}/{total}", item.chapters_count.unwrap_or_default()),
+        },
+    ]
+}
 fn details_manga(item: &MangaDetails, language: &str) -> SManga {
     let mut description = String::new();
     description.push_str(&item.description);
@@ -283,8 +307,37 @@ fn details_manga(item: &MangaDetails, language: &str) -> SManga {
             &item.name,
         )),
         thumbnail_url: Some(format!("{IMAGE_URL}/{}", item.cover_img)),
+        alt_titles: [
+            Some(item.name.clone()),
+            item.eng_name.clone(),
+            item.original_name.clone(),
+        ]
+        .into_iter()
+        .flatten()
+        .collect(),
+        stats: ext_common::api::MangaStats {
+            views: item.views_count,
+            likes: item.likes_count,
+            followers: item.bookmarks_count,
+        },
+        banner: item
+            .bg_img
+            .as_ref()
+            .filter(|v| !v.is_empty())
+            .map(|v| format!("{IMAGE_URL}/{v}")),
+        extra_info: extra(item),
+        external_links: item
+            .original_url
+            .iter()
+            .map(|url| ext_common::api::ExternalLink {
+                label: "Оригінал".into(),
+                url: url.clone(),
+                language: None,
+            })
+            .collect(),
         description: Some(description),
         genre: Some(genres.join(", ")),
+        genres,
         author: item.writers.as_ref().map(|list| {
             list.iter()
                 .map(|entry| entry.name.clone())
@@ -310,6 +363,16 @@ fn chapter_manga(item: &ChapterResponseItem) -> SChapter {
             item.id
         ),
         name: string_processor::format(item.name.as_deref()),
+        number: string_processor::chapter_number(item.name.as_deref()),
+        scanlators: item
+            .publisher
+            .iter()
+            .filter_map(|p| p.name.clone())
+            .collect(),
+        stats: ext_common::api::ChapterStats {
+            views: item.views_count,
+            likes: item.likes_count,
+        },
         chapter_number: string_processor::number(item.name.as_deref()),
         date_upload: item.created_at.map_or(0, |created| created * 1000),
         scanlator: item

@@ -204,6 +204,11 @@ impl ChapterDto {
         SChapter {
             url: format!("/ler/{}", self.slug),
             name,
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             chapter_number: number as f32,
             scanlator: None,
             date_upload: parse_instant(
@@ -263,6 +268,7 @@ impl WorkDetailsDto {
             thumbnail_url: self.capa_vertical_path.clone(),
             author: self.usuarios.as_ref().map(|author| author.nome.clone()),
             description: markdown::description(self.descricao.as_deref(), &alt_titles),
+            alt_titles,
             genre: (!genre.is_empty()).then(|| genre.join(", ")),
             status: parse_status(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,

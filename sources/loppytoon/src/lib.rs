@@ -268,22 +268,25 @@ impl Source for LoppyToon {
             SourceError::Other(format!("invalid url {}: {error}", response.url))
         })?;
         let now = (self.now)();
-        let (details, parsed, has_more_button) = {
+        let (details, parsed, has_more_button, scanlators) = {
             let doc = Html::parse_document(&response.text());
             let details = parse::details(&doc, &base, &manga)?;
             if fetch_chapters {
                 let parsed = parse::chapters(&doc, &base, now);
                 let selector = html::parse_selector("button.load-more-btn, .load-more")?;
                 let has_more = doc.select(&selector).next().is_some();
-                (details, parsed, has_more)
+                (details, parsed, has_more, parse::scanlators(&doc)?)
             } else {
-                (details, Vec::new(), false)
+                (details, Vec::new(), false, Vec::new())
             }
         };
         if fetch_chapters {
             chapters = parsed;
             self.load_more(&mut chapters, has_more_button, &base, &manga)
                 .await;
+            for chapter in &mut chapters {
+                chapter.scanlators.clone_from(&scanlators);
+            }
         }
         Ok(MangaUpdate {
             manga: details,

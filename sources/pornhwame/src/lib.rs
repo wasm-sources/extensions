@@ -231,6 +231,7 @@ fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceErro
             .map(|image| abs_url(base, image, "src")),
         author: info(doc, "Author")?,
         artist: info(doc, "Artist")?,
+        alt_titles: alt_title.into_iter().collect(),
         genre: genre(doc)?,
         description,
         status,

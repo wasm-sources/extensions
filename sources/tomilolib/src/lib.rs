@@ -184,6 +184,8 @@ fn to_manga(title: &TitleData) -> SManga {
         title: Some(title.name.trim().to_owned()),
         artist: title.artist.clone(),
         author: title.author.clone(),
+        alt_titles: title.alt_names.clone(),
+        genres: title.genres.clone(),
         description: Some(title.description()),
         genre: Some(title.genres.join(", ")),
         status: parse_status(title.status.as_deref()),
@@ -217,8 +219,15 @@ fn to_chapter(chapter: &ChapterData, hide_paid: bool, now_ms: i64) -> Option<SCh
             .clone()
             .unwrap_or_else(|| format!("Глава {}", format_chapter_number(chapter.chapter_number))),
         date_upload: parse_instant(chapter.release_date.as_deref()),
+        number: Some(ext_common::metadata::chapter_number_string(
+            chapter.chapter_number,
+        )),
         chapter_number: to_f32(chapter.chapter_number),
         scanlator: locked.then(|| LOCKED_SCANLATOR.to_owned()),
+        scanlators: locked
+            .then(|| LOCKED_SCANLATOR.to_owned())
+            .into_iter()
+            .collect(),
         memo: Map::new(),
         ..Default::default()
     })

@@ -183,12 +183,45 @@ impl Truyen18 {
                 .and_then(|img| extract_image_url(base, img)),
             author: Self::info_value(doc, "Tác giả"),
             status: parse_status(status.as_deref()),
+            original_language: genres
+                .iter()
+                .find_map(|v| ext_common::metadata::comic_type_language(v))
+                .map(str::to_owned)
+                .or_else(|| match Self::info_value(doc, "Quốc gia")?.as_str() {
+                    "Nhật Bản" => Some("ja".into()),
+                    "Hàn Quốc" => Some("ko".into()),
+                    "Trung Quốc" => Some("zh".into()),
+                    _ => None,
+                }),
+            content_rating: Some(ext_common::api::ContentRating::Adults),
+            stats: ext_common::api::MangaStats {
+                views: Self::info_value(doc, "Lượt xem")
+                    .as_deref()
+                    .and_then(parse_count),
+                ..Default::default()
+            },
+            extra_info: [
+                ("Quốc gia", Self::info_value(doc, "Quốc gia")),
+                (
+                    "Doujinshi",
+                    Self::info_value(doc, "Doujinshi").filter(|v| v != "Đang cập nhật"),
+                ),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
             genre: if genres.is_empty() {
                 None
             } else {
                 Some(genres.join(", "))
             },
             description,
+            genres,
             initialized: true,
             ..SManga::default()
         })
@@ -222,14 +255,19 @@ impl Truyen18 {
                 continue;
             }
             seen.push(absolute.clone());
-            let date_text =
-                first_ancestor(link, |ancestor| jsoup_text(ancestor).contains("Đăng lúc:"))
-                    .map(jsoup_text)
-                    .and_then(|text| {
-                        text.split("Đăng lúc:")
-                            .nth(1)
-                            .map(|part| part.trim().to_owned())
-                    });
+            let row = first_ancestor(link, |ancestor| jsoup_text(ancestor).contains("Đăng lúc:"));
+            let spans = selector("span")?;
+            let views = row
+                .and_then(|r| r.parent())
+                .and_then(ElementRef::wrap)
+                .and_then(|p| p.select(&spans).map(jsoup_text).find(|s| s.contains('👁')))
+                .as_deref()
+                .and_then(parse_count);
+            let date_text = row.map(jsoup_text).and_then(|text| {
+                text.split("Đăng lúc:")
+                    .nth(1)
+                    .map(|part| part.trim().to_owned())
+            });
             let title = link.attr("title").unwrap_or_default();
             let name = title
                 .rsplit(" - ")
@@ -243,6 +281,7 @@ impl Truyen18 {
                 name
             };
             chapters.push(SChapter {
+                stats: ext_common::api::ChapterStats { views, likes: None },
                 url: without_domain(base_url_str, &absolute),
                 name,
                 date_upload: date_text
@@ -434,6 +473,28 @@ impl Source for Truyen18 {
     }
 }
 
+fn parse_count(raw: &str) -> Option<i64> {
+    let value = raw.trim().trim_start_matches(|c: char| !c.is_ascii_digit());
+    let (digits, suffix) = value.split_at(
+        value
+            .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+            .unwrap_or(value.len()),
+    );
+    let scale = match suffix
+        .trim()
+        .chars()
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase()
+    {
+        'k' => 1000,
+        'm' => 1_000_000,
+        'b' => 1_000_000_000,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * f64::from(scale);
+    format!("{value:.0}").parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

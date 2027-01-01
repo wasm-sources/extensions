@@ -26,7 +26,7 @@ const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
 
 const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
-const CANCELLED: i32 = 5;
+const DROPPED: i32 = 7;
 const ON_HIATUS: i32 = 6;
 
 const SORTS: &[(&str, &str); 5] = &[
@@ -212,7 +212,7 @@ fn manga_status(status: Option<&str>) -> i32 {
         Some("ongoing") => ONGOING,
         Some("completed") => COMPLETED,
         Some("hiatus") => ON_HIATUS,
-        Some("dropped") => CANCELLED,
+        Some("dropped") => DROPPED,
         _ => 0,
     }
 }
@@ -242,6 +242,11 @@ fn manga_to_smanga(manga: Manga) -> SManga {
         author: manga.author.filter(|author| !author.trim().is_empty()),
         artist: manga.artist.filter(|artist| !artist.trim().is_empty()),
         genre: Some(genre),
+        alt_titles: manga
+            .alternative_names
+            .iter()
+            .map(|v| v.name.clone())
+            .collect(),
         description: Some(description).filter(|text| !text.is_empty()),
         status: manga_status(manga.status.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -269,6 +274,7 @@ fn chapter_to_schapter(chapter: Chapter, slug: &str) -> SChapter {
             chapter.id
         ),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
         chapter_number: chapter_number(chapter.number),
         date_upload: parse_datetime(chapter.created_at.as_deref()),
         ..SChapter::default()

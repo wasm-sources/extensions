@@ -62,6 +62,11 @@ pub(crate) struct SearchDetails {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct MangaDetails {
+    pub bg_img: Option<String>,
+    pub status: Option<String>,
+    pub chapters_count: Option<i64>,
+    pub total_chapter_count: Option<i64>,
+    pub original_url: Option<String>,
     #[serde(deserialize_with = "lenient_i64")]
     pub id: i64,
     pub cover_img: String,
@@ -88,6 +93,8 @@ pub(crate) struct NameList {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterResponseItem {
+    pub views_count: Option<i64>,
+    pub likes_count: Option<i64>,
     #[serde(default, deserialize_with = "lenient_option_i64")]
     pub created_at: Option<i64>,
     #[serde(deserialize_with = "lenient_i64")]

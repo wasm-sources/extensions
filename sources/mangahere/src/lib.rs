@@ -650,6 +650,8 @@ fn details_from_document(doc: &Html, base: &Url) -> Result<SManga, SourceError> 
     Ok(SManga {
         title: Some(title),
         author,
+        genres,
+        rating: score.and_then(|v| ext_common::metadata::rating_from_scale(v, 5., None)),
         genre,
         description,
         thumbnail_url,

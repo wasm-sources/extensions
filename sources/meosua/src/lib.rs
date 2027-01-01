@@ -160,8 +160,16 @@ impl MeoSua {
             .and_then(ElementRef::wrap)
             .map_or(0, |parent| parse_status(&jsoup_text(parent)));
         let genre_selector = parse_selector(".tab-story a[href*='/the-loai/']")?;
-        let genres: Vec<String> = doc.select(&genre_selector).map(jsoup_text).collect();
-        let genre = (!genres.is_empty()).then(|| genres.join(", "));
+        let raw: Vec<_> = doc.select(&genre_selector).map(jsoup_text).collect();
+        let genre = (!raw.is_empty()).then(|| raw.join(", "));
+        let mut genres = Vec::new();
+        for genre in raw {
+            if !genre.is_empty() && !genres.contains(&genre) {
+                genres.push(genre);
+            }
+        }
+        let metadata = metadata(doc, &title)?;
+
         let summary_selector = parse_selector(".tab-story .hide-long-text p")?;
         let description = doc
             .select(&summary_selector)
@@ -175,10 +183,19 @@ impl MeoSua {
             thumbnail_url,
             description,
             genre,
+            original_language: genres
+                .iter()
+                .find_map(|v| ext_common::metadata::comic_type_language(v))
+                .map(str::to_owned),
+            content_rating: genres
+                .iter()
+                .any(|v| matches!(v.as_str(), "18+" | "Adult" | "Smut" | "Hentai" | "NSFW"))
+                .then_some(ext_common::api::ContentRating::Adults),
+            genres,
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
-            ..SManga::default()
+            ..metadata
         })
     }
 
@@ -427,6 +444,11 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         let parsed = Url::parse(&chapter_url).ok();
         chapters.push(SChapter {
             url: parsed.map_or(chapter_url, |url| url.path().to_owned()),
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             name: if locked { format!("🔒 {name}") } else { name },
             chapter_number: -1.0,
             scanlator: None,
@@ -456,6 +478,94 @@ fn chapter_name(raw: &str) -> String {
     )
 }
 
+fn metadata(doc: &Html, title: &str) -> Result<SManga, SourceError> {
+    let groups = parse_selector("a[href*='/nhom/']")?;
+    let block = doc
+        .select(&parse_selector("div.uk-margin-small-top")?)
+        .find(|v| jsoup_text(*v).contains("Tên khác") || v.select(&groups).next().is_some());
+    let mut names = Vec::new();
+    let mut alt_titles = Vec::new();
+    if let Some(block) = block {
+        for name in block.select(&groups).map(jsoup_text) {
+            if !name.is_empty() && !names.contains(&name) {
+                names.push(name);
+            }
+        }
+        if let Some((_, rest)) = jsoup_text(block).split_once("Tên khác:") {
+            for v in rest
+                .split_once("Nhóm dịch:")
+                .map_or(rest, |p| p.0)
+                .split([',', '|'])
+                .map(str::trim)
+            {
+                if !v.is_empty()
+                    && v.to_lowercase() != title.to_lowercase()
+                    && !alt_titles.iter().any(|t| t == v)
+                {
+                    alt_titles.push(v.to_owned());
+                }
+            }
+        }
+    }
+    let meta = doc
+        .select(&parse_selector(".uk-text-secondary")?)
+        .next()
+        .map_or_else(String::new, jsoup_text);
+    let votes = doc
+        .select(&parse_selector("#vote-desc")?)
+        .next()
+        .map_or_else(String::new, jsoup_text);
+    let rating = Regex::new(r"([0-9]+(?:[.,][0-9]+)?)\s*\(\s*([0-9.,]+)\s*đánh giá\)")
+        .ok()
+        .and_then(|re| re.captures(&votes))
+        .and_then(|c| {
+            let score = c.get(1)?.as_str().replace(',', ".").parse().ok()?;
+            let count = c.get(2)?.as_str().replace('.', "").parse().ok()?;
+            if score > 0. && count > 0 {
+                ext_common::metadata::rating_from_scale(score, 5., Some(count))
+            } else {
+                None
+            }
+        });
+    let views = Regex::new(r"([0-9]+(?:[.,][0-9]+)?)\s*(N|K|M|B)\b")
+        .ok()
+        .and_then(|re| re.captures(&meta))
+        .and_then(|c| {
+            let n = c.get(1)?.as_str().replace(',', ".").parse::<f64>().ok()?;
+            let scale = match c.get(2)?.as_str() {
+                "M" => 1_000_000.,
+                "B" => 1_000_000_000.,
+                _ => 1000.,
+            };
+            (n * scale).trunc().to_string().parse().ok()
+        });
+    let chapters = Regex::new(r"(?i)([0-9.,]+)\s*Chương")
+        .ok()
+        .and_then(|re| re.captures(&meta))
+        .and_then(|c| c.get(1))
+        .map(|v| v.as_str().to_owned());
+    Ok(SManga {
+        alt_titles,
+        rating,
+        stats: ext_common::api::MangaStats {
+            views,
+            ..Default::default()
+        },
+        extra_info: [
+            ("Nhóm dịch", Some(names.join(", "))),
+            ("Số chương", chapters),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect(),
+        ..SManga::default()
+    })
+}
 fn parse_date(date: &str) -> i64 {
     let offset = FixedOffset::east_opt(HO_CHI_MINH_OFFSET_SECONDS);
     NaiveDate::parse_from_str(date, "%d/%m/%Y")

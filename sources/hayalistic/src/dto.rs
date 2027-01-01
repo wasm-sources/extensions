@@ -85,7 +85,7 @@ pub(crate) struct ChapterListDto {
 pub(crate) struct ChapterDto {
     pub id: String,
     pub display_number: String,
-    pub number: f32,
+    pub number: f64,
     pub title: Option<String>,
     pub extended_title: Option<String>,
     pub volume: Option<NameDto>,
@@ -126,7 +126,24 @@ impl SeriesDto {
             author: non_empty(names_joined(&self.authors)),
             artist: non_empty(names_joined(&self.artists)),
             description: self.build_description(),
+            alt_titles: self.alternative_titles.clone(),
+            rating: self.rating.as_ref().and_then(|r| {
+                ext_common::metadata::rating_from_scale(r.average?, 10., r.count.try_into().ok())
+            }),
+            extra_info: [
+                ("Çevirmen", self.team_names("TRANSLATOR")),
+                ("Editör", self.team_names("EDITOR")),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
             genre: non_empty(genres.join(", ")),
+            genres,
             status: status_code(&self.status),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -202,7 +219,14 @@ impl ChapterDto {
         SChapter {
             url: format!("/series/{series_slug}/chapter/id-{}", self.id),
             name: name.join(" — "),
-            chapter_number: self.number,
+            number: Some(self.number.to_string()),
+            scanlators: self.volume.iter().map(|v| v.name.clone()).collect(),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+            )]
+            chapter_number: self.number as f32,
             scanlator: self.volume.as_ref().map(|volume| volume.name.clone()),
             date_upload: self
                 .published_at

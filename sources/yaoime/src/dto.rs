@@ -13,9 +13,9 @@ pub(crate) struct ChapterListDto {
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterGroupDto {
     pub label: String,
-    pub num: Option<f32>,
+    pub num: Option<f64>,
     pub num_real: i32,
-    pub vol: Option<f32>,
+    pub vol: Option<f64>,
     pub created_at: i64,
     #[serde(default)]
     pub extra: bool,
@@ -27,11 +27,11 @@ impl ChapterGroupDto {
         !self.extra && self.num_real == 1 && self.num.is_some()
     }
 
-    pub(crate) fn whole_number(&self) -> f32 {
+    pub(crate) fn whole_number(&self) -> f64 {
         self.num.unwrap_or_default().floor()
     }
 
-    pub(crate) fn number(&self) -> f32 {
+    pub(crate) fn number(&self) -> f64 {
         self.num.filter(|_| self.num_real == 1).unwrap_or(-1.0)
     }
 }

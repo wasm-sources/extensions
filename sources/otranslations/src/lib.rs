@@ -173,7 +173,8 @@ fn status_code(status: Option<&str>) -> i32 {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
         Some("hiatus") => STATUS_ON_HIATUS,
-        Some("cancelled" | "dropped") => STATUS_CANCELLED,
+        Some("cancelled") => STATUS_CANCELLED,
+        Some("dropped") => 7,
         _ => STATUS_UNKNOWN,
     }
 }
@@ -234,29 +235,32 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
     {
         description.push(format!("**Alternative title:**\n- {alternative}"));
     }
-    if let Some(links) = info(doc, "Links")? {
-        let anchors: Vec<ElementRef<'_>> = links.select(&parse_selector("a[href]")?).collect();
-        if !anchors.is_empty() {
-            let rendered: Vec<String> = anchors
-                .into_iter()
-                .map(|anchor| {
-                    format!(
-                        "- [{}]({})",
-                        escape_link_text(&jsoup_text(anchor)),
-                        abs_url(base, anchor, "href")
-                    )
-                })
-                .collect();
-            description.push(format!("**Links:**\n{}", rendered.join("\n")));
-        }
-    }
-
+    let external_links = details_links(doc, base, &mut description)?;
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(jsoup_text(heading)),
         thumbnail_url: first(doc, "[data-cover-open] img")?.map(|img| abs_url(base, img, "src")),
         author: text_or_null(info(doc, "Authors")?),
         artist: text_or_null(info(doc, "Artists")?),
+        alt_titles: text_or_null(heading.prev_siblings().next().and_then(ElementRef::wrap))
+            .into_iter()
+            .collect(),
+        extra_info: [
+            ("Year", text_or_null(info(doc, "Year")?)),
+            ("Content Rating", text_or_null(info(doc, "Content Rating")?)),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect(),
+        trackers: ext_common::metadata::parse_trackers(
+            external_links.iter().map(|l| l.url.as_str()),
+        ),
+        external_links,
         genre: genres,
         status: status_code(
             info(doc, "Status")?
@@ -542,4 +546,38 @@ impl Source for OTranslations {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self.get(url.to_owned()).await?.into_fetched())
     }
+}
+
+fn details_links(
+    doc: &Html,
+    base: &Url,
+    description: &mut Vec<String>,
+) -> Result<Vec<ext_common::api::ExternalLink>, SourceError> {
+    let mut external_links = Vec::new();
+    if let Some(links) = info(doc, "Links")? {
+        let anchors: Vec<ElementRef<'_>> = links.select(&parse_selector("a[href]")?).collect();
+        if !anchors.is_empty() {
+            external_links = anchors
+                .iter()
+                .map(|a| ext_common::api::ExternalLink {
+                    label: jsoup_text(*a),
+                    url: abs_url(base, *a, "href"),
+                    language: None,
+                })
+                .collect();
+            let rendered: Vec<String> = anchors
+                .into_iter()
+                .map(|anchor| {
+                    format!(
+                        "- [{}]({})",
+                        escape_link_text(&jsoup_text(anchor)),
+                        abs_url(base, anchor, "href")
+                    )
+                })
+                .collect();
+            description.push(format!("**Links:**\n{}", rendered.join("\n")));
+        }
+    }
+
+    Ok(external_links)
 }

@@ -76,12 +76,16 @@ impl Series {
             .genres
             .into_iter()
             .map(|genre| genre.name)
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         let details = SManga {
             author,
             status,
-            genre: (!genres.is_empty()).then_some(genres),
+            alt_titles: self.alt_title.iter().cloned().collect(),
+            rating: self
+                .rating
+                .and_then(|v| ext_common::metadata::rating_from_scale(v, 10., None)),
+            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genres,
             description: description(
                 self.rating,
                 self.description.as_deref(),

@@ -178,13 +178,17 @@ fn status_code(root: ElementRef<'_>) -> Result<i32, SourceError> {
     })
 }
 
-fn links_block(root: ElementRef<'_>) -> Result<Vec<String>, SourceError> {
+fn links_block(root: ElementRef<'_>) -> Result<Vec<ext_common::api::ExternalLink>, SourceError> {
     let link_sel = sel("a[href]")?;
     let mut lines = Vec::new();
     for section in section_with_heading(root, "Read or buy")? {
         for link in section.select(&link_sel) {
             let href = abs_attr(link, "href").unwrap_or_default();
-            lines.push(format!("[{}]({href})", text_of(link)));
+            lines.push(ext_common::api::ExternalLink {
+                label: text_of(link),
+                url: href,
+                language: None,
+            });
         }
     }
     Ok(lines)
@@ -203,7 +207,7 @@ fn synopsis(root: ElementRef<'_>) -> Result<Option<String>, SourceError> {
 fn description(
     synopsis: Option<String>,
     alt_titles: &[String],
-    links: &[String],
+    links: &[ext_common::api::ExternalLink],
 ) -> Option<String> {
     let mut text = synopsis.unwrap_or_default();
     if !alt_titles.is_empty() {
@@ -222,7 +226,10 @@ fn description(
             text.push_str("\n\n");
         }
         text.push_str("Links:\n");
-        let items: Vec<String> = links.iter().map(|link| format!("- {link}")).collect();
+        let items: Vec<String> = links
+            .iter()
+            .map(|link| format!("- [{}]({})", link.label, link.url))
+            .collect();
         text.push_str(&items.join("\n"));
     }
     (!text.is_empty()).then_some(text)
@@ -262,6 +269,9 @@ pub(crate) fn details(doc: &Html, series: &SeriesLdDto) -> Result<SManga, Source
         artist: joined(&artists),
         author: joined(&authors),
         description: description(synopsis, &series.alternate_name, &links),
+        alt_titles: series.alternate_name.clone(),
+        trackers: ext_common::metadata::parse_trackers(links.iter().map(|l| l.url.as_str())),
+        external_links: links,
         genre: joined(&genres),
         status: status_code(root)?,
         thumbnail_url: series.image.as_deref().map(without_query),

@@ -73,6 +73,32 @@ impl Album {
         let genres =
             split_values(self.category.as_deref()).chain(split_values(self.tags.as_deref()));
         manga.genre = nonempty(genres.collect::<Vec<_>>().join(", "));
+        manga.extra_info = [
+            (
+                "Parodies",
+                Some(
+                    split_values(self.from.as_deref())
+                        .collect::<Vec<_>>()
+                        .join(", "),
+                ),
+            ),
+            (
+                "Characters",
+                Some(
+                    split_values(self.characters.as_deref())
+                        .collect::<Vec<_>>()
+                        .join(", "),
+                ),
+            ),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect();
         manga.description = self.description();
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
         manga.initialized = true;

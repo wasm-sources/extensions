@@ -247,6 +247,24 @@ impl Source for Kusowanka {
         manga.artist.clone_from(&artist);
         manga.author = artist;
         manga.genre = joined_text(&doc, ".tags_list a");
+        manga.extra_info = [
+            (
+                "Parodies",
+                Some(field_values(&doc, ".parodies_list a").join(", ")),
+            ),
+            (
+                "Characters",
+                Some(field_values(&doc, ".characters_list a").join(", ")),
+            ),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect();
         manga.description = description(&doc);
         manga.thumbnail_url = post_image(&doc, &base).or_else(|| manga.thumbnail_url.clone());
         manga.status = 2;

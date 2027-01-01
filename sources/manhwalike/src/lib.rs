@@ -154,6 +154,7 @@ impl Manhwalike {
             desc.push(text(e));
         }
         if let Some(e) = doc.select(&css("p.mt-dhero__alt")?).next() {
+            manga.alt_titles = vec![text(e)];
             desc.push(format!("Alternative names: {}", text(e)));
         }
         manga.initialized = true;

@@ -134,9 +134,21 @@ fn parse_manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga,
         .next()
         .map(|el| el.text().collect::<String>().trim().to_owned());
 
+    let mut alt_titles = Vec::new();
+    if let Some(origin) = doc.select(&selector(".tgt-info-origin")?).next() {
+        for name in el_text(origin).split(',').map(str::trim) {
+            if !name.is_empty()
+                && name.to_lowercase() != title.trim().to_lowercase()
+                && !alt_titles.iter().any(|v| v == name)
+            {
+                alt_titles.push(name.to_owned());
+            }
+        }
+    }
     let mut author = None;
     let mut status = 0;
-    let mut genre = None;
+    let mut genres = Vec::new();
+    let mut extra_info = Vec::new();
 
     for row in doc.select(&row_sel) {
         let Some(label) = row
@@ -157,13 +169,23 @@ fn parse_manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga,
         } else if label.contains("tình trạng") {
             status = parse_status(&el_text(value));
         } else if label.contains("thể loại") {
-            let joined = value
+            genres = value
                 .select(&a_sel)
                 .map(el_text)
-                .collect::<Vec<_>>()
-                .join(", ");
-            if !joined.trim().is_empty() {
-                genre = Some(joined);
+                .filter(|v| !v.is_empty())
+                .collect();
+        } else if label.contains("số chapter") || label.contains("cập nhật") {
+            let value = el_text(value);
+            if !value.is_empty() {
+                extra_info.push(ext_common::api::ExtraInfo {
+                    label: if label.contains("số chapter") {
+                        "Số chương"
+                    } else {
+                        "Cập nhật"
+                    }
+                    .into(),
+                    value,
+                });
             }
         }
     }
@@ -174,7 +196,14 @@ fn parse_manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga,
         thumbnail_url,
         author,
         description,
-        genre,
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        original_language: genres
+            .iter()
+            .find_map(|v| ext_common::metadata::comic_type_language(v))
+            .map(str::to_owned),
+        genres,
+        extra_info,
+        alt_titles,
         status,
         initialized: true,
         memo: manga.memo.clone(),
@@ -376,10 +405,16 @@ impl Source for TheGioiTruyen {
         } else {
             chapters
         };
+        let links = selector("a.tgt-card-title")?;
+        let thumbs = selector(".tgt-card-thumb img")?;
+        let related = doc
+            .select(&selector(".tgt-similar-grid .tgt-card")?)
+            .filter_map(|card| parse_card(card, &base, &links, &thumbs))
+            .collect();
         Ok(MangaUpdate {
             manga,
             chapters,
-            related: None,
+            related: Some(related),
         })
     }
 

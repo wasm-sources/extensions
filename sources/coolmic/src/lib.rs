@@ -257,6 +257,16 @@ fn chapter_from_episode(episode: &dto::Episode) -> SChapter {
         url: episode.id.to_string(),
         name: format!("{lock}Chapter {}", episode.number),
         date_upload: date::parse_start_of_day(episode.start_at.as_deref()),
+        number: episode
+            .number
+            .parse::<f64>()
+            .ok()
+            .map(ext_common::metadata::chapter_number_string),
+        content_access: if episode.is_locked() {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
         chapter_number: episode
             .display_order
             .and_then(|order| i16::try_from(order).ok())
@@ -284,6 +294,18 @@ fn manga_from_title(title: &dto::Title) -> SManga {
                 .join(", ")
         }),
         description: description.build(),
+        extra_info: [
+            ("Publisher", title.agency.clone()),
+            ("Rating", mature.then(|| "18+".to_owned())),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect(),
         content_rating: mature.then_some(ext_common::api::ContentRating::Adults),
         genre: Some(genres.join(", ")),
         genres,

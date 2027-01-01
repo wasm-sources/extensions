@@ -55,6 +55,7 @@ pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SM
         title: Some(title.clone()),
         artist: None,
         author: subtitle(info, "作者")?.and_then(|text| joined_authors(&text)),
+        alt_titles: alternate.iter().filter(|v| **v != title).cloned().collect(),
         description: MarkdownDescription::default()
             .description(description_text(info)?.as_deref())
             .alt_titles(

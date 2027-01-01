@@ -293,6 +293,44 @@ fn tag_names(tags: &[(String, Vec<String>)], namespace: &str) -> Vec<String> {
         .map_or_else(Vec::new, |(_, names)| names.clone())
 }
 
+fn language_tag(name: &str) -> Option<&'static str> {
+    match name.trim().to_lowercase().as_str() {
+        "japanese" => Some("ja"),
+        "english" => Some("en"),
+        "chinese" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "vietnamese" => Some("vi"),
+        "thai" => Some("th"),
+        "indonesian" => Some("id"),
+        "arabic" => Some("ar"),
+        "polish" => Some("pl"),
+        "turkish" => Some("tr"),
+        "dutch" => Some("nl"),
+        "ukrainian" => Some("uk"),
+        "hungarian" => Some("hu"),
+        "swedish" => Some("sv"),
+        "finnish" => Some("fi"),
+        "czech" => Some("cs"),
+        "danish" => Some("da"),
+        "norwegian" => Some("no"),
+        "greek" => Some("el"),
+        "hindi" => Some("hi"),
+        "malay" => Some("ms"),
+        "romanian" => Some("ro"),
+        "tagalog" => Some("tl"),
+        "hebrew" => Some("he"),
+        "persian" => Some("fa"),
+        "bulgarian" => Some("bg"),
+        "catalan" => Some("ca"),
+        _ => None,
+    }
+}
 fn pages_text(article: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     let selector = parse_selector("section span")?;
     for span in article.select(&selector) {
@@ -465,8 +503,28 @@ impl Source for Naisho {
             thumbnail_url,
             artist: joined(&artists),
             author: joined(author),
+            alt_titles: alternative,
+            language: ext_common::metadata::to_manga_language(
+                tag_names(&tags, "Language")
+                    .iter()
+                    .filter_map(|v| language_tag(v)),
+            ),
+            extra_info: [
+                ("Pages", pages_text(article)?),
+                ("Category", joined(&tag_names(&tags, "Category"))),
+                ("Language", joined(&tag_names(&tags, "Language"))),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
             description: description.build(),
             genre: joined(&genres),
+            genres,
             status: 2,
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,

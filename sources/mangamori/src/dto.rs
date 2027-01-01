@@ -29,6 +29,9 @@ impl SearchComic {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterPayload {
+    #[serde(default)]
+    uploader_names: std::collections::HashMap<String, String>,
+    fallback_uploader_name: Option<String>,
     chapters: Vec<ChapterDto>,
     raw_chapters: Vec<ChapterDto>,
 }
@@ -38,12 +41,12 @@ impl ChapterPayload {
         let mut chapters: Vec<SChapter> = self
             .chapters
             .iter()
-            .map(|chapter| chapter.to_s_chapter(slug, "VietSub", false))
+            .map(|chapter| chapter.to_s_chapter(slug, "VietSub", false, self))
             .collect();
         chapters.extend(
             self.raw_chapters
                 .iter()
-                .map(|chapter| chapter.to_s_chapter(slug, "Raw", true)),
+                .map(|chapter| chapter.to_s_chapter(slug, "Raw", true, self)),
         );
         chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
         chapters
@@ -53,13 +56,26 @@ impl ChapterPayload {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterDto {
-    chapter_number: f32,
+    uploader_id: Option<String>,
+    #[serde(rename = "_count")]
+    count: Option<ChapterCount>,
+    chapter_number: f64,
     title: Option<String>,
     created_at: Option<String>,
 }
 
+#[derive(Deserialize)]
+struct ChapterCount {
+    views: Option<i64>,
+}
 impl ChapterDto {
-    fn to_s_chapter(&self, slug: &str, language: &str, raw: bool) -> SChapter {
+    fn to_s_chapter(
+        &self,
+        slug: &str,
+        language: &str,
+        raw: bool,
+        payload: &ChapterPayload,
+    ) -> SChapter {
         let number = number_text(self.chapter_number);
         let mode = if raw { "?mode=raw" } else { "" };
         let mut name = format!("Ch. {number} ({language})");
@@ -74,7 +90,30 @@ impl ChapterDto {
         SChapter {
             url: format!("{slug}/{number}{mode}"),
             name,
-            chapter_number: self.chapter_number,
+            number: Some(number),
+            scanlators: vec![
+                self.uploader_id
+                    .as_ref()
+                    .and_then(|id| payload.uploader_names.get(id))
+                    .filter(|v| !v.trim().is_empty())
+                    .or_else(|| {
+                        payload
+                            .fallback_uploader_name
+                            .as_ref()
+                            .filter(|v| !v.trim().is_empty())
+                    })
+                    .map_or_else(|| language.to_owned(), Clone::clone),
+            ],
+            stats: ext_common::api::ChapterStats {
+                views: self.count.as_ref().and_then(|c| c.views),
+                likes: None,
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+            )]
+            chapter_number: self.chapter_number as f32,
             scanlator: Some(language.to_owned()),
             date_upload: self.created_at.as_deref().map_or(0, super::parse_instant),
             memo: serde_json::Map::new(),
@@ -83,7 +122,7 @@ impl ChapterDto {
     }
 }
 
-pub(crate) fn number_text(chapter_number: f32) -> String {
+pub(crate) fn number_text(chapter_number: f64) -> String {
     let text = format!("{chapter_number}");
     text.strip_suffix(".0")
         .map_or_else(|| text.clone(), str::to_owned)
@@ -131,22 +170,30 @@ mod tests {
     #[test]
     fn chapters_put_viet_sub_before_raw_and_sort_descending() {
         let payload = ChapterPayload {
+            uploader_names: std::collections::HashMap::default(),
+            fallback_uploader_name: None,
             chapters: vec![
                 ChapterDto {
                     chapter_number: 2.0,
                     title: Some("Two".to_owned()),
                     created_at: None,
+                    uploader_id: None,
+                    count: None,
                 },
                 ChapterDto {
                     chapter_number: 3.0,
                     title: None,
                     created_at: None,
+                    uploader_id: None,
+                    count: None,
                 },
             ],
             raw_chapters: vec![ChapterDto {
                 chapter_number: 3.0,
                 title: Some("Three".to_owned()),
                 created_at: None,
+                uploader_id: None,
+                count: None,
             }],
         };
         let chapters = payload.to_s_chapters("slug");

@@ -289,6 +289,40 @@ impl Source for HentaiPaw {
                 thumbnail_url: thumbnail,
                 artist: author.clone(),
                 author,
+                language: ext_common::metadata::to_manga_language(
+                    tag(&tags, "Language")
+                        .iter()
+                        .filter_map(|v| match v.as_str() {
+                            "日本語" => Some("ja"),
+                            "English" => Some("en"),
+                            "中文" => Some("zh"),
+                            "한국어" => Some("ko"),
+                            "Español" => Some("es"),
+                            "Русский" => Some("ru"),
+                            "Português" => Some("pt"),
+                            "Français" => Some("fr"),
+                            "ไทย" => Some("th"),
+                            "Tiếng Việt" => Some("vi"),
+                            "Italiano" => Some("it"),
+                            "Deutsch" => Some("de"),
+                            _ => None,
+                        }),
+                ),
+                extra_info: [
+                    ("Parodies", joined(&tags, "Parodies")),
+                    ("Characters", joined(&tags, "Characters")),
+                    ("Groups", joined(&tags, "Groups")),
+                    ("Language", joined(&tags, "Language")),
+                    ("Category", joined(&tags, "Category")),
+                ]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    Some(ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value: value.filter(|v| !v.trim().is_empty())?,
+                    })
+                })
+                .collect(),
                 description: details_description(&tags),
                 genre: joined(&tags, "Tags"),
                 status: STATUS_COMPLETED,

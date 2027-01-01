@@ -73,7 +73,7 @@ pub(crate) struct ChapterPageDto {
 pub(crate) struct ChapterDto {
     pub id: i64,
     pub slug: String,
-    pub number: f32,
+    pub number: f64,
     pub title: Option<String>,
     pub created_at: String,
     pub requires_purchase: bool,
@@ -104,7 +104,11 @@ impl SeriesDto {
             artist: None,
             description: None,
             genre: None,
-            status: status_code(&self.status),
+            status: if self.status == "DROPPED" {
+                STATUS_CANCELLED
+            } else {
+                status_code(&self.status)
+            },
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
@@ -128,7 +132,32 @@ impl SeriesDetailsDto {
             author: self.author.clone(),
             artist: self.artist.clone(),
             description: self.build_description(),
+            original_language: ext_common::metadata::comic_type_language(&self.kind)
+                .map(str::to_owned),
+            alt_titles: self
+                .alternative_titles
+                .as_deref()
+                .into_iter()
+                .flat_map(|v| v.lines().map(str::to_owned))
+                .collect(),
+            rating: self.stats.average_rating.and_then(|v| {
+                ext_common::metadata::rating_from_scale(
+                    f64::from(v),
+                    5.,
+                    self.stats.review_count.try_into().ok(),
+                )
+            }),
+            extra_info: [("Released", self.release_date.clone())]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    Some(ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value: value.filter(|v| !v.trim().is_empty())?,
+                    })
+                })
+                .collect(),
             genre: non_empty(genres.join(", ")),
+            genres,
             status: status_code(&self.status),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -182,7 +211,7 @@ impl SeriesDetailsDto {
 impl ChapterDto {
     pub(crate) fn to_schapter(&self, series_slug: &str) -> SChapter {
         let number = self.number.to_string();
-        let prefix = if self.requires_purchase { "🔒 " } else { "" };
+
         let suffix = self
             .title
             .as_deref()
@@ -190,8 +219,19 @@ impl ChapterDto {
             .map_or_else(String::new, |title| format!(" - {title}"));
         SChapter {
             url: format!("/series/{series_slug}/{}#{}", self.slug, self.id),
-            name: format!("{prefix}Chapter {number}{suffix}"),
-            chapter_number: self.number,
+            name: format!("Chapter {number}{suffix}"),
+            number: Some(self.number.to_string()),
+            content_access: if self.requires_purchase {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter_number field requires f32 alongside the full precision number"
+            )]
+            chapter_number: self.number as f32,
             scanlator: None,
             date_upload: DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
@@ -262,10 +302,12 @@ fn non_empty(text: String) -> Option<String> {
 
 fn status_code(status: &str) -> i32 {
     match status {
-        "ONGOING" | "MASS_RELEASED" | "COMING_SOON" => STATUS_ONGOING,
+        "ONGOING" | "MASS_RELEASED" => STATUS_ONGOING,
+        "COMING_SOON" => 8,
         "COMPLETED" => STATUS_COMPLETED,
         "HIATUS" => STATUS_ON_HIATUS,
-        "CANCELLED" | "DROPPED" => STATUS_CANCELLED,
+        "CANCELLED" => STATUS_CANCELLED,
+        "DROPPED" => 7,
         _ => STATUS_UNKNOWN,
     }
 }

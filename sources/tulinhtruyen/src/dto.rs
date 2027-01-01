@@ -38,6 +38,76 @@ pub(crate) fn preferred(values: &LocalizedStrings) -> String {
         .unwrap_or_default()
 }
 
+impl MangaAttributes {
+    fn metadata(&self) -> SManga {
+        let external_links: Vec<_> = self
+            .links
+            .iter()
+            .flatten()
+            .filter(|(_, url)| url.starts_with("http://") || url.starts_with("https://"))
+            .map(|(label, url)| ext_common::api::ExternalLink {
+                label: label.clone(),
+                url: url.clone(),
+                language: None,
+            })
+            .collect();
+        SManga {
+            original_language: self
+                .original_language
+                .as_deref()
+                .filter(|v| !v.is_empty())
+                .map(|v| {
+                    match v {
+                        "zh-hk" => "zh-HK",
+                        "pt-br" => "pt-BR",
+                        "es-la" => "es-419",
+                        _ => v,
+                    }
+                    .to_owned()
+                }),
+            content_rating: match self
+                .content_rating
+                .as_deref()
+                .map(str::to_lowercase)
+                .as_deref()
+            {
+                Some("safe") => Some(ext_common::api::ContentRating::Everyone),
+                Some("suggestive") => Some(ext_common::api::ContentRating::Teen),
+                Some("erotica") => Some(ext_common::api::ContentRating::Mature),
+                Some("pornographic") => Some(ext_common::api::ContentRating::Adults),
+                _ => None,
+            },
+            stats: ext_common::api::MangaStats {
+                views: self.views,
+                ..Default::default()
+            },
+            trackers: ext_common::metadata::parse_trackers(
+                external_links.iter().map(|l| l.url.as_str()),
+            ),
+            external_links,
+            extra_info: [
+                ("Năm phát hành", self.year.map(|v| v.to_string())),
+                (
+                    "Số chương",
+                    self.total_chapters
+                        .or(self.chapter_count)
+                        .map(|v| v.to_string()),
+                ),
+                ("Nhóm dịch", self.owner_group_name.clone()),
+                ("Đối tượng", self.publication_demographic.clone()),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value: value.filter(|v| !v.trim().is_empty())?,
+                })
+            })
+            .collect(),
+            ..SManga::default()
+        }
+    }
+}
 impl MangaDto {
     #[must_use]
     pub(crate) fn to_smanga(&self, api_url: &str) -> SManga {
@@ -99,6 +169,8 @@ impl MangaDto {
             author: self.names("author"),
             description: Some(description).filter(|text| !text.trim().is_empty()),
             genre: Some(genre.join(", ")),
+            genres: genre,
+            alt_titles,
             status: match self.attributes.status.as_deref() {
                 Some("ongoing") => 1,
                 Some("completed") => 2,
@@ -109,7 +181,7 @@ impl MangaDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::default(),
-            ..Default::default()
+            ..self.attributes.metadata()
         }
     }
 
@@ -149,7 +221,17 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub(crate) struct MangaAttributes {
+    original_language: Option<String>,
+    year: Option<i32>,
+    content_rating: Option<String>,
+    publication_demographic: Option<String>,
+    owner_group_name: Option<String>,
+    views: Option<i64>,
+    chapter_count: Option<i32>,
+    total_chapters: Option<i32>,
+    links: Option<std::collections::BTreeMap<String, String>>,
     pub title: LocalizedStrings,
     #[serde(rename = "altTitles", default)]
     pub alt_titles: Vec<LocalizedStrings>,
@@ -226,6 +308,10 @@ impl ChapterDto {
         SChapter {
             url: format!("/at-home/server/{}", self.id),
             name,
+            number: number
+                .and_then(|v| v.parse().ok())
+                .map(ext_common::metadata::chapter_number_string),
+            scanlators: self.uploader_name().into_iter().collect(),
             chapter_number: number
                 .and_then(|number| number.parse::<f32>().ok())
                 .unwrap_or(-1.0),

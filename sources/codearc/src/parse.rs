@@ -199,6 +199,11 @@ pub(crate) fn details(body: &str, url: String) -> Result<Option<MangaUpdate>, So
                 .titulo
                 .filter(|t| t != &data.titulo)
                 .unwrap_or_else(|| format!("Capítulo {}", ch.numero)),
+            number: ch
+                .numero
+                .parse::<f64>()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
             chapter_number: ch.numero.parse().unwrap_or(-1.0),
             date_upload: DateTime::parse_from_rfc3339(&ch.created_at)
                 .map_or(0, |date| date.timestamp_millis()),

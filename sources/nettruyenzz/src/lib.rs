@@ -168,6 +168,11 @@ impl ChapterDto {
                 str::to_owned,
             );
         SChapter {
+            number: self
+                .chapter_index
+                .parse::<f64>()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
             url: format!("/{series_slug}/{}", self.slug),
             name,
             date_upload: parse_relative_date(self.updated_at_human.as_deref(), now_ms),
@@ -332,6 +337,32 @@ impl NetTruyenZZ {
             .map(jsoup_text)
             .collect();
         manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+        manga.original_language = genres
+            .iter()
+            .find_map(|v| ext_common::metadata::comic_type_language(v))
+            .map(str::to_owned);
+        manga.content_rating = genres
+            .iter()
+            .any(|v| {
+                matches!(
+                    v.to_lowercase().as_str(),
+                    "adult" | "18+" | "smut" | "nsfw" | "sexual violence"
+                )
+            })
+            .then_some(ext_common::api::ContentRating::Adults);
+        manga.genres = genres;
+        manga.extra_info = [
+            ("Số chương", stat_value(document, "Số chương")?),
+            ("Cập nhật", stat_value(document, "Cập nhật")?),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.into(),
+                value: value.filter(|v| !v.trim().is_empty())?,
+            })
+        })
+        .collect();
         manga.status = status(document)?;
         let summary = document
             .select(&selector(".panel-text")?)
@@ -356,6 +387,10 @@ impl NetTruyenZZ {
                 .map(jsoup_text)
                 .ok_or_else(|| SourceError::Other("missing .chapter-title".to_owned()))?;
             chapters.push(SChapter {
+                number: row
+                    .attr("data-chapter-index")
+                    .and_then(|v| v.parse().ok())
+                    .map(ext_common::metadata::chapter_number_string),
                 url: url_path(&abs_url(base, row, "href")),
                 name,
                 date_upload: parse_relative_date(
@@ -646,8 +681,7 @@ fn background_image(element: ElementRef<'_>, base_url: &str) -> String {
     )
 }
 
-fn status(document: &Html) -> Result<i32, SourceError> {
-    let label = "Tình trạng";
+fn stat_value(document: &Html, label: &str) -> Result<Option<String>, SourceError> {
     let rows = selector(".stats-card .stat-row")?;
     let keys = selector(".stat-k")?;
     let values = selector(".stat-v")?;
@@ -657,11 +691,21 @@ fn status(document: &Html) -> Result<i32, SourceError> {
         .and_then(|row| row.select(&values).next())
         .map(jsoup_text)
         .filter(|value| !value.is_empty());
-    Ok(match value.as_deref().map(str::to_lowercase).as_deref() {
-        Some("đang tiến hành") => 1,
-        Some("đã hoàn thành") => 2,
-        _ => 0,
-    })
+    Ok(value)
+}
+fn status(document: &Html) -> Result<i32, SourceError> {
+    Ok(
+        match stat_value(document, "Tình trạng")?
+            .as_deref()
+            .map(str::to_lowercase)
+            .as_deref()
+        {
+            Some("tạm ngưng") => 6,
+            Some("đang tiến hành") => 1,
+            Some("đã hoàn thành") => 2,
+            _ => 0,
+        },
+    )
 }
 
 fn parse_relative_date(text: Option<&str>, now_ms: i64) -> i64 {

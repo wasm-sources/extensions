@@ -1,7 +1,8 @@
 use std::collections::HashSet;
 
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ExtraInfo, SChapter, SManga, STATUS_DROPPED};
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use serde::Deserialize;
 use serde_json::Value;
 use url::Url;
@@ -100,19 +101,18 @@ impl MangaDto {
         }
         let genre = (!genres.is_empty()).then(|| genres.join(", "));
 
-        let rating = self
+        let rating_value = self
             .rating_average
             .as_deref()
             .and_then(|s| s.parse::<f64>().ok())
             .filter(|_| self.rating_count.unwrap_or(0) > 0);
-        let year = self
+        let year_raw = self
             .anio_lanzamiento
             .as_ref()
             .or(self.release_year.as_ref())
-            .and_then(primitive_string)
-            .map(|y| format!("Año: {y}"));
+            .and_then(primitive_string);
         let synopsis = self.descripcion.as_deref().filter(|d| *d != "None");
-        let mut alts = Vec::new();
+        let mut alt_titles = Vec::new();
         for value in [
             &self.nombre_alt_1,
             &self.nombre_alt_2,
@@ -121,23 +121,35 @@ impl MangaDto {
         .into_iter()
         .flatten()
         {
-            alts.push(value.clone());
+            if !value.trim().is_empty() {
+                alt_titles.push(value.clone());
+            }
         }
         if let Some(extra) = &self.alt_titles {
-            alts.extend(extra.iter().cloned());
+            alt_titles.extend(extra.iter().filter(|s| !s.trim().is_empty()).cloned());
         }
 
+        let year_info = year_raw.as_deref().map(|y| format!("Año: {y}"));
         let mut builder = MarkdownBuilder::new();
         builder
-            .rating(rating, 5, self.rating_count)
-            .info(year.as_deref())
+            .rating(rating_value, 5, self.rating_count)
+            .info(year_info.as_deref())
             .description(synopsis)
-            .alt_titles(&alts, "Nombres alternativos");
+            .alt_titles(&alt_titles, "Nombres alternativos");
+
+        let extra_info = year_raw
+            .filter(|y| !y.trim().is_empty())
+            .map(|value| ExtraInfo {
+                label: "Año".to_owned(),
+                value,
+            })
+            .into_iter()
+            .collect();
 
         let status = match self.estado.as_deref().map(str::to_lowercase).as_deref() {
             Some("curso" | "ongoing") => 1,
             Some("terminado") => 2,
-            Some("abandonado") => 5,
+            Some("abandonado") => STATUS_DROPPED,
             Some("pausado") => 6,
             _ => 0,
         };
@@ -151,6 +163,14 @@ impl MangaDto {
             genre,
             status,
             thumbnail_url,
+            alt_titles,
+            original_language: self
+                .tipo
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            rating: rating_value.and_then(|v| rating_from_scale(v, 5.0, self.rating_count)),
+            extra_info,
             ..SManga::default()
         }
     }
@@ -256,6 +276,7 @@ impl ChapterDto {
             chapter_number,
             scanlator,
             date_upload,
+            number: Some(chapter_number_string(self.numero)),
             ..SChapter::default()
         }
     }

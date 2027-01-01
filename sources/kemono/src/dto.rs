@@ -2,6 +2,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 use chrono::{DateTime, FixedOffset, Local, NaiveDateTime, TimeZone, Utc};
+use ext_common::api::ExtraInfo;
 use ext_common::api::{SChapter, SManga, UpdateStrategy};
 use regex::Regex;
 use serde::Deserialize;
@@ -94,12 +95,24 @@ impl KemonoCreatorDto {
         }
 
         let mut md = MarkdownDescription::default();
-        md.field("Service", Some(&service_name(&self.service)));
+        let svc = service_name(&self.service);
+        md.field("Service", Some(&svc));
         let handle = self
             .public_id
             .as_deref()
             .filter(|id| !id.eq_ignore_ascii_case(&self.name));
         md.field("Handle", handle);
+        let mut extra_info = vec![ExtraInfo {
+            label: "Service".to_owned(),
+            value: svc,
+        }];
+        if let Some(h) = handle.map(str::trim).filter(|h| !h.is_empty()) {
+            extra_info.push(ExtraInfo {
+                label: "Handle".to_owned(),
+                value: h.to_owned(),
+            });
+        }
+        manga.extra_info = extra_info;
 
         let link_pairs: Vec<(String, String)> = links
             .iter()

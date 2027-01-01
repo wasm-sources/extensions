@@ -4,6 +4,7 @@ use std::sync::LazyLock;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use ext_common::api::{Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::ElementRef;
 use serde::{Deserialize, Serialize};
@@ -421,7 +422,7 @@ fn names(doc: &Document, css: &str) -> Option<String> {
     (!names.is_empty()).then_some(names)
 }
 
-const STATUSES: [(i32, &[&str]); 4] = [
+const STATUSES: [(i32, &[&str]); 5] = [
     (
         2,
         &[
@@ -507,11 +508,10 @@ const STATUSES: [(i32, &[&str]); 4] = [
             "iptal edildi",
             "đã hủy",
             "ملغي",
-            "abandonné",
-            "заброшено",
             "annulé",
         ],
     ),
+    (7, &["abandonné", "заброшено"]),
 ];
 
 pub(crate) fn status(value: &str, site: &Site) -> i32 {
@@ -586,6 +586,10 @@ pub(crate) fn details(
         .all(&site.manga_details_selector_status)
         .last()
         .map_or(0, |el| status(&text(*el), site));
+    let series_type = doc
+        .first(&site.series_type_selector)
+        .map(text)
+        .filter(|value| !value.is_empty());
     let mut seen = HashSet::new();
     let genre = genres
         .iter()
@@ -595,11 +599,7 @@ pub(crate) fn details(
                 .into_iter()
                 .map(text),
         )
-        .chain(
-            doc.first(&site.series_type_selector)
-                .map(text)
-                .filter(|value| !value.is_empty()),
-        )
+        .chain(series_type.clone())
         .filter(|name| seen.insert(name.to_lowercase()))
         .collect::<Vec<_>>()
         .join(", ");
@@ -623,11 +623,16 @@ pub(crate) fn details(
                 &site.lang,
             )
         },
+        alt_titles: alternative.into_iter().collect(),
         thumbnail_url: doc
             .first(&site.manga_details_selector_thumbnail)
             .and_then(|el| thumbnail(doc, el, site, false)),
         status: state,
         genre: nonblank(&genre).then_some(genre),
+        original_language: series_type
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned),
         memo: memo(path, &genres, legacy.map(|_| id)),
         initialized: true,
         update_strategy: if site.has(Quirk::OnlyFetchOnce)

@@ -4,7 +4,7 @@ const JAKARTA_OFFSET_SECS: i32 = 7 * 3600;
 
 #[must_use]
 pub(crate) fn parse_chapter_date(date: &str, now_ms: i64) -> i64 {
-    if date.contains("yang lalu") {
+    if date.contains("lalu") {
         parse_relative_date(date, now_ms)
     } else {
         parse_absolute_date(date)

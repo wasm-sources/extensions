@@ -2,6 +2,7 @@ use std::sync::LazyLock;
 
 use chrono::DateTime;
 use ext_common::api::{Page, SChapter, SManga};
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use regex::Regex;
 use serde::Deserialize;
 use serde_json::{Map, json};
@@ -41,6 +42,11 @@ pub(crate) struct MangaDto {
 impl MangaDto {
     pub(crate) fn into_smanga(self, manga_path: &str) -> SManga {
         let mut genre_parts = self.genres.unwrap_or_default();
+        let original_language = self
+            .r#type
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned);
         if let Some(kind) = self.r#type {
             genre_parts.push(kind);
         }
@@ -67,6 +73,7 @@ impl MangaDto {
             status,
             initialized: true,
             memo,
+            original_language,
             ..SManga::default()
         }
     }
@@ -76,7 +83,7 @@ impl MangaDto {
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterDto {
     pub id: i64,
-    pub number: f32,
+    pub number: f64,
     #[serde(default)]
     pub title: Option<String>,
     pub created_at: String,
@@ -94,13 +101,24 @@ impl ChapterDto {
         };
         let mut memo = Map::new();
         memo.insert("chapterId".to_owned(), json!(self.id));
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32"
+        )]
+        let chapter_number = if self.number.is_finite() {
+            self.number as f32
+        } else {
+            -1.0
+        };
         SChapter {
             url: format!("{manga_url}/{suffix}"),
             name,
-            chapter_number: self.number,
+            chapter_number,
             scanlator: None,
             date_upload,
             memo,
+            number: Some(chapter_number_string(self.number)),
             ..Default::default()
         }
     }
@@ -110,13 +128,13 @@ impl ChapterDto {
         let Some(title) = self.title.as_deref() else {
             return label;
         };
-        let target_bits = normalized_f32_bits(self.number);
+        let target_bits = normalized_f64_bits(self.number);
         let contains_number = NUMBER_RE.as_ref().is_some_and(|re| {
             re.find_iter(title).any(|matched| {
                 matched
                     .as_str()
-                    .parse::<f32>()
-                    .is_ok_and(|parsed| normalized_f32_bits(parsed) == target_bits)
+                    .parse::<f64>()
+                    .is_ok_and(|parsed| normalized_f64_bits(parsed) == target_bits)
             })
         });
         if contains_number {
@@ -152,15 +170,15 @@ impl PageDto {
     }
 }
 
-pub(crate) fn normalized_f32_bits(value: f32) -> u32 {
+pub(crate) fn normalized_f64_bits(value: f64) -> u64 {
     if value == 0.0 {
-        0.0_f32.to_bits()
+        0.0_f64.to_bits()
     } else {
         value.to_bits()
     }
 }
 
-pub(crate) fn format_kotlin_float(value: f32) -> String {
+pub(crate) fn format_kotlin_float(value: f64) -> String {
     if value.is_finite() && value.fract() == 0.0 {
         format!("{value:.1}")
     } else {
@@ -168,7 +186,7 @@ pub(crate) fn format_kotlin_float(value: f32) -> String {
     }
 }
 
-pub(crate) fn format_chapter_label(value: f32) -> String {
+pub(crate) fn format_chapter_label(value: f64) -> String {
     let formatted = format_kotlin_float(value);
     formatted
         .strip_suffix(".0")

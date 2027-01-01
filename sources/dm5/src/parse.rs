@@ -2,6 +2,7 @@ use std::sync::LazyLock;
 
 use chrono::{FixedOffset, NaiveDate, TimeZone};
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::rating_from_scale;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
@@ -141,6 +142,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
     description.rating(rating);
     description.description(content.as_deref());
     manga.description = description.build();
+    manga.rating = rating.and_then(|value| rating_from_scale(value, 10.0, None));
 
     manga.status = match details
         .select(&sel_status)

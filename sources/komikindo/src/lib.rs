@@ -384,11 +384,11 @@ mod tests {
         );
         assert_eq!(
             bacakomik.list_url(1)?.as_str(),
-            "https://bacakomik.my/daftar-komik/"
+            "https://bacakomik.cx/daftar-komik/"
         );
         assert_eq!(
             bacakomik.list_url(3)?.as_str(),
-            "https://bacakomik.my/daftar-komik/page/3/"
+            "https://bacakomik.cx/daftar-komik/page/3/"
         );
         Ok(())
     }

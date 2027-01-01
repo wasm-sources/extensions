@@ -3,6 +3,7 @@ use chrono::{DateTime, Datelike, Days, NaiveDate};
 use ext_common::api::{
     STATUS_CANCELLED, STATUS_COMPLETED, STATUS_ON_HIATUS, STATUS_ONGOING, STATUS_UNKNOWN,
 };
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
@@ -65,21 +66,29 @@ fn names(rows: Vec<Named>) -> Option<String> {
 }
 
 impl Series {
-    fn apply(self, manga: &mut SManga, alt: &str, tags: bool) {
+    fn apply(self, manga: &mut SManga, _alt: &str, tags: bool) {
+        let main_title = self.title.trim().to_owned();
         manga.title = Some(self.title);
         manga.thumbnail_url = self.cover_canonical;
         manga.author = names(self.authors);
         manga.artist = names(self.artists);
-        let mut desc = self.synopsis.unwrap_or_default();
-        if !self.alt_titles.is_empty() {
-            if !desc.is_empty() {
-                desc.push_str("\n\n");
+        manga.description = self.synopsis.filter(|d| !d.is_empty());
+        let mut alt_titles = Vec::new();
+        for alt_title in self.alt_titles {
+            let trimmed = alt_title.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(&main_title)
+                && !alt_titles.iter().any(|existing| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
             }
-            desc.push_str(alt);
-            desc.push_str(": ");
-            desc.push_str(&self.alt_titles.join(", "));
         }
-        manga.description = (!desc.is_empty()).then_some(desc);
+        manga.alt_titles = alt_titles;
+        manga.original_language = self
+            .r#type
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned);
         let kind = self.r#type.map(|text| {
             let mut chars = text.chars();
             chars

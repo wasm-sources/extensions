@@ -31,6 +31,11 @@ impl ReaderSigner {
     #[must_use]
     pub fn new(prefix: &str, t: &str, s: &str) -> Self {
         let secret = hex_lower(&sha256_bytes(format!("{t}:{s}").as_bytes()));
+        Self::from_secret(prefix, secret)
+    }
+
+    #[must_use]
+    pub fn from_secret(prefix: &str, secret: String) -> Self {
         let key = sha256_bytes(format!("{secret}:p").as_bytes());
         Self {
             proof_name: format!("{prefix}-sig-{}", &secret[7..15]),

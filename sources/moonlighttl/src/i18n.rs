@@ -12,7 +12,6 @@ pub(crate) struct Strings {
     pub status_dropped: &'static str,
     pub status_completed: &'static str,
     pub search_length_error: &'static str,
-    pub alternative_names: &'static str,
     pub chapter: &'static str,
 }
 
@@ -29,7 +28,6 @@ const EN: Strings = Strings {
     status_dropped: "Dropped",
     status_completed: "Completed",
     search_length_error: "The search query must contain at least 2 characters",
-    alternative_names: "Alternative names",
     chapter: "Chapter",
 };
 
@@ -46,7 +44,6 @@ const ES: Strings = Strings {
     status_dropped: "Abandonado",
     status_completed: "Finalizado",
     search_length_error: "La b\u{FFFD}squeda debe tener al menos 2 caracteres",
-    alternative_names: "Nombres alternativos",
     chapter: "Capítulo",
 };
 

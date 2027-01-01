@@ -139,6 +139,14 @@ impl ProductDetailsDto {
             thumbnail_url: self.images.cover(),
             update_strategy,
             initialized: true,
+            alt_titles: self
+                .original_title
+                .as_deref()
+                .map(str::trim)
+                .filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case(self.titre.trim()))
+                .map(str::to_owned)
+                .into_iter()
+                .collect(),
             ..SManga::default()
         }
     }

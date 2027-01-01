@@ -2,6 +2,7 @@ use std::collections::{BTreeMap, HashSet};
 use std::sync::LazyLock;
 
 use ext_common::api::{ChapterThumbnail, MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde::Deserialize;
@@ -281,6 +282,17 @@ pub(crate) fn parse_details(
     let desc_sel = parse_selector("#expand_content p")?;
     let alt_titles = collect_alt_titles(doc, is_livewire)?;
     let description = build_description(doc.select(&desc_sel).next(), base, false, &alt_titles);
+    let main_title = title.trim().to_owned();
+    let mut cleaned_alts = Vec::new();
+    for alt in alt_titles {
+        let trimmed = alt.trim();
+        if !trimmed.is_empty()
+            && !trimmed.eq_ignore_ascii_case(&main_title)
+            && !cleaned_alts.iter().any(|existing| existing == trimmed)
+        {
+            cleaned_alts.push(trimmed.to_owned());
+        }
+    }
 
     Ok(SManga {
         url: strip_domain(base.as_str()),
@@ -291,6 +303,11 @@ pub(crate) fn parse_details(
         artist,
         genre: Some(genre),
         description,
+        alt_titles: cleaned_alts,
+        original_language: type_text
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned),
         ..SManga::default()
     })
 }

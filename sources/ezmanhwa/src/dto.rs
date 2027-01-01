@@ -1,7 +1,8 @@
 use std::sync::LazyLock;
 
 use chrono::NaiveDateTime;
-use ext_common::api::{ChapterThumbnail, SChapter, SManga};
+use ext_common::api::{ChapterThumbnail, ContentAccess, SChapter, SManga};
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use regex::Regex;
 use serde::Deserialize;
 
@@ -100,6 +101,10 @@ impl SeriesDto {
             desc.push_str(alt);
         }
         let description = trimmed_non_empty(Some(&desc));
+        let alt_titles = trimmed_non_empty(self.alternative_titles.as_deref())
+            .filter(|alt| !alt.eq_ignore_ascii_case(self.title.trim()))
+            .into_iter()
+            .collect();
         let genre = self.genres.as_ref().map(|items| {
             items
                 .iter()
@@ -123,6 +128,12 @@ impl SeriesDto {
             description,
             genre,
             status,
+            alt_titles,
+            original_language: self
+                .series_type
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
             ..SManga::default()
         }
     }
@@ -154,11 +165,8 @@ pub(crate) fn format_chapter_name(
     title: Option<&str>,
     requires_purchase: Option<bool>,
 ) -> String {
-    let prefix = if requires_purchase == Some(true) {
-        "\u{1F512} "
-    } else {
-        ""
-    };
+    let _ = requires_purchase;
+    let prefix = "";
     let num_str = number.map_or_else(String::new, format_chapter_number);
     let parsed_title = title.map(str::trim).filter(|text| !text.is_empty());
     let chapter_name = if num_str.is_empty() {
@@ -208,6 +216,12 @@ impl ChapterDto {
                 .cover
                 .as_deref()
                 .and_then(|url| ChapterThumbnail::clamped(url, 1.0)),
+            number: Some(chapter_number_string(self.number.unwrap_or(f64::NAN))),
+            content_access: if self.requires_purchase == Some(true) {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
             ..SChapter::default()
         }
     }
@@ -238,13 +252,10 @@ mod tests {
             format_chapter_name(Some(5.0), Some(": Prologue"), None),
             "Chapter 5 : Prologue"
         );
-        assert_eq!(
-            format_chapter_name(None, None, Some(true)),
-            "\u{1F512} Chapter"
-        );
+        assert_eq!(format_chapter_name(None, None, Some(true)), "Chapter");
         assert_eq!(
             format_chapter_name(None, Some("Special"), Some(true)),
-            "\u{1F512} Special"
+            "Special"
         );
     }
 

@@ -1,5 +1,6 @@
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ContentRating, ExternalLink, ExtraInfo, SChapter, SManga};
+use ext_common::metadata::{comic_type_language, parse_trackers, rating_from_scale};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -153,6 +154,66 @@ impl ChapterItem {
 impl InitialManga {
     #[must_use]
     pub fn to_manga(&self, include_tags: bool, manga_url: &str) -> SManga {
+        let votes = self
+            .ratings_count
+            .filter(|count| *count > 0)
+            .and_then(|count| i32::try_from(count).ok());
+        let rating = self
+            .rating
+            .filter(|_| self.ratings_count.unwrap_or(0) > 0)
+            .and_then(|value| rating_from_scale(value, 5.0, votes));
+        let original_language = self
+            .kind
+            .as_ref()
+            .and_then(|kind| comic_type_language(&kind.name))
+            .map(str::to_owned);
+        let content_rating = match self.content_rating.as_deref() {
+            Some("safe") => Some(ContentRating::Everyone),
+            Some("suggestive") => Some(ContentRating::Teen),
+            Some("erotica") => Some(ContentRating::Mature),
+            Some("pornographic") => Some(ContentRating::Adults),
+            _ => None,
+        };
+        let mut extra_info = Vec::new();
+        if let Some(released) = self
+            .release_date
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+        {
+            extra_info.push(ExtraInfo {
+                label: "Released".to_owned(),
+                value: released.to_owned(),
+            });
+        }
+        if let Some(cr) = self.content_rating.as_deref().map(capitalized) {
+            let trimmed = cr.trim();
+            if !trimmed.is_empty() {
+                extra_info.push(ExtraInfo {
+                    label: "Content Rating".to_owned(),
+                    value: trimmed.to_owned(),
+                });
+            }
+        }
+        let external_links = self
+            .trackers
+            .iter()
+            .flatten()
+            .filter_map(|tracker| {
+                let url = tracker.url.trim();
+                (!url.is_empty()).then(|| ExternalLink {
+                    label: tracker_name(&tracker.slug).trim().to_owned(),
+                    url: url.to_owned(),
+                    language: None,
+                })
+            })
+            .collect();
+        let trackers = parse_trackers(
+            self.trackers
+                .iter()
+                .flatten()
+                .map(|tracker| tracker.url.as_str()),
+        );
         SManga {
             url: manga_url.to_owned(),
             title: Some(self.name.clone()),
@@ -160,11 +221,33 @@ impl InitialManga {
             author: joined(self.authors.as_deref()),
             artist: joined(self.artists.as_deref()),
             genre: self.genre_names(include_tags),
+            original_language,
             status: status_code(self.status.as_deref()),
             description: self.description(),
+            extra_info,
+            content_rating,
+            rating,
+            alt_titles: self.clean_alt_titles(),
+            external_links,
+            trackers,
             memo: memo(&self.id),
             ..SManga::default()
         }
+    }
+
+    fn clean_alt_titles(&self) -> Vec<String> {
+        let title_trimmed = self.name.trim();
+        let mut out = Vec::new();
+        for name in self.alt_titles() {
+            let trimmed = name.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !out.iter().any(|existing: &String| existing == trimmed)
+            {
+                out.push(trimmed.to_owned());
+            }
+        }
+        out
     }
 
     pub fn genre_names(&self, include_tags: bool) -> Option<String> {

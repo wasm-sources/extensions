@@ -1,5 +1,6 @@
 use chrono::{Days, Local, Months, TimeDelta, TimeZone};
 use ext_common::api::{Page, SChapter, SManga, SourceError};
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
@@ -129,10 +130,12 @@ fn parse_details(scope: ElementRef<'_>, doc: &Html, base: &Url) -> Result<SManga
         .map(own_text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
     let mut genres: Vec<String> = scope.select(&genre_sel).map(jsoup_text).collect();
+    let alt_titles = alt_titles(scope, &title)?;
     let mut manga = SManga {
         title: Some(title),
         thumbnail_url: scope.select(&img_sel).next().map(|img| img_attr(img, base)),
         description: description(scope)?,
+        alt_titles,
         ..SManga::default()
     };
     if let Some(block) = info_block(doc) {
@@ -140,6 +143,7 @@ fn parse_details(scope: ElementRef<'_>, doc: &Html, base: &Url) -> Result<SManga
         manga.artist = remove_placeholder(info_value(block, &["Artist", "المؤلف", "Artiste"])?);
         manga.author = remove_placeholder(info_value(block, &["Author", "الرسام", "Auteur"])?);
         if let Some(kind) = info_value(block, &["Type", "النوع"])? {
+            manga.original_language = comic_type_language(&kind).map(str::to_owned);
             genres.insert(0, kind);
         }
     }
@@ -147,19 +151,24 @@ fn parse_details(scope: ElementRef<'_>, doc: &Html, base: &Url) -> Result<SManga
     Ok(manga)
 }
 
-fn description(scope: ElementRef<'_>) -> Result<Option<String>, SourceError> {
+fn alt_titles(scope: ElementRef<'_>, main_title: &str) -> Result<Vec<String>, SourceError> {
     let alt_sel =
         parse_selector("div.flex > h1 + div > span.text-sm, div.flex > h2 + div > span.text-sm")?;
+    let mut out = Vec::new();
+    if let Some(alt) = scope.select(&alt_sel).next() {
+        let alt_text = jsoup_text(alt);
+        let trimmed = alt_text.trim();
+        if !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case(main_title.trim()) {
+            out.push(trimmed.to_owned());
+        }
+    }
+    Ok(out)
+}
+
+fn description(scope: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     let mut text = String::new();
     if let Some(block) = description_block(scope) {
         text.push_str(&text_without_removed(block)?);
-    }
-    if let Some(alt) = scope.select(&alt_sel).next() {
-        let alt_text = jsoup_text(alt);
-        if !alt_text.is_empty() {
-            text.push_str("\n\nAlternative Title: ");
-            text.push_str(&alt_text);
-        }
     }
     let trimmed = text.trim();
     Ok((!trimmed.is_empty()).then(|| trimmed.to_owned()))
@@ -278,7 +287,9 @@ fn parse_status(text: Option<&str>) -> i32 {
     let has = |words: &[&str]| words.iter().any(|word| lower.contains(word));
     if has(&["ongoing", "مستمر", "en cours"]) {
         1
-    } else if has(&["dropped", "cancelled", "متوقف"]) {
+    } else if has(&["dropped"]) {
+        7
+    } else if has(&["cancelled", "متوقف"]) {
         5
     } else if has(&["completed", "مكتمل", "terminé"]) {
         2

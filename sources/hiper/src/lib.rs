@@ -22,7 +22,7 @@ use url::Url;
 
 use crate::dto::{
     ChapterDto, GenreDto, MangaDto, PageDto, WrapperContent, format_chapter_label,
-    normalized_f32_bits,
+    normalized_f64_bits,
 };
 use crate::i18n::{Strings, strings};
 use crate::sites::{Quirk, Site};
@@ -111,7 +111,7 @@ struct SeriesIdInput {
 #[serde(rename_all = "camelCase")]
 struct ChapterPagesInput<'a> {
     series_slug: &'a str,
-    chapter_number: f32,
+    chapter_number: f64,
     #[serde(skip_serializing_if = "Option::is_none")]
     chapter_id: Option<Value>,
 }
@@ -359,11 +359,11 @@ impl Hiper {
             prefs.remove_title_version,
         );
         if cleaned != original_title.trim() {
-            let desc = match manga.description.take() {
-                Some(existing) => format!("{original_title}\n\n{existing}"),
-                None => original_title,
-            };
-            manga.description = Some(desc);
+            if !original_title.trim().is_empty()
+                && !manga.alt_titles.iter().any(|t| t == original_title.trim())
+            {
+                manga.alt_titles.insert(0, original_title.trim().to_owned());
+            }
             manga.title = Some(cleaned);
         }
         manga
@@ -414,7 +414,7 @@ impl Hiper {
         let mapped = chapters
             .into_iter()
             .map(|dto| {
-                let is_duplicate = !seen.insert(normalized_f32_bits(dto.number));
+                let is_duplicate = !seen.insert(normalized_f64_bits(dto.number));
                 dto.into_schapter(&manga.url, is_duplicate)
             })
             .collect();
@@ -631,14 +631,22 @@ fn sanitize_custom_url(input: &str, default_url: &str) -> Option<String> {
     Some(format!("{}://{host}{port_str}", parsed.scheme()))
 }
 
-fn chapter_number(chapter: &SChapter) -> f32 {
+fn chapter_number(chapter: &SChapter) -> f64 {
+    if let Some(num) = chapter
+        .number
+        .as_deref()
+        .and_then(|value| value.parse::<f64>().ok())
+        .filter(|value| value.is_finite() && *value > 0.0)
+    {
+        return num;
+    }
     if chapter.chapter_number > 0.0 {
-        chapter.chapter_number
+        f64::from(chapter.chapter_number)
     } else {
         let trimmed = chapter.url.trim_matches('/');
         let last = trimmed.rsplit('/').next().unwrap_or(trimmed);
         let after_dash = last.split_once('-').map_or(last, |(_, rest)| rest);
-        after_dash.parse::<f32>().unwrap_or(1.0)
+        after_dash.parse::<f64>().unwrap_or(1.0)
     }
 }
 
@@ -890,8 +898,8 @@ mod tests {
             ..SChapter::default()
         };
         assert_eq!(
-            normalized_f32_bits(chapter_number(&with_num)),
-            normalized_f32_bits(188.0)
+            normalized_f64_bits(chapter_number(&with_num)),
+            normalized_f64_bits(188.0)
         );
         let legacy = SChapter {
             url: "/manga/slug/chapter-42.5/".to_owned(),
@@ -899,8 +907,8 @@ mod tests {
             ..SChapter::default()
         };
         assert_eq!(
-            normalized_f32_bits(chapter_number(&legacy)),
-            normalized_f32_bits(42.5)
+            normalized_f64_bits(chapter_number(&legacy)),
+            normalized_f64_bits(42.5)
         );
     }
 
@@ -929,10 +937,8 @@ mod tests {
         };
         let cleaned = source.apply_details_title_cleaning(manga);
         assert_eq!(cleaned.title.as_deref(), Some("Test Title"));
-        assert_eq!(
-            cleaned.description.as_deref(),
-            Some("Test Title (Official)\n\nDesc")
-        );
+        assert_eq!(cleaned.description.as_deref(), Some("Desc"));
+        assert_eq!(cleaned.alt_titles, vec!["Test Title (Official)".to_owned()]);
         Ok(())
     }
 }

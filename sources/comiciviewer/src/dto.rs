@@ -1,4 +1,10 @@
-use ext_common::api::{SChapter, SManga, SourceError};
+use std::sync::LazyLock;
+
+use ext_common::api::{
+    ChapterStats, ChapterThumbnail, ContentAccess, ContentRating, MangaStats, SChapter, SManga,
+    SourceError,
+};
+use regex::Regex;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -103,18 +109,34 @@ pub(crate) struct SeriesSummary {
     author: Option<Vec<Author>>,
     images: Option<Vec<SeriesImage>>,
     tag: Option<Vec<Tag>>,
+    status: Option<String>,
     is_completed: Option<bool>,
+    is_sexual_expression: Option<bool>,
+    is_extreme_expression: Option<bool>,
+    num_favorite: Option<i64>,
+    num_likes_total: Option<i64>,
 }
 
 impl SeriesSummary {
     pub(crate) fn into_smanga(self) -> Result<SManga, SourceError> {
-        let author = self.author.map(|authors| {
+        let authors = self.author.unwrap_or_default();
+        let author = (!authors.is_empty()).then(|| {
             authors
                 .iter()
-                .map(|author| author.name.as_str())
+                .map(|item| item.name.as_str())
                 .collect::<Vec<_>>()
                 .join(", ")
         });
+        let artists: Vec<&str> = authors
+            .iter()
+            .filter(|item| item.is_artist())
+            .map(|item| item.name.as_str())
+            .collect();
+        let artist = if artists.is_empty() {
+            author.clone()
+        } else {
+            Some(artists.join(", "))
+        };
         let description = match self.description {
             Some(raw) if !raw.trim().is_empty() => {
                 let nodes: Vec<DescriptionNode> = serde_json::from_str(&raw).map_err(|error| {
@@ -135,29 +157,47 @@ impl SeriesSummary {
             }
             _ => None,
         };
-        let genre = self.tag.map(|tags| {
-            tags.iter()
-                .map(|tag| tag.name.as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
+        let genres: Vec<String> = self
+            .tag
+            .unwrap_or_default()
+            .into_iter()
+            .map(|tag| tag.name)
+            .collect();
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
         let thumbnail_url = self
             .images
             .and_then(|images| images.into_iter().next().map(|img| img.url));
-        let status = if self.is_completed == Some(true) {
+        let status = if self.is_completed == Some(true)
+            || matches!(self.status.as_deref(), Some("完結" | "読み切り"))
+        {
             STATUS_COMPLETED
         } else {
             STATUS_ONGOING
         };
+        let content_rating = if self.is_sexual_expression == Some(true)
+            || self.is_extreme_expression == Some(true)
+        {
+            Some(ContentRating::Mature)
+        } else {
+            None
+        };
+        let manga_stats = MangaStats {
+            views: None,
+            likes: self.num_likes_total,
+            followers: self.num_favorite,
+        };
         Ok(SManga {
             url: self.id,
             title: Some(self.name),
-            artist: author.clone(),
+            artist,
             author,
             description,
             genre,
+            genres,
             status,
             thumbnail_url,
+            content_rating,
+            stats: manga_stats,
             ..SManga::default()
         })
     }
@@ -166,6 +206,27 @@ impl SeriesSummary {
 #[derive(Deserialize)]
 struct Author {
     name: String,
+    #[serde(default)]
+    role: Option<String>,
+}
+
+impl Author {
+    fn is_artist(&self) -> bool {
+        matches!(
+            self.role.as_deref(),
+            Some(
+                "漫画"
+                    | "まんが"
+                    | "作画"
+                    | "画"
+                    | "著"
+                    | "著者"
+                    | "Comic"
+                    | "Manga"
+                    | "Art & Story"
+            )
+        )
+    }
 }
 
 #[derive(Deserialize)]
@@ -209,12 +270,40 @@ impl DescriptionChild {
     }
 }
 
+static PART_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    #[expect(clippy::expect_used, reason = "compile-time constant regex")]
+    Regex::new(r"([0-9]+)話?-?([①-⑨])$").expect("valid part regex")
+});
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct Episode {
     pub id: String,
     title: String,
     date_published: Option<i64>,
+    #[serde(default)]
+    num_likes: Option<i64>,
+    #[serde(default)]
+    thumbnail_images: Option<Vec<EpisodeImage>>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct EpisodeImage {
+    size: String,
+    url: String,
+    width: Option<i32>,
+    height: Option<i32>,
+}
+
+impl EpisodeImage {
+    fn aspect_ratio(&self) -> Option<f64> {
+        let (width, height) = (self.width?, self.height?);
+        if height <= 0 {
+            return None;
+        }
+        Some(f64::from(width) / f64::from(height))
+    }
 }
 
 impl Episode {
@@ -233,13 +322,45 @@ impl Episode {
         if needs_login {
             memo.insert("login".to_owned(), Value::Bool(true));
         }
+        let content_access = if is_locked {
+            ContentAccess::Locked
+        } else {
+            ContentAccess::Open
+        };
+        let note = needs_login.then(|| "Login required".to_owned());
         SChapter {
             url: self.id.clone(),
             name: format!("{lock}{}", self.title),
             date_upload: self.date_published.map_or(0, |ts| ts.saturating_mul(1000)),
             memo,
+            thumbnail: self.thumbnail(),
+            number: self.part_number(),
+            content_access,
+            note,
+            stats: ChapterStats {
+                views: None,
+                likes: self.num_likes,
+            },
             ..SChapter::default()
         }
+    }
+
+    fn thumbnail(&self) -> Option<ChapterThumbnail> {
+        let images = self.thumbnail_images.as_deref()?;
+        let image = images.iter().find(|img| img.size == "medium")?;
+        let aspect_ratio = images
+            .iter()
+            .find_map(EpisodeImage::aspect_ratio)
+            .unwrap_or(1200.0 / 630.0);
+        ChapterThumbnail::clamped(image.url.clone(), aspect_ratio)
+    }
+
+    fn part_number(&self) -> Option<String> {
+        let caps = PART_REGEX.captures(&self.title)?;
+        let chapter = caps.get(1)?.as_str();
+        let part_char = caps.get(2)?.as_str().chars().next()?;
+        let offset = u32::from(part_char).checked_sub(u32::from('①'))? + 1;
+        Some(format!("{chapter}.{offset}"))
     }
 }
 
@@ -284,8 +405,11 @@ pub(crate) struct EpisodeDetailsApiResponse {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct EpisodeDetails {
+    #[serde(default)]
     pub content: Vec<EpisodeContent>,
     pub content_id: i32,
+    #[serde(default)]
+    pub access: Option<EpisodeAccess>,
 }
 
 impl EpisodeDetails {
@@ -398,6 +522,8 @@ mod tests {
             id: "ep-1".to_owned(),
             title: "Chapter 1".to_owned(),
             date_published: Some(1_700_000_000),
+            num_likes: None,
+            thumbnail_images: None,
         };
         let free = EpisodeAccess {
             episode_id: "ep-1".to_owned(),

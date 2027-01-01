@@ -27,6 +27,8 @@ pub struct Site {
     pub manga_sub_directory: String,
     #[serde(default = "default_latest_sort_by")]
     pub latest_sort_by: String,
+    #[serde(default = "default_rating_max")]
+    pub rating_max: i32,
 }
 
 impl Site {
@@ -55,6 +57,10 @@ fn default_manga_sub_directory() -> String {
 
 fn default_latest_sort_by() -> String {
     "desc".to_owned()
+}
+
+const fn default_rating_max() -> i32 {
+    5
 }
 
 pub fn descriptor(path: &Path) -> Result<Descriptor<Site>, String> {

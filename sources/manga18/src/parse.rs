@@ -89,6 +89,11 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .select(&thumb_sel)
         .next()
         .map(|img| abs_url(base, img, "src"));
+    let alt_titles = first_item_value(info, "other name")?
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty() && s != "Updating" && !s.eq_ignore_ascii_case(title.trim()))
+        .into_iter()
+        .collect();
     Ok(SManga {
         url: String::new(),
         title: Some(title),
@@ -101,6 +106,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
+        alt_titles,
         ..Default::default()
     })
 }

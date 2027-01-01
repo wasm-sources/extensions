@@ -11,6 +11,7 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::chapter_number_string;
 use ext_common::{Net, Request};
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
@@ -58,7 +59,7 @@ struct ApiDataResponse {
 struct ApiChapter {
     chapter_name: Option<String>,
     chapter_slug: Option<String>,
-    chapter_num: Option<f32>,
+    chapter_num: Option<f64>,
     updated_at: Option<String>,
 }
 
@@ -396,6 +397,10 @@ impl MangaBox {
                 "**Alternative Names:**\n- {}",
                 escape_markdown(alt)
             ));
+            let main = manga.title.as_deref().unwrap_or_default().trim();
+            if !alt.eq_ignore_ascii_case(main) {
+                manga.alt_titles = vec![alt.to_owned()];
+            }
         }
         manga.description = if sections.is_empty() {
             None
@@ -441,13 +446,23 @@ impl MangaBox {
             let (Some(ch_slug), Some(ch_name)) = (ch.chapter_slug, ch.chapter_name) else {
                 continue;
             };
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32"
+            )]
+            let chapter_number = ch
+                .chapter_num
+                .filter(|n| n.is_finite())
+                .map_or(-1.0, |n| n as f32);
             out.push(SChapter {
                 url: format!("{base_url}/manga/{slug}/{ch_slug}"),
                 name: ch_name,
                 date_upload: parse_chapter_date(ch.updated_at.as_deref()),
-                chapter_number: ch.chapter_num.unwrap_or(-1.0),
+                chapter_number,
                 scanlator: Some(scanlator.clone()),
                 memo: Map::new(),
+                number: ch.chapter_num.map(chapter_number_string),
                 ..Default::default()
             });
         }

@@ -1,4 +1,4 @@
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ExtraInfo, MangasPage, Page, SChapter, SManga, SourceError};
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
 use url::Url;
@@ -205,6 +205,13 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         container.select(&sel_content).next(),
         base,
     );
+    let mut extra_info = Vec::new();
+    if let Some(val) = updated.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        extra_info.push(ExtraInfo {
+            label: "更新时间".to_owned(),
+            value: val.to_owned(),
+        });
+    }
 
     Ok(SManga {
         title: Some(title),
@@ -212,6 +219,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         genre,
         status,
         description,
+        extra_info,
         thumbnail_url,
         ..SManga::default()
     })

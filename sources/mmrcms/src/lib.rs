@@ -24,7 +24,7 @@ use crate::sites::{Quirk, Site};
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
-const STATUS_CANCELLED: i32 = 5;
+const STATUS_DROPPED: i32 = 7;
 
 static TOKEN_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"['"]_token['"]\s*:\s*['"]([0-9A-Za-z]+)['"]"#).ok());
@@ -382,7 +382,7 @@ impl MMRCMS {
                 status = match st.as_deref() {
                     Some(s) if DETAIL_STATUS_COMPLETE.contains(&s) => STATUS_COMPLETED,
                     Some(s) if DETAIL_STATUS_ONGOING.contains(&s) => STATUS_ONGOING,
-                    Some(s) if DETAIL_STATUS_DROPPED.contains(&s) => STATUS_CANCELLED,
+                    Some(s) if DETAIL_STATUS_DROPPED.contains(&s) => STATUS_DROPPED,
                     _ => STATUS_UNKNOWN,
                 };
             }
@@ -418,7 +418,7 @@ impl MMRCMS {
                     status = match st.as_deref() {
                         Some(s) if DETAIL_STATUS_COMPLETE.contains(&s) => STATUS_COMPLETED,
                         Some(s) if DETAIL_STATUS_ONGOING.contains(&s) => STATUS_ONGOING,
-                        Some(s) if DETAIL_STATUS_DROPPED.contains(&s) => STATUS_CANCELLED,
+                        Some(s) if DETAIL_STATUS_DROPPED.contains(&s) => STATUS_DROPPED,
                         _ => STATUS_UNKNOWN,
                     };
                 }
@@ -473,7 +473,7 @@ impl MMRCMS {
                 } else if DETAIL_STATUS_ONGOING.contains(&st.as_str()) {
                     STATUS_ONGOING
                 } else if DETAIL_STATUS_DROPPED.contains(&st.as_str()) {
-                    STATUS_CANCELLED
+                    STATUS_DROPPED
                 } else {
                     STATUS_UNKNOWN
                 }

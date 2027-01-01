@@ -1,20 +1,14 @@
 use chrono::{Local, NaiveDate, TimeZone};
-use ext_common::api::{Page, SChapter, SManga, SourceError};
+use ext_common::api::{ExtraInfo, Page, SChapter, SManga, SourceError};
 use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
 
 use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 
-const INFO_FIELDS: [&str; 6] = [
-    "Аниме/манга",
-    "Цикл/Группа",
-    "Статус (Томов)",
-    "Переводчик",
-    "Переводчики",
-    "Язык",
-];
+const INFO_FIELDS: [&str; 4] = ["Аниме/манга", "Цикл/Группа", "Переводчик", "Переводчики"];
 const ALT_TITLES_LABEL: &str = "Другие названия";
 const CHAPTER_PATTERN: &str = r"(?i)(глава\s|часть\s)([0-9]+\.?[0-9]*)";
 const PAGES_MARKER: &str = "fullimg\":[";
@@ -64,26 +58,55 @@ pub(crate) fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .ok_or_else(|| SourceError::Other("missing page title".to_owned()))?;
     let title = page_title.split(" »").next().unwrap_or_default().to_owned();
     let tag_sel = parse_selector(".sidetags ul a:last-child")?;
-    let mut genres: Vec<String> = clean_text(info.get("Тип").copied()).into_iter().collect();
+    let kind = clean_text(info.get("Тип").copied());
+    let original_language = kind
+        .as_deref()
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    let mut genres: Vec<String> = kind.into_iter().collect();
     genres.extend(doc.select(&tag_sel).map(jsoup_text));
     let thumb_sel = parse_selector("img#cover")?;
     let mut markdown = MarkdownDescription::default();
     if let Some(html) = description_html(doc)? {
         markdown.description_html(&html, base.as_str(), false);
     }
-    let alt_titles: Vec<String> = clean_text(info.get(ALT_TITLES_LABEL).copied())
+    let raw_alt_titles: Vec<String> = clean_text(info.get(ALT_TITLES_LABEL).copied())
         .into_iter()
         .collect();
-    markdown.alt_titles(&alt_titles, ALT_TITLES_LABEL);
-    for label in INFO_FIELDS {
+    markdown.alt_titles(&raw_alt_titles, ALT_TITLES_LABEL);
+    for label in [
+        "Аниме/манга",
+        "Цикл/Группа",
+        "Статус (Томов)",
+        "Переводчик",
+        "Переводчики",
+        "Язык",
+    ] {
         markdown.field(label, clean_text(info.get(label).copied()).as_deref());
     }
+    let title_trimmed = title.trim();
+    let alt_titles: Vec<String> = raw_alt_titles
+        .into_iter()
+        .filter(|value| !value.is_empty() && !value.eq_ignore_ascii_case(title_trimmed))
+        .collect();
+    let extra_info: Vec<ExtraInfo> = INFO_FIELDS
+        .iter()
+        .filter_map(|label| {
+            clean_text(info.get(*label).copied()).map(|value| ExtraInfo {
+                label: (*label).to_owned(),
+                value,
+            })
+        })
+        .collect();
     let genre = genres.join(", ");
     Ok(SManga {
         title: Some(title),
         author: clean_text(info.get("Автор").copied()),
         genre: (!genre.is_empty()).then_some(genre),
+        original_language,
         description: markdown.build(),
+        alt_titles,
+        extra_info,
         status: parse_status(
             info.get("Загружено")
                 .map(|cell| jsoup_text(*cell))
@@ -170,24 +193,32 @@ fn chapter_from(row: ElementRef<'_>, base: &Url) -> Result<SChapter, SourceError
         .ok_or_else(|| SourceError::Other("missing chapter link".to_owned()))?;
     let name = jsoup_text(anchor);
     let date = row.select(&date_sel).next().map(jsoup_text);
+    let parsed = chapter_number(&name);
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "SChapter.chapter_number is f32 for pre-1.7 compatibility"
+    )]
+    let chapter_number = parsed.map_or(-1.0, |value| value as f32);
+    let number = Some(chapter_number_string(parsed.unwrap_or(f64::NAN)));
     Ok(SChapter {
         url: strip_domain(&abs_url(base, anchor, "href")),
-        chapter_number: chapter_number(&name),
+        chapter_number,
+        number,
         date_upload: parse_date(date.as_deref()),
         name,
         ..SChapter::default()
     })
 }
 
-fn chapter_number(name: &str) -> f32 {
+fn chapter_number(name: &str) -> Option<f64> {
     let Ok(regex) = Regex::new(CHAPTER_PATTERN) else {
-        return -1.0;
+        return None;
     };
     regex
         .captures(name)
         .and_then(|captures| captures.get(2))
-        .and_then(|number| number.as_str().parse::<f32>().ok())
-        .unwrap_or(-1.0)
+        .and_then(|number| number.as_str().parse::<f64>().ok())
 }
 
 fn parse_date(text: Option<&str>) -> i64 {

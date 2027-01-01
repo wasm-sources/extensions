@@ -382,12 +382,13 @@ impl Site {
 mod tests {
     use super::*;
 
-    const EXPLICIT_IDS: [&str; 5] = [
+    const EXPLICIT_IDS: [&str; 6] = [
         "brainrotcomics",
         "flowermanga",
         "ghosthentai",
         "yuriverso",
         "noindexscan",
+        "mangafree",
     ];
 
     #[test]

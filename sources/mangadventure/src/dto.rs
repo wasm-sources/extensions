@@ -1,6 +1,7 @@
 use std::fmt::Write;
 
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::chapter_number_string;
 use serde::Deserialize;
 
 const STATUS_UNKNOWN: i32 = 0;
@@ -30,7 +31,9 @@ pub(crate) struct MaPage {
 #[derive(Deserialize)]
 pub(crate) struct Chapter {
     pub id: i32,
-    pub number: f32,
+    pub number: f64,
+    #[serde(default)]
+    pub volume: Option<i32>,
     pub published: String,
     #[serde(rename = "final")]
     pub is_final: bool,
@@ -63,7 +66,7 @@ impl Series {
     #[must_use]
     pub(crate) fn into_manga(self) -> SManga {
         let mut description = self.description.unwrap_or_default();
-        if let Some(aliases) = self.aliases
+        if let Some(aliases) = self.aliases.as_ref()
             && !aliases.is_empty()
         {
             let _formatted = write!(
@@ -71,6 +74,19 @@ impl Series {
                 "\n\nAlternative titles:\n{}",
                 aliases.join("\n")
             );
+        }
+        let title_trimmed = self.title.trim();
+        let mut alt_titles = Vec::new();
+        for alias in self.aliases.unwrap_or_default() {
+            let trimmed = alias.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !alt_titles
+                    .iter()
+                    .any(|existing: &String| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
         }
         let status = if self.licensed == Some(true) {
             STATUS_LICENSED
@@ -88,6 +104,7 @@ impl Series {
             title: Some(self.title),
             thumbnail_url: Some(self.cover),
             description: Some(description),
+            alt_titles,
             author: self.authors.map(|list| list.join(", ")),
             artist: self.artists.map(|list| list.join(", ")),
             genre: self.categories.map(|list| list.join(", ")),
@@ -110,10 +127,22 @@ impl Chapter {
         } else {
             self.full_title
         };
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32 for pre-1.7 compatibility"
+        )]
+        let chapter_number = if self.number.is_finite() {
+            self.number as f32
+        } else {
+            -1.0
+        };
         Ok(SChapter {
             url: self.id.to_string(),
             name,
-            chapter_number: self.number,
+            chapter_number,
+            number: Some(chapter_number_string(self.number)),
+            volume: self.volume.map(|value| value.to_string()),
             date_upload,
             scanlator: Some(self.groups.join(", ")),
             ..SChapter::default()

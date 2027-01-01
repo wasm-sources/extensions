@@ -1,5 +1,5 @@
 use chrono::{Duration, NaiveDate, TimeZone, Utc};
-use ext_common::api::{Page, SChapter, SManga, UpdateStrategy};
+use ext_common::api::{ExtraInfo, Page, SChapter, SManga, UpdateStrategy};
 use serde::{Deserialize, Serialize};
 use serde_json::Map;
 
@@ -80,6 +80,7 @@ impl ChapterDto {
             scanlator: None,
             date_upload: parse_date(self.updated_at.as_deref(), now_ms),
             memo: Map::new(),
+            number: Some("1".to_owned()),
             ..Default::default()
         }
     }
@@ -148,7 +149,7 @@ impl MangaDto {
         }
     }
 
-    pub(crate) fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self, lang: &str) -> SManga {
         let mut manga = self.to_smanga();
         manga.initialized = true;
         manga.artist = join_names(self.artists.as_deref());
@@ -177,6 +178,14 @@ impl MangaDto {
         let parodies_str = join_names(self.parodies.as_deref());
         let characters_str = join_names(self.characters.as_deref());
 
+        if let Some(alt) = self
+            .alternative_title
+            .as_deref()
+            .map(str::trim)
+            .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case(self.title.trim()))
+        {
+            manga.alt_titles = vec![alt.to_owned()];
+        }
         let parts: Vec<String> = [
             ("Alternative Title", self.alternative_title.as_deref()),
             ("Groups", groups_str.as_deref()),
@@ -197,8 +206,27 @@ impl MangaDto {
             }
         })
         .collect();
-
         manga.description = Some(parts.join("\n\n"));
+        for (label, val) in [
+            ("Groups", groups_str.as_deref()),
+            ("Pages", pages_str.as_deref()),
+            ("Parodies", parodies_str.as_deref()),
+            ("Characters", characters_str.as_deref()),
+        ] {
+            if let Some(v) = val.map(str::trim).filter(|v| !v.is_empty()) {
+                manga.extra_info.push(ExtraInfo {
+                    label: label.to_owned(),
+                    value: v.to_owned(),
+                });
+            }
+        }
+        if lang == "all" {
+            manga.language = self
+                .language
+                .as_ref()
+                .and_then(|l| language_tag(&l.name))
+                .map(str::to_owned);
+        }
         manga
     }
 }
@@ -220,4 +248,43 @@ fn parse_date(date: Option<&str>, now_ms: i64) -> i64 {
         .ok()
         .and_then(|d| d.and_hms_opt(0, 0, 0))
         .map_or(0, |dt| dt.and_utc().timestamp_millis())
+}
+
+fn language_tag(english_name: &str) -> Option<&'static str> {
+    match english_name.trim().to_lowercase().as_str() {
+        "english" => Some("en"),
+        "japanese" => Some("ja"),
+        "chinese" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "vietnamese" => Some("vi"),
+        "thai" => Some("th"),
+        "indonesian" => Some("id"),
+        "polish" => Some("pl"),
+        "dutch" => Some("nl"),
+        "turkish" => Some("tr"),
+        "arabic" => Some("ar"),
+        "ukrainian" => Some("uk"),
+        "czech" => Some("cs"),
+        "hungarian" => Some("hu"),
+        "romanian" => Some("ro"),
+        "swedish" => Some("sv"),
+        "finnish" => Some("fi"),
+        "danish" => Some("da"),
+        "norwegian" => Some("no"),
+        "greek" => Some("el"),
+        "hebrew" => Some("he"),
+        "hindi" => Some("hi"),
+        "tagalog" => Some("tl"),
+        "malay" => Some("ms"),
+        "catalan" => Some("ca"),
+        "esperanto" => Some("eo"),
+        "latin" => Some("la"),
+        _ => None,
+    }
 }

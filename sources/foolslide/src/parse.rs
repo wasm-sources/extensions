@@ -1,6 +1,7 @@
 use std::sync::LazyLock;
 
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ChapterStats, MangaStats, MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::chapter_number_string;
 use regex::Regex;
 use scraper::{Html, Node};
 use serde_json::Value;
@@ -12,6 +13,20 @@ use crate::sites::{Quirk, Site};
 
 static CHAPTER_NUMBER: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"/([0-9]+(?:\.[0-9]+)?)/(?:[0-9]+/)?$").ok());
+static CHAPTER_PATH: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"/read/[^/]+/[^/]+/(\d+)/(\d+)/(?:(\d+)/)?").ok());
+static VIEWS_REGEX: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?:Readings|Lecturas): (\d+)").ok());
+
+fn view_count(text: &str) -> Option<i64> {
+    VIEWS_REGEX
+        .as_ref()?
+        .captures(text)?
+        .get(1)?
+        .as_str()
+        .parse::<i64>()
+        .ok()
+}
 
 pub(crate) fn listing(
     doc: &Html,
@@ -99,10 +114,16 @@ pub(crate) fn details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
             } else if ["synopsis", "description", "trama"]
                 .iter()
                 .any(|label| key.contains(label))
+                || (!site.quirks.contains(&Quirk::SpanishDescription)
+                    && key.contains("descripción"))
             {
                 details.description = Some(value.to_owned());
             }
         }
+        details.stats = MangaStats {
+            views: view_count(&text(info)),
+            ..MangaStats::default()
+        };
     }
     if details.description.is_none() && site.quirks.contains(&Quirk::SpanishDescription) {
         let labels = selector("div.info li > b")?;
@@ -151,15 +172,47 @@ pub(crate) fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter
     let rows = selector(&site.chapter_list_selector)?;
     let links = selector(&site.chapter_url_selector)?;
     let dates = selector(&site.chapter_date_selector)?;
+    let anchors = selector("a")?;
     doc.select(&rows)
         .map(|row| {
             let link = required(row, &links)?;
             let date = required(row, &dates)?;
             let url = strip_domain(link.attr("href").unwrap_or_default());
+            let (volume, number) = CHAPTER_PATH
+                .as_ref()
+                .and_then(|regex| regex.captures(&url))
+                .map_or((None, None), |captures| {
+                    let volume = captures
+                        .get(1)
+                        .and_then(|m| m.as_str().parse::<i32>().ok())
+                        .filter(|&v| v > 0)
+                        .map(|v| v.to_string());
+                    let number = captures.get(2).and_then(|major| {
+                        let minor = captures.get(3).map_or("0", |m| m.as_str());
+                        format!("{}.{minor}", major.as_str())
+                            .parse::<f64>()
+                            .ok()
+                            .filter(|&n| n > 0.0)
+                            .map(chapter_number_string)
+                    });
+                    (volume, number)
+                });
+            let scanlators = date
+                .select(&anchors)
+                .map(text)
+                .filter(|name| !name.is_empty())
+                .collect();
             let mut chapter = SChapter {
                 name: text(link),
                 date_upload: chapter_date(&text(date), now),
                 url,
+                volume,
+                number,
+                scanlators,
+                stats: ChapterStats {
+                    views: view_count(&text(row)),
+                    likes: None,
+                },
                 ..SChapter::default()
             };
             if site.quirks.contains(&Quirk::ChapterNumberFromUrl)

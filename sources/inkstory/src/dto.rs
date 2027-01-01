@@ -1,7 +1,8 @@
 use std::collections::HashSet;
 
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ExternalLink, ExtraInfo, MangaStats, SChapter, SManga};
+use ext_common::metadata::{chapter_number_string, parse_trackers, rating_from_scale};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 use url::Url;
@@ -179,8 +180,81 @@ impl BookDto {
             _ => 0,
         };
         manga.genre = Some(self.genres().join(", "));
-        let title = manga.title.as_deref().unwrap_or_default();
-        manga.description = self.build_description(title);
+        manga.original_language = match self.country.as_deref() {
+            Some("JAPAN") => Some("ja".to_owned()),
+            Some("KOREA") => Some("ko".to_owned()),
+            Some("CHINA") => Some("zh".to_owned()),
+            Some("RUSSIA") => Some("ru".to_owned()),
+            _ => None,
+        };
+        let title = manga.title.as_deref().unwrap_or_default().to_owned();
+        manga.description = self.build_description(&title);
+        let votes = self.rating_votes_count.and_then(|v| i32::try_from(v).ok());
+        manga.rating = self
+            .average_rating
+            .filter(|_| self.rating_votes_count != Some(0))
+            .and_then(|value| rating_from_scale(value, 10.0, votes));
+        manga.stats = MangaStats {
+            views: Some(self.views_count),
+            likes: Some(self.likes_count),
+            followers: None,
+        };
+        let mut extra_info = Vec::new();
+        if let Some(year) = self.year {
+            extra_info.push(ExtraInfo {
+                label: "Год".to_owned(),
+                value: year.to_string(),
+            });
+        }
+        if let Some(mag) = publishers(&self.relations, "MAGAZINE") {
+            extra_info.push(ExtraInfo {
+                label: "Журнал".to_owned(),
+                value: mag,
+            });
+        }
+        if let Some(pub_name) = publishers(&self.relations, "PUBLISHER") {
+            extra_info.push(ExtraInfo {
+                label: "Издатель".to_owned(),
+                value: pub_name,
+            });
+        }
+        manga.extra_info = extra_info;
+        let mut alt_titles = Vec::new();
+        let main = title.trim();
+        for candidate in self
+            .name
+            .all()
+            .into_iter()
+            .chain(self.alt_names.iter().map(|a| a.name.as_str()))
+        {
+            let trimmed = candidate.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(main)
+                && !alt_titles.iter().any(|existing| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
+        manga.alt_titles = alt_titles;
+        manga.external_links = self
+            .external_links
+            .iter()
+            .filter_map(|link| {
+                let url = Url::parse(link).ok()?;
+                if !matches!(url.scheme(), "http" | "https") {
+                    return None;
+                }
+                let host = url.host_str()?;
+                let stripped = host.strip_prefix("www.").unwrap_or(host);
+                let label = lookup(TRACKERS, stripped).unwrap_or(stripped).to_owned();
+                Some(ExternalLink {
+                    label,
+                    url: link.clone(),
+                    language: None,
+                })
+            })
+            .collect();
+        manga.trackers = parse_trackers(self.external_links.iter().map(String::as_str));
         manga
     }
 
@@ -405,6 +479,15 @@ impl ChapterDto {
             DateTime::parse_from_rfc3339(&self.created_at).map_or(0, |dt| dt.timestamp_millis());
         let mut memo = Map::new();
         memo.insert("slug".to_owned(), Value::String(slug.to_owned()));
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "volume is an integer chapter volume"
+        )]
+        let volume = self
+            .volume
+            .filter(|v| v.is_finite())
+            .map(|v| (v as i64).to_string());
         SChapter {
             url: self.id.clone(),
             name,
@@ -412,6 +495,8 @@ impl ChapterDto {
             scanlator: self.publisher_names.clone(),
             date_upload,
             memo,
+            volume,
+            number: Some(chapter_number_string(self.number)),
             ..Default::default()
         }
     }

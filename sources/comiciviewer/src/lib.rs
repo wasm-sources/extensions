@@ -189,7 +189,11 @@ impl ComiciViewer {
     }
 
     fn manga_url(&self, manga: &SManga) -> String {
-        format!("{}/series/{}", self.config.base_url, manga.url)
+        let hash = manga
+            .url
+            .split_once("/series/")
+            .map_or(manga.url.as_str(), |(_, after)| after);
+        format!("{}/series/{hash}", self.config.base_url)
     }
 
     fn chapter_url(&self, chapter: &SChapter) -> String {
@@ -397,6 +401,15 @@ impl Source for ComiciViewer {
             .get_json::<EpisodeDetailsApiResponse>(details_url)
             .await?
             .episode;
+        if episode
+            .access
+            .as_ref()
+            .is_some_and(dto::EpisodeAccess::needs_login)
+        {
+            return Err(SourceError::Other(
+                "This chapter is free, but you need to log in via WebView.".to_owned(),
+            ));
+        }
         let Some(viewer_id) = episode.viewer_id().map(ToOwned::to_owned) else {
             let pages: Vec<Page> = episode
                 .content

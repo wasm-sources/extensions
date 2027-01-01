@@ -1,6 +1,8 @@
 use std::sync::LazyLock;
 
+use ext_common::api::ExtraInfo;
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::to_manga_language;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
@@ -186,6 +188,14 @@ pub(crate) fn parse_manga_details(
         artists
     };
     let description = get_description(top, doc, site, short_title)?;
+    let extra_info = get_extra_info(top, doc, site)?;
+    let alt_titles = get_alt_titles(top, site, short_title, &title)?;
+    let language = if site.lang == "all" {
+        let langs = get_info_list(top, "Languages", site)?;
+        to_manga_language(langs.iter().filter_map(|name| language_tag(name)))
+    } else {
+        None
+    };
     Ok(SManga {
         url: String::new(),
         title: Some(title),
@@ -198,6 +208,9 @@ pub(crate) fn parse_manga_details(
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        alt_titles,
+        language,
+        extra_info,
         ..Default::default()
     })
 }
@@ -809,7 +822,7 @@ fn element_contains(el: ElementRef<'_>, needle_lower: &str, use_own: bool) -> bo
     text.to_lowercase().contains(needle_lower)
 }
 
-fn get_info(el: ElementRef<'_>, tag: &str, site: &Site) -> Result<String, SourceError> {
+fn get_info_list(el: ElementRef<'_>, tag: &str, site: &Site) -> Result<Vec<String>, SourceError> {
     let elements = select_info_elements(el, tag, &site.info_selector)?;
     let split_sel = parse_selector(".split_tag")?;
     let mut items = Vec::new();
@@ -825,7 +838,112 @@ fn get_info(el: ElementRef<'_>, tag: &str, site: &Site) -> Result<String, Source
         }
     }
     items.sort();
-    Ok(items.join(", "))
+    Ok(items)
+}
+
+fn get_info(el: ElementRef<'_>, tag: &str, site: &Site) -> Result<String, SourceError> {
+    Ok(get_info_list(el, tag, site)?.join(", "))
+}
+
+fn language_tag(english_name: &str) -> Option<&'static str> {
+    match english_name.trim().to_lowercase().as_str() {
+        "english" => Some("en"),
+        "japanese" => Some("ja"),
+        "chinese" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "vietnamese" => Some("vi"),
+        "thai" => Some("th"),
+        "indonesian" => Some("id"),
+        "polish" => Some("pl"),
+        "dutch" => Some("nl"),
+        "turkish" => Some("tr"),
+        "arabic" => Some("ar"),
+        "ukrainian" => Some("uk"),
+        "czech" => Some("cs"),
+        "hungarian" => Some("hu"),
+        "romanian" => Some("ro"),
+        "swedish" => Some("sv"),
+        "finnish" => Some("fi"),
+        "danish" => Some("da"),
+        "norwegian" => Some("no"),
+        "greek" => Some("el"),
+        "hebrew" => Some("he"),
+        "hindi" => Some("hi"),
+        "tagalog" => Some("tl"),
+        "malay" => Some("ms"),
+        "catalan" => Some("ca"),
+        "esperanto" => Some("eo"),
+        "latin" => Some("la"),
+        _ => None,
+    }
+}
+
+fn get_extra_info(
+    top: ElementRef<'_>,
+    doc: &Html,
+    site: &Site,
+) -> Result<Vec<ExtraInfo>, SourceError> {
+    let mut out = Vec::new();
+    for tag in [
+        "Parodies",
+        "Characters",
+        "Groups",
+        "Languages",
+        "Categories",
+        "Category",
+    ] {
+        let val = get_info(top, tag, site)?;
+        let trimmed = val.trim();
+        if !trimmed.is_empty() {
+            out.push(ExtraInfo {
+                label: tag.to_owned(),
+                value: trimmed.to_owned(),
+            });
+        }
+    }
+    let pages = get_info_pages(top, doc, site)?;
+    let trimmed_pages = pages.trim();
+    if !trimmed_pages.is_empty() {
+        out.push(ExtraInfo {
+            label: "Pages".to_owned(),
+            value: trimmed_pages.to_owned(),
+        });
+    }
+    Ok(out)
+}
+
+fn get_alt_titles(
+    top: ElementRef<'_>,
+    site: &Site,
+    short_title: bool,
+    main_title: &str,
+) -> Result<Vec<String>, SourceError> {
+    let mut out = Vec::new();
+    let main = main_title.trim();
+    let alt_sel = parse_selector("h1 + h2, .subtitle")?;
+    if let Some(alt_el) = top.select(&alt_sel).next() {
+        let alt = own_text(alt_el);
+        let trimmed = alt.trim();
+        if !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case(main) {
+            out.push(trimmed.to_owned());
+        }
+    }
+    if short_title && let Some(full) = manga_full_title(top, "h1", site)? {
+        let trimmed = full.trim();
+        if !trimmed.is_empty()
+            && !trimmed.eq_ignore_ascii_case(main)
+            && !out.iter().any(|existing| existing == trimmed)
+        {
+            out.push(trimmed.to_owned());
+        }
+    }
+    Ok(out)
 }
 
 fn get_info_pages(top: ElementRef<'_>, doc: &Html, site: &Site) -> Result<String, SourceError> {

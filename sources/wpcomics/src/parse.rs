@@ -1,6 +1,7 @@
 use std::collections::HashSet;
 
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{MangaStats, MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
 use url::Url;
@@ -49,12 +50,8 @@ pub(crate) struct ChapterDto {
     pub chapter_name: String,
     pub chapter_slug: String,
     pub updated_at: String,
-    #[serde(default = "default_chapter_num")]
-    pub chapter_num: f32,
-}
-
-const fn default_chapter_num() -> f32 {
-    -1.0
+    #[serde(default)]
+    pub chapter_num: Option<f64>,
 }
 
 fn contains_any_ci(haystack: &str, needles: &[&str]) -> bool {
@@ -277,8 +274,7 @@ pub(crate) fn parse_details(
             .and_then(|img| image_or_null(base, img));
         let strings = i18n::for_lang(&site.lang);
         if site.has_quirk(Quirk::Raw18DetailsAndStatus) {
-            let desc_sel = parse_selector("div.detail-content")?;
-            manga.description = doc.select(&desc_sel).next().map(jsoup_text);
+            apply_raw18_details(doc, &mut manga)?;
         } else if site.has_quirk(Quirk::BlKomikStatusAndSort) {
             manga.description = build_description(
                 info,
@@ -288,11 +284,100 @@ pub(crate) fn parse_details(
                 Some(BLKOMIK_PLACEHOLDER),
             )?;
         } else {
+            let other_sel = parse_selector("h2.other-name")?;
+            if let Some(alt) = info
+                .select(&other_sel)
+                .next()
+                .map(jsoup_text)
+                .filter(|s| !s.trim().is_empty())
+            {
+                manga.alt_titles = vec![alt];
+            }
             manga.description =
                 build_description(info, base, strings.other_name, "h2.other-name", None)?;
         }
     }
     Ok(manga)
+}
+
+fn apply_raw18_details(doc: &Html, manga: &mut SManga) -> Result<(), SourceError> {
+    if manga.author.as_deref() == Some("更新中") {
+        manga.author = None;
+    }
+    let alt_sel = parse_selector("li.othername p:not(.name)")?;
+    if let Some(alt) = doc
+        .select(&alt_sel)
+        .next()
+        .map(jsoup_text)
+        .filter(|s| !s.trim().is_empty())
+    {
+        manga.alt_titles = vec![alt];
+    }
+    let rating_val_sel = parse_selector("[itemprop=ratingValue]")?;
+    let rating_cnt_sel = parse_selector("[itemprop=ratingCount]")?;
+    let votes = doc
+        .select(&rating_cnt_sel)
+        .next()
+        .and_then(|el| jsoup_text(el).parse::<i32>().ok());
+    if let Some(score) = doc
+        .select(&rating_val_sel)
+        .next()
+        .and_then(|el| jsoup_text(el).parse::<f64>().ok())
+    {
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
+    let li_sel = parse_selector("ul.list-info li")?;
+    let eye_sel = parse_selector(".fa-eye")?;
+    let val_sel = parse_selector("p:not(.name)")?;
+    let views = doc
+        .select(&li_sel)
+        .find(|li| li.select(&eye_sel).next().is_some())
+        .and_then(|li| li.select(&val_sel).next())
+        .and_then(|el| parse_count(&jsoup_text(el)));
+    let follow_sel = parse_selector(".follow b")?;
+    let followers = doc
+        .select(&follow_sel)
+        .next()
+        .and_then(|el| parse_count(&jsoup_text(el)));
+    manga.stats = MangaStats {
+        views,
+        likes: None,
+        followers,
+    };
+    let desc_sel = parse_selector("div.detail-content p")?;
+    let desc_text = doc
+        .select(&desc_sel)
+        .map(jsoup_text)
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    manga.description = (!desc_text.is_empty()).then_some(desc_text);
+    Ok(())
+}
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let trimmed = raw.trim().replace(',', "");
+    let token = trimmed.split_whitespace().next()?;
+    let (digits, mult) =
+        if let Some(n) = token.strip_suffix('K').or_else(|| token.strip_suffix('k')) {
+            (n, 1_000.0)
+        } else if let Some(n) = token.strip_suffix('M').or_else(|| token.strip_suffix('m')) {
+            (n, 1_000_000.0)
+        } else if let Some(n) = token.strip_suffix('B').or_else(|| token.strip_suffix('b')) {
+            (n, 1_000_000_000.0)
+        } else {
+            (token, 1.0)
+        };
+    let value = digits.parse::<f64>().ok()?;
+    if !value.is_finite() || value < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "parsed count fits in i64"
+    )]
+    Some((value * mult).round() as i64)
 }
 
 pub(crate) fn parse_chapters(
@@ -349,11 +434,18 @@ pub(crate) fn chapters_from_api(
             } else {
                 format!("/truyen-tranh/{last_seg}/{}", item.chapter_slug)
             };
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32 (ADR-010)"
+            )]
+            let chapter_number = item.chapter_num.map_or(-1.0, |n| n as f32);
             SChapter {
                 url,
                 name: item.chapter_name,
                 date_upload: parse_api_date(&item.updated_at, site),
-                chapter_number: item.chapter_num,
+                chapter_number,
+                number: item.chapter_num.map(chapter_number_string),
                 ..SChapter::default()
             }
         })

@@ -13,6 +13,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_DROPPED: i32 = 7;
 
 pub(crate) fn is_known_path(segment: &str, manga_path: &str, legacy_paths: &[String]) -> bool {
     segment == manga_path || legacy_paths.iter().any(|legacy| legacy == segment)
@@ -134,6 +135,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
     if let Some(alt) = infos.get("nom alternatif")
         && !alt.trim().is_empty()
     {
+        manga.alt_titles = vec![alt.clone()];
         description.push('\n');
         let _formatted = write!(description, "Nom alternatif: {alt}");
     }
@@ -146,12 +148,14 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
         genres.push(kind.clone());
     }
     manga.genre = Some(genres.join(", "));
+    manga.genres = genres;
 
     manga.status = match infos.get("statut").map(|s| s.to_lowercase()).as_deref() {
         Some("en cours") => STATUS_ONGOING,
         Some("terminé") => STATUS_COMPLETED,
         Some("en pause") => STATUS_ON_HIATUS,
-        Some("abandonné" | "annulé") => STATUS_CANCELLED,
+        Some("annulé") => STATUS_CANCELLED,
+        Some("abandonné") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     };
     manga.initialized = true;

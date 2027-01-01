@@ -512,7 +512,7 @@ fn archive_total_has_next(doc: &crate::Document, page: i32) -> bool {
         .first(".c-blog__heading .h4")
         .map(|el| el.text().collect::<String>())
         .and_then(|text| {
-            let re = regex::Regex::new(r"\d[\d,]*").ok()?;
+            let re = regex::Regex::new(r"\d[\d,.]*").ok()?;
             let digits: String = re
                 .find(&text)?
                 .as_str()
@@ -526,7 +526,7 @@ fn archive_total_has_next(doc: &crate::Document, page: i32) -> bool {
         .and_then(|re| {
             doc.all("script").into_iter().find_map(|script| {
                 let data: String = script.text().collect();
-                if !data.contains("var manga_args") {
+                if !data.contains("posts_per_page") {
                     return None;
                 }
                 re.captures(&data)?.get(1)?.as_str().parse::<i32>().ok()

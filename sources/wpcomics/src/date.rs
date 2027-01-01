@@ -115,7 +115,7 @@ fn parse_relative(text: &str, now_ms: i64) -> i64 {
     };
     let lower = text.to_lowercase();
     let now = DateTime::from_timestamp_millis(now_ms).unwrap_or_else(Utc::now);
-    let dt = if contains_any(&lower, &["year", "năm"]) {
+    let dt = if contains_any(&lower, &["year", "năm", "年"]) {
         subtract_months(now, amount.saturating_mul(12))
     } else if contains_any(&lower, &["month", "tháng", "月"]) {
         subtract_months(now, amount)

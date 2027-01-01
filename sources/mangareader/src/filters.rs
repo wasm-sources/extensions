@@ -104,6 +104,15 @@ const MANGANOW_GENRES: &[(&str, &str)] = &[
     ("Webtoon", "60"),
 ];
 
+const JMANGA_TYPES: &[(&str, &str)] = &[
+    ("全て", "all"),
+    ("Raw Manga", "Raw Manga"),
+    ("女性マンガ", "女性マンガ"),
+    ("少女マンガ", "少女マンガ"),
+    ("少年マンガ", "少年マンガ"),
+    ("青年マンガ", "青年マンガ"),
+];
+
 const RAWOTAKU_TYPES: &[(&str, &str)] = &[
     ("全て", "all"),
     ("Raw Manga", "Raw Manga"),
@@ -200,6 +209,15 @@ pub(crate) fn build_filters(site: &Site, now_ms: i64) -> Vec<Filter> {
             checkbox_group("Genres", MANGANOW_GENRES),
         ];
     }
+    if site.has_quirk(Quirk::JmangaFilters) {
+        return vec![
+            Filter::Header {
+                name: "NOTE: Ignored if using text search!".to_owned(),
+            },
+            select_filter("タイプ", JMANGA_TYPES),
+            select_filter(sort_filter_name(&site.lang), RAWOTAKU_SORT_VALUES),
+        ];
+    }
     if site.has_quirk(Quirk::RawOtakuFilters) {
         return vec![
             Filter::Header {
@@ -272,6 +290,11 @@ pub(crate) fn apply_filters(
         qp.append_pair("sort", select_val(changes, 6, DEFAULT_SORT_VALUES));
         let genres = checked_values(changes, 7, MANGANOW_GENRES);
         qp.append_pair("genres", &genres.join(","));
+    } else if site.has_quirk(Quirk::JmangaFilters) {
+        qp.append_pair("type", select_val(changes, 1, JMANGA_TYPES));
+        qp.append_pair("status", "all");
+        qp.append_pair("language", "all");
+        qp.append_pair("sort", select_val(changes, 2, RAWOTAKU_SORT_VALUES));
     } else if site.has_quirk(Quirk::RawOtakuFilters) {
         qp.append_pair("type", select_val(changes, 2, RAWOTAKU_TYPES));
         qp.append_pair("status", select_val(changes, 3, RAWOTAKU_STATUSES));

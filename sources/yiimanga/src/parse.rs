@@ -100,12 +100,22 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
             _ => 0,
         }
     });
+    let title_text = jsoup_text(title);
+    let title_trimmed = title_text.trim();
+    let alt_titles: Vec<String> = alternative_names(doc)?
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case(title_trimmed))
+        .map(str::to_owned)
+        .into_iter()
+        .collect();
     Ok(SManga {
         url: String::new(),
-        title: Some(jsoup_text(title)),
+        title: Some(title_text),
         artist,
         author,
         description: build_description(doc)?,
+        alt_titles,
         genre,
         status,
         thumbnail_url,

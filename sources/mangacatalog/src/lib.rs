@@ -57,7 +57,11 @@ impl MangaCatalog {
         if self.quirks.contains(&Quirk::TowerOfGodLayout) {
             return "tower-of-god".to_owned();
         }
-        extract_slug(raw)
+        let slug = extract_slug(raw);
+        if self.quirks.contains(&Quirk::SoloLevelingSeriesUrls) && slug == "solo-leveling-novel" {
+            return "solo-leveling-light-novel".to_owned();
+        }
+        slug
     }
 
     fn manga_url(&self, manga: &SManga) -> String {
@@ -65,7 +69,13 @@ impl MangaCatalog {
         if self.quirks.contains(&Quirk::TowerOfGodLayout) {
             return base_url.to_owned();
         }
-        format!("{base_url}/manga/{}/", self.manga_slug(&manga.url))
+        let slug = self.manga_slug(&manga.url);
+        if self.quirks.contains(&Quirk::SoloLevelingSeriesUrls)
+            && let Some(series_id) = solo_leveling_series_id(&slug)
+        {
+            return format!("{base_url}/series/{series_id}/{slug}");
+        }
+        format!("{base_url}/manga/{slug}/")
     }
 
     fn chapter_url(&self, chapter: &SChapter) -> String {
@@ -144,6 +154,16 @@ impl Drop for UpdateGuard<'_> {
 fn extract_slug(raw: &str) -> String {
     let trimmed = raw.trim_end_matches('/');
     trimmed.rsplit('/').next().unwrap_or(trimmed).to_owned()
+}
+
+fn solo_leveling_series_id(slug: &str) -> Option<&'static str> {
+    match slug {
+        "solo-leveling" => Some("SLorg72dcac4836cc453fb76"),
+        "solo-leveling-light-novel" => Some("zKg8ulFDA2yxKstH3RGsWEOb"),
+        "solo-leveling-ragnarok" => Some("SLorg4bc753da1b92d602b39"),
+        "solo-leveling-ragnarok-novel" => Some("OnSYBIWKqQkHjInP8nUAwuy6"),
+        _ => None,
+    }
 }
 
 fn chapter_path(raw: &str) -> String {

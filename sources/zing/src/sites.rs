@@ -23,6 +23,8 @@ pub struct Site {
     pub manga_sub_string: String,
     #[serde(default = "default_description_selector")]
     pub description_selector: String,
+    #[serde(default = "default_chapter_list_selector")]
+    pub chapter_list_selector: String,
     #[serde(default = "default_true")]
     pub supports_latest: bool,
     #[serde(default)]
@@ -48,6 +50,10 @@ const fn default_true() -> bool {
 
 fn default_description_selector() -> String {
     ".z-single-mg .content-text p".to_owned()
+}
+
+fn default_chapter_list_selector() -> String {
+    ".chapter-box h4 a".to_owned()
 }
 
 pub fn descriptor(path: &Path) -> Result<Descriptor<Site>, String> {

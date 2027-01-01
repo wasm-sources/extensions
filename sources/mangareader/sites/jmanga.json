@@ -3,7 +3,7 @@
     "pkg": "eu.kanade.tachiyomi.extension.ja.jmanga",
     "name": "Jmanga",
     "lang": "ja",
-    "versionCode": 106015,
+    "versionCode": 106016,
     "contentWarning": 1
   },
   "sites": [
@@ -11,13 +11,16 @@
       "id": 6141590427749684419,
       "name": "Jmanga",
       "lang": "ja",
-      "baseUrl": "https://jmanga.cloud",
+      "baseUrl": "https://jmanga.review",
       "customBaseUrl": true,
       "pageParam": "p",
       "searchPathSegment": "",
       "searchKeyword": "q",
       "chapterIdSelect": "ja-chaps",
-      "ajaxUrlTemplate": "{baseUrl}/json/chapter?mode=vertical&id={id}"
+      "ajaxUrlTemplate": "{baseUrl}/json/chapter?mode=vertical&id={id}",
+      "quirks": [
+        "jmangaFilters"
+      ]
     }
   ]
 }

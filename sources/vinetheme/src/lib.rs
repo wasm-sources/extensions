@@ -22,8 +22,7 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::dto::{
-    ApiSeries, ChapterDetailDto, ChapterDto, DetailDto, JsonLdBookDto, JsonLdScriptDto, MangaDto,
-    RelatedDto,
+    ApiSeries, ChapterDetailDto, DetailDto, JsonLdBookDto, JsonLdScriptDto, MangaDto, RelatedDto,
 };
 use crate::filters::Filters;
 use crate::sites::Site;
@@ -191,16 +190,16 @@ impl VineTheme {
             let newest = details
                 .chapters
                 .iter()
-                .map(ChapterDto::chapter_number)
-                .reduce(f32::max)
-                .unwrap_or(f32::MAX);
+                .map(|chapter| chapter.number)
+                .reduce(f64::max)
+                .unwrap_or(f64::MAX);
             chapters.extend(existing.into_iter().filter(|chapter| {
-                !(hide && is_locked(&chapter.memo)) && chapter.chapter_number <= newest
+                !(hide && is_locked(&chapter.memo)) && sort_number(chapter) <= newest
             }));
         }
         let mut seen = HashSet::new();
         chapters.retain(|chapter| seen.insert(chapter.url.clone()));
-        chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
+        chapters.sort_by(|a, b| sort_number(b).total_cmp(&sort_number(a)));
         Ok(chapters)
     }
 
@@ -471,4 +470,20 @@ fn with_rsc(url: &str) -> String {
 fn absolute_url(query: &str) -> Option<Url> {
     let url = Url::parse(query.trim()).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
+}
+
+fn sort_number(chapter: &SChapter) -> f64 {
+    if let Some(parsed) = chapter
+        .number
+        .as_deref()
+        .and_then(|raw| raw.parse::<f64>().ok())
+        .filter(|value| value.is_finite())
+    {
+        return parsed;
+    }
+    if chapter.chapter_number.is_finite() && chapter.chapter_number >= 0.0 {
+        f64::from(chapter.chapter_number)
+    } else {
+        f64::NEG_INFINITY
+    }
 }

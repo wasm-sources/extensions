@@ -11,6 +11,7 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::comic_type_language;
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html, Node, Selector};
 use serde_json::{Map, Value};
@@ -212,7 +213,12 @@ impl YiiMadara {
         if let Some(g) = find_info(doc, "Genre")?.and_then(|els| info_names(&els)) {
             genre_parts.push(g);
         }
-        if let Some(t) = find_info(doc, "Type")?.and_then(|els| info_value(&els)) {
+        let kind = find_info(doc, "Type")?.and_then(|els| info_value(&els));
+        let original_language = kind
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned);
+        if let Some(t) = kind {
             genre_parts.push(t);
         }
         let genre = if genre_parts.is_empty() {
@@ -249,6 +255,14 @@ impl YiiMadara {
                 }
             });
         let alt_names = find_info(doc, "Alternative")?.and_then(|els| info_value(&els));
+        let title_trimmed = title.trim();
+        let alt_titles: Vec<String> = alt_names
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case(title_trimmed))
+            .map(str::to_owned)
+            .into_iter()
+            .collect();
         let mut desc_parts = Vec::new();
         if let Some(s) = synopsis {
             desc_parts.push(s);
@@ -268,7 +282,9 @@ impl YiiMadara {
             author,
             artist,
             description,
+            alt_titles,
             genre,
+            original_language,
             status,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,

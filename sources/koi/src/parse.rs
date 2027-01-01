@@ -1,7 +1,9 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
+use ext_common::api::MangaStats;
 use ext_common::api::{MangasPage, SChapter, SManga, SourceError};
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use regex::Regex;
 use scraper::{ElementRef, Html, Node};
 use serde::Deserialize;
@@ -230,6 +232,25 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
 
     let intro_sel = parse_selector(".intro-container")?;
     let description = parse_description(doc.select(&intro_sel).next(), base);
+    let alt_titles = doc
+        .select(&strong_sel)
+        .find_map(|strong| {
+            if !jsoup_text(strong).to_lowercase().contains("tên khác") {
+                return None;
+            }
+            let next = next_element_sibling(strong)?;
+            if next.value().name() != "span" {
+                return None;
+            }
+            let text = jsoup_text(next);
+            let trimmed = text.trim();
+            (!is_placeholder(trimmed)
+                && !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title.trim()))
+            .then(|| trimmed.to_owned())
+        })
+        .into_iter()
+        .collect();
 
     Ok(SManga {
         title: Some(title),
@@ -238,6 +259,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         genre,
         status,
         description,
+        alt_titles,
         ..SManga::default()
     })
 }
@@ -588,6 +610,56 @@ fn dedup_mangas(iter: impl Iterator<Item = SManga>) -> Vec<SManga> {
         }
     }
     out
+}
+
+pub(crate) fn apply_tusach_details(doc: &Html, manga: &mut SManga) -> Result<(), SourceError> {
+    let strong_sel = parse_selector("strong")?;
+    manga.artist = doc.select(&strong_sel).find_map(|strong| {
+        if !jsoup_text(strong).to_lowercase().contains("minh họa") {
+            return None;
+        }
+        let next = next_element_sibling(strong)?;
+        if next.value().name() != "span" {
+            return None;
+        }
+        let text = jsoup_text(next);
+        (!is_placeholder(&text)).then_some(text)
+    });
+    let rating_val_sel = parse_selector("meta[itemprop=ratingValue]")?;
+    let rating_cnt_sel = parse_selector("meta[itemprop=reviewCount]")?;
+    let rating_val = doc
+        .select(&rating_val_sel)
+        .next()
+        .and_then(|el| el.attr("content"))
+        .and_then(|v| v.parse::<f64>().ok());
+    let rating_votes = doc
+        .select(&rating_cnt_sel)
+        .next()
+        .and_then(|el| el.attr("content"))
+        .and_then(|v| v.parse::<i32>().ok());
+    manga.rating = rating_val.and_then(|v| rating_from_scale(v, 10.0, rating_votes));
+    let views = doc.select(&strong_sel).find_map(|strong| {
+        if !jsoup_text(strong).to_lowercase().contains("tổng lượt xem") {
+            return None;
+        }
+        let next = next_element_sibling(strong)?;
+        if next.value().name() != "span" {
+            return None;
+        }
+        next.attr("title").and_then(|v| v.parse::<i64>().ok())
+    });
+    manga.stats = MangaStats {
+        views,
+        likes: None,
+        followers: None,
+    };
+    if let Some(genre_str) = manga.genre.as_deref() {
+        manga.original_language = genre_str
+            .split(", ")
+            .find_map(comic_type_language)
+            .map(str::to_owned);
+    }
+    Ok(())
 }
 
 #[cfg(test)]

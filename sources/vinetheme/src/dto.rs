@@ -1,7 +1,8 @@
 use std::collections::HashSet;
 
 use chrono::DateTime;
-use ext_common::api::{ChapterThumbnail, SChapter, SManga};
+use ext_common::api::{ChapterThumbnail, ContentAccess, ExtraInfo, SChapter, SManga};
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 use url::Url;
@@ -206,11 +207,34 @@ pub(super) fn strip_emoji(text: &str) -> String {
 
 fn status_code(status: &str) -> i32 {
     match status {
-        "ONGOING" | "UPCOMING" => 1,
+        "ONGOING" => 1,
         "COMPLETED" => 2,
         "HIATUS" => 6,
         "DROPPED" | "CANCELLED" | "DISCONTINUED" => 5,
+        "UPCOMING" => 8,
         _ => 0,
+    }
+}
+
+fn origin_language_tag(name: &str) -> Option<&'static str> {
+    match name.trim().to_ascii_lowercase().as_str() {
+        "japanese" => Some("ja"),
+        "korean" => Some("ko"),
+        "chinese" => Some("zh"),
+        "english" => Some("en"),
+        "french" => Some("fr"),
+        "spanish" => Some("es"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "thai" => Some("th"),
+        "vietnamese" => Some("vi"),
+        "indonesian" => Some("id"),
+        "arabic" => Some("ar"),
+        "turkish" => Some("tr"),
+        "polish" => Some("pl"),
+        _ => None,
     }
 }
 
@@ -258,6 +282,46 @@ impl MangaDto {
         .into_iter()
         .find(|candidate| !candidate.trim().is_empty())
         .unwrap_or(self.slug.as_str());
+        let original_language = origin_language_tag(&self.origin)
+            .or_else(|| comic_type_language(&self.kind))
+            .map(str::to_owned);
+        let title_trimmed = self.title.trim();
+        let mut alt_titles = Vec::new();
+        for alias in self.original_title.iter().chain(self.aliases.iter()) {
+            let trimmed = alias.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !alt_titles
+                    .iter()
+                    .any(|existing: &String| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
+        let rating = (self.rating > 0.0)
+            .then(|| {
+                rating_from_scale(
+                    self.rating,
+                    10.0,
+                    self.rating_count.and_then(|v| i32::try_from(v).ok()),
+                )
+            })
+            .flatten();
+        let mut extra_info = Vec::new();
+        let type_label = to_label(&self.kind);
+        if !type_label.trim().is_empty() {
+            extra_info.push(ExtraInfo {
+                label: "Type".to_owned(),
+                value: type_label.trim().to_owned(),
+            });
+        }
+        let origin_label = to_label(&self.origin);
+        if !origin_label.trim().is_empty() {
+            extra_info.push(ExtraInfo {
+                label: "Origin".to_owned(),
+                value: origin_label.trim().to_owned(),
+            });
+        }
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -269,6 +333,10 @@ impl MangaDto {
             author,
             description: self.description_markdown(),
             genre: self.genre_text(),
+            original_language,
+            alt_titles,
+            rating,
+            extra_info,
             status: status_code(&self.status),
             memo: memo(&[("id", self.id.as_str()), ("slug", slug)]),
             ..SManga::default()
@@ -359,6 +427,13 @@ impl ChapterDto {
             _ => format!("Chapter {number}"),
         };
         let coin_price = self.coin_price.unwrap_or_else(|| i64::from(self.is_locked));
+        let content_access = if self.is_locked {
+            ContentAccess::Locked
+        } else if coin_price != 0 {
+            ContentAccess::Unlocked
+        } else {
+            ContentAccess::Open
+        };
         let name = if self.is_locked {
             format!("{LOCKED_ICON} {title}")
         } else if coin_price != 0 {
@@ -378,6 +453,8 @@ impl ChapterDto {
             url: self.id.clone(),
             name,
             chapter_number: self.chapter_number(),
+            number: Some(chapter_number_string(self.number)),
+            content_access,
             scanlator: team.map(str::to_owned),
             date_upload: self
                 .published_at

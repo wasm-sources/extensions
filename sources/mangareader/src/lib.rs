@@ -7,15 +7,16 @@ use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::rating_from_scale;
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html, Node, Selector};
 use serde::Deserialize;
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
-use url::{Url, form_urlencoded};
+use url::Url;
 
 use crate::filters::{apply_filters, build_filters};
 use crate::sites::Site;
@@ -135,6 +136,7 @@ impl MangaReader {
                 .map(|i| img_attr(i, base));
             let genres: Vec<String> = detail.select(&sel(".genres > a")?).map(own_text).collect();
             manga.genre = Some(genres.join(", "));
+            manga.genres = genres;
 
             let mut desc = String::new();
             if let Some(d) = detail.select(&sel(".description")?).next() {
@@ -144,11 +146,35 @@ impl MangaReader {
             if let Some(alt_el) = detail.select(&sel(".manga-name-or")?).next() {
                 let alt = own_text(alt_el);
                 if !alt.is_empty() && manga.title.as_deref() != Some(alt.as_str()) {
+                    manga.alt_titles = vec![alt.clone()];
                     desc.push_str("Alternative Title: ");
                     desc.push_str(&alt);
                 }
             }
             manga.description = Some(desc.trim().to_owned());
+            if let Some(views) = detail
+                .select(&sel(".anisc-info .view")?)
+                .next()
+                .and_then(|el| parse_view_count(&el.text().collect::<String>()))
+            {
+                manga.stats = MangaStats {
+                    views: Some(views),
+                    likes: None,
+                    followers: None,
+                };
+            }
+            if let Some(votes) = detail
+                .select(&sel("[data-name=voted]")?)
+                .next()
+                .and_then(|el| el.text().collect::<String>().trim().parse::<i32>().ok())
+                .filter(|v| *v > 0)
+                && let Some(score) = detail
+                    .select(&sel("[data-name=rating]")?)
+                    .next()
+                    .and_then(|el| el.text().collect::<String>().trim().parse::<f64>().ok())
+            {
+                manga.rating = rating_from_scale(score, 10.0, Some(votes));
+            }
 
             let head_sel = sel(".item-head")?;
             let a_sel = sel("a")?;
@@ -373,12 +399,10 @@ impl Source for MangaReader {
             .rsplit_once('#')
             .map_or(chapter.url.as_str(), |(before, _)| before);
         let referer_raw = format!("{base_url}{chapter_path}");
-        let encoded_referer: String =
-            form_urlencoded::byte_serialize(referer_raw.as_bytes()).collect();
 
         let req = Request::get(&ajax_url)
             .header("Accept", "application/json, text/javascript, */*; q=0.01")
-            .header("Referer", encoded_referer)
+            .header("Referer", referer_raw)
             .header("X-Requested-With", "XMLHttpRequest");
         let resp = self.net.send(req).await?.success()?;
         let ajax: AjaxResponse = serde_json::from_str(&resp.text())
@@ -616,6 +640,31 @@ fn parse_status(s: Option<&str>) -> i32 {
         Some("canceled" | "discontinued") => STATUS_CANCELLED,
         _ => STATUS_UNKNOWN,
     }
+}
+
+fn parse_view_count(raw: &str) -> Option<i64> {
+    let trimmed = raw.trim().replace(',', "");
+    let token = trimmed.split_whitespace().next()?;
+    let (digits, mult) =
+        if let Some(n) = token.strip_suffix('K').or_else(|| token.strip_suffix('k')) {
+            (n, 1_000.0)
+        } else if let Some(n) = token.strip_suffix('M').or_else(|| token.strip_suffix('m')) {
+            (n, 1_000_000.0)
+        } else if let Some(n) = token.strip_suffix('B').or_else(|| token.strip_suffix('b')) {
+            (n, 1_000_000_000.0)
+        } else {
+            (token, 1.0)
+        };
+    let value = digits.parse::<f64>().ok()?;
+    if !value.is_finite() || value < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "parsed view count fits in i64"
+    )]
+    Some((value * mult).round() as i64)
 }
 
 #[cfg(test)]

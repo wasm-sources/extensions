@@ -4,9 +4,10 @@ use chrono::{Datelike, NaiveDate};
 use ext_common::{
     Response,
     api::{
-        MangaUpdate, MangasPage, SChapter, SManga, STATUS_CANCELLED, STATUS_COMPLETED,
-        STATUS_ON_HIATUS, STATUS_ONGOING, STATUS_UNKNOWN, SourceError,
+        MangaUpdate, MangasPage, SChapter, SManga, STATUS_COMPLETED, STATUS_ON_HIATUS,
+        STATUS_ONGOING, STATUS_UNKNOWN, SourceError,
     },
+    metadata::{chapter_number_string, comic_type_language},
 };
 use scraper::{ElementRef, Html, Selector};
 use serde::Deserialize;
@@ -86,12 +87,13 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
         }
     }
     let mut genres = Vec::new();
-    if let Some(kind) = info.remove("Type") {
-        genres.push(
-            kind.split_once(' ')
-                .map_or(kind.as_str(), |(_, s)| s)
-                .to_owned(),
-        );
+    let kind = info.remove("Type").map(|kind| {
+        kind.split_once(' ')
+            .map_or(kind.as_str(), |(_, s)| s)
+            .to_owned()
+    });
+    if let Some(kind) = &kind {
+        genres.push(kind.clone());
     }
     let mut description = None;
     if let Some(script) = doc
@@ -130,10 +132,14 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
             Some("En Cours") => STATUS_ONGOING,
             Some("Terminé") => STATUS_COMPLETED,
             Some("En Pause") => STATUS_ON_HIATUS,
-            Some("Abandonné") => STATUS_CANCELLED,
+            Some("Abandonné") => 7,
             _ => STATUS_UNKNOWN,
         },
         initialized: true,
+        original_language: kind
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned),
         ..SManga::default()
     })
 }
@@ -197,18 +203,27 @@ pub(crate) fn update(response: &Response, url: String) -> Result<MangaUpdate, So
             .and_then(|p| p.next_siblings().find_map(ElementRef::wrap))
             .and_then(|n| paris_midnight(&text(n)))
             .unwrap_or_default();
-        let chapter_number = if name.starts_with("Chapitre") {
-            link.attr("data-chapter-slug")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(-1.0)
+        let (chapter_number, chapter_num_str) = if name.starts_with("Chapitre") {
+            let parsed = link
+                .attr("data-chapter-slug")
+                .and_then(|s| s.parse::<f64>().ok())
+                .filter(|v| v.is_finite())
+                .unwrap_or(f64::NAN);
+            let f32_num = link
+                .attr("data-chapter-slug")
+                .and_then(|s| s.parse::<f32>().ok())
+                .filter(|v| v.is_finite())
+                .unwrap_or(-1.0);
+            (f32_num, Some(chapter_number_string(parsed)))
         } else {
-            -1.0
+            (-1.0, None)
         };
         chapters.push(SChapter {
             url,
             name,
             date_upload,
             chapter_number,
+            number: chapter_num_str,
             ..SChapter::default()
         });
     }

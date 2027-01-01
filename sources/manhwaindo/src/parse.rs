@@ -2,7 +2,8 @@ use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 use chrono::{DateTime, Duration, Months, Utc};
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ExtraInfo, MangaStats, MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
@@ -109,26 +110,37 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         _ => 0,
     };
 
-    let rating = stat_value(doc, "skor")?.and_then(|v| v.parse::<f64>().ok());
+    let title = jsoup_text(heading);
+    let rating_raw = stat_value(doc, "skor")?.and_then(|v| v.parse::<f64>().ok());
     let year = meta_value(doc, "Tahun Rilis")?;
-    let views = stat_value(doc, "dilihat")?.map(|v| format!("{v} dilihat"));
+    let views_raw = stat_value(doc, "dilihat")?;
     let serialization = meta_value(doc, "Serialisasi")?;
-    let alt_titles: Vec<String> = doc.select(&alt_sel).next().map_or_default(|el| {
-        jsoup_text(el)
-            .split(',')
-            .map(|s| s.trim().to_owned())
-            .collect()
-    });
+    let alt_titles = parse_alt_titles(doc, &alt_sel, &title);
+    let original_language = series_type
+        .as_deref()
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    let manga_stats = MangaStats {
+        views: views_raw.as_deref().and_then(parse_count),
+        ..MangaStats::default()
+    };
+    let rating = rating_raw.and_then(|value| rating_from_scale(value, 10.0, None));
+    let extra_info = build_extra_info(year.as_deref(), serialization.as_deref());
 
+    let views_text = views_raw.as_deref().map(|v| format!("{v} dilihat"));
     let mut md = MarkdownDescription::default();
-    md.rating(rating);
-    md.info(&[series_type.as_deref(), year.as_deref(), views.as_deref()]);
+    md.rating(rating_raw);
+    md.info(&[
+        series_type.as_deref(),
+        year.as_deref(),
+        views_text.as_deref(),
+    ]);
     md.description_element(doc.select(&synopsis_sel).next(), base);
     md.field("Serialisasi", serialization.as_deref());
     md.alt_titles(&alt_titles, "Judul Alternatif");
 
     Ok(SManga {
-        title: Some(jsoup_text(heading)),
+        title: Some(title),
         thumbnail_url: doc
             .select(&cover_sel)
             .next()
@@ -136,10 +148,73 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         author: meta_value(doc, "Penulis")?,
         artist: meta_value(doc, "Artist")?,
         genre,
+        original_language,
         status,
         description: md.build(),
+        stats: manga_stats,
+        rating,
+        extra_info,
+        alt_titles,
         ..SManga::default()
     })
+}
+
+fn parse_alt_titles(doc: &Html, alt_sel: &scraper::Selector, title: &str) -> Vec<String> {
+    let title_trimmed = title.trim();
+    let mut out = Vec::new();
+    if let Some(el) = doc.select(alt_sel).next() {
+        for part in jsoup_text(el).split(',') {
+            let trimmed = part.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !out.iter().any(|existing: &String| existing == trimmed)
+            {
+                out.push(trimmed.to_owned());
+            }
+        }
+    }
+    out
+}
+
+fn build_extra_info(year: Option<&str>, serialization: Option<&str>) -> Vec<ExtraInfo> {
+    let mut out = Vec::new();
+    for (label, raw) in [("Tahun Rilis", year), ("Serialisasi", serialization)] {
+        if let Some(val) = raw.map(str::trim).filter(|s| !s.is_empty()) {
+            out.push(ExtraInfo {
+                label: label.to_owned(),
+                value: val.to_owned(),
+            });
+        }
+    }
+    out
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    static COUNT_RE: std::sync::LazyLock<Option<Regex>> =
+        std::sync::LazyLock::new(|| Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
+    let caps = COUNT_RE.as_ref()?.captures(text)?;
+    let number = caps.get(1)?.as_str();
+    let suffix = caps.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let parsed = number.replace(',', ".").parse::<f64>().ok()?;
+    let scaled = (parsed * multiplier).round();
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "view count is a finite rounded f64"
+    )]
+    Some(scaled as i64)
 }
 
 fn meta_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {

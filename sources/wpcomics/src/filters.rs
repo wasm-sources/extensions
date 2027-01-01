@@ -89,6 +89,15 @@ pub(crate) struct SelectedFilters {
 
 pub(crate) fn status_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
     let intl = i18n::for_lang(&site.lang);
+    if site.has_quirk(Quirk::Raw18DetailsAndStatus) {
+        return vec![
+            (None, "更新日時"),
+            (Some("15"), "新作"),
+            (Some("10"), "閲覧数"),
+            (Some("20"), "お気に入り"),
+            (Some("30"), "章の数"),
+        ];
+    }
     if site.has_quirk(Quirk::BlKomikStatusAndSort) {
         return vec![
             (None, intl.status_all),
@@ -97,10 +106,7 @@ pub(crate) fn status_list(site: &Site) -> Vec<(Option<&'static str>, &'static st
         ];
     }
     if site.has_quirk(Quirk::Raw18DetailsAndStatus) {
-        return vec![
-            (None, intl.status_all),
-            (Some("ongoing"), intl.status_ongoing),
-        ];
+        return Vec::new();
     }
     vec![
         (None, intl.status_all),
@@ -206,6 +212,19 @@ pub(crate) fn build_filters(
                 .collect(),
             default: 0,
         });
+    } else if site.has_quirk(Quirk::Raw18DetailsAndStatus) {
+        out.push(Filter::Select {
+            name: "並び替え".to_owned(),
+            values: sorts.iter().map(|(_, label)| (*label).to_owned()).collect(),
+            default: 0,
+        });
+        if !genres.is_empty() {
+            out.push(Filter::Select {
+                name: intl.genre.to_owned(),
+                values: genres.iter().map(|(_, label)| label.clone()).collect(),
+                default: 0,
+            });
+        }
     } else {
         out.push(Filter::Select {
             name: intl.status.to_owned(),
@@ -258,14 +277,16 @@ pub(crate) fn resolve_filters(
     let (status_pos, sort_pos, genre_pos, website_pos) = if site.has_quirk(Quirk::NetTruyenViet) {
         let base = if genres.is_empty() { 2 } else { 3 };
         (
-            base + 2,
+            Some(base + 2),
             Some(base + 1),
             (!genres.is_empty()).then_some(2),
             Some(base),
         )
+    } else if site.has_quirk(Quirk::Raw18DetailsAndStatus) {
+        (None, Some(0), (!genres.is_empty()).then_some(1), None)
     } else {
         (
-            0,
+            Some(0),
             (!sorts.is_empty()).then_some(1),
             (!genres.is_empty()).then_some(if sorts.is_empty() { 1 } else { 2 }),
             None,
@@ -279,7 +300,7 @@ pub(crate) fn resolve_filters(
         let Some(selected) = change.select_state.and_then(|v| usize::try_from(v).ok()) else {
             continue;
         };
-        if pos == status_pos {
+        if Some(pos) == status_pos {
             status_idx = selected;
         } else if Some(pos) == sort_pos {
             sort_idx = selected;

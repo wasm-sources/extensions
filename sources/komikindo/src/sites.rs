@@ -90,7 +90,7 @@ mod tests {
         assert_eq!(komikindo.manga_list_path, "daftar-manga");
         let bacakomik = site("bacakomik").unwrap();
         assert_eq!(bacakomik.id, 4_383_360_263_234_319_058);
-        assert_eq!(bacakomik.base_url, "https://bacakomik.my");
+        assert_eq!(bacakomik.base_url, "https://bacakomik.cx");
         assert_eq!(bacakomik.manga_list_path, "daftar-komik");
     }
 }

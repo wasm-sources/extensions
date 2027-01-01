@@ -1,5 +1,11 @@
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
-use scraper::{ElementRef, Html};
+use ext_common::api::{
+    ContentRating, ExternalLink, ExtraInfo, MangaRating, MangaStats, MangasPage, Page, ReadingMode,
+    SChapter, SManga, SourceError,
+};
+use ext_common::metadata::{
+    chapter_number_string, comic_type_language, parse_trackers, rating_from_scale,
+};
+use scraper::{ElementRef, Html, Node};
 use url::Url;
 
 use crate::date::parse_chapter_date;
@@ -23,9 +29,9 @@ pub(crate) struct FilterGroup {
 
 pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let sel_post = parse_selector("div.animepost")?;
-    let sel_link = parse_selector("div.animposx > a")?;
-    let sel_title = parse_selector(".tt")?;
-    let sel_img = parse_selector("div.limit img")?;
+    let sel_link = parse_selector("div.animposx > a, h3 > a")?;
+    let sel_title = parse_selector(".tt, h3")?;
+    let sel_img = parse_selector("img")?;
     let sel_next = parse_selector("a.next.page-numbers")?;
 
     let mut mangas = Vec::new();
@@ -41,7 +47,7 @@ pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, Sou
         let thumbnail_url = element
             .select(&sel_img)
             .next()
-            .map(|img| img_attr(base, img));
+            .map(|img| cover_url(base, img));
         mangas.push(SManga {
             url: strip_domain(&abs_url(base, link, "href")),
             title: Some(jsoup_text(title_el)),
@@ -56,10 +62,39 @@ pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, Sou
     })
 }
 
+fn cover_url(base: &Url, img: ElementRef<'_>) -> String {
+    let raw = img_attr(base, img);
+    let base_img = raw.split('?').next().unwrap_or(&raw);
+    strip_cover_size(base_img)
+}
+
+fn strip_cover_size(url: &str) -> String {
+    let Some((stem, ext)) = url.rsplit_once('.') else {
+        return url.to_owned();
+    };
+    if ext.is_empty() || !ext.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+        return url.to_owned();
+    }
+    let Some((prefix, dims)) = stem.rsplit_once('-') else {
+        return url.to_owned();
+    };
+    let Some((w, h)) = dims.split_once('x') else {
+        return url.to_owned();
+    };
+    let is_match = (w == "236" && !h.is_empty() && h.bytes().all(|b| b.is_ascii_digit()))
+        || (h == "319" && !w.is_empty() && w.bytes().all(|b| b.is_ascii_digit()));
+    if is_match {
+        format!("{prefix}.{ext}")
+    } else {
+        url.to_owned()
+    }
+}
+
 pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let sel_title = parse_selector("h1.entry-title")?;
-    let sel_thumb = parse_selector(".thumb img")?;
+    let sel_thumb = parse_selector(".thumb img, .ks-cover img")?;
     let sel_desc_p = parse_selector("div.desc > .entry-content-single p")?;
+    let sel_sinopsis_p = parse_selector("#sinopsis > p")?;
 
     let raw_title = doc
         .select(&sel_title)
@@ -72,14 +107,14 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .trim()
         .to_owned();
 
-    let thumbnail_url = doc.select(&sel_thumb).next().map(|img| {
-        let url = img_attr(base, img);
-        url.split('?').next().unwrap_or(&url).to_owned()
-    });
-
+    let thumbnail_url = doc
+        .select(&sel_thumb)
+        .next()
+        .map(|img| cover_url(base, img));
     let author = extract_info(doc, &["Author", "Pengarang"])?;
     let artist = extract_info(doc, &["Artis", "Ilustrator"])?;
-    let genre = extract_genres(doc)?;
+    let genres = extract_genres(doc)?;
+    let genre = Some(genres.join(", "));
     let manga_status = parse_status(extract_info(doc, &["Status"])?.as_deref());
 
     let raw_desc = doc
@@ -90,28 +125,186 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     let cleaned_desc = raw_desc
         .split_once("bercerita tentang ")
         .map_or(raw_desc.as_str(), |(_, after)| after);
-    let alt_titles = extract_info(doc, &["Judul Alternatif"])?;
-    let description = build_description(
-        Some(cleaned_desc),
-        alt_titles.as_deref(),
-        "Judul Alternatif",
-    );
+    let alt_raw = extract_info(doc, &["Judul Alternatif"])?;
+    let alt_titles: Vec<String> = alt_raw.as_deref().map_or_default(|raw| {
+        raw.split(", ")
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect()
+    });
+    let sinopsis = doc
+        .select(&sel_sinopsis_p)
+        .map(jsoup_text)
+        .collect::<Vec<_>>()
+        .join(" ");
+    let desc_text = if cleaned_desc.trim().is_empty() {
+        sinopsis.as_str()
+    } else {
+        cleaned_desc
+    };
+    let description = build_description(Some(desc_text), alt_raw.as_deref(), "Judul Alternatif");
+
+    let (external_links, extra_info, rating, content_rating, stats, reading_mode) =
+        parse_extended_details(doc, base)?;
+    let trackers = parse_trackers(external_links.iter().map(|link| link.url.as_str()));
+    let original_language = extract_info(doc, &["Jenis Komik"])?
+        .as_deref()
+        .and_then(comic_type_language)
+        .map(str::to_owned);
 
     Ok(SManga {
         title: Some(title),
         thumbnail_url,
         author,
         artist,
-        genre: Some(genre),
+        genre,
+        genres,
         status: manga_status,
         description,
         initialized: true,
+        alt_titles,
+        original_language,
+        content_rating,
+        rating,
+        external_links,
+        extra_info,
+        trackers,
+        stats,
+        reading_mode,
         ..SManga::default()
     })
 }
 
+type ExtendedDetails = (
+    Vec<ExternalLink>,
+    Vec<ExtraInfo>,
+    Option<MangaRating>,
+    Option<ContentRating>,
+    MangaStats,
+    Option<ReadingMode>,
+);
+
+fn parse_extended_details(doc: &Html, base: &Url) -> Result<ExtendedDetails, SourceError> {
+    let sel_links = parse_selector(".ks-facts .name a")?;
+    let sel_age = parse_selector(".ks-date")?;
+    let sel_rating = parse_selector("[itemprop=ratingValue], .ks-kicker strong")?;
+    let sel_dir = parse_selector(".ks-direction")?;
+
+    let external_links: Vec<ExternalLink> = doc
+        .select(&sel_links)
+        .map(|a| ExternalLink {
+            label: jsoup_text(a),
+            url: abs_url(base, a, "href"),
+            language: None,
+        })
+        .collect();
+
+    let age: String = doc
+        .select(&sel_age)
+        .map(jsoup_text)
+        .collect::<Vec<_>>()
+        .join(" ");
+    let content_rating = if age.contains("18 Tahun") {
+        Some(ContentRating::Adults)
+    } else if age.contains("Semua umur") {
+        Some(ContentRating::Everyone)
+    } else {
+        None
+    };
+
+    let rating = doc.select(&sel_rating).next().and_then(parse_rating);
+
+    let mut extra_info = Vec::new();
+    for label in ["Rilis", "Serialisasi"] {
+        if let Some(value) = extract_info(doc, &[label])? {
+            extra_info.push(ExtraInfo {
+                label: label.to_owned(),
+                value,
+            });
+        }
+    }
+
+    let views = extract_info(doc, &["Jumlah Pembaca"])?
+        .as_deref()
+        .and_then(parse_indonesian_count);
+    let stats = MangaStats {
+        views,
+        likes: None,
+        followers: None,
+    };
+
+    let dir_text: String = doc
+        .select(&sel_dir)
+        .map(jsoup_text)
+        .collect::<Vec<_>>()
+        .join(" ");
+    let reading_mode = dir_text
+        .contains("dari kanan ke kiri")
+        .then_some(ReadingMode::RightToLeft);
+
+    Ok((
+        external_links,
+        extra_info,
+        rating,
+        content_rating,
+        stats,
+        reading_mode,
+    ))
+}
+
+fn parse_rating(element: ElementRef<'_>) -> Option<MangaRating> {
+    let value = jsoup_text(element).parse::<f64>().ok()?;
+    let votes = element
+        .attr("title")
+        .and_then(|title| title.split(' ').next())
+        .and_then(|token| token.parse::<i32>().ok());
+    #[expect(clippy::float_cmp, reason = "site displays literal 7 when unrated")]
+    if value == 7.0 && votes.is_none() {
+        return None;
+    }
+    rating_from_scale(value, 10.0, votes)
+}
+
+fn parse_indonesian_count(raw: &str) -> Option<i64> {
+    let normalized = raw.replace("rb", "K").replace("jt", "M");
+    let mut parts = normalized.split_whitespace();
+    let num_part = parts.next()?;
+    let suffix = parts.next().unwrap_or("");
+    let combined = format!("{num_part}{suffix}");
+    let (digits, mult) = if let Some(n) = combined
+        .strip_suffix('K')
+        .or_else(|| combined.strip_suffix('k'))
+    {
+        (n, 1_000.0)
+    } else if let Some(n) = combined
+        .strip_suffix('M')
+        .or_else(|| combined.strip_suffix('m'))
+    {
+        (n, 1_000_000.0)
+    } else if let Some(n) = combined
+        .strip_suffix('B')
+        .or_else(|| combined.strip_suffix('b'))
+    {
+        (n, 1_000_000_000.0)
+    } else {
+        (num_part, 1.0)
+    };
+    let clean = digits.replace(',', "");
+    let value = clean.parse::<f64>().ok()?;
+    if !value.is_finite() || value < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "parsed view count fits in i64"
+    )]
+    Some((value * mult).round() as i64)
+}
+
 fn extract_info(doc: &Html, labels: &[&str]) -> Result<Option<String>, SourceError> {
-    let sel_spans = parse_selector(".infox .spe span")?;
+    let sel_spans = parse_selector(".spe > span, .ks-facts > span")?;
     let spans: Vec<ElementRef<'_>> = doc.select(&sel_spans).collect();
     let matched = labels.iter().find_map(|label| {
         let needle = label.to_lowercase();
@@ -129,24 +322,20 @@ fn extract_info(doc: &Html, labels: &[&str]) -> Result<Option<String>, SourceErr
     }))
 }
 
-fn extract_genres(doc: &Html) -> Result<String, SourceError> {
-    let sel_links = parse_selector(".infox a")?;
+fn extract_genres(doc: &Html) -> Result<Vec<String>, SourceError> {
+    let sel_links = parse_selector(".genre-info a, .ks-genres a, span a")?;
     let genres: Vec<String> = doc
         .select(&sel_links)
         .filter(|a| is_genre_link(*a))
         .map(jsoup_text)
         .collect();
-    Ok(genres.join(", "))
+    Ok(genres)
 }
 
 fn is_genre_link(link: ElementRef<'_>) -> bool {
-    let mut in_matching_spe_span = false;
     for ancestor in link.ancestors().filter_map(ElementRef::wrap) {
         let el = ancestor.value();
-        if el.classes().any(|c| c == "infox") {
-            return false;
-        }
-        if el.classes().any(|c| c == "genre-info") {
+        if el.classes().any(|c| c == "genre-info" || c == "ks-genres") {
             return true;
         }
         if el.name() == "span"
@@ -155,9 +344,6 @@ fn is_genre_link(link: ElementRef<'_>) -> bool {
                 GENRE_LABELS.iter().any(|prefix| text.starts_with(prefix))
             })
         {
-            in_matching_spe_span = true;
-        }
-        if in_matching_spe_span && el.classes().any(|c| c == "spe") {
             return true;
         }
     }
@@ -189,6 +375,7 @@ pub(crate) fn parse_chapters(
     let sel_items = parse_selector("#chapter_list li")?;
     let sel_link = parse_selector(".lchx a")?;
     let sel_date = parse_selector(".dt a")?;
+    let sel_chapter = parse_selector("chapter")?;
 
     let mut chapters = Vec::new();
     for element in doc.select(&sel_items) {
@@ -200,14 +387,45 @@ pub(crate) fn parse_chapters(
             .select(&sel_date)
             .next()
             .map_or(0, |el| parse_chapter_date(&jsoup_text(el), now_ms));
+        let number = link
+            .select(&sel_chapter)
+            .next()
+            .and_then(|el| jsoup_text(el).parse::<f64>().ok())
+            .map(chapter_number_string);
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
-            name: jsoup_text(link),
+            name: text_without_small(link),
             date_upload,
+            number,
             ..SChapter::default()
         });
     }
     Ok(chapters)
+}
+
+fn text_without_small(el: ElementRef<'_>) -> String {
+    let mut raw = String::new();
+    collect_text_excluding_small(el, &mut raw);
+    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn collect_text_excluding_small(el: ElementRef<'_>, out: &mut String) {
+    for child in el.children() {
+        match child.value() {
+            Node::Text(text) => out.push_str(text),
+            Node::Element(tag) if tag.name() != "small" => {
+                if let Some(child_el) = ElementRef::wrap(child) {
+                    collect_text_excluding_small(child_el, out);
+                }
+            }
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
+        }
+    }
 }
 
 pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {

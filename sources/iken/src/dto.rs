@@ -2,16 +2,15 @@ use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use chrono::DateTime;
-use ext_common::api::{ChapterThumbnail, Page, SChapter, SManga, SourceError};
+use ext_common::api::{
+    ChapterThumbnail, Page, SChapter, SManga, STATUS_CANCELLED, STATUS_COMPLETED, STATUS_DROPPED,
+    STATUS_ONGOING, STATUS_UNKNOWN, STATUS_UPCOMING, SourceError,
+};
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::{ElementRef, Html, Node};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
-
-const STATUS_UNKNOWN: i32 = 0;
-const STATUS_ONGOING: i32 = 1;
-const STATUS_COMPLETED: i32 = 2;
-const STATUS_CANCELLED: i32 = 5;
 
 static NUMBER_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new("[0-9]+").ok());
 
@@ -114,7 +113,20 @@ impl Manga {
             author: self.author.clone().filter(|value| !value.is_empty()),
             artist: self.artist.clone().filter(|value| !value.is_empty()),
             description: Some(self.description()),
+            alt_titles: self
+                .alternative_titles
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .map(str::to_owned)
+                .into_iter()
+                .collect(),
             genre: Some(self.genre_string()),
+            original_language: self
+                .series_type
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
             status: self.status_code(),
             memo,
             ..SManga::default()
@@ -139,9 +151,11 @@ impl Manga {
 
     fn status_code(&self) -> i32 {
         match self.series_status.as_deref() {
-            Some("ONGOING" | "COMING_SOON" | "MASS_RELEASED") => STATUS_ONGOING,
+            Some("ONGOING" | "MASS_RELEASED") => STATUS_ONGOING,
+            Some("COMING_SOON") => STATUS_UPCOMING,
             Some("COMPLETED") => STATUS_COMPLETED,
-            Some("CANCELLED" | "DROPPED") => STATUS_CANCELLED,
+            Some("CANCELLED") => STATUS_CANCELLED,
+            Some("DROPPED") => STATUS_DROPPED,
             _ => STATUS_UNKNOWN,
         }
     }

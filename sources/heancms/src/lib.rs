@@ -135,6 +135,7 @@ impl HeanCms {
                     &self.config.cover_path,
                     &self.config.manga_sub_directory,
                     format,
+                    self.config.rating_max,
                 )
             })
             .collect();
@@ -196,6 +197,7 @@ impl HeanCms {
             &self.config.cover_path,
             &self.config.manga_sub_directory,
             format,
+            self.config.rating_max,
         ))
     }
 

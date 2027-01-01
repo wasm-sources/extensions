@@ -1,5 +1,6 @@
 use chrono::DateTime;
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::chapter_number_string;
 use scraper::{Html, Selector};
 use serde::Deserialize;
 use serde_json::Map;
@@ -95,6 +96,7 @@ impl MangaDetailResponseDto {
                 self.detail.description.as_deref(),
                 self.detail.others_name.as_deref(),
             ),
+            alt_titles: clean_alt_titles(self.detail.others_name.as_deref(), &self.detail.name),
             genre,
             status,
             thumbnail_url: self
@@ -143,7 +145,7 @@ pub(crate) struct ChapterDto {
     #[serde(rename = "chapter_title")]
     pub title: Option<String>,
     #[serde(rename = "chapter_number")]
-    pub number: f32,
+    pub number: f64,
     #[serde(rename = "chapter_date_published")]
     pub date_published: Option<String>,
 }
@@ -156,19 +158,30 @@ impl ChapterDto {
 
     #[must_use]
     pub(crate) fn to_s_chapter(&self, chapter_url: String) -> SChapter {
-        let number = self.number();
+        let number_str = self.number();
         let name = self
             .title
             .as_deref()
             .filter(|title| !title.trim().is_empty())
             .map_or_else(
-                || format!("Chapter {number}"),
-                |title| format!("Ch. {number} - {title}"),
+                || format!("Chapter {number_str}"),
+                |title| format!("Ch. {number_str} - {title}"),
             );
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32 for pre-1.7 compatibility"
+        )]
+        let chapter_number = if self.number.is_finite() {
+            self.number as f32
+        } else {
+            -1.0
+        };
         SChapter {
             url: chapter_url,
             name,
-            chapter_number: self.number,
+            chapter_number,
+            number: Some(chapter_number_string(self.number)),
             scanlator: None,
             date_upload: parse_instant(self.date_published.as_deref()),
             memo: Map::new(),
@@ -225,7 +238,22 @@ fn join_non_empty<'a>(items: impl Iterator<Item = &'a str>) -> Option<String> {
 }
 
 #[must_use]
-pub(crate) fn format_chapter_number(number: f32) -> String {
+fn clean_alt_titles(raw: Option<&str>, title: &str) -> Vec<String> {
+    let title_trimmed = title.trim();
+    let mut out = Vec::new();
+    for part in raw.unwrap_or_default().split([',', ';']) {
+        let trimmed = part.trim();
+        if !trimmed.is_empty()
+            && !trimmed.eq_ignore_ascii_case(title_trimmed)
+            && !out.iter().any(|existing: &String| existing == trimmed)
+        {
+            out.push(trimmed.to_owned());
+        }
+    }
+    out
+}
+
+pub(crate) fn format_chapter_number(number: f64) -> String {
     let formatted = number.to_string();
     formatted
         .strip_suffix(".0")

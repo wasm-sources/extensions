@@ -573,7 +573,9 @@ impl Kemono {
             reason = "chapter_number is f32 in SChapter"
         )]
         for (idx, chapter) in final_chapters.iter_mut().enumerate() {
-            chapter.chapter_number = (total - idx) as f32;
+            let n = total - idx;
+            chapter.chapter_number = n as f32;
+            chapter.number = Some(n.to_string());
         }
 
         Ok((final_chapters, (!new_only).then_some(pages)))
@@ -932,6 +934,7 @@ impl Source for Kemono {
                     let mut ch = post.to_schapter(&prefs.post_date);
                     "Post".clone_into(&mut ch.name);
                     ch.chapter_number = 1.0;
+                    ch.number = Some("1".to_owned());
                     vec![ch]
                 } else {
                     Vec::new()

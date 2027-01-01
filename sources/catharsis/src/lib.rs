@@ -155,6 +155,9 @@ impl Catharsis {
         if self.has_quirk(Quirk::ApiAcceptHeader) {
             req = req.header("Accept", "application/json, text/plain, */*");
         }
+        if self.has_quirk(Quirk::CatharsisWorldReader) {
+            req = req.header("X-Catharsis-Web", "1");
+        }
         req.header("System", &self.config.system_header)
             .header("X-FK-Sistema", &self.config.system_id)
     }

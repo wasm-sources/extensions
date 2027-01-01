@@ -1,5 +1,6 @@
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga, UpdateStrategy};
+use ext_common::api::{ContentAccess, ExtraInfo, SChapter, SManga, UpdateStrategy};
+use ext_common::metadata::chapter_number_string;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 use url::Url;
@@ -80,6 +81,13 @@ impl MangaDetailsDto {
                 self.description.as_deref(),
                 self.alt_titles.as_deref(),
             ),
+            alt_titles: clean_alt_titles(self.alt_titles.as_deref(), &self.title),
+            extra_info: self.release_year.map_or_default(|year| {
+                vec![ExtraInfo {
+                    label: "Released".to_owned(),
+                    value: year.to_string(),
+                }]
+            }),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
@@ -91,7 +99,7 @@ impl MangaDetailsDto {
 #[derive(Deserialize)]
 pub(crate) struct ChapterDto {
     id: i32,
-    chapter_number: f32,
+    chapter_number: f64,
     pub is_locked: bool,
     released_at: Option<String>,
     created_at: Option<String>,
@@ -100,7 +108,7 @@ pub(crate) struct ChapterDto {
 impl ChapterDto {
     #[must_use]
     pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
-        let number = format_chapter_number(self.chapter_number);
+        let number_str = format_chapter_number(self.chapter_number);
         let date_str = self
             .released_at
             .as_deref()
@@ -108,14 +116,26 @@ impl ChapterDto {
             .or(self.created_at.as_deref());
         let mut memo = Map::new();
         memo.insert(MEMO_CHAPTER_ID.to_owned(), Value::from(self.id));
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32 for pre-1.7 compatibility"
+        )]
+        let chapter_number = if self.chapter_number.is_finite() {
+            self.chapter_number as f32
+        } else {
+            -1.0
+        };
         SChapter {
-            url: format!("/manga/{manga_slug}/chapter-{number}"),
-            name: if self.is_locked {
-                format!("🔒 Chapter {number}")
+            url: format!("/manga/{manga_slug}/chapter-{number_str}"),
+            name: format!("Chapter {number_str}"),
+            chapter_number,
+            number: Some(chapter_number_string(self.chapter_number)),
+            content_access: if self.is_locked {
+                ContentAccess::Locked
             } else {
-                format!("Chapter {number}")
+                ContentAccess::Open
             },
-            chapter_number: self.chapter_number,
             scanlator: None,
             date_upload: parse_instant(date_str),
             memo,
@@ -141,7 +161,16 @@ fn trim_non_empty(raw: Option<&str>) -> Option<String> {
         .map(str::to_owned)
 }
 
-fn format_chapter_number(number: f32) -> String {
+fn clean_alt_titles(raw: Option<&str>, title: &str) -> Vec<String> {
+    let title_trimmed = title.trim();
+    raw.map(str::trim)
+        .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case(title_trimmed))
+        .map(str::to_owned)
+        .into_iter()
+        .collect()
+}
+
+fn format_chapter_number(number: f64) -> String {
     let s = number.to_string();
     s.strip_suffix(".0").unwrap_or(&s).to_owned()
 }

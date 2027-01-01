@@ -1,5 +1,6 @@
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga, UpdateStrategy};
+use ext_common::api::{ContentAccess, ExtraInfo, SChapter, SManga, UpdateStrategy};
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use serde::Deserialize;
 use serde_json::Map;
 use url::Url;
@@ -58,6 +59,24 @@ impl ComicDto {
         let year_str = self.year.map(|year| year.to_string());
         md.field("Year", year_str.as_deref());
         md.alt_titles(&self.alt_titles);
+        let extra_info = year_str
+            .into_iter()
+            .map(|value| ExtraInfo {
+                label: "Year".to_owned(),
+                value,
+            })
+            .collect();
+        let mut alt_titles = Vec::new();
+        let main_title = self.title.trim();
+        for alt in &self.alt_titles {
+            let trimmed = alt.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(main_title)
+                && !alt_titles.iter().any(|existing| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
 
         let mut tags = Vec::new();
         if let Some(comic_type) = &self.comic_type {
@@ -76,7 +95,7 @@ impl ComicDto {
             Some("ONGOING") => 1,
             Some("END") => 2,
             Some("END_SEASON") => 6,
-            Some("DROP") => 5,
+            Some("DROP") => 7,
             _ => 0,
         };
 
@@ -95,6 +114,13 @@ impl ComicDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
             memo: Map::new(),
+            alt_titles,
+            original_language: self
+                .comic_type
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            extra_info,
             ..Default::default()
         }
     }
@@ -130,17 +156,19 @@ pub(crate) struct ChapterDto {
 
 impl ChapterDto {
     pub(crate) fn to_schapter(&self, chapter_url: String) -> SChapter {
-        let mut name = String::new();
-        if self.is_locked {
-            name.push_str("🔒 ");
-        }
-        name.push_str("Chapter ");
+        let mut name = String::from("Chapter ");
         name.push_str(&self.number);
         if let Some(title) = self.title.as_deref().filter(|t| !t.trim().is_empty()) {
             name.push_str(": ");
             name.push_str(title);
         }
 
+        let parsed_number = self
+            .number
+            .parse::<f64>()
+            .ok()
+            .filter(|value| value.is_finite())
+            .unwrap_or(f64::NAN);
         let chapter_number = self
             .number
             .parse::<f32>()
@@ -160,6 +188,12 @@ impl ChapterDto {
             scanlator: None,
             date_upload,
             memo: Map::new(),
+            number: Some(chapter_number_string(parsed_number)),
+            content_access: if self.is_locked {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
             ..Default::default()
         }
     }
@@ -228,7 +262,9 @@ mod tests {
         )
         .unwrap();
         let ch = dto.to_schapter("/comic/slug/chapter/abc".to_owned());
-        assert_eq!(ch.name, "🔒 Chapter 39.5: Hiatus");
+        assert_eq!(ch.name, "Chapter 39.5: Hiatus");
+        assert_eq!(ch.content_access, ContentAccess::Locked);
+        assert_eq!(ch.number.as_deref(), Some("39.5"));
         assert!((ch.chapter_number - 39.5).abs() < f32::EPSILON);
         assert_eq!(ch.date_upload, 1_793_532_929_488);
     }

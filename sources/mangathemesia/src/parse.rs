@@ -2,6 +2,7 @@ use std::sync::LazyLock;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
@@ -273,6 +274,7 @@ pub(crate) fn parse_details(
         site,
     )?;
     manga.description = description(root, site)?;
+    manga.alt_titles = alt_titles(root, site)?;
     let mut genres = if site.has(Quirk::LectorHentaiDetails) {
         lector::genre_names(doc)?
     } else {
@@ -297,6 +299,7 @@ pub(crate) fn parse_details(
     .map(own_text)
     .filter(|value| !value.is_empty())
     {
+        manga.original_language = comic_type_language(&kind).map(str::to_owned);
         genres.push(kind);
     }
     manga.genre = Some(
@@ -354,6 +357,25 @@ fn resize_cover(url: &str) -> Option<String> {
     let prefix = if existing.is_empty() { "" } else { "&" };
     url.set_query(Some(&format!("{existing}{prefix}resize=165,225")));
     Some(url.into())
+}
+
+fn alt_titles(root: ElementRef<'_>, site: &Site) -> Result<Vec<String>, SourceError> {
+    let Some(alt) = first_metadata(
+        root,
+        site.series_alt_name_selector.as_deref(),
+        &ALT_SELECTOR,
+        site,
+    )?
+    .map(own_text)
+    .filter(|value| !value.is_empty()) else {
+        return Ok(Vec::new());
+    };
+    Ok(alt
+        .split(['|', '/', '•', ',', ';'])
+        .map(str::trim)
+        .filter(|part| !part.is_empty())
+        .map(str::to_owned)
+        .collect())
 }
 
 fn description(root: ElementRef<'_>, site: &Site) -> Result<Option<String>, SourceError> {
@@ -505,10 +527,9 @@ pub(crate) fn parse_status(value: Option<&str>, site: &Site) -> i32 {
         "cancelado",
         "cancellato",
         "cancelados",
-        "dropped",
         "discontinued",
-        "abandonné",
     ];
+    let dropped = ["dropped", "abandonné"];
     let hiatus = [
         "hiatus",
         "on hold",
@@ -523,6 +544,7 @@ pub(crate) fn parse_status(value: Option<&str>, site: &Site) -> i32 {
         (1, ongoing.as_slice()),
         (2, completed.as_slice()),
         (5, cancelled.as_slice()),
+        (7, dropped.as_slice()),
         (6, hiatus.as_slice()),
     ]
     .into_iter()

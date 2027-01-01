@@ -1,6 +1,7 @@
 use chrono::{DateTime, Local, Months, NaiveDate, TimeDelta, TimeZone, Utc};
 use ext_common::api::{SChapter, SManga, SourceError};
 use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
@@ -84,14 +85,22 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .select(&cover_sel)
         .next()
         .and_then(|img| image_url(img, base));
-    let genre = genres(doc)?;
+    let kind = summary_content(doc, "Type")?;
+    let original_language = kind
+        .as_deref()
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    let genre = genres(doc, kind)?;
+    let alt_titles = parse_alt_titles(doc, &title)?;
     Ok(SManga {
         title: Some(title),
         thumbnail_url,
         author: joined_links(doc, ".author-content a")?,
         artist: joined_links(doc, ".artist-content a")?,
         description: description(doc, base)?,
+        alt_titles,
         genre,
+        original_language,
         status: status(doc)?,
         ..SManga::default()
     })
@@ -140,13 +149,13 @@ fn non_empty(text: String) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
-fn genres(doc: &Html) -> Result<Option<String>, SourceError> {
+fn genres(doc: &Html, kind: Option<String>) -> Result<Option<String>, SourceError> {
     let mut names: Vec<String> = Vec::new();
     for css in [".mrm-genres__list a", ".tags-content a"] {
         let sel = parse_selector(css)?;
         names.extend(doc.select(&sel).map(jsoup_text));
     }
-    if let Some(kind) = summary_content(doc, "Type")? {
+    if let Some(kind) = kind {
         names.push(kind);
     }
     let mut seen = std::collections::HashSet::new();
@@ -154,25 +163,37 @@ fn genres(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(non_empty(names.join(", ")))
 }
 
-fn description(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
-    let summary_sel = parse_selector(".summary__content")?;
+fn parse_alt_titles(doc: &Html, title: &str) -> Result<Vec<String>, SourceError> {
     let alt_sel = parse_selector("#mrm-hero-alt-text")?;
-    let mut markdown = MarkdownDescription::default();
-    if let Some(summary) = doc.select(&summary_sel).next() {
-        markdown.description_html(&summary.html(), base.as_str(), false);
-    }
     let alt_text = doc
         .select(&alt_sel)
         .next()
         .map_or_else(String::new, jsoup_text);
+    if alt_text.is_empty() {
+        return Ok(Vec::new());
+    }
     let separator =
         Regex::new(ALT_TITLE_SEPARATOR).map_err(|error| SourceError::Other(error.to_string()))?;
-    let titles: Vec<String> = if alt_text.is_empty() {
-        Vec::new()
-    } else {
-        separator.split(&alt_text).map(str::to_owned).collect()
-    };
-    markdown.alt_titles(&titles, "Alternative Names");
+    let title_trimmed = title.trim();
+    let mut out = Vec::new();
+    for part in separator.split(&alt_text) {
+        let trimmed = part.trim();
+        if !trimmed.is_empty()
+            && !trimmed.eq_ignore_ascii_case(title_trimmed)
+            && !out.iter().any(|existing: &String| existing == trimmed)
+        {
+            out.push(trimmed.to_owned());
+        }
+    }
+    Ok(out)
+}
+
+fn description(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
+    let summary_sel = parse_selector(".summary__content")?;
+    let mut markdown = MarkdownDescription::default();
+    if let Some(summary) = doc.select(&summary_sel).next() {
+        markdown.description_html(&summary.html(), base.as_str(), false);
+    }
     Ok(markdown.build())
 }
 

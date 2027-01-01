@@ -1,8 +1,8 @@
 use std::collections::HashMap;
-use std::fmt::Write;
 
 use chrono::{DateTime, NaiveDateTime};
 use ext_common::api::{SChapter, SManga};
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use serde::Deserialize;
 
 const STATUS_UNKNOWN: i32 = 0;
@@ -10,6 +10,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_UPCOMING: i32 = 8;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -115,24 +116,24 @@ impl TachiyomiMangaDto {
                 .join(", ")
         });
 
-        let mut description = String::new();
-        if let Some(alt_names) = &self.alternative_names {
-            let joined = alt_names
-                .iter()
-                .map(|title| title.content.as_str())
-                .collect::<Vec<_>>()
-                .join(" / ");
-            if !joined.is_empty() {
-                let _formatted = write!(description, "Альтернативные названия:\n{joined}\n\n");
-            }
-        }
-        if let Some(desc) = self
+        let title = pick_title(self.titles.as_deref());
+        let description = self
             .localizations
             .as_ref()
             .and_then(|locs| locs.iter().find(|loc| loc.lang == "RU"))
-            .and_then(|loc| loc.description.as_deref())
-        {
-            description.push_str(desc);
+            .and_then(|loc| loc.description.clone());
+        let title_trimmed = title.trim();
+        let mut alt_titles = Vec::new();
+        for alt in self.alternative_names.iter().flatten() {
+            let trimmed = alt.content.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !alt_titles
+                    .iter()
+                    .any(|existing: &String| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
         }
 
         let genre = build_genre_string(
@@ -141,14 +142,23 @@ impl TachiyomiMangaDto {
             self.formats.as_deref(),
             self.labels.as_deref(),
         );
+        let original_language = match self.manga_type.as_deref() {
+            Some("OEL_MANGA") => Some("en"),
+            Some("RU_MANGA") => Some("ru"),
+            Some(other) => comic_type_language(other),
+            None => None,
+        }
+        .map(str::to_owned);
 
         SManga {
             url: format!("{},,{}", self.id, self.slug),
-            title: Some(pick_title(self.titles.as_deref())),
+            title: Some(title),
             artist,
             author,
-            description: Some(description),
+            description,
+            alt_titles,
             genre: Some(genre),
+            original_language,
             status: parse_status(self.status.as_deref()),
             thumbnail_url: self.cover.and_then(|c| c.original).map(|o| o.url),
             initialized: true,
@@ -218,6 +228,17 @@ impl TachiyomiChaptersDto {
                     .updated_at
                     .as_deref()
                     .or(chapter.created_at.as_deref());
+                let parsed_number = chapter.number.parse::<f64>().ok();
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "SChapter.chapter_number is f32 for pre-1.7 compatibility"
+                )]
+                let chapter_number = match parsed_number {
+                    Some(value) if value.is_finite() => value as f32,
+                    Some(_) => -1.0,
+                    None => -2.0,
+                };
                 SChapter {
                     url: format!("{manga_url},,{},,{}", chapter.id, chapter.slug),
                     name: format!(
@@ -227,7 +248,9 @@ impl TachiyomiChaptersDto {
                         chapter.name.as_deref().unwrap_or("")
                     ),
                     date_upload: parse_iso_datetime(date_str),
-                    chapter_number: chapter.number.parse::<f32>().unwrap_or(-2.0),
+                    chapter_number,
+                    volume: chapter.volume.parse::<i32>().ok().map(|v| v.to_string()),
+                    number: parsed_number.map(chapter_number_string),
                     scanlator: (!scanlator.is_empty()).then_some(scanlator),
                     ..SChapter::default()
                 }
@@ -365,7 +388,8 @@ fn build_genre_string(
 pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     match status {
         Some("FINISHED") => STATUS_COMPLETED,
-        Some("ONGOING" | "ANNOUNCE") => STATUS_ONGOING,
+        Some("ONGOING") => STATUS_ONGOING,
+        Some("ANNOUNCE") => STATUS_UPCOMING,
         Some("HIATUS") => STATUS_ON_HIATUS,
         Some("CANCELLED") => STATUS_CANCELLED,
         _ => STATUS_UNKNOWN,
@@ -493,9 +517,10 @@ mod tests {
         assert_eq!(manga.title.as_deref(), Some("Русское название"));
         assert_eq!(manga.author.as_deref(), Some("Author A"));
         assert_eq!(manga.artist.as_deref(), Some("Author A, Artist B"));
+        assert_eq!(manga.description.as_deref(), Some("Описание манги."));
         assert_eq!(
-            manga.description.as_deref(),
-            Some("Альтернативные названия:\nAlt 1 / Alt 2\n\nОписание манги.")
+            manga.alt_titles,
+            vec!["Alt 1".to_owned(), "Alt 2".to_owned()]
         );
         assert_eq!(
             manga.genre.as_deref(),

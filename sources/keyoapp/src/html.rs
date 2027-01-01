@@ -141,7 +141,7 @@ pub(crate) fn parse_status(el: Option<ElementRef<'_>>) -> i32 {
     match first.as_str() {
         "ongoing" => 1,
         "completed" => 2,
-        "dropped" => 5,
+        "dropped" => 7,
         "paused" | "hiatus" => 6,
         _ => 0,
     }

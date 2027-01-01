@@ -2,6 +2,7 @@ use std::collections::HashSet;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
+use ext_common::api::ExtraInfo;
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
 use ext_common::markdown::MarkdownDescription;
 use scraper::{ElementRef, Html};
@@ -116,9 +117,18 @@ pub(crate) fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SM
             .map(jsoup_text)
             .filter(|text| !text.is_empty())
     });
+    let tahun = sidebar_field(doc, "tahun")?;
     let mut description = MarkdownDescription::default();
     description.description_text(summary.as_deref().unwrap_or_default());
-    description.field("Tahun", sidebar_field(doc, "tahun")?.as_deref());
+    description.field("Tahun", tahun.as_deref());
+    let extra_info = tahun
+        .filter(|value| !value.trim().is_empty())
+        .map(|value| ExtraInfo {
+            label: "Tahun".to_owned(),
+            value,
+        })
+        .into_iter()
+        .collect();
     let author = sidebar_field(doc, "author")?;
     let artist = sidebar_field(doc, "artist")?;
 
@@ -149,6 +159,7 @@ pub(crate) fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SM
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
         initialized: true,
+        extra_info,
         ..SManga::default()
     })
 }

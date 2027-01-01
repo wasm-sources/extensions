@@ -1,7 +1,9 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
+use ext_common::api::ContentAccess;
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::chapter_number_string;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use serde::{Deserialize, Serialize};
@@ -81,7 +83,7 @@ pub(crate) struct ChapterListDto {
 #[derive(Deserialize)]
 pub(crate) struct ChapterDto {
     pub title: Option<String>,
-    pub number: f32,
+    pub number: f64,
     pub slug: String,
     pub created_at: String,
     pub lock_type: String,
@@ -204,6 +206,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SMang
         .ok_or_else(|| SourceError::Other("missing manga title h1".to_owned()))?;
 
     let description = parse_description(doc, &site.alt_title_label)?;
+    let alt_titles = parse_alt_titles(doc, &title)?;
     let author = info_value(doc, &site.author_label)?;
     let artist = info_value(doc, &site.artist_label)?;
 
@@ -233,6 +236,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SMang
         genre,
         status,
         thumbnail_url,
+        alt_titles,
         ..SManga::default()
     })
 }
@@ -260,6 +264,28 @@ fn parse_description(doc: &Html, alt_title_label: &str) -> Result<Option<String>
     }
     let trimmed = out.trim();
     Ok((!trimmed.is_empty()).then(|| trimmed.to_owned()))
+}
+
+fn parse_alt_titles(doc: &Html, main_title: &str) -> Result<Vec<String>, SourceError> {
+    let other_sel = parse_selector("span#comic-othername")?;
+    let mut out = Vec::new();
+    let main = main_title.trim();
+    if let Some(other) = doc.select(&other_sel).next().and_then(text_or_null) {
+        let mut parts = vec![other.as_str()];
+        for sep in ["; ", ", ", " | ", " / "] {
+            parts = parts.into_iter().flat_map(|part| part.split(sep)).collect();
+        }
+        for part in parts {
+            let trimmed = part.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(main)
+                && !out.iter().any(|existing| existing == trimmed)
+            {
+                out.push(trimmed.to_owned());
+            }
+        }
+    }
+    Ok(out)
 }
 
 fn parse_status(doc: &Html) -> Result<i32, SourceError> {
@@ -292,7 +318,7 @@ fn parse_status(doc: &Html) -> Result<i32, SourceError> {
         Some("ongoing" | "caught_up") => 1,
         Some("completed") => 2,
         Some("season_end" | "source_hiatus") => 6,
-        Some("dropped") => 5,
+        Some("dropped") => 7,
         _ => 0,
     })
 }
@@ -337,26 +363,37 @@ pub(crate) fn build_chapters(
         } else {
             name.push_str(&site.chapter_prefix);
             name.push(' ');
-            name.push_str(&format_chapter_number(chapter.number));
+            name.push_str(&chapter_number_string(chapter.number));
             if !title.is_empty() {
                 name.push_str(" - ");
                 name.push_str(title);
             }
         }
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32"
+        )]
+        let chapter_number = if chapter.number.is_finite() {
+            chapter.number as f32
+        } else {
+            -1.0
+        };
         out.push(SChapter {
             url,
             name,
-            chapter_number: chapter.number,
+            chapter_number,
             date_upload: parse_chapter_date(&chapter.created_at, site.site_tz_offset_hours),
+            number: Some(chapter_number_string(chapter.number)),
+            content_access: if is_locked {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
             ..SChapter::default()
         });
     }
     out
-}
-
-fn format_chapter_number(number: f32) -> String {
-    let text = number.to_string();
-    text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
 
 pub(crate) fn elements_to_pages<'a>(

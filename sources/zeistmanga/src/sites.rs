@@ -87,6 +87,8 @@ pub struct Site {
     pub status_hiatus_list: Vec<String>,
     #[serde(default = "status_cancelled_list")]
     pub status_cancelled_list: Vec<String>,
+    #[serde(default = "status_dropped_list")]
+    pub status_dropped_list: Vec<String>,
     #[serde(default = "included_categories")]
     pub included_categories: Vec<String>,
     #[serde(default = "genres")]
@@ -279,7 +281,11 @@ fn status_hiatus_list() -> Vec<String> {
 }
 
 fn status_cancelled_list() -> Vec<String> {
-    ["cancelled", "dropped", "dropado", "abandonado", "cancelado"]
+    ["cancelled", "cancelado"].map(str::to_owned).to_vec()
+}
+
+fn status_dropped_list() -> Vec<String> {
+    ["dropped", "dropado", "abandonado"]
         .map(str::to_owned)
         .to_vec()
 }

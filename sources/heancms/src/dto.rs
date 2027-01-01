@@ -3,7 +3,8 @@ use std::fmt::Write;
 use std::sync::LazyLock;
 
 use chrono::DateTime;
-use ext_common::api::{ChapterThumbnail, SChapter, SManga};
+use ext_common::api::{ChapterThumbnail, ExtraInfo, SChapter, SManga};
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use scraper::{ElementRef, Html, Node, Selector};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -79,7 +80,7 @@ pub(crate) struct SeriesDto {
     #[serde(default)]
     pub tags: Option<Vec<TagDto>>,
     pub alternative_names: Option<String>,
-    pub rating: Option<f32>,
+    pub rating: Option<f64>,
     pub ratings_count: Option<i32>,
     pub release_schedule: Option<HashMap<String, bool>>,
     pub release_year: Option<String>,
@@ -109,6 +110,7 @@ impl SeriesDto {
         cover_path: &str,
         manga_sub_directory: &str,
         format: &str,
+        rating_max: i32,
     ) -> SManga {
         let mut genres: Vec<String> = self
             .tags
@@ -126,6 +128,37 @@ impl SeriesDto {
         let mut memo = Map::new();
         memo.insert(FORMAT_MEMO.to_owned(), Value::String(format.to_owned()));
 
+        let mut alt_titles = Vec::new();
+        if let Some(alt_raw) = &self.alternative_names {
+            for part in alt_raw.split(['|', '\n']) {
+                let trimmed = part.trim();
+                if !trimmed.is_empty()
+                    && !trimmed.eq_ignore_ascii_case(self.title.trim())
+                    && !alt_titles.iter().any(|existing| existing == trimmed)
+                {
+                    alt_titles.push(trimmed.to_owned());
+                }
+            }
+        }
+        let mut extra_info = Vec::new();
+        if let Some(days) = self.update_days() {
+            extra_info.push(ExtraInfo {
+                label: "Updates".to_owned(),
+                value: days,
+            });
+        }
+        if let Some(year) = self
+            .release_year
+            .as_deref()
+            .map(str::trim)
+            .filter(|y| !y.is_empty())
+        {
+            extra_info.push(ExtraInfo {
+                label: "Released".to_owned(),
+                value: year.to_owned(),
+            });
+        }
+
         SManga {
             url: format!("/{manga_sub_directory}/{}#{}", self.slug, self.id),
             title: Some(self.title.clone()),
@@ -137,8 +170,40 @@ impl SeriesDto {
             thumbnail_url,
             initialized: false,
             memo,
+            alt_titles,
+            original_language: self
+                .badge
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            rating: self.rating.and_then(|value| {
+                rating_from_scale(value, f64::from(rating_max), self.ratings_count)
+            }),
+            extra_info,
             ..SManga::default()
         }
+    }
+
+    fn update_days(&self) -> Option<String> {
+        if self.status.as_deref() != Some("Ongoing") {
+            return None;
+        }
+        let schedule = self.release_schedule.as_ref()?;
+        let mut days: Vec<(u8, &'static str)> = schedule
+            .iter()
+            .filter(|(_, enabled)| **enabled)
+            .filter_map(|(key, _)| weekday_entry(key))
+            .collect();
+        if days.is_empty() {
+            return None;
+        }
+        days.sort_by_key(|(order, _)| *order);
+        Some(
+            days.into_iter()
+                .map(|(_, label)| label)
+                .collect::<Vec<_>>()
+                .join(", "),
+        )
     }
 
     fn build_description(&self) -> String {

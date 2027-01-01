@@ -10,9 +10,10 @@ use std::sync::{Arc, LazyLock, Mutex};
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ContentAccess, ExtraInfo, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use regex::Regex;
 use serde::Deserialize;
@@ -235,12 +236,13 @@ impl LoneSeal {
         let rating_count = json_as_i32(detail.rating_count.as_ref());
         let rating = json_as_f64(detail.rating_average.as_ref())
             .filter(|&r| r > 0.0 && rating_count.unwrap_or(0) > 0);
+        let alt_titles = parse_alt_titles(detail.alternative_titles.as_ref());
         md.rating(rating, rating_count)
             .info(&[subtype, detail.age_rating.clone(), year])
             .field("Publisher", detail.publisher_name.as_deref())
             .separator()
             .description_html(detail.synopsis.as_deref(), true)
-            .alt_titles(&parse_alt_titles(detail.alternative_titles.as_ref()));
+            .alt_titles(&alt_titles);
 
         let mut seen = HashSet::new();
         let mut genres = Vec::new();
@@ -259,6 +261,17 @@ impl LoneSeal {
         } else {
             Some(genres.join(", "))
         };
+        let extra_info = detail
+            .publisher_name
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|value| ExtraInfo {
+                label: "Publisher".to_owned(),
+                value: value.to_owned(),
+            })
+            .into_iter()
+            .collect();
 
         SManga {
             url: format!("{}{}", self.config.manga_url_prefix, detail.slug),
@@ -275,17 +288,23 @@ impl LoneSeal {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
+            alt_titles,
+            rating: rating.and_then(|r| rating_from_scale(r, 10.0, rating_count)),
+            extra_info,
+            original_language: detail
+                .comic_subtype
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
             ..Default::default()
         }
     }
 
     fn chapter_to_schapter(&self, series_slug: &str, ch: &ChapterDto) -> SChapter {
         let mut name = String::new();
-        if ch.is_locked {
-            name.push_str("🔒 ");
-        }
         let number = json_as_f32(&ch.number);
-        let num_str = format_chapter_number(number);
+        let number_f64 = json_as_f64(Some(&ch.number)).unwrap_or(0.0);
+        let num_str = chapter_number_string(number_f64);
         name.push_str("Chapter ");
         name.push_str(&num_str);
         if self.config.include_chapter_title
@@ -300,6 +319,12 @@ impl LoneSeal {
             name,
             date_upload: parse_iso_timestamp(ch.created_at.as_deref()),
             chapter_number: number,
+            number: Some(num_str),
+            content_access: if ch.is_locked {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
             scanlator: None,
             memo: serde_json::Map::new(),
             ..Default::default()
@@ -779,11 +804,6 @@ fn json_as_f32(val: &Value) -> f32 {
         Value::String(s) => s.trim().parse::<f32>().unwrap_or(0.0),
         Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => 0.0,
     }
-}
-
-fn format_chapter_number(n: f32) -> String {
-    let s = n.to_string();
-    s.strip_suffix(".0").unwrap_or(&s).to_owned()
 }
 
 fn is_bare_chapter_label(title: &str) -> bool {

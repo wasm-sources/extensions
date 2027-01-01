@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{ExtraInfo, MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::comic_type_language;
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 use scraper::{ElementRef, Html, Node};
 use url::Url;
@@ -26,6 +27,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_DROPPED: i32 = 7;
 
 pub(crate) fn encode_query(value: &str) -> String {
     utf8_percent_encode(value, OKHTTP_QUERY_SET).to_string()
@@ -101,6 +103,8 @@ pub(crate) fn parse_status(site: &Site, raw: &str) -> i32 {
         STATUS_ON_HIATUS
     } else if site.status_cancelled_list.iter().any(|s| s == &normalized) {
         STATUS_CANCELLED
+    } else if site.status_dropped_list.iter().any(|s| s == &normalized) {
+        STATUS_DROPPED
     } else {
         STATUS_UNKNOWN
     }
@@ -243,9 +247,11 @@ fn parse_default_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, 
     )?;
     let desc_body = elements_text(select(profile, &site.manga_details_selector_description)?);
     let mut description = format!("{desc_body}\n\n");
+    let mut alt_titles = Vec::new();
     if let Some(alt_el) = first(profile, &site.manga_details_selector_alt_name)? {
         let alt = jsoup_text(alt_el);
         if !alt.trim().is_empty() {
+            alt_titles.push(alt.clone());
             description.push_str(message(&site.lang, "alternative_names"));
             description.push_str(&alt);
         }
@@ -254,6 +260,10 @@ fn parse_default_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, 
         .into_iter()
         .map(jsoup_text)
         .collect();
+    let original_language = genres
+        .iter()
+        .find_map(|g| comic_type_language(g))
+        .map(str::to_owned);
     let mut author = first(profile, &site.manga_details_selector_author)?.map(jsoup_text);
     let mut artist = first(profile, &site.manga_details_selector_artist)?.map(jsoup_text);
     let status_text =
@@ -297,6 +307,9 @@ fn parse_default_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, 
         thumbnail_url: Some(abs_url(base, thumb, "src")),
         description: Some(description.trim().to_owned()),
         genre: Some(genres.join(", ")),
+        genres,
+        alt_titles,
+        original_language,
         author,
         artist,
         status,
@@ -325,13 +338,23 @@ fn parse_reuo_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let mut md = MarkdownBuilder::new();
     md.description_html(first(root, "#syn_bod")?, base, false)
         .field("سنة الإصدار", release.as_deref());
+    let extra_info = release
+        .filter(|s| !s.trim().is_empty())
+        .map(|value| ExtraInfo {
+            label: "سنة الإصدار".to_owned(),
+            value,
+        })
+        .into_iter()
+        .collect();
     Ok(SManga {
         title: Some(title),
         thumbnail_url,
         author,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status,
         description: md.build(),
+        extra_info,
         ..SManga::default()
     })
 }
@@ -443,6 +466,14 @@ fn parse_jen_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, Sour
     let mut md = MarkdownBuilder::new();
     md.description_html(first(root, "#syn_bod")?, base, true)
         .field("Year", release.as_deref());
+    let extra_info = release
+        .filter(|s| !s.trim().is_empty())
+        .map(|value| ExtraInfo {
+            label: "Year".to_owned(),
+            value,
+        })
+        .into_iter()
+        .collect();
     let genres: Vec<String> = match badges {
         Some(el) => select(el, "span[type], a[rel=tag]")?
             .into_iter()
@@ -450,6 +481,10 @@ fn parse_jen_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, Sour
             .collect(),
         None => Vec::new(),
     };
+    let original_language = genres
+        .iter()
+        .find_map(|g| comic_type_language(g))
+        .map(str::to_owned);
     let status_text = match badges {
         Some(el) => first(el, "span.capitalize")?.map_or_default(jsoup_text),
         None => String::new(),
@@ -459,6 +494,9 @@ fn parse_jen_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, Sour
         thumbnail_url,
         description: md.build(),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
+        original_language,
+        extra_info,
         status: parse_status(site, &status_text),
         ..SManga::default()
     })

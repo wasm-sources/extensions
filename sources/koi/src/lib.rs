@@ -24,9 +24,10 @@ use url::{Url, form_urlencoded};
 use crate::decrypt::extract_image_urls;
 use crate::html::{doc_base_url, fallback_cover_urls, parse_selector, strip_domain};
 use crate::parse::{
-    FilterOption, find_chapter_manga_link, parse_chapters_page, parse_details, parse_filter_tabs,
-    parse_manga_grid, parse_manga_list, parse_medam_chapters, parse_medam_details,
-    parse_medam_filter_list, parse_medam_popular, parse_popular, parse_search_json,
+    FilterOption, apply_tusach_details, find_chapter_manga_link, parse_chapters_page,
+    parse_details, parse_filter_tabs, parse_manga_grid, parse_manga_list, parse_medam_chapters,
+    parse_medam_details, parse_medam_filter_list, parse_medam_popular, parse_popular,
+    parse_search_json,
 };
 use crate::sites::{Quirk, Site};
 
@@ -514,11 +515,14 @@ impl Source for Koi {
         let medam = self.config.has_quirk(Quirk::MeDamTruyenLayout);
         let (mut details, first_base_url, first_chapters, next_url) = {
             let (doc, base) = self.get_doc(self.manga_url(&manga)).await?;
-            let details = if medam {
+            let mut details = if medam {
                 parse_medam_details(&doc, &base)?
             } else {
                 parse_details(&doc, &base)?
             };
+            if self.config.has_quirk(Quirk::WpRestPages) {
+                apply_tusach_details(&doc, &mut details)?;
+            }
             let (first_chapters, next_url) = if !fetch_chapters {
                 (chapters, None)
             } else if medam {

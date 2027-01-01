@@ -172,17 +172,15 @@ impl SeriesDto {
     }
 
     #[must_use]
-    pub(crate) fn to_smanga_details(&self, url: String, intl: &Strings) -> SManga {
-        let mut description = self.synopsis.clone();
-        if let Some(alt) = self.alternative_name.as_deref()
-            && !alt.trim().is_empty()
-        {
-            let mut desc = description.unwrap_or_else(|| "null".to_owned());
-            if !desc.trim().is_empty() && desc != "null" {
-                desc.push_str("\n\n");
+    pub(crate) fn to_smanga_details(&self, url: String) -> SManga {
+        let description = self.synopsis.clone();
+        let title_trimmed = self.name.trim();
+        let mut alt_titles = Vec::new();
+        if let Some(alt) = self.alternative_name.as_deref() {
+            let trimmed = alt.trim();
+            if !trimmed.is_empty() && !trimmed.eq_ignore_ascii_case(title_trimmed) {
+                alt_titles.push(trimmed.to_owned());
             }
-            let _formatted = write!(desc, "{}: {alt}", intl.alternative_names);
-            description = Some(desc);
         }
         let genre = self
             .genders
@@ -207,6 +205,7 @@ impl SeriesDto {
             title: Some(self.name.clone()),
             thumbnail_url: self.thumbnail.clone(),
             description,
+            alt_titles,
             genre: Some(genre),
             author: Some(author),
             artist: Some(artist),
@@ -304,7 +303,7 @@ mod tests {
     }
 
     #[test]
-    fn appends_alternative_names_to_description() {
+    fn sets_alternative_names_in_alt_titles() {
         let series: SeriesDto = serde_json::from_str(
             r#"{
                 "name": "Test",
@@ -314,11 +313,9 @@ mod tests {
             }"#,
         )
         .unwrap();
-        let details = series.to_smanga_details("/ver/test".to_owned(), i18n::for_lang("es"));
-        assert_eq!(
-            details.description.as_deref(),
-            Some("Body\n\nNombres alternativos: Alt")
-        );
+        let details = series.to_smanga_details("/ver/test".to_owned());
+        assert_eq!(details.description.as_deref(), Some("Body"));
+        assert_eq!(details.alt_titles, vec!["Alt".to_owned()]);
         assert_eq!(details.author.as_deref(), Some(""));
         assert_eq!(details.artist.as_deref(), Some(""));
         assert_eq!(details.genre.as_deref(), Some(""));

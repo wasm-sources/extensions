@@ -446,7 +446,7 @@ impl Source for HentaiHand {
             let chapter: ChapterDto = serde_json::from_slice(&body)
                 .map_err(|e| SourceError::Other(format!("json: {e}")))?;
             return Ok(MangaUpdate {
-                manga: details.to_smanga_details(),
+                manga: details.to_smanga_details(&self.site.lang),
                 chapters: vec![chapter.to_single_schapter(now_ms)],
                 related: None,
             });
@@ -455,7 +455,7 @@ impl Source for HentaiHand {
             let dto: MangaDto = self
                 .get_json(format!("{}/api/comics/{slug}", self.site.base_url))
                 .await?;
-            dto.to_smanga_details()
+            dto.to_smanga_details(&self.site.lang)
         } else {
             manga
         };

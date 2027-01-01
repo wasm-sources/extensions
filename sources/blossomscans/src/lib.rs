@@ -10,9 +10,10 @@ use std::sync::{
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    ContentRating, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
-    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
+    ContentAccess, ContentRating, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::chapter_number_string;
 use ext_common::{Net, Request};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -152,6 +153,7 @@ impl Details {
                 .as_deref()
                 .map(|src| resolve_image(base_url, src)),
             description: self.build_description(),
+            alt_titles: self.alt_titles(),
             author: self.author.clone(),
             artist: self.artist.clone(),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
@@ -172,7 +174,7 @@ struct Genre {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Chapter {
-    number: f32,
+    number: f64,
     #[serde(rename = "chapterId")]
     id: String,
     title: Option<String>,
@@ -201,12 +203,8 @@ impl Chapter {
 
     fn to_chapter(&self, slug: &str, scanlator: Option<String>, now_ms: i64) -> SChapter {
         let locked = self.is_locked(now_ms);
-        let num_str = format_chapter_number(self.number);
-        let mut name = String::new();
-        if locked {
-            name.push_str("🔒 ");
-        }
-        name.push_str("Chapitre ");
+        let num_str = chapter_number_string(self.number);
+        let mut name = String::from("Chapitre ");
         name.push_str(&num_str);
         if let Some(title) = &self.title {
             name.push_str(" - ");
@@ -218,10 +216,20 @@ impl Chapter {
         if locked {
             memo.insert("locked".to_owned(), Value::Bool(true));
         }
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32"
+        )]
+        let chapter_number = if self.number.is_finite() {
+            self.number as f32
+        } else {
+            -1.0
+        };
         SChapter {
             url: self.id.clone(),
             name,
-            chapter_number: self.number,
+            chapter_number,
             scanlator,
             date_upload: self
                 .published_at
@@ -229,6 +237,12 @@ impl Chapter {
                 .and_then(parse_iso_ms)
                 .unwrap_or(0),
             memo,
+            number: Some(chapter_number_string(self.number)),
+            content_access: if locked {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
             ..Default::default()
         }
     }
@@ -241,11 +255,6 @@ impl Chapter {
             .map(|src| resolve_image(base_url, &src))
             .collect())
     }
-}
-
-fn format_chapter_number(number: f32) -> String {
-    let raw = format!("{number}");
-    raw.strip_suffix(".0").unwrap_or(&raw).to_owned()
 }
 
 fn parse_iso_ms(raw: &str) -> Option<i64> {

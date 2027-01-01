@@ -1,5 +1,6 @@
 use chrono::DateTime;
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ExtraInfo, MangaStats, MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use scraper::{Element, ElementRef, Html};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
@@ -24,7 +25,7 @@ pub(crate) struct ChapterData {
 pub(crate) struct ChapterDto {
     chapter_name: String,
     chapter_slug: String,
-    chapter_num: Option<f32>,
+    chapter_num: Option<f64>,
     updated_at: Option<String>,
 }
 
@@ -50,7 +51,19 @@ impl ChapterDto {
         SChapter {
             url,
             name: self.chapter_name,
-            chapter_number: self.chapter_num.unwrap_or(-1.0),
+            chapter_number: {
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "SChapter.chapter_number is f32 for pre-1.7 compatibility"
+                )]
+                let value = self
+                    .chapter_num
+                    .filter(|num| num.is_finite())
+                    .map_or(-1.0, |num| num as f32);
+                value
+            },
+            number: Some(chapter_number_string(self.chapter_num.unwrap_or(f64::NAN))),
             date_upload: self
                 .updated_at
                 .as_deref()
@@ -225,7 +238,7 @@ pub(crate) fn parse_details(
     {
         Some("ongoing") => 1,
         Some("completed") => 2,
-        Some("drop") => 5,
+        Some("drop") => 7,
         _ => 0,
     };
     let plot = doc
@@ -248,16 +261,67 @@ pub(crate) fn parse_details(
         .select(&parse_selector("#countrate")?)
         .next()
         .and_then(|element| jsoup_text(element).parse().ok());
-    manga.description = markdown::description(
-        plot,
-        base,
-        rating,
-        votes,
-        summary_field(doc, "", "view")?,
-        summary_field(doc, ".post-status", "release")?,
-        summary_field(doc, ".tab-summary", "alternative")?,
-    );
+    let view_count = summary_field(doc, "", "view")?;
+    let release = summary_field(doc, ".post-status", "release")?;
+    let alternative = summary_field(doc, ".tab-summary", "alternative")?;
+    let title_trimmed = manga.title.as_deref().unwrap_or_default().trim();
+    let mut alt_titles = Vec::new();
+    if let Some(raw_alt) = alternative.as_deref() {
+        for part in raw_alt.split([',', ';', '/']) {
+            let trimmed = part.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !alt_titles
+                    .iter()
+                    .any(|existing: &String| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
+    }
+    manga.stats = MangaStats {
+        views: view_count.as_deref().and_then(parse_count),
+        ..MangaStats::default()
+    };
+    manga.rating = rating.and_then(|value| rating_from_scale(value, 5.0, votes));
+    manga.alt_titles = alt_titles;
+    if let Some(rel) = release.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        manga.extra_info.push(ExtraInfo {
+            label: "Release".to_owned(),
+            value: rel.to_owned(),
+        });
+    }
+    manga.description =
+        markdown::description(plot, base, rating, votes, view_count, release, alternative);
     Ok(manga)
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    static COUNT_RE: std::sync::LazyLock<Option<regex::Regex>> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
+    let caps = COUNT_RE.as_ref()?.captures(text)?;
+    let number = caps.get(1)?.as_str();
+    let suffix = caps.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let parsed = number.replace(',', ".").parse::<f64>().ok()?;
+    let scaled = (parsed * multiplier).round();
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "view count is a finite rounded f64"
+    )]
+    Some(scaled as i64)
 }
 
 pub(crate) fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, SourceError> {

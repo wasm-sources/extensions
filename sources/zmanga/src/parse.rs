@@ -1,4 +1,5 @@
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::comic_type_language;
 use scraper::{ElementRef, Html};
 use serde_json::Map;
 use url::Url;
@@ -161,34 +162,49 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .collect::<Vec<_>>()
         .join(", ");
     let type_sel = parse_selector("div.block span.type")?;
-    if let Some(series_type) = doc.select(&type_sel).next().map(own_text)
-        && !series_type.is_empty()
-        && series_type != "-"
-        && !genre.to_lowercase().contains(&series_type.to_lowercase())
-    {
-        if genre.is_empty() {
-            genre = series_type;
-        } else {
-            genre = format!("{genre}, {series_type}");
+    let mut original_language = None;
+    if let Some(series_type) = doc.select(&type_sel).next().map(own_text) {
+        original_language = comic_type_language(&series_type).map(str::to_owned);
+        if !series_type.is_empty()
+            && series_type != "-"
+            && !genre.to_lowercase().contains(&series_type.to_lowercase())
+        {
+            if genre.is_empty() {
+                genre = series_type;
+            } else {
+                genre = format!("{genre}, {series_type}");
+            }
         }
     }
     let alt_sel = parse_selector(".series-title span")?;
-    if let Some(alt_name) = doc.select(&alt_sel).next().map(own_text)
-        && !alt_name.is_empty()
-    {
+    let alt_name = doc
+        .select(&alt_sel)
+        .next()
+        .map(own_text)
+        .filter(|name| !name.is_empty());
+    if let Some(name) = &alt_name {
         if description.is_empty() {
-            description = format!("Alternative Name: {alt_name}");
+            description = format!("Alternative Name: {name}");
         } else {
-            description = format!("{description}\n\nAlternative Name: {alt_name}");
+            description = format!("{description}\n\nAlternative Name: {name}");
         }
     }
+    let alt_titles: Vec<String> = alt_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(str::to_owned)
+        .into_iter()
+        .collect();
     Ok(SManga {
         url: String::new(),
         title: None,
         artist: Some(artist),
         author: Some(author),
         description: Some(description),
+        alt_titles,
         genre: Some(genre),
+        original_language,
         status,
         thumbnail_url: Some(thumb_url),
         update_strategy: UpdateStrategy::AlwaysUpdate,

@@ -1,5 +1,6 @@
 use chrono::DateTime;
-use ext_common::api::{Page, SChapter, SManga, SourceError};
+use ext_common::api::{ExtraInfo, MangaStats, Page, SChapter, SManga, SourceError};
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -69,6 +70,24 @@ impl SvelteData {
     pub(crate) fn resolve_int(&self, node: &Map<String, Value>, key: &str) -> Option<i32> {
         let index = node.get(key).and_then(value_as_index)?;
         self.get_int(index)
+    }
+
+    pub(crate) fn resolve_i64(&self, node: &Map<String, Value>, key: &str) -> Option<i64> {
+        let index = node.get(key).and_then(value_as_index)?;
+        match self.array.get(index)? {
+            Value::Number(n) => n.as_i64(),
+            Value::String(s) => s.trim().parse().ok(),
+            Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
+        }
+    }
+
+    pub(crate) fn resolve_f64(&self, node: &Map<String, Value>, key: &str) -> Option<f64> {
+        let index = node.get(key).and_then(value_as_index)?;
+        match self.array.get(index)? {
+            Value::Number(n) => n.as_f64(),
+            Value::String(s) => s.trim().parse().ok(),
+            Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
+        }
     }
 
     pub(crate) fn resolve_date(&self, node: &Map<String, Value>, key: &str) -> i64 {
@@ -144,6 +163,51 @@ impl SvelteData {
             manga.genre = Some(genres.join(", "));
         }
 
+        let title = manga.title.as_deref().unwrap_or_default();
+        let mut alt_titles = Vec::new();
+        for key in ["nameNative", "nameRomaji"] {
+            if let Some(alt) = self.resolve_string(series_obj, key)
+                && !alt.trim().is_empty()
+                && alt != title
+                && !alt_titles.contains(&alt)
+            {
+                alt_titles.push(alt);
+            }
+        }
+        manga.alt_titles = alt_titles;
+        manga.original_language = match self.resolve_int(series_obj, "country") {
+            Some(1) => Some("zh".to_owned()),
+            Some(2) => Some("ko".to_owned()),
+            Some(3) => Some("ja".to_owned()),
+            _ => None,
+        };
+        manga.rating = self
+            .resolve_f64(series_obj, "point")
+            .and_then(|point| rating_from_scale(point, 10.0, None));
+        let mut extra_info = Vec::new();
+        if let Some(release_date) = self.resolve_string(series_obj, "releaseDate") {
+            let year: String = release_date.chars().take(4).collect();
+            if !year.trim().is_empty() {
+                extra_info.push(ExtraInfo {
+                    label: "Çıkış Yılı".to_owned(),
+                    value: year,
+                });
+            }
+        }
+        if let Some(bottom_info) = self.resolve_string(series_obj, "bottomInfo")
+            && !bottom_info.trim().is_empty()
+        {
+            extra_info.push(ExtraInfo {
+                label: "Bilgi".to_owned(),
+                value: bottom_info,
+            });
+        }
+        manga.extra_info = extra_info;
+        manga.stats = MangaStats {
+            views: self.resolve_i64(series_obj, "totalView"),
+            ..MangaStats::default()
+        };
+
         Some(manga)
     }
 
@@ -183,9 +247,14 @@ impl SvelteData {
                     name.push_str("Bölüm");
                 }
 
+                let number = chap_order
+                    .as_deref()
+                    .and_then(|order| order.parse::<f64>().ok())
+                    .map(chapter_number_string);
                 Some(SChapter {
                     url: format!("/manga/{series_slug}/{slug}"),
                     name,
+                    number,
                     date_upload: self.resolve_date(chap_obj, "createdDate"),
                     ..SChapter::default()
                 })

@@ -241,7 +241,7 @@ impl Source for MoonlightTl {
         let url = format!("{}/api/showProject/{slug}", self.config.base_url);
         let response: ResponseDto<SeriesDto> = self.get_json(url).await?;
         let series = response.response;
-        let details = series.to_smanga_details(manga.url, self.intl);
+        let details = series.to_smanga_details(manga.url);
         let chapters = series
             .chapters
             .iter()

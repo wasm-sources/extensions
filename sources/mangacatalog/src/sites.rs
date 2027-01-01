@@ -32,6 +32,7 @@ pub enum Quirk {
     AttackOnTitanChapters,
     BerserkLayout,
     OnePunchManLayout,
+    SoloLevelingSeriesUrls,
     TowerOfGodLayout,
 }
 

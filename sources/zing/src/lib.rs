@@ -22,7 +22,7 @@ use url::{Url, form_urlencoded};
 use crate::sites::{Quirk, Site};
 
 static TITLE_SUFFIX_RE: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"\s*\(Raw\s*[-–]\s*Free\)").ok());
+    LazyLock::new(|| Regex::new(r"(?i)\s*\(Raw\s*[-–]\s*Free\)").ok());
 static READING_CHAPTER_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"reading_chapter:\s*(\d+)").ok());
 static TAG_SEP_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[\s,]+").ok());
@@ -183,7 +183,11 @@ impl Zing {
             if in_related {
                 continue;
             }
-            genres.extend(g_el.select(&a_sel).map(jsoup_text));
+            genres.extend(
+                g_el.select(&a_sel)
+                    .map(jsoup_text)
+                    .filter(|g| g != "Uncategorized"),
+            );
         }
         let genre = if genres.is_empty() {
             None
@@ -210,7 +214,7 @@ impl Zing {
         }
         let mut seen_alt = HashSet::new();
         let mut alt_lines = Vec::new();
-        for alt in alt_titles {
+        for alt in &alt_titles {
             let t = alt.trim();
             if !t.is_empty() && seen_alt.insert(t.to_owned()) {
                 alt_lines.push(format!("- {}", escape_markdown(t)));
@@ -234,6 +238,12 @@ impl Zing {
             artist: None,
             description,
             genre,
+            genres,
+            alt_titles: alt_titles
+                .into_iter()
+                .map(|s| s.trim().to_owned())
+                .filter(|s| !s.is_empty())
+                .collect(),
             status: 0,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -244,7 +254,7 @@ impl Zing {
     }
 
     fn parse_chapters(&self, doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
-        let link_sel = sel(".chapter-box h4 a")?;
+        let link_sel = sel(&self.config.chapter_list_selector)?;
         let span_sel = sel("span")?;
         let muted_sel = sel("p.text-muted")?;
         let from_span = self.config.has_quirk(Quirk::ChapterNameFromSpan);
@@ -478,14 +488,18 @@ impl Source for Zing {
             let dto: DecodeImagesDto = serde_json::from_str(&resp.text())
                 .map_err(|e| SourceError::Other(format!("invalid decode_images json: {e}")))?;
             content.push_str(&dto.html);
-            let batch: Vec<String> = {
+            let (batch_empty, filtered) = {
                 let frag = Html::parse_fragment(&dto.html);
-                frag.select(&img_sel)
+                let all: Vec<_> = frag.select(&img_sel).collect();
+                let empty = all.is_empty();
+                let urls: Vec<String> = all
+                    .into_iter()
+                    .filter(|img| !img.value().classes().any(|c| c == "h-loading"))
                     .map(|img| abs_url(&base, img, "src"))
-                    .collect()
+                    .collect();
+                (empty, urls)
             };
-            let batch_empty = batch.is_empty();
-            images.extend(batch);
+            images.extend(filtered);
             let advanced = dto.img_index > img_index;
             img_index = dto.img_index;
             if !(dto.going == 1 && !batch_empty && advanced) {

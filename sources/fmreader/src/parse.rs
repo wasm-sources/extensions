@@ -37,7 +37,7 @@ const COMPLETED_WORDS: [&str; 5] = [
     "tamamlandı",
 ];
 
-const ONGOING_WORDS: [&str; 10] = [
+const ONGOING_WORDS: [&str; 9] = [
     "ongoing",
     "on going",
     "updating",
@@ -46,7 +46,6 @@ const ONGOING_WORDS: [&str; 10] = [
     "đang cập nhật",
     "Đang tiến hành",
     "devam ediyor",
-    "Çevirisi Bırakıldı",
     "Çevirisi Yok",
 ];
 
@@ -269,16 +268,26 @@ pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SMang
         .into_iter()
         .next()
         .map(|el| get_img_attr(site, el, base));
+    let mut alt_titles = Vec::new();
     if let Some(alt_el) = select_jsoup(info_el, &site.alt_name_selector)?
         .into_iter()
         .next()
     {
         let alt = own_text(alt_el);
-        if !alt.trim().is_empty() && !alt.to_lowercase().contains("updating") {
-            if description.trim().is_empty() {
-                description = format!("{}{alt}", site.alt_name);
-            } else {
-                description = format!("{description}\n\n{}{alt}", site.alt_name);
+        if !alt.to_lowercase().contains("updating") {
+            if !alt.trim().is_empty() {
+                if description.trim().is_empty() {
+                    description = format!("{}{alt}", site.alt_name);
+                } else {
+                    description = format!("{description}\n\n{}{alt}", site.alt_name);
+                }
+            }
+            let cleaned = alt.strip_prefix(':').unwrap_or(&alt);
+            for part in cleaned.split(',') {
+                let trimmed = part.trim();
+                if !trimmed.is_empty() && !alt_titles.iter().any(|existing| existing == trimmed) {
+                    alt_titles.push(trimmed.to_owned());
+                }
             }
         }
     }
@@ -288,6 +297,7 @@ pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SMang
         status: manga_status,
         description: Some(description),
         thumbnail_url,
+        alt_titles,
         ..SManga::default()
     })
 }
@@ -308,6 +318,8 @@ pub(crate) fn parse_status(raw: Option<&str>) -> i32 {
         .any(|word| word.to_lowercase() == lower)
     {
         STATUS_ONGOING
+    } else if lower == "çevirisi bırakıldı" {
+        7
     } else {
         STATUS_UNKNOWN
     }

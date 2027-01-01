@@ -1,6 +1,7 @@
 use std::collections::HashSet;
 
 use ext_common::api::SManga;
+use ext_common::metadata::comic_type_language;
 use scraper::Html;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -97,17 +98,22 @@ impl Manga {
     #[must_use]
     pub(crate) fn to_manga(&self) -> SManga {
         let title = unescape(&self.title.rendered);
-        let main = wholetext(&self.content.rendered).trim().to_owned();
-        let mut description = main;
-        let alt = self.alt_titles(&title);
-        if !alt.is_empty() {
+        let mut description = wholetext(&self.content.rendered).trim().to_owned();
+        let alt_titles = self.alt_titles(&title);
+        if !alt_titles.is_empty() {
             if !description.is_empty() {
                 description.push_str("\n\n");
             }
             description.push_str("Alternative Names:\n");
-            let lines: Vec<String> = alt.iter().map(|name| format!("- {name}")).collect();
+            let lines: Vec<String> = alt_titles.iter().map(|name| format!("- {name}")).collect();
             description.push_str(&lines.join("\n"));
         }
+        let original_language = self
+            .embedded
+            .terms("type")
+            .iter()
+            .find_map(|term| comic_type_language(term))
+            .map(str::to_owned);
         let mut memo = Map::new();
         memo.insert("id".to_owned(), json!(self.id));
         SManga {
@@ -118,10 +124,12 @@ impl Manga {
             .unwrap_or_default(),
             title: Some(title),
             description: non_empty(description.trim().to_owned()),
+            alt_titles,
             thumbnail_url: self.thumbnail(),
             author: Some(self.embedded.terms("series-author").join(", ")),
             artist: Some(self.embedded.terms("artist").join(", ")),
             genre: non_empty(self.genres().join(", ")),
+            original_language,
             status: self.status(),
             memo,
             initialized: true,

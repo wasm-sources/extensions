@@ -407,6 +407,14 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
             own_text(paragraph).split(';').map(str::to_owned).collect()
         });
     let mut markdown = MarkdownBuilder::new();
+    manga.rating = rating.and_then(|value| {
+        ext_common::metadata::rating_from_scale(
+            value,
+            5.0,
+            votes.and_then(|count| i32::try_from(count).ok()),
+        )
+    });
+    manga.alt_titles.clone_from(&alt_titles);
     markdown
         .rating_with(rating, 5.0, votes)
         .info(&[rank.map(|rank| format!("Rank #{rank}"))])
@@ -681,10 +689,15 @@ impl MangaHome {
             let Some(last) = path.last() else {
                 continue;
             };
-            let number = chapter_number
+            let number_str = chapter_number
                 .captures(last)
                 .and_then(|found| found.get(1))
-                .and_then(|found| found.as_str().parse::<f32>().ok());
+                .map(|found| found.as_str());
+            let number = number_str.and_then(|value| value.parse::<f32>().ok());
+            let number_17 = number_str
+                .and_then(|value| value.parse::<f64>().ok())
+                .filter(|value| value.is_finite())
+                .map(ext_common::metadata::chapter_number_string);
             let label = link
                 .select(&labels)
                 .next()
@@ -714,6 +727,7 @@ impl MangaHome {
                     name
                 },
                 chapter_number: number.unwrap_or(-1.0),
+                number: number_17,
                 date_upload: date,
                 ..SChapter::default()
             });

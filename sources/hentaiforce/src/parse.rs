@@ -77,6 +77,7 @@ pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, Sour
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         memo: Map::new(),
+        extra_info: extra_info(info)?,
         ..Default::default()
     })
 }
@@ -222,6 +223,33 @@ fn description(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     }
     description.field("Pages", field(info, "Pages")?.as_deref());
     Ok(description.build())
+}
+
+fn extra_info(info: ElementRef<'_>) -> Result<Vec<ext_common::api::ExtraInfo>, SourceError> {
+    let mut out = Vec::new();
+    for label in ["Parodies", "Characters"] {
+        let values = links(info, label)?;
+        if !values.is_empty() {
+            out.push(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: values.join(", "),
+            });
+        }
+    }
+    if let Some(pages) = field(info, "Pages")? {
+        out.push(ext_common::api::ExtraInfo {
+            label: "Pages".to_owned(),
+            value: pages,
+        });
+    }
+    let languages = links(info, "Languages")?;
+    if !languages.is_empty() {
+        out.push(ext_common::api::ExtraInfo {
+            label: "Languages".to_owned(),
+            value: languages.join(", "),
+        });
+    }
+    Ok(out)
 }
 
 pub(crate) fn posted(doc: &Html) -> Result<Option<String>, SourceError> {

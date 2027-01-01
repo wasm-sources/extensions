@@ -117,20 +117,37 @@ impl ShData {
         let mut builder = MarkdownBuilder::new();
         builder.description(self.description.as_deref());
         builder.field("Series", std::slice::from_ref(&self.series.title));
-        builder.field(
-            "Characters",
-            &self
-                .characters
-                .iter()
-                .map(|tag| tag.title.clone())
-                .collect::<Vec<_>>(),
-        );
+        let characters: Vec<String> = self
+            .characters
+            .iter()
+            .map(|tag| tag.title.clone())
+            .collect();
+        builder.field("Characters", &characters);
+        let mut extra_info = Vec::new();
+        if !self.series.title.trim().is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Series".to_owned(),
+                value: self.series.title.clone(),
+            });
+        }
+        let joined_chars: Vec<&str> = characters
+            .iter()
+            .map(String::as_str)
+            .filter(|value| !value.trim().is_empty())
+            .collect();
+        if !joined_chars.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Characters".to_owned(),
+                value: joined_chars.join(", "),
+            });
+        }
         SManga {
             url: self.path(),
             title: Some(self.title.clone()),
             artist: artist.clone(),
             author: artist,
             description: builder.build(),
+            extra_info,
             genre: join_titles(&self.tags),
             status: 0,
             thumbnail_url: Some(self.preview.sizes.thumb.clone()),

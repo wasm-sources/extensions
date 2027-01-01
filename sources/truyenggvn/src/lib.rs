@@ -249,27 +249,80 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .and_then(|img| abs_url(base, img, "src").or_else(|| abs_url(base, img, "data-original")));
     let author = count_value(doc, "Tác giả")?;
     let status_text = count_value(doc, "Tình trạng")?;
-    let genre = doc
-        .select(&genre_sel)
-        .map(el_text)
-        .collect::<Vec<_>>()
-        .join(", ");
+    let genre_list: Vec<String> = doc.select(&genre_sel).map(el_text).collect();
+    let genre = genre_list.join(", ");
+    let original_language = genre_list
+        .iter()
+        .find_map(|g| ext_common::metadata::comic_type_language(g))
+        .map(str::to_owned);
     let desc = doc
         .select(&desc_sel)
         .map(whole_text)
         .collect::<Vec<_>>()
         .join("\n\n");
+    let other_sel = selector(".book-othername")?;
+    let mut alt_titles: Vec<String> = Vec::new();
+    if let Some(other) = doc.select(&other_sel).next().map(el_text) {
+        for part in other.split(" - ") {
+            let trimmed = part.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(&title)
+                && !alt_titles.iter().any(|seen| seen == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
+    }
+    let views = count_value(doc, "Lượt xem")?
+        .as_deref()
+        .and_then(parse_count);
+    let likes = count_value(doc, "Lượt thích")?
+        .as_deref()
+        .and_then(parse_count);
+    let followers = count_value(doc, "Theo dõi")?
+        .as_deref()
+        .and_then(parse_count);
 
     Ok(SManga {
         title: Some(title),
+        alt_titles,
         thumbnail_url,
         author,
         genre: Some(genre),
+        original_language,
         description: (!desc.is_empty()).then_some(desc),
+        stats: ext_common::api::MangaStats {
+            views,
+            likes,
+            followers,
+        },
         status: parse_status(status_text.as_deref()),
         initialized: true,
         ..SManga::default()
     })
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned = text.trim().replace(',', "");
+    if cleaned.is_empty() {
+        return None;
+    }
+    let (num_part, multiplier) = match cleaned.chars().last()? {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let parsed = num_part.trim().parse::<f64>().ok()?;
+    if !parsed.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "counts fit in i64"
+    )]
+    Some((parsed * multiplier).round() as i64)
 }
 
 fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {

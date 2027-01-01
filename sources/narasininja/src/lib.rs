@@ -206,7 +206,8 @@ static STATUS_COMPLETED: LazyLock<Option<Regex>> =
 static STATUS_HIATUS: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)hiatus|on.hold").ok());
 static STATUS_CANCELLED: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"(?i)cancelled|canceled|dropped").ok());
+    LazyLock::new(|| Regex::new(r"(?i)cancelled|canceled").ok());
+static STATUS_DROPPED: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?i)dropped").ok());
 
 #[derive(Deserialize)]
 struct FilterResponse {
@@ -277,6 +278,8 @@ fn to_status(status: Option<&str>) -> i32 {
         6
     } else if matches(&STATUS_CANCELLED, status) {
         5
+    } else if matches(&STATUS_DROPPED, status) {
+        7
     } else {
         0
     }
@@ -312,6 +315,21 @@ fn parse_chapter_number(raw: &str) -> f32 {
             reason = "chapter numbers are small"
         )]
         None => major as f32,
+    }
+}
+
+fn parse_chapter_number_f64(raw: &str) -> Option<f64> {
+    let regex = CHAPTER_NUMBER.as_ref()?;
+    let captures = regex.captures(raw.trim())?;
+    let major = captures.get(1)?.as_str().parse::<i64>().ok()?;
+    match captures.get(2) {
+        Some(minor) => format!("{major}.{}", minor.as_str()).parse::<f64>().ok(),
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_precision_loss,
+            reason = "chapter numbers are small"
+        )]
+        None => Some(major as f64),
     }
 }
 
@@ -559,11 +577,13 @@ impl NarasiNinja {
                     },
                     str::to_owned,
                 );
+            let raw_number = parse_chapter_number_f64(&number_source);
             let chapter = SChapter {
                 url: abs_path(base, link, "href").unwrap_or_default(),
                 name,
                 date_upload: parse_chapter_date(date.as_deref()),
                 chapter_number: parse_chapter_number(&number_source),
+                number: raw_number.map(ext_common::metadata::chapter_number_string),
                 scanlator: None,
                 memo: Map::new(),
                 ..Default::default()
@@ -837,7 +857,7 @@ mod tests {
         assert_eq!(to_status(Some("Ongoing")), 1);
         assert_eq!(to_status(Some("Tamat")), 2);
         assert_eq!(to_status(Some("On Hold")), 6);
-        assert_eq!(to_status(Some("Dropped")), 5);
+        assert_eq!(to_status(Some("Dropped")), 7);
         assert_eq!(to_status(Some("?")), 0);
         assert_eq!(to_status(None), 0);
     }

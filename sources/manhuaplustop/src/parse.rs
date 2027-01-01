@@ -75,6 +75,14 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .select(&thumbnail_selector)
         .next()
         .and_then(|image| image_url(base, image));
+    let other_selector = parse_selector("h2.other-name")?;
+    let alt_titles: Vec<String> = info
+        .select(&other_selector)
+        .next()
+        .map_or_default(|other| split_alt_titles(&jsoup_text(other)))
+        .into_iter()
+        .filter(|name| *name != title)
+        .collect();
     Ok(SManga {
         url: String::new(),
         title: Some(title),
@@ -84,6 +92,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         genre,
         status,
         thumbnail_url,
+        alt_titles,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),

@@ -355,6 +355,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         genres.push(kind);
     }
     let description = build_description(document)?;
+    let alt_titles = meta_value(document, "Alternatif")?.into_iter().collect();
     Ok(SManga {
         url: String::new(),
         title: Some(jsoup_text(title)),
@@ -375,6 +376,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
+        alt_titles,
         ..Default::default()
     })
 }

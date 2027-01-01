@@ -137,6 +137,11 @@ impl SeriesDto {
     }
 
     #[must_use]
+    pub(crate) fn publisher(&self) -> Option<&str> {
+        self.publisher.as_ref().map(|person| person.name.as_str())
+    }
+
+    #[must_use]
     pub(crate) fn genres(&self) -> Option<String> {
         (!self.genres.is_empty()).then(|| self.genres.join(", "))
     }
@@ -167,6 +172,12 @@ impl IssueDto {
             url: format!("{comic_url}/{}", self.slug),
             name: self.title.clone(),
             chapter_number: self.slug.parse::<f32>().unwrap_or(-1.0),
+            number: self
+                .slug
+                .parse::<f64>()
+                .ok()
+                .filter(|value| value.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
             date_upload: self
                 .release_date
                 .as_deref()

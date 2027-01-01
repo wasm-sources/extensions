@@ -155,6 +155,11 @@ pub(crate) fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga
         })
         .unwrap_or(0);
 
+    let original_language = types
+        .first()
+        .and_then(|kind| ext_common::metadata::comic_type_language(kind))
+        .map(str::to_owned);
+
     types.extend(
         doc.select(&parse_selector(".detail-genres a")?)
             .map(jsoup_text),
@@ -188,6 +193,8 @@ pub(crate) fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga
         status,
         genre,
         description: description.build(),
+        alt_titles,
+        original_language,
         ..SManga::default()
     })
 }

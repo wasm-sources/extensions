@@ -289,12 +289,13 @@ fn parse_manga_details(document: &Html, final_url: &Url) -> Result<SManga, Sourc
         .next()
         .map_or_default(jsoup_text);
     let mut description = String::new();
-    if let Some(alias) = alias {
+    if let Some(ref alias) = alias {
         description.push_str(ALIAS_LABEL);
-        description.push_str(&alias);
+        description.push_str(alias);
         description.push_str("\n\n");
     }
     description.push_str(&synopsis);
+    let alt_titles = alias.into_iter().collect();
 
     let data = book_data(info)?;
     let author = data_value(&data, AUTHOR_KEY).map(str::to_owned);
@@ -328,6 +329,7 @@ fn parse_manga_details(document: &Html, final_url: &Url) -> Result<SManga, Sourc
         description: Some(description),
         genre: Some(genres.join(", ")),
         status,
+        alt_titles,
         ..SManga::default()
     })
 }

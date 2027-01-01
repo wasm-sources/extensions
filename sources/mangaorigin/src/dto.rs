@@ -196,6 +196,7 @@ impl Entry {
         })
         .collect::<Vec<_>>();
         description.alt_titles(&alternatives, "Alternative Names");
+        manga.alt_titles = alternatives;
         manga.description = description.build();
         if let Some(image) = fragment.select(&parse_selector("img")?).next() {
             manga.thumbnail_url = Some(to_original_size(&abs_url(image, "src", None)));

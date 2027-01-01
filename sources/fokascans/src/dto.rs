@@ -73,6 +73,7 @@ impl EntryDto {
             author: None,
             artist: None,
             description: self.description(),
+            alt_titles: self.alt_titles.clone(),
             genre: non_empty(self.tags.join(", ")),
             status: status_code(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -96,6 +97,12 @@ impl EntryDto {
                     url: format!("{}/{}", self.path(), chapter.id),
                     name: chapter.name(self.kind == "sbs")?,
                     chapter_number: chapter.number_value().unwrap_or(-1.0),
+                    number: chapter
+                        .number
+                        .as_deref()
+                        .and_then(|value| value.trim().parse::<f64>().ok())
+                        .filter(|value| value.is_finite())
+                        .map(ext_common::metadata::chapter_number_string),
                     scanlator: None,
                     date_upload: release_millis(chapter.released_at.as_deref()),
                     memo: Map::new(),

@@ -50,6 +50,7 @@ impl MangaDto {
             && let Some(rating) = self.rating_avg.filter(|value| value.is_finite())
         {
             sections.push(rating_text(rating, 5.0, votes));
+            manga.rating = ext_common::metadata::rating_from_scale(rating, 5.0, Some(votes));
         }
         if let Some(description) = self.description.as_deref().map(str::trim)
             && !description.is_empty()
@@ -122,10 +123,16 @@ impl ChapterDto {
             .as_deref()
             .and_then(|text| text.parse::<f32>().ok())
             .unwrap_or(-1.0);
+        let number = number_text
+            .as_deref()
+            .and_then(|text| text.parse::<f64>().ok())
+            .filter(|value| value.is_finite())
+            .map(ext_common::metadata::chapter_number_string);
         SChapter {
             url: format!("/?view=reader&manga={}&chapter={id}", self.manga_id),
             name,
             chapter_number,
+            number,
             date_upload: millis(self.created_at.as_ref()),
             scanlator: (self.kind.as_deref() == Some("mtl")).then(|| "MTL".to_owned()),
             ..SChapter::default()

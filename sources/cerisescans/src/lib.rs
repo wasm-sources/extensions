@@ -302,10 +302,17 @@ impl ChapterDto {
             .number
             .parse::<f32>()
             .map_err(|error| SourceError::Other(format!("invalid chapter number: {error}")))?;
+        let number = self
+            .number
+            .parse::<f64>()
+            .ok()
+            .filter(|value| value.is_finite())
+            .map(ext_common::metadata::chapter_number_string);
         Ok(SChapter {
             url: self.id.clone(),
             name,
             chapter_number,
+            number,
             scanlator: None,
             date_upload: parse_instant(self.created_at.as_deref()),
             memo: Map::new(),

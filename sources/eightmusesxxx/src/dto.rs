@@ -63,6 +63,14 @@ impl ComicDto {
                 Some(self.categories.join(", "))
             },
             description: description.build(),
+            extra_info: self
+                .page_count
+                .map(|count| ext_common::api::ExtraInfo {
+                    label: "Pages".to_owned(),
+                    value: count.to_string(),
+                })
+                .into_iter()
+                .collect(),
             ..SManga::default()
         }
     }

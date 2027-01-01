@@ -330,10 +330,18 @@ fn meta_info<'a>(doc: &'a Html, label: &str) -> Result<Option<ElementRef<'a>>, S
 }
 
 fn status_code(status: Option<&str>) -> i32 {
-    match status.map(str::to_lowercase).as_deref() {
-        Some("đang tiến hành" | "ongoing") => STATUS_ONGOING,
-        Some("đã đủ bộ" | "hoàn thành" | "completed") => STATUS_COMPLETED,
-        _ => STATUS_UNKNOWN,
+    let text = status.map_or_default(str::to_lowercase);
+    if text.contains("đang tiến hành") || text.contains("ongoing") {
+        STATUS_ONGOING
+    } else if text.contains("đã đủ bộ") || text.contains("hoàn thành") || text.contains("completed")
+    {
+        STATUS_COMPLETED
+    } else if text.contains("tạm ngưng") || text.contains("hiatus") {
+        6
+    } else if text.contains("hủy") || text.contains("huỷ") {
+        5
+    } else {
+        STATUS_UNKNOWN
     }
 }
 
@@ -346,15 +354,19 @@ fn manga_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
     let author = meta_info(doc, "Tác giả")?
         .map(jsoup_text)
         .filter(|author| !author.is_empty() && author != "Đang cập nhật");
-    let genre = meta_info(doc, "Thể loại")?.map(|info| -> Result<Option<String>, SourceError> {
-        let genres: Vec<String> = info.select(&parse_selector("a")?).map(jsoup_text).collect();
-        Ok(if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        })
-    });
-    let genre = genre.transpose()?.flatten();
+    let genres_vec: Vec<String> = match meta_info(doc, "Thể loại")? {
+        Some(info) => info.select(&parse_selector("a")?).map(jsoup_text).collect(),
+        None => Vec::new(),
+    };
+    let genre = (!genres_vec.is_empty()).then(|| genres_vec.join(", "));
+    let original_language = genres_vec
+        .iter()
+        .find_map(|g| ext_common::metadata::comic_type_language(g))
+        .map(str::to_owned);
+    let content_rating = genres_vec
+        .iter()
+        .any(|g| matches!(g.to_lowercase().as_str(), "adult" | "18+" | "smut" | "nsfw"))
+        .then_some(ext_common::api::ContentRating::Adults);
     let status = status_code(meta_info(doc, "Trạng thái")?.map(jsoup_text).as_deref());
     let rating = first(doc, "#averagerate")?
         .map(jsoup_text)
@@ -377,10 +389,53 @@ fn manga_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         } else {
             UpdateStrategy::AlwaysUpdate
         },
+        original_language,
+        content_rating,
+        rating: rating.and_then(|score| {
+            ext_common::metadata::rating_from_scale(
+                score,
+                5.0,
+                votes.and_then(|count| i32::try_from(count).ok()),
+            )
+        }),
+        stats: ext_common::api::MangaStats {
+            views: first(doc, ".comics-info .meta .viewer")?
+                .map(jsoup_text)
+                .as_deref()
+                .and_then(parse_count),
+            followers: first(doc, ".note-bookmark .number_follow")?
+                .map(jsoup_text)
+                .as_deref()
+                .and_then(parse_count),
+            ..Default::default()
+        },
         description: description.build(),
         initialized: true,
         ..SManga::default()
     })
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned = text.trim().replace(',', "");
+    if cleaned.is_empty() {
+        return None;
+    }
+    let (num_part, multiplier) = match cleaned.chars().last()? {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let parsed = num_part.trim().parse::<f64>().ok()?;
+    if !parsed.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "counts fit in i64"
+    )]
+    Some((parsed * multiplier).round() as i64)
 }
 
 fn parse_date(text: &str) -> i64 {
@@ -411,12 +466,22 @@ fn chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
             .select(&parse_selector(".episode-date > span:not(.view)")?)
             .next()
             .map_or_else(String::new, jsoup_text);
+        let chapter_views = element
+            .select(&parse_selector(".episode-date span.view")?)
+            .next()
+            .map(jsoup_text)
+            .as_deref()
+            .and_then(parse_count);
         chapters.push(SChapter {
             url: without_domain(&abs_url(base, link, "href")),
             name: jsoup_text(link),
             chapter_number: -1.0,
             scanlator: None,
             date_upload: parse_date(&date_text),
+            stats: ext_common::api::ChapterStats {
+                views: chapter_views,
+                ..Default::default()
+            },
             memo: Map::new(),
             ..Default::default()
         });

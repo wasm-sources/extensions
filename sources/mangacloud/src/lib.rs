@@ -40,7 +40,6 @@ const STATUS_VALUES: &[Option<&str>] = &[None, Some("مستمر"), Some("مكت�
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
-const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
@@ -66,7 +65,7 @@ struct Manga {
 #[derive(Deserialize)]
 struct Chapter {
     #[serde(default, rename = "chapterNumber")]
-    chapter_number: Option<f32>,
+    chapter_number: Option<f64>,
     #[serde(default, rename = "updatedAt")]
     updated_at: Option<String>,
 }
@@ -104,10 +103,16 @@ impl Manga {
             status: match self.status.as_deref() {
                 Some("مستمر") => STATUS_ONGOING,
                 Some("مكتمل") => STATUS_COMPLETED,
-                Some("متروك" | "متروكة") => STATUS_CANCELLED,
+                Some("متروك" | "متروكة") => 7,
                 Some("معلق") => STATUS_ON_HIATUS,
                 _ => STATUS_UNKNOWN,
             },
+            alt_titles: self
+                .alternative_titles
+                .iter()
+                .filter(|alt| *alt != &title)
+                .cloned()
+                .collect(),
             initialized: true,
             ..SManga::default()
         })
@@ -348,7 +353,15 @@ impl MangaCloud {
             chapters.push(SChapter {
                 url: format!("{manga_id}/chapters/{}", document.id()),
                 name: format!("الفصل {}", document.id()),
-                chapter_number: chapter.chapter_number.unwrap_or(-1.0),
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "SChapter.chapter_number is f32"
+                )]
+                chapter_number: chapter.chapter_number.map_or(-1.0, |v| v as f32),
+                number: chapter
+                    .chapter_number
+                    .map(ext_common::metadata::chapter_number_string),
                 date_upload: chapter.updated_at.as_deref().map_or(0, parse_instant),
                 ..SChapter::default()
             });

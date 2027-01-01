@@ -71,7 +71,7 @@ impl ComicData {
         grouped
     }
 
-    pub(crate) fn to_smanga(&self, manga: &mut SManga, cover: Option<String>) {
+    pub(crate) fn to_smanga(&self, manga: &mut SManga, cover: Option<String>, lang: &str) {
         let tag_names = self.tag_names();
         let votes = self
             .turnout
@@ -98,6 +98,49 @@ impl ComicData {
             .collect::<Vec<_>>();
         manga.genre = (!genre.is_empty()).then(|| genre.join(", "));
         manga.description = self.description(&tag_names, votes);
+        manga.stats = ext_common::api::MangaStats {
+            likes: self
+                .num_fav
+                .as_deref()
+                .and_then(|value| value.parse::<i64>().ok()),
+            ..Default::default()
+        };
+        let score = self
+            .score
+            .as_deref()
+            .and_then(|score| score.parse::<f64>().ok())
+            .filter(|_| votes > 0);
+        manga.rating = score.and_then(|value| {
+            ext_common::metadata::rating_from_scale(value, 10.0, i32::try_from(votes).ok())
+        });
+        if lang == "all" {
+            manga.language = ext_common::metadata::to_manga_language(
+                self.language
+                    .iter()
+                    .filter_map(|entry| language_tag(&entry.name)),
+            );
+        }
+        let mut extra_info = Vec::new();
+        if let Some(parodies) = tag_names.get("parody").filter(|values| !values.is_empty()) {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Parodies".to_owned(),
+                value: parodies.join(", "),
+            });
+        }
+        if let Some(characters) = tag_names
+            .get("character")
+            .filter(|values| !values.is_empty())
+        {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Characters".to_owned(),
+                value: characters.join(", "),
+            });
+        }
+        manga.extra_info = extra_info;
+        manga.alt_titles = self
+            .title_jp
+            .as_ref()
+            .map_or_default(|_| vec![unescape_entities(&self.title)]);
         manga.thumbnail_url = cover;
         manga.status = 2;
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
@@ -200,6 +243,30 @@ fn decode_entity(entity: &str) -> Option<char> {
         _ => return None,
     };
     Some(ch)
+}
+
+fn language_tag(name: &str) -> Option<&'static str> {
+    match name.trim().to_lowercase().as_str() {
+        "english" => Some("en"),
+        "japanese" => Some("ja"),
+        "chinese" | "中文" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "indonesian" => Some("id"),
+        "thai" => Some("th"),
+        "vietnamese" => Some("vi"),
+        "arabic" => Some("ar"),
+        "turkish" => Some("tr"),
+        "polish" => Some("pl"),
+        "dutch" => Some("nl"),
+        "tagalog" | "filipino" => Some("fil"),
+        _ => None,
+    }
 }
 
 #[cfg(test)]

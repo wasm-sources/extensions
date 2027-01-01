@@ -36,7 +36,8 @@ pub(crate) struct LongArchive {
 
 impl LongArchive {
     #[must_use]
-    pub(crate) fn to_manga(&self) -> SManga {
+    #[expect(clippy::too_many_lines, reason = "builds full archive details")]
+    pub(crate) fn to_manga(&self, lang: &str) -> SManga {
         let groups = filter_tags("group", &[], &self.tags);
         let artists = filter_tags("artist", &[], &self.tags);
         let publishers = filter_tags("publisher", &[], &self.tags);
@@ -97,6 +98,63 @@ impl LongArchive {
             let _formatted = writeln!(description, "Posted: {date}");
         }
 
+        let mut extra_info = vec![ext_common::api::ExtraInfo {
+            label: "Uploader".to_owned(),
+            value: self
+                .uploader
+                .as_deref()
+                .filter(|uploader| !uploader.is_empty())
+                .unwrap_or("Anonymous")
+                .to_owned(),
+        }];
+        if let Some(value) = publishers {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Publishers".to_owned(),
+                value,
+            });
+        }
+        if let Some(value) = parodies {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Parodies".to_owned(),
+                value,
+            });
+        }
+        if let Some(value) = characters {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Characters".to_owned(),
+                value,
+            });
+        }
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Pages".to_owned(),
+            value: self.filecount.to_string(),
+        });
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "File Size".to_owned(),
+            value: readable_size(self.filesize),
+        });
+        if let Some(value) = self.public_date.and_then(format_date) {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Public Date".to_owned(),
+                value,
+            });
+        }
+        if let Some(value) = self.posted.and_then(format_date) {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Posted".to_owned(),
+                value,
+            });
+        }
+        let language = if lang == "all" {
+            ext_common::metadata::to_manga_language(
+                self.tags
+                    .iter()
+                    .filter_map(|tag| tag.strip_prefix("language:"))
+                    .filter_map(language_tag),
+            )
+        } else {
+            None
+        };
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -105,6 +163,15 @@ impl LongArchive {
             artist: artists,
             genre: Some(join_not_null([male, female, others])),
             description: Some(description),
+            alt_titles: self
+                .title_jpn
+                .as_ref()
+                .filter(|title| !title.is_empty())
+                .cloned()
+                .into_iter()
+                .collect(),
+            extra_info,
+            language,
             status: 2,
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,
@@ -210,6 +277,30 @@ fn zone_name_for_offset(offset_seconds: i32) -> String {
         let hours = offset_seconds / 3600;
         let minutes = offset_seconds.abs() / 60 % 60;
         format!("{hours:+03}:{minutes:02}")
+    }
+}
+
+fn language_tag(name: &str) -> Option<&'static str> {
+    match name.trim().to_lowercase().as_str() {
+        "english" => Some("en"),
+        "japanese" => Some("ja"),
+        "chinese" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "indonesian" => Some("id"),
+        "thai" => Some("th"),
+        "vietnamese" => Some("vi"),
+        "arabic" => Some("ar"),
+        "turkish" => Some("tr"),
+        "polish" => Some("pl"),
+        "dutch" => Some("nl"),
+        "tagalog" | "filipino" => Some("fil"),
+        _ => None,
     }
 }
 

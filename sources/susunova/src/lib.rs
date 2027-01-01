@@ -475,6 +475,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
     let mut builder = MarkdownDescription::default();
     builder.description(description.as_deref());
     builder.alt_titles(&alt_titles);
+    manga.alt_titles = alt_titles;
     manga.description = builder.build();
     Ok(())
 }
@@ -496,11 +497,17 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
         } else {
             chapter_name.clone()
         };
-        let chapter_number = CHAPTER_NUMBER_RE
+        let number_str = CHAPTER_NUMBER_RE
             .as_ref()
             .and_then(|regex| regex.find(&chapter_name))
-            .and_then(|found| found.as_str().parse::<f32>().ok())
+            .map(|found| found.as_str());
+        let chapter_number = number_str
+            .and_then(|value| value.parse::<f32>().ok())
             .unwrap_or(-1.0);
+        let number = number_str
+            .and_then(|value| value.parse::<f64>().ok())
+            .filter(|value| value.is_finite())
+            .map(ext_common::metadata::chapter_number_string);
         let date_upload = row
             .select(&span_sel)
             .find_map(|span| parse_relative_date(&jsoup_text(span), now))
@@ -509,6 +516,12 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
             url: strip_domain(&abs_url(base, row, "href")),
             name,
             chapter_number,
+            number,
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             date_upload,
             ..SChapter::default()
         });

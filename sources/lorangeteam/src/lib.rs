@@ -510,13 +510,43 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .select(&image_selector)
         .next()
         .map(|img| abs_url(base, img, "src"));
+    let genres = parse_genres_vec(doc)?;
+    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+    let content_rating = genres
+        .iter()
+        .any(|g| matches!(g.as_str(), "Adult" | "Smut" | "18+" | "19+" | "Hentai"))
+        .then_some(ext_common::api::ContentRating::Adults);
+    let original_language = info_value(doc, "Loại truyện")?
+        .as_deref()
+        .and_then(ext_common::metadata::comic_type_language)
+        .map(str::to_owned);
+    let views = info_value(doc, "Lượt xem")?
+        .as_deref()
+        .and_then(parse_count);
+    let rating = info_value(doc, "Đánh giá")?.and_then(|text| parse_rating(&text));
+    let extra_info = info_value(doc, "Xuất bản")?
+        .filter(|value| value != "N/A")
+        .map(|value| ext_common::api::ExtraInfo {
+            label: "Xuất bản".to_owned(),
+            value,
+        })
+        .into_iter()
+        .collect();
     Ok(SManga {
         url: manga_url.to_owned(),
         title: Some(jsoup_text(title)),
         artist: None,
         author: None,
         description: parse_description(doc, base)?,
-        genre: parse_genre(doc)?,
+        genre,
+        original_language,
+        content_rating,
+        stats: ext_common::api::MangaStats {
+            views,
+            ..Default::default()
+        },
+        rating,
+        extra_info,
         status: parse_status(doc)?,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -526,7 +556,7 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
     })
 }
 
-fn parse_genre(doc: &Html) -> Result<Option<String>, SourceError> {
+fn parse_genres_vec(doc: &Html) -> Result<Vec<String>, SourceError> {
     let span_selector = parse_selector("span")?;
     let pill_selector = parse_selector("a.tag-pill")?;
     let mut genres: Vec<String> = Vec::new();
@@ -544,7 +574,78 @@ fn parse_genre(doc: &Html) -> Result<Option<String>, SourceError> {
             }
         }
     }
-    Ok(Some(genres.join(", ")).filter(|genre| !genre.is_empty()))
+    Ok(genres)
+}
+
+fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
+    let needle = format!("{label}:");
+    let selector = parse_selector("main span.font-semibold")?;
+    for span in doc.select(&selector) {
+        if jsoup_text(span) != needle {
+            continue;
+        }
+        if let Some(parent) = span.parent().and_then(ElementRef::wrap) {
+            let full = jsoup_text(parent);
+            let value = full.strip_prefix(&needle).unwrap_or(&full).trim();
+            if !value.is_empty() {
+                return Ok(Some(value.to_owned()));
+            }
+        }
+    }
+    Ok(None)
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned = text.trim().replace(',', "");
+    if cleaned.is_empty() {
+        return None;
+    }
+    let (num_part, multiplier) = match cleaned.chars().last()? {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let parsed = num_part.trim().parse::<f64>().ok()?;
+    if !parsed.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "counts fit in i64"
+    )]
+    Some((parsed * multiplier).round() as i64)
+}
+
+fn parse_rating(text: &str) -> Option<ext_common::api::MangaRating> {
+    let (score_part, rest) = text.split_once('(')?;
+    let score = score_part
+        .trim()
+        .replace(',', ".")
+        .parse::<f64>()
+        .ok()
+        .filter(|value| *value > 0.0)?;
+    let votes_str = rest.split("bình chọn").next()?.trim();
+    let votes = parse_count(votes_str).filter(|count| *count > 0)?;
+    ext_common::metadata::rating_from_scale(score, 5.0, i32::try_from(votes).ok())
+}
+
+fn parse_chapter_number(name: &str) -> Option<String> {
+    let lower = name.to_lowercase();
+    for prefix in ["chapter", "chương", "chuong", "chap"] {
+        if let Some(pos) = lower.find(prefix) {
+            let after = name[pos + prefix.len()..].trim_start();
+            let num: String = after
+                .chars()
+                .take_while(|c| c.is_ascii_digit() || *c == '.')
+                .collect();
+            if let Ok(parsed) = num.parse::<f64>() {
+                return Some(ext_common::metadata::chapter_number_string(parsed));
+            }
+        }
+    }
+    None
 }
 
 fn parse_status(doc: &Html) -> Result<i32, SourceError> {
@@ -611,11 +712,14 @@ fn parse_chapters(
             .next()
             .ok_or_else(|| SourceError::Other("missing chapter name".to_owned()))?;
         let date = link.select(&date_selector).next().map(jsoup_text);
+        let chapter_name = jsoup_text(name);
+        let number = parse_chapter_number(&chapter_name);
         chapters.push(SChapter {
             url: without_domain(&abs_url(base, link, "href"), site),
-            name: jsoup_text(name),
+            name: chapter_name,
             date_upload: parse_relative_date(date.as_deref(), now_ms),
             chapter_number: -1.0,
+            number,
             scanlator: None,
             memo: Map::new(),
             ..Default::default()

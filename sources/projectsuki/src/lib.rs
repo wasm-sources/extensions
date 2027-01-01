@@ -218,6 +218,43 @@ impl Projectsuki {
             UpdateStrategy::AlwaysUpdate
         };
         out.description = Some(description(&details));
+        out.alt_titles = detail_data(&details.details, BookDetail::AltTitle)
+            .into_iter()
+            .collect();
+        out.rating = detail_data(&details.details, BookDetail::UserRating)
+            .and_then(|value| value.split('/').next()?.trim().parse::<i32>().ok())
+            .and_then(|score| ext_common::metadata::rating_from_scale(f64::from(score), 5.0, None));
+        out.stats = ext_common::api::MangaStats {
+            views: detail_data(&details.details, BookDetail::Views)
+                .as_deref()
+                .and_then(parse_count),
+            ..Default::default()
+        };
+        out.extra_info = [
+            BookDetail::ReleaseYear,
+            BookDetail::Official,
+            BookDetail::Purchase,
+        ]
+        .into_iter()
+        .filter_map(|kind| {
+            details
+                .details
+                .iter()
+                .find(|(k, _)| *k == kind)
+                .map(|(_, processed)| ext_common::api::ExtraInfo {
+                    label: processed
+                        .label
+                        .strip_suffix(':')
+                        .unwrap_or(&processed.label)
+                        .to_owned(),
+                    value: processed.data.clone(),
+                })
+        })
+        .collect();
+        out.original_language = detail_data(&details.details, BookDetail::Origin)
+            .as_deref()
+            .and_then(Extractor::origin_language)
+            .map(str::to_owned);
         let genre = detail_data(&details.details, BookDetail::Genre)
             .ok_or_else(|| SourceError::Other("missing genre".to_owned()))?;
         out.genre = Some(genre);
@@ -271,10 +308,18 @@ impl Projectsuki {
                 let url = raw_relative(&chapter.url).ok_or_else(|| {
                     SourceError::Other("could not relativize chapter url".to_owned())
                 })?;
+                let number_f64 = if number.sub == 0 {
+                    Some(f64::from(number.main))
+                } else {
+                    format!("{}.{}", number.main, number.sub)
+                        .parse::<f64>()
+                        .ok()
+                };
                 Ok(SChapter {
                     url,
                     name: chapter.title,
                     chapter_number: chapter_number_value(number),
+                    number: number_f64.map(ext_common::metadata::chapter_number_string),
                     scanlator: Some(format!("{group} | {}", capitalize(&chapter.language))),
                     date_upload: chapter.date_added,
                     memo: serde_json::Map::new(),
@@ -411,6 +456,29 @@ fn raw_relative(url: &Url) -> Option<String> {
     } else {
         Some(format!("/{relative}"))
     }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned = text.trim().replace(',', "");
+    if cleaned.is_empty() {
+        return None;
+    }
+    let (num_part, multiplier) = match cleaned.chars().last()? {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let parsed = num_part.trim().parse::<f64>().ok()?;
+    if !parsed.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "view counts fit in i64"
+    )]
+    Some((parsed * multiplier).round() as i64)
 }
 
 fn detail_data(details: &[(BookDetail, extract::Processed)], detail: BookDetail) -> Option<String> {

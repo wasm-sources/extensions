@@ -129,6 +129,7 @@ fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
+#[expect(clippy::too_many_lines, reason = "extracts all manga detail fields")]
 fn parse_details(doc: &Html, base: &Url, existing: &SManga) -> Result<SManga, SourceError> {
     let title = doc
         .select(&sel(".if-desc__title h1")?)
@@ -174,24 +175,29 @@ fn parse_details(doc: &Html, base: &Url, existing: &SManga) -> Result<SManga, So
     }
     let mut md = MarkdownDescription::default();
     let mut header_lines = Vec::new();
-    if let Some(score) = doc
+    let score = doc
         .select(&sel("#rating-score")?)
         .next()
         .map(jsoup_text)
         .and_then(|t| t.parse::<f64>().ok())
-        .filter(|v| *v > 0.0)
-    {
+        .filter(|v| *v > 0.0);
+    if let Some(score) = score {
         header_lines.push(format_stars(score));
     }
     let icon_sel = sel(r#"img[src*="icon-mat2"]"#)?;
-    if let Some(views) = doc
+    let views_text = doc
         .select(&sel(".if-desc__interact a")?)
         .find(|a| a.select(&icon_sel).next().is_some())
         .map(jsoup_text)
-        .filter(|t| !t.is_empty())
-    {
+        .filter(|t| !t.is_empty());
+    if let Some(ref views) = views_text {
         header_lines.push(format!("Lượt xem: {views}"));
     }
+    let likes_text = doc
+        .select(&sel("#story-like-btn .count_liked")?)
+        .next()
+        .map(jsoup_text)
+        .filter(|t| !t.is_empty());
     if !header_lines.is_empty() {
         md.info(&header_lines.join("\n"));
     }
@@ -216,11 +222,41 @@ fn parse_details(doc: &Html, base: &Url, existing: &SManga) -> Result<SManga, So
         author,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
+        rating: score.and_then(|value| ext_common::metadata::rating_from_scale(value, 5.0, None)),
         description: md.build(),
+        stats: ext_common::api::MangaStats {
+            views: views_text.as_deref().and_then(parse_count),
+            likes: likes_text.as_deref().and_then(parse_count),
+            ..Default::default()
+        },
+        content_rating: Some(ext_common::api::ContentRating::Adults),
         initialized: true,
         memo: existing.memo.clone(),
         ..SManga::default()
     })
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned = text.trim().replace(',', "");
+    if cleaned.is_empty() {
+        return None;
+    }
+    let (num_part, multiplier) = match cleaned.chars().last()? {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let parsed = num_part.trim().parse::<f64>().ok()?;
+    if !parsed.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "counts fit in i64"
+    )]
+    Some((parsed * multiplier).round() as i64)
 }
 
 fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {

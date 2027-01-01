@@ -89,6 +89,13 @@ impl TitleDetails {
                     .join(", ")
             }),
             thumbnail_url: self.cover_image_url.clone(),
+            alt_titles: self
+                .alt_title
+                .as_ref()
+                .filter(|value| !value.trim().is_empty())
+                .cloned()
+                .into_iter()
+                .collect(),
             ..SManga::default()
         }
     }
@@ -146,6 +153,14 @@ impl ChapterResources {
                 reason = "SChapter.chapter_number is f32 (ADR-010)"
             )]
             chapter_number: self.episode_order as f32,
+            number: Some(ext_common::metadata::chapter_number_string(f64::from(
+                self.episode_order,
+            ))),
+            content_access: if self.is_locked() {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             date_upload: parse_instant(&self.published_at),
             ..SChapter::default()
         }

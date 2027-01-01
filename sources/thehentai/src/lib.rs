@@ -189,12 +189,25 @@ fn to_manga(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     let fields = select(
         ".postInfo :is(.tdSerie, .tdParody, .tdCharacter, .tdGroup, .tdTranslator, .tdCosplayer)",
     )?;
+    let mut extra_info = Vec::new();
     for values in document.select(&fields) {
         let label = values
             .prev_siblings()
             .find_map(ElementRef::wrap)
             .map_or_default(text);
-        description.field(&label, &tag_values_of(values, "a")?);
+        let tags = tag_values_of(values, "a")?;
+        description.field(&label, &tags);
+        let non_empty: Vec<&str> = tags
+            .iter()
+            .map(String::as_str)
+            .filter(|value| !value.trim().is_empty())
+            .collect();
+        if !label.trim().is_empty() && !non_empty.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label,
+                value: non_empty.join(", "),
+            });
+        }
     }
     Ok(SManga {
         title: Some(text(title)),
@@ -203,6 +216,7 @@ fn to_manga(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         author: artist,
         genre: join_tags(&genre_values),
         description: description.build(),
+        extra_info,
         ..SManga::default()
     })
 }

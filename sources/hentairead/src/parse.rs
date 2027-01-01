@@ -173,6 +173,52 @@ fn description(root: ElementRef<'_>) -> Result<String, SourceError> {
 pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, SourceError> {
     let circles = terms(root, "circle")?;
     let artists = terms(root, "artist")?;
+    let mut extra_info = Vec::new();
+    for (label, term) in [
+        ("Characters", "characters"),
+        ("Parodies", "parody"),
+        ("Circles", "circle"),
+        ("Convention", "convention"),
+        ("Scanlators", "scanlator"),
+    ] {
+        let value = terms(root, term)?;
+        if !value.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: title_case(&value),
+            });
+        }
+    }
+    let label_sel = selector(".text-primary")?;
+    if let Some(uploaded) = root
+        .select(&selector(".text-primary + div")?)
+        .find(|el| {
+            el.prev_siblings()
+                .find_map(ElementRef::wrap)
+                .is_some_and(|sibling| {
+                    label_sel.matches(&sibling)
+                        && text(sibling).to_lowercase().contains("uploaded:")
+                })
+        })
+        .map(text)
+        .filter(|s| !s.is_empty())
+    {
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Uploaded".to_owned(),
+            value: uploaded,
+        });
+    }
+    let alt_titles = first(root, ".manga-titles h2")?
+        .map(text)
+        .filter(|s| !s.is_empty())
+        .map_or_default(|titles| {
+            titles
+                .split('|')
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect()
+        });
     Ok(SManga {
         url,
         title: Some(own_text(required(root, "h1")?)),
@@ -186,6 +232,8 @@ pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, Sourc
         artist: Some(if artists.is_empty() { circles } else { artists }),
         genre: Some(terms(root, "tag")?),
         description: Some(description(root)?),
+        extra_info,
+        alt_titles,
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
@@ -214,6 +262,9 @@ fn chapter(details: &SManga, url: String, title: &str, number: f32, show: bool) 
             "Chapter".into()
         },
         chapter_number,
+        number: Some(ext_common::metadata::chapter_number_string(f64::from(
+            chapter_number,
+        ))),
         scanlator: description_field(description, "Scanlators: ").map(str::to_owned),
         date_upload: description_field(description, "Uploaded: ")
             .and_then(|date| NaiveDateTime::parse_from_str(date, "%B %d, %Y %I:%M %P").ok())

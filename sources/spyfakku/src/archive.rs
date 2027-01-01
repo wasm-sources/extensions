@@ -181,6 +181,42 @@ impl Archive {
         }
         text.field("Size", Some(&size(self.size)));
         manga.description = text.build();
+        let mut extra_info = Vec::new();
+        for (ns, label) in [
+            ("circle", "Circles"),
+            ("publisher", "Publishers"),
+            ("magazine", "Magazines"),
+            ("event", "Events"),
+            ("parody", "Parodies"),
+        ] {
+            let values = self.names(ns);
+            if !values.is_empty() {
+                extra_info.push(ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value: values.join(", "),
+                });
+            }
+        }
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Pages".to_owned(),
+            value: self.pages.to_string(),
+        });
+        for (label, date) in [("Released", released), ("Added", added)] {
+            if let Some(date) = date
+                .filter(|d| d.and_utc().timestamp() != 0)
+                .and_then(|d| d.checked_add_signed(Duration::hours(7)))
+            {
+                extra_info.push(ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value: date.format("%A, %-d %b %Y %H:%M (WIB)").to_string(),
+                });
+            }
+        }
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Size".to_owned(),
+            value: size(self.size),
+        });
+        manga.extra_info = extra_info;
         if self.names("artist").is_empty() {
             manga.artist = None;
         }

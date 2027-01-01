@@ -47,7 +47,7 @@ pub(crate) struct Manga {
 pub(crate) struct Chapter {
     id: String,
     title: String,
-    number: f32,
+    number: f64,
     #[serde(default)]
     created_at: Option<String>,
 }
@@ -91,16 +91,18 @@ fn parse_instant(value: Option<&String>) -> i64 {
     DateTime::parse_from_rfc3339(text).map_or(0, |datetime| datetime.timestamp_millis())
 }
 
-fn number_text(number: f32) -> String {
+fn number_text(number: f64) -> String {
     number.to_string()
 }
 
 impl Manga {
     fn status(&self) -> i32 {
         match self.status.as_deref() {
-            Some("ongoing" | "coming_soon") => 1,
+            Some("ongoing") => 1,
+            Some("coming_soon") => 8,
             Some("completed") => 2,
-            Some("cancelled" | "dropped") => 5,
+            Some("cancelled") => 5,
+            Some("dropped") => 7,
             _ => 0,
         }
     }
@@ -143,6 +145,16 @@ impl Manga {
             description: description.build(),
             genre: Some(self.genres()),
             status: self.status(),
+            rating: self
+                .rating
+                .filter(|rating| *rating > 0.0)
+                .and_then(|rating| ext_common::metadata::rating_from_scale(rating, 5.0, None)),
+            alt_titles: titles,
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
             initialized: true,
             ..SManga::default()
         }
@@ -170,7 +182,13 @@ impl Chapter {
         SChapter {
             url: format!("{slug}/{number}"),
             name,
-            chapter_number: self.number,
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32"
+            )]
+            chapter_number: self.number as f32,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
             scanlator: None,
             date_upload: parse_instant(self.created_at.as_ref()),
             memo,

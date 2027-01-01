@@ -132,14 +132,14 @@ impl PandaChaika {
             .success()
     }
 
-    fn parse_search(response: &Response) -> Result<MangasPage, SourceError> {
+    fn parse_search(&self, response: &Response) -> Result<MangasPage, SourceError> {
         let library: ArchiveResponse = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(error.to_string()))?;
         Ok(MangasPage {
             mangas: library
                 .archives
                 .iter()
-                .map(dto::LongArchive::to_manga)
+                .map(|archive| archive.to_manga(self.lang()))
                 .collect(),
             has_next_page: library.has_next,
         })
@@ -154,7 +154,7 @@ impl PandaChaika {
             .first()
             .ok_or_else(|| SourceError::Other("Not Found".to_owned()))?;
         Ok(MangasPage {
-            mangas: vec![archive.to_manga()],
+            mangas: vec![archive.to_manga(self.lang())],
             has_next_page: false,
         })
     }
@@ -173,7 +173,7 @@ impl PandaChaika {
             .find(|candidate| candidate.id == id)
             .ok_or_else(|| SourceError::Other("Invalid ID".to_owned()))?;
         Ok(MangasPage {
-            mangas: vec![found.to_manga()],
+            mangas: vec![found.to_manga(self.lang())],
             has_next_page: false,
         })
     }
@@ -462,7 +462,7 @@ impl Source for PandaChaika {
             self.search_lang()
         );
         let response = self.get(&url).await?;
-        Self::parse_search(&response)
+        self.parse_search(&response)
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -471,7 +471,7 @@ impl Source for PandaChaika {
             self.search_lang()
         );
         let response = self.get(&url).await?;
-        Self::parse_search(&response)
+        self.parse_search(&response)
     }
 
     async fn search(
@@ -506,7 +506,7 @@ impl Source for PandaChaika {
         }
         let url = self.search_manga_url(page, query, filters);
         let response = self.get(&url).await?;
-        Self::parse_search(&response)
+        self.parse_search(&response)
     }
 
     async fn manga_update(

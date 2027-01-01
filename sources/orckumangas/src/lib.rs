@@ -374,6 +374,8 @@ impl Source for OrckuMangas {
                 .filter(|s| !s.is_empty());
             let mut genres = Vec::new();
             if let Some(t) = get("Tipo")? {
+                m.original_language =
+                    ext_common::metadata::comic_type_language(&t).map(str::to_owned);
                 genres.push(t);
             }
             genres.extend(

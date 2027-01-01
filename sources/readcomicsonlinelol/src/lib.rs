@@ -192,6 +192,14 @@ fn to_s_manga(series: &SeriesDto, status: i32) -> SManga {
         genre: series.genres(),
         status,
         description: series.description(),
+        extra_info: series
+            .publisher()
+            .map(|publisher| ext_common::api::ExtraInfo {
+                label: "Publisher".to_owned(),
+                value: publisher.to_owned(),
+            })
+            .into_iter()
+            .collect(),
         ..SManga::default()
     };
     if status == 2 {

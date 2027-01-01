@@ -215,6 +215,7 @@ fn manhwa_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         artist: Some(artist),
         description,
         thumbnail_url,
+        original_language: Some("ko".to_owned()),
         ..SManga::default()
     })
 }

@@ -150,6 +150,7 @@ impl SeriesDto {
             title: Some(format!("{} [{}]", self.title, language.to_uppercase())),
             thumbnail_url: self.cover_url.clone(),
             description: self.description.clone(),
+            language: Some(language.to_owned()),
             status: 0,
             ..SManga::default()
         }
@@ -163,6 +164,17 @@ impl ChapterEntryDto {
             url: format!("{}/{}", self.chapter_number, self.language_code),
             name: format!("{prefix}Chapter {}", self.chapter_number),
             chapter_number: self.chapter_number.parse::<f32>().unwrap_or(-1.0),
+            number: self
+                .chapter_number
+                .parse::<f64>()
+                .ok()
+                .filter(|value| value.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
+            content_access: if self.available {
+                ext_common::api::ContentAccess::Open
+            } else {
+                ext_common::api::ContentAccess::Locked
+            },
             date_upload: parse_instant(
                 self.available_at
                     .as_deref()

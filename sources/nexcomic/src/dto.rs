@@ -55,7 +55,7 @@ pub(crate) struct AssetDto {
 pub(crate) struct ChapterDto {
     id: String,
     pub series_slug: String,
-    chapter_number: f32,
+    chapter_number: f64,
     title: Option<String>,
     #[serde(default)]
     pub locked: bool,
@@ -103,6 +103,12 @@ impl SeriesDto {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized,
             memo: Map::new(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self.alternative_titles.clone(),
             ..Default::default()
         }
     }
@@ -143,7 +149,8 @@ impl SeriesDto {
             Some("ongoing") => 1,
             Some("completed") => 2,
             Some("hiatus") => 6,
-            Some("cancelled" | "dropped") => 5,
+            Some("cancelled") => 5,
+            Some("dropped") => 7,
             _ => 0,
         }
     }
@@ -173,7 +180,15 @@ impl ChapterDto {
                     .map_or(self.id.as_str(), |(_, id)| id)
             ),
             name,
-            chapter_number: self.chapter_number,
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32"
+            )]
+            chapter_number: self.chapter_number as f32,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number,
+            )),
             scanlator: None,
             date_upload: self.published_at.unwrap_or(0),
             memo: Map::new(),

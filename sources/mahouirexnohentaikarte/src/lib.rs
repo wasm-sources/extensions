@@ -199,8 +199,12 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .next()
         .map_or_else(String::new, jsoup_text);
     if let Some(alternative) = doc.select(selector(&ALT_TITLE, "h1 + p")?).next() {
+        let alt = jsoup_text(alternative);
         description.push_str("\n\nAlternative titles: ");
-        description.push_str(&jsoup_text(alternative));
+        description.push_str(&alt);
+        if !alt.trim().is_empty() {
+            manga.alt_titles.push(alt);
+        }
     }
     manga.description = Some(description.trim().to_owned());
     Ok(manga)

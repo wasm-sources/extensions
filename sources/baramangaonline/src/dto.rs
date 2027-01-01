@@ -81,6 +81,23 @@ impl PostDetailsDto {
             genre,
             status: 2,
             thumbnail_url: self.yoast_head.as_ref().and_then(YoastHeadDto::cover),
+            extra_info: if languages.is_empty() {
+                Vec::new()
+            } else {
+                vec![ext_common::api::ExtraInfo {
+                    label: "Language".to_owned(),
+                    value: languages
+                        .iter()
+                        .map(|term| term.name())
+                        .collect::<Vec<_>>()
+                        .join(", "),
+                }]
+            },
+            language: ext_common::metadata::to_manga_language(
+                languages
+                    .iter()
+                    .filter_map(|term| language_tag_for_id(term.id)),
+            ),
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             ..SManga::default()
         }
@@ -187,6 +204,27 @@ pub(crate) fn unescape_entities(input: &str) -> String {
     let fragment = Html::parse_fragment(&escaped);
     let decoded: String = fragment.root_element().text().collect();
     decoded.replace(sentinel, "<")
+}
+
+fn language_tag_for_id(id: i32) -> Option<&'static str> {
+    match id {
+        36 => Some("zh"),
+        3 => Some("en"),
+        716 => Some("fil"),
+        63 => Some("fr"),
+        786 => Some("hu"),
+        471 => Some("id"),
+        502 => Some("it"),
+        4 => Some("ja"),
+        71 => Some("ko"),
+        188 => Some("pt"),
+        400 => Some("ru"),
+        61 => Some("es"),
+        493 => Some("sv"),
+        73 => Some("th"),
+        127 => Some("vi"),
+        _ => None,
+    }
 }
 
 #[cfg(test)]

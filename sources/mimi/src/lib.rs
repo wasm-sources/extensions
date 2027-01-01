@@ -69,6 +69,7 @@ fn array<'a>(v: &'a Value, key: &str) -> &'a [Value] {
 fn string(v: &Value, key: &str) -> String {
     v[key].as_str().unwrap_or_default().to_owned()
 }
+#[expect(clippy::too_many_lines, reason = "extracts all manga detail fields")]
 fn manga(v: &Value, details: bool) -> SManga {
     let id = v["id"].to_string();
     let mut result = SManga {
@@ -115,13 +116,61 @@ fn manga(v: &Value, details: bool) -> SManga {
                 .collect::<Vec<_>>()
                 .join(", "),
         );
-        result.genre = Some(
-            array(v, "genres")
+        let genre_names: Vec<String> = array(v, "genres")
+            .iter()
+            .map(|x| string(x, "name"))
+            .collect();
+        result.original_language = genre_names
+            .iter()
+            .find_map(|name| ext_common::metadata::comic_type_language(name))
+            .map(str::to_owned);
+        result.genre = Some(genre_names.join(", "));
+        result.alt_titles = array(v, "alt_names")
+            .iter()
+            .filter_map(|x| x.as_str())
+            .map(str::to_owned)
+            .collect();
+        result.content_rating = Some(ext_common::api::ContentRating::Adults);
+        result.stats = ext_common::api::MangaStats {
+            views: v["view"].as_i64(),
+            likes: v["total_likes"].as_i64(),
+            followers: v["follows"].as_i64(),
+        };
+        let mut extra_info = Vec::new();
+        if let Some(count) = v["chapter_count"].as_i64() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Số chương".to_owned(),
+                value: count.to_string(),
+            });
+        }
+        for (key, label) in [
+            ("parodies", "Parody"),
+            ("characters", "Nhân vật"),
+            ("authors", "Code author"),
+        ] {
+            let values: Vec<String> = array(v, key)
                 .iter()
-                .map(|x| string(x, "name"))
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+                .map(|x| {
+                    if key == "authors" {
+                        x.get("id")
+                            .map_or_else(|| "null".into(), ToString::to_string)
+                    } else {
+                        string(x, "name")
+                    }
+                })
+                .collect();
+            if !values.is_empty() {
+                extra_info.push(ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value: values.join(", "),
+                });
+            }
+        }
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Code manga".to_owned(),
+            value: id,
+        });
+        result.extra_info = extra_info;
         result.initialized = true;
     }
     result
@@ -390,7 +439,16 @@ impl Source for MiMi {
                             .filter(|s| !s.trim().is_empty())
                             .map_or_else(|| format!("Chapter {order}"), str::to_owned),
                         chapter_number: order.to_string().parse().unwrap_or(-1.0),
+                        number: order
+                            .to_string()
+                            .parse::<f64>()
+                            .ok()
+                            .map(ext_common::metadata::chapter_number_string),
                         date_upload: date(&string(v, "created_at")),
+                        stats: ext_common::api::ChapterStats {
+                            likes: v["likes"].as_i64(),
+                            ..Default::default()
+                        },
                         ..SChapter::default()
                     }
                 })

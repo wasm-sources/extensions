@@ -106,6 +106,11 @@ impl SeriesDto {
             status: status_code(self.status.as_deref()),
             author: self.author.clone(),
             artist: self.artist.clone(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
@@ -166,6 +171,8 @@ impl ChapterDto {
             url: format!("{series_slug}#{}", self.id),
             name,
             chapter_number: self.number,
+            number: (self.number >= 0.0 && self.number.is_finite())
+                .then(|| ext_common::metadata::chapter_number_string(f64::from(self.number))),
             scanlator: None,
             date_upload: self.published_at.as_deref().map_or(0, parse_instant),
             memo: Map::new(),

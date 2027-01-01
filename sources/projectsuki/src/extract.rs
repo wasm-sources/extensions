@@ -420,6 +420,18 @@ impl Extractor {
         found
     }
 
+    pub(crate) fn origin_language(origin: &str) -> Option<&'static str> {
+        if full_match(r"kr|korea\s*(?:\(south\))?", origin) {
+            Some("ko")
+        } else if full_match(r"cn|china?", origin) {
+            Some("zh")
+        } else if full_match(r"jp|japan?", origin) {
+            Some("ja")
+        } else {
+            None
+        }
+    }
+
     fn merge_origin_genre(details: &mut Vec<(BookDetail, Processed)>) {
         let origin = details
             .iter()

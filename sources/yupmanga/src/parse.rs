@@ -1,7 +1,5 @@
 use super::{MangasPage, Response, SChapter, SManga, SourceError, Url, param};
-use ext_common::api::{
-    STATUS_CANCELLED, STATUS_COMPLETED, STATUS_ON_HIATUS, STATUS_ONGOING, STATUS_UNKNOWN,
-};
+use ext_common::api::{STATUS_COMPLETED, STATUS_ON_HIATUS, STATUS_ONGOING, STATUS_UNKNOWN};
 use ext_common::markdown::MarkdownDescription;
 use scraper::{ElementRef, Html, Selector};
 
@@ -95,7 +93,7 @@ pub(super) fn details(mut manga: SManga, html: &str) -> Result<SManga, SourceErr
     manga.status = match status.to_lowercase().as_str() {
         "activo" => STATUS_ONGOING,
         "finalizado" => STATUS_COMPLETED,
-        "abandonado" => STATUS_CANCELLED,
+        "abandonado" => 7,
         "pausado" => STATUS_ON_HIATUS,
         _ => STATUS_UNKNOWN,
     };
@@ -149,6 +147,11 @@ pub(super) fn chapters(html: &str, id: &str) -> Result<Vec<SChapter>, SourceErro
                 url: format!("{key}#{id}"),
                 name: text(card.select(&title).next()?),
                 chapter_number: key.parse().ok()?,
+                number: key
+                    .parse::<f64>()
+                    .ok()
+                    .filter(|value| value.is_finite())
+                    .map(ext_common::metadata::chapter_number_string),
                 ..SChapter::default()
             })
         })

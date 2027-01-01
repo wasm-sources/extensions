@@ -56,6 +56,7 @@ impl MangaDetails {
             thumbnail_url: self.image.clone(),
             author: self.author.as_ref().map(|author| author.name.clone()),
             genre: self.genre.as_ref().map(|genres| genres.join(", ")),
+            alt_titles: self.alternate_name.clone().into_iter().collect(),
             initialized: true,
             ..SManga::default()
         }
@@ -73,7 +74,7 @@ pub(crate) struct ChapterList {
 #[derive(Deserialize)]
 struct ChapterEntry {
     chapter_label: String,
-    chapter_sort: f32,
+    chapter_sort: f64,
 }
 
 impl ChapterList {
@@ -85,7 +86,15 @@ impl ChapterList {
             .map(|entry| SChapter {
                 url: format!("/detail/{slug}/chapter/{}", entry.chapter_label),
                 name: format!("Chapter {}", entry.chapter_label),
-                chapter_number: entry.chapter_sort,
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "SChapter.chapter_number is f32"
+                )]
+                chapter_number: entry.chapter_sort as f32,
+                number: Some(ext_common::metadata::chapter_number_string(
+                    entry.chapter_sort,
+                )),
                 ..SChapter::default()
             })
             .collect()
@@ -252,7 +261,7 @@ pub(crate) fn parse_status(status: &str) -> i32 {
     match status.to_lowercase().as_str() {
         "ongoing" | "hiatus" => 1,
         "tamat" | "completed" => 2,
-        "drop" => 5,
+        "drop" => 7,
         _ => 0,
     }
 }
@@ -359,7 +368,7 @@ mod tests {
         assert_eq!(parse_status("Ongoing"), 1);
         assert_eq!(parse_status("Tamat"), 2);
         assert_eq!(parse_status("completed"), 2);
-        assert_eq!(parse_status("Drop"), 5);
+        assert_eq!(parse_status("Drop"), 7);
         assert_eq!(parse_status("unknown"), 0);
     }
 

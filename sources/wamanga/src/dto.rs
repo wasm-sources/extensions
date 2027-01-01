@@ -90,6 +90,31 @@ impl MangaDetails {
     }
 
     pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
+        let mut extra_info = Vec::new();
+        if let Some(year) = self.year {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Год выпуска".to_owned(),
+                value: year.to_string(),
+            });
+        }
+        if let Some(rating) = self
+            .pegi_rating
+            .as_deref()
+            .filter(|rating| !rating.trim().is_empty())
+        {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Возрастное ограничение".to_owned(),
+                value: rating.to_owned(),
+            });
+        }
+        let alt_titles: Vec<String> = self
+            .alternate_titles
+            .iter()
+            .map(String::as_str)
+            .chain(self.title_english.as_deref())
+            .filter(|title| title.trim() != self.slug)
+            .map(str::to_owned)
+            .collect();
         SManga {
             url: self.manga_url(),
             title: Some(self.title.clone()),
@@ -99,6 +124,13 @@ impl MangaDetails {
             genre: Some(self.genres.join(", ")),
             status: status_of(self.status_title.as_deref()),
             description: Some(self.build_description()),
+            alt_titles,
+            stats: ext_common::api::MangaStats {
+                views: self.views,
+                likes: self.likes,
+                ..Default::default()
+            },
+            extra_info,
             initialized: true,
             ..SManga::default()
         }
@@ -165,7 +197,8 @@ fn status_of(status_title: Option<&str>) -> i32 {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
         Some("paused" | "on hiatus" | "hiatus") => STATUS_ON_HIATUS,
-        Some("discontinued" | "cancelled" | "abandoned") => STATUS_CANCELLED,
+        Some("discontinued" | "cancelled") => STATUS_CANCELLED,
+        Some("abandoned") => 7,
         _ => STATUS_UNKNOWN,
     }
 }
@@ -249,6 +282,10 @@ impl Chapter {
             url: format!("{manga_url}/{position}"),
             name: format!("Глава {position}"),
             chapter_number: position.parse::<f32>().unwrap_or(-1.0),
+            number: position
+                .parse::<f64>()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
             date_upload: instant_millis(self.created_at.as_deref()),
             ..SChapter::default()
         }

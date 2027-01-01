@@ -79,9 +79,16 @@ impl Post {
         };
         manga.author = joined(&names("post_tag"));
         manga.genre = joined(&names("category"));
+        let series = names("series");
         manga.description = MarkdownDescription::default()
-            .field("Serie", &names("series"))
+            .field("Serie", &series)
             .build();
+        if let Some(value) = joined(&series) {
+            manga.extra_info = vec![ext_common::api::ExtraInfo {
+                label: "Serie".to_owned(),
+                value,
+            }];
+        }
         manga.status = 2;
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
         manga

@@ -73,6 +73,22 @@ impl MangaDto {
         let mut details = self.to_smanga();
         details.genre = genre_text(self.manga_type.as_deref(), self.manga_categories.as_deref());
         details.status = self.manga_status.as_deref().map_or(0, status_code);
+        details.original_language = self
+            .manga_type
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
+        details.extra_info = self
+            .manga_start_date
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map(|value| ext_common::api::ExtraInfo {
+                label: "Yıl".to_owned(),
+                value: value.to_owned(),
+            })
+            .into_iter()
+            .collect();
         details.description = markdown_description(
             self.description.as_deref(),
             self.manga_start_date.as_deref(),
@@ -244,7 +260,7 @@ fn status_code(status: &str) -> i32 {
     match status.trim() {
         "Devam Ediyor" | "Güncel" => 1,
         "Tamamlandı" => 2,
-        "Bırakıldı" => 5,
+        "Bırakıldı" => 7,
         "Sezon Finali" => 6,
         _ => 0,
     }
@@ -528,7 +544,7 @@ mod tests {
         assert_eq!(status_code("Devam Ediyor"), 1);
         assert_eq!(status_code("Güncel"), 1);
         assert_eq!(status_code("Tamamlandı"), 2);
-        assert_eq!(status_code("Bırakıldı"), 5);
+        assert_eq!(status_code("Bırakıldı"), 7);
         assert_eq!(status_code("Sezon Finali"), 6);
         assert_eq!(status_code("Other"), 0);
     }

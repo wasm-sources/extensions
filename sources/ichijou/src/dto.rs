@@ -246,6 +246,53 @@ impl WorkDetails {
             &tags,
         );
         manga.description = Some(self.description(alternatives, groups));
+        manga.original_language = self
+            .kind
+            .code
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
+        manga.content_rating = self
+            .work_content_warnings
+            .iter()
+            .map(|warning| warning.min_age)
+            .max()
+            .map(|age| {
+                if age < 13 {
+                    ext_common::api::ContentRating::Everyone
+                } else if age < 16 {
+                    ext_common::api::ContentRating::Teen
+                } else if age < 18 {
+                    ext_common::api::ContentRating::Mature
+                } else {
+                    ext_common::api::ContentRating::Adults
+                }
+            });
+        let mut extra_info = Vec::new();
+        if !groups.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Traducción".to_owned(),
+                value: groups.join(", "),
+            });
+        }
+        if !self.work_content_warnings.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Advertencias de contenido".to_owned(),
+                value: self
+                    .work_content_warnings
+                    .iter()
+                    .map(|warning| format!("{} ({}+)", warning.name, warning.min_age))
+                    .collect::<Vec<_>>()
+                    .join(", "),
+            });
+        }
+        manga.extra_info = extra_info;
+        let mut sorted: Vec<&AlternativeName> = alternatives.iter().collect();
+        sorted.sort_by_key(|alternative| alternative.sort_ordex);
+        manga.alt_titles = sorted
+            .into_iter()
+            .map(|alternative| alternative.alternative_name.clone())
+            .collect();
         manga
     }
 
@@ -343,6 +390,14 @@ impl Chapter {
                 .and_then(|value| DateTime::parse_from_rfc3339(value).ok())
                 .map_or(0, |instant| instant.timestamp_millis()),
             chapter_number: self.display_number.parse::<f32>().unwrap_or(-1.0),
+            number: self
+                .display_number
+                .parse::<f64>()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
+            volume: volume
+                .and_then(|value| value.parse::<i32>().ok())
+                .map(|value| value.to_string()),
             scanlator: scanlator.map(str::to_owned),
             memo,
             ..Default::default()

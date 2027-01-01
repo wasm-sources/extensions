@@ -287,11 +287,30 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .as_deref(),
     );
     description.rating(score, 5.0, votes);
-    description.field("Followers", meta_value(doc, "Followers")?.as_deref());
-    description.field("Magazine", meta_value(doc, "Magazine")?.as_deref());
-    description.field("Views", meta_value(doc, "Views")?.as_deref());
-    description.field("Year", meta_value(doc, "Released")?.as_deref());
-    description.alt_titles(&alt_titles(doc)?, "Associated Name(s)");
+    let followers_text = meta_value(doc, "Followers")?;
+    let magazine = meta_value(doc, "Magazine")?;
+    let views_text = meta_value(doc, "Views")?;
+    let released = meta_value(doc, "Released")?;
+    let alts = alt_titles(doc)?;
+    description.field("Followers", followers_text.as_deref());
+    description.field("Magazine", magazine.as_deref());
+    description.field("Views", views_text.as_deref());
+    description.field("Year", released.as_deref());
+    description.alt_titles(&alts, "Associated Name(s)");
+
+    let mut extra_info = Vec::new();
+    if let Some(value) = magazine {
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Magazine".to_owned(),
+            value,
+        });
+    }
+    if let Some(value) = released {
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Year".to_owned(),
+            value,
+        });
+    }
 
     Ok(SManga {
         author: meta_value(doc, "Author")?,
@@ -300,6 +319,20 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         status,
         thumbnail_url,
         description: description.build(),
+        stats: ext_common::api::MangaStats {
+            views: views_text.as_deref().and_then(parse_count),
+            followers: followers_text.as_deref().and_then(parse_count),
+            ..Default::default()
+        },
+        rating: score.and_then(|value| {
+            ext_common::metadata::rating_from_scale(
+                value,
+                5.0,
+                votes.and_then(|count| i32::try_from(count).ok()),
+            )
+        }),
+        alt_titles: alts,
+        extra_info,
         initialized: true,
         ..SManga::default()
     })
@@ -309,6 +342,29 @@ fn votes_of(text: &str) -> Option<i64> {
     let regex = Regex::new(r"\d[\d,]*").ok()?;
     let matched = regex.find(text)?.as_str().replace(',', "");
     matched.parse::<i64>().ok()
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned = text.trim().replace(',', "");
+    if cleaned.is_empty() {
+        return None;
+    }
+    let (num_part, multiplier) = match cleaned.chars().last()? {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let parsed = num_part.trim().parse::<f64>().ok()?;
+    if !parsed.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "counts fit in i64"
+    )]
+    Some((parsed * multiplier).round() as i64)
 }
 
 fn parse_chapter_date(raw: &str) -> i64 {

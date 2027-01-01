@@ -401,12 +401,22 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let genre = genre_list(&info);
     let thumbnail = child_first(home, "figure img")?.map(|image| abs_url(base, image, "src"));
     let description = description(home, &info)?;
+    let extra_info = info_value(&info, "Publisher")
+        .map(text)
+        .filter(|value| !value.trim().is_empty())
+        .map(|value| ext_common::api::ExtraInfo {
+            label: "Publisher".to_owned(),
+            value,
+        })
+        .into_iter()
+        .collect();
     Ok(SManga {
         title: Some(text(title)),
         thumbnail_url: thumbnail,
         author,
         genre,
         description,
+        extra_info,
         ..SManga::default()
     })
 }

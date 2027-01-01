@@ -207,6 +207,7 @@ impl SanyTeam {
                 .select(&thumb_sel)
                 .next()
                 .map(|img| abs_url(base, img, "src")),
+            alt_titles,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
@@ -226,7 +227,7 @@ impl SanyTeam {
                 .select(&link_sel)
                 .next()
                 .ok_or_else(|| SourceError::Other("missing chapter link".to_owned()))?;
-            let chapter_number = item
+            let number_str = item
                 .select(&eps_sel)
                 .next()
                 .map(jsoup_text)
@@ -234,9 +235,17 @@ impl SanyTeam {
                     NUMBER_RE
                         .as_ref()
                         .and_then(|re| re.find(&text))
-                        .and_then(|found| found.as_str().parse::<f32>().ok())
-                })
+                        .map(|found| found.as_str().to_owned())
+                });
+            let chapter_number = number_str
+                .as_deref()
+                .and_then(|value| value.parse::<f32>().ok())
                 .unwrap_or(-1.0);
+            let number = number_str
+                .as_deref()
+                .and_then(|value| value.parse::<f64>().ok())
+                .filter(|value| value.is_finite())
+                .map(ext_common::metadata::chapter_number_string);
             let date_upload = item
                 .select(&date_sel)
                 .next()
@@ -246,6 +255,7 @@ impl SanyTeam {
                 url: strip_domain(&abs_url(base, link, "href")),
                 name: jsoup_text(link),
                 chapter_number,
+                number,
                 scanlator: group.clone(),
                 date_upload,
                 memo: Map::new(),

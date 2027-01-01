@@ -419,7 +419,7 @@ impl Source for AhriGallery {
             .next()
             .map(|image| abs_url(&base, image, "src"));
         let chapter = data.to_chapter(manga.url.clone());
-        data.to_smanga(&mut manga, cover);
+        data.to_smanga(&mut manga, cover, &self.info.lang);
         manga.initialized = true;
         Ok(MangaUpdate {
             manga,

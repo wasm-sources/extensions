@@ -248,6 +248,18 @@ impl Dorotoons {
             description: description.build(),
             genre,
             status,
+            original_language: fact(document, "Type")
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: score.and_then(|value| {
+                ext_common::metadata::rating_from_scale(
+                    value,
+                    5.0,
+                    votes.and_then(|count| i32::try_from(count).ok()),
+                )
+            }),
+            alt_titles,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::default(),
@@ -286,21 +298,34 @@ impl Dorotoons {
                 name.push_str(" - ");
                 name.push_str(&title);
             }
-            let chapter_number = link
+            let raw_number = link
                 .parent()
                 .and_then(ElementRef::wrap)
                 .and_then(|cell| cell.attr("data-no"))
-                .and_then(|number| number.parse::<f32>().ok())
-                .unwrap_or(-1.0);
+                .and_then(|number| number.parse::<f64>().ok());
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32"
+            )]
+            let chapter_number = raw_number.map_or(-1.0, |value| value as f32);
+            let number = raw_number.map(ext_common::metadata::chapter_number_string);
             let date_upload = link
                 .select(&parse_selector(".when")?)
                 .next()
                 .map(jsoup_text)
                 .map_or(0, |text| parse_relative(Some(&text), now));
+            let content_access = if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            };
             chapters.push(SChapter {
                 url,
                 name,
                 chapter_number,
+                number,
+                content_access,
                 scanlator: None,
                 date_upload,
                 memo: Map::default(),

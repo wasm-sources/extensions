@@ -57,6 +57,18 @@ impl ComicDto {
                 Some("completed") => 2,
                 _ => 0,
             },
+            extra_info: extra_info(self),
+            content_rating: self.age_rating.map(|age| {
+                if age < 13 {
+                    ext_common::api::ContentRating::Everyone
+                } else if age < 16 {
+                    ext_common::api::ContentRating::Teen
+                } else if age < 18 {
+                    ext_common::api::ContentRating::Mature
+                } else {
+                    ext_common::api::ContentRating::Adults
+                }
+            }),
             ..SManga::default()
         }
     }
@@ -80,6 +92,28 @@ impl ComicDto {
         chapters.reverse();
         chapters
     }
+}
+
+fn extra_info(comic: &ComicDto) -> Vec<ext_common::api::ExtraInfo> {
+    let mut out = Vec::new();
+    let tags: Vec<String> = comic
+        .tags
+        .iter()
+        .map(|tag| tag.name.replace('_', " "))
+        .collect();
+    if !tags.is_empty() {
+        out.push(ext_common::api::ExtraInfo {
+            label: "Tags".to_owned(),
+            value: tags.join(", "),
+        });
+    }
+    if let Some(age_rating) = comic.age_rating {
+        out.push(ext_common::api::ExtraInfo {
+            label: "Age rating".to_owned(),
+            value: format!("{age_rating}+"),
+        });
+    }
+    out
 }
 
 fn description(comic: &ComicDto) -> Option<String> {
@@ -134,6 +168,14 @@ impl EpisodeDto {
             url: format!("/comics/{comic_slug}/{}/", self.slug),
             name,
             chapter_number: to_f32(self.episode_number),
+            number: self
+                .episode_number
+                .map(ext_common::metadata::chapter_number_string),
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::default()
+            },
             date_upload: crate::date::parse_instant(
                 self.scheduled_publish_at
                     .as_deref()

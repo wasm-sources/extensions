@@ -241,9 +241,30 @@ impl MyHentaiComics {
         if !groups.is_empty() {
             let _formatted = writeln!(text, "Groups: {}", groups.join(", "));
         }
+        let mut extra_info = Vec::new();
+        if !artists.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Artists".to_owned(),
+                value: artists.join(", "),
+            });
+        }
+        if !groups.is_empty() {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: "Groups".to_owned(),
+                value: groups.join(", "),
+            });
+        }
         if let Some(pages) = pages.filter(|pages| !pages.is_empty()) {
             text.push_str(&pages);
+            let stripped = pages.strip_prefix("Pages:").unwrap_or(&pages).trim();
+            if !stripped.is_empty() {
+                extra_info.push(ext_common::api::ExtraInfo {
+                    label: "Pages".to_owned(),
+                    value: stripped.to_owned(),
+                });
+            }
         }
+        manga.extra_info = extra_info;
         manga.description = Some(text.trim_end().to_owned());
         Ok(document
             .select(&selector("div.comic-cover a")?)
@@ -369,6 +390,7 @@ impl Source for MyHentaiComics {
                 url: format!("/gallery/show/{comic_id}/1"),
                 name: "Chapter 1".to_owned(),
                 chapter_number: 1.0,
+                number: Some("1".to_owned()),
                 date_upload: 0,
                 ..SChapter::default()
             }],

@@ -189,6 +189,22 @@ pub(crate) fn parse_details(
         artist: details.paysite_name.clone(),
         genre,
         description: description.build(),
+        rating: details
+            .liked
+            .as_deref()
+            .and_then(|text| text.strip_suffix("% liked"))
+            .and_then(|value| value.parse::<f64>().ok())
+            .and_then(|value| {
+                let votes = details.votes.as_deref().and_then(|v| {
+                    let digits: String = v.chars().filter(char::is_ascii_digit).collect();
+                    digits.parse::<i32>().ok()
+                });
+                ext_common::metadata::rating_from_scale(value, 100.0, votes)
+            }),
+        stats: ext_common::api::MangaStats {
+            views: details.counts.first().and_then(|value| parse_count(value)),
+            ..Default::default()
+        },
         thumbnail_url,
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -224,6 +240,34 @@ fn parse_day(date: &str) -> i64 {
         .and_then(|day| day.and_hms_opt(0, 0, 0))
         .and_then(|naive| Local.from_local_datetime(&naive).earliest())
         .map_or(0, |datetime| datetime.timestamp_millis())
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
 }
 
 #[cfg(test)]

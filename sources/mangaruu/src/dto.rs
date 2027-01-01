@@ -158,6 +158,7 @@ impl MangaDetailsDto {
                 .as_deref()
                 .map(|image| format!("{THUMBNAIL_URL}/{image}")),
             description,
+            alt_titles: self.names.iter().map(|entry| entry.name.clone()).collect(),
             initialized: true,
             ..SManga::default()
         }
@@ -234,7 +235,7 @@ struct ContentDataDto {
 #[derive(Deserialize)]
 struct ChapterDto {
     #[serde(default)]
-    name: Option<f32>,
+    name: Option<f64>,
     #[serde(default)]
     title: Option<String>,
     #[serde(default)]
@@ -261,6 +262,7 @@ impl ChapterDto {
         SChapter {
             url: self.path.clone(),
             name: parts.join(" "),
+            number: self.name.map(ext_common::metadata::chapter_number_string),
             date_upload,
             ..SChapter::default()
         }

@@ -109,6 +109,7 @@ fn title_to_manga(title: &ApiTitle) -> SManga {
         artist: None,
         author: title.authors.clone(),
         description: Some(description),
+        alt_titles: title.alt_title.iter().cloned().collect(),
         genre: None,
         status: 0,
         thumbnail_url: title.thumbnail.clone(),

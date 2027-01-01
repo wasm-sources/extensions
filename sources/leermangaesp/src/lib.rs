@@ -282,6 +282,11 @@ fn to_smanga(entry: &MangaEntry) -> Option<SManga> {
         url: entry.slug.clone(),
         title: Some(entry.titulo.clone()),
         thumbnail_url: thumbnail_url(entry.portada.as_deref()),
+        original_language: entry
+            .tipo
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         ..SManga::default()
     })
@@ -368,7 +373,16 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     }
     let mut genres = Vec::new();
     let body_sel = selector("body")?;
+    let mut original_language = None;
     if let Some(body) = doc.select(&body_sel).next() {
+        if let Some(tipo) = body
+            .value()
+            .attr("data-manga-tipo")
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+        {
+            original_language = ext_common::metadata::comic_type_language(tipo).map(str::to_owned);
+        }
         for attr_name in ["data-manga-tipo", "data-manga-demografia"] {
             if let Some(val) = body
                 .value()
@@ -393,6 +407,10 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         title: Some(title),
         thumbnail_url,
         description: md.build(),
+        alt_titles: alts,
+        rating: rating
+            .and_then(|score| ext_common::metadata::rating_from_scale(f64::from(score), 5.0, None)),
+        original_language,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
         initialized: true,
@@ -432,6 +450,11 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             url: path,
             name,
             chapter_number: number.parse::<f32>().unwrap_or(-1.0),
+            number: number
+                .parse::<f64>()
+                .ok()
+                .filter(|value| value.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
             date_upload: parse_chapter_date(&date),
             ..SChapter::default()
         });

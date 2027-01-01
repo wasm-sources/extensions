@@ -8,10 +8,12 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use chrono::DateTime;
+use ext_common::api::MangaStats;
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, SortSelection, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
@@ -132,6 +134,9 @@ impl Shinigami {
             if let Some(cursor) = &cursor {
                 url.push_str("?cursor=");
                 url.push_str(&query_encode(cursor));
+                url.push_str("&limit=100");
+            } else {
+                url.push_str("?limit=100");
             }
             let result: ShinigamiChapterListDto = self.api_json(url).await?;
             chapters.extend(result.chapter_list.iter().map(to_chapter));
@@ -192,13 +197,53 @@ fn apply_details(mut manga: SManga, details: &ShinigamiMangaDetailDataDto) -> SM
     manga.artist = Some(details.taxonomy_names("Artist").unwrap_or_default());
     manga.status = to_status(details.status);
     let format = details.taxonomy_names("Format");
+    let votes = details
+        .rating_count
+        .filter(|count| *count > 0)
+        .and_then(|count| i32::try_from(count).ok());
+    manga.rating = details
+        .weighted_score
+        .filter(|score| *score > 0.0)
+        .map(|score| format!("{score:.1}").parse::<f64>().unwrap_or(score))
+        .and_then(|score| rating_from_scale(score, 10.0, votes));
+    let title_trimmed = manga.title.as_deref().unwrap_or("").trim();
+    let mut alt_titles = Vec::new();
+    if let Some(raw) = details.alt_title.as_deref() {
+        for part in raw.split('|') {
+            let trimmed = part.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !alt_titles
+                    .iter()
+                    .any(|existing: &String| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
+    }
+    manga.alt_titles = alt_titles;
     manga.description = description(details, format.as_deref());
-    let genres = details.taxonomy_names("Genre").unwrap_or_default();
-    let combined: Vec<String> = [genres, format.unwrap_or_default()]
-        .into_iter()
-        .filter(|value| !value.trim().is_empty())
-        .collect();
-    manga.genre = Some(combined.join(", "));
+    manga.stats = MangaStats {
+        views: details.view_count,
+        likes: None,
+        followers: details.bookmark_count,
+    };
+    let mut genre_list: Vec<String> = Vec::new();
+    if let Some(items) = details.taxonomy.get("Genre") {
+        genre_list.extend(items.iter().map(|item| item.name.clone()));
+    }
+    if let Some(items) = details.taxonomy.get("Format") {
+        genre_list.extend(items.iter().map(|item| item.name.clone()));
+    }
+    manga.genre = Some(genre_list.join(", "));
+    manga.genres = genre_list;
+    manga.original_language = details
+        .taxonomy
+        .get("Format")
+        .filter(|items| items.len() == 1)
+        .and_then(|items| items.first())
+        .and_then(|item| comic_type_language(&item.name))
+        .map(str::to_owned);
     manga.initialized = true;
     manga
 }
@@ -206,53 +251,8 @@ fn apply_details(mut manga: SManga, details: &ShinigamiMangaDetailDataDto) -> SM
 fn description(details: &ShinigamiMangaDetailDataDto, format: Option<&str>) -> Option<String> {
     let mut builder = MarkdownDescription::new();
     builder.description(Some(&details.description));
-    builder.rating(
-        details
-            .weighted_score
-            .filter(|score| *score > 0.0)
-            .map(|score| format!("{score:.1}").parse::<f64>().unwrap_or(score)),
-        10,
-        details.rating_count.filter(|count| *count > 0),
-    );
-    let bookmark = details.bookmark_count.map(compact_count);
-    let views = details.view_count.map(compact_count);
-    builder.field("Bookmark", bookmark.as_deref());
-    builder.field("Views", views.as_deref());
     builder.info(&[format.map(str::to_owned)]);
-    let alt_titles: Vec<String> = details
-        .alt_title
-        .as_deref()
-        .map_or_else(Vec::new, |titles| {
-            titles.split('|').map(str::to_owned).collect()
-        });
-    builder.alt_titles(&alt_titles, "Alternative Title(s)");
     builder.build()
-}
-
-fn compact_count(value: i64) -> String {
-    if value < 1_000 {
-        return value.to_string();
-    }
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_precision_loss,
-        reason = "counts are formatted to one decimal"
-    )]
-    let scaled = if value < 1_000_000 {
-        (value as f64) / 1e3
-    } else if value < 1_000_000_000 {
-        (value as f64) / 1e6
-    } else {
-        (value as f64) / 1e9
-    };
-    let suffix = if value < 1_000_000 {
-        "K"
-    } else if value < 1_000_000_000 {
-        "M"
-    } else {
-        "B"
-    };
-    format!("{scaled:.1}{suffix}")
 }
 
 fn parse_instant(raw: &str) -> i64 {
@@ -267,6 +267,7 @@ fn to_chapter(item: &ShinigamiChapterListDataDto) -> SChapter {
         url: item.chapter_id.clone(),
         name: name.trim().to_owned(),
         chapter_number: chapter_number(item.name),
+        number: Some(chapter_number_string(item.name)),
         scanlator: None,
         date_upload: parse_instant(&item.date),
         memo: Map::new(),
@@ -659,14 +660,6 @@ mod tests {
         };
         let url = state.query_string("", 1);
         assert!(url.contains("&format=manga,manhua"));
-    }
-
-    #[test]
-    fn compact_counts_are_shortened() {
-        assert_eq!(compact_count(999), "999");
-        assert_eq!(compact_count(89_200), "89.2K");
-        assert_eq!(compact_count(81_300_000), "81.3M");
-        assert_eq!(compact_count(2_500_000_000), "2.5B");
     }
 
     #[test]

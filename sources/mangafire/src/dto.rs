@@ -1,6 +1,9 @@
 use std::collections::BTreeMap;
 
-use ext_common::api::{ContentRating, MangaTracker, MangasPage, Page, SChapter, SManga};
+use ext_common::api::{
+    ContentRating, ExternalLink, ExtraInfo, MangaTracker, MangasPage, Page, SChapter, SManga,
+};
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use serde::Deserialize;
 use serde_json::Value;
 
@@ -129,6 +132,34 @@ impl Details {
     pub(crate) fn into_manga(self) -> SManga {
         let description = self.description();
         let trackers = self.tracker_ids();
+        let external_links = self.external_links();
+        let rating = match (self.rating, self.rating_count) {
+            (Some(score), Some(count)) if count > 0 => {
+                rating_from_scale(f64::from(score), 10.0, Some(count))
+            }
+            _ => None,
+        };
+        let extra_info = self.year.map_or_default(|year| {
+            vec![ExtraInfo {
+                label: "Year".to_owned(),
+                value: year.to_string(),
+            }]
+        });
+        let genres: Vec<String> = self
+            .kind
+            .as_deref()
+            .map(capitalized)
+            .into_iter()
+            .chain(entity_names(self.genres.unwrap_or_default()))
+            .chain(entity_names(self.demographics.unwrap_or_default()))
+            .chain(entity_names(self.themes.unwrap_or_default()))
+            .collect();
+        let original_language = self
+            .kind
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned);
+        let alt_titles = self.alt_titles.unwrap_or_default();
         let mut manga = self.manga.into_manga();
         manga.artist = self
             .artists
@@ -137,22 +168,19 @@ impl Details {
             .authors
             .map(|items| entity_names(items).collect::<Vec<_>>().join(", "));
         manga.description = description;
-        manga.genre = Some(
-            self.kind
-                .as_deref()
-                .map(capitalized)
-                .into_iter()
-                .chain(entity_names(self.genres.unwrap_or_default()))
-                .chain(entity_names(self.demographics.unwrap_or_default()))
-                .chain(entity_names(self.themes.unwrap_or_default()))
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+        manga.genre = Some(genres.join(", "));
+        manga.genres = genres;
+        manga.alt_titles = alt_titles;
+        manga.original_language = original_language;
+        manga.rating = rating;
+        manga.extra_info = extra_info;
+        manga.external_links = external_links;
         manga.status = match self.status.as_deref().map(str::to_lowercase).as_deref() {
             Some("releasing") => 1,
             Some("finished") => 2,
             Some("on_hiatus") => 6,
             Some("discontinued") => 5,
+            Some("not_yet_released") => 8,
             _ => 0,
         };
         manga.content_rating = match self.content_rating.as_deref() {
@@ -165,6 +193,31 @@ impl Details {
         manga.trackers = trackers;
         manga.initialized = true;
         manga
+    }
+
+    fn external_links(&self) -> Vec<ExternalLink> {
+        let Some(links) = self.links.as_ref().and_then(Value::as_object) else {
+            return Vec::new();
+        };
+        links
+            .iter()
+            .filter_map(|(key, url)| {
+                let label = match key.as_str() {
+                    "mal" => "MyAnimeList",
+                    "al" => "AniList",
+                    "mu" => "MangaUpdates",
+                    "md" => "MangaDex",
+                    "mb" => "MangaBaka",
+                    _ => return None,
+                };
+                let url = url.as_str()?.trim();
+                (!url.is_empty()).then(|| ExternalLink {
+                    label: label.to_owned(),
+                    url: url.to_owned(),
+                    language: None,
+                })
+            })
+            .collect()
     }
 
     fn tracker_ids(&self) -> BTreeMap<MangaTracker, String> {
@@ -302,6 +355,7 @@ impl Volume {
             url: format!("{manga_url}/volume/{}", self.id),
             name: release_name("Vol.", &self.number.to_string(), self.name.as_deref()),
             chapter_number: self.number as f32,
+            number: Some(self.number.to_string()),
             ..SChapter::default()
         }
     }
@@ -314,6 +368,8 @@ impl Chapter {
             url: format!("{manga_url}/{}-chapter-{number}-{language}", self.id),
             name: release_name("Ch.", &number, self.name.as_deref()),
             chapter_number: self.number,
+            number: Some(chapter_number_string(f64::from(self.number))),
+            scanlators: self.kind.clone().into_iter().collect(),
             scanlator: self.kind,
             date_upload: self.created_at.unwrap_or_default().wrapping_mul(1000),
             ..SChapter::default()

@@ -21,8 +21,8 @@ use url::form_urlencoded;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const API_URL: &str = "https://01.komiku.asia/api/v2";
-const BASE_URL: &str = "https://01.komiku.asia";
+const API_URL: &str = "https://02.komiku.asia/api/v2";
+const BASE_URL: &str = "https://02.komiku.asia";
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
 pub struct Komikucom {

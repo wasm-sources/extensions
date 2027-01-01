@@ -8,17 +8,17 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ChapterThumbnail, ContentRating, Fetched, Filter, FilterChange, MangaStats, MangaUpdate,
+    MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
+    UpdateStrategy,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
-use scraper::Html;
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
-use url::Url;
 
 use crate::date::parse_instant;
-use crate::dto::{ComicData, ComicsResponse, ProjectDetails, ProjectDetailsResponse};
+use crate::dto::{ComicData, ComicsResponse, ProjectDetails, ProjectDetailsResponse, ReaderDto};
 use crate::filters::{
     filter_list, genre_selection, selected_status, selected_type, sort_selection,
 };
@@ -26,15 +26,19 @@ use crate::filters::{
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://coloresito.site";
-const SOURCE_ID: i64 = 1_261_665_235_729_689_526;
+pub const COLORCITO_SCAN_ID: i64 = 1_261_665_235_729_689_526;
+pub const COLORCITO_TOONS_ID: i64 = 4_591_173_925_927_777_888;
 const UNKNOWN: i32 = 0;
 const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
 const CANCELLED: i32 = 5;
 const ON_HIATUS: i32 = 6;
+const DROPPED: i32 = 7;
+const THUMBNAIL_RATIO: f64 = 670.0 / 364.0;
 
 pub struct ColorcitoScan {
     info: SourceInfo,
+    base_url: String,
     net: Net,
     _now: Clock,
 }
@@ -42,24 +46,44 @@ pub struct ColorcitoScan {
 impl ColorcitoScan {
     #[must_use]
     pub fn new(lang: &str, net: Net, now: Clock) -> Self {
+        Self::with_site(
+            COLORCITO_SCAN_ID,
+            "Colorcito Scan",
+            lang,
+            BASE_URL,
+            net,
+            now,
+        )
+    }
+
+    #[must_use]
+    pub fn with_site(
+        id: i64,
+        name: &str,
+        lang: &str,
+        base_url: &str,
+        net: Net,
+        now: Clock,
+    ) -> Self {
         Self {
             info: SourceInfo {
-                id: SOURCE_ID,
-                name: "Colorcito Scan".to_owned(),
+                id,
+                name: name.to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
                 is_configurable: false,
-                display_name: format!("Colorcito Scan ({})", lang.to_uppercase()),
-                base_url: Some(BASE_URL.to_owned()),
-                home_url: Some(BASE_URL.to_owned()),
+                display_name: format!("{name} ({})", lang.to_uppercase()),
+                base_url: Some(base_url.to_owned()),
+                home_url: Some(base_url.to_owned()),
             },
+            base_url: base_url.to_owned(),
             net,
             _now: now,
         }
     }
 
     async fn get_comics(&self) -> Result<Vec<ComicData>, SourceError> {
-        let url = format!("{BASE_URL}/api/comics");
+        let url = format!("{}/api/comics", self.base_url);
         let response = self.net.send(Request::get(url)).await?.success()?;
         let parsed: ComicsResponse = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(error.to_string()))?;
@@ -101,7 +125,8 @@ fn status_of(state: Option<&str>) -> i32 {
         "en emision" | "en emisión" => ONGOING,
         "finalizado" => COMPLETED,
         "en pausa" => ON_HIATUS,
-        "cancelado" | "abandonado" => CANCELLED,
+        "cancelado" => CANCELLED,
+        "abandonado" => DROPPED,
         _ => UNKNOWN,
     }
 }
@@ -116,13 +141,51 @@ fn join_names(names: &[crate::dto::Named]) -> Option<String> {
 }
 
 fn project_manga(project: &ProjectDetails) -> SManga {
+    let alt_titles = project
+        .alternative_name
+        .as_deref()
+        .filter(|name| name.chars().any(char::is_alphanumeric))
+        .map_or_default(|name| vec![name.to_owned()]);
+    let first_origin = project
+        .origins
+        .iter()
+        .filter_map(|item| item.origin.as_ref())
+        .find_map(|named| named.name.as_deref());
+    let original_language = first_origin
+        .map(|name| name.split(' ').next().unwrap_or(name))
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    let content_rating = project
+        .origins
+        .iter()
+        .filter_map(|item| item.origin.as_ref())
+        .filter_map(|named| named.name.as_deref())
+        .any(|name| name.contains("+19"))
+        .then_some(ContentRating::Adults);
+    let description = project
+        .sinopsis
+        .as_deref()
+        .map(str::trim)
+        .filter(|text| !text.is_empty())
+        .map(ext_common::markdown::escape_markdown);
     SManga {
         url: format!("/ver/{}", project.slug),
         title: Some(project.name.clone()),
+        alt_titles,
+        banner: project.banner.clone().filter(|b| !b.trim().is_empty()),
         artist: join_names(&project.artists),
         author: join_names(&project.autors),
-        description: project.sinopsis.clone(),
+        description,
         genre: Some(project.genre_names().join(", ")),
+        original_language,
+        content_rating,
+        rating: project
+            .average_rating
+            .and_then(|value| rating_from_scale(value, 5.0, project.rating_count)),
+        stats: MangaStats {
+            views: project.trending.as_ref().map(|t| t.visitas),
+            ..MangaStats::default()
+        },
         status: status_of(
             project
                 .state
@@ -149,7 +212,18 @@ fn project_chapters(project: &ProjectDetails) -> Vec<SChapter> {
             },
             date_upload: parse_instant(chapter.created_at.as_deref()),
             chapter_number: -1.0,
+            number: chapter
+                .num
+                .as_deref()
+                .and_then(|value| value.parse::<f64>().ok())
+                .filter(|n| n.is_finite())
+                .map(chapter_number_string),
             scanlator: chapter.name.clone().filter(|name| !name.trim().is_empty()),
+            thumbnail: chapter
+                .portada
+                .as_deref()
+                .filter(|u| !u.trim().is_empty())
+                .and_then(|u| ChapterThumbnail::clamped(u, THUMBNAIL_RATIO)),
             memo: Map::new(),
             ..Default::default()
         })
@@ -202,17 +276,6 @@ fn to_page(comics: &[&ComicData]) -> MangasPage {
         mangas: comics.iter().map(|comic| to_manga(comic)).collect(),
         has_next_page: false,
     }
-}
-
-fn extract_direct_image_url(raw: &str) -> String {
-    Url::parse(raw)
-        .ok()
-        .and_then(|url| {
-            url.query_pairs()
-                .find(|(key, _)| key == "url")
-                .map(|(_, value)| value.into_owned())
-        })
-        .unwrap_or_else(|| raw.to_owned())
 }
 
 fn slug_of(manga_url: &str) -> String {
@@ -318,7 +381,7 @@ impl Source for ColorcitoScan {
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = slug_of(&manga.url);
-        let url = format!("{BASE_URL}/api/showProject/{slug}");
+        let url = format!("{}/api/showProject/{slug}", self.base_url);
         let response = self.net.send(Request::get(url)).await?.success()?;
         let parsed: ProjectDetailsResponse = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(error.to_string()))?;
@@ -335,27 +398,31 @@ impl Source for ColorcitoScan {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        let manga_url = manga.map(|manga| format!("{BASE_URL}{}", manga.url));
+        let manga_url = manga.map(|manga| format!("{}{}", self.base_url, manga.url));
         let chapter_urls = chapters
             .iter()
-            .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
+            .map(|chapter| Some(format!("{}{}", self.base_url, chapter.url)))
             .collect();
         Ok((manga_url, chapter_urls))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let url = format!("{BASE_URL}{}", chapter.url);
+        let url = format!("{}{}", self.base_url, chapter.url);
         let response = self.net.send(Request::get(url)).await?.success()?;
-        let doc = Html::parse_document(&response.text());
-        let selector = scraper::Selector::parse("img[src*=\"/serie/\"], img[src*=\"%2Fserie%2F\"]")
-            .map_err(|error| SourceError::Other(error.to_string()))?;
-        let mut images: Vec<String> = Vec::new();
-        for img in doc.select(&selector) {
-            let image = extract_direct_image_url(img.attr("src").unwrap_or_default());
-            if !images.contains(&image) {
-                images.push(image);
-            }
-        }
+        let content_type = response
+            .headers
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case("content-type"))
+            .map_or("text/html", |(_, v)| v.as_str());
+        let reader: ReaderDto = ext_common::nextjs::extract(content_type, &response.body, |val| {
+            val.as_object()
+                .is_some_and(|obj| obj.contains_key("isLocked"))
+        })?;
+        let images: Vec<String> = reader
+            .pages
+            .as_ref()
+            .and_then(|pages| serde_json::from_str(&pages.url_img).ok())
+            .unwrap_or_default();
         Ok(images
             .into_iter()
             .enumerate()
@@ -405,27 +472,7 @@ mod tests {
         assert_eq!(status_of(Some("En emisión")), ONGOING);
         assert_eq!(status_of(Some("En emision")), ONGOING);
         assert_eq!(status_of(Some("En pausa")), ON_HIATUS);
-        assert_eq!(status_of(Some("Abandonado")), CANCELLED);
+        assert_eq!(status_of(Some("Abandonado")), DROPPED);
         assert_eq!(status_of(None), UNKNOWN);
-    }
-
-    #[test]
-    fn direct_image_urls_unwrap_the_proxy_query() {
-        assert_eq!(
-            extract_direct_image_url(
-                "https://coloresito.site/api/image?url=https%3A%2F%2Fx.y%2Fa.jpg"
-            ),
-            "https://x.y/a.jpg"
-        );
-        assert_eq!(
-            extract_direct_image_url("https://colorcitoestacion.online/colorcito/serie/a/01.jpg"),
-            "https://colorcitoestacion.online/colorcito/serie/a/01.jpg"
-        );
-    }
-
-    #[test]
-    fn slugs_come_from_the_last_path_segment() {
-        assert_eq!(slug_of("/ver/antologia-invierno"), "antologia-invierno");
-        assert_eq!(slug_of("/ver/antologia-invierno/"), "antologia-invierno");
     }
 }

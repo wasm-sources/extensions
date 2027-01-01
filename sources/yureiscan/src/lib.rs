@@ -78,7 +78,7 @@ impl Yureiscan {
 
     async fn manga_page(&self, manga: &SManga) -> Result<(SManga, Vec<SChapter>), SourceError> {
         let (doc, base) = self.get_doc(&format!("{BASE_URL}{}", manga.url)).await?;
-        let details = parse_details(&doc, &base)?;
+        let details = parse_details(&doc, &base, &manga.url)?;
         let chapters = parse_chapters(&doc, &base)?;
         Ok((details, chapters))
     }
@@ -107,7 +107,7 @@ impl Source for Yureiscan {
     }
 
     async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self.get_doc(&format!("{BASE_URL}/manga_list.php")).await?;
+        let (doc, base) = self.get_doc(&format!("{BASE_URL}/manga_list")).await?;
         parse_popular(&doc, &base)
     }
 
@@ -123,7 +123,7 @@ impl Source for Yureiscan {
         _filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         let url = format!(
-            "{BASE_URL}/search.php?q={}&adult=1",
+            "{BASE_URL}/search?q={}&adult=1",
             query_component(query.trim())
         );
         let results: Vec<SearchResultDto> = self.get_json(&url).await?;

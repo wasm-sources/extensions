@@ -1,4 +1,8 @@
-use ext_common::api::{Filter, MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{
+    ContentRating, ExtraInfo, Filter, MangasPage, Page, ReadingMode, SChapter, SManga, SourceError,
+    UpdateStrategy,
+};
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use scraper::{ElementRef, Html};
 use serde_json::Map;
 use url::Url;
@@ -120,17 +124,56 @@ pub(crate) fn series(doc: &Html, base: &Url, manga: &SManga) -> Result<SeriesDet
         .find(|status| *status != 0)
         .unwrap_or(0);
     let genre = genre_of(page)?;
-    let description = description_of(doc, page)?;
+    let formats = formats_of(page)?;
+    let original_language = formats
+        .iter()
+        .find_map(|f| comic_type_language(f))
+        .map(str::to_owned);
+    let reading_mode = formats
+        .iter()
+        .any(|f| f == "Webtoon")
+        .then_some(ReadingMode::LongStrip);
+    let content_rating = badges.iter().find_map(|b| content_rating_of(b));
+    let ratings = page
+        .select(&parse_selector(".rating-average")?)
+        .next()
+        .map(jsoup_text);
+    let (rating_val, votes) = ratings.as_deref().map_or((None, None), parse_rating);
+    let rating = rating_val
+        .and_then(|v| rating_from_scale(v, 5.0, votes.and_then(|c| i32::try_from(c).ok())));
+    let alt_titles: Vec<String> = page
+        .select(&parse_selector(".series-title-romaji")?)
+        .filter_map(text_or_none)
+        .collect();
+    let extra_info = page
+        .select(&parse_selector(".series-published")?)
+        .next()
+        .map(jsoup_text)
+        .map(|text| text.strip_prefix("Published ").unwrap_or(&text).to_owned())
+        .filter(|value| !value.trim().is_empty())
+        .map_or_default(|value| {
+            vec![ExtraInfo {
+                label: "Published".to_owned(),
+                value,
+            }]
+        });
+    let description = description_of(page)?;
     let chapters = chapters(page, base)?;
     Ok(SeriesDetails {
         manga: SManga {
             url: manga.url.clone(),
             title: Some(title),
+            alt_titles,
             artist,
             author,
-            description: Some(description),
+            description,
             genre,
             status,
+            original_language,
+            content_rating,
+            rating,
+            extra_info,
+            reading_mode,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -139,6 +182,32 @@ pub(crate) fn series(doc: &Html, base: &Url, manga: &SManga) -> Result<SeriesDet
         },
         chapters,
     })
+}
+
+fn content_rating_of(badge: &str) -> Option<ContentRating> {
+    match badge.to_lowercase().as_str() {
+        "safe" => Some(ContentRating::Everyone),
+        "suggestive" => Some(ContentRating::Teen),
+        "mature" => Some(ContentRating::Mature),
+        _ => None,
+    }
+}
+
+fn formats_of(page: ElementRef<'_>) -> Result<Vec<String>, SourceError> {
+    let group_selector = parse_selector(".series-tags .tag-group")?;
+    let category_selector = parse_selector(".tag-category")?;
+    let chip_selector = parse_selector("a.tag-chip")?;
+    let mut out = Vec::new();
+    for group in page.select(&group_selector) {
+        let is_formats = group
+            .select(&category_selector)
+            .next()
+            .is_some_and(|el| jsoup_text(el) == "Formats:");
+        if is_formats {
+            out.extend(group.select(&chip_selector).map(jsoup_text));
+        }
+    }
+    Ok(out)
 }
 
 fn genre_of(page: ElementRef<'_>) -> Result<Option<String>, SourceError> {
@@ -173,12 +242,7 @@ fn genre_of(page: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     Ok((!names.is_empty()).then(|| names.join(", ")))
 }
 
-fn description_of(doc: &Html, page: ElementRef<'_>) -> Result<String, SourceError> {
-    let ratings = doc
-        .select(&parse_selector(".rating-average")?)
-        .next()
-        .map(jsoup_text);
-    let (rating, votes) = ratings.as_deref().map_or((None, None), parse_rating);
+fn description_of(page: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     let ranking: Vec<String> = page
         .select(&parse_selector(".series-rankings span")?)
         .map(jsoup_text)
@@ -197,17 +261,10 @@ fn description_of(doc: &Html, page: ElementRef<'_>) -> Result<String, SourceErro
         .select(&parse_selector(".series-description")?)
         .next()
         .map(|element| crate::markdown::to_markdown(element));
-    let alt_titles: Vec<String> = page
-        .select(&parse_selector(".series-title-romaji")?)
-        .filter_map(text_or_none)
-        .collect();
     Ok(DescriptionBuilder::default()
-        .rating(rating, 5.0, votes)
         .info(&facts)
         .markdown(description)
-        .alt_titles(&alt_titles)
-        .build()
-        .unwrap_or_default())
+        .build())
 }
 
 fn parse_rating(text: &str) -> (Option<f64>, Option<i64>) {
@@ -237,6 +294,10 @@ fn chapters(page: ElementRef<'_>, base: &Url) -> Result<Vec<SChapter>, SourceErr
                 Some(subtitle) => format!("{name} - {subtitle}"),
                 None => name,
             };
+            let data_num = row
+                .attr("data-num")
+                .and_then(|value| value.trim().parse::<f64>().ok())
+                .filter(|n| n.is_finite());
             let chapter_number = row
                 .attr("data-num")
                 .and_then(|value| value.trim().parse::<f32>().ok())
@@ -245,6 +306,7 @@ fn chapters(page: ElementRef<'_>, base: &Url) -> Result<Vec<SChapter>, SourceErr
                 url: strip_domain(&abs_url(base, row, "href")),
                 name,
                 chapter_number,
+                number: data_num.map(chapter_number_string),
                 scanlator: None,
                 date_upload: 0,
                 memo: Map::new(),

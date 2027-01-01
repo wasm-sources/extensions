@@ -6,9 +6,10 @@ use std::sync::{Arc, LazyLock};
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    ChapterThumbnail, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
-    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
+    ChapterThumbnail, ExtraInfo, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -18,8 +19,8 @@ use url::Url;
 type ProgressTx = tokio::sync::mpsc::Sender<i32>;
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const BASE_URL: &str = "https://www.nebula-scans.kdns.fr";
-const API_URL: &str = "https://www.nebula-scans.kdns.fr/api/sb/rest/v1";
+const BASE_URL: &str = "https://nebula-scans.com";
+const API_URL: &str = "https://nebula-scans.com/api/sb/rest/v1";
 const API_KEY: &str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1Y2xpaXpjdXBzdnllbHhyZHFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NjY5NzYsImV4cCI6MjA5ODE0Mjk3Nn0.tGgsyGGMuNy31uKSbCkyzpTq-RUajNFB1UhbzGVWGOU";
 const SOURCE_ID: i64 = 8_514_406_283_382_264_835;
 const PAGE_SIZE: i32 = 24;
@@ -129,64 +130,40 @@ impl SeriesDto {
     }
 
     fn to_detailed_manga(&self, teams: &[String]) -> SManga {
-        let mut parts: Vec<String> = Vec::new();
-        if let Some(syn) = self
+        let description = self
             .synopsis
             .as_deref()
             .map(str::trim)
             .filter(|t| !t.is_empty())
-        {
-            parts.push(ext_common::markdown::escape_markdown(syn));
-        }
-        let mut meta_lines: Vec<String> = Vec::new();
-        if let Some(note) = self.note
-            && self.note_count.unwrap_or(0) > 0
-        {
-            let clamped = note.clamp(0.0, 5.0);
-            let mut stars = String::new();
-            for i in 0..5u8 {
-                let rem = clamped - f64::from(i);
-                if rem >= 0.75 {
-                    stars.push('★');
-                } else if rem >= 0.25 {
-                    stars.push('✬');
-                } else {
-                    stars.push('☆');
-                }
-            }
-            let num = format!("{note:.2}");
-            let num = num.trim_end_matches('0').trim_end_matches('.');
-            let votes = self.note_count.unwrap_or(0);
-            meta_lines.push(format!("{stars} {num} ({votes})"));
-        }
-        let mut fields: Vec<String> = Vec::new();
+            .map(ext_common::markdown::escape_markdown);
+        let rating = self
+            .note
+            .filter(|_| self.note_count.unwrap_or(0) > 0)
+            .and_then(|note| rating_from_scale(note, 5.0, self.note_count));
+        let mut extra_info = Vec::new();
         let mut chars = self.kind.chars();
         let cap_type = match chars.next() {
             Some(c) => format!("{}{}", c.to_uppercase(), chars.as_str()),
             None => String::new(),
         };
         if !cap_type.is_empty() {
-            fields.push(format!(
-                "**Type:** {}",
-                ext_common::markdown::escape_markdown(&cap_type)
-            ));
+            extra_info.push(ExtraInfo {
+                label: "Type".to_owned(),
+                value: cap_type,
+            });
         }
         if let Some(year) = self.annee {
-            fields.push(format!("**Année:** {year}"));
+            extra_info.push(ExtraInfo {
+                label: "Année".to_owned(),
+                value: year.to_string(),
+            });
         }
         if !teams.is_empty() {
-            fields.push(format!(
-                "**Équipe:** {}",
-                ext_common::markdown::escape_markdown(&teams.join(", "))
-            ));
+            extra_info.push(ExtraInfo {
+                label: "Équipe".to_owned(),
+                value: teams.join(", "),
+            });
         }
-        if !fields.is_empty() {
-            meta_lines.push(fields.join(" · "));
-        }
-        if !meta_lines.is_empty() {
-            parts.push(meta_lines.join("\n"));
-        }
-        let description = (!parts.is_empty()).then(|| parts.join("\n\n"));
         let genres: Vec<&str> = self
             .genres
             .as_deref()
@@ -203,6 +180,9 @@ impl SeriesDto {
         };
         let mut manga = self.to_manga();
         manga.description = description;
+        manga.rating = rating;
+        manga.extra_info = extra_info;
+        manga.original_language = comic_type_language(&self.kind).map(str::to_owned);
         manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
         manga.status = status;
         manga.initialized = true;
@@ -220,15 +200,14 @@ struct SeriesDetailsDto {
 struct ChapterDto {
     id: String,
     titre: Option<String>,
-    numero: f32,
+    numero: f64,
     thumb_url: Option<String>,
     created_at: Option<String>,
 }
 
 impl ChapterDto {
     fn to_chapter(&self) -> SChapter {
-        let raw_num = format!("{}", self.numero);
-        let num_str = raw_num.strip_suffix(".0").unwrap_or(&raw_num);
+        let num_str = chapter_number_string(self.numero);
         let cleaned_title = self.titre.as_deref().map(|t| {
             let stripped = TITLE_NUM_RE
                 .as_ref()
@@ -248,10 +227,17 @@ impl ChapterDto {
             .as_deref()
             .and_then(|s| DateTime::parse_from_rfc3339(s).ok())
             .map_or(0, |dt| dt.timestamp_millis());
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is legacy f32 while number holds the full string"
+        )]
+        let chapter_number = self.numero as f32;
         SChapter {
             url: self.id.clone(),
             name,
-            chapter_number: self.numero,
+            chapter_number,
+            number: Some(num_str),
             date_upload,
             thumbnail: self
                 .thumb_url

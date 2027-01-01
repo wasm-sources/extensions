@@ -8,6 +8,8 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::chapter_number_string;
 use ext_common::{Net, Request};
 use serde::Deserialize;
 use tokio::sync::mpsc::Sender;
@@ -33,11 +35,13 @@ struct MangaDto {
 
 impl MangaDto {
     fn to_smanga(&self) -> SManga {
+        let mut md = MarkdownDescription::default();
+        md.description_text(&self.summary);
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
             thumbnail_url: Some(self.cover.clone()),
-            description: (!self.summary.is_empty()).then(|| self.summary.clone()),
+            description: md.build(),
             status: status_code(&self.status),
             ..SManga::default()
         }
@@ -46,7 +50,7 @@ impl MangaDto {
 
 #[derive(Deserialize)]
 struct ChapterDto {
-    number: f32,
+    number: f64,
     key: String,
     #[serde(default)]
     label: Option<String>,
@@ -56,13 +60,21 @@ struct ChapterDto {
 
 impl ChapterDto {
     fn to_schapter(&self) -> SChapter {
+        let num_str = chapter_number_string(self.number);
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32 (ADR-010)"
+        )]
+        let chapter_number = self.number as f32;
         SChapter {
             url: self.key.clone(),
             name: self
                 .label
                 .clone()
-                .unwrap_or_else(|| format!("Chapter {}", number_text(self.number))),
-            chapter_number: self.number,
+                .unwrap_or_else(|| format!("Chapter {num_str}")),
+            chapter_number,
+            number: Some(num_str),
             date_upload: self.uploaded_at,
             ..SChapter::default()
         }
@@ -151,12 +163,6 @@ fn status_code(status: &str) -> i32 {
         "end-season" | "hiatus" => 6,
         _ => 0,
     }
-}
-
-fn number_text(number: f32) -> String {
-    let text = number.to_string();
-    text.strip_suffix(".0")
-        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 fn status_for_selection(selection: Option<i32>) -> &'static str {
@@ -313,9 +319,9 @@ mod tests {
 
     #[test]
     fn chapter_numbers_drop_a_trailing_zero_fraction() {
-        assert_eq!(number_text(28.0), "28");
-        assert_eq!(number_text(39.5), "39.5");
-        assert_eq!(number_text(0.5), "0.5");
+        assert_eq!(chapter_number_string(28.0), "28");
+        assert_eq!(chapter_number_string(39.5), "39.5");
+        assert_eq!(chapter_number_string(0.5), "0.5");
     }
 
     #[test]

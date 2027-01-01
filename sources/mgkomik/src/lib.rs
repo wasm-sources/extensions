@@ -1,149 +1,81 @@
-mod date;
 mod html;
 
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::sync::Arc;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ExtraInfo, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    SChapter, SManga, Source, SourceError, SourceInfo, TriState, UpdateStrategy,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use ext_common::{Net, Request};
-use scraper::Html;
+use scraper::{ElementRef, Html};
+use serde::Deserialize;
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::date::parse_relative_date;
 use crate::html::{abs_url, doc_base_url, jsoup_text, parse_selector};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const BASE_URL: &str = "https://web1.mgkomik.cc";
+const BASE_URL: &str = "https://one.mgkomik.to";
 const SOURCE_ID: i64 = 385_263_422_541_320_229;
-const MANGA_CARD: &str = ".manga-card";
-const TYPES: &[(&str, &str)] = &[
-    ("Manga", "manga"),
-    ("Manhua", "manhua"),
-    ("Manhwa", "manhwa"),
-];
 
 const SORTS: &[(&str, &str)] = &[
-    ("Relevance", "relevance"),
-    ("Latest", "latest"),
+    ("Relevan", ""),
+    ("Update Terbaru", "latest"),
+    ("Trending", "trending"),
+    ("Paling Dilihat", "views"),
+    ("Rating", "rating"),
+    ("Chapter Terbanyak", "chapters"),
+    ("Baru Ditambahkan", "new"),
     ("A-Z", "alphabet"),
-    ("Most Views", "views"),
-    ("New", "new"),
+    ("Z-A", "za"),
+];
+
+const TYPES: &[(&str, &str)] = &[
+    ("Manga", "manga"),
+    ("Manhwa", "manhwa"),
+    ("Manhua", "manhua"),
 ];
 
 const STATUSES: &[(&str, &str)] = &[
     ("Semua", ""),
-    ("Ongoing", "on-going"),
-    ("Completed", "end"),
-    ("Hiatus", "on-hold"),
+    ("Ongoing", "ongoing"),
+    ("Completed", "completed"),
+    ("Hiatus", "hiatus"),
 ];
 
-const OPERATORS: &[(&str, &str)] = &[("Match ANY", ""), ("Match ALL", "1")];
+const OPERATORS: &[(&str, &str)] = &[("Salah satu genre", ""), ("Semua genre", "and")];
 
-const GENRES: &[(&str, &str)] = &[
-    ("Action", "action"),
-    ("Adaptation", "adaptation"),
-    ("Adult", "adult"),
-    ("Adventure", "adventure"),
-    ("Animals", "animals"),
-    ("Apocalypse", "apocalypse"),
-    ("Childhood Friends", "childhood-friends"),
-    ("Comedy", "comedy"),
-    ("Cooking", "cooking"),
-    ("Crime", "crime"),
-    ("Demon", "demon"),
-    ("Demons", "demons"),
-    ("Drama", "drama"),
-    ("Dungeons", "dungeons"),
-    ("Ecchi", "ecchi"),
-    ("Fantasy", "fantasy"),
-    ("Fight", "fight"),
-    ("Fighting", "fighting"),
-    ("Full Color", "full-color"),
-    ("Game", "game"),
-    ("Gender Bender", "gender-bender"),
-    ("Gore", "gore"),
-    ("Harem", "harem"),
-    ("Historical", "historical"),
-    ("Horror", "horror"),
-    ("Isekai", "isekai"),
-    ("Josei", "josei"),
-    ("Josei(W)", "joseiw"),
-    ("Kids", "kids"),
-    ("Magic", "magic"),
-    ("Manga", "manga"),
-    ("Mangatoon", "mangatoon"),
-    ("Manhua", "manhua"),
-    ("Manhwa", "manhwa"),
-    ("Martial Arts", "martial-arts"),
-    ("Mature", "mature"),
-    ("Mecha", "mecha"),
-    ("Medical", "medical"),
-    ("Military", "military"),
-    ("Modern", "modern"),
-    ("Monsters", "monsters"),
-    ("Murim", "murim"),
-    ("Music", "music"),
-    ("Mystery", "mystery"),
-    ("Office Workers", "office-workers"),
-    ("One-Shot", "one-shot"),
-    ("Overpowered", "overpowered"),
-    ("Police", "police"),
-    ("Psychological", "psychological"),
-    ("Regression", "regression"),
-    ("Reincarnation", "reincarnation"),
-    ("Revenge", "revenge"),
-    ("Reverse Harem", "reverse-harem"),
-    ("Rofan", "rofan"),
-    ("Romance", "romance"),
-    ("Royal family", "royal-family"),
-    ("School", "school"),
-    ("School Life", "school-life"),
-    ("Sci-fi", "sci-fi"),
-    ("Seinen", "seinen"),
-    ("Shoujo", "shoujo"),
-    ("Shoujo AI", "shouai"),
-    ("Shoujo(G)", "shoujog"),
-    ("Shounen", "shounen"),
-    ("Slice of Life", "slice-of-life"),
-    ("Smut", "smut"),
-    ("Sports", "sports"),
-    ("Super Power", "super-power"),
-    ("Superhero", "superhero"),
-    ("Supernatural", "supernatural"),
-    ("Survival", "survival"),
-    ("System", "system"),
-    ("Thriller", "thriller"),
-    ("Time Travel", "time-travel"),
-    ("Tragedy", "tragedy"),
-    ("Transmigration", "transmigration"),
-    ("Vampire", "vampire"),
-    ("Villainess", "villainess"),
-    ("Violence", "violence"),
-    ("War", "war"),
-    ("Webtoon", "webtoon"),
-    ("Webtoons", "webtoons"),
-    ("Wuxia", "wuxia"),
-    ("Yuri", "yuri"),
-];
+#[derive(Debug, Clone, Default)]
+struct FilterData {
+    genres: Vec<(String, String)>,
+    years: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct BrowseDto {
+    html: String,
+    page: i32,
+    pages: i32,
+}
 
 pub struct MGKomik {
     info: SourceInfo,
     net: Net,
-    now: Clock,
+    filter_data: Mutex<Option<FilterData>>,
 }
 
 impl MGKomik {
     #[must_use]
-    pub fn new(lang: &str, net: Net, now: Clock) -> Self {
+    pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
         Self {
             info: SourceInfo {
                 id: SOURCE_ID,
@@ -156,7 +88,7 @@ impl MGKomik {
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
-            now,
+            filter_data: Mutex::new(None),
         }
     }
 
@@ -164,11 +96,50 @@ impl MGKomik {
         format!("{BASE_URL}/{}", path.trim_start_matches('/'))
     }
 
+    fn cached_filter_data(&self) -> Option<FilterData> {
+        self.filter_data
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+    }
+
     async fn get_doc(&self, url: String) -> Result<(Html, Url), SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
         let doc = Html::parse_document(&response.text());
         let base = doc_base_url(&doc, &response.url)?;
         Ok((doc, base))
+    }
+
+    async fn browse(
+        &self,
+        page: i32,
+        params: &[(String, String)],
+    ) -> Result<MangasPage, SourceError> {
+        let mut pairs = params.to_vec();
+        pairs.push(("page".to_owned(), page.to_string()));
+        let query: Vec<String> = pairs
+            .iter()
+            .map(|(name, value)| format!("{}={}", encode(name), encode(value)))
+            .collect();
+        let url = format!("{BASE_URL}/api/browse?{}", query.join("&"));
+        let response = self
+            .net
+            .send(Request::get(url).header("X-Requested-With", "XMLHttpRequest"))
+            .await?
+            .success()?;
+        let data: BrowseDto = serde_json::from_slice(&response.body)
+            .map_err(|err| SourceError::Other(err.to_string()))?;
+        let base = Url::parse(BASE_URL).map_err(|err| SourceError::Other(err.to_string()))?;
+        let doc = Html::parse_fragment(&data.html);
+        let card_sel = parse_selector("article.card")?;
+        let mut mangas = Vec::new();
+        for card in doc.select(&card_sel) {
+            mangas.push(manga_from_card(card, &base)?);
+        }
+        Ok(MangasPage {
+            mangas,
+            has_next_page: data.page < data.pages,
+        })
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
@@ -198,8 +169,171 @@ fn encode(part: &str) -> String {
     out
 }
 
-fn listing_url(order: &str, page: i32) -> String {
-    format!("{BASE_URL}/komik/?filter=&order_by={order}&page={page}")
+fn path_of(href: &str) -> String {
+    if href.starts_with("http") {
+        Url::parse(href).map_or_else(|_| href.to_owned(), |url| url.path().to_owned())
+    } else {
+        href.to_owned()
+    }
+}
+
+fn manga_from_card(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+    let cover_sel = parse_selector("a.card-cover")?;
+    let title_sel = parse_selector(".card-title")?;
+    let img_sel = parse_selector("img")?;
+    let cover = card
+        .select(&cover_sel)
+        .next()
+        .ok_or_else(|| SourceError::Other("missing card cover".to_owned()))?;
+    let title = card
+        .select(&title_sel)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing card title".to_owned()))?;
+    let thumbnail_url = cover
+        .select(&img_sel)
+        .find(|img| img.parent().is_some_and(|p| p.id() == cover.id()))
+        .map(|img| abs_url(base, img, "src"));
+    Ok(SManga {
+        url: path_of(&abs_url(base, cover, "href")),
+        title: Some(title),
+        thumbnail_url,
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        ..SManga::default()
+    })
+}
+
+fn parse_info_table(doc: &Html) -> Result<HashMap<String, String>, SourceError> {
+    let row_sel = parse_selector("dl.info-table > div")?;
+    let term_sel = parse_selector("dt")?;
+    let value_sel = parse_selector("dd")?;
+    let mut info = HashMap::new();
+    for row in doc.select(&row_sel) {
+        if let (Some(dt), Some(dd)) = (row.select(&term_sel).next(), row.select(&value_sel).next())
+        {
+            let value = jsoup_text(dd);
+            if !value.is_empty() && value != "-" {
+                info.insert(jsoup_text(dt), value);
+            }
+        }
+    }
+    Ok(info)
+}
+
+fn parse_manga_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+    let info = parse_info_table(doc)?;
+    let title_sel = parse_selector("h1.d-title")?;
+    let cover_sel = parse_selector("#dCover")?;
+    let syn_sel = parse_selector(".info-syn .syn-body")?;
+    let avg_sel = parse_selector("#rateAvg")?;
+    let votes_sel = parse_selector("#rateVotes")?;
+    let alt_sel = parse_selector(".info-alts li")?;
+    let genre_sel = parse_selector(".d-genres a.chip")?;
+    let status_sel = parse_selector(".d-badges [class*=st-txt-]")?;
+
+    let title = doc
+        .select(&title_sel)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
+    let thumbnail_url = doc
+        .select(&cover_sel)
+        .next()
+        .map(|el| abs_url(base, el, "src"));
+    let mut desc = MarkdownDescription::default();
+    if let Some(body) = doc.select(&syn_sel).next() {
+        desc.description_html(&body.inner_html(), base.as_str(), false);
+    }
+    let avg = doc
+        .select(&avg_sel)
+        .next()
+        .and_then(|el| jsoup_text(el).parse::<f64>().ok());
+    let votes = doc.select(&votes_sel).next().and_then(|el| {
+        jsoup_text(el)
+            .split(' ')
+            .next()
+            .and_then(|v| v.parse::<i32>().ok())
+    });
+    let rating = avg.and_then(|value| rating_from_scale(value, 5.0, votes));
+    let extra_info = info.get("Rilis").map_or_default(|value| {
+        vec![ExtraInfo {
+            label: "Rilis".to_owned(),
+            value: value.clone(),
+        }]
+    });
+    let alt_titles: Vec<String> = doc.select(&alt_sel).map(jsoup_text).collect();
+    let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
+    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+    let status = match doc
+        .select(&status_sel)
+        .next()
+        .map(|el| jsoup_text(el).to_lowercase())
+        .as_deref()
+    {
+        Some("ongoing") => 1,
+        Some("completed") => 2,
+        Some("hiatus") => 6,
+        _ => 0,
+    };
+    Ok(SManga {
+        url: url.to_owned(),
+        title: Some(title),
+        thumbnail_url,
+        author: info.get("Author").cloned(),
+        artist: info.get("Artist").cloned(),
+        description: desc.build(),
+        genre,
+        genres,
+        status,
+        rating,
+        extra_info,
+        alt_titles,
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        initialized: true,
+        memo: Map::new(),
+        ..SManga::default()
+    })
+}
+
+fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+    let item_sel = parse_selector("#chList > li")?;
+    let link_sel = parse_selector("a")?;
+    let name_sel = parse_selector(".ch-name")?;
+    let time_sel = parse_selector("time")?;
+    let mut chapters = Vec::new();
+    for item in doc.select(&item_sel) {
+        let Some(link) = item.select(&link_sel).next() else {
+            continue;
+        };
+        let Some(title_node) = link.select(&name_sel).next() else {
+            continue;
+        };
+        let parsed = item
+            .attr("data-n")
+            .and_then(|raw| raw.parse::<f64>().ok())
+            .filter(|n| n.is_finite());
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is legacy f32 alongside string number"
+        )]
+        let chapter_number = parsed.map_or(-1.0, |n| n as f32);
+        let date_upload = link
+            .select(&time_sel)
+            .next()
+            .and_then(|el| el.attr("datetime"))
+            .and_then(|raw| chrono::DateTime::parse_from_rfc3339(raw).ok())
+            .map_or(0, |dt| dt.timestamp_millis());
+        chapters.push(SChapter {
+            url: path_of(&abs_url(base, link, "href")),
+            name: jsoup_text(title_node),
+            chapter_number,
+            number: Some(chapter_number_string(parsed.unwrap_or(f64::NAN))),
+            date_upload,
+            ..SChapter::default()
+        });
+    }
+    Ok(chapters)
 }
 
 fn select_value<'a>(
@@ -216,217 +350,104 @@ fn select_value<'a>(
         .map_or("", |(_, value)| *value)
 }
 
-fn checked_values<'a>(
-    changes: &'a [FilterChange],
-    position: i32,
-    options: &[(&str, &'a str)],
-) -> Vec<&'a str> {
-    let mut checked = Vec::new();
-    for change in changes.iter().filter(|change| change.position == position) {
-        let Some(inner) = change.group_change.as_deref() else {
-            continue;
-        };
-        if inner.check_box_state != Some(true) {
-            continue;
-        }
-        if let Ok(index) = usize::try_from(inner.position)
-            && let Some((_, value)) = options.get(index)
+fn search_params(
+    query: &str,
+    changes: &[FilterChange],
+    data: Option<&FilterData>,
+) -> Vec<(String, String)> {
+    let mut pairs = Vec::new();
+    let trimmed = query.trim();
+    if !trimmed.is_empty() {
+        pairs.push(("q".to_owned(), trimmed.to_owned()));
+    }
+    let order = select_value(changes, 0, SORTS);
+    if !order.is_empty() {
+        pairs.push(("order".to_owned(), order.to_owned()));
+    }
+    for change in changes.iter().filter(|c| c.position == 1) {
+        if let Some(inner) = change.group_change.as_deref()
+            && inner.check_box_state == Some(true)
+            && let Ok(index) = usize::try_from(inner.position)
+            && let Some((_, value)) = TYPES.get(index)
         {
-            checked.push(*value);
+            pairs.push(("types[]".to_owned(), (*value).to_owned()));
         }
     }
-    checked
-}
-
-fn search_url(query: &str, changes: &[FilterChange], page: i32) -> String {
-    let mut pairs: Vec<(&str, String)> = Vec::new();
-    if !query.trim().is_empty() {
-        pairs.push(("q", query.to_owned()));
-    }
-    let order_by = select_value(changes, 0, SORTS);
-    if !order_by.is_empty() && order_by != "relevance" {
-        pairs.push(("order_by", order_by.to_owned()));
-    }
-    let status = select_value(changes, 1, STATUSES);
+    let status = select_value(changes, 2, STATUSES);
     if !status.is_empty() {
-        pairs.push(("status", status.to_owned()));
+        pairs.push(("status".to_owned(), status.to_owned()));
     }
-    for value in checked_values(changes, 2, TYPES) {
-        pairs.push(("types[]", value.to_owned()));
-    }
-    let operator = select_value(changes, 3, OPERATORS);
-    if !operator.is_empty() {
-        pairs.push(("op", operator.to_owned()));
-    }
-    for value in checked_values(changes, 4, GENRES) {
-        pairs.push(("genres[]", value.to_owned()));
-    }
-    pairs.push(("page", page.to_string()));
-    let query: Vec<String> = pairs
+    if changes
         .iter()
-        .map(|(name, value)| format!("{}={}", encode(name), encode(value)))
-        .collect();
-    format!("{BASE_URL}/search/?{}", query.join("&"))
-}
-
-fn path_of(href: &str) -> String {
-    if href.starts_with("http") {
-        Url::parse(href).map_or_else(|_| href.to_owned(), |url| url.path().to_owned())
-    } else {
-        href.to_owned()
+        .find(|c| c.position == 3)
+        .and_then(|c| c.check_box_state)
+        == Some(true)
+    {
+        pairs.push(("tag".to_owned(), "project".to_owned()));
     }
-}
-
-fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
-    let card_sel = parse_selector(MANGA_CARD)?;
-    let link_sel = parse_selector("a[href]")?;
-    let cover_sel = parse_selector("img.manga-cover")?;
-    let title_sel = parse_selector(".manga-title")?;
-    let mut mangas: Vec<SManga> = Vec::new();
-    for card in doc.select(&card_sel) {
-        let link = card.select(&link_sel).next().or_else(|| {
-            (card.value().name() == "a" && card.attr("href").is_some()).then_some(card)
-        });
-        let Some(link) = link else {
-            continue;
-        };
-        let href = link.attr("href").unwrap_or("").trim();
-        if href.is_empty() {
-            continue;
-        }
-        let url = path_of(href);
-        if mangas.iter().any(|manga| manga.url == url) {
-            continue;
-        }
-        let cover = card.select(&cover_sel).next();
-        let title = match cover.map(|el| el.attr("alt").unwrap_or("").to_owned()) {
-            Some(alt) => alt,
-            None => card
-                .select(&title_sel)
-                .next()
-                .map(jsoup_text)
-                .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?,
-        };
-        let thumbnail_url = cover.map(|el| abs_url(base, el, "src"));
-        mangas.push(SManga {
-            url,
-            title: Some(title),
-            thumbnail_url,
-            artist: None,
-            author: None,
-            description: None,
-            genre: None,
-            status: 0,
-            update_strategy: UpdateStrategy::AlwaysUpdate,
-            initialized: false,
-            memo: Map::new(),
-            ..Default::default()
-        });
-    }
-    let pagination_sel = parse_selector(".pagination a.page-link")?;
-    let has_next_page = doc
-        .select(&pagination_sel)
-        .any(|el| jsoup_text(el).to_lowercase().contains("next"));
-    Ok(MangasPage {
-        mangas,
-        has_next_page,
-    })
-}
-
-fn parse_manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
-    let title_sel = parse_selector(".manga-title")?;
-    let cover_sel = parse_selector("img.manga-cover-large")?;
-    let description_sel =
-        parse_selector("#sinopsisContainer p, .manga-description .sinopsis-wrapper p")?;
-    let genre_sel = parse_selector(".genre-tag")?;
-    let ongoing_sel = parse_selector(".status-Ongoing, .status-ongoing")?;
-    let completed_sel = parse_selector(".status-Completed, .status-completed")?;
-    let title = doc
-        .select(&title_sel)
-        .next()
-        .map(jsoup_text)
-        .or_else(|| manga.title.clone());
-    let thumbnail_url = doc
-        .select(&cover_sel)
-        .next()
-        .map(|el| abs_url(base, el, "src"))
-        .or_else(|| manga.thumbnail_url.clone());
-    let description = doc.select(&description_sel).next().map(jsoup_text);
-    let genre = doc
-        .select(&genre_sel)
-        .map(|el| jsoup_text(el).trim().to_owned())
-        .collect::<Vec<_>>()
-        .join(", ");
-    let status = if doc.select(&ongoing_sel).next().is_some() {
-        1
-    } else if doc.select(&completed_sel).next().is_some() {
-        2
-    } else {
-        0
-    };
-    Ok(SManga {
-        url: manga.url.clone(),
-        title,
-        thumbnail_url,
-        artist: None,
-        author: None,
-        description,
-        genre: Some(genre),
-        status,
-        update_strategy: UpdateStrategy::AlwaysUpdate,
-        initialized: true,
-        memo: Map::new(),
-        ..Default::default()
-    })
-}
-
-fn parse_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
-    let item_sel = parse_selector("#chapterList .chapter-list-item")?;
-    let link_sel = parse_selector("a.chapter-link")?;
-    let number_sel = parse_selector(".chapter-number")?;
-    let date_sel = parse_selector(".chapter-date")?;
-    let mut chapters = Vec::new();
-    for item in doc.select(&item_sel) {
-        let Some(link) = item.select(&link_sel).next() else {
-            continue;
-        };
-        let href = link.attr("href").unwrap_or("").trim();
-        if href.is_empty() {
-            continue;
-        }
-        let name = link
-            .select(&number_sel)
-            .next()
-            .map_or_else(|| jsoup_text(link), jsoup_text);
-        let date = link.select(&date_sel).next().map_or_default(jsoup_text);
-        chapters.push(SChapter {
-            url: path_of(href),
-            name,
-            chapter_number: -1.0,
-            scanlator: None,
-            date_upload: parse_relative_date(&date, now_ms),
-            memo: Map::new(),
-            ..Default::default()
-        });
-    }
-    Ok(chapters)
-}
-
-fn build_filters() -> Vec<Filter> {
-    let checkboxes = |options: &[(&str, &str)]| -> Vec<Filter> {
-        options
+    let (min_pos, max_pos) = if let Some(filter_data) = data {
+        if let Some(idx) = changes
             .iter()
-            .map(|(label, _)| Filter::CheckBox {
-                name: (*label).to_owned(),
-                default: false,
-            })
-            .collect()
+            .find(|c| c.position == 4)
+            .and_then(|c| c.select_state)
+            .and_then(|s| usize::try_from(s).ok())
+            && idx > 0
+            && let Some(year) = filter_data.years.get(idx - 1)
+        {
+            pairs.push(("year".to_owned(), year.clone()));
+        }
+        (5, 6)
+    } else {
+        (4, 5)
     };
-    vec![
+    for (pos, param) in [(min_pos, "chmin"), (max_pos, "chmax")] {
+        if let Some(val) = changes
+            .iter()
+            .find(|c| c.position == pos)
+            .and_then(|c| c.text_state.as_deref())
+            .and_then(|s| s.trim().parse::<i32>().ok())
+            .filter(|n| *n > 0)
+        {
+            pairs.push((param.to_owned(), val.to_string()));
+        }
+    }
+    if let Some(filter_data) = data {
+        let op = select_value(changes, 7, OPERATORS);
+        if !op.is_empty() {
+            pairs.push(("op".to_owned(), op.to_owned()));
+        }
+        for change in changes.iter().filter(|c| c.position == 8) {
+            if let Some(inner) = change.group_change.as_deref()
+                && let Ok(index) = usize::try_from(inner.position)
+                && let Some((_, value)) = filter_data.genres.get(index)
+            {
+                match inner.tri_state {
+                    Some(TriState::Include) => pairs.push(("genres[]".to_owned(), value.clone())),
+                    Some(TriState::Exclude) => pairs.push(("exclude[]".to_owned(), value.clone())),
+                    _ => {}
+                }
+            }
+        }
+    }
+    pairs
+}
+
+fn build_filters(data: Option<&FilterData>) -> Vec<Filter> {
+    let mut filters = vec![
         Filter::Select {
             name: "Urutkan".to_owned(),
             values: SORTS.iter().map(|(label, _)| (*label).to_owned()).collect(),
             default: 0,
+        },
+        Filter::Group {
+            name: "Tipe".to_owned(),
+            filters: TYPES
+                .iter()
+                .map(|(label, _)| Filter::CheckBox {
+                    name: (*label).to_owned(),
+                    default: false,
+                })
+                .collect(),
         },
         Filter::Select {
             name: "Status".to_owned(),
@@ -436,23 +457,77 @@ fn build_filters() -> Vec<Filter> {
                 .collect(),
             default: 0,
         },
-        Filter::Group {
-            name: "Tipe".to_owned(),
-            filters: checkboxes(TYPES),
+        Filter::CheckBox {
+            name: "Project".to_owned(),
+            default: false,
         },
-        Filter::Select {
-            name: "Cocokan Genre".to_owned(),
+    ];
+    if let Some(filter_data) = data {
+        let mut years = vec!["Semua tahun".to_owned()];
+        years.extend(filter_data.years.iter().cloned());
+        filters.push(Filter::Select {
+            name: "Tahun rilis".to_owned(),
+            values: years,
+            default: 0,
+        });
+    }
+    filters.push(Filter::Text {
+        name: "Jumlah chapter minimal".to_owned(),
+        default: String::new(),
+    });
+    filters.push(Filter::Text {
+        name: "Jumlah chapter maksimal".to_owned(),
+        default: String::new(),
+    });
+    if let Some(filter_data) = data {
+        filters.push(Filter::Select {
+            name: "Cocokan genre".to_owned(),
             values: OPERATORS
                 .iter()
                 .map(|(label, _)| (*label).to_owned())
                 .collect(),
             default: 0,
-        },
-        Filter::Group {
+        });
+        filters.push(Filter::Group {
             name: "Genre".to_owned(),
-            filters: checkboxes(GENRES),
-        },
-    ]
+            filters: filter_data
+                .genres
+                .iter()
+                .map(|(label, _)| Filter::TriState {
+                    name: label.clone(),
+                    default: TriState::Ignore,
+                })
+                .collect(),
+        });
+    }
+    filters
+}
+
+fn parse_filter_data(doc: &Html) -> Result<FilterData, SourceError> {
+    let genre_sel = parse_selector("#genrePick button[data-g]")?;
+    let year_sel = parse_selector("select[name=year] option[value]")?;
+    let genres = doc
+        .select(&genre_sel)
+        .filter_map(|el| {
+            let value = el.attr("data-g")?.to_owned();
+            let label = el
+                .children()
+                .filter_map(|node| node.value().as_text().map(|t| t.trim()))
+                .collect::<Vec<_>>()
+                .join(" ")
+                .trim()
+                .to_owned();
+            Some((label, value))
+        })
+        .collect();
+    let years = doc
+        .select(&year_sel)
+        .filter_map(|el| {
+            let value = el.attr("value")?.trim();
+            (!value.is_empty()).then(|| value.to_owned())
+        })
+        .collect();
+    Ok(FilterData { genres, years })
 }
 
 #[async_trait]
@@ -462,7 +537,19 @@ impl Source for MGKomik {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(build_filters())
+        if let Some(data) = self.cached_filter_data() {
+            return Ok(build_filters(Some(&data)));
+        }
+        if let Ok((doc, _)) = self.get_doc(format!("{BASE_URL}/search/")).await
+            && let Ok(data) = parse_filter_data(&doc)
+        {
+            *self
+                .filter_data
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(data.clone());
+            return Ok(build_filters(Some(&data)));
+        }
+        Ok(build_filters(None))
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -478,13 +565,13 @@ impl Source for MGKomik {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self.get_doc(listing_url("trending", page)).await?;
-        parse_listing(&doc, &base)
+        self.browse(page, &[("order".to_owned(), "trending".to_owned())])
+            .await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self.get_doc(listing_url("latest", page)).await?;
-        parse_listing(&doc, &base)
+        self.browse(page, &[("order".to_owned(), "latest".to_owned())])
+            .await
     }
 
     async fn search(
@@ -493,9 +580,33 @@ impl Source for MGKomik {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let url = search_url(query, filters, page);
-        let (doc, base) = self.get_doc(url).await?;
-        parse_listing(&doc, &base)
+        if let Ok(url) = Url::parse(query)
+            && matches!(url.scheme(), "http" | "https")
+            && url.host_str()
+                == Url::parse(BASE_URL)
+                    .ok()
+                    .and_then(|u| u.host_str().map(str::to_owned))
+                    .as_deref()
+        {
+            let mut segments = url.path_segments().into_iter().flatten();
+            if segments.next() == Some("komik")
+                && let Some(slug) = segments.next().filter(|s| !s.is_empty())
+            {
+                let input = SManga {
+                    url: format!("/komik/{slug}/"),
+                    ..SManga::default()
+                };
+                let update = self.manga_update(input, Vec::new(), true, false).await?;
+                return Ok(MangasPage {
+                    mangas: vec![update.manga],
+                    has_next_page: false,
+                });
+            }
+            return Ok(MangasPage::default());
+        }
+        let data = self.cached_filter_data();
+        let params = search_params(query, filters, data.as_ref());
+        self.browse(page, &params).await
     }
 
     async fn manga_update(
@@ -506,12 +617,17 @@ impl Source for MGKomik {
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.get_doc(Self::manga_url(&manga.url)).await?;
-        let details = parse_manga_details(&doc, &base, &manga)?;
-        let chapters = parse_chapters(&doc, (self.now)())?;
+        let details = parse_manga_details(&doc, &base, &manga.url)?;
+        let chapters = parse_chapters(&doc, &base)?;
+        let related_sel = parse_selector("[data-dpane=mirip] article.card")?;
+        let mut related = Vec::new();
+        for card in doc.select(&related_sel) {
+            related.push(manga_from_card(card, &base)?);
+        }
         Ok(MangaUpdate {
             manga: details,
             chapters,
-            related: None,
+            related: (!related.is_empty()).then_some(related),
         })
     }
 
@@ -530,7 +646,7 @@ impl Source for MGKomik {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.get_doc(Self::manga_url(&chapter.url)).await?;
-        let image_sel = parse_selector(".reading-content img[src]")?;
+        let image_sel = parse_selector("figure.rd-page img")?;
         Ok(doc
             .select(&image_sel)
             .enumerate()
@@ -580,43 +696,31 @@ mod tests {
         let source = MGKomik::new("id", Net::Tape("unused".into()), Arc::new(|| 0));
         assert_eq!(source.info().id, SOURCE_ID);
         assert_eq!(source.info().display_name, "MG Komik (ID)");
+        assert_eq!(source.info().base_url.as_deref(), Some(BASE_URL));
         assert!(source.info().supports_latest);
     }
 
     #[test]
-    fn listing_urls_follow_the_original() {
-        assert_eq!(
-            listing_url("trending", 1),
-            "https://web1.mgkomik.cc/komik/?filter=&order_by=trending&page=1"
-        );
-        assert_eq!(
-            listing_url("latest", 2),
-            "https://web1.mgkomik.cc/komik/?filter=&order_by=latest&page=2"
-        );
-    }
-
-    #[test]
-    fn search_urls_skip_default_filters() {
-        assert_eq!(
-            search_url("love", &[], 1),
-            "https://web1.mgkomik.cc/search/?q=love&page=1"
-        );
+    fn search_params_skip_defaults_and_apply_filters() {
         let sort = [FilterChange {
             position: 0,
-            select_state: Some(2),
+            select_state: Some(7),
             ..FilterChange::default()
         }];
         assert_eq!(
-            search_url("", &sort, 1),
-            "https://web1.mgkomik.cc/search/?order_by=alphabet&page=1"
+            search_params("love", &sort, None),
+            vec![
+                ("q".to_owned(), "love".to_owned()),
+                ("order".to_owned(), "alphabet".to_owned()),
+            ]
         );
     }
 
     #[test]
-    fn relative_paths_keep_the_query_of_absolute_hrefs() {
+    fn relative_paths_strip_host_and_query() {
         assert_eq!(path_of("/komik/test/"), "/komik/test/");
         assert_eq!(
-            path_of("https://web1.mgkomik.cc/komik/test/?x=1"),
+            path_of("https://one.mgkomik.to/komik/test/?x=1"),
             "/komik/test/"
         );
     }

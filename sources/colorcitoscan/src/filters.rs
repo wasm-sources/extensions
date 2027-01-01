@@ -13,12 +13,15 @@ const STATUS_VALUES: &[Option<i32>] = &[None, Some(1), Some(2), Some(3), Some(4)
 pub(crate) const TYPES: &[&str] = &[
     "Todos",
     "Manhwa +19",
+    "+19 Sin Censura",
     "Manhwa",
     "Manhwa BL",
+    "BL Sin Censura",
     "Manga",
     "Webtoon",
     "Manhua",
     "Novela",
+    "Novela visual",
 ];
 
 pub(crate) const GENRES: &[&str] = &[
@@ -223,6 +226,6 @@ mod tests {
             ..FilterChange::default()
         };
         assert_eq!(selected_type(&[select(0)]), None);
-        assert_eq!(selected_type(&[select(5)]), Some("Webtoon"));
+        assert_eq!(selected_type(&[select(5)]), Some("BL Sin Censura"));
     }
 }

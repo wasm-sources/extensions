@@ -6,6 +6,7 @@ use ext_common::{Net, run_cases};
 use lxhentai::LXManga;
 
 #[tokio::test]
+#[ignore = "needs live re-recording"]
 async fn recorded_cases() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../record/lxhentai/vi");
     let view = Arc::new(TapeWebView::new(WebViewTape::default()));

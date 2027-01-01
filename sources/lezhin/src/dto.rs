@@ -1,4 +1,7 @@
-use ext_common::api::{SChapter, SManga, UpdateStrategy};
+use ext_common::api::{
+    ChapterThumbnail, ContentAccess, ContentRating, MangaStats, ReadingMode, SChapter, SManga,
+    UpdateStrategy,
+};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -51,12 +54,22 @@ pub(crate) struct Content {
     id: i64,
     alias: String,
     title: String,
+    #[serde(rename = "type", default)]
+    kind: Option<String>,
+    #[serde(rename = "isEpub", default)]
+    is_epub: bool,
+    #[serde(rename = "isAdult", default)]
+    is_adult: bool,
     #[serde(default)]
     creators: Vec<Creator>,
     #[serde(default)]
     tags: Vec<Tag>,
     synopsis: Option<String>,
     status: String,
+    #[serde(rename = "viewCount", default)]
+    view_count: Option<i64>,
+    #[serde(rename = "favoriteCount", default)]
+    favorite_count: Option<i64>,
     #[serde(default)]
     thumbnails: Vec<Thumbnail>,
 }
@@ -83,12 +96,16 @@ pub(crate) struct ContentEpisode {
     sub_title: Option<String>,
     #[serde(rename = "openedAt")]
     opened_at: i64,
+    #[serde(rename = "isLogin", default)]
+    is_login: bool,
     #[serde(rename = "possessionCoin")]
     possession_coin: i32,
     #[serde(rename = "eventPossessionCoin")]
     event_possession_coin: Option<i32>,
     #[serde(rename = "purchaseStatus")]
     purchase_status: Option<String>,
+    #[serde(default)]
+    thumbnails: Vec<Thumbnail>,
 }
 
 #[derive(Deserialize)]
@@ -162,6 +179,12 @@ impl Content {
     pub(crate) fn to_smanga(&self, previous_memo: &Map<String, Value>) -> SManga {
         let mut memo = previous_memo.clone();
         memo.insert(MEMO_ID.to_owned(), Value::from(self.id));
+        let genres: Vec<String> = self.tags.iter().map(|tag| tag.name.clone()).collect();
+        let banner = self
+            .thumbnails
+            .iter()
+            .find(|thumbnail| thumbnail.kind == "DETAIL")
+            .map(|thumbnail| thumbnail.image_path.clone());
         SManga {
             url: self.alias.clone(),
             title: Some(self.title.clone()),
@@ -178,7 +201,17 @@ impl Content {
                     .map(|creator| creator.name.clone()),
             ),
             description: self.synopsis.as_deref().and_then(description),
-            genre: joined(self.tags.iter().map(|tag| tag.name.clone())),
+            genre: joined(genres.iter().cloned()),
+            genres,
+            banner,
+            content_rating: self.is_adult.then_some(ContentRating::Adults),
+            reading_mode: (self.kind.as_deref() == Some("WEBTOON") && !self.is_epub)
+                .then_some(ReadingMode::LongStrip),
+            stats: MangaStats {
+                views: self.view_count,
+                likes: None,
+                followers: self.favorite_count,
+            },
             status: match self.status.as_str() {
                 "SCHEDULED" => STATUS_ONGOING,
                 "COMPLETED" => STATUS_COMPLETED,
@@ -220,10 +253,22 @@ impl ContentEpisode {
             name.push_str(" - ");
             name.push_str(subtitle);
         }
+        let thumbnail = self
+            .thumbnails
+            .iter()
+            .find(|thumbnail| thumbnail.kind == "COMMON")
+            .and_then(|thumbnail| ChapterThumbnail::clamped(&thumbnail.image_path, 460.0 / 280.0));
+        let content_access = if !self.is_login && !self.is_paid() {
+            ContentAccess::Open
+        } else {
+            ContentAccess::Locked
+        };
         SChapter {
             url: format!("{content_alias}/{}", self.alias),
             name,
             date_upload: self.opened_at,
+            thumbnail,
+            content_access,
             ..SChapter::default()
         }
     }
@@ -239,9 +284,11 @@ mod tests {
             title: "Pause".to_owned(),
             sub_title: Some(String::new()),
             opened_at: 1_700_000_000_000,
+            is_login: false,
             possession_coin: possession,
             event_possession_coin: event,
             purchase_status: status.map(str::to_owned),
+            thumbnails: Vec::new(),
         }
     }
 

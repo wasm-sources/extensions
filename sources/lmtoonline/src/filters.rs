@@ -1,11 +1,12 @@
 use ext_common::api::{Filter, FilterChange};
+
+use crate::dto::ScanDto;
 use url::Url;
 
 const GENRES: &[&str] = &[
     "Acción",
     "Artes Marciales",
     "Aventuras",
-    "Carreras",
     "Ciencia Ficción",
     "Comedia",
     "Demencia",
@@ -70,8 +71,8 @@ const ORDERS: &[(&str, &str)] = &[
     ("Valoración", "rating"),
 ];
 
-pub(crate) fn build_filters() -> Vec<Filter> {
-    vec![
+pub(crate) fn build_filters(scans: Option<&[ScanDto]>) -> Vec<Filter> {
+    let mut out = vec![
         select_filter("Ordenar por", ORDERS),
         Filter::CheckBox {
             name: "Invertir orden".to_owned(),
@@ -91,7 +92,35 @@ pub(crate) fn build_filters() -> Vec<Filter> {
                 })
                 .collect(),
         },
-    ]
+    ];
+    if let Some(scans) = scans {
+        out.push(Filter::Separator {
+            name: String::new(),
+        });
+        out.push(Filter::Header {
+            name: "Al elegir un scan se ignoran los filtros de arriba".to_owned(),
+        });
+        let mut values = Vec::with_capacity(scans.len() + 1);
+        values.push("Todos".to_owned());
+        values.extend(scans.iter().map(|scan| scan.name.clone()));
+        out.push(Filter::Select {
+            name: "Scan".to_owned(),
+            values,
+            default: 0,
+        });
+    }
+    out
+}
+
+pub(crate) fn selected_scan<'a>(filters: &[FilterChange], scans: &'a [ScanDto]) -> Option<&'a str> {
+    let idx = filters
+        .iter()
+        .find(|change| change.position == 9 && change.group_change.is_none())
+        .and_then(|change| change.select_state)
+        .and_then(|value| usize::try_from(value).ok())?;
+    idx.checked_sub(1)
+        .and_then(|scan_idx| scans.get(scan_idx))
+        .map(|scan| scan.slug.as_str())
 }
 
 fn select_filter(name: &str, options: &[(&str, &str)]) -> Filter {

@@ -9,8 +9,9 @@ use async_trait::async_trait;
 use base64::Engine as _;
 use chrono::{Datelike, Local, TimeZone, Weekday};
 use ext_common::api::{
-    ChapterThumbnail, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
-    Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ChapterThumbnail, ContentRating, Fetched, Filter, FilterChange, MangaStats, MangaUpdate,
+    MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
+    UpdateStrategy,
 };
 use ext_common::{Net, Request};
 use regex::Regex;
@@ -291,13 +292,13 @@ impl Webtoons {
                     .map(own_text)
             })
             .or_else(|| author.clone());
-        let genre = detail.map_or_else(String::new, |element| {
+        let genres: Vec<String> = detail.map_or_else(Vec::new, |element| {
             element
                 .select(&selector(".genre"))
                 .map(jsoup_text)
-                .collect::<Vec<_>>()
-                .join(", ")
+                .collect()
         });
+        let genre = genres.join(", ");
         let description = info
             .and_then(|element| element.select(&selector("p.summary")).next())
             .map(jsoup_text);
@@ -335,20 +336,23 @@ impl Webtoons {
             }
         };
 
-        Ok(SManga {
+        let mut updated = SManga {
             url: strip_domain(base.as_str()),
             title: Some(title),
             artist,
             author,
             description,
             genre: Some(genre),
+            genres,
             status,
             thumbnail_url: thumbnail,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: serde_json::Map::new(),
             ..Default::default()
-        })
+        };
+        apply_extra_details(&mut updated, &document, info, &self.info.lang);
+        Ok(updated)
     }
 
     async fn chapters(&self, manga: &SManga) -> Result<Vec<SChapter>, SourceError> {
@@ -384,6 +388,7 @@ impl Webtoons {
                     format_number(episode.chapter_number),
                 ),
                 chapter_number: episode.chapter_number,
+                number: Some(format_number(episode.chapter_number)),
                 scanlator: None,
                 date_upload: episode.exposure_date_millis,
                 memo: serde_json::Map::new(),
@@ -1367,6 +1372,130 @@ impl Source for Webtoons {
         let req = Request::get(url).header("Referer", format!("{MOBILE_URL}/"));
         Ok(self.net.send(req).await?.success()?.into_fetched())
     }
+}
+
+fn apply_extra_details(
+    manga: &mut SManga,
+    document: &Html,
+    info: Option<ElementRef<'_>>,
+    lang: &str,
+) {
+    let state = extract_episode_list_state(document);
+    manga.banner = document
+        .select(&selector(".detail_bg"))
+        .next()
+        .and_then(|element| element.attr("style"))
+        .and_then(|style| style.split_once("url('"))
+        .and_then(|(_, rest)| rest.split_once("')"))
+        .map(|(url, _)| url.to_owned())
+        .filter(|url| !url.is_empty());
+    manga.original_language = extract_source_language(&state);
+    manga.content_rating = extract_content_rating(&state);
+    manga.stats = MangaStats {
+        views: info
+            .and_then(|element| element.select(&selector(".ico_view + .cnt")).next())
+            .and_then(|element| parse_site_count(&jsoup_text(element), lang)),
+        likes: None,
+        followers: info
+            .and_then(|element| element.select(&selector(".ico_subscribe + .cnt")).next())
+            .and_then(|element| parse_site_count(&jsoup_text(element), lang)),
+    };
+}
+
+fn extract_episode_list_state(document: &Html) -> String {
+    document
+        .select(&selector("script"))
+        .map(|script| script.text().collect::<String>())
+        .find(|text| text.contains("episodeListParam"))
+        .unwrap_or_default()
+}
+
+fn extract_source_language(state: &str) -> Option<String> {
+    let re = regex::Regex::new(r#"sourceLanguageCode:\s*"([^"]+)""#).ok()?;
+    re.captures(state)
+        .and_then(|caps| caps.get(1))
+        .map(|m| m.as_str().replace('_', "-"))
+        .filter(|s| !s.is_empty())
+}
+
+fn extract_content_rating(state: &str) -> Option<ContentRating> {
+    let re = regex::Regex::new(r"regionalContentRatingMap:\s*(\{.*?\})").ok()?;
+    let ratings: Vec<String> = re
+        .captures(state)
+        .and_then(|caps| caps.get(1))
+        .and_then(|m| {
+            serde_json::from_str::<std::collections::HashMap<String, String>>(m.as_str()).ok()
+        })
+        .map_or_default(|map| map.into_values().collect());
+    if state.contains("isMatureTitle: true") || ratings.iter().any(|r| r == "MATURE") {
+        Some(ContentRating::Mature)
+    } else if ratings.iter().any(|r| r == "YOUNG_ADULT" || r == "TEEN") {
+        Some(ContentRating::Teen)
+    } else if ratings.iter().any(|r| r == "ALL_AGES") {
+        Some(ContentRating::Everyone)
+    } else {
+        None
+    }
+}
+
+fn parse_site_count(raw: &str, lang: &str) -> Option<i64> {
+    let trimmed = raw.trim();
+    let last = trimmed.chars().last()?;
+    if last == '萬' || last == '億' {
+        let multiplier = if last == '萬' {
+            10_000.0
+        } else {
+            100_000_000.0
+        };
+        let prefix: String = trimmed
+            .chars()
+            .take(trimmed.chars().count().saturating_sub(1))
+            .filter(|ch| *ch != ',')
+            .collect();
+        let value = prefix.parse::<f64>().ok()?;
+        let scaled = (value * multiplier).round();
+        if !scaled.is_finite() {
+            return None;
+        }
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "scaled count is finite and fits in i64"
+        )]
+        return Some(scaled as i64);
+    }
+    let normalized = if lang == "id" {
+        trimmed.replace('M', "B").replace("JT", "M")
+    } else {
+        trimmed.to_owned()
+    };
+    let compact = normalized.replace(' ', "");
+    let upper = compact.to_ascii_uppercase();
+    let (digits, mult) = if let Some(s) = upper.strip_suffix('B') {
+        (s, 1_000_000_000.0)
+    } else if let Some(s) = upper.strip_suffix('M') {
+        (s, 1_000_000.0)
+    } else if let Some(s) = upper.strip_suffix('K') {
+        (s, 1_000.0)
+    } else {
+        (upper.as_str(), 1.0)
+    };
+    let cleaned = if mult > 1.0 && digits.contains(',') && !digits.contains('.') {
+        digits.replace(',', ".")
+    } else {
+        digits.replace(',', "")
+    };
+    let value = cleaned.parse::<f64>().ok()?;
+    let scaled = (value * mult).round();
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled count is finite and fits in i64"
+    )]
+    Some(scaled as i64)
 }
 
 #[cfg(test)]

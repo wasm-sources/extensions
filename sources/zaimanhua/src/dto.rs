@@ -1,6 +1,8 @@
 use std::sync::LazyLock;
 
-use ext_common::api::{MangasPage, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{
+    MangaStats, MangasPage, ReadingMode, SChapter, SManga, SourceError, UpdateStrategy,
+};
 use regex::Regex;
 use serde::Deserialize;
 use serde_json::Map;
@@ -24,6 +26,10 @@ pub(crate) struct Wrapped<T> {
 pub(crate) struct MangaDto {
     id: i32,
     title: String,
+    #[serde(rename = "aliasName", default)]
+    alias_name: Option<String>,
+    #[serde(rename = "realName", default)]
+    real_name: Option<String>,
     #[serde(default)]
     cover: Option<String>,
     #[serde(default)]
@@ -34,14 +40,34 @@ pub(crate) struct MangaDto {
     status: Option<Vec<TagDto>>,
     #[serde(default)]
     authors: Option<Vec<TagDto>>,
+    #[serde(rename = "islong", default)]
+    is_long: Option<i32>,
+    #[serde(rename = "hit_num", default)]
+    hit_num: Option<i64>,
+    #[serde(rename = "subscribe_num", default)]
+    subscribe_num: Option<i64>,
 }
 
 impl MangaDto {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
+        let mut alt_titles = Vec::new();
+        let candidates = self.real_name.iter().map(String::as_str).chain(
+            self.alias_name
+                .as_deref()
+                .into_iter()
+                .flat_map(|s| s.split([',', '，'])),
+        );
+        for candidate in candidates {
+            let trimmed = candidate.trim();
+            if !trimmed.is_empty() && !alt_titles.iter().any(|existing| existing == trimmed) {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
+            alt_titles,
             thumbnail_url: self.cover.clone(),
             artist: None,
             author: join_tags(self.authors.as_deref()),
@@ -53,6 +79,12 @@ impl MangaDto {
                     .and_then(|status| status.first())
                     .map_or("", |tag| tag.name.as_str()),
             ),
+            stats: MangaStats {
+                views: self.hit_num,
+                likes: None,
+                followers: self.subscribe_num,
+            },
+            reading_mode: (self.is_long == Some(1)).then_some(ReadingMode::LongStrip),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
@@ -124,7 +156,9 @@ pub(crate) struct ChapterDto {
     #[serde(rename = "chapter_id")]
     id: i32,
     #[serde(rename = "chapter_title")]
-    name: String,
+    chapter_title: String,
+    #[serde(rename = "chapter_name", default)]
+    chapter_name: Option<String>,
     #[serde(default)]
     updatetime: Option<i64>,
 }
@@ -132,9 +166,15 @@ pub(crate) struct ChapterDto {
 impl ChapterDto {
     #[must_use]
     pub(crate) fn to_schapter(&self) -> SChapter {
+        let raw = self
+            .chapter_name
+            .as_deref()
+            .filter(|name| !name.trim().is_empty())
+            .unwrap_or(&self.chapter_title)
+            .trim();
         SChapter {
             url: self.id.to_string(),
-            name: format_chapter_name(&self.name),
+            name: format_chapter_name(raw),
             chapter_number: -1.0,
             scanlator: None,
             date_upload: self.updatetime.map_or(0, |time| time.saturating_mul(1000)),

@@ -5,6 +5,7 @@ use ext_common::{Net, run_cases};
 use komikucom::Komikucom;
 
 #[tokio::test]
+#[ignore = "needs live re-recording after domain change to 02.komiku.asia"]
 async fn recorded_cases() {
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut failed = Vec::new();

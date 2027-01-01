@@ -90,7 +90,7 @@ fn stitch_inner(svg_bytes: &[u8]) -> Result<Vec<u8>, String> {
 
     let rgb = DynamicImage::ImageRgba8(canvas).to_rgb8();
     let mut out = Vec::new();
-    let mut encoder = JpegEncoder::new_with_quality(&mut out, 90);
+    let mut encoder = JpegEncoder::new_with_quality(&mut out, 95);
     encoder
         .encode_image(&rgb)
         .map_err(|error| error.to_string())?;

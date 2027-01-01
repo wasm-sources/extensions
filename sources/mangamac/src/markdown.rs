@@ -3,10 +3,6 @@ use url::Url;
 
 const INLINE_CHARS: [char; 6] = ['\\', '*', '_', '[', ']', '<'];
 
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_syntax(input))
-}
-
 fn escape_syntax(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (index, line) in input.split('\n').enumerate() {
@@ -444,15 +440,6 @@ impl MarkdownDescription {
     #[must_use]
     pub(crate) fn description(self, element: Option<ElementRef<'_>>) -> Self {
         self.add(element.map(|element| to_markdown(element, None)))
-    }
-
-    #[must_use]
-    pub(crate) fn field(self, label: &str, value: Option<&str>) -> Self {
-        let formatted = value
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value)));
-        self.add(formatted)
     }
 
     #[must_use]

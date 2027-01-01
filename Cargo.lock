@@ -1413,11 +1413,9 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
- "scraper",
  "serde",
  "serde_json",
  "tokio",
- "url",
 ]
 
 [[package]]
@@ -6070,8 +6068,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
- "percent-encoding",
- "scraper",
+ "regex",
  "serde",
  "serde_json",
  "tokio",
@@ -6098,7 +6095,6 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
- "scraper",
  "serde",
  "serde_json",
  "tokio",
@@ -6381,11 +6377,12 @@ name = "lesporoiniens"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "chrono",
  "ext-common",
- "scraper",
  "serde",
  "serde_json",
  "tokio",
+ "url",
 ]
 
 [[package]]
@@ -7458,6 +7455,7 @@ dependencies = [
  "chrono",
  "chrono-tz",
  "ext-common",
+ "regex",
  "scraper",
  "serde",
  "serde_json",
@@ -7624,8 +7622,6 @@ name = "mangaonline"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "chrono",
- "chrono-tz",
  "ext-common",
  "regex",
  "scraper",
@@ -7919,9 +7915,11 @@ dependencies = [
 name = "mangaship"
 version = "0.1.0"
 dependencies = [
+ "aes-gcm",
  "async-trait",
- "chrono",
+ "base64 0.22.1",
  "ext-common",
+ "regex",
  "scraper",
  "serde",
  "serde_json",
@@ -8807,6 +8805,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
+ "scraper",
  "serde",
  "serde_json",
  "tokio",
@@ -8859,7 +8858,9 @@ name = "mimihentai"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "chrono",
  "ext-common",
+ "regex",
  "scraper",
  "serde",
  "serde_json",
@@ -10344,6 +10345,7 @@ dependencies = [
  "chrono-tz",
  "ext-common",
  "image",
+ "regex",
  "scraper",
  "serde",
  "serde_json",
@@ -11133,14 +11135,16 @@ dependencies = [
 name = "rimuscans"
 version = "0.1.0"
 dependencies = [
+ "aes 0.8.4",
+ "aes-gcm",
  "async-trait",
  "base64 0.23.1",
- "chrono",
+ "ctr",
  "ext-common",
- "percent-encoding",
  "scraper",
  "serde",
  "serde_json",
+ "sha2",
  "tokio",
  "url",
 ]
@@ -12893,6 +12897,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "ext-common",
+ "regex",
  "scraper",
  "serde",
  "serde_json",

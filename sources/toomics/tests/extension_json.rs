@@ -16,7 +16,7 @@ fn extension_json_lists_the_built_sources() {
         .map(|source| source.get("id").unwrap().as_i64().unwrap())
         .collect();
     let built: Vec<i64> = [
-        "de", "en", "es", "es-419", "fr", "it", "pt-BR", "zh-Hans", "zh-Hant", "ja", "th",
+        "de", "en", "es", "es-419", "fr", "it", "pt-BR", "zh-Hans", "zh-Hant", "ja", "ko", "th",
     ]
     .iter()
     .map(|lang| {

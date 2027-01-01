@@ -2,14 +2,15 @@
 mod wasm;
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ChapterStats, Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use serde_json::Value;
 use std::sync::{Arc, Mutex};
 use url::Url;
-const BASE: &str = "https://v1.ikiru.wtf";
+const BASE: &str = "https://v1.ikiru.ws";
 const OPTIONS: &[(&str, &[&str], &[&str])] = &[
     (
         "Urutkan",
@@ -24,13 +25,13 @@ const OPTIONS: &[(&str, &[&str], &[&str])] = &[
     ),
     (
         "Tipe",
-        &["Semua", "Manhwa", "Manga", "Manhua", "Novel"],
-        &["", "Manhwa", "Manga", "Manhua", "Novel"],
+        &["Semua", "Manhwa", "Manga", "Manhua"],
+        &["", "Manhwa", "Manga", "Manhua"],
     ),
     (
         "Status",
-        &["Semua", "Ongoing", "Completed"],
-        &["", "Ongoing", "Completed"],
+        &["Semua", "Ongoing", "Completed", "Hiatus", "Cancelled"],
+        &["", "Ongoing", "Completed", "Hiatus", "Cancelled"],
     ),
     (
         "Sumber",
@@ -104,7 +105,7 @@ fn details(v: &Value) -> SManga {
     if !genres.is_empty() {
         m.genre = Some(genres);
     }
-    let mut d = string(v, "synopsis").map_or_default(|s| {
+    let d = string(v, "synopsis").map_or_default(|s| {
         scraper::Html::parse_fragment(&s)
             .root_element()
             .text()
@@ -114,32 +115,29 @@ fn details(v: &Value) -> SManga {
             .collect::<Vec<_>>()
             .join(" ")
     });
-    let alts = v["altTitles"].as_array().map_or_default(|a| {
-        a.iter()
-            .filter_map(Value::as_str)
-            .filter(|s| {
-                !s.trim()
-                    .eq_ignore_ascii_case(m.title.as_deref().unwrap_or_default())
-            })
-            .map(|s| format!("- {s}"))
-            .fold(Vec::new(), |mut a, s| {
-                if !a.contains(&s) {
-                    a.push(s);
-                }
-                a
-            })
-            .join("\n")
-    });
-    if !alts.is_empty() {
-        if !d.is_empty() {
-            d.push_str("\n\n");
-        }
-        d.push_str("**Alternative Names:**\n");
-        d.push_str(&alts);
-    }
     if !d.is_empty() {
         m.description = Some(d);
     }
+    m.alt_titles = v["altTitles"].as_array().map_or_default(|a| {
+        a.iter()
+            .filter_map(Value::as_str)
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect()
+    });
+    m.original_language = string(v, "type")
+        .as_deref()
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    m.rating = v["rating"]
+        .as_f64()
+        .filter(|&r| r > 0.0)
+        .and_then(|r| rating_from_scale(r, 10.0, None));
+    m.stats = MangaStats {
+        views: v["viewsCount"].as_i64(),
+        ..MangaStats::default()
+    };
     m
 }
 impl Ikiru {
@@ -285,7 +283,16 @@ impl Ikiru {
                 .pointer("/data")
                 .unwrap_or(&serde_json::Value::Null)
                 .as_array()
-                .map_or_else(Vec::new, |a| a.iter().map(item).collect()),
+                .map_or_else(Vec::new, |a| {
+                    a.iter()
+                        .filter(|v| {
+                            !v["type"]
+                                .as_str()
+                                .is_some_and(|t| t.eq_ignore_ascii_case("novel"))
+                        })
+                        .map(item)
+                        .collect()
+                }),
             has_next_page: v
                 .pointer("/pagination/hasNextPage")
                 .unwrap_or(&serde_json::Value::Null)
@@ -360,7 +367,7 @@ impl Source for Ikiru {
                     .ok()
                     .and_then(|u| u.host_str().map(str::to_owned))
                     .unwrap_or_default()
-                    || h.ends_with(".ikiru.wtf")
+                    || h.ends_with(".ikiru.ws")
             });
             let parts: Vec<_> = url
                 .path_segments()
@@ -369,7 +376,7 @@ impl Source for Ikiru {
                 .filter(|s| !s.is_empty())
                 .collect();
             let slug = if valid
-                && parts.len() == 2
+                && parts.len() >= 2
                 && matches!(
                     *parts.first().ok_or(SourceError::NotFound)?,
                     "series" | "manga"
@@ -425,7 +432,7 @@ impl Source for Ikiru {
             a.iter()
                 .map(|c| {
                     let n = c["chapterNumber"].as_f64().unwrap_or_default();
-                    let number = n.to_string();
+                    let number = chapter_number_string(n);
                     let title = string(c, "title").unwrap_or_default();
                     let lower = title.to_lowercase();
                     let name = lower.rfind("chapter").map_or_else(
@@ -437,10 +444,15 @@ impl Source for Ikiru {
                         name,
                         chapter_number: serde_json::from_value(c["chapterNumber"].clone())
                             .unwrap_or_default(),
+                        number: Some(number),
                         date_upload: c["publishedAt"]
                             .as_str()
                             .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
                             .map_or(0, |d| d.timestamp_millis()),
+                        stats: ChapterStats {
+                            views: c["viewsCount"].as_i64(),
+                            ..ChapterStats::default()
+                        },
                         ..SChapter::default()
                     }
                 })
@@ -545,6 +557,10 @@ impl Source for Ikiru {
 async fn genres_appear_on_reset() {
     let tape = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../record/ikiru/id/tape");
     let source = Ikiru::new("id", Net::Tape(tape), Arc::new(|| 0));
+    source
+        .set_preference(0, PrefValue::Text("https://v1.ikiru.wtf".into()))
+        .await
+        .unwrap();
     assert!(matches!(
         source.filters().await.unwrap().last(),
         Some(Filter::Header { .. })

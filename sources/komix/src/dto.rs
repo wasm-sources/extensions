@@ -1,6 +1,7 @@
 use std::fmt::Write as _;
 
 use ext_common::api::{SChapter, SManga, UpdateStrategy};
+use ext_common::metadata::comic_type_language;
 use serde::Deserialize;
 use serde_json::Map;
 
@@ -15,6 +16,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_DROPPED: i32 = 7;
 
 #[derive(Deserialize)]
 pub(crate) struct BrowseDto {
@@ -48,22 +50,6 @@ pub(crate) struct GenreDto {
 pub(crate) struct MangaPageDto {
     pub manga: MangaDto,
     pub chapters: Vec<ChapterDto>,
-    #[serde(default, rename = "jsonLd")]
-    pub json_ld: Option<String>,
-}
-
-#[derive(Deserialize)]
-pub(crate) struct LdJsonDto {
-    #[serde(rename = "@graph", default)]
-    pub graph: Option<Vec<LdNodeDto>>,
-}
-
-#[derive(Deserialize)]
-pub(crate) struct LdNodeDto {
-    #[serde(rename = "@type", default)]
-    pub kind: Option<String>,
-    #[serde(default)]
-    pub description: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -74,6 +60,8 @@ pub(crate) struct MangaDto {
     author: Option<String>,
     #[serde(default)]
     artist: Option<String>,
+    #[serde(default)]
+    description: Option<String>,
     #[serde(default)]
     status: Option<String>,
     #[serde(default, rename = "type")]
@@ -115,7 +103,7 @@ impl BrowseMangaDto {
 }
 
 impl MangaDto {
-    pub(crate) fn to_smanga(&self, base: &url::Url, synopsis: Option<&str>) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &url::Url) -> SManga {
         let mut genre: Vec<String> = Vec::new();
         if let Some(kind) = self.kind.as_deref() {
             genre.push(upper_first(kind));
@@ -133,7 +121,18 @@ impl MangaDto {
                 .as_ref()
                 .and_then(|cover| base.join(cover).ok())
                 .map(Into::into),
-            description: build_description(synopsis, self.alternative_titles.as_deref()),
+            alt_titles: self.alternative_titles.clone().unwrap_or_default(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|t| !t.is_empty())
+                .map(ext_common::markdown::escape_markdown),
             genre: (!genre.is_empty()).then(|| genre.join(", ")),
             author: self.author.clone(),
             artist: self.artist.clone(),
@@ -179,32 +178,13 @@ fn upper_first(value: &str) -> String {
     first.to_uppercase().collect::<String>() + characters.as_str()
 }
 
-fn build_description(synopsis: Option<&str>, alternative: Option<&[String]>) -> Option<String> {
-    let mut out = String::new();
-    if let Some(text) = synopsis {
-        out.push_str(text.trim());
-    }
-    if let Some(titles) = alternative.filter(|titles| !titles.is_empty()) {
-        if !out.is_empty() {
-            out.push_str("\n\n");
-        }
-        out.push_str("Alternative titles:\n");
-        for title in titles {
-            out.push_str("- ");
-            out.push_str(title.trim());
-            out.push('\n');
-        }
-    }
-    let trimmed = out.trim().to_owned();
-    (!trimmed.is_empty()).then_some(trimmed)
-}
-
 fn status_code(status: Option<&str>) -> i32 {
     match status {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
         Some("hiatus") => STATUS_ON_HIATUS,
-        Some("cancelled" | "dropped") => STATUS_CANCELLED,
+        Some("cancelled") => STATUS_CANCELLED,
+        Some("dropped") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     }
 }
@@ -254,18 +234,18 @@ mod tests {
     fn details_build_genres_and_descriptions() {
         let dto: MangaDto = serde_json::from_str(
             r#"{"title":"T","slug":"t","status":"dropped","type":"manhwa",
+                "description":"  A synopsis.  ",
                 "genres":[{"slug":"romance","name":"Romance"},{"slug":"romance","name":"Romance"},
                           {"slug":"mature","name":"Mature"}],
                 "alternative_titles":["Alt One","Alt Two"]}"#,
         )
         .unwrap();
-        let manga = dto.to_smanga(&base(), Some("  A synopsis.  "));
+        let manga = dto.to_smanga(&base());
         assert_eq!(manga.genre.as_deref(), Some("Manhwa, Romance, Mature"));
-        assert_eq!(manga.status, STATUS_CANCELLED);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("A synopsis.\n\nAlternative titles:\n- Alt One\n- Alt Two")
-        );
+        assert_eq!(manga.status, STATUS_DROPPED);
+        assert_eq!(manga.original_language.as_deref(), Some("ko"));
+        assert_eq!(manga.alt_titles, vec!["Alt One", "Alt Two"]);
+        assert_eq!(manga.description.as_deref(), Some("A synopsis."));
     }
 
     #[test]

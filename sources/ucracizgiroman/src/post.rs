@@ -4,7 +4,8 @@ use std::sync::LazyLock;
 use chrono::{NaiveDate, TimeZone};
 use chrono_tz::Europe::Istanbul;
 use ext_common::Response;
-use ext_common::api::{Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{ExtraInfo, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::chapter_number_string;
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::{Position, Url};
@@ -91,11 +92,36 @@ impl Post {
             resolve_attr(&self.base, cover, "src")
                 .map_or_else(String::new, |url| cover_url(url.as_str()))
         });
+        let alt_titles = fields
+            .get("ORİJİNAL İSİM")
+            .map(|value| value.trim())
+            .filter(|value| !value.is_empty())
+            .map_or_default(|value| vec![value.to_owned()]);
+        let extra_info = [
+            ("ANA SERİ", "Ana seri"),
+            ("YAYINEVİ", "Yayınevi"),
+            ("YAYIN YILI", "Yayın yılı"),
+            ("SERİ", "Seri"),
+        ]
+        .into_iter()
+        .filter_map(|(key, label)| {
+            fields
+                .get(key)
+                .map(|value| value.trim())
+                .filter(|value| !value.is_empty())
+                .map(|value| ExtraInfo {
+                    label: label.to_owned(),
+                    value: value.to_owned(),
+                })
+        })
+        .collect();
         Ok(SManga {
             url: url.to_owned(),
             title: Some(self.title()?),
+            alt_titles,
             thumbnail_url,
-            description: description(&summary, &fields),
+            description: summary_description(&summary),
+            extra_info,
             status,
             update_strategy,
             initialized: true,
@@ -250,33 +276,10 @@ fn turkish_lowercase(text: &str) -> String {
         .to_lowercase()
 }
 
-fn description(summary: &[String], fields: &HashMap<String, String>) -> Option<String> {
-    let labels = [
-        ("ANA SERİ", "Ana seri"),
-        ("ORİJİNAL İSİM", "Orijinal isim"),
-        ("YAYINEVİ", "Yayınevi"),
-        ("YAYIN YILI", "Yayın yılı"),
-        ("SERİ", "Seri"),
-    ];
-    let summary = summary.join("\n");
-    let facts = labels
-        .into_iter()
-        .filter_map(|(key, label)| {
-            fields
-                .get(key)
-                .map(|value| value.trim())
-                .filter(|value| !value.is_empty())
-                .map(|value| format!("**{label}:** {}", escape_markdown(value)))
-        })
-        .collect::<Vec<_>>()
-        .join(" · ");
-    let sections = [escape_markdown(summary.trim()), facts];
-    let output = sections
-        .into_iter()
-        .filter(|section| !section.is_empty())
-        .collect::<Vec<_>>()
-        .join("\n\n");
-    (!output.is_empty()).then_some(output)
+fn summary_description(summary: &[String]) -> Option<String> {
+    let text = summary.join("\n");
+    let escaped = escape_markdown(text.trim());
+    (!escaped.is_empty()).then_some(escaped)
 }
 
 #[expect(
@@ -289,11 +292,13 @@ fn issue_number(index: usize) -> f32 {
 }
 
 fn chapter(url: String, name: String, chapter_number: f32) -> SChapter {
+    let number = (chapter_number >= 0.0).then(|| chapter_number_string(f64::from(chapter_number)));
     SChapter {
         date_upload: post_date(&url),
         url,
         name,
         chapter_number,
+        number,
         ..SChapter::default()
     }
 }

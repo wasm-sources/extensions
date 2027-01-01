@@ -104,6 +104,7 @@ const SOURCE_IDS: &[(&str, i64)] = &[
     ("zh-Hans", 2_191_753_978_421_234_924),
     ("zh-Hant", 371_640_888_113_435_809),
     ("ja", 7_668_741_560_632_802_530),
+    ("ko", 1_505_271_077_777_572_704),
     ("th", 3_677_217_552_690_782_373),
 ];
 
@@ -140,6 +141,7 @@ impl ToomicsGlobal {
         match self.info.lang.as_str() {
             "zh-Hans" => "sc",
             "zh-Hant" => "tc",
+            "ko" => "kr",
             "es" | "es-419" => "esp",
             "pt-BR" => "por",
             other => other,
@@ -530,7 +532,7 @@ fn page_base(response: &Response) -> Result<Url, SourceError> {
 }
 
 fn parse_manga_list(doc: &Html, base: &Url, lang: &str) -> Result<Vec<SManga>, SourceError> {
-    let cards = selector("li > div.visual a[href]")?;
+    let cards = selector("li > div.visual a[href^=\"/\"]")?;
     let images = selector("img")?;
     let titles = selector("h4.title")?;
     let mut mangas = Vec::new();

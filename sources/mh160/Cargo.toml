@@ -10,7 +10,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 async-trait = "0.1.92"
 base64 = "0.22.1"
-ext-common = { path = "../ext-common" }
+ext-common = { path = "../ext-common", features = ["markdown"] }
 percent-encoding = "2.3.2"
 regex = "1.13.2"
 scraper = "0.29.0"

@@ -5,19 +5,22 @@ use std::fmt::Write as _;
 use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
+use ext_common::api::{ExtraInfo, ResolvedResource};
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, SortSelection, Source, SourceError, SourceInfo, TriState,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::rating_from_scale;
 use ext_common::{Net, Request};
 use regex::Regex;
-use scraper::{ElementRef, Html, Selector};
+use scraper::{Element, ElementRef, Html, Selector};
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const DEFAULT_BASE_URL: &str = "https://mangapoisk.me";
+const DEFAULT_BASE_URL: &str = "https://mangapoisk.dev";
 const SOURCE_ID: i64 = 4_092_015_241_327_675_443;
 const PREF_BASE_URL: &str = "overrideBaseUrl";
 const MISSING_INFO: &str = "Не получилось найти информацию о манге";
@@ -180,7 +183,7 @@ fn parse_date(value: &str, now: i64) -> i64 {
         if value.contains("час") {
             return now - amount * 3_600_000;
         }
-        if value.contains("дня") || value.contains("дней") {
+        if value.contains("день") || value.contains("дня") || value.contains("дней") {
             return now - amount * 86_400_000;
         }
     }
@@ -190,7 +193,7 @@ fn parse_date(value: &str, now: i64) -> i64 {
 fn parse_absolute_date(value: &str) -> Option<i64> {
     let mut parts = value.split_whitespace();
     let day_text = parts.next()?;
-    if day_text.len() != 2 {
+    if day_text.is_empty() || day_text.len() > 2 {
         return None;
     }
     let day = day_text.parse::<u32>().ok()?;
@@ -226,10 +229,10 @@ fn chapter_from_element(
         .select(&parse_selector("span.chapter-title")?)
         .next()
     else {
-        return Ok(None);
+        return Err(SourceError::NotFound);
     };
     let Some(url_element) = element.select(&parse_selector("a")?).next() else {
-        return Ok(None);
+        return Err(SourceError::NotFound);
     };
     let title = jsoup_text(title_element);
     let href = url_element.value().attr("href").unwrap_or_default();
@@ -264,7 +267,7 @@ fn manga_from_element(
 ) -> Result<Option<SManga>, SourceError> {
     let url_selector = if is_search { "a.card-about" } else { "a" };
     let Some(url_element) = element.select(&parse_selector(url_selector)?).next() else {
-        return Ok(None);
+        return Err(SourceError::NotFound);
     };
     let title = if is_search {
         let card_title = element
@@ -279,7 +282,7 @@ fn manga_from_element(
             .filter(|text| !text.trim().is_empty());
         match card_title.or(entry_title) {
             Some(title) => title,
-            None => return Ok(None),
+            None => return Err(SourceError::NotFound),
         }
     } else {
         match url_element
@@ -289,7 +292,7 @@ fn manga_from_element(
             .filter(|title| !title.is_empty())
         {
             Some(title) => title.to_owned(),
-            None => return Ok(None),
+            None => return Err(SourceError::NotFound),
         }
     };
     let title = title.split('/').next().unwrap_or_default().to_owned();
@@ -347,6 +350,28 @@ fn parse_manga_list(
     })
 }
 
+fn parse_rating(info: ElementRef<'_>) -> Result<Option<ext_common::api::MangaRating>, SourceError> {
+    let votes = info
+        .select(&parse_selector("small")?)
+        .find(|small| jsoup_text(*small).contains("голосов"))
+        .and_then(|small| {
+            let span_sel = parse_selector("span").ok()?;
+            let text = small.select(&span_sel).next().map(jsoup_text)?;
+            let digits: String = text.chars().filter(char::is_ascii_digit).collect();
+            digits.parse::<i32>().ok()
+        });
+    let score = info
+        .select(&parse_selector("b")?)
+        .find(|b| {
+            b.next_sibling_element().is_some_and(|sib| {
+                sib.value().name() == "small" && jsoup_text(sib).contains("голосов")
+            })
+        })
+        .and_then(|b| jsoup_text(b).replace(',', ".").parse::<f64>().ok())
+        .filter(|v| *v > 0.0);
+    Ok(score.and_then(|v| rating_from_scale(v, 5.0, votes)))
+}
+
 fn parse_details(document: &Html, base: &Url, manga_url: &str) -> Result<SManga, SourceError> {
     let card_selector = parse_selector("div.card")?;
     let header_selector = parse_selector("header")?;
@@ -367,11 +392,47 @@ fn parse_details(document: &Html, base: &Url, manga_url: &str) -> Result<SManga,
             );
         }
     }
-    let description = info
-        .select(&parse_selector(".manga-description")?)
+    let mut md = MarkdownDescription::default();
+    if let Some(desc_el) = info.select(&parse_selector(".manga-description")?).next() {
+        md.description_html(&desc_el.inner_html(), base.as_str(), false);
+    }
+    let description = md.build();
+    let title_trimmed = title.trim();
+    let mut alt_titles = Vec::new();
+    for raw_alt in [
+        info.select(&parse_selector(".text-base span + span")?)
+            .next()
+            .map(jsoup_text),
+        info.select(&parse_selector("h2")?).next().map(jsoup_text),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        for part in raw_alt.split('/') {
+            let trimmed = part.trim();
+            if !trimmed.is_empty()
+                && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                && !alt_titles
+                    .iter()
+                    .any(|existing: &String| existing == trimmed)
+            {
+                alt_titles.push(trimmed.to_owned());
+            }
+        }
+    }
+    let rating = parse_rating(info)?;
+    let mut extra_info = Vec::new();
+    if let Some(year) = info
+        .select(&parse_selector("a[href^=\"/year/\"]")?)
+        .next()
         .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(" ");
+        .filter(|y| !y.is_empty())
+    {
+        extra_info.push(ExtraInfo {
+            label: "Год".to_owned(),
+            value: year,
+        });
+    }
     let status = info
         .select(&parse_selector("span")?)
         .find(|span| jsoup_text(*span).contains("Статус:"))
@@ -381,11 +442,16 @@ fn parse_details(document: &Html, base: &Url, manga_url: &str) -> Result<SManga,
         .next()
         .map(|image| abs_url(base, image, "src"))
         .filter(|url| !url.is_empty());
+    let genre_joined = genre.join(", ");
     Ok(SManga {
         url: manga_url.to_owned(),
         title: Some(title),
-        genre: Some(genre.join(", ")),
-        description: Some(description),
+        alt_titles,
+        genre: Some(genre_joined),
+        genres: genre,
+        description,
+        rating,
+        extra_info,
         status,
         thumbnail_url: thumbnail,
         ..SManga::default()
@@ -560,10 +626,10 @@ impl MangaPoisk {
             .ok()
             .and_then(|base| base.host_str().map(str::to_owned));
         if host.as_deref() != url.host_str() {
-            return Ok(None);
+            return Err(SourceError::NotFound);
         }
         if url.path_segments().and_then(|mut segments| segments.next()) != Some("manga") {
-            return Ok(None);
+            return Err(SourceError::NotFound);
         }
         let update = self
             .manga_update_inner(
@@ -839,6 +905,53 @@ impl Source for MangaPoisk {
         Ok(fetched)
     }
 
+    async fn is_resolvable(&self, url: &str) -> Result<bool, SourceError> {
+        let Ok(parsed) = Url::parse(url) else {
+            return Ok(false);
+        };
+        let base_host = Url::parse(&self.base_url())
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_owned));
+        if parsed.host_str() != base_host.as_deref() {
+            return Ok(false);
+        }
+        let Some(mut segs) = parsed.path_segments() else {
+            return Ok(false);
+        };
+        Ok(segs.next() == Some("manga") && segs.next().is_some_and(|slug| !slug.is_empty()))
+    }
+
+    async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
+        let Ok(parsed) = Url::parse(url) else {
+            return Err(SourceError::NotFound);
+        };
+        let base_host = Url::parse(&self.base_url())
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_owned));
+        if parsed.host_str() != base_host.as_deref() {
+            return Err(SourceError::NotFound);
+        }
+        let Some(mut segs) = parsed.path_segments() else {
+            return Err(SourceError::NotFound);
+        };
+        if segs.next() != Some("manga") {
+            return Err(SourceError::NotFound);
+        }
+        let Some(slug) = segs.next().filter(|s| !s.is_empty()) else {
+            return Err(SourceError::NotFound);
+        };
+        let stub = SManga {
+            url: format!("/manga/{slug}"),
+            title: Some(String::new()),
+            ..SManga::default()
+        };
+        let update = self.manga_update(stub, Vec::new(), true, false).await?;
+        Ok(ResolvedResource::Manga {
+            manga: update.manga,
+            chapter: None,
+        })
+    }
+
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
     }
@@ -873,7 +986,10 @@ mod tests {
             parse_absolute_date("01 ноября 2026"),
             Some(1_793_491_200_000)
         );
-        assert_eq!(parse_absolute_date("1 ноября 2026"), None);
+        assert_eq!(
+            parse_absolute_date("1 ноября 2026"),
+            Some(1_793_491_200_000)
+        );
         assert_eq!(parse_absolute_date("31 февраля 2026"), None);
         assert_eq!(parse_date("2 дня назад", 1_000_000_000), 827_200_000);
         assert_eq!(parse_date("5 часов назад", 1_000_000_000), 982_000_000);

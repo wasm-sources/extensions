@@ -1,6 +1,8 @@
 use std::fmt::Write as _;
 
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{
+    ChapterThumbnail, ContentAccess, ContentRating, ExtraInfo, MangaStats, SChapter, SManga,
+};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
@@ -102,11 +104,17 @@ pub(crate) struct ComicVolumes {
 pub(crate) struct ComicDetails {
     pub slug: String,
     title: String,
+    #[serde(rename = "titleJa", default)]
+    title_ja: Option<String>,
+    #[serde(rename = "titleSearchLatin", default)]
+    title_search_latin: Option<String>,
     synopsis: Option<String>,
     rating: Option<i32>,
     creators: Option<Vec<String>>,
     publisher: Option<String>,
     completed: Option<bool>,
+    #[serde(rename = "totalLikes", default)]
+    total_likes: Option<i64>,
     cover: Option<Cover>,
     genres: Option<Vec<Genre>>,
 }
@@ -121,20 +129,54 @@ impl ComicDetails {
         if let Some(rating) = self.rating {
             let _formatted = write!(description, "\n\nAge limit: {rating}+");
         }
+        let alt_titles: Vec<String> =
+            [self.title_ja.as_deref(), self.title_search_latin.as_deref()]
+                .into_iter()
+                .flatten()
+                .filter(|title| !title.trim().is_empty())
+                .map(str::to_owned)
+                .collect();
+        let genres: Vec<String> = self
+            .genres
+            .as_ref()
+            .map_or_default(|items| items.iter().map(|genre| genre.name.clone()).collect());
+        let mut extra_info = Vec::new();
+        if let Some(publisher) = self.publisher.as_ref().filter(|value| !value.is_empty()) {
+            extra_info.push(ExtraInfo {
+                label: "Publisher".to_owned(),
+                value: publisher.clone(),
+            });
+        }
+        if let Some(rating) = self.rating.filter(|value| *value > 0) {
+            extra_info.push(ExtraInfo {
+                label: "Age limit".to_owned(),
+                value: format!("{rating}+"),
+            });
+        }
         SManga {
             url: String::new(),
             title: Some(self.title.clone()),
+            alt_titles,
             thumbnail_url: self.cover.as_ref().and_then(|cover| cover.url.clone()),
             artist: None,
             author: self.creators.as_ref().map(|creators| creators.join(", ")),
             description: Some(description),
-            genre: self.genres.as_ref().map(|genres| {
-                genres
-                    .iter()
-                    .map(|genre| genre.name.clone())
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            }),
+            genre: self.genres.as_ref().map(|_| genres.join(", ")),
+            genres,
+            original_language: Some("ja".to_owned()),
+            content_rating: match self.rating {
+                Some(0) => Some(ContentRating::Everyone),
+                Some(13) => Some(ContentRating::Teen),
+                Some(16) => Some(ContentRating::Mature),
+                Some(18) => Some(ContentRating::Adults),
+                _ => None,
+            },
+            extra_info,
+            stats: MangaStats {
+                views: None,
+                likes: self.total_likes,
+                followers: None,
+            },
             status: if self.completed == Some(true) { 2 } else { 1 },
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -160,6 +202,8 @@ pub(crate) struct Chapter {
     free: Option<bool>,
     #[serde(rename = "releasesAt")]
     releases_at: Option<String>,
+    #[serde(default)]
+    cover: Option<Cover>,
 }
 
 impl Chapter {
@@ -175,6 +219,17 @@ impl Chapter {
             url: self.number.to_string(),
             name: format!("{lock}{}", self.name),
             chapter_number: chapter_number(self.number),
+            number: Some(self.number.to_string()),
+            content_access: if self.is_locked() {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
+            thumbnail: self
+                .cover
+                .as_ref()
+                .and_then(|cover| cover.url.as_deref())
+                .and_then(|url| ChapterThumbnail::clamped(url, 2.0 / 3.0)),
             scanlator: None,
             date_upload: parse_instant(self.releases_at.as_deref()),
             memo: memo([
@@ -202,6 +257,8 @@ pub(crate) struct Volume {
     free: Option<bool>,
     #[serde(rename = "releasesAt")]
     releases_at: Option<String>,
+    #[serde(default)]
+    cover: Option<Cover>,
 }
 
 impl Volume {
@@ -235,6 +292,17 @@ impl Volume {
                 .unwrap_or_else(|| self.number.to_string()),
             name: format!("{lock}{preview}{name}"),
             chapter_number: chapter_number(self.number),
+            volume: Some(self.number.to_string()),
+            content_access: if self.is_locked() {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
+            thumbnail: self
+                .cover
+                .as_ref()
+                .and_then(|cover| cover.url.as_deref())
+                .and_then(|url| ChapterThumbnail::clamped(url, 2.0 / 3.0)),
             scanlator: None,
             date_upload: parse_instant(self.releases_at.as_deref()),
             memo: memo([

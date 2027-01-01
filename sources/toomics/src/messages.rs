@@ -36,6 +36,12 @@ pub(crate) fn localized(lang: &str) -> Messages {
             locked: "ロックされています。WebViewでログインまたは解除してから、話の一覧を更新してください",
             age: "WebViewで年齢を確認してください",
         },
+        "ko" => Messages {
+            title: "잠긴 회차 표시",
+            summary: "WebView에서 잠금을 해제한 뒤 회차 목록을 새로고침하세요",
+            locked: "잠긴 회차입니다. WebView에서 로그인하거나 잠금을 해제한 뒤 회차 목록을 새로고침하세요",
+            age: "WebView에서 연령을 확인하세요",
+        },
         "pt-BR" => Messages {
             title: "Mostrar capítulos bloqueados",
             summary: "Desbloqueie na WebView e atualize a lista de capítulos",

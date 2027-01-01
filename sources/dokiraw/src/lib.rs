@@ -1,38 +1,25 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::fmt::Write as _;
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::Arc;
 
 use async_trait::async_trait;
-use chrono::{Days, Duration, Local, Months, TimeZone};
+use chrono::{DateTime, Months, Utc};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    ResolvedResource, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::markdown::MarkdownDescription;
 use ext_common::{Net, Request};
-use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
-use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
-use url::{Position, Url};
+use url::Url;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const DEFAULT_BASE_URL: &str = "https://dokiraw.quest";
+const BASE_URL: &str = "https://dokiraw.site";
 const SOURCE_ID: i64 = 3_967_449_247_820_755_680;
-
-const POPULAR_MANGA_SELECTOR: &str = "div[class*='manga-item_item']";
-const CHAPTER_BOX_SELECTOR: &str = "div[class*='manga-detail_chapter']";
-const GENRE_LINK_SELECTOR: &str = "a[href*='genre']";
-const TITLE_SELECTOR: &str = "div[class*='manga-detail_boxInfo'] h1";
-const RESULTS_PER_PAGE: usize = 20;
-const POPULAR_PER_PAGE: usize = 36;
-
-const STATUS_UNKNOWN: i32 = 0;
-const STATUS_ONGOING: i32 = 1;
-const STATUS_COMPLETED: i32 = 2;
 
 const GENRES: &[&str] = &[
     "All",
@@ -50,21 +37,166 @@ const GENRES: &[&str] = &[
     "青年",
 ];
 
-const OKHTTP_QUERY_SET: &AsciiSet = &NON_ALPHANUMERIC
-    .remove(b'-')
-    .remove(b'.')
-    .remove(b'_')
-    .remove(b'~')
-    .remove(b'*');
+fn sel(css: &str) -> Result<Selector, SourceError> {
+    Selector::parse(css)
+        .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
+}
 
-static DATE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(\d+)").ok());
-static CHAPTER_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(\d+(?:\.\d+)?)").ok());
+fn jsoup_text(el: ElementRef<'_>) -> String {
+    let raw: String = el.text().collect();
+    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+    el.attr(attr)
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .and_then(|v| base.join(v).ok())
+        .map_or_default(String::from)
+}
+
+fn encoded_path(raw: &str) -> String {
+    Url::parse(raw).map_or_else(|_| raw.to_owned(), |u| u.path().to_owned())
+}
+
+fn parse_relative_date(date: &str, now_ms: i64) -> i64 {
+    let Some(amount) = date
+        .split(' ')
+        .next()
+        .and_then(|head| head.trim().parse::<i64>().ok())
+    else {
+        return 0;
+    };
+    let Some(now) = DateTime::<Utc>::from_timestamp_millis(now_ms) else {
+        return 0;
+    };
+    let uploaded = if date.contains('秒') {
+        Some(now - chrono::Duration::seconds(amount))
+    } else if date.contains('分') {
+        Some(now - chrono::Duration::minutes(amount))
+    } else if date.contains("時間") {
+        Some(now - chrono::Duration::hours(amount))
+    } else if date.contains('日') {
+        Some(now - chrono::Duration::days(amount))
+    } else if date.contains("週間") {
+        Some(now - chrono::Duration::weeks(amount))
+    } else if date.contains('月') {
+        u32::try_from(amount)
+            .ok()
+            .and_then(|m| now.checked_sub_months(Months::new(m)))
+    } else if date.contains('年') {
+        u32::try_from(amount.saturating_mul(12))
+            .ok()
+            .and_then(|m| now.checked_sub_months(Months::new(m)))
+    } else {
+        None
+    };
+    uploaded.map_or(0, |dt| dt.timestamp_millis())
+}
+
+fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+    let title_sel = sel("div[class*=manga-detail_boxInfo] h1")?;
+    let title = doc
+        .select(&title_sel)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
+    let row_sel = sel("tr")?;
+    let cell_sel = sel("td")?;
+    let title_trimmed = title.trim();
+    let alt_titles = doc
+        .select(&row_sel)
+        .find(|tr| jsoup_text(*tr).contains("代替名"))
+        .and_then(|tr| tr.select(&cell_sel).last())
+        .map(jsoup_text)
+        .map_or_default(|raw| {
+            let mut out = Vec::new();
+            for part in raw.split(',') {
+                let trimmed = part.trim();
+                if !trimmed.is_empty()
+                    && !trimmed.eq_ignore_ascii_case(title_trimmed)
+                    && !out.iter().any(|existing: &String| existing == trimmed)
+                {
+                    out.push(trimmed.to_owned());
+                }
+            }
+            out
+        });
+    let cover_sel = sel("img[src*=cover]")?;
+    let thumbnail_url = doc
+        .select(&cover_sel)
+        .next()
+        .map(|img| abs_url(base, img, "src"))
+        .filter(|u| !u.is_empty());
+    let status_sel = sel("div[class*=manga-detail_boxInfo] > div")?;
+    let status_text = doc.select(&status_sel).next().map_or_default(jsoup_text);
+    let status = match status_text.as_str() {
+        "連載中" => 1,
+        "完結" => 2,
+        _ => 0,
+    };
+    let desc_sel = sel("div.work-break p")?;
+    let mut md = MarkdownDescription::default();
+    if let Some(p) = doc.select(&desc_sel).next_back() {
+        md.description_html(&p.inner_html(), base.as_str(), false);
+    }
+    let genre_link_sel = sel("a[href*=genre]")?;
+    let genres: Vec<String> = doc
+        .select(&row_sel)
+        .filter(|tr| jsoup_text(*tr).contains("ジャンル"))
+        .flat_map(|tr| tr.select(&genre_link_sel).map(jsoup_text))
+        .filter(|g| !g.is_empty())
+        .collect();
+    let genre_joined = genres.join(", ");
+    Ok(SManga {
+        url: url.to_owned(),
+        title: Some(title),
+        alt_titles,
+        thumbnail_url,
+        status,
+        description: md.build(),
+        genre: (!genre_joined.is_empty()).then_some(genre_joined),
+        genres,
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        initialized: true,
+        memo: Map::new(),
+        ..Default::default()
+    })
+}
+
+fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+    let a_sel = sel("a")?;
+    let chap_div_sel = sel("div[class*=manga-detail_chapter]")?;
+    let span_sel = sel("span")?;
+    let mut chapters = Vec::new();
+    for link in doc.select(&a_sel) {
+        if link.select(&chap_div_sel).next().is_none() {
+            continue;
+        }
+        let mut spans = link.select(&span_sel);
+        let Some(name_el) = spans.next() else {
+            continue;
+        };
+        let Some(date_el) = spans.next() else {
+            continue;
+        };
+        chapters.push(SChapter {
+            url: encoded_path(&abs_url(base, link, "href")),
+            name: jsoup_text(name_el),
+            chapter_number: -1.0,
+            scanlator: None,
+            date_upload: parse_relative_date(&jsoup_text(date_el), now_ms),
+            memo: Map::new(),
+            ..Default::default()
+        });
+    }
+    Ok(chapters)
+}
 
 pub struct Dokiraw {
     info: SourceInfo,
     net: Net,
     now: Clock,
-    base_url: Mutex<String>,
 }
 
 impl Dokiraw {
@@ -76,282 +208,70 @@ impl Dokiraw {
                 name: "Dokiraw".to_owned(),
                 lang: lang.to_owned(),
                 supports_latest: true,
-                is_configurable: true,
+                is_configurable: false,
                 display_name: format!("Dokiraw ({})", lang.to_uppercase()),
-                base_url: Some(DEFAULT_BASE_URL.to_owned()),
-                home_url: Some(DEFAULT_BASE_URL.to_owned()),
+                base_url: Some(BASE_URL.to_owned()),
+                home_url: Some(BASE_URL.to_owned()),
             },
             net,
             now,
-            base_url: Mutex::new(DEFAULT_BASE_URL.to_owned()),
         }
     }
 
-    fn base_url(&self) -> String {
-        self.base_url
-            .lock()
-            .map_or_else(|_| DEFAULT_BASE_URL.to_owned(), |url| url.clone())
-    }
-
-    async fn get_document(&self, url: String) -> Result<(Url, Html), SourceError> {
+    async fn fetch_document(&self, url: &str) -> Result<(Html, Url), SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
-        let base =
-            Url::parse(&response.url).map_err(|error| SourceError::Other(error.to_string()))?;
-        Ok((base, Html::parse_document(&response.text())))
+        let base = Url::parse(&response.url)
+            .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
+        Ok((Html::parse_document(&response.text()), base))
     }
 
-    async fn listing(&self, url: String, per_page: usize) -> Result<MangasPage, SourceError> {
-        let (base, doc) = self.get_document(url).await?;
-        let mangas = select(&doc, POPULAR_MANGA_SELECTOR)?
-            .into_iter()
-            .map(|element| manga_from_element(element, &base))
-            .collect::<Result<Vec<_>, _>>()?;
+    async fn get_manga_list(
+        &self,
+        path: &str,
+        page: i32,
+        per_page: usize,
+        params: &[(&str, &str)],
+    ) -> Result<MangasPage, SourceError> {
+        let mut url = Url::parse(&format!("{BASE_URL}/{path}"))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        {
+            let mut pairs = url.query_pairs_mut();
+            for (k, v) in params {
+                pairs.append_pair(k, v);
+            }
+            pairs.append_pair("page", &page.to_string());
+        }
+        let (doc, base) = self.fetch_document(url.as_str()).await?;
+        let card_sel = sel("div[class*=manga-item_item]")?;
+        let a_sel = sel("a")?;
+        let h3_sel = sel("h3")?;
+        let img_sel = sel("img")?;
+        let mut mangas = Vec::new();
+        for card in doc.select(&card_sel) {
+            let Some(link) = card.select(&a_sel).next() else {
+                continue;
+            };
+            let Some(heading) = card.select(&h3_sel).next() else {
+                continue;
+            };
+            let thumb = card
+                .select(&img_sel)
+                .next()
+                .map(|img| abs_url(&base, img, "data-original"))
+                .filter(|u| !u.is_empty());
+            mangas.push(SManga {
+                url: encoded_path(&abs_url(&base, link, "href")),
+                title: Some(jsoup_text(heading)),
+                thumbnail_url: thumb,
+                ..SManga::default()
+            });
+        }
+        let has_next_page = mangas.len() == per_page;
         Ok(MangasPage {
-            has_next_page: mangas.len() == per_page,
             mangas,
+            has_next_page,
         })
     }
-
-    async fn get_manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
-        let base_url = self.base_url();
-        let base = Url::parse(&base_url).map_err(|error| SourceError::Other(error.to_string()))?;
-        let base_host = base.host_str().unwrap_or_default();
-        let host = url.host_str().unwrap_or_default();
-        if host != base_host && !host.ends_with(&format!(".{base_host}")) {
-            return Ok(None);
-        }
-        let segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
-        if segments.first() != Some(&"manga") {
-            return Ok(None);
-        }
-        let Some(slug) = segments.get(1).filter(|slug| !slug.trim().is_empty()) else {
-            return Ok(None);
-        };
-        let manga = SManga {
-            url: format!("/manga/{slug}"),
-            ..SManga::default()
-        };
-        let (base, doc) = self
-            .get_document(format!("{base_url}{}", manga.url))
-            .await?;
-        Ok(Some(manga_details(&doc, &base, &manga)?))
-    }
-}
-
-fn parse_selector(css: &str) -> Result<Selector, SourceError> {
-    Selector::parse(css)
-        .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
-}
-
-fn select<'a>(doc: &'a Html, css: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
-    Ok(doc.select(&parse_selector(css)?).collect())
-}
-
-fn first<'a>(doc: &'a Html, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
-    Ok(doc.select(&parse_selector(css)?).next())
-}
-
-fn normalize(text: &str) -> String {
-    text.split(|character: char| character.is_ascii_whitespace())
-        .filter(|part| !part.is_empty())
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-fn jsoup_text(el: ElementRef<'_>) -> String {
-    normalize(&el.text().collect::<String>())
-}
-
-fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
-    match el.attr(attr).map(str::trim) {
-        Some(value) if !value.is_empty() => base
-            .join(value)
-            .map_or_else(|_| String::new(), String::from),
-        _ => String::new(),
-    }
-}
-
-fn without_domain(url: &str) -> String {
-    Url::parse(url).map_or_else(
-        |_| url.to_owned(),
-        |url| url[Position::BeforePath..].to_owned(),
-    )
-}
-
-fn encode_query(value: &str) -> String {
-    utf8_percent_encode(value, OKHTTP_QUERY_SET).to_string()
-}
-
-fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
-    let anchor = element
-        .select(&parse_selector("a[href*='/manga/']")?)
-        .next()
-        .ok_or_else(|| SourceError::Other("missing manga link".to_owned()))?;
-    let title = element
-        .select(&parse_selector("h3")?)
-        .next()
-        .map_or_else(String::new, jsoup_text);
-    let thumbnail_url = element.select(&parse_selector("img")?).next().map(|img| {
-        let data_original = abs_url(base, img, "data-original");
-        if data_original.is_empty() {
-            abs_url(base, img, "src")
-        } else {
-            data_original
-        }
-    });
-    Ok(SManga {
-        url: without_domain(&abs_url(base, anchor, "href")),
-        title: Some(title),
-        thumbnail_url,
-        status: 0,
-        update_strategy: UpdateStrategy::AlwaysUpdate,
-        initialized: false,
-        memo: Map::new(),
-        ..SManga::default()
-    })
-}
-
-fn genre(doc: &Html) -> Result<Option<String>, SourceError> {
-    let link_selector = parse_selector(GENRE_LINK_SELECTOR)?;
-    let mut values: Vec<String> = Vec::new();
-    for row in select(doc, "tr")? {
-        if !jsoup_text(row).contains("ジャンル") {
-            continue;
-        }
-        values.extend(row.select(&link_selector).map(jsoup_text));
-    }
-    Ok((!values.is_empty()).then(|| values.join(", ")))
-}
-
-fn status(doc: &Html) -> Result<i32, SourceError> {
-    let divs = select(doc, "div")?;
-    if divs.iter().any(|div| jsoup_text(*div).contains("連載中")) {
-        Ok(STATUS_ONGOING)
-    } else if divs.iter().any(|div| jsoup_text(*div).contains("完結")) {
-        Ok(STATUS_COMPLETED)
-    } else {
-        Ok(STATUS_UNKNOWN)
-    }
-}
-
-fn manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
-    let title = match first(doc, TITLE_SELECTOR)? {
-        Some(heading) => Some(jsoup_text(heading)),
-        None => manga.title.clone(),
-    };
-    let description = select(doc, "div.work-break p")?
-        .last()
-        .map(|paragraph| jsoup_text(*paragraph));
-    let thumbnail_url = match first(doc, "img[src*='cover']")? {
-        Some(img) => Some(abs_url(base, img, "src")),
-        None => manga.thumbnail_url.clone(),
-    };
-    Ok(SManga {
-        url: manga.url.clone(),
-        title,
-        thumbnail_url,
-        description,
-        genre: genre(doc)?,
-        status: status(doc)?,
-        update_strategy: UpdateStrategy::AlwaysUpdate,
-        initialized: true,
-        memo: Map::new(),
-        ..SManga::default()
-    })
-}
-
-fn parse_date(date: Option<&str>, now_ms: i64) -> i64 {
-    let Some(date) = date else {
-        return 0;
-    };
-    let Some(current) = Local.timestamp_millis_opt(now_ms).single() else {
-        return 0;
-    };
-    if date.contains("昨日") {
-        return current
-            .checked_sub_days(Days::new(1))
-            .map_or(0, |date| date.timestamp_millis());
-    }
-    let Some(amount) = DATE_RE
-        .as_ref()
-        .and_then(|re| re.captures(date))
-        .and_then(|captures| captures.get(1))
-        .and_then(|matched| matched.as_str().parse::<u32>().ok())
-    else {
-        return 0;
-    };
-    let shifted = if date.contains('秒') {
-        current.checked_sub_signed(Duration::seconds(i64::from(amount)))
-    } else if date.contains('分') {
-        current.checked_sub_signed(Duration::minutes(i64::from(amount)))
-    } else if date.contains('時') {
-        current.checked_sub_signed(Duration::hours(i64::from(amount)))
-    } else if date.contains('日') {
-        current.checked_sub_signed(Duration::days(i64::from(amount)))
-    } else if date.contains('週') {
-        current.checked_sub_signed(Duration::weeks(i64::from(amount)))
-    } else if date.contains('月') {
-        current.checked_sub_months(Months::new(amount))
-    } else if date.contains('年') {
-        current.checked_sub_months(Months::new(amount.saturating_mul(12)))
-    } else {
-        return 0;
-    };
-    shifted.map_or(0, |date| date.timestamp_millis())
-}
-
-fn web_url(query: &str) -> Option<Url> {
-    Url::parse(query)
-        .ok()
-        .filter(|url| matches!(url.scheme(), "http" | "https"))
-}
-
-fn chapter_from_element(
-    element: ElementRef<'_>,
-    base: &Url,
-    now_ms: i64,
-) -> Result<SChapter, SourceError> {
-    let container = element
-        .select(&parse_selector(CHAPTER_BOX_SELECTOR)?)
-        .next()
-        .ok_or_else(|| SourceError::Other("missing chapter box".to_owned()))?;
-    let spans: Vec<String> = container
-        .select(&parse_selector("span")?)
-        .map(jsoup_text)
-        .collect();
-    let name = spans
-        .first()
-        .cloned()
-        .ok_or_else(|| SourceError::Other("missing chapter name".to_owned()))?;
-    let chapter_number = CHAPTER_RE
-        .as_ref()
-        .and_then(|re| re.captures(&name))
-        .and_then(|captures| captures.get(1))
-        .and_then(|matched| matched.as_str().parse::<f32>().ok())
-        .unwrap_or(-1.0);
-    Ok(SChapter {
-        url: without_domain(&abs_url(base, element, "href")),
-        name,
-        chapter_number,
-        scanlator: None,
-        date_upload: parse_date(spans.get(1).map(String::as_str), now_ms),
-        memo: Map::new(),
-        ..Default::default()
-    })
-}
-
-fn chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
-    let box_selector = parse_selector(CHAPTER_BOX_SELECTOR)?;
-    select(doc, "a")?
-        .into_iter()
-        .filter(|anchor| anchor.select(&box_selector).next().is_some())
-        .map(|anchor| chapter_from_element(anchor, base, now_ms))
-        .collect()
-}
-
-fn site_url(value: &str) -> Option<String> {
-    let url = Url::parse(value.trim()).ok()?;
-    matches!(url.scheme(), "http" | "https").then(|| url.origin().ascii_serialization())
 }
 
 #[async_trait]
@@ -367,65 +287,34 @@ impl Source for Dokiraw {
             },
             Filter::Select {
                 name: "Genre".to_owned(),
-                values: GENRES.iter().map(|genre| (*genre).to_owned()).collect(),
+                values: GENRES.iter().map(|s| (*s).to_owned()).collect(),
                 default: 0,
             },
         ])
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
-        let base = self.base_url();
-        Ok(vec![Preference::EditTextPreference {
-            key: Some("overrideBaseUrl".to_owned()),
-            title: Some("Custom Base URL".to_owned()),
-            summary: Some(base.clone()),
-            visible: true,
-            enabled: true,
-            current_value: Some(base),
-            default: Some(DEFAULT_BASE_URL.to_owned()),
-            dialog_title: Some("Custom Base URL".to_owned()),
-            dialog_message: Some("Leave blank to use the default URL.".to_owned()),
-            text: None,
-        }])
+        Ok(Vec::new())
     }
 
     async fn set_preference(
         &self,
-        position: usize,
-        value: PrefValue,
+        _position: usize,
+        _value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
-        if position == 0
-            && let PrefValue::Text(text) = value
-        {
-            let sanitized = if text.trim().is_empty() {
-                Some(DEFAULT_BASE_URL.to_owned())
-            } else {
-                site_url(&text)
-            };
-            if let Some(sanitized) = sanitized
-                && let Ok(mut base) = self.base_url.lock()
-            {
-                *base = sanitized;
-            }
-        }
-        self.preferences().await
+        Err(SourceError::Unsupported)
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.listing(
-            format!("{}/hot?page={page}", self.base_url()),
-            POPULAR_PER_PAGE,
-        )
-        .await
+        self.get_manga_list("hot", page, 36, &[]).await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.listing(
-            format!(
-                "{}/search/manga?status=-1&sort=15&page={page}",
-                self.base_url()
-            ),
-            RESULTS_PER_PAGE,
+        self.get_manga_list(
+            "search/manga",
+            page,
+            20,
+            &[("status", "-1"), ("sort", "15")],
         )
         .await
     }
@@ -436,33 +325,21 @@ impl Source for Dokiraw {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if let Some(url) = web_url(query) {
-            let mangas = self.get_manga_by_url(&url).await?.into_iter().collect();
-            return Ok(MangasPage {
-                mangas,
-                has_next_page: false,
-            });
-        }
-        let mut url = format!("{}/search/manga?", self.base_url());
+        let mut params: Vec<(&str, &str)> = Vec::new();
         if !query.trim().is_empty() {
-            url.push_str("keyword=");
-            url.push_str(&encode_query(query));
-            url.push('&');
+            params.push(("keyword", query));
         }
-        if let Some(genre) = filters
+        if let Some(idx) = filters
             .iter()
-            .find(|change| change.position == 1)
-            .and_then(|change| change.select_state)
-            .and_then(|state| usize::try_from(state).ok())
-            .and_then(|state| GENRES.get(state))
-            .filter(|genre| **genre != "All")
+            .find(|c| c.position == 1)
+            .and_then(|c| c.select_state)
+            .and_then(|i| usize::try_from(i).ok())
+            && idx != 0
+            && let Some(&genre) = GENRES.get(idx)
         {
-            url.push_str("genre=");
-            url.push_str(&encode_query(genre));
-            url.push('&');
+            params.push(("genre", genre));
         }
-        let _formatted = write!(url, "page={page}");
-        self.listing(url, RESULTS_PER_PAGE).await
+        self.get_manga_list("search/manga", page, 20, &params).await
     }
 
     async fn manga_update(
@@ -472,13 +349,49 @@ impl Source for Dokiraw {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let (base, doc) = self
-            .get_document(format!("{}{}", self.base_url(), manga.url))
+        let (doc, base) = self
+            .fetch_document(&format!("{BASE_URL}{}", manga.url))
             .await?;
         Ok(MangaUpdate {
-            manga: manga_details(&doc, &base, &manga)?,
-            chapters: chapters(&doc, &base, (self.now)())?,
+            manga: parse_details(&doc, &base, &manga.url)?,
+            chapters: parse_chapters(&doc, &base, (self.now)())?,
             related: None,
+        })
+    }
+
+    async fn is_resolvable(&self, url: &str) -> Result<bool, SourceError> {
+        let Ok(parsed) = Url::parse(url) else {
+            return Ok(false);
+        };
+        if parsed.host_str() != Some("dokiraw.site") {
+            return Ok(false);
+        }
+        let Some(mut segs) = parsed.path_segments() else {
+            return Ok(false);
+        };
+        Ok(segs.next() == Some("manga") && segs.next().is_some_and(|s| !s.is_empty()))
+    }
+
+    async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
+        let parsed = Url::parse(url).map_err(|error| SourceError::Other(error.to_string()))?;
+        if parsed.host_str() != Some("dokiraw.site") {
+            return Err(SourceError::NotFound);
+        }
+        let Some(mut segs) = parsed.path_segments() else {
+            return Err(SourceError::NotFound);
+        };
+        if segs.next() != Some("manga") {
+            return Err(SourceError::NotFound);
+        }
+        let Some(slug) = segs.next().filter(|s| !s.is_empty()) else {
+            return Err(SourceError::NotFound);
+        };
+        let path = format!("/manga/{slug}");
+        let (doc, base) = self.fetch_document(&format!("{BASE_URL}{path}")).await?;
+        let manga = parse_details(&doc, &base, &path)?;
+        Ok(ResolvedResource::Manga {
+            manga,
+            chapter: None,
         })
     }
 
@@ -487,36 +400,27 @@ impl Source for Dokiraw {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        let base = self.base_url();
-        let manga_url = manga.map(|manga| format!("{base}{}", manga.url));
+        let manga_url = manga.map(|m| format!("{BASE_URL}{}", m.url));
         let chapter_urls = chapters
             .iter()
-            .map(|chapter| Some(format!("{base}{}", chapter.url)))
+            .map(|c| Some(format!("{BASE_URL}{}", c.url)))
             .collect();
         Ok((manga_url, chapter_urls))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (base, doc) = self
-            .get_document(format!("{}{}", self.base_url(), chapter.url))
+        let (doc, base) = self
+            .fetch_document(&format!("{BASE_URL}{}", chapter.url))
             .await?;
-        Ok(select(&doc, "div.page-chapter img")?
-            .into_iter()
+        let img_sel = sel("div.page-chapter img")?;
+        Ok(doc
+            .select(&img_sel)
             .enumerate()
-            .map(|(index, img)| {
-                let mut final_url = abs_url(&base, img, "data-cdn");
-                if final_url.is_empty() {
-                    final_url = abs_url(&base, img, "data-original");
-                }
-                if final_url.is_empty() {
-                    final_url = abs_url(&base, img, "src");
-                }
-                Page {
-                    index: i32::try_from(index).unwrap_or(i32::MAX),
-                    url: String::new(),
-                    image_url: Some(final_url),
-                    music_key: None,
-                }
+            .map(|(index, img)| Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: String::new(),
+                image_url: Some(abs_url(&base, img, "data-cdn")),
+                music_key: None,
             })
             .collect())
     }
@@ -541,7 +445,7 @@ impl Source for Dokiraw {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _progress_sent = tx.send(100).await;
+            let _sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -561,50 +465,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn relative_dates_follow_the_clock() {
-        let now = 1_796_572_347_002;
-        assert_eq!(parse_date(Some(" 4 日前 "), now), now - 4 * 86_400_000);
-        assert_eq!(parse_date(Some("2時間前"), now), now - 2 * 3_600_000);
-        assert_eq!(parse_date(Some("30秒前"), now), now - 30_000);
-        assert_eq!(parse_date(Some("昨日"), now), now - 86_400_000);
-        assert_eq!(parse_date(Some("2026-12-06"), now), 0);
-        assert_eq!(parse_date(None, now), 0);
-    }
-
-    #[test]
-    fn domains_are_stripped_from_urls() {
+    fn parses_japanese_relative_dates() {
+        let now = 1_700_000_000_000;
         assert_eq!(
-            without_domain("https://dokiraw.site/manga/abc/chapter-1"),
-            "/manga/abc/chapter-1"
+            parse_relative_date("3 週間前", now),
+            now - 3 * 7 * 86_400_000
         );
-        assert_eq!(without_domain("/manga/abc"), "/manga/abc");
-    }
-
-    #[test]
-    fn custom_urls_keep_only_the_origin() {
-        assert_eq!(
-            site_url("https://example.org:8443/manga/x"),
-            Some("https://example.org:8443".to_owned())
-        );
-        assert_eq!(
-            site_url("http://example.org/path"),
-            Some("http://example.org".to_owned())
-        );
-        assert_eq!(site_url("nonsense"), None);
-    }
-
-    #[test]
-    fn chapter_numbers_come_from_the_name() {
-        let number = |name: &str| {
-            CHAPTER_RE
-                .as_ref()
-                .unwrap()
-                .captures(name)
-                .and_then(|captures| captures.get(1))
-                .and_then(|matched| matched.as_str().parse::<f32>().ok())
-                .unwrap_or(-1.0)
-        };
-        assert_eq!(number("第28.3話"), 28.3);
-        assert!((number("特別編") + 1.0).abs() < f32::EPSILON);
+        assert_eq!(parse_relative_date("5 時間前", now), now - 5 * 3_600_000);
+        assert_eq!(parse_relative_date("invalid", now), 0);
     }
 }

@@ -2,7 +2,9 @@ use std::sync::LazyLock;
 
 use chrono::{NaiveDate, TimeZone};
 use chrono_tz::Asia::Ho_Chi_Minh;
-use ext_common::api::{MangasPage, SChapter, SManga, SourceError};
+use ext_common::api::{ContentRating, MangaStats, MangasPage, SChapter, SManga, SourceError};
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::comic_type_language;
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
@@ -43,10 +45,6 @@ fn normalize(raw: &str) -> String {
 
 fn element_text(element: ElementRef<'_>) -> String {
     normalize(&element.text().collect::<String>())
-}
-
-fn whole_text(element: ElementRef<'_>) -> String {
-    element.text().collect::<String>().trim().to_owned()
 }
 
 fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
@@ -123,37 +121,59 @@ pub(crate) fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, Source
     })
 }
 
-fn author_text(root: ElementRef<'_>) -> Result<Option<String>, SourceError> {
+static COUNT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let captures = COUNT_RE.as_ref()?.captures(raw)?;
+    let number = captures.get(1)?.as_str();
+    let suffix = captures.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let scaled = number.replace(',', ".").parse::<f64>().ok()? * multiplier;
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count value is finite"
+    )]
+    Some(scaled.round() as i64)
+}
+
+fn info_text(root: ElementRef<'_>, label: &str) -> Result<Option<String>, SourceError> {
+    let lower_label = label.to_lowercase();
     for paragraph in select_all(root, "p")? {
         let Some(previous) = paragraph.prev_siblings().find_map(ElementRef::wrap) else {
             continue;
         };
         if previous.value().name() == "p"
-            && element_text(previous).to_lowercase().contains("tác giả")
+            && element_text(previous).to_lowercase().contains(&lower_label)
         {
-            return Ok(Some(element_text(paragraph)));
+            let value = element_text(paragraph);
+            return Ok((!value.is_empty()).then_some(value));
         }
     }
     Ok(None)
 }
 
-fn description_text(root: ElementRef<'_>) -> Result<String, SourceError> {
-    let mut blocks = Vec::new();
+fn description_markdown(root: ElementRef<'_>, base: &Url) -> Result<Option<String>, SourceError> {
+    let mut builder = MarkdownDescription::default();
     for container in select_all(root, ".story-detail-info")? {
-        let paragraphs = select_all(container, "p")?;
-        if paragraphs.is_empty() {
-            blocks.push(whole_text(container));
-        } else {
-            blocks.push(
-                paragraphs
-                    .into_iter()
-                    .map(whole_text)
-                    .collect::<Vec<_>>()
-                    .join("\n\n"),
-            );
+        if !element_text(container).contains("là website đọc truyện tranh") {
+            builder.description_html(&container.inner_html(), base.as_str(), false);
+            break;
         }
     }
-    Ok(blocks.join("\n\n"))
+    Ok(builder.build())
 }
 
 fn parse_status(status: Option<&str>) -> i32 {
@@ -185,14 +205,37 @@ pub(crate) fn parse_manga_details(
         .collect::<Vec<_>>();
     let status_text = first(root, "li.status p.col-xs-9")?.map(element_text);
     let thumbnail_url = first(root, ".book_info .book_avatar img")?.map(|img| image_src(base, img));
+    let author = info_text(root, "Tác giả")?.filter(|value| value != "Đang cập nhật");
+    let original_language = genres
+        .iter()
+        .find_map(|genre| comic_type_language(genre))
+        .map(str::to_owned);
+    let content_rating = genres
+        .iter()
+        .any(|genre| genre == "Adult")
+        .then_some(ContentRating::Adults);
+    let stats = MangaStats {
+        views: info_text(root, "Lượt xem")?
+            .as_deref()
+            .and_then(parse_count),
+        likes: info_text(root, "Lượt thích")?
+            .as_deref()
+            .and_then(parse_count),
+        followers: info_text(root, "Lượt theo dõi")?
+            .as_deref()
+            .and_then(parse_count),
+    };
     Ok(SManga {
         url: url.to_owned(),
         title: Some(title),
-        author: author_text(root)?,
+        author,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
-        description: Some(description_text(root)?),
+        description: description_markdown(root, base)?,
         status: parse_status(status_text.as_deref()),
         thumbnail_url,
+        original_language,
+        content_rating,
+        stats,
         ..SManga::default()
     })
 }

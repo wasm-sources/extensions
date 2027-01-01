@@ -9,9 +9,11 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use chrono::NaiveDate;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::rating_from_scale;
 use ext_common::{Net, Request};
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 use scraper::{ElementRef, Html, Selector};
@@ -395,14 +397,54 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .collect::<Vec<_>>()
             .join(", "),
     );
-    manga.description = doc
-        .select(&selector("#summary_shortened")?)
-        .next()
-        .map(text);
+    let mut desc = MarkdownDescription::default();
+    if let Some(summary) = doc.select(&selector("#summary_shortened")?).next() {
+        desc.description_html(&summary.inner_html(), base.as_str(), false);
+    }
+    manga.description = desc.build();
     manga.thumbnail_url = doc
         .select(&selector(".col-image img")?)
         .next()
         .map(|img| absolute_url(base, img, "src").map_or_else(String::new, Into::into));
+    manga.alt_titles = doc
+        .select(&selector(".other-name")?)
+        .next()
+        .map_or_default(|el| {
+            text(el)
+                .split('|')
+                .map(|part| part.trim().to_owned())
+                .filter(|part| !part.is_empty() && !part.to_lowercase().contains("updating"))
+                .collect()
+        });
+    let rating_val = doc
+        .select(&selector("[itemprop=ratingValue]")?)
+        .next()
+        .and_then(|el| text(el).parse::<f64>().ok())
+        .filter(|&v| v > 0.0);
+    let best_rating = doc
+        .select(&selector("[itemprop=bestRating]")?)
+        .next()
+        .and_then(|el| text(el).parse::<f64>().ok())
+        .unwrap_or(5.0);
+    let rating_count = doc
+        .select(&selector("[itemprop=ratingCount]")?)
+        .next()
+        .and_then(|el| text(el).parse::<i32>().ok());
+    manga.rating = rating_val.and_then(|v| rating_from_scale(v, best_rating, rating_count));
+    let li_sel = selector("li")?;
+    let eye_sel = selector("p.name i.fa-eye")?;
+    let col_sel = selector("p.col-8")?;
+    let views = doc
+        .select(&li_sel)
+        .find(|li| li.select(&eye_sel).next().is_some())
+        .and_then(|li| li.select(&col_sel).next())
+        .and_then(|el| text(el).replace(',', "").parse::<i64>().ok())
+        .filter(|&v| v > 0);
+    manga.stats = MangaStats {
+        views,
+        likes: None,
+        followers: None,
+    };
     manga.initialized = true;
     Ok(manga)
 }

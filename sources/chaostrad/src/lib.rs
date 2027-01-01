@@ -1,17 +1,18 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::collections::HashSet;
 use std::sync::Arc;
 
 use async_trait::async_trait;
-use chrono::{Local, NaiveDate, TimeZone};
+use chrono::{NaiveDate, TimeZone, Utc};
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
-use ext_common::{Net, Request, Response};
-use scraper::{Element, ElementRef, Html, Selector};
+use ext_common::metadata::chapter_number_string;
+use ext_common::{Net, Request};
+use scraper::{ElementRef, Html, Selector};
+use serde_json::Map;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
@@ -23,249 +24,180 @@ const SOURCE_ID: i64 = 7_263_540_291_758_019_148;
 pub struct ChaosTrad {
     info: SourceInfo,
     net: Net,
+    _now: Clock,
 }
 
 impl ChaosTrad {
     #[must_use]
-    pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
+    pub fn new(lang: &str, net: Net, now: Clock) -> Self {
         Self {
             info: SourceInfo {
                 id: SOURCE_ID,
                 name: "ChaosTrad".to_owned(),
                 lang: lang.to_owned(),
-                supports_latest: false,
+                supports_latest: true,
                 is_configurable: false,
                 display_name: format!("ChaosTrad ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            _now: now,
         }
     }
 
-    async fn get(&self, url: String) -> Result<Response, SourceError> {
-        self.net.send(Request::get(url)).await?.success()
-    }
-
-    async fn get_document(&self, url: String) -> Result<(Html, Url), SourceError> {
-        let response = self.get(url).await?;
-        let doc = Html::parse_document(&response.text());
-        let base = parse_base(&response.url)?;
-        Ok((doc, base))
-    }
-
-    async fn parse_catalog(&self) -> Result<Vec<SManga>, SourceError> {
-        let anchor_sel = parse_selector("a[href]")?;
-        let main_sel = parse_selector("#comics-main")?;
-        let (links, base): (Vec<(String, String)>, Url) = {
-            let (document, base) = self.get_document(format!("{BASE_URL}/")).await?;
-            let submenu = document
-                .select(&main_sel)
-                .next()
-                .and_then(|main| main.next_sibling_element());
-            let links = submenu.map_or_else(Vec::new, |submenu| {
-                submenu
-                    .select(&anchor_sel)
-                    .map(|link| {
-                        (
-                            link.attr("href").unwrap_or_default().trim().to_owned(),
-                            normalize_series_title(link.attr("title").unwrap_or_default()),
-                        )
-                    })
-                    .collect()
-            });
-            (links, base)
-        };
-        let mut manga_list = Vec::new();
-        let mut added_urls = HashSet::new();
-        let h1_sel = parse_selector("h1")?;
-        let title_sel = Selector::parse("title").ok();
-        for (href, title) in links {
-            let href = href.as_str();
-            if href.starts_with("/comics/") {
-                if added_urls.insert(href.to_owned()) {
-                    manga_list.push(catalog_entry(&title, href));
-                }
-            } else if href.starts_with("/search/") {
-                let (sub_doc, sub_url) = self.get_document(format!("{BASE_URL}{href}")).await?;
-                let final_path = sub_url.path().to_owned();
-                if final_path.starts_with("/search/") {
-                    Self::collection_series(&sub_doc, &base, &mut manga_list, &mut added_urls)?;
-                } else {
-                    let parts: Vec<&str> = final_path.split('/').collect();
-                    let series_path = if parts.len() >= 4
-                        && *parts.get(1).ok_or(SourceError::NotFound)? == "comics"
-                    {
-                        format!("/comics/{}", *parts.get(2).ok_or(SourceError::NotFound)?)
-                    } else {
-                        final_path
-                    };
-                    if added_urls.insert(series_path.clone()) {
-                        let heading = sub_doc
-                            .select(&h1_sel)
-                            .next()
-                            .map(jsoup_text)
-                            .or_else(|| {
-                                title_sel
-                                    .as_ref()
-                                    .and_then(|sel| sub_doc.select(sel).next())
-                                    .map(jsoup_text)
-                            })
-                            .unwrap_or_default();
-                        let series_title = normalize_series_title(&heading);
-                        let series_title = if series_title.is_empty() {
-                            title
-                        } else {
-                            series_title
-                        };
-                        manga_list.push(catalog_entry(&series_title, &series_path));
-                    }
-                }
-            }
-        }
-        Ok(manga_list)
-    }
-
-    fn collection_series(
-        doc: &Html,
-        base: &Url,
-        manga_list: &mut Vec<SManga>,
-        added_urls: &mut HashSet<String>,
-    ) -> Result<(), SourceError> {
-        let link_sel = parse_selector("a.comic-link[href]")?;
-        for link in doc.select(&link_sel) {
-            let Some(absolute) = absolute_href(base, link) else {
-                continue;
-            };
-            let col_href = absolute.strip_prefix(BASE_URL).unwrap_or(&absolute);
-            let series_path = if col_href.starts_with("/comics/") {
-                match col_href.split('/').nth(2) {
-                    Some(slug) => format!("/comics/{slug}"),
-                    None => continue,
-                }
-            } else if col_href.starts_with("/search/") {
-                col_href.to_owned()
-            } else {
-                continue;
-            };
-            if added_urls.insert(series_path.clone()) {
-                let title = normalize_series_title(link.attr("title").unwrap_or_default());
-                manga_list.push(catalog_entry(&title, &series_path));
-            }
-        }
-        Ok(())
+    async fn series_document(&self) -> Result<(Html, Url), SourceError> {
+        let response = self
+            .net
+            .send(Request::get(format!("{BASE_URL}/comics")))
+            .await?
+            .success()?;
+        let base = Url::parse(&response.url)
+            .or_else(|_| Url::parse(BASE_URL))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        Ok((Html::parse_document(&response.text()), base))
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
-        Ok(self.get(url.to_owned()).await?.into_fetched())
-    }
-}
-
-fn catalog_entry(title: &str, url: &str) -> SManga {
-    SManga {
-        url: url.to_owned(),
-        title: Some(title.to_owned()),
-        ..SManga::default()
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }
 
 fn parse_selector(css: &str) -> Result<Selector, SourceError> {
-    Selector::parse(css)
-        .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
+    Selector::parse(css).map_err(|error| SourceError::Other(error.to_string()))
 }
 
 fn jsoup_text(el: ElementRef<'_>) -> String {
-    let raw: String = el.text().collect();
-    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+    el.text()
+        .collect::<String>()
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
-fn parse_base(response_url: &str) -> Result<Url, SourceError> {
-    Url::parse(response_url)
-        .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
-}
-
-fn origin(base: &Url) -> String {
-    let mut out = format!(
-        "{}://{}",
-        base.scheme(),
-        base.host_str().unwrap_or_default()
-    );
-    if let Some(port) = base.port() {
-        out.push(':');
-        out.push_str(&port.to_string());
-    }
-    out
-}
-
-fn absolute_href(base: &Url, element: ElementRef<'_>) -> Option<String> {
-    let value = element.attr("href")?.trim();
-    if value.is_empty() {
+fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
+    let raw = el.value().attr(attr)?.trim();
+    if raw.is_empty() {
         return None;
     }
-    if value.starts_with("http://") || value.starts_with("https://") {
-        return Some(value.to_owned());
-    }
-    if value.starts_with('/') {
-        return Some(format!("{}{value}", origin(base)));
-    }
-    base.join(value).ok().map(Into::into)
+    base.join(raw).ok().map(Into::into)
 }
 
-fn abs_src(base: &Url, element: ElementRef<'_>) -> String {
-    let Some(value) = element
-        .attr("src")
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-    else {
-        return String::new();
-    };
-    if value.starts_with("http://") || value.starts_with("https://") {
-        return value.to_owned();
-    }
-    if value.starts_with('/') {
-        return format!("{}{value}", origin(base));
-    }
-    base.join(value).map_or_default(Into::into)
-}
-
-fn normalize_series_title(raw_title: &str) -> String {
-    let without_instruction = raw_title
-        .strip_prefix("Chapitre de ")
-        .or_else(|| raw_title.strip_prefix("Voir le chapitre "))
-        .unwrap_or(raw_title);
-    without_instruction
-        .rsplit_once(" #")
-        .map_or(without_instruction, |(before, _)| before)
-        .trim()
-        .to_owned()
-}
-
-fn format_chapter_name(chapter_number: f32) -> String {
-    let number = if chapter_number >= 0.0 && chapter_number.fract() == 0.0 {
-        #[expect(
-            clippy::as_conversions,
-            clippy::cast_possible_truncation,
-            reason = "whole f32 chapter numbers are cast to i32 like the original"
-        )]
-        let whole = chapter_number as i64;
-        whole.to_string()
-    } else if chapter_number >= 0.0 {
-        chapter_number.to_string()
-    } else {
-        "?".to_owned()
-    };
-    format!("#{number}")
-}
-
-fn parse_date(raw: Option<&str>) -> i64 {
-    let Some(raw) = raw.map(str::trim).filter(|value| !value.is_empty()) else {
+fn parse_date(text: &str) -> i64 {
+    let Ok(date) = NaiveDate::parse_from_str(text.trim(), "%d/%m/%Y") else {
         return 0;
     };
-    NaiveDate::parse_from_str(raw, "%d.%m.%Y")
-        .ok()
-        .and_then(|date| date.and_hms_opt(0, 0, 0))
-        .and_then(|naive| Local.from_local_datetime(&naive).single())
-        .map_or(0, |datetime| datetime.timestamp_millis())
+    let Some(midnight) = date.and_hms_opt(0, 0, 0) else {
+        return 0;
+    };
+    Utc.from_utc_datetime(&midnight).timestamp_millis()
+}
+
+fn series_from_element(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+    let link_sel = parse_selector("a.btn-pill--series")?;
+    let img_sel = parse_selector("img.chapter-thumb__image")?;
+    let url = element
+        .select(&link_sel)
+        .next()
+        .and_then(|a| a.value().attr("href"))
+        .ok_or_else(|| SourceError::Other("missing series link".to_owned()))?
+        .to_owned();
+    let title = element
+        .value()
+        .attr("data-title")
+        .unwrap_or_default()
+        .to_owned();
+    let thumbnail_url = element
+        .select(&img_sel)
+        .next()
+        .and_then(|img| abs_url(base, img, "src"));
+    Ok(SManga {
+        url,
+        title: Some(title),
+        thumbnail_url,
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        ..SManga::default()
+    })
+}
+
+fn series_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
+    let hero_title_sel = parse_selector("h1.sl-hero__title")?;
+    let nav_title_sel = parse_selector("h1.navbar-title")?;
+    let desc_sel = parse_selector(".sl-hero__desc")?;
+    let thumb_sel = parse_selector("a.sl-card img")?;
+    let title = doc
+        .select(&hero_title_sel)
+        .next()
+        .or_else(|| doc.select(&nav_title_sel).next())
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing series title".to_owned()))?;
+    let description = doc
+        .select(&desc_sel)
+        .next()
+        .map(|el| ext_common::markdown::html_to_markdown(&el.inner_html(), base.as_str(), false))
+        .filter(|text| !text.trim().is_empty());
+    let thumbnail_url = doc
+        .select(&thumb_sel)
+        .next()
+        .and_then(|img| abs_url(base, img, "src"))
+        .or_else(|| manga.thumbnail_url.clone());
+    Ok(SManga {
+        url: manga.url.clone(),
+        title: Some(title),
+        description,
+        thumbnail_url,
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        initialized: true,
+        memo: Map::new(),
+        ..SManga::default()
+    })
+}
+
+fn chapter_list(doc: &Html, final_url: &Url) -> Result<Vec<SChapter>, SourceError> {
+    let card_sel = parse_selector("a.sl-card")?;
+    let num_sel = parse_selector(".sl-card__number")?;
+    let date_sel = parse_selector(".sl-card__date")?;
+    let cards: Vec<ElementRef<'_>> = doc.select(&card_sel).collect();
+    if cards.is_empty() {
+        let path = final_url.path();
+        let number_text = path.rsplit('/').next().unwrap_or_default();
+        let num = number_text.parse::<f64>().ok().filter(|n| n.is_finite());
+        return Ok(vec![SChapter {
+            url: path.to_owned(),
+            name: format!("#{number_text}"),
+            chapter_number: number_text.parse::<f32>().unwrap_or(-1.0),
+            number: num.map(chapter_number_string),
+            ..SChapter::default()
+        }]);
+    }
+    let mut out = Vec::with_capacity(cards.len());
+    for card in cards {
+        let href = card.value().attr("href").unwrap_or_default();
+        let number_text = href.rsplit('/').next().unwrap_or_default();
+        let name = card
+            .select(&num_sel)
+            .next()
+            .map_or_else(|| format!("#{number_text}"), jsoup_text);
+        let date_upload = card
+            .select(&date_sel)
+            .next()
+            .map_or(0, |el| parse_date(&jsoup_text(el)));
+        let num = number_text.parse::<f64>().ok().filter(|n| n.is_finite());
+        out.push(SChapter {
+            url: href.to_owned(),
+            name,
+            chapter_number: number_text.parse::<f32>().unwrap_or(-1.0),
+            number: num.map(chapter_number_string),
+            date_upload,
+            ..SChapter::default()
+        });
+    }
+    Ok(out)
 }
 
 #[async_trait]
@@ -291,14 +223,35 @@ impl Source for ChaosTrad {
     }
 
     async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
+        let (doc, base) = self.series_document().await?;
+        let row_sel = parse_selector("div.series-row")?;
+        let mut mangas = Vec::new();
+        for row in doc.select(&row_sel) {
+            mangas.push(series_from_element(row, &base)?);
+        }
         Ok(MangasPage {
-            mangas: self.parse_catalog().await?,
+            mangas,
             has_next_page: false,
         })
     }
 
     async fn latest(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        Err(SourceError::Unsupported)
+        let (doc, base) = self.series_document().await?;
+        let row_sel = parse_selector("div.series-row")?;
+        let mut rows: Vec<(i64, SManga)> = Vec::new();
+        for row in doc.select(&row_sel) {
+            let ts = row
+                .value()
+                .attr("data-date")
+                .and_then(|v| v.parse::<i64>().ok())
+                .unwrap_or(0);
+            rows.push((ts, series_from_element(row, &base)?));
+        }
+        rows.sort_by_key(|a| std::cmp::Reverse(a.0));
+        Ok(MangasPage {
+            mangas: rows.into_iter().map(|(_, manga)| manga).collect(),
+            has_next_page: false,
+        })
     }
 
     async fn search(
@@ -307,20 +260,23 @@ impl Source for ChaosTrad {
         query: &str,
         _filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        let (doc, base) = self.series_document().await?;
+        let row_sel = parse_selector("div.series-row")?;
         let needle = query.trim().to_lowercase();
-        let mangas = self
-            .parse_catalog()
-            .await?
-            .into_iter()
-            .filter(|manga| {
-                manga
+        let mut mangas = Vec::new();
+        for row in doc.select(&row_sel) {
+            let manga = series_from_element(row, &base)?;
+            if needle.is_empty()
+                || manga
                     .title
                     .as_deref()
                     .unwrap_or_default()
                     .to_lowercase()
                     .contains(&needle)
-            })
-            .collect();
+            {
+                mangas.push(manga);
+            }
+        }
         Ok(MangasPage {
             mangas,
             has_next_page: false,
@@ -329,83 +285,33 @@ impl Source for ChaosTrad {
 
     async fn manga_update(
         &self,
-        mut manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        manga: SManga,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let response = self.get(format!("{BASE_URL}{}", manga.url)).await?;
-        let final_path = parse_base(&response.url)?.path().to_owned();
-        let document = Html::parse_document(&response.text());
-        let base = parse_base(&response.url)?;
-        let title_sel = Selector::parse("title").ok();
-        let image_sel = parse_selector("img.comic-image")?;
-        let heading = document
-            .select(&parse_selector("h1")?)
-            .next()
-            .map(jsoup_text)
-            .or_else(|| {
-                title_sel
-                    .as_ref()
-                    .and_then(|sel| document.select(sel).next())
-                    .map(jsoup_text)
-            })
-            .unwrap_or_default();
-        manga.title = Some(normalize_series_title(&heading));
-        manga.thumbnail_url = document
-            .select(&parse_selector("a.comic-link img[src*='_thumbnail']")?)
-            .next()
-            .map(|image| abs_src(&base, image))
-            .or_else(|| {
-                document
-                    .select(&image_sel)
-                    .next()
-                    .map(|image| abs_src(&base, image))
-            })
-            .filter(|url| !url.is_empty());
-        let chapter_sel = parse_selector("a.comic-link")?;
-        let date_sel = parse_selector("p.release-date")?;
-        let chapter_links: Vec<ElementRef<'_>> = document.select(&chapter_sel).collect();
-        let chapters = if chapter_links.is_empty() {
-            let number = final_path
-                .rsplit('/')
-                .next()
-                .and_then(|part| part.parse::<f32>().ok())
-                .unwrap_or(1.0);
-            vec![SChapter {
-                url: final_path,
-                name: format_chapter_name(number),
-                chapter_number: number,
-                ..SChapter::default()
-            }]
+        let response = self
+            .net
+            .send(Request::get(format!("{BASE_URL}{}", manga.url)))
+            .await?
+            .success()?;
+        let final_url = Url::parse(&response.url)
+            .or_else(|_| Url::parse(BASE_URL))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let doc = Html::parse_document(&response.text());
+        let updated_manga = if fetch_details {
+            series_details(&doc, &final_url, &manga)?
         } else {
-            let mut chapters: Vec<SChapter> = chapter_links
-                .iter()
-                .map(|link| {
-                    let href = link.attr("href").unwrap_or_default().trim();
-                    let number = href
-                        .rsplit('/')
-                        .next()
-                        .and_then(|part| part.parse::<f32>().ok())
-                        .unwrap_or(-1.0);
-                    SChapter {
-                        url: href.to_owned(),
-                        name: format_chapter_name(number),
-                        chapter_number: number,
-                        date_upload: parse_date(
-                            link.select(&date_sel).next().map(jsoup_text).as_deref(),
-                        ),
-                        ..SChapter::default()
-                    }
-                })
-                .collect();
-            chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
+            manga
+        };
+        let updated_chapters = if fetch_chapters {
+            chapter_list(&doc, &final_url)?
+        } else {
             chapters
         };
-        manga.initialized = true;
         Ok(MangaUpdate {
-            manga,
-            chapters,
+            manga: updated_manga,
+            chapters: updated_chapters,
             related: None,
         })
     }
@@ -415,32 +321,32 @@ impl Source for ChaosTrad {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        Ok((
-            manga.map(|manga| {
-                format!(
-                    "{BASE_URL}{}",
-                    manga.url.split('?').next().unwrap_or_default()
-                )
-            }),
-            chapters
-                .iter()
-                .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
-                .collect(),
-        ))
+        let manga_url = manga.map(|manga| format!("{BASE_URL}{}", manga.url));
+        let chapter_urls = chapters
+            .iter()
+            .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
+            .collect();
+        Ok((manga_url, chapter_urls))
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (document, base) = self
-            .get_document(format!("{BASE_URL}{}", chapter.url))
-            .await?;
-        let image_sel = parse_selector("img.comic-image")?;
-        Ok(document
-            .select(&image_sel)
+        let response = self
+            .net
+            .send(Request::get(format!("{BASE_URL}{}", chapter.url)))
+            .await?
+            .success()?;
+        let base = Url::parse(&response.url)
+            .or_else(|_| Url::parse(BASE_URL))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let doc = Html::parse_document(&response.text());
+        let sel = parse_selector("div.page-container[data-src]")?;
+        Ok(doc
+            .select(&sel)
             .enumerate()
-            .map(|(index, image)| Page {
+            .map(|(index, el)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(abs_src(&base, image)),
+                image_url: abs_url(&base, el, "data-src"),
                 music_key: None,
             })
             .collect())
@@ -460,8 +366,8 @@ impl Source for ChaosTrad {
     ) -> Result<Fetched, SourceError> {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
-        if let Some(sender) = progress {
-            let _progress_sent = sender.send(100).await;
+        if let Some(tx) = progress {
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -476,43 +382,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn series_titles_drop_instructions_and_chapter_suffixes() {
-        assert_eq!(
-            normalize_series_title("Chapitre de IDW [Série Principale]"),
-            "IDW [Série Principale]"
-        );
-        assert_eq!(
-            normalize_series_title("Voir le chapitre Sonic The Hedgehog #89"),
-            "Sonic The Hedgehog"
-        );
-        assert_eq!(normalize_series_title("  Plain  "), "Plain");
-    }
-
-    #[test]
-    fn chapter_names_follow_the_original() {
-        assert_eq!(format_chapter_name(89.0), "#89");
-        assert_eq!(format_chapter_name(12.5), "#12.5");
-        assert_eq!(format_chapter_name(-1.0), "#?");
-    }
-
-    #[test]
-    fn release_dates_are_local_midnights() {
-        assert_eq!(parse_date(Some("21.11.2026")), 1_795_194_000_000);
-        assert_eq!(parse_date(Some("3.12.2026")), 1_796_230_800_000);
-        assert_eq!(parse_date(None), 0);
-        assert_eq!(parse_date(Some("yesterday")), 0);
-    }
-
-    #[test]
-    fn absolute_paths_keep_spaces_and_unicode() {
-        let doc = Html::parse_document(
-            r#"<img src="/uploads/chapter_images/Sonic The Hedgehog-89/a_thumbnail.webp">"#,
-        );
-        let image = doc.select(&Selector::parse("img").unwrap()).next().unwrap();
-        let base = Url::parse(BASE_URL).unwrap();
-        assert_eq!(
-            abs_src(&base, image),
-            "https://chaostrad.fr/uploads/chapter_images/Sonic The Hedgehog-89/a_thumbnail.webp"
-        );
+    fn parses_slash_dates() {
+        assert_eq!(parse_date("5/1/2026"), 1_767_571_200_000);
+        assert_eq!(parse_date("invalid"), 0);
     }
 }

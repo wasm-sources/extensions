@@ -20,6 +20,7 @@ pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     normalize_text(&raw)
 }
 
+#[cfg(test)]
 pub(crate) fn jsoup_text_without(el: ElementRef<'_>, skip: &Selector) -> String {
     let mut raw = String::new();
     append_text(el, &mut raw, Some(skip));
@@ -39,6 +40,7 @@ pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
+#[cfg(test)]
 pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),

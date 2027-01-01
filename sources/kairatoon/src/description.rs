@@ -46,50 +46,9 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-fn rating_stars(rating: f64, max: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "the value is clamped to 0..=10 before the cast"
-    )]
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5usize.saturating_sub(halves.div_ceil(2)))
-    )
-}
-
-fn rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    format!("{rounded:.2}")
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items
-        .iter()
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_rating: bool,
 }
 
 impl MarkdownDescription {
@@ -101,45 +60,10 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_rating = false;
-    }
-
-    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) -> &mut Self {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let votes = votes.map_or_else(String::new, |votes| format!(" ({votes})"));
-        self.add(Some(format!(
-            "{} {}{votes}",
-            rating_stars(value, max),
-            rating_number(value)
-        )));
-        self.last_is_rating = true;
-        self
     }
 
     pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         self.add(text.map(|text| escape_markdown(text.trim())));
-        self
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
-        let mut seen: Vec<&str> = Vec::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| {
-                if seen.contains(title) {
-                    false
-                } else {
-                    seen.push(title);
-                    true
-                }
-            })
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list(label, &items));
         self
     }
 

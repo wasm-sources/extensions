@@ -11,6 +11,7 @@ use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, SortSelection, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::chapter_number_string;
 use ext_common::{Net, Request, Response};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -53,11 +54,11 @@ impl NPagination {
 
 #[derive(Deserialize)]
 struct NListManga {
-    #[serde(rename = "n")]
+    #[serde(alias = "n")]
     name: String,
-    #[serde(rename = "c")]
+    #[serde(alias = "c")]
     cover: Option<String>,
-    #[serde(rename = "ur")]
+    #[serde(rename = "url", alias = "ur")]
     manga_url: String,
 }
 
@@ -133,31 +134,46 @@ impl Nicomanga {
         self.net.send(Request::get(url)).await?.success()
     }
 
-    async fn fetch_deferred_data<T: serde::de::DeserializeOwned>(
-        &self,
-        url: String,
-    ) -> Result<T, SourceError> {
+    async fn fetch_page_data<T, F>(&self, url: String, predicate: F) -> Result<T, SourceError>
+    where
+        T: serde::de::DeserializeOwned,
+        F: Fn(&Value) -> bool,
+    {
         let page = self.get_response(url).await?;
         let content_type = header(&page, "content-type");
-        let key = extract_nextjs_response(&content_type, &page.text(), &|value| {
-            value.get("payloadKey").is_some()
-        })
-        .map_err(|error| SourceError::Other(error.to_string()))?
-        .and_then(|value| {
-            value
+        let data = extract_nextjs_response(&content_type, &page.text(), &|value| {
+            let has_key = value
                 .get("payloadKey")
                 .and_then(Value::as_str)
-                .map(str::to_owned)
+                .is_some_and(|k| !k.is_empty());
+            has_key || predicate(value)
         })
-        .ok_or_else(|| SourceError::Other("Deferred payload key not found".to_owned()))?;
+        .map_err(|error| SourceError::Other(error.to_string()))?
+        .ok_or_else(|| SourceError::Other("Page data not found".to_owned()))?;
 
-        let data_url = format!("{BASE_URL}/ad-frame/data?k={}", query_component(&key));
-        let data = self.get_response(data_url).await?;
-        serde_json::from_slice(&data.body).map_err(|error| SourceError::Other(error.to_string()))
+        if let Some(key) = data
+            .get("payloadKey")
+            .and_then(Value::as_str)
+            .filter(|k| !k.is_empty())
+        {
+            let data_url = format!("{BASE_URL}/ad-frame/data?k={}", query_component(key));
+            let resp = self.get_response(data_url).await?;
+            return serde_json::from_slice(&resp.body)
+                .map_err(|error| SourceError::Other(error.to_string()));
+        }
+
+        serde_json::from_value(data).map_err(|error| SourceError::Other(error.to_string()))
+    }
+
+    async fn fetch_list_response(&self, url: String) -> Result<ListResponse, SourceError> {
+        self.fetch_page_data(url, |value| {
+            value.get("pagination").is_some() && value.get("items").is_some()
+        })
+        .await
     }
 
     async fn fetch_list_page(&self, url: String) -> Result<MangasPage, SourceError> {
-        let response: ListResponse = self.fetch_deferred_data(url).await?;
+        let response = self.fetch_list_response(url).await?;
         let mangas = parse_list_items(response.items)?;
         Ok(MangasPage {
             mangas,
@@ -166,7 +182,9 @@ impl Nicomanga {
     }
 
     async fn fetch_chaotic_payload(&self, url: String) -> Result<Payload, SourceError> {
-        let response: Payload = self.fetch_deferred_data(url).await?;
+        let response: Payload = self
+            .fetch_page_data(url, |value| value.get("chaotic_payload").is_some())
+            .await?;
         match response
             .chaotic
             .as_deref()
@@ -241,7 +259,12 @@ fn parse_list_items(items: Option<Value>) -> Result<Vec<SManga>, SourceError> {
         .map(|item| SManga {
             url: encoded_path(&item.manga_url),
             title: Some(item.name),
-            thumbnail_url: item.cover,
+            thumbnail_url: item
+                .cover
+                .as_deref()
+                .filter(|c| !c.trim().is_empty())
+                .and_then(|c| Url::parse(BASE_URL).ok()?.join(c).ok())
+                .map(String::from),
             status: 0,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -291,21 +314,28 @@ fn manga_details(manga: &NManga) -> SManga {
         .filter(|value| !value.eq_ignore_ascii_case("Updating"));
     let description = MarkdownDescription::builder()
         .markdown(markdown.as_deref())
-        .alt_titles(
-            manga
-                .other_name
-                .as_deref()
-                .filter(|name| !name.trim().is_empty()),
-        )
         .build();
+    let alt_titles = manga
+        .other_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|name| !name.is_empty() && !name.eq_ignore_ascii_case(manga.name.trim()))
+        .map_or_default(|name| vec![name.to_owned()]);
+    let genres: Vec<String> = manga
+        .genres_list
+        .iter()
+        .map(|link| link.name.clone())
+        .collect();
     SManga {
         url: String::new(),
         title: Some(manga.name.clone()),
         thumbnail_url: manga.cover.clone(),
         description,
+        alt_titles,
         author,
         artist,
         genre,
+        genres,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
@@ -327,6 +357,17 @@ fn markdown_description(html: &str) -> String {
 }
 
 fn chapter_from(scan: &NChapter) -> SChapter {
+    let parsed_number = scan
+        .chapter
+        .as_deref()
+        .and_then(|raw| raw.trim().parse::<f64>().ok())
+        .filter(|val| val.is_finite());
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "SChapter.chapter_number is f32 (ADR-010)"
+    )]
+    let chapter_number = parsed_number.map_or(-1.0_f32, |val| val as f32);
     SChapter {
         url: encoded_path(&scan.chapter_url),
         name: scan
@@ -337,7 +378,8 @@ fn chapter_from(scan: &NChapter) -> SChapter {
                 || format!("Chapter {}", scan.chapter.as_deref().unwrap_or_default()),
                 str::to_owned,
             ),
-        chapter_number: -1.0,
+        chapter_number,
+        number: parsed_number.map(chapter_number_string),
         scanlator: None,
         date_upload: scan
             .updated_at

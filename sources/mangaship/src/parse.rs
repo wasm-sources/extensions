@@ -1,310 +1,330 @@
-use chrono::Months;
-use ext_common::api::{MangasPage, SChapter, SManga, SourceError};
-use scraper::{Element, Html};
+use std::collections::HashMap;
+use std::sync::LazyLock;
 
-use crate::BASE_URL;
-use crate::html::{
-    abs_url, attr_or_null, elements_text, jsoup_text, parse_selector, strip_domain, url_encode,
+use ext_common::api::{
+    ChapterStats, ContentAccess, ExtraInfo, MangasPage, Page, SChapter, SManga, SourceError,
+    UpdateStrategy,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
+use regex::Regex;
+use scraper::{ElementRef, Html, Selector};
+use serde::Deserialize;
+use serde_json::Map;
+use url::Url;
 
-fn missing(what: &str) -> SourceError {
-    SourceError::Other(format!("missing {what}"))
+static COUNT_RE: LazyLock<Regex> = LazyLock::new(|| {
+    #[expect(clippy::expect_used, reason = "static regex is valid")]
+    Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").expect("count regex")
+});
+
+#[derive(Deserialize)]
+pub(crate) struct Manifest {
+    #[serde(rename = "keyBase64")]
+    key_base64: String,
+    #[serde(default)]
+    pages: Vec<ManifestPage>,
 }
 
-pub(crate) fn decrypt_url(id: &str) -> String {
-    format!("{BASE_URL}/decrypt?id={}", url_encode(id))
+#[derive(Deserialize)]
+pub(crate) struct ManifestPage {
+    url: String,
 }
 
-pub(crate) fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
-    let card_sel = parse_selector("article.series-card")?;
-    let link_sel = parse_selector("a.series-card__link")?;
-    let title_sel = parse_selector(".series-card__title")?;
-    let image_sel = parse_selector("img.series-card__image")?;
-    let last_sel = parse_selector("ul.pagination a.lastpage")?;
+impl Manifest {
+    pub(crate) fn to_pages(&self, chapter_url: &str) -> Result<Vec<Page>, SourceError> {
+        let base =
+            Url::parse(chapter_url).map_err(|error| SourceError::Other(error.to_string()))?;
+        let mut out = Vec::with_capacity(self.pages.len());
+        for (index, page) in self.pages.iter().enumerate() {
+            let mut resolved = base
+                .join(&page.url)
+                .map_err(|error| SourceError::Other(error.to_string()))?;
+            resolved.set_fragment(Some(&self.key_base64));
+            out.push(Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: chapter_url.to_owned(),
+                image_url: Some(resolved.to_string()),
+                music_key: None,
+            });
+        }
+        Ok(out)
+    }
+}
 
+pub(crate) fn sel(css: &str) -> Result<Selector, SourceError> {
+    Selector::parse(css)
+        .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
+}
+
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
+    let raw: String = el.text().collect();
+    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+    el.attr(attr)
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .and_then(|v| base.join(v).ok())
+        .map_or_default(String::from)
+}
+
+pub(crate) fn path_only(raw: &str) -> String {
+    Url::parse(raw).map_or_else(|_| raw.to_owned(), |u| u.path().to_owned())
+}
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let caps = COUNT_RE.captures(raw)?;
+    let number = caps.get(1)?.as_str();
+    let suffix = caps.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let val = number.replace(',', ".").parse::<f64>().ok()?;
+    let scaled = (val * multiplier).round();
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled count fits in i64"
+    )]
+    Some(scaled as i64)
+}
+
+pub(crate) fn parse_mangas(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+    let card_sel = sel("article.series-card")?;
+    let link_sel = sel("a.series-card__link")?;
+    let title_sel = sel(".series-card__title")?;
+    let img_sel = sel("img.series-card__image")?;
     let mut mangas = Vec::new();
     for card in doc.select(&card_sel) {
-        let link = card
-            .select(&link_sel)
-            .next()
-            .ok_or_else(|| missing("series card link"))?;
-        let title = card
-            .select(&title_sel)
-            .next()
-            .ok_or_else(|| missing("series card title"))?;
-        let mut manga = SManga {
-            url: strip_domain(&abs_url(base, link, "href")),
-            title: Some(jsoup_text(title)),
-            ..SManga::default()
+        let Some(link) = card.select(&link_sel).next() else {
+            continue;
         };
-        if let Some(id) = card
-            .select(&image_sel)
+        let Some(title) = card.select(&title_sel).next() else {
+            continue;
+        };
+        let thumb = card
+            .select(&img_sel)
             .next()
-            .and_then(|image| attr_or_null(image, "data-cover-id"))
-        {
-            manga.thumbnail_url = Some(decrypt_url(&id));
-        }
-        mangas.push(manga);
+            .map(|img| abs_url(base, img, "src"))
+            .filter(|u| !u.is_empty());
+        mangas.push(SManga {
+            url: path_only(&abs_url(base, link, "href")),
+            title: Some(jsoup_text(title)),
+            thumbnail_url: thumb,
+            ..SManga::default()
+        });
     }
-
-    let has_next_page = doc.select(&last_sel).next().is_some_and(|last| {
-        !last
-            .attr("href")
-            .unwrap_or_default()
-            .starts_with("javascript")
-    });
-
+    let next_sel = sel("ul.pagination a.lastpage")?;
+    let has_next_page = doc
+        .select(&next_sel)
+        .next()
+        .and_then(|a| a.attr("href"))
+        .is_some_and(|href| !href.starts_with("javascript"));
     Ok(MangasPage {
         mangas,
         has_next_page,
     })
 }
 
-pub(crate) fn parse_details(doc: &Html, response_url: &str) -> Result<SManga, SourceError> {
-    let title_sel = parse_selector("h1.manga-detail__title")?;
-    let title = doc
-        .select(&title_sel)
-        .next()
-        .ok_or_else(|| missing("manga title"))?;
-
-    let mut manga = SManga {
-        url: strip_domain(response_url),
-        title: Some(jsoup_text(title)),
-        ..SManga::default()
-    };
-
-    let description_sel = parse_selector("div.details-dectiontion p")?;
-    manga.description = Some(elements_text(doc.select(&description_sel)));
-
-    if let Some(id) = cover_script_id(doc)? {
-        manga.thumbnail_url = Some(decrypt_url(&id));
-    }
-
-    manga.author = author(doc)?;
-    manga.status = status(doc)?;
-
-    let genre_sel = parse_selector("div.manga-detail__genres a")?;
-    let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
-    if !genres.is_empty() {
-        manga.genre = Some(genres.join(", "));
-    }
-
-    Ok(manga)
-}
-
-fn cover_script_id(doc: &Html) -> Result<Option<String>, SourceError> {
-    let sel = parse_selector("div#mangaKapakRes script")?;
-    let Some(script) = doc.select(&sel).next() else {
-        return Ok(None);
-    };
-    let data: String = script.text().collect();
-    let id = between(&data, "\"id\": '", "'");
-    if id.is_empty() {
-        Ok(None)
-    } else {
-        Ok(Some(id))
-    }
-}
-
-fn between(raw: &str, start: &str, end: &str) -> String {
-    let after = raw.split_once(start).map_or(raw, |(_, rest)| rest);
-    after
-        .split_once(end)
-        .map_or(after, |(head, _)| head)
-        .to_owned()
-}
-
-fn author(doc: &Html) -> Result<Option<String>, SourceError> {
-    let dt_sel = parse_selector("dl.manga-detail__facts dt")?;
-    for term in doc.select(&dt_sel) {
-        if !jsoup_text(term).to_lowercase().contains("yazar") {
-            continue;
-        }
-        if let Some(value) = term.next_sibling_element()
-            && value.value().name() == "dd"
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+    let fact_sel = sel("dl.manga-detail__facts > div")?;
+    let term_sel = sel("dt")?;
+    let value_sel = sel("dd")?;
+    let mut facts = HashMap::new();
+    for div in doc.select(&fact_sel) {
+        if let (Some(term), Some(value)) =
+            (div.select(&term_sel).next(), div.select(&value_sel).next())
         {
-            return Ok(Some(jsoup_text(value)));
+            facts.insert(jsoup_text(term), jsoup_text(value));
         }
     }
-    Ok(None)
-}
-
-fn status(doc: &Html) -> Result<i32, SourceError> {
-    let badge_sel = parse_selector("div.manga-detail__badges span")?;
-    let badges = elements_text(doc.select(&badge_sel)).to_lowercase();
-    Ok(if badges.contains("devam ediyor") {
-        1
-    } else if badges.contains("tamamlandı") {
-        2
-    } else {
-        0
+    let title = doc
+        .select(&sel("h1.manga-detail__title")?)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
+    let alt_titles = facts
+        .get("Diğer adı")
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty() && !s.eq_ignore_ascii_case(title.trim()))
+        .map_or_default(|s| vec![s.to_owned()]);
+    let thumbnail_url = doc
+        .select(&sel("div#mangaKapakRes img")?)
+        .next()
+        .map(|img| abs_url(base, img, "src"))
+        .filter(|u| !u.is_empty());
+    let author = facts
+        .get("Yazar")
+        .filter(|a| a.as_str() != "--" && !a.is_empty())
+        .cloned();
+    let badge_span = doc
+        .select(&sel("div.manga-detail__badges span")?)
+        .next()
+        .map_or_default(jsoup_text);
+    let status = match badge_span.as_str() {
+        "Devam ediyor" => 1,
+        "Tamamlandı" => 2,
+        _ => 0,
+    };
+    let original_language = doc
+        .select(&sel("div.manga-detail__badges a")?)
+        .next()
+        .map(jsoup_text)
+        .and_then(|t| comic_type_language(&t))
+        .map(str::to_owned);
+    let votes = doc
+        .select(&sel("[data-rating-count]")?)
+        .next()
+        .and_then(|el| parse_count(&jsoup_text(el)))
+        .and_then(|v| i32::try_from(v).ok());
+    let rating = doc
+        .select(&sel("[data-rating-average]")?)
+        .next()
+        .and_then(|el| jsoup_text(el).replace(',', ".").parse::<f64>().ok())
+        .and_then(|score| rating_from_scale(score, 5.0, votes));
+    let mut md = MarkdownDescription::default();
+    if let Some(desc) = doc
+        .select(&sel("div.manga-detail__description-copy")?)
+        .next()
+    {
+        md.description_html(&desc.inner_html(), base.as_str(), false);
+    }
+    let genres: Vec<String> = doc
+        .select(&sel(
+            "div.manga-detail__badges a, div.manga-detail__genres a",
+        )?)
+        .map(jsoup_text)
+        .filter(|g| !g.is_empty())
+        .collect();
+    let genre_joined = genres.join(", ");
+    let mut extra_info = Vec::new();
+    for label in ["Yıl", "Ekleyen"] {
+        if let Some(value) = facts.get(label).filter(|v| !v.trim().is_empty()) {
+            extra_info.push(ExtraInfo {
+                label: label.to_owned(),
+                value: value.clone(),
+            });
+        }
+    }
+    Ok(SManga {
+        url: base.path().to_owned(),
+        title: Some(title),
+        alt_titles,
+        thumbnail_url,
+        author,
+        status,
+        original_language,
+        rating,
+        description: md.build(),
+        genre: (!genre_joined.is_empty()).then_some(genre_joined),
+        genres,
+        extra_info,
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        initialized: true,
+        memo: Map::new(),
+        ..Default::default()
     })
 }
 
 pub(crate) fn parse_chapters(
     doc: &Html,
-    base: &str,
-    manga_title: &str,
-    now: i64,
+    base: &Url,
+    now_ms: i64,
 ) -> Result<Vec<SChapter>, SourceError> {
-    let row_sel = parse_selector("div.plylist-single")?;
-    let link_sel = parse_selector(".plylist-single-content > a")?;
-    let span_sel = parse_selector("span")?;
-    let date_sel = parse_selector(".manga-detail__chapter-date")?;
-
+    let item_sel = sel("div.plylist-single")?;
+    let link_sel = sel(".plylist-single-content > a")?;
+    let span_sel = sel("span")?;
+    let date_sel = sel(".manga-detail__chapter-date")?;
+    let views_sel = sel(".view-movi")?;
     let mut chapters = Vec::new();
-    for row in doc.select(&row_sel) {
-        let Some(link) = row.select(&link_sel).next() else {
+    for el in doc.select(&item_sel) {
+        let Some(link) = el.select(&link_sel).next() else {
             continue;
         };
-        let text = jsoup_text(link);
-        let chapter_name = text
-            .strip_prefix(manga_title)
-            .unwrap_or(&text)
-            .trim()
-            .to_owned();
-        let is_vip = row
-            .select(&span_sel)
-            .any(|span| jsoup_text(span).to_lowercase().contains("vip"));
-        let name = if is_vip {
-            format!("[VIP] {chapter_name}")
-        } else {
-            chapter_name
-        };
-        let date_upload = row
-            .select(&date_sel)
+        let is_vip = el.select(&span_sel).any(|s| jsoup_text(s).contains("VIP"));
+        let raw_href = link.attr("href").unwrap_or_default();
+        let tail = raw_href.rsplit('/').next().unwrap_or_default();
+        let parsed_num = tail
+            .replace(',', ".")
+            .parse::<f64>()
+            .ok()
+            .filter(|v| v.is_finite());
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32 (ADR-010)"
+        )]
+        let chapter_number = parsed_num.map_or(-1.0_f32, |v| v as f32);
+        let date_text = el.select(&date_sel).next().map_or_default(jsoup_text);
+        let views = el
+            .select(&views_sel)
             .next()
-            .map_or(0, |date| parse_date(&jsoup_text(date), now));
+            .and_then(|v| parse_count(&jsoup_text(v)));
         chapters.push(SChapter {
-            url: strip_domain(&abs_url(base, link, "href")),
-            name,
-            chapter_number: -1.0,
-            date_upload,
-            ..SChapter::default()
+            url: path_only(&abs_url(base, link, "href")),
+            name: jsoup_text(link),
+            chapter_number,
+            number: parsed_num.map(chapter_number_string),
+            date_upload: parse_relative_date(&date_text, now_ms),
+            content_access: if is_vip {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
+            stats: ChapterStats { views, likes: None },
+            memo: Map::new(),
+            ..Default::default()
         });
     }
     Ok(chapters)
 }
 
-fn script_selector() -> Result<scraper::Selector, SourceError> {
-    parse_selector("div.reading-content script, div.reading-content-manga script")
-}
-
-fn image_selector() -> Result<scraper::Selector, SourceError> {
-    parse_selector(
-        "div.reading-content img#mangaOkuResim, div.reading-content-manga img#mangaOkuResim",
-    )
-}
-
-pub(crate) fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
-    let mut urls = Vec::new();
-    for script in doc.select(&script_selector()?) {
-        let data: String = script.text().collect();
-        if !data.to_lowercase().contains("sifrecoz") {
-            continue;
-        }
-        let id = between(&data, "\"id\": '", "'");
-        if !id.is_empty() {
-            urls.push(decrypt_url(&id));
-        }
-    }
-    for image in doc.select(&image_selector()?) {
-        let src = abs_url(base, image, "src");
-        if !src.to_lowercase().contains("/content/img/") {
-            urls.push(src);
-        }
-    }
-    Ok(urls)
-}
-
-pub(crate) fn parse_date(text: &str, now: i64) -> i64 {
-    let digits: String = text.chars().filter(char::is_ascii_digit).collect();
-    let num = i64::from(digits.parse::<u32>().unwrap_or(1));
-    let lower = text.to_lowercase();
-    if lower.contains("dakika") {
-        now - num * 60_000
-    } else if lower.contains("saat") {
-        now - num * 3_600_000
-    } else if lower.contains("gün") {
-        now - num * 86_400_000
-    } else if lower.contains("hafta") {
-        now - num * 7 * 86_400_000
-    } else if lower.contains("ay") {
-        months_before(now, num)
-    } else if lower.contains("yıl") {
-        months_before(now, num.saturating_mul(12))
+pub(crate) fn parse_relative_date(date: &str, now_ms: i64) -> i64 {
+    let amount = date
+        .split(' ')
+        .next()
+        .and_then(|s| s.parse::<i64>().ok())
+        .unwrap_or(0);
+    let unit_ms: i64 = if date.contains("dakika") {
+        60_000
+    } else if date.contains("saat") {
+        3_600_000
+    } else if date.contains("gün") {
+        86_400_000
+    } else if date.contains("hafta") {
+        7 * 86_400_000
+    } else if date.contains("ay") {
+        30 * 86_400_000
+    } else if date.contains("yıl") {
+        365 * 86_400_000
     } else {
-        now
-    }
-}
-
-fn months_before(now_ms: i64, months: i64) -> i64 {
-    let Some(moment) = chrono::DateTime::from_timestamp_millis(now_ms) else {
-        return now_ms;
+        0
     };
-    let Ok(months) = u32::try_from(months) else {
-        return now_ms;
-    };
-    moment
-        .naive_utc()
-        .checked_sub_months(Months::new(months))
-        .map_or(now_ms, |shifted| shifted.and_utc().timestamp_millis())
+    now_ms.saturating_sub(unit_ms.saturating_mul(amount))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn at(text: &str) -> i64 {
-        chrono::NaiveDate::parse_from_str(text, "%Y-%m-%dT%H:%M:%S")
-            .unwrap()
-            .and_hms_opt(12, 0, 0)
-            .unwrap()
-            .and_utc()
-            .timestamp_millis()
-    }
-
     #[test]
-    fn relative_dates_subtract_the_unit() {
-        let now = at("2026-12-07T00:00:00");
-        assert_eq!(parse_date("5 dakika önce", now), now - 5 * 60_000);
-        assert_eq!(parse_date("3 saat önce", now), now - 3 * 3_600_000);
-        assert_eq!(parse_date("2 gün önce", now), now - 2 * 86_400_000);
-        assert_eq!(parse_date("1 hafta önce", now), now - 7 * 86_400_000);
-    }
-
-    #[test]
-    fn relative_months_and_years_are_calendar_based() {
-        let now = at("2026-12-07T00:00:00");
-        assert_eq!(parse_date("4 ay önce", now), at("2026-08-07T00:00:00"));
-        assert_eq!(parse_date("6 yıl önce", now), at("2020-12-07T00:00:00"));
-    }
-
-    #[test]
-    fn unknown_text_keeps_the_current_time() {
-        let now = at("2026-12-07T00:00:00");
-        assert_eq!(parse_date("az önce", now), now);
-        assert_eq!(parse_date("", now), now);
-        assert_eq!(parse_date("bugün", now), now - 86_400_000);
-    }
-
-    #[test]
-    fn month_subtraction_clamps_the_day() {
-        let now = at("2026-03-31T00:00:00");
-        assert_eq!(parse_date("1 ay önce", now), at("2026-02-28T00:00:00"));
-    }
-
-    #[test]
-    fn between_keeps_the_text_when_a_delimiter_is_missing() {
-        assert_eq!(between("abc", "\"id\": '", "'"), "abc");
-        assert_eq!(between("x\"id\": 'v1'", "\"id\": '", "'"), "v1");
-    }
-
-    #[test]
-    fn decrypt_urls_percent_encode_the_id() {
+    fn parses_turkish_relative_dates() {
+        let now = 1_700_000_000_000;
         assert_eq!(
-            decrypt_url("a+/="),
-            "https://mangabahcesi.com/decrypt?id=a%2B%2F%3D"
+            parse_relative_date("2 hafta önce", now),
+            now - 14 * 86_400_000
         );
+        assert_eq!(parse_relative_date("3 saat önce", now), now - 3 * 3_600_000);
     }
 }

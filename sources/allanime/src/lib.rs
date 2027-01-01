@@ -14,9 +14,10 @@ use ext_common::api::{
 use ext_common::{Net, RateLimit, Request};
 use options::Preferences;
 use percent_encoding::percent_decode_str;
+use regex::Regex;
 use serde::Serialize;
 use serde_json::Value;
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 use tokio::sync::RwLock;
 use url::Url;
 
@@ -360,7 +361,8 @@ impl Source for AllManga {
                 has_next_page: false,
             });
         }
-        let variables = options::variables(page, query, filters, self.prefs.read().await.adult);
+        let cleaned = clean_query(query);
+        let variables = options::variables(page, &cleaned, filters, self.prefs.read().await.adult);
         let data = self
             .graphql(include_str!("search.graphql"), variables, None)
             .await?;
@@ -454,4 +456,13 @@ impl Source for AllManga {
         }
         Ok(prefs.list())
     }
+}
+
+static UNSEARCHABLE_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    #[expect(clippy::expect_used, reason = "static regex pattern is valid")]
+    Regex::new(r#"(?:['’]s\b|['’"&\s])+"#).expect("valid regex")
+});
+
+fn clean_query(query: &str) -> String {
+    UNSEARCHABLE_REGEX.replace_all(query, " ").trim().to_owned()
 }

@@ -1,7 +1,8 @@
 use chrono::DateTime;
 use ext_common::{
-    api::{SChapter, SManga},
+    api::{ChapterStats, ChapterThumbnail, ContentAccess, MangaStats, SChapter, SManga},
     markdown::MarkdownDescription,
+    metadata::{chapter_number_string, comic_type_language},
 };
 use serde::Deserialize;
 use serde_json::Value;
@@ -99,6 +100,20 @@ impl Content {
                 path
             }
         };
+        let original_language = meta
+            .origin
+            .as_deref()
+            .or(Some(self.kind.as_str()))
+            .and_then(|value| match value.trim().to_ascii_lowercase().as_str() {
+                "japan" | "japanese" | "jp" | "ja" => Some("ja"),
+                "korea" | "korean" | "south korea" | "kr" | "ko" => Some("ko"),
+                "china" | "chinese" | "cn" | "zh" => Some("zh"),
+                "taiwan" | "tw" | "zh-hant" => Some("zh-Hant"),
+                "english" | "en" | "usa" | "us" => Some("en"),
+                "arabic" | "ar" => Some("ar"),
+                other => comic_type_language(other),
+            })
+            .map(str::to_owned);
         let mut genres = vec![capitalized(&self.kind)];
         genres.extend(meta.origin.map(|s| capitalized(&s)));
         genres.extend(meta.year);
@@ -126,6 +141,13 @@ impl Content {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title),
+            alt_titles: titles,
+            original_language,
+            stats: MangaStats {
+                views: None,
+                likes: None,
+                followers: self.favorites_count.and_then(|n| i64::try_from(n).ok()),
+            },
             thumbnail_url: self
                 .cover_image
                 .or(meta.cover_image)
@@ -173,8 +195,17 @@ pub(crate) struct Chapter {
     language: String,
     translator: Option<String>,
     published_at: Option<String>,
+    #[serde(default)]
+    views: Option<i64>,
+    #[serde(default)]
+    metadata: Option<ChapterMetadata>,
     #[serde(flatten)]
     locks: Locks,
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ChapterMetadata {
+    chapter_image_url: Option<String>,
 }
 #[derive(Default, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -205,6 +236,21 @@ impl Chapter {
             url: self.id.to_string(),
             name,
             chapter_number: number.parse().unwrap_or(-1.0),
+            number: number.parse::<f64>().ok().map(chapter_number_string),
+            thumbnail: self
+                .metadata
+                .and_then(|m| m.chapter_image_url)
+                .filter(|url| !url.trim().is_empty())
+                .and_then(|url| ChapterThumbnail::clamped(url, 1.0)),
+            content_access: if locked {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
+            stats: ChapterStats {
+                views: self.views,
+                likes: None,
+            },
             date_upload: self
                 .published_at
                 .and_then(|s| DateTime::parse_from_rfc3339(&s).ok())

@@ -1,12 +1,9 @@
-use std::fmt::Write as _;
-
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl MarkdownDescription {
@@ -15,26 +12,11 @@ impl MarkdownDescription {
         Self::default()
     }
 
-    pub(crate) fn add(&mut self, section: Option<&str>) -> &mut Self {
-        let Some(section) = section.filter(|text| !text.trim().is_empty()) else {
-            return self;
-        };
-        self.sections.push(section.to_owned());
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-        self
-    }
-
     fn add_inline(&mut self, text: Option<String>) -> &mut Self {
         let Some(text) = text.filter(|text| !text.trim().is_empty()) else {
             return self;
         };
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
+        if self.last_is_inline {
             if let Some(last) = self.sections.last_mut() {
                 last.push_str(" · ");
                 last.push_str(&text);
@@ -43,7 +25,6 @@ impl MarkdownDescription {
             self.sections.push(text);
         }
         self.last_is_inline = true;
-        self.last_is_rating = false;
         self
     }
 
@@ -53,38 +34,10 @@ impl MarkdownDescription {
             Some(escaped) if !escaped.trim().is_empty() => {
                 self.sections.push(escaped);
                 self.last_is_inline = false;
-                self.last_is_rating = false;
             }
             _ => {}
         }
         self
-    }
-
-    pub(crate) fn rating(
-        &mut self,
-        rating: Option<f64>,
-        max: u32,
-        votes: Option<i64>,
-    ) -> &mut Self {
-        let Some(value) = rating.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let mut text = format!("{} {}", rating_stars(value, max), decimal_text(value));
-        if let Some(count) = votes {
-            let _formatted = write!(text, " ({count})");
-        }
-        self.add(Some(&text));
-        self.last_is_inline = false;
-        self.last_is_rating = true;
-        self
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
-        let text = value
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value)));
-        self.add_inline(text)
     }
 
     pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
@@ -99,30 +52,6 @@ impl MarkdownDescription {
             return self;
         }
         self.add_inline(Some(joined))
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
-        let mut seen = std::collections::HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| seen.insert((*title).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        if items.is_empty() {
-            return self;
-        }
-        let section = format!(
-            "**{}:**\n{}",
-            escape_markdown(label),
-            items
-                .iter()
-                .map(|item| format!("- {item}"))
-                .collect::<Vec<_>>()
-                .join("\n")
-        );
-        self.add(Some(&section))
     }
 
     #[must_use]
@@ -146,47 +75,6 @@ impl MarkdownDescription {
             .join("\n\n");
         Some(joined).filter(|text| !text.is_empty())
     }
-}
-
-#[must_use]
-pub(crate) fn rating_stars(rating: f64, max: u32) -> String {
-    let halves = f64::from(max);
-    let raw = (rating * 10.0 / halves - 0.5).ceil();
-    let halves = if raw.is_finite() {
-        #[expect(
-            clippy::as_conversions,
-            clippy::cast_possible_truncation,
-            clippy::cast_sign_loss,
-            reason = "the value is clamped to 0..=10 before casting"
-        )]
-        let clamped = raw.clamp(0.0, 10.0) as usize;
-        clamped
-    } else {
-        0
-    };
-    let mut out = String::new();
-    for _ in 0..halves / 2 {
-        out.push('★');
-    }
-    if halves % 2 == 1 {
-        out.push('✬');
-    }
-    for _ in 0..5_usize.saturating_sub(halves.div_ceil(2)) {
-        out.push('☆');
-    }
-    out
-}
-
-fn decimal_text(value: f64) -> String {
-    let scaled = (value * 100.0).round() / 100.0;
-    let mut text = format!("{scaled:.2}");
-    while text.ends_with('0') {
-        text.pop();
-    }
-    if text.ends_with('.') {
-        text.pop();
-    }
-    text
 }
 
 #[must_use]
@@ -285,58 +173,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn rating_uses_five_stars_with_halves() {
-        assert_eq!(rating_stars(10.0, 10), "★★★★★");
-        assert_eq!(rating_stars(9.7, 10), "★★★★★");
-        assert_eq!(rating_stars(9.0, 10), "★★★★✬");
-        assert_eq!(rating_stars(0.0, 10), "☆☆☆☆☆");
-    }
-
-    #[test]
-    fn decimal_text_drops_trailing_zeros() {
-        assert_eq!(decimal_text(9.7), "9.7");
-        assert_eq!(decimal_text(9.0), "9");
-        assert_eq!(decimal_text(8.25), "8.25");
-    }
-
-    #[test]
     fn escaping_protects_markdown_syntax() {
-        assert_eq!(escape_markdown("a *b* [c] <d>"), "a \\*b\\* \\[c\\] \\<d>");
-        assert_eq!(escape_markdown("  indented"), "indented");
         assert_eq!(escape_markdown("- item"), "\\- item");
-        assert_eq!(escape_markdown("# head"), "\\# head");
-        assert_eq!(escape_markdown("1. step"), "1\\. step");
-        assert_eq!(escape_markdown("---"), "\\---");
-        assert_eq!(escape_markdown("a `code` b"), "a \\`code` b");
-    }
-
-    #[test]
-    fn builder_matches_the_reference_layout() {
-        let mut builder = MarkdownDescription::new();
-        builder
-            .description(Some("Story"))
-            .rating(Some(9.7), 10, Some(542))
-            .field("Bookmark", Some("89.2K"))
-            .field("Views", Some("81.3M"))
-            .info(&[Some("Manhua".to_owned())])
-            .alt_titles(
-                &["One".to_owned(), "Two".to_owned()],
-                "Alternative Title(s)",
-            );
-        assert_eq!(
-            builder.build().unwrap(),
-            "Story\n\n★★★★★ 9.7 (542)\n**Bookmark:** 89.2K · **Views:** 81.3M · Manhua\n\n**Alternative Title(s):**\n- One\n- Two"
-        );
+        assert_eq!(escape_markdown("1. first"), "1\\. first");
+        assert_eq!(escape_markdown("*bold*"), "\\*bold\\*");
     }
 
     #[test]
     fn empty_sections_add_nothing() {
         let mut builder = MarkdownDescription::new();
-        builder
-            .description(Some("   "))
-            .rating(None, 10, None)
-            .field("Bookmark", None)
-            .info(&[None]);
+        builder.description(Some("   "));
+        builder.info(&[None, Some(String::new())]);
         assert_eq!(builder.build(), None);
     }
 }

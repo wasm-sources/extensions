@@ -1,23 +1,23 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub(crate) const SORTS: [(&str, &str); 5] = [
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Populaires", "popular"),
     ("Récemment mis à jour", "updated"),
     ("Récemment ajoutés", "new"),
-    ("Alphabétique (A-Z)", "az"),
+    ("Alphabétique", "az"),
     ("Meilleures notes", "rating"),
 ];
 
-pub(crate) const TYPES: [(&str, &str); 3] =
-    [("Tous", ""), ("Manhwa", "webtoon"), ("Manga", "manga")];
+pub(crate) const TYPES: &[(&str, &str)] =
+    &[("Tous", ""), ("Manhwa", "webtoon"), ("Manga", "manga")];
 
-pub(crate) const STATUS_OPTIONS: [(&str, &str); 3] = [
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("En cours", "ongoing"),
     ("Terminé", "completed"),
     ("En pause", "hiatus"),
 ];
 
-pub(crate) const MIN_CHAPTERS: [(&str, &str); 7] = [
+pub(crate) const MIN_CHAPTERS: &[(&str, &str)] = &[
     ("Tous", ""),
     ("10+", "10"),
     ("50+", "50"),
@@ -27,23 +27,24 @@ pub(crate) const MIN_CHAPTERS: [(&str, &str); 7] = [
     ("500+", "500"),
 ];
 
-pub(crate) const SORT_POSITION: i32 = 1;
-pub(crate) const TYPE_POSITION: i32 = 2;
-pub(crate) const STATUS_POSITION: i32 = 3;
-pub(crate) const MIN_CHAPTERS_POSITION: i32 = 4;
-pub(crate) const PREMIUM_POSITION: i32 = 5;
-
-#[must_use]
-pub(crate) fn filters() -> Vec<Filter> {
-    vec![
+pub(crate) fn filter_list(genres: Option<&[String]>) -> Vec<Filter> {
+    let mut filters = vec![
         Filter::Header {
             name: "Les filtres sont ignorés par la recherche texte".to_owned(),
         },
-        select("Trier par", &SORTS),
-        select("Type", &TYPES),
+        Filter::Select {
+            name: "Trier par".to_owned(),
+            values: SORTS.iter().map(|(label, _)| (*label).to_owned()).collect(),
+            default: 0,
+        },
+        Filter::Select {
+            name: "Type".to_owned(),
+            values: TYPES.iter().map(|(label, _)| (*label).to_owned()).collect(),
+            default: 0,
+        },
         Filter::Group {
             name: "Statut".to_owned(),
-            filters: STATUS_OPTIONS
+            filters: STATUSES
                 .iter()
                 .map(|(label, _)| Filter::CheckBox {
                     name: (*label).to_owned(),
@@ -51,153 +52,116 @@ pub(crate) fn filters() -> Vec<Filter> {
                 })
                 .collect(),
         },
-        select("Minimum de chapitres", &MIN_CHAPTERS),
+        Filter::Select {
+            name: "Minimum de chapitres".to_owned(),
+            values: MIN_CHAPTERS
+                .iter()
+                .map(|(label, _)| (*label).to_owned())
+                .collect(),
+            default: 0,
+        },
         Filter::CheckBox {
             name: "Premium uniquement".to_owned(),
             default: false,
         },
-        Filter::Separator {
-            name: String::new(),
-        },
-        Filter::Header {
-            name: "Tap 'Reset' to load filters".to_owned(),
-        },
-    ]
-}
-
-fn select(name: &str, options: &[(&str, &str)]) -> Filter {
-    Filter::Select {
-        name: name.to_owned(),
-        values: options
-            .iter()
-            .map(|(label, _)| (*label).to_owned())
-            .collect(),
-        default: 0,
+    ];
+    if let Some(genres) = genres {
+        filters.push(Filter::Group {
+            name: "Genres".to_owned(),
+            filters: genres
+                .iter()
+                .map(|name| Filter::CheckBox {
+                    name: name.clone(),
+                    default: false,
+                })
+                .collect(),
+        });
     }
+    filters
 }
 
-#[must_use]
-pub(crate) fn selected(
-    changes: &[FilterChange],
-    position: i32,
-    options: &[(&str, &str)],
-) -> String {
-    let state = changes
-        .iter()
-        .rev()
-        .find(|change| change.position == position)
-        .and_then(|change| change.select_state)
-        .and_then(|state| usize::try_from(state).ok())
-        .filter(|state| *state < options.len())
-        .unwrap_or(0);
-    options
-        .get(state)
-        .map_or_else(String::new, |(_, value)| (*value).to_owned())
-}
+pub(crate) fn query_params(
+    filters: &[FilterChange],
+    genres: Option<&[String]>,
+) -> Vec<(String, String)> {
+    let mut sort = Some("popular");
+    let mut media_type = "";
+    let mut statuses = Vec::new();
+    let mut min_chapters = "";
+    let mut premium = false;
+    let mut selected_genres = Vec::new();
 
-#[must_use]
-pub(crate) fn selected_status(changes: &[FilterChange]) -> String {
-    let mut states = [false; STATUS_OPTIONS.len()];
-    for change in changes
-        .iter()
-        .filter(|change| change.position == STATUS_POSITION)
+    for change in filters {
+        match change.position {
+            1 => {
+                if let Some(idx) = change.select_state.and_then(|i| usize::try_from(i).ok())
+                    && let Some((_, val)) = SORTS.get(idx)
+                {
+                    sort = Some(*val);
+                }
+            }
+            2 => {
+                if let Some(idx) = change.select_state.and_then(|i| usize::try_from(i).ok())
+                    && let Some((_, val)) = TYPES.get(idx)
+                {
+                    media_type = val;
+                }
+            }
+            3 => {
+                if let Some(inner) = change.group_change.as_deref()
+                    && inner.check_box_state == Some(true)
+                    && let Some(idx) = usize::try_from(inner.position).ok()
+                    && let Some((_, val)) = STATUSES.get(idx)
+                {
+                    statuses.push(*val);
+                }
+            }
+            4 => {
+                if let Some(idx) = change.select_state.and_then(|i| usize::try_from(i).ok())
+                    && let Some((_, val)) = MIN_CHAPTERS.get(idx)
+                {
+                    min_chapters = val;
+                }
+            }
+            5 => {
+                if let Some(checked) = change.check_box_state {
+                    premium = checked;
+                }
+            }
+            6 => {
+                if let Some(inner) = change.group_change.as_deref()
+                    && inner.check_box_state == Some(true)
+                    && let Some(idx) = usize::try_from(inner.position).ok()
+                    && let Some(name) = genres.and_then(|list| list.get(idx))
+                {
+                    selected_genres.push(name.clone());
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let mut params = Vec::new();
+    if let Some(val) = sort
+        && !val.is_empty()
+        && val != "updated"
     {
-        if let Some(inner) = change.group_change.as_deref()
-            && let Some(checked) = inner.check_box_state
-            && let Ok(position) = usize::try_from(inner.position)
-            && let Some(slot) = states.get_mut(position)
-        {
-            *slot = checked;
-        }
+        params.push(("sort".to_owned(), val.to_owned()));
     }
-    STATUS_OPTIONS
-        .iter()
-        .zip(states)
-        .filter_map(|((_, value), checked)| checked.then_some(*value))
-        .collect::<Vec<_>>()
-        .join(",")
-}
-
-#[must_use]
-pub(crate) fn premium_only(changes: &[FilterChange]) -> bool {
-    changes
-        .iter()
-        .rev()
-        .find(|change| change.position == PREMIUM_POSITION)
-        .and_then(|change| change.check_box_state)
-        .unwrap_or(false)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn change(position: i32, state: i32) -> FilterChange {
-        FilterChange {
-            position,
-            select_state: Some(state),
-            ..FilterChange::default()
-        }
+    if !media_type.is_empty() {
+        params.push(("types".to_owned(), media_type.to_owned()));
     }
-
-    fn group_change(position: i32, inner_position: i32) -> FilterChange {
-        FilterChange {
-            position,
-            group_change: Some(Box::new(FilterChange {
-                position: inner_position,
-                check_box_state: Some(true),
-                ..FilterChange::default()
-            })),
-            ..FilterChange::default()
-        }
+    if !statuses.is_empty() {
+        params.push(("status".to_owned(), statuses.join(",")));
     }
-
-    #[test]
-    fn the_sort_filter_sits_after_the_header() {
-        let filters = filters();
-        assert!(matches!(
-            filters.first(),
-            Some(Filter::Header { name }) if name == "Les filtres sont ignorés par la recherche texte"
-        ));
-        assert!(matches!(
-            filters.get(1),
-            Some(Filter::Select { name, default: 0, .. }) if name == "Trier par"
-        ));
-        assert!(matches!(
-            filters.get(7),
-            Some(Filter::Header { name }) if name == "Tap 'Reset' to load filters"
-        ));
+    if !min_chapters.is_empty() {
+        params.push(("min_chapters".to_owned(), min_chapters.to_owned()));
     }
-
-    #[test]
-    fn status_checkboxes_join_into_comma_separated_values() {
-        let changes = vec![
-            group_change(STATUS_POSITION, 0),
-            group_change(STATUS_POSITION, 2),
-        ];
-        assert_eq!(selected_status(&changes), "ongoing,hiatus");
-        assert_eq!(selected_status(&[]), "");
+    if premium {
+        params.push(("premium".to_owned(), "1".to_owned()));
     }
-
-    #[test]
-    fn selections_map_to_the_uri_parts() {
-        assert_eq!(selected(&[], SORT_POSITION, &SORTS), "popular");
-        assert_eq!(selected(&[change(1, 2)], SORT_POSITION, &SORTS), "new");
-        assert_eq!(selected(&[change(2, 1)], TYPE_POSITION, &TYPES), "webtoon");
-        assert_eq!(
-            selected(&[change(4, 3)], MIN_CHAPTERS_POSITION, &MIN_CHAPTERS),
-            "100"
-        );
+    if !selected_genres.is_empty() {
+        params.push(("genres".to_owned(), selected_genres.join(",")));
     }
-
-    #[test]
-    fn the_premium_checkbox_is_read_from_its_change() {
-        assert!(!premium_only(&[]));
-        let checked = vec![FilterChange {
-            position: PREMIUM_POSITION,
-            check_box_state: Some(true),
-            ..FilterChange::default()
-        }];
-        assert!(premium_only(&checked));
-    }
+    params
 }

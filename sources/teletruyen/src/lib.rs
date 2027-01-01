@@ -4,21 +4,22 @@ mod settings;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::sync::{Arc, LazyLock};
+use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
 use chrono::{FixedOffset, NaiveDate, TimeZone};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ContentRating, ExtraInfo, Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage,
+    Page, PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use regex::Regex;
 use scraper::{Element, ElementRef, Html};
 use tokio::sync::mpsc::Sender;
 use url::{Url, form_urlencoded};
 
-use crate::html::{abs_url, jsoup_text, jsoup_text_without, parse_selector, strip_domain};
+use crate::html::{abs_url, jsoup_text, parse_selector};
 use crate::settings::Settings;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -26,15 +27,26 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://teletruyen.com";
 const SOURCE_ID: i64 = 7_833_855_011_739_264_901;
 const VIETNAM_OFFSET_SECONDS: i32 = 7 * 60 * 60;
-const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+const OLD_IMAGE_HOSTS: &[&str] = &["imgvip.site", "anhtruyen.site", "imgmoi.store"];
+const ADULT_TAGS: &[&str] = &["18+", "19+", "21+"];
+const PLACEHOLDERS: &[&str] = &["", "đang cập nhật", "chưa cập nhật", "không có"];
+const LIST_OPTIONS: &[(&str, &str)] = &[
+    ("Xem nhiều", "danh-sach/xem-nhieu"),
+    ("Mới cập nhật", "danh-sach/truyen-moi-cap-nhat"),
+    ("Mới đăng", "danh-sach/truyen-tranh-moi"),
+    ("Trọn bộ", "danh-sach/tron-bo"),
+];
 
-static CHAPTER_NAME_RE: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"(?i)Chap\s+(\d+(?:\.\d+)?)").ok());
+static RATING_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"^([\d.]+) .* ([1-9]\d*) đánh giá").ok());
+static COUNT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
 
 pub struct TeleTruyen {
     info: SourceInfo,
     net: Net,
     settings: Settings,
+    genres: Mutex<Option<Vec<(String, String)>>>,
 }
 
 impl TeleTruyen {
@@ -53,6 +65,7 @@ impl TeleTruyen {
             },
             net,
             settings: Settings::new(BASE_URL),
+            genres: Mutex::new(None),
         }
     }
 
@@ -64,6 +77,13 @@ impl TeleTruyen {
         Url::parse(url).map_err(|error| SourceError::Other(format!("invalid url: {error}")))
     }
 
+    fn cached_genres(&self) -> Option<Vec<(String, String)>> {
+        self.genres
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+    }
+
     async fn get_doc(&self, url: String) -> Result<(Html, Url), SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
         let doc = Html::parse_document(&response.text());
@@ -71,24 +91,22 @@ impl TeleTruyen {
         Ok((doc, base))
     }
 
-    async fn list(&self, page: i32, sort_path: &str) -> Result<MangasPage, SourceError> {
-        let url = format!("{}/danh-sach/{sort_path}?page={page}", self.base_url());
-        let (doc, base) = self.get_doc(url).await?;
-        parse_manga_list(&doc, &base, page)
-    }
-
-    async fn search_list(&self, page: i32, query: &str) -> Result<MangasPage, SourceError> {
-        let base = self.base_url();
-        let url = if query.trim().is_empty() {
-            format!("{base}/tim-kiem-nang-cao?page={page}")
-        } else {
-            format!(
-                "{base}/tim-kiem-nang-cao?keyword={}&page={page}",
-                encode_url(query)
-            )
+    async fn fetch_manga_list(
+        &self,
+        path: &str,
+        page: i32,
+        query: Option<&str>,
+    ) -> Result<MangasPage, SourceError> {
+        let base_url = self.base_url();
+        let url = match query {
+            Some(keyword) => format!(
+                "{base_url}/{path}?keyword={}&page={page}",
+                encode_url(keyword)
+            ),
+            None => format!("{base_url}/{path}?page={page}"),
         };
         let (doc, doc_base) = self.get_doc(url).await?;
-        parse_manga_list(&doc, &doc_base, page)
+        parse_manga_list(&doc, &doc_base, &base_url)
     }
 }
 
@@ -96,39 +114,94 @@ fn encode_url(value: &str) -> String {
     form_urlencoded::byte_serialize(value.as_bytes()).collect()
 }
 
-fn parse_manga_list(doc: &Html, base: &Url, page: i32) -> Result<MangasPage, SourceError> {
-    let card_selector = parse_selector(".comic-item")?;
-    let link_selector = parse_selector("a[href]:has(h3.comic-title)")?;
-    let image_selector = parse_selector("img")?;
-    let mangas = doc
-        .select(&card_selector)
-        .filter_map(|card| card.select(&link_selector).next().map(|link| (card, link)))
-        .map(|(card, link)| SManga {
-            url: strip_domain(&abs_url(base, link, "href")),
-            title: Some(jsoup_text(link)),
-            thumbnail_url: card
-                .select(&image_selector)
-                .next()
-                .map(|image| thumbnail(base, image))
-                .filter(|url| !url.is_empty()),
-            ..SManga::default()
-        })
-        .collect();
-    let next = format!("a[href*='page={}']", page + 1);
-    let next_selector = parse_selector(&next)?;
-    Ok(MangasPage {
-        mangas,
-        has_next_page: doc.select(&next_selector).next().is_some(),
-    })
+fn is_placeholder(text: &str) -> bool {
+    PLACEHOLDERS.contains(&text.to_lowercase().as_str())
 }
 
-fn thumbnail(base: &Url, image: scraper::ElementRef<'_>) -> String {
-    let data_src = abs_url(base, image, "data-src");
-    if data_src.is_empty() {
-        abs_url(base, image, "src")
-    } else {
-        data_src
+fn parse_count(raw: &str) -> Option<i64> {
+    let captures = COUNT_RE.as_ref()?.captures(raw)?;
+    let number = captures.get(1)?.as_str();
+    let suffix = captures.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let scaled = number.replace(',', ".").parse::<f64>().ok()? * multiplier;
+    if !scaled.is_finite() {
+        return None;
     }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count value is finite"
+    )]
+    Some(scaled.round() as i64)
+}
+
+fn cover_url(base_url: &str, image: ElementRef<'_>) -> Option<String> {
+    let raw = image.attr("data-src")?.trim();
+    if raw.is_empty() {
+        return None;
+    }
+    let after = raw.split_once("/storage/").map_or(raw, |(_, rest)| rest);
+    if after.starts_with("http") {
+        Some(after.to_owned())
+    } else {
+        Some(format!("{base_url}/storage/{after}"))
+    }
+}
+
+fn manga_from_element(
+    element: ElementRef<'_>,
+    base: &Url,
+    base_url: &str,
+) -> Result<Option<SManga>, SourceError> {
+    let link_sel = parse_selector("a")?;
+    let title_sel = parse_selector("h3.comic-title")?;
+    let img_sel = parse_selector("img")?;
+    let Some(link) = element.select(&link_sel).next() else {
+        return Ok(None);
+    };
+    let Some(title) = element.select(&title_sel).next() else {
+        return Ok(None);
+    };
+    let href = abs_url(base, link, "href");
+    let slug = Url::parse(&href)
+        .ok()
+        .and_then(|u| {
+            u.path_segments()
+                .and_then(|mut s| s.next().map(str::to_owned))
+        })
+        .unwrap_or_default();
+    Ok(Some(SManga {
+        url: format!("/{slug}"),
+        title: Some(jsoup_text(title)),
+        thumbnail_url: element
+            .select(&img_sel)
+            .next()
+            .and_then(|img| cover_url(base_url, img)),
+        ..SManga::default()
+    }))
+}
+
+fn parse_manga_list(doc: &Html, base: &Url, base_url: &str) -> Result<MangasPage, SourceError> {
+    let card_sel = parse_selector(".comic-list .comic-item")?;
+    let next_sel = parse_selector("ul.pager li.next:not(.disabled)")?;
+    let mut mangas = Vec::new();
+    for card in doc.select(&card_sel) {
+        if let Some(manga) = manga_from_element(card, base, base_url)? {
+            mangas.push(manga);
+        }
+    }
+    Ok(MangasPage {
+        mangas,
+        has_next_page: doc.select(&next_sel).next().is_some(),
+    })
 }
 
 fn parse_date(text: &str) -> i64 {
@@ -152,105 +225,203 @@ fn parse_date(text: &str) -> i64 {
         .map_or(0, |datetime| datetime.timestamp_millis())
 }
 
-fn status_of(doc: &Html) -> Result<i32, SourceError> {
-    let strong_selector = parse_selector(".comic-intro-text strong")?;
-    let status = doc.select(&strong_selector).find_map(|strong| {
-        let own = jsoup_text(strong);
-        if !own.starts_with("Tình trạng:") {
-            return None;
+fn strong_following_span(
+    scope: ElementRef<'_>,
+    needle: &str,
+) -> Result<Option<String>, SourceError> {
+    let strong_sel = parse_selector("strong")?;
+    for strong in scope.select(&strong_sel) {
+        if jsoup_text(strong).contains(needle)
+            && let Some(span) = strong.next_sibling_element()
+            && span.value().name() == "span"
+        {
+            return Ok(Some(jsoup_text(span)));
         }
-        let span = strong.next_sibling_element()?;
-        (span.value().name() == "span").then(|| jsoup_text(span))
-    });
-    Ok(status.map_or(0, |label| {
-        if label.contains("Đang tiến hành") {
-            1
-        } else if label.contains("Đã hoàn thành") {
-            2
-        } else {
-            0
-        }
-    }))
+    }
+    Ok(None)
 }
 
-fn parse_details(doc: &Html, manga: &SManga, base: &Url) -> Result<SManga, SourceError> {
-    let title_selector = parse_selector("h2.info-title")?;
-    let author_selector = parse_selector("a[href*='/tac-gia/']")?;
-    let genre_selector = parse_selector(".comic-info a[href*='/the-loai/']")?;
-    let info_selector = parse_selector(".comic-info")?;
-    let image_selector = parse_selector(".col-sm-4 > img")?;
-    let description_selector = parse_selector("div.hide-long-text")?;
-    let shadow_selector = parse_selector(".hide-long-text-shadow")?;
+fn parse_rating(info: ElementRef<'_>) -> Result<Option<ext_common::api::MangaRating>, SourceError> {
+    Ok(info
+        .select(&parse_selector("#vote-desc")?)
+        .next()
+        .and_then(|el| {
+            let text = jsoup_text(el);
+            let captures = RATING_RE.as_ref()?.captures(&text)?;
+            let value: f64 = captures.get(1)?.as_str().parse().ok()?;
+            let votes: i32 = captures.get(2)?.as_str().parse().ok()?;
+            rating_from_scale(value, 10.0, Some(votes))
+        }))
+}
 
+fn content_rating_from_genres(genres: &[String]) -> Option<ContentRating> {
+    if ADULT_TAGS.iter().any(|tag| genres.iter().any(|g| g == tag)) {
+        Some(ContentRating::Adults)
+    } else if genres.iter().any(|g| g == "16+") {
+        Some(ContentRating::Mature)
+    } else if genres.iter().any(|g| g == "15+") {
+        Some(ContentRating::Teen)
+    } else {
+        None
+    }
+}
+
+fn parse_details(doc: &Html, url: &str, base_url: &str) -> Result<SManga, SourceError> {
+    let info = doc
+        .select(&parse_selector(".comic-info")?)
+        .next()
+        .ok_or_else(|| SourceError::Other("comic-info not found".to_owned()))?;
     let title = doc
-        .select(&title_selector)
+        .select(&parse_selector(".info-title")?)
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("info-title not found".to_owned()))?;
-    let mut genre_urls: Vec<String> = Vec::new();
-    let mut genres: Vec<String> = Vec::new();
-    for link in doc.select(&genre_selector) {
-        let href = link.attr("href").unwrap_or_default().to_owned();
-        if genre_urls.contains(&href) {
-            continue;
-        }
-        genre_urls.push(href);
-        genres.push(jsoup_text(link));
-    }
+    let genres: Vec<String> = info
+        .select(&parse_selector(".tags a")?)
+        .map(jsoup_text)
+        .collect();
+    let alt_titles = strong_following_span(info, "Tên khác")?.map_or_default(|raw| {
+        raw.split(';')
+            .map(|part| {
+                let trimmed = part.trim();
+                trimmed
+                    .strip_prefix('(')
+                    .and_then(|s| s.strip_suffix(')'))
+                    .unwrap_or(trimmed)
+                    .to_owned()
+            })
+            .filter(|part| !is_placeholder(part))
+            .collect()
+    });
+    let authors: Vec<String> = info
+        .select(&parse_selector("a[href*='/tac-gia/']")?)
+        .map(jsoup_text)
+        .filter(|text| !is_placeholder(text))
+        .collect();
+    let publication_status = match info
+        .select(&parse_selector(".comic-stt")?)
+        .next()
+        .map(jsoup_text)
+        .as_deref()
+    {
+        Some("Đang tiến hành") => 1,
+        Some("Đã hoàn thành") => 2,
+        _ => 0,
+    };
+    let groups: Vec<String> = info
+        .select(&parse_selector("a[href*='/nhom-dich/']")?)
+        .map(jsoup_text)
+        .filter(|text| !is_placeholder(text))
+        .collect();
+    let extra_info = if groups.is_empty() {
+        Vec::new()
+    } else {
+        vec![ExtraInfo {
+            label: "Nhóm dịch".to_owned(),
+            value: groups.join(", "),
+        }]
+    };
+    let stats = MangaStats {
+        views: strong_following_span(info, "Tổng lượt đọc")?
+            .as_deref()
+            .and_then(parse_count),
+        likes: None,
+        followers: doc
+            .select(&parse_selector(".follow-number")?)
+            .next()
+            .and_then(|el| parse_count(&jsoup_text(el))),
+    };
     let thumbnail_url = doc
-        .select(&info_selector)
+        .select(&parse_selector(".comic-intro img.img-thumbnail")?)
         .next()
-        .and_then(|info| info.parent().and_then(ElementRef::wrap))
-        .and_then(|parent| parent.select(&image_selector).next())
-        .map(|image| thumbnail(base, image));
-    let description = doc
-        .select(&description_selector)
-        .next()
-        .map(|element| jsoup_text_without(element, &shadow_selector));
+        .and_then(|img| cover_url(base_url, img));
+
     Ok(SManga {
-        url: manga.url.clone(),
+        url: url.to_owned(),
         title: Some(title),
-        author: doc.select(&author_selector).next().map(jsoup_text),
-        description,
-        genre: Some(genres.join(", ")),
-        status: status_of(doc)?,
+        alt_titles,
         thumbnail_url,
+        author: (!authors.is_empty()).then(|| authors.join(", ")),
+        description: None,
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        original_language: genres
+            .iter()
+            .find_map(|g| comic_type_language(g))
+            .map(str::to_owned),
+        content_rating: content_rating_from_genres(&genres),
+        genres,
+        status: publication_status,
+        rating: parse_rating(info)?,
+        extra_info,
+        stats,
         initialized: true,
         ..SManga::default()
     })
 }
 
 fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
-    let row_selector = parse_selector("table tr")?;
-    let link_selector = parse_selector("a[href*='/chuong-']")?;
-    let date_selector = parse_selector("td.hidden-xs.hidden-sm")?;
+    let row_sel = parse_selector("tr")?;
+    let link_sel = parse_selector("a.text-capitalize")?;
+    let span_sel = parse_selector("span")?;
+    let td_sel = parse_selector("td")?;
     let mut chapters = Vec::new();
-    for row in doc.select(&row_selector) {
-        let Some(link) = row.select(&link_selector).next() else {
+    for row in doc.select(&row_sel) {
+        let Some(link) = row.select(&link_sel).next() else {
             continue;
         };
-        let link_text = jsoup_text(link);
-        let name = CHAPTER_NAME_RE
-            .as_ref()
-            .and_then(|regex| regex.find(&link_text))
-            .map(|found| found.as_str().to_owned());
-        let Some(name) = name else {
+        let Some(span) = link.select(&span_sel).next() else {
             continue;
         };
-        let date = row
-            .select(&date_selector)
-            .next()
+        let raw_name = jsoup_text(span);
+        let name = raw_name
+            .rsplit_once("\u{2013} ")
+            .map_or(raw_name.as_str(), |(_, tail)| tail)
+            .replace("Chap Chap", "Chap");
+        let href = abs_url(base, link, "href");
+        let url = Url::parse(&href).map_or(href, |u| u.path().to_owned());
+        let date_upload = row
+            .select(&td_sel)
+            .last()
             .map(jsoup_text)
             .map_or(0, |text| parse_date(&text));
         chapters.push(SChapter {
-            url: strip_domain(&abs_url(base, link, "href")),
+            url,
             name,
             chapter_number: -1.0,
-            date_upload: date,
+            date_upload,
             ..SChapter::default()
         });
     }
     Ok(chapters)
+}
+
+fn build_filters(genres: Option<&[(String, String)]>) -> Vec<Filter> {
+    let mut out = vec![
+        Filter::Header {
+            name: "Tìm theo tên sẽ bỏ qua các bộ lọc".to_owned(),
+        },
+        Filter::Header {
+            name: "Chọn thể loại sẽ bỏ qua danh sách".to_owned(),
+        },
+    ];
+    if let Some(items) = genres {
+        let mut values = vec!["Tất cả".to_owned()];
+        values.extend(items.iter().map(|(name, _)| name.clone()));
+        out.push(Filter::Select {
+            name: "Thể loại".to_owned(),
+            values,
+            default: 0,
+        });
+    }
+    out.push(Filter::Select {
+        name: "Danh sách".to_owned(),
+        values: LIST_OPTIONS
+            .iter()
+            .map(|(label, _)| (*label).to_owned())
+            .collect(),
+        default: 0,
+    });
+    out
 }
 
 #[async_trait]
@@ -260,9 +431,35 @@ impl Source for TeleTruyen {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(vec![Filter::Header {
-            name: FILTER_HINT.to_owned(),
-        }])
+        if let Some(cached) = self.cached_genres() {
+            return Ok(build_filters(Some(&cached)));
+        }
+        if let Ok((doc, _)) = self.get_doc(format!("{}/the-loai", self.base_url())).await
+            && let (Ok(link_sel), Ok(span_sel), Ok(small_sel)) = (
+                parse_selector("li a"),
+                parse_selector("span"),
+                parse_selector("small"),
+            )
+        {
+            let mut items = Vec::new();
+            for link in doc.select(&link_sel) {
+                if link.select(&small_sel).next().is_some()
+                    && let Some(span) = link.select(&span_sel).next()
+                    && let Some(href) = link.attr("href")
+                {
+                    let slug = href.rsplit('/').next().unwrap_or_default().to_owned();
+                    items.push((jsoup_text(span), slug));
+                }
+            }
+            if !items.is_empty() {
+                *self
+                    .genres
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(items.clone());
+                return Ok(build_filters(Some(&items)));
+            }
+        }
+        Ok(build_filters(None))
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -279,20 +476,64 @@ impl Source for TeleTruyen {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.list(page, "xem-nhieu").await
+        self.fetch_manga_list("danh-sach/xem-nhieu", page, None)
+            .await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.list(page, "truyen-moi-cap-nhat").await
+        self.fetch_manga_list("danh-sach/truyen-moi-cap-nhat", page, None)
+            .await
     }
 
     async fn search(
         &self,
         page: i32,
         query: &str,
-        _filters: &[FilterChange],
+        filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        self.search_list(page, query).await
+        let trimmed = query.trim();
+        if !trimmed.is_empty() {
+            return self
+                .fetch_manga_list("tim-kiem-nang-cao", page, Some(trimmed))
+                .await;
+        }
+        let genres = self.cached_genres();
+        let path = if let Some(items) = genres.as_deref() {
+            let genre_idx = filters
+                .iter()
+                .find(|c| c.position == 2)
+                .and_then(|c| c.select_state)
+                .and_then(|s| usize::try_from(s).ok())
+                .unwrap_or(0);
+            if genre_idx > 0
+                && let Some((_, slug)) = items.get(genre_idx - 1)
+            {
+                format!("the-loai/{slug}")
+            } else {
+                let list_idx = filters
+                    .iter()
+                    .find(|c| c.position == 3)
+                    .and_then(|c| c.select_state)
+                    .and_then(|s| usize::try_from(s).ok())
+                    .unwrap_or(0);
+                LIST_OPTIONS
+                    .get(list_idx)
+                    .map_or("danh-sach/xem-nhieu", |(_, p)| *p)
+                    .to_owned()
+            }
+        } else {
+            let list_idx = filters
+                .iter()
+                .find(|c| c.position == 2)
+                .and_then(|c| c.select_state)
+                .and_then(|s| usize::try_from(s).ok())
+                .unwrap_or(0);
+            LIST_OPTIONS
+                .get(list_idx)
+                .map_or("danh-sach/xem-nhieu", |(_, p)| *p)
+                .to_owned()
+        };
+        self.fetch_manga_list(&path, page, None).await
     }
 
     async fn manga_update(
@@ -302,12 +543,22 @@ impl Source for TeleTruyen {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let url = format!("{}{}", self.base_url(), manga.url);
+        let base_url = self.base_url();
+        let url = format!("{base_url}{}", manga.url);
         let (doc, base) = self.get_doc(url).await?;
+        let details = parse_details(&doc, &manga.url, &base_url)?;
+        let chapters = parse_chapters(&doc, &base)?;
+        let related_sel = parse_selector(".comic-item")?;
+        let mut related = Vec::new();
+        for card in doc.select(&related_sel) {
+            if let Some(item) = manga_from_element(card, &base, &base_url)? {
+                related.push(item);
+            }
+        }
         Ok(MangaUpdate {
-            manga: parse_details(&doc, &manga, &base)?,
-            chapters: parse_chapters(&doc, &base)?,
-            related: None,
+            manga: details,
+            chapters,
+            related: (!related.is_empty()).then_some(related),
         })
     }
 
@@ -328,19 +579,22 @@ impl Source for TeleTruyen {
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let url = format!("{}{}", self.base_url(), chapter.url);
         let (doc, base) = self.get_doc(url).await?;
-        let image_selector = parse_selector("#view-chapter img[data-src]")?;
+        let image_selector = parse_selector("img[data-chapter-page]")?;
         Ok(doc
             .select(&image_selector)
-            .filter_map(|image| {
-                let url = abs_url(&base, image, "data-src");
-                (!url.is_empty()).then_some(url)
-            })
             .enumerate()
-            .map(|(index, image_url)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: String::new(),
-                image_url: Some(image_url),
-                music_key: None,
+            .map(|(index, image)| {
+                let attr = if image.attr("data-src").is_some() {
+                    "data-src"
+                } else {
+                    "src"
+                };
+                Page {
+                    index: i32::try_from(index).unwrap_or(i32::MAX),
+                    url: String::new(),
+                    image_url: Some(abs_url(&base, image, attr)),
+                    music_key: None,
+                }
             })
             .collect())
     }
@@ -357,13 +611,20 @@ impl Source for TeleTruyen {
         page: &Page,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
-        let url = self.image_url(page).await?;
-        let fetched = self
-            .net
-            .send(Request::get(url).header("Referer", format!("{}/", self.base_url())))
-            .await?
-            .success()?
-            .into_fetched();
+        let raw = self.image_url(page).await?;
+        let response = self.net.send(Request::get(&raw)).await?;
+        let response = if !(200..300).contains(&response.code)
+            && let Ok(mut parsed) = Url::parse(&raw)
+            && parsed
+                .host_str()
+                .is_some_and(|host| OLD_IMAGE_HOSTS.contains(&host))
+            && parsed.set_host(Some("imgx.online")).is_ok()
+        {
+            self.net.send(Request::get(parsed)).await?.success()?
+        } else {
+            response.success()?
+        };
+        let fetched = response.into_fetched();
         if let Some(sender) = progress {
             let _progress_sent = sender.send(100).await;
         }
@@ -384,46 +645,15 @@ impl Source for TeleTruyen {
 mod tests {
     use super::*;
 
-    fn html(source: &str) -> Html {
-        Html::parse_document(source)
-    }
-
-    fn base() -> Url {
-        Url::parse(BASE_URL).unwrap()
+    #[test]
+    fn parses_vietnam_dates() {
+        assert_eq!(parse_date("23/12/2025"), 1_766_422_800_000);
+        assert_eq!(parse_date("invalid"), 0);
     }
 
     #[test]
-    fn dates_are_midnight_in_vietnam() {
-        assert_eq!(parse_date("25/09/2026"), 1_790_269_200_000);
-        assert_eq!(parse_date("23/09/2026"), 1_790_096_400_000);
-        assert_eq!(parse_date(""), 0);
-        assert_eq!(parse_date("2026-09-25"), 0);
-    }
-
-    #[test]
-    fn chapter_names_keep_only_the_number() {
-        let doc = html(
-            "<table><tr><td><a href=\"https://teletruyen.com/x/chuong-3\"><span>Truyện – Chap 3</span><span>Chương 3</span></a></td><td class=\"hidden-xs hidden-sm\">23/09/2026</td></tr></table>",
-        );
-        let chapters = parse_chapters(&doc, &base()).unwrap();
-        assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters.first().unwrap().name, "Chap 3");
-        assert_eq!(chapters.first().unwrap().url, "/x/chuong-3");
-        assert_eq!(chapters.first().unwrap().date_upload, 1_790_096_400_000);
-    }
-
-    #[test]
-    fn the_list_url_is_encoded_like_java() {
-        assert_eq!(encode_url("truyện mới"), "truy%E1%BB%87n+m%E1%BB%9Bi");
-    }
-
-    #[test]
-    fn the_status_label_maps_to_a_status() {
-        let doc = html(
-            "<p class=\"comic-intro-text\"><strong>Tình trạng:</strong><span class=\"comic-stt\">Đã hoàn thành</span></p>",
-        );
-        assert_eq!(status_of(&doc).unwrap(), 2);
-        let doc = html("<p class=\"comic-intro-text\"><strong>Tình trạng:</strong></p>");
-        assert_eq!(status_of(&doc).unwrap(), 0);
+    fn parses_counts() {
+        assert_eq!(parse_count("12,345"), Some(12_345));
+        assert_eq!(parse_count("2.5K"), Some(2_500));
     }
 }

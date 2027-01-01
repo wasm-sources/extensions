@@ -1,5 +1,6 @@
 use scraper::{ElementRef, Node};
 
+#[cfg(test)]
 pub(crate) fn escape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
@@ -58,6 +59,7 @@ fn escape_line(line: &str, out: &mut String) {
     }
 }
 
+#[cfg(test)]
 fn escape_backticks(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
@@ -109,6 +111,7 @@ impl MarkdownDescription {
         self.add(markdown.map(str::trim).map(str::to_owned))
     }
 
+    #[cfg(test)]
     pub(crate) fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
         let mut seen: Vec<&str> = Vec::new();
         for title in titles {

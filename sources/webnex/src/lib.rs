@@ -12,8 +12,12 @@ use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ChapterStats, ContentRating, ExternalLink, ExtraInfo, Fetched, Filter, FilterChange,
+    MangaStats, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source,
+    SourceError, SourceInfo, UpdateStrategy,
+};
+use ext_common::metadata::{
+    chapter_number_string, comic_type_language, parse_trackers, rating_from_scale,
 };
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html};
@@ -170,49 +174,43 @@ impl Webnex {
     }
 
     fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
-        let missing = || SourceError::Other("missing series title".to_owned());
         let title_selector = parse_selector("h1.series-title")?;
         let title = doc
             .select(&title_selector)
             .next()
             .map(jsoup_text)
-            .ok_or_else(missing)?;
-
+            .ok_or_else(|| SourceError::Other("Series not found".to_owned()))?;
         let cover_selector = parse_selector(".series-top-cover img")?;
         let thumbnail_url = doc
             .select(&cover_selector)
             .next()
             .map(|element| abs_url(base, element, "src"));
-
         let author_selector = parse_selector(".series-credits a[href*=\"author=\"]")?;
         let author = join_text(doc.select(&author_selector));
         let artist_selector = parse_selector(".series-credits a[href*=\"artist=\"]")?;
         let artist = join_text(doc.select(&artist_selector));
-
-        let tags: TagsDto = nextjs::from_html(doc)
+        let tags: Option<TagsDto> = nextjs::from_html(doc)
             .find(&|value| {
                 value
                     .as_object()
                     .is_some_and(|map| map.contains_key("genres") && map.contains_key("tags"))
             })
-            .map(serde_json::from_value)
-            .transpose()
-            .map_err(|error| SourceError::Other(error.to_string()))?
-            .ok_or_else(missing)?;
-
-        let badge_selector = parse_selector(
-            ".series-badges a[href*=\"kind=\"], .series-badges a[href*=\"demographic=\"]",
-        )?;
-        let mut genre_texts: Vec<String> = doc
-            .select(&badge_selector)
-            .map(jsoup_text)
-            .filter(|text| !text.is_empty())
-            .collect();
-        genre_texts.extend(tags.genres);
-        genre_texts.extend(tags.tags);
+            .and_then(|value| serde_json::from_value(value).ok());
+        let kind_selector = parse_selector(".series-badges a[href*=\"kind=\"]")?;
+        let kind = doc.select(&kind_selector).next().map(jsoup_text);
+        let demo_selector = parse_selector(".series-badges a[href*=\"demographic=\"]")?;
+        let mut genre_texts: Vec<String> = kind.iter().cloned().collect();
+        genre_texts.extend(
+            doc.select(&demo_selector)
+                .map(jsoup_text)
+                .filter(|text| !text.is_empty()),
+        );
+        if let Some(tags) = tags {
+            genre_texts.extend(tags.genres);
+            genre_texts.extend(tags.tags);
+        }
         let genre = distinct(genre_texts).join(", ");
         let genre = if genre.is_empty() { None } else { Some(genre) };
-
         let dot_selector = parse_selector(".series-badges li")?;
         let dot = parse_selector(".dot")?;
         let status = doc
@@ -223,52 +221,30 @@ impl Webnex {
                 "ongoing" => 1,
                 "completed" => 2,
                 "hiatus" => 6,
-                "dropped" => 5,
+                "cancelled" => 5,
                 _ => 0,
             });
-
-        let facts = badge_facts(doc)?;
-
-        let mut description = MarkdownDescription::default();
-        let score_selector = parse_selector(".cover-score strong")?;
-        description.rating(
-            doc.select(&score_selector)
-                .next()
-                .map(jsoup_text)
-                .and_then(|text| text.parse::<f64>().ok()),
-        );
-        description.info(&facts);
-        let paragraph_selector = parse_selector(".series-desc p")?;
-        for paragraph in doc.select(&paragraph_selector) {
-            description.description_html(Some(paragraph), base);
-        }
-        let alt_selector = parse_selector(".series-alt-name")?;
-        let alt_titles: Vec<String> = doc
-            .select(&alt_selector)
-            .map(jsoup_text)
-            .filter(|alt| *alt != title)
-            .collect();
-        description.alt_titles(&alt_titles);
-        let tracker_selector = parse_selector(".tracker-row a")?;
-        let links: Vec<(String, String)> = doc
-            .select(&tracker_selector)
-            .map(|element| {
-                (
-                    element.attr("title").unwrap_or_default().to_owned(),
-                    abs_url(base, element, "href"),
-                )
-            })
-            .collect();
-        description.links(&links, "Links");
-
+        let meta = parse_badge_meta(doc, kind.as_deref())?;
+        let extras = parse_details_extras(doc, base, meta.rating_label)?;
         Ok(SManga {
             url: url.to_owned(),
             title: Some(title),
+            alt_titles: extras.alt_titles,
             thumbnail_url,
             author,
             artist,
-            description: description.build(),
+            description: extras.description,
             genre,
+            original_language: meta.original_language,
+            content_rating: meta.content_rating,
+            rating: extras.rating,
+            external_links: extras.external_links,
+            extra_info: extras.extra_info,
+            trackers: extras.trackers,
+            stats: MangaStats {
+                views: extras.views,
+                ..MangaStats::default()
+            },
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -354,18 +330,40 @@ impl Webnex {
             |title| format!("Chapter {number}: {}", jsoup_text(title)),
         );
         let chapter_number = number.parse::<f32>().ok();
+        let number_str = number
+            .parse::<f64>()
+            .ok()
+            .filter(|n| n.is_finite())
+            .map(chapter_number_string);
         let source_selector = parse_selector(".ch-source, .ch-source-name")?;
         let time_selector = parse_selector("time.ch-time")?;
+        let likes_selector = parse_selector(".ch-likes")?;
+        let note_selector =
+            parse_selector(".ch-source .verified-mark, .ch-source-trigger .verified-mark")?;
         let picked = SChapter {
             url: href_path(link, "href")?,
             name: chapter_name.clone(),
             chapter_number: chapter_number.unwrap_or(-1.0),
+            number: number_str.clone(),
             scanlator: optional_text(&row, &source_selector),
             date_upload: row
                 .select(&time_selector)
                 .next()
                 .and_then(|time| time.attr("datetime"))
                 .map_or(0, parse_instant),
+            stats: ChapterStats {
+                likes: row
+                    .select(&likes_selector)
+                    .next()
+                    .and_then(|el| el.attr("title"))
+                    .and_then(parse_count),
+                ..ChapterStats::default()
+            },
+            note: row
+                .select(&note_selector)
+                .next()
+                .and_then(|el| el.attr("title"))
+                .map(str::to_owned),
             memo: Map::new(),
             ..Default::default()
         };
@@ -374,9 +372,31 @@ impl Webnex {
             warning: false,
         }];
 
+        self.append_alt_uploads(
+            row,
+            known_dates,
+            &chapter_name,
+            chapter_number.unwrap_or(-1.0),
+            number_str.as_deref(),
+            &mut uploads,
+        )?;
+        Ok(uploads)
+    }
+
+    fn append_alt_uploads(
+        &self,
+        row: ElementRef<'_>,
+        known_dates: &std::collections::HashMap<String, i64>,
+        chapter_name: &str,
+        chapter_number: f32,
+        number_str: Option<&str>,
+        uploads: &mut Vec<Upload>,
+    ) -> Result<(), SourceError> {
         let item_selector = parse_selector(".ch-sources-menu a.ch-sources-item")?;
         let item_name_selector = parse_selector(".ch-sources-name")?;
         let item_time_selector = parse_selector(".ch-sources-time")?;
+        let item_likes_selector = parse_selector(".ch-sources-likes")?;
+        let item_note_selector = parse_selector(".verified-mark")?;
         let warning_selector = parse_selector(".dot-warn")?;
         for item in row.select(&item_selector) {
             let url = href_path(item, "href")?;
@@ -394,17 +414,31 @@ impl Webnex {
             uploads.push(Upload {
                 chapter: SChapter {
                     url,
-                    name: chapter_name.clone(),
-                    chapter_number: chapter_number.unwrap_or(-1.0),
+                    name: chapter_name.to_owned(),
+                    chapter_number,
+                    number: number_str.map(str::to_owned),
                     scanlator: optional_text(&item, &item_name_selector),
                     date_upload,
+                    stats: ChapterStats {
+                        likes: item
+                            .select(&item_likes_selector)
+                            .next()
+                            .and_then(|el| el.attr("aria-label"))
+                            .and_then(parse_count),
+                        ..ChapterStats::default()
+                    },
+                    note: item
+                        .select(&item_note_selector)
+                        .next()
+                        .and_then(|el| el.attr("title"))
+                        .map(str::to_owned),
                     memo: Map::new(),
                     ..Default::default()
                 },
                 warning: item.select(&warning_selector).next().is_some(),
             });
         }
-        Ok(uploads)
+        Ok(())
     }
 
     fn reader_props(html: &str) -> Result<ReaderPropsDto, SourceError> {
@@ -422,20 +456,179 @@ impl Webnex {
     }
 }
 
-fn badge_facts(doc: &Html) -> Result<Vec<Option<String>>, SourceError> {
-    let dot = parse_selector(".dot")?;
-    let kind = parse_selector("a[href*=\"kind=\"]")?;
-    let demographic = parse_selector("a[href*=\"demographic=\"]")?;
-    let badge = parse_selector(".series-badges > li")?;
-    Ok(doc
-        .select(&badge)
-        .filter(|item| {
-            item.select(&dot).next().is_none()
-                && item.select(&kind).next().is_none()
-                && item.select(&demographic).next().is_none()
+fn content_rating_from_label(label: &str) -> Option<ContentRating> {
+    match label {
+        "Suggestive" => Some(ContentRating::Teen),
+        "Erotica" => Some(ContentRating::Mature),
+        "Pornographic" => Some(ContentRating::Adults),
+        _ => None,
+    }
+}
+
+fn language_tag_from_name(name: &str) -> Option<&'static str> {
+    match name.trim().to_lowercase().as_str() {
+        "japanese" => Some("ja"),
+        "korean" => Some("ko"),
+        "chinese" => Some("zh"),
+        "english" => Some("en"),
+        "french" => Some("fr"),
+        "spanish" => Some("es"),
+        "indonesian" => Some("id"),
+        "vietnamese" => Some("vi"),
+        "thai" => Some("th"),
+        "russian" => Some("ru"),
+        _ => None,
+    }
+}
+
+struct BadgeMeta {
+    rating_label: Option<String>,
+    content_rating: Option<ContentRating>,
+    original_language: Option<String>,
+}
+
+struct DetailsExtras {
+    description: Option<String>,
+    alt_titles: Vec<String>,
+    external_links: Vec<ExternalLink>,
+    trackers: std::collections::BTreeMap<ext_common::api::MangaTracker, String>,
+    extra_info: Vec<ExtraInfo>,
+    rating: Option<ext_common::api::MangaRating>,
+    views: Option<i64>,
+}
+
+fn parse_details_extras(
+    doc: &Html,
+    base: &Url,
+    rating_label: Option<String>,
+) -> Result<DetailsExtras, SourceError> {
+    let score_selector = parse_selector(".cover-score strong")?;
+    let rating = doc
+        .select(&score_selector)
+        .next()
+        .map(jsoup_text)
+        .and_then(|text| text.parse::<f64>().ok())
+        .and_then(|value| rating_from_scale(value, 10.0, None));
+    let mut description = MarkdownDescription::default();
+    let paragraph_selector = parse_selector(".series-desc p")?;
+    for paragraph in doc.select(&paragraph_selector) {
+        description.description_html(Some(paragraph), base);
+    }
+    let alt_selector = parse_selector(".series-alt-name")?;
+    let alt_titles: Vec<String> = doc.select(&alt_selector).map(jsoup_text).collect();
+    let tracker_selector = parse_selector(".tracker-row a")?;
+    let external_links: Vec<ExternalLink> = doc
+        .select(&tracker_selector)
+        .map(|element| ExternalLink {
+            label: element.attr("title").unwrap_or_default().to_owned(),
+            url: abs_url(base, element, "href"),
+            language: None,
         })
-        .map(|item| Some(jsoup_text(item)))
-        .collect())
+        .collect();
+    let trackers = parse_trackers(external_links.iter().map(|link| link.url.as_str()));
+    let year_selector = parse_selector(".series-badges a[href*=\"from=\"]")?;
+    let mut extra_info = Vec::new();
+    if let Some(year) = doc
+        .select(&year_selector)
+        .next()
+        .map(jsoup_text)
+        .filter(|v| !v.is_empty())
+    {
+        extra_info.push(ExtraInfo {
+            label: "Year".to_owned(),
+            value: year,
+        });
+    }
+    if let Some(label) = rating_label {
+        extra_info.push(ExtraInfo {
+            label: "Content rating".to_owned(),
+            value: label,
+        });
+    }
+    let views_selector = parse_selector(".series-stats span[title*=\"view\"]")?;
+    let views = doc
+        .select(&views_selector)
+        .next()
+        .and_then(|el| el.attr("title"))
+        .and_then(parse_count)
+        .filter(|&v| v > 0);
+    Ok(DetailsExtras {
+        description: description.build(),
+        alt_titles,
+        external_links,
+        trackers,
+        extra_info,
+        rating,
+        views,
+    })
+}
+
+fn parse_badge_meta(doc: &Html, kind: Option<&str>) -> Result<BadgeMeta, SourceError> {
+    let dot = parse_selector(".dot")?;
+    let badge = parse_selector(".series-badges > li.series-badge")?;
+    let mut rating_label = None;
+    let mut content_rating = None;
+    let mut language_label = None;
+    for item in doc.select(&badge) {
+        if item.select(&dot).next().is_some() {
+            continue;
+        }
+        let text = jsoup_text(item);
+        if let Some(cr) = content_rating_from_label(&text) {
+            if content_rating.is_none() {
+                rating_label = Some(text);
+                content_rating = Some(cr);
+            }
+        } else if language_label.is_none() && !text.is_empty() {
+            language_label = Some(text);
+        }
+    }
+    let original_language = language_label
+        .as_deref()
+        .map(|lang| lang.split(" (").next().unwrap_or(lang))
+        .and_then(language_tag_from_name)
+        .or_else(|| kind.and_then(comic_type_language))
+        .map(str::to_owned);
+    Ok(BadgeMeta {
+        rating_label,
+        content_rating,
+        original_language,
+    })
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned: String = text
+        .chars()
+        .filter(|c| {
+            c.is_ascii_digit() || matches!(c, '.' | ',' | 'k' | 'K' | 'm' | 'M' | 'b' | 'B')
+        })
+        .collect();
+    if cleaned.is_empty() {
+        return None;
+    }
+    let last = cleaned.chars().last()?;
+    let (num_part, multiplier) = match last {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let normalized = if multiplier > 1.0 {
+        num_part.replace(',', ".")
+    } else {
+        num_part.replace([',', '.'], "")
+    };
+    let value = normalized.parse::<f64>().ok()?;
+    let scaled = (value * multiplier).round();
+    if !scaled.is_finite() || scaled < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled is finite and non-negative"
+    )]
+    Some(scaled as i64)
 }
 
 fn join_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> Option<String> {
@@ -504,12 +697,6 @@ fn card(base: &Url, element: ElementRef<'_>) -> Result<SManga, SourceError> {
         .select(&cover_selector)
         .next()
         .map(|cover| abs_url(base, cover, "src"));
-    let kind_selector = parse_selector(".card-kind")?;
-    let genre = element
-        .select(&kind_selector)
-        .next()
-        .map(jsoup_text)
-        .filter(|text| !text.is_empty());
     Ok(SManga {
         url,
         title: Some(title),
@@ -517,7 +704,7 @@ fn card(base: &Url, element: ElementRef<'_>) -> Result<SManga, SourceError> {
         author: None,
         artist: None,
         description: None,
-        genre,
+        genre: None,
         status: 0,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
@@ -678,7 +865,8 @@ impl Source for Webnex {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let state = SearchState::new(&self.rating());
+        let mut state = SearchState::new(&self.rating());
+        "popular".clone_into(&mut state.sort);
         self.get_cards(&browse_url("", &state.params(), page), "")
             .await
     }

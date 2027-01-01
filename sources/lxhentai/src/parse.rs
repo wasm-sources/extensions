@@ -1,15 +1,23 @@
+use std::sync::LazyLock;
+
 use chrono::{DateTime, TimeDelta};
 use ext_common::{
     Response,
     api::{
-        MangaUpdate, MangasPage, SChapter, SManga, STATUS_COMPLETED, STATUS_ONGOING,
-        STATUS_UNKNOWN, SourceError,
+        ChapterStats, ContentRating, ExtraInfo, MangaStats, MangaUpdate, MangasPage, SChapter,
+        SManga, STATUS_COMPLETED, STATUS_ONGOING, STATUS_UNKNOWN, SourceError,
     },
     markdown::MarkdownDescription,
+    metadata::comic_type_language,
 };
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
+
+static COUNT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
+static UP_VOTE_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r#""total_up_vote":(\d+)"#).ok());
 
 fn css(s: &str) -> Result<Selector, SourceError> {
     Selector::parse(s).map_err(|e| SourceError::Other(e.to_string()))
@@ -28,6 +36,31 @@ fn document(r: &Response) -> Result<(Html, Url), SourceError> {
         Html::parse_document(&r.text()),
         Url::parse(&r.url).map_err(|e| SourceError::Other(e.to_string()))?,
     ))
+}
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let captures = COUNT_RE.as_ref()?.captures(raw)?;
+    let number = captures.get(1)?.as_str();
+    let suffix = captures.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let scaled = number.replace(',', ".").parse::<f64>().ok()? * multiplier;
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count value is finite"
+    )]
+    Some(scaled.round() as i64)
 }
 
 pub(crate) fn genres(html: &str) -> Result<Vec<(String, String)>, SourceError> {
@@ -96,93 +129,166 @@ fn row<'a>(doc: &'a Html, label: &str) -> Option<ElementRef<'a>> {
         .and_then(|e| ElementRef::wrap(e.parent()?))
 }
 
+fn row_value(doc: &Html, label: &str) -> Option<String> {
+    let r = row(doc, label)?;
+    let container = r.children().filter_map(ElementRef::wrap).find(|el| {
+        (el.value().name() == "span" && !el.value().classes().any(|c| c == "font-semibold"))
+            || el.value().name() == "a"
+    })?;
+    let links: Vec<String> = if container.value().name() == "a" {
+        vec![text(container)]
+    } else {
+        css("a")
+            .ok()
+            .map_or_default(|sel| container.select(&sel).map(text).collect())
+    };
+    let joined = links
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(", ");
+    let value = if joined.is_empty() {
+        text(container)
+    } else {
+        joined
+    };
+    (!value.is_empty()).then_some(value)
+}
+
 fn values(doc: &Html, label: &str, sel: &str) -> Result<Vec<String>, SourceError> {
     let sel = css(sel)?;
     Ok(row(doc, label).map_or_default(|e| e.select(&sel).map(text).collect()))
 }
 
-fn views(s: &str) -> Option<String> {
-    let raw = s.trim_end_matches('+');
-    let (num, zeros): (&str, usize) = if let Some(n) = raw.strip_suffix('M') {
-        (n, 6)
-    } else if let Some(n) = raw.strip_suffix('K') {
-        (n, 3)
-    } else {
-        (raw, 0)
+fn parse_alt_titles(doc: &Html) -> Vec<String> {
+    let Some(r) = row(doc, "Tên khác:") else {
+        return Vec::new();
     };
-    let (whole, frac) = num.split_once('.').unwrap_or((num, ""));
-    let digits = format!(
-        "{whole}{frac}{}",
-        "0".repeat(zeros.saturating_sub(frac.len()))
-    )
-    .replace(',', "");
-    digits.parse::<u64>().ok()?;
+    let Some(cell) = r.children().filter_map(ElementRef::wrap).find(|el| {
+        el.value().name() == "span" && !el.value().classes().any(|c| c == "font-semibold")
+    }) else {
+        return Vec::new();
+    };
+    let mut fragments: Vec<String> = css("a").ok().map_or_default(|sel| {
+        cell.select(&sel)
+            .map(text)
+            .filter(|s| !s.is_empty())
+            .collect()
+    });
+    if fragments.is_empty() {
+        let fallback = text(cell);
+        if !fallback.is_empty() {
+            fragments.push(fallback);
+        }
+    }
+    let mut titles = Vec::new();
+    let mut current = String::new();
+    let mut depth: usize = 0;
+    for fragment in fragments {
+        if !current.is_empty() {
+            if depth > 0 {
+                current.push(' ');
+            } else if titles.contains(&current) {
+                current.clear();
+            } else {
+                titles.push(std::mem::take(&mut current));
+            }
+        }
+        current.push_str(&fragment);
+        let opened = fragment.chars().filter(|&c| c == '[' || c == '(').count();
+        let closed = fragment.chars().filter(|&c| c == ']' || c == ')').count();
+        depth = depth.saturating_add(opened).saturating_sub(closed);
+    }
+    if !current.is_empty() && !titles.contains(&current) {
+        titles.push(current);
+    }
+    titles
+}
+
+fn parse_last_updated(doc: &Html) -> Option<String> {
+    let raw = row(doc, "Lần cuối:")?
+        .select(&css("span.timeago[datetime]").ok()?)
+        .next()?
+        .attr("datetime")?;
+    let time = DateTime::parse_from_rfc3339(raw).ok()?;
     Some(
-        digits
-            .chars()
-            .enumerate()
-            .fold(String::new(), |mut out, (i, c)| {
-                if i != 0 && (digits.len() - i).is_multiple_of(3) {
-                    out.push(',');
-                }
-                out.push(c);
-                out
-            }),
+        (time.to_utc() + TimeDelta::hours(7))
+            .format("%Y-%m-%d %H:%M")
+            .to_string(),
     )
 }
 
-fn description(doc: &Html, title: &str) -> Result<Option<String>, SourceError> {
+fn parse_up_votes(doc: &Html) -> Option<i64> {
+    let sel = css(r"[wire\:initial-data]").ok()?;
+    let data = doc
+        .select(&sel)
+        .filter_map(|el| el.attr("wire:initial-data"))
+        .find(|raw| raw.contains("vote-manga"))?;
+    UP_VOTE_RE
+        .as_ref()?
+        .captures(data)?
+        .get(1)?
+        .as_str()
+        .parse()
+        .ok()
+}
+
+fn parse_description(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     let mut desc = MarkdownDescription::default();
-    let field =
-        |label: &str| row(doc, label).map(|e| text(e).trim_start_matches(label).trim().to_owned());
-    if let Some(n) = field("Lượt xem:").and_then(|s| views(&s)) {
-        desc.info(&format!("👁 {n}"));
-    }
-    desc.field("Định dạng", field("Định dạng:").as_deref());
-    desc.field("Nhóm dịch", field("Nhóm dịch:").as_deref());
-    for label in ["Thực hiện", "Hoàn thiện"] {
-        desc.field(label, field(&format!("{label}:")).as_deref());
-    }
-    if let Some(time) = row(doc, "Lần cuối:")
-        .and_then(|r| r.select(&css("[datetime]").ok()?).next()?.attr("datetime"))
-        .and_then(|s| DateTime::parse_from_rfc3339(s).ok())
-    {
-        desc.field(
-            "Lần cuối",
-            Some(
-                &(time.to_utc() + TimeDelta::hours(7))
-                    .format("%Y-%m-%d %H:%M")
-                    .to_string(),
-            ),
-        );
-    }
-    let aliases = values(doc, "Tên khác:", "a,span:not(.font-semibold)")?
-        .into_iter()
-        .filter(|s| s != title)
-        .collect::<Vec<_>>();
-    desc.alt_titles(&aliases, "Tên khác");
     if let Some(p) = doc
         .select(&css("p")?)
         .find(|e| text(*e).contains("Tóm tắt"))
+        && let Some(summary) = p
+            .next_siblings()
+            .filter_map(ElementRef::wrap)
+            .find(|e| e.value().name() == "p")
     {
-        let styled = p
-            .next_siblings()
-            .filter_map(ElementRef::wrap)
-            .any(|e| e.value().classes().any(|c| c == "whitespace-pre-wrap"));
-        let summary = p
-            .next_siblings()
-            .filter_map(ElementRef::wrap)
-            .filter(|e| {
-                e.value().name() == "p"
-                    && (!styled || e.value().classes().any(|c| c == "whitespace-pre-wrap"))
-                    && !e.inner_html().trim().is_empty()
-            })
-            .map(|e| e.text().collect::<String>())
-            .collect::<Vec<_>>()
-            .join("\n");
-        desc.description_text(&summary);
+        desc.description_html(&summary.inner_html(), base.as_str(), false);
     }
     Ok(desc.build())
+}
+
+fn parse_extra_info(doc: &Html, format: Option<&str>) -> Vec<ExtraInfo> {
+    let mut extra = Vec::new();
+    if let Some(value) = format {
+        extra.push(ExtraInfo {
+            label: "Định dạng".to_owned(),
+            value: value.to_owned(),
+        });
+    }
+    for (row_label, label) in [
+        ("Nhóm dịch:", "Nhóm dịch"),
+        ("Doujinshi:", "Doujinshi"),
+        ("Thực hiện:", "Thực hiện"),
+        ("Hoàn thiện:", "Hoàn thiện"),
+    ] {
+        if let Some(value) = row_value(doc, row_label) {
+            extra.push(ExtraInfo {
+                label: label.to_owned(),
+                value,
+            });
+        }
+    }
+    if let Some(updated) = parse_last_updated(doc) {
+        extra.push(ExtraInfo {
+            label: "Lần cuối".to_owned(),
+            value: updated,
+        });
+    }
+    extra
+}
+
+fn scanlators_from(doc: &Html) -> Vec<String> {
+    let mut out = Vec::new();
+    if let Some(raw) = row_value(doc, "Nhóm dịch:") {
+        for part in raw.split(',') {
+            let trimmed = part.trim();
+            if !trimmed.is_empty() && !out.iter().any(|existing: &String| existing == trimmed) {
+                out.push(trimmed.to_owned());
+            }
+        }
+    }
+    out
 }
 
 pub(crate) fn update(mut manga: SManga, r: &Response) -> Result<MangaUpdate, SourceError> {
@@ -194,8 +300,10 @@ pub(crate) fn update(mut manga: SManga, r: &Response) -> Result<MangaUpdate, Sou
         .next()
         .map(text)
         .ok_or_else(|| SourceError::Other("Missing manga title".into()))?;
-    manga.description = description(&doc, &title)?;
+    let format = row_value(&doc, "Định dạng:");
+    manga.description = parse_description(&doc, &base)?;
     manga.title = Some(title);
+    manga.alt_titles = parse_alt_titles(&doc);
     manga.thumbnail_url = doc
         .select(&css(r"div.md\:col-span-2 div.cover-frame > div.cover")?)
         .next()
@@ -205,33 +313,57 @@ pub(crate) fn update(mut manga: SManga, r: &Response) -> Result<MangaUpdate, Sou
     manga.artist.clone_from(&manga.author);
     manga.genres = values(&doc, "Thể loại:", "a[href*='/the-loai/']")?;
     manga.genre = (!manga.genres.is_empty()).then(|| manga.genres.join(", "));
+    manga.original_language = format
+        .as_deref()
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    manga.content_rating = Some(ContentRating::Adults);
+    manga.stats = MangaStats {
+        views: row_value(&doc, "Lượt xem:")
+            .as_deref()
+            .and_then(parse_count),
+        likes: parse_up_votes(&doc),
+        followers: None,
+    };
+    manga.extra_info = parse_extra_info(&doc, format.as_deref());
     manga.status = match row(&doc, "Tình trạng:").map_or_default(text).to_lowercase() {
         s if s.contains("đang tiến hành") => STATUS_ONGOING,
         s if s.contains("hoàn thành") || s.contains("completed") => STATUS_COMPLETED,
         _ => STATUS_UNKNOWN,
     };
     manga.initialized = true;
+
+    let scanlators = scanlators_from(&doc);
+    let scanlator = (!scanlators.is_empty()).then(|| scanlators.join(", "));
     let mut links = css("ul.overflow-y-auto a[href^='/truyen/']:has(span.timeago)")?;
     if doc.select(&links).next().is_none() {
         links = css("a[href^='/truyen/']:has(span.timeago)")?;
     }
-    let name = css("span.text-ellipsis")?;
-    let time = css("span.timeago")?;
+    let name_sel = css("span.text-ellipsis")?;
+    let time_sel = css("span.timeago")?;
+    let view_sel = css("div.flex > span:not(.timeago)")?;
     let chapters = doc
         .select(&links)
         .filter_map(|a| {
-            let name = text(a.select(&name).next()?);
-            if name.is_empty() {
+            let chapter_name = text(a.select(&name_sel).next()?);
+            if chapter_name.is_empty() {
                 return None;
             }
+            let views = a
+                .select(&view_sel)
+                .next()
+                .and_then(|el| parse_count(&text(el)));
             Some(SChapter {
-                name,
+                name: chapter_name,
                 url: a.attr("href")?.into(),
+                scanlator: scanlator.clone(),
+                scanlators: scanlators.clone(),
                 date_upload: a
-                    .select(&time)
+                    .select(&time_sel)
                     .next()
                     .and_then(|t| DateTime::parse_from_rfc3339(t.attr("datetime")?).ok())
                     .map_or(0, |d| d.timestamp_millis()),
+                stats: ChapterStats { views, likes: None },
                 ..SChapter::default()
             })
         })

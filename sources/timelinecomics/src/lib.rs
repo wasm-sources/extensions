@@ -5,8 +5,8 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ContentRating, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html, Node, Selector};
@@ -347,6 +347,10 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         .filter(|url| !url.is_empty());
     let labels: Vec<String> = doc.select(&label_sel).map(jsoup_text).collect();
     let genre = Some(labels.join(", ")).filter(|genre| !genre.is_empty());
+    let content_rating = labels
+        .iter()
+        .any(|label| label == "18+")
+        .then_some(ContentRating::Adults);
     let status = if labels.iter().any(|label| label == "Completos") {
         2
     } else {
@@ -355,7 +359,9 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
     Ok(SManga {
         title: Some(title),
         thumbnail_url,
+        content_rating,
         genre,
+        genres: labels,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,

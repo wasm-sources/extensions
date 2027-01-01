@@ -7,11 +7,12 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ExtraInfo, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Html, Selector};
+use serde::Deserialize;
 use serde_json::Map;
 use tokio::sync::mpsc::Sender;
 use url::Url;
@@ -26,8 +27,6 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://multporn.net";
 const SOURCE_ID: i64 = 1_483_013_328_567_191_791;
-const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.122 Safari/537.36";
-const CONTENT_TYPE: &str = "application/x-www-form-urlencoded; charset=UTF-8";
 const MANGA_SELECTOR: &str = ".masonry-item";
 const NEXT_PAGE_SELECTOR: &str = ".pager-next a";
 const AUTHOR_FIELDS: &[&str] = &[
@@ -65,8 +64,6 @@ impl Multporn {
 
     fn request(url: String) -> Request {
         Request::get(url)
-            .header("User-Agent", USER_AGENT)
-            .header("Content-Type", CONTENT_TYPE)
     }
 
     async fn get_doc(&self, url: String) -> Result<Html, SourceError> {
@@ -286,9 +283,23 @@ fn distinct(values: Vec<String>) -> Vec<String> {
     out
 }
 
+#[derive(Deserialize)]
+struct GalleryPage {
+    original: String,
+}
+
+fn parse_pages(doc: &Html) -> Result<Vec<GalleryPage>, SourceError> {
+    let sel = parse_selector(".multread-gallery")?;
+    let raw = doc
+        .select(&sel)
+        .next()
+        .and_then(|el| el.value().attr("data-pages"))
+        .ok_or_else(|| SourceError::Other("missing .multread-gallery data-pages".to_owned()))?;
+    serde_json::from_str(raw).map_err(|e| SourceError::Other(e.to_string()))
+}
+
 fn parse_details(manga: &SManga, doc: &Html) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1#page-title")?;
-    let image_sel = parse_selector(".jb-image img")?;
     let title = Some(doc.select(&title_sel).next().map_or_default(jsoup_text));
     let sections = info_values(doc, "Section")?;
     let characters = info_values(doc, "Characters")?;
@@ -314,22 +325,32 @@ fn parse_details(manga: &SManga, doc: &Html) -> Result<SManga, SourceError> {
     } else {
         2
     };
-    let page_count = doc.select(&image_sel).count();
-    let mut parts: Vec<String> = Vec::new();
-    for (key, values) in [("Section", &sections), ("Characters", &characters)] {
-        if values.is_empty() {
-            continue;
-        }
-        parts.push(format!("{key}:\n{}", values.join(", ")));
+    let page_count = parse_pages(doc)?.len();
+    let mut extra_info = Vec::new();
+    if !sections.is_empty() {
+        extra_info.push(ExtraInfo {
+            label: "Section".to_owned(),
+            value: sections.join(", "),
+        });
     }
-    parts.push(format!("Pages:\n{page_count}"));
+    if !characters.is_empty() {
+        extra_info.push(ExtraInfo {
+            label: "Characters".to_owned(),
+            value: characters.join(", "),
+        });
+    }
+    extra_info.push(ExtraInfo {
+        label: "Pages".to_owned(),
+        value: page_count.to_string(),
+    });
     Ok(SManga {
         url: manga.url.clone(),
         title,
         thumbnail_url: manga.thumbnail_url.clone(),
         artist: Some(artists.clone()),
         author: Some(artists),
-        description: Some(parts.join("\n\n")),
+        description: None,
+        extra_info,
         genre: Some(genre),
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -368,9 +389,9 @@ fn latest_url(page: i32, sort_by: &str, sort_order: &str, manga_type: &str) -> S
     )
 }
 
-fn search_url(page: i32, query: &str, sort_by: &str, manga_type: &str) -> String {
+fn search_url(page: i32, query: &str, manga_type: &str) -> String {
     format!(
-        "{BASE_URL}/search?page={page}&search_api_views_fulltext={}&sort_by={sort_by}&type={manga_type}",
+        "{BASE_URL}/search?page={page}&search={}&i_type=2&node_type={manga_type}",
         encode(query)
     )
 }
@@ -433,15 +454,7 @@ impl Source for Multporn {
         }
         if !query.is_empty() || request_type == SEARCH_REQUEST_TYPE {
             return self
-                .fetch_manga_list(search_url(
-                    list_page - 1,
-                    query,
-                    SORT_BY
-                        .get(sort_state)
-                        .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
-                        .2,
-                    search_type(changes),
-                ))
+                .fetch_manga_list(search_url(page, query, search_type(changes)))
                 .await;
         }
         if request_type == LATEST_REQUEST_TYPE {
@@ -487,6 +500,7 @@ impl Source for Multporn {
             url: manga.url.clone(),
             name: "Chapter".to_owned(),
             chapter_number: 1.0,
+            number: Some("1".to_owned()),
             scanlator: None,
             date_upload: 0,
             memo: Map::new(),
@@ -513,22 +527,14 @@ impl Source for Multporn {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (doc, base) = self.get_page(format!("{BASE_URL}{}", chapter.url)).await?;
-        let image_sel = parse_selector(".jb-image img")?;
-        Ok(doc
-            .select(&image_sel)
+        let (doc, _base) = self.get_page(format!("{BASE_URL}{}", chapter.url)).await?;
+        Ok(parse_pages(&doc)?
+            .into_iter()
             .enumerate()
             .map(|(index, image)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(
-                    abs_url(&base, image, "src")
-                        .replace("/styles/juicebox_2k/public", "")
-                        .split('?')
-                        .next()
-                        .unwrap_or("")
-                        .to_owned(),
-                ),
+                image_url: Some(image.original),
                 music_key: None,
             })
             .collect())
@@ -588,8 +594,8 @@ mod tests {
             "https://multporn.net/best?page=0&sort_by=daycount&sort_order=DESC&type=1"
         );
         assert_eq!(
-            search_url(-1, "", "search_api_relevance", "1"),
-            "https://multporn.net/search?page=-1&search_api_views_fulltext=&sort_by=search_api_relevance&type=1"
+            search_url(1, "", "2"),
+            "https://multporn.net/search?page=1&search=&i_type=2&node_type=2"
         );
     }
 

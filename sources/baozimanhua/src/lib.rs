@@ -41,6 +41,7 @@ const MIRRORS: &[(&str, &str); 17] = &[
     ("appgb.baozimh.com", "https://appgb.baozimh.com"),
 ];
 const APP_BASE_URL: &str = "https://appcn.baozimh.com";
+const IMAGE_RESOURCE_STATIC_TW: &str = "static-tw.baozimh.com";
 const PREF_MIRROR: &str = "preferred_mirror";
 const PREF_BANNER: &str = "BAOZI_BANNER";
 const PREF_CHAPTER_ORDER: &str = "CHAPTER_ORDER";
@@ -287,6 +288,31 @@ fn query_parameter(url: &Url, key: &str) -> Option<String> {
     url.query_pairs()
         .find(|(name, _)| name == key)
         .map(|(_, value)| value.into_owned())
+}
+
+fn rewrite_image_resource_url(url: &Url) -> Result<Url, SourceError> {
+    let mut rewritten = url.clone();
+    rewritten
+        .set_host(Some(IMAGE_RESOURCE_STATIC_TW))
+        .map_err(|error| SourceError::Other(format!("invalid image host: {error}")))?;
+    if let Some(segments) = url.path_segments() {
+        let mut removed = false;
+        let kept: Vec<&str> = segments
+            .filter(|segment| {
+                if !removed && *segment == "w640" {
+                    removed = true;
+                    false
+                } else {
+                    true
+                }
+            })
+            .collect();
+        if removed && let Ok(mut path_segments) = rewritten.path_segments_mut() {
+            path_segments.clear();
+            path_segments.extend(kept);
+        }
+    }
+    Ok(rewritten)
 }
 
 fn normalize_against(base_url: &str, raw: &str) -> String {
@@ -686,20 +712,16 @@ impl Source for Baozimanhua {
         progress: Option<ProgressTx>,
     ) -> Result<Fetched, SourceError> {
         let raw = self.image_url(page).await?;
-        let mut url = Url::parse(&raw)
+        let original = Url::parse(&raw)
             .map_err(|error| SourceError::Other(format!("invalid image url: {error}")))?;
-        let host = url
-            .host_str()
-            .unwrap_or("")
-            .replace(".baozicdn.com", ".baozimh.com");
-        url.set_host(Some(&host))
-            .map_err(|error| SourceError::Other(format!("invalid image host: {error}")))?;
-        let fetched = self
-            .net
-            .send(Request::get(url))
-            .await?
-            .success()?
-            .into_fetched();
+        let rewritten = rewrite_image_resource_url(&original)?;
+        let response = match self.net.send(Request::get(rewritten.clone())).await {
+            Ok(resp) if (200..300).contains(&resp.code) || rewritten == original => {
+                resp.success()?
+            }
+            _ => self.net.send(Request::get(original)).await?.success()?,
+        };
+        let fetched = response.into_fetched();
         if let Some(sender) = progress {
             let _progress_sent = sender.send(100).await;
         }
@@ -751,6 +773,15 @@ mod tests {
         assert_eq!(
             cover_url("https://static-tw.baozimh.com/cover/a.jpg?w=1"),
             "https://static-tw.baozimh.com/cover/a.jpg?w=1"
+        );
+    }
+
+    #[test]
+    fn rewrites_image_resource_urls_to_static_tw_without_w640() {
+        let url = Url::parse("https://s1.baozicdn.com/scomic/foo/0/w640/1.jpg").unwrap();
+        assert_eq!(
+            rewrite_image_resource_url(&url).unwrap().as_str(),
+            "https://static-tw.baozimh.com/scomic/foo/0/1.jpg"
         );
     }
 

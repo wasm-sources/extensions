@@ -6,9 +6,11 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ChapterStats, ContentAccess, ExtraInfo, Fetched, Filter, FilterChange, MangaStats, MangaUpdate,
+    MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
+    UpdateStrategy,
 };
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use ext_common::{Net, Request, Response};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
@@ -33,7 +35,8 @@ const COMPLETED_STATUS: i32 = 2;
 #[derive(Deserialize)]
 struct WorkDto {
     id: String,
-    slug: String,
+    #[serde(default)]
+    slug: Option<String>,
     title_ar: Option<String>,
     title_en: Option<String>,
     #[serde(default)]
@@ -46,6 +49,16 @@ struct WorkDto {
     status: Option<String>,
     #[serde(default)]
     author_or_studio: Option<String>,
+    #[serde(default)]
+    release_year: Option<i32>,
+    #[serde(default)]
+    views_count: Option<i64>,
+    #[serde(default)]
+    likes_count: Option<i64>,
+    #[serde(default)]
+    rating_avg: Option<f64>,
+    #[serde(default)]
+    rating_count: Option<i32>,
 }
 
 #[derive(Deserialize)]
@@ -55,9 +68,13 @@ struct ChapterDto {
     #[serde(default)]
     title: Option<String>,
     #[serde(default)]
+    team: Option<String>,
+    #[serde(default)]
     is_free: Option<bool>,
     #[serde(default)]
     created_at: Option<String>,
+    #[serde(default)]
+    views_count: Option<i64>,
 }
 
 #[derive(Deserialize)]
@@ -207,9 +224,31 @@ impl WorkDto {
             Some("مكتمل") => COMPLETED_STATUS,
             _ => UNKNOWN_STATUS,
         };
+        let mut alt_titles = Vec::new();
+        if let Some(title_en) = self.title_en.as_deref()
+            && !title_en.trim().is_empty()
+            && title_en != main_title
+        {
+            alt_titles.push(title_en.to_owned());
+        }
+        let rating = self
+            .rating_count
+            .filter(|count| *count > 0)
+            .and_then(|count| {
+                self.rating_avg
+                    .and_then(|avg| rating_from_scale(avg, 10.0, Some(count)))
+            });
+        let extra_info = self.release_year.map_or_default(|year| {
+            vec![ExtraInfo {
+                label: "سنة الإصدار".to_owned(),
+                value: year.to_string(),
+            }]
+        });
+        let genres = self.genres.clone().unwrap_or_default();
         SManga {
-            url: self.slug.clone(),
+            url: self.slug.clone().unwrap_or_else(|| self.id.clone()),
             title: Some(main_title.to_owned()),
+            alt_titles,
             thumbnail_url: self.cover_url.clone(),
             artist: None,
             author: self
@@ -217,7 +256,15 @@ impl WorkDto {
                 .clone()
                 .filter(|author| !author.trim().is_empty()),
             description: Some(description),
-            genre: self.genres.as_ref().map(|genres| genres.join(", ")),
+            genre: self.genres.as_ref().map(|list| list.join(", ")),
+            genres,
+            rating,
+            extra_info,
+            stats: MangaStats {
+                views: self.views_count,
+                likes: self.likes_count,
+                followers: None,
+            },
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -261,7 +308,22 @@ impl ChapterDto {
                 name
             },
             chapter_number: self.chapter_number as f32,
+            number: Some(chapter_number_string(self.chapter_number)),
             scanlator: None,
+            scanlators: self
+                .team
+                .as_deref()
+                .filter(|team| !team.is_empty())
+                .map_or_default(|team| vec![team.to_owned()]),
+            content_access: if self.is_free == Some(false) {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            },
+            stats: ChapterStats {
+                views: self.views_count,
+                likes: None,
+            },
             date_upload: self
                 .created_at
                 .as_deref()
@@ -437,7 +499,7 @@ mod tests {
     fn work() -> WorkDto {
         WorkDto {
             id: "wp_1".to_owned(),
-            slug: "some-slug".to_owned(),
+            slug: Some("some-slug".to_owned()),
             title_ar: Some("اسم عربي".to_owned()),
             title_en: Some("Some Slug".to_owned()),
             cover_url: None,
@@ -445,6 +507,11 @@ mod tests {
             synopsis: None,
             status: Some("مكتمل".to_owned()),
             author_or_studio: Some("Someone".to_owned()),
+            release_year: None,
+            views_count: None,
+            likes_count: None,
+            rating_avg: None,
+            rating_count: None,
         }
     }
 
@@ -467,8 +534,10 @@ mod tests {
             id: "c1".to_owned(),
             chapter_number: 208.0,
             title: None,
+            team: None,
             is_free: Some(false),
             created_at: Some("2026-12-04T00:17:52.495Z".to_owned()),
+            views_count: None,
         };
         let parsed = chapter.to_chapter("slug");
         assert_eq!(parsed.url, "/series/slug/main/ch/208");

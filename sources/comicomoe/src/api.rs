@@ -5,8 +5,8 @@ use serde::de::DeserializeOwned;
 use url::Url;
 
 use crate::dto::{
-    AccessDto, AuthorTitlesDto, ChapterInfoDto, ChapterListDto, MangaDto, MangaListDto,
-    MetadataDto, OpenBody, ProviderDto, SessionDto,
+    AccessDto, AtsuDto, AuthorTitlesDto, ChapterInfoDto, ChapterListDto, DirectDto, MangaDto,
+    MangaListDto, MetadataDto, OpenBody, ProviderDto, SessionDto,
 };
 use crate::{BASE_URL, CHAPTER_PAGE_SIZE, Comicomoe, MAX_RESULTS, PAGE_SIZE, SESSION_CACHE_SIZE};
 
@@ -249,12 +249,18 @@ impl Comicomoe {
         let details: MangaDto = self
             .get_json(manga_api(id, &[], &Query::default())?)
             .await?;
-        let metadata: MetadataDto = self
-            .get_json(manga_api(id, &["metadata"], &Query::default())?)
+        let meta_url = manga_api(id, &["metadata"], &Query::default())?;
+        let meta_resp = self
+            .send(Request::get(meta_url.as_str()).header(XHR_HEADER, XHR_VALUE))
             .await?;
+        let metadata: Option<MetadataDto> = if meta_resp.code == 204 {
+            None
+        } else {
+            Some(parse_json(&meta_resp.body)?)
+        };
         Ok(SManga {
             initialized: true,
-            ..details.to_smanga(&base_url()?, Some(&metadata))
+            ..details.to_smanga(&base_url()?, metadata.as_ref())
         })
     }
 
@@ -308,7 +314,16 @@ impl Comicomoe {
 
     pub async fn load_pages(&self, chapter_id: &str) -> Result<Vec<Page>, SourceError> {
         let token = self.access_token(chapter_id).await?;
-        let session = self.open_session(chapter_id, &token, None).await?;
+        let session = match self.open_session(chapter_id, &token, None).await {
+            Ok(session) => session,
+            Err(error @ SourceError::Http { .. }) => {
+                if let Some(pages) = self.atsu_page_list(chapter_id, &token).await? {
+                    return Ok(pages);
+                }
+                return Err(error);
+            }
+            Err(error) => return Err(error),
+        };
         let mut pages = Vec::with_capacity(session.pages.len());
         for index in 0..session.pages.len() {
             pages.push(Page {
@@ -320,6 +335,63 @@ impl Comicomoe {
         }
         self.cache_session(chapter_id, session);
         Ok(pages)
+    }
+
+    async fn atsu_page_list(
+        &self,
+        chapter_id: &str,
+        token: &str,
+    ) -> Result<Option<Vec<Page>>, SourceError> {
+        let mut query = Query::default();
+        query.push("d", token);
+        let url = api_url(&["reader", "chapters", chapter_id, "open"], &query)?;
+        let body = serialize_body(&OpenBody {
+            proxy_method: "direct",
+            reader_source_id: None,
+        })?;
+        let request = Request::post(url.as_str(), body)
+            .header("Content-Type", "application/json")
+            .header(XHR_HEADER, XHR_VALUE);
+        let response = match self.send(request).await {
+            Ok(response) => response,
+            Err(SourceError::Http { .. }) => return Ok(None),
+            Err(SourceError::Other(msg)) if msg.starts_with("tape:") => return Ok(None),
+            Err(error) => return Err(error),
+        };
+        let direct: DirectDto = parse_json(&response.body)?;
+        let Some(source) = direct
+            .browser_sources
+            .into_iter()
+            .find(|item| item.reader_source_id == "atsu")
+        else {
+            return Ok(None);
+        };
+        let Some((atsu_manga_id, atsu_chapter_id)) = source.external_chapter_id.split_once(':')
+        else {
+            return Ok(None);
+        };
+        let mut atsu_url = Url::parse("https://atsu.moe/api/read/chapter")
+            .map_err(|error| SourceError::Other(format!("invalid atsu url: {error}")))?;
+        atsu_url
+            .query_pairs_mut()
+            .append_pair("mangaId", atsu_manga_id)
+            .append_pair("chapterId", atsu_chapter_id);
+        let atsu: AtsuDto = self.get_json(atsu_url).await?;
+        let cdn = Url::parse("https://atsu.moe/static/")
+            .map_err(|error| SourceError::Other(format!("invalid atsu cdn: {error}")))?;
+        let mut items = atsu.read_chapter.pages;
+        items.sort_by_key(|page| page.number);
+        let pages = items
+            .into_iter()
+            .enumerate()
+            .map(|(index, page)| Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: String::new(),
+                image_url: cdn.join(&page.image).ok().map(Into::into),
+                music_key: None,
+            })
+            .collect();
+        Ok(Some(pages))
     }
 
     async fn access_token(&self, chapter_id: &str) -> Result<String, SourceError> {

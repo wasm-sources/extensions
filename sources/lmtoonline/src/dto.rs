@@ -3,6 +3,7 @@ use ext_common::api::{
     ChapterStats, ChapterThumbnail, ContentRating, MangaRating, MangaStats, SChapter, SManga,
     UpdateStrategy,
 };
+use ext_common::metadata::comic_type_language;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -88,11 +89,7 @@ impl MangaDto {
             } else {
                 UpdateStrategy::AlwaysUpdate
             },
-            original_language: match kind {
-                "manga" => Some("ja".into()),
-                "manhua" => Some("zh".into()),
-                _ => None,
-            },
+            original_language: comic_type_language(kind).map(str::to_owned),
             ..SManga::default()
         }
     }
@@ -240,4 +237,35 @@ fn description(
             .collect::<Vec<_>>()
             .join("\n\n"),
     )
+}
+
+#[derive(Clone, Deserialize)]
+pub(crate) struct ScanDto {
+    pub slug: String,
+    pub name: String,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct ScanPageDto {
+    pub projects: Vec<ProjectDto>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ProjectDto {
+    slug: String,
+    title: String,
+    #[serde(default)]
+    cover_image: Option<String>,
+}
+
+impl ProjectDto {
+    pub(crate) fn into_smanga(self) -> SManga {
+        SManga {
+            url: self.slug,
+            title: Some(self.title),
+            thumbnail_url: self.cover_image,
+            ..SManga::default()
+        }
+    }
 }

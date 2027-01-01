@@ -8,9 +8,11 @@ use std::sync::{Arc, Mutex};
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ChapterStats, ContentAccess, ContentRating, Fetched, Filter, FilterChange, MangaStats,
+    MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source, SourceError,
+    SourceInfo,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use serde::Deserialize;
 use tokio::sync::mpsc::Sender;
@@ -76,11 +78,32 @@ struct WebtoonDto {
     #[serde(default)]
     cover_image_path: Option<String>,
     #[serde(default)]
+    hero_background_path: Option<String>,
+    #[serde(default)]
+    adult_rating: Option<String>,
+    #[serde(default)]
+    adult_login_required: bool,
+    #[serde(default)]
     rating_avg: Option<f64>,
     #[serde(default)]
-    rating_count: i64,
+    rating_count: i32,
+    #[serde(default)]
+    views: Option<i64>,
+    #[serde(default)]
+    favorite_count: Option<i64>,
     #[serde(default)]
     is_hidden: bool,
+}
+
+#[derive(Deserialize)]
+struct DetailDto {
+    webtoon: WebtoonDto,
+    #[serde(default)]
+    chapters: Vec<ChapterDto>,
+    #[serde(default)]
+    related: Vec<WebtoonDto>,
+    #[serde(default)]
+    same_author: Vec<WebtoonDto>,
 }
 
 #[derive(Deserialize)]
@@ -90,12 +113,16 @@ struct CountDto {
 
 #[derive(Deserialize)]
 struct ChapterDto {
-    number: f32,
+    number: f64,
     title: String,
     #[serde(default)]
     created_at: Option<String>,
     #[serde(default)]
     is_premium_active: bool,
+    #[serde(default)]
+    premium_until: Option<String>,
+    #[serde(default)]
+    view_count: Option<i64>,
 }
 
 #[derive(Deserialize)]
@@ -129,8 +156,8 @@ fn parse_instant(value: Option<&String>) -> i64 {
     DateTime::parse_from_rfc3339(text).map_or(0, |datetime| datetime.timestamp_millis())
 }
 
-fn number_text(number: f32) -> String {
-    number.to_string()
+fn number_text(number: f64) -> String {
+    chapter_number_string(number)
 }
 
 impl WebtoonDto {
@@ -163,33 +190,46 @@ impl WebtoonDto {
     }
 
     fn to_smanga(&self, base: &Url) -> SManga {
+        let title = self.title.trim().to_owned();
         let mut description = MarkdownDescription::default();
-        description.rating(
-            self.rating_avg.filter(|_| self.rating_count > 0),
-            5.0,
-            Some(self.rating_count),
-        );
         description.description(self.synopsis.as_deref());
-        let mut titles: Vec<String> = self.title_en.iter().cloned().collect();
-        titles.extend(self.alternative_titles.iter().cloned());
-        titles.extend(self.title_aliases.iter().cloned());
-        titles.retain(|title| !title.trim().is_empty() && *title != self.title);
-        let mut unique: Vec<String> = Vec::new();
-        for title in titles {
-            if unique.contains(&title) {
-                continue;
+        let mut alt_titles: Vec<String> = Vec::new();
+        for candidate in self
+            .title_en
+            .iter()
+            .chain(self.alternative_titles.iter())
+            .chain(self.title_aliases.iter())
+        {
+            if !candidate.trim().is_empty()
+                && *candidate != title
+                && !alt_titles.contains(candidate)
+            {
+                alt_titles.push(candidate.clone());
             }
-            unique.push(title);
         }
-        unique.retain(|title| *title != self.title);
-        description.alt_titles(&unique, "Alternative Names");
+        let content_rating = match self.adult_rating.as_deref() {
+            Some("adult") => Some(ContentRating::Adults),
+            Some("mild") => Some(ContentRating::Mature),
+            _ => None,
+        };
+        let rating = self
+            .rating_avg
+            .filter(|_| self.rating_count > 0)
+            .and_then(|avg| rating_from_scale(avg, 5.0, Some(self.rating_count)));
 
         SManga {
             url: format!("/webtoon/{}", self.slug),
-            title: Some(self.title.clone()),
+            title: Some(title),
+            alt_titles,
             thumbnail_url: self
                 .cover_image_path
                 .as_deref()
+                .and_then(|path| base.join(path).ok())
+                .map(Into::into),
+            banner: self
+                .hero_background_path
+                .as_deref()
+                .filter(|path| !path.is_empty())
                 .and_then(|path| base.join(path).ok())
                 .map(Into::into),
             author: self
@@ -206,25 +246,55 @@ impl WebtoonDto {
                 .map(str::to_owned),
             genre: Some(self.genres()),
             status: self.status(),
+            original_language: comic_type_language(&self.kind).map(str::to_owned),
+            content_rating,
+            rating,
             description: description.build(),
+            stats: MangaStats {
+                views: self.views,
+                likes: None,
+                followers: self.favorite_count,
+            },
             ..SManga::default()
         }
     }
 }
 
 impl ChapterDto {
-    fn to_schapter(&self, manga_url: &str) -> SChapter {
+    fn to_schapter(&self, manga_url: &str, login_required: bool) -> SChapter {
         let number = number_text(self.number);
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is legacy f32 alongside string number"
+        )]
+        let chapter_number = self.number as f32;
+        let content_access = if self.is_premium_active
+            && let Some(until) = self
+                .premium_until
+                .as_deref()
+                .and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
+        {
+            ContentAccess::Scheduled {
+                unlock_at_ms: until.timestamp_millis(),
+            }
+        } else if self.is_premium_active || login_required {
+            ContentAccess::Locked
+        } else {
+            ContentAccess::Open
+        };
         SChapter {
             url: format!("{manga_url}/bolum-{number}"),
-            name: if self.is_premium_active {
-                format!("🔒 {}", self.title)
-            } else {
-                self.title.clone()
-            },
-            chapter_number: self.number,
+            name: self.title.clone(),
+            chapter_number,
+            number: Some(number),
             scanlator: None,
             date_upload: parse_instant(self.created_at.as_ref()),
+            content_access,
+            stats: ChapterStats {
+                views: self.view_count,
+                likes: None,
+            },
             memo: serde_json::Map::new(),
             ..Default::default()
         }
@@ -512,9 +582,9 @@ impl Source for Kairatoon {
     async fn manga_update(
         &self,
         manga: SManga,
-        chapters: Vec<SChapter>,
-        fetch_details: bool,
-        fetch_chapters: bool,
+        _chapters: Vec<SChapter>,
+        _fetch_details: bool,
+        _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let api = api_url()?;
         let slug = manga
@@ -523,32 +593,37 @@ impl Source for Kairatoon {
             .next()
             .ok_or_else(|| SourceError::Other("missing slug".to_owned()))?
             .to_owned();
-        let webtoon_url = with_path(&api, &format!("webtoons/{slug}"))?;
+        let detail_url = with_path(&api, &format!("webtoons/{slug}/detail"))?;
         let base = Self::base()?;
-        let details = if fetch_details {
-            let dto: WebtoonDto = self.get_json(webtoon_url.as_str()).await?;
-            let mut details = dto.to_smanga(&base);
-            details.initialized = true;
-            details
-        } else {
-            manga.clone()
-        };
-        let list = if fetch_chapters {
-            let chapters_url = with_path(&api, &format!("webtoons/{slug}/chapters"))?;
-            let entries: Vec<ChapterDto> = self.get_json(chapters_url.as_str()).await?;
-            let mut mapped: Vec<SChapter> = entries
+        let detail: DetailDto = self.get_json(detail_url.as_str()).await?;
+        let mut details = detail.webtoon.to_smanga(&base);
+        details.initialized = true;
+        let login_required = detail.webtoon.adult_login_required;
+        let mut mapped: Vec<SChapter> = detail
+            .chapters
+            .iter()
+            .map(|entry| entry.to_schapter(&manga.url, login_required))
+            .collect();
+        mapped.reverse();
+        let mut related = Vec::new();
+        for item in detail
+            .same_author
+            .iter()
+            .chain(detail.related.iter())
+            .filter(|item| item.is_comic())
+        {
+            let m = item.to_smanga(&base);
+            if !related
                 .iter()
-                .map(|entry| entry.to_schapter(&manga.url))
-                .collect();
-            mapped.reverse();
-            mapped
-        } else {
-            chapters
-        };
+                .any(|existing: &SManga| existing.url == m.url)
+            {
+                related.push(m);
+            }
+        }
         Ok(MangaUpdate {
             manga: details,
-            chapters: list,
-            related: None,
+            chapters: mapped,
+            related: (!related.is_empty()).then_some(related),
         })
     }
 
@@ -591,7 +666,15 @@ impl Source for Kairatoon {
             .await?;
         let code = response.code;
         match code {
-            401 => Ok(Vec::new()),
+            401 => {
+                if response.text().contains("premium_until") {
+                    Ok(Vec::new())
+                } else {
+                    Err(SourceError::Other(
+                        "Bu bölümü okumak için WebView üzerinden giriş yapın".to_owned(),
+                    ))
+                }
+            }
             code if !(200..300).contains(&code) => Err(SourceError::Http { code }),
             _ => {
                 let parsed: ReadDto = serde_json::from_str(&response.text())
@@ -685,10 +768,15 @@ mod tests {
             title: "Bölüm 43".to_owned(),
             created_at: None,
             is_premium_active: true,
+            premium_until: None,
+            view_count: Some(120),
         };
-        let mapped = chapter.to_schapter("/webtoon/x");
+        let mapped = chapter.to_schapter("/webtoon/x", false);
         assert_eq!(mapped.url, "/webtoon/x/bolum-43");
-        assert_eq!(mapped.name, "🔒 Bölüm 43");
+        assert_eq!(mapped.name, "Bölüm 43");
+        assert_eq!(mapped.number.as_deref(), Some("43"));
+        assert_eq!(mapped.content_access, ContentAccess::Locked);
+        assert_eq!(mapped.stats.views, Some(120));
         assert_eq!(
             parse_instant(Some(&"2026-08-01T10:00:00.000Z".to_owned())),
             1_785_578_400_000

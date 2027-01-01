@@ -1,21 +1,26 @@
 use ext_common::api::{Filter, FilterChange};
 
 pub(crate) const GENRES: &[(&str, &str)] = &[
+    ("+18", "+18"),
     ("Acción", "Acción"),
     ("Artes marciales", "Artes marciales"),
     ("Aventura", "Aventura"),
     ("Comedia", "Comedia"),
     ("Drama", "Drama"),
     ("Fantasía", "Fantasía"),
-    ("Josie", "Josie"),
+    ("Horror", "Horror"),
+    ("Josei", "josei"),
     ("Magia", "Magia"),
+    ("Misterio", "Misterio"),
     ("Recuentos de la vida", "Recuentos de la vida"),
     ("Romance", "Romance"),
     ("Seinen", "Seinen"),
     ("Shonen", "Shonen"),
     ("Supervivencia", "Supervivencia"),
+    ("Thriller", "Thriller"),
     ("Venganza", "Venganza"),
     ("Vida escolar", "Vida escolar"),
+    ("Yuri", "Yuri"),
 ];
 
 pub(crate) const STATUSES: &[(&str, &str)] = &[
@@ -37,8 +42,8 @@ pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Más recientes", "actualizado"),
     ("Más populares", "vistas"),
     ("Mejor valorados", "votos"),
-    ("A — Z", "az"),
-    ("Z — A", "za"),
+    ("A-Z", "az"),
+    ("Z-A", "za"),
     ("Recién agregados", "nuevo"),
 ];
 
@@ -135,7 +140,7 @@ mod tests {
         ];
         assert_eq!(
             selected_values(&changes, GENRE_GROUP, GENRES),
-            vec!["Artes marciales".to_owned()]
+            vec!["Acción".to_owned()]
         );
         assert_eq!(
             selected_values(&changes, STATUS_GROUP, STATUSES),

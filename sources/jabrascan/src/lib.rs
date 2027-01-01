@@ -8,9 +8,10 @@ use std::sync::Arc;
 use async_trait::async_trait;
 use chrono::{Local, NaiveDate, TimeZone};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ExtraInfo, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use ext_common::{Net, Request};
 use serde::Deserialize;
 use serde_json::Value;
@@ -121,11 +122,21 @@ impl Work {
             .join(", ");
         let mut builder = MarkdownDescription::default();
         builder.description(self.synopsis_text().as_deref());
-        builder.field("Tipo", self.tipoobra.as_deref());
-        builder.alt_titles(&self.alt_names);
+        let extra_info = self
+            .tipoobra
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map_or_default(|value| {
+                vec![ExtraInfo {
+                    label: "Tipo".to_owned(),
+                    value: value.to_owned(),
+                }]
+            });
         SManga {
             url: self.obra_id.clone(),
             title: Some(self.nombreobra.clone()),
+            alt_titles: self.alt_names.clone(),
             thumbnail_url: self.imagen.first().map(|image| {
                 let stem = image
                     .rsplit_once('.')
@@ -134,6 +145,12 @@ impl Work {
             }),
             author: self.autor.clone(),
             genre: Some(genre).filter(|genre| !genre.is_empty()),
+            original_language: self
+                .tipoobra
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            extra_info,
             description: builder.build(),
             status: self.status(),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -160,6 +177,12 @@ impl ChapterEntry {
             url: format!("{work_id}/{}/{}", self.number, self.file),
             name: format!("{}: {}", self.number, self.name),
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
+            number: self
+                .number
+                .parse::<f64>()
+                .ok()
+                .filter(|n| n.is_finite())
+                .map(chapter_number_string),
             date_upload: self.upload_date(),
             ..SChapter::default()
         }

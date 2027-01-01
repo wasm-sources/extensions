@@ -13,37 +13,35 @@ pub(crate) const SORT_BY: &[(&str, &str, &str)] = &[
     (POPULAR_REQUEST_TYPE, "Last Viewed", "timestamp"),
     (LATEST_REQUEST_TYPE, "Date Posted", "created"),
     (LATEST_REQUEST_TYPE, "Date Updated", "changed"),
-    (SEARCH_REQUEST_TYPE, "Relevance", "search_api_relevance"),
-    (SEARCH_REQUEST_TYPE, "Author", "author"),
+    (SEARCH_REQUEST_TYPE, "Search", ""),
 ];
 
 pub(crate) const SORT_ORDERS: &[(&str, &str); 2] = &[("Descending", "DESC"), ("Ascending", "ASC")];
 
 pub(crate) const POPULAR_TYPES: &[(&str, &str); 6] = &[
     ("Comics", "1"),
-    ("Hentai Manga", "2"),
-    ("Cartoon Pictures", "3"),
-    ("Hentai Pictures", "4"),
-    ("Rule 63", "10"),
-    ("Author Albums", "11"),
+    ("Hentai Manga", "3"),
+    ("Cartoon Pictures", "4"),
+    ("Hentai Pictures", "6"),
+    ("Rule 63", "12"),
+    ("Author Albums", "13"),
 ];
 
 pub(crate) const LATEST_TYPES: &[(&str, &str); 5] = &[
     ("Comics", "1"),
-    ("Hentai Manga", "2"),
-    ("Cartoon Pictures", "3"),
-    ("Hentai Pictures", "4"),
-    ("Author Albums", "10"),
+    ("Hentai Manga", "3"),
+    ("Cartoon Pictures", "4"),
+    ("Hentai Pictures", "6"),
+    ("Author Albums", "12"),
 ];
 
-pub(crate) const SEARCH_TYPES: &[(&str, &str); 7] = &[
-    ("Comics", "1"),
-    ("Hentai Manga", "2"),
-    ("Gay Comics", "3"),
-    ("Cartoon Pictures", "4"),
-    ("Hentai Pictures", "5"),
-    ("Rule 63", "11"),
-    ("Humor", "13"),
+pub(crate) const SEARCH_TYPES: &[(&str, &str); 6] = &[
+    ("Comics", "2"),
+    ("Hentai", "9"),
+    ("Gay Comics", "8"),
+    ("Pictures", "12"),
+    ("Rule 63", "13"),
+    ("Humor", "10"),
 ];
 
 pub(crate) const TEXT_FILTERS: &[(&str, &str)] = &[
@@ -62,7 +60,7 @@ pub(crate) const TEXT_FILTERS: &[(&str, &str)] = &[
     ("Gay Tags", "category_gay"),
 ];
 
-const TEXT_FILTER_OFFSET: i32 = 12;
+const TEXT_FILTER_OFFSET: i32 = 11;
 
 fn labels(options: &[(&str, &str)]) -> Vec<String> {
     options
@@ -78,9 +76,6 @@ pub(crate) fn filter_list(sort_by_state: usize) -> Vec<Filter> {
         .map(|(request_type, label, _)| format!("[{request_type}] {label}"))
         .collect();
     let mut filters = vec![
-        Filter::Header {
-            name: "Text search only works with Relevance and Author".to_owned(),
-        },
         Filter::Select {
             name: "Sort By".to_owned(),
             values: sort_values,
@@ -144,13 +139,13 @@ fn state_at(changes: &[FilterChange], position: i32, count: usize) -> usize {
 
 #[must_use]
 pub(crate) fn sort_by_state(changes: &[FilterChange]) -> usize {
-    state_at(changes, 1, SORT_BY.len())
+    state_at(changes, 0, SORT_BY.len())
 }
 
 #[must_use]
 pub(crate) fn sort_order(changes: &[FilterChange]) -> &'static str {
     SORT_ORDERS
-        .get(state_at(changes, 3, SORT_ORDERS.len()))
+        .get(state_at(changes, 2, SORT_ORDERS.len()))
         .unwrap_or(&SORT_ORDERS[0])
         .1
 }
@@ -158,7 +153,7 @@ pub(crate) fn sort_order(changes: &[FilterChange]) -> &'static str {
 #[must_use]
 pub(crate) fn popular_type(changes: &[FilterChange]) -> &'static str {
     POPULAR_TYPES
-        .get(state_at(changes, 5, POPULAR_TYPES.len()))
+        .get(state_at(changes, 4, POPULAR_TYPES.len()))
         .unwrap_or(&POPULAR_TYPES[0])
         .1
 }
@@ -166,7 +161,7 @@ pub(crate) fn popular_type(changes: &[FilterChange]) -> &'static str {
 #[must_use]
 pub(crate) fn latest_type(changes: &[FilterChange]) -> &'static str {
     LATEST_TYPES
-        .get(state_at(changes, 6, LATEST_TYPES.len()))
+        .get(state_at(changes, 5, LATEST_TYPES.len()))
         .unwrap_or(&LATEST_TYPES[0])
         .1
 }
@@ -174,7 +169,7 @@ pub(crate) fn latest_type(changes: &[FilterChange]) -> &'static str {
 #[must_use]
 pub(crate) fn search_type(changes: &[FilterChange]) -> &'static str {
     SEARCH_TYPES
-        .get(state_at(changes, 7, SEARCH_TYPES.len()))
+        .get(state_at(changes, 6, SEARCH_TYPES.len()))
         .unwrap_or(&SEARCH_TYPES[0])
         .1
 }
@@ -225,12 +220,12 @@ mod tests {
     #[test]
     fn filter_list_matches_the_original_order() {
         let filters = filter_list(POPULAR_DEFAULT_SORT_BY_STATE);
-        assert_eq!(filters.len(), 25);
-        match filters.get(1).unwrap() {
+        assert_eq!(filters.len(), 24);
+        match filters.first().unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Sort By");
                 assert_eq!(*values.first().unwrap(), "[Popular] Total Views");
-                assert_eq!(*values.get(6).unwrap(), "[Search] Author");
+                assert_eq!(*values.get(5).unwrap(), "[Search] Search");
             }
             other @ (Filter::Header { .. }
             | Filter::Separator { .. }
@@ -240,7 +235,7 @@ mod tests {
             | Filter::Sort { .. }
             | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match filters.get(3).unwrap() {
+        match filters.get(2).unwrap() {
             Filter::Select { name, .. } => assert_eq!(name, "Order By"),
             other @ (Filter::Header { .. }
             | Filter::Separator { .. }
@@ -250,7 +245,7 @@ mod tests {
             | Filter::Sort { .. }
             | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match filters.get(12).unwrap() {
+        match filters.get(11).unwrap() {
             Filter::Text { name, .. } => assert_eq!(name, "Comic Tags"),
             other @ (Filter::Header { .. }
             | Filter::Separator { .. }
@@ -265,7 +260,7 @@ mod tests {
     #[test]
     fn sort_by_defaults_follow_the_state() {
         let latest = filter_list(LATEST_DEFAULT_SORT_BY_STATE);
-        match latest.get(1).unwrap() {
+        match latest.first().unwrap() {
             Filter::Select { default, .. } => assert_eq!(*default, 3),
             other @ (Filter::Header { .. }
             | Filter::Separator { .. }
@@ -287,7 +282,7 @@ mod tests {
     #[test]
     fn selected_states_drive_the_request_type() {
         let changes = [FilterChange {
-            position: 1,
+            position: 0,
             select_state: Some(4),
             ..FilterChange::default()
         }];

@@ -9,9 +9,11 @@ use std::sync::{Arc, Mutex};
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, TriState, UpdateStrategy,
+    ContentRating, ExtraInfo, Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage,
+    Page, PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo, TriState,
+    UpdateStrategy,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use scraper::{ElementRef, Selector};
 use serde::Deserialize;
@@ -83,7 +85,19 @@ struct MangaDto {
     synopsis: Option<String>,
     #[serde(rename = "cover_url")]
     cover_url: Option<String>,
+    #[serde(rename = "type", default)]
+    kind: Option<String>,
     status: Option<String>,
+    #[serde(default)]
+    is_nsfw: bool,
+    #[serde(default)]
+    release_year: Option<i32>,
+    #[serde(default)]
+    view_count: Option<i64>,
+    #[serde(default)]
+    average_rating: Option<f64>,
+    #[serde(default)]
+    ratings_count: i32,
     #[serde(default)]
     authors: Vec<NameDto>,
     #[serde(default)]
@@ -129,19 +143,49 @@ struct ReaderChapterDto {
     pages: Vec<String>,
 }
 
+fn resolve_api_url(path: &str) -> String {
+    Url::parse(API_URL)
+        .and_then(|base| base.join(path))
+        .map_or_else(|_| format!("{API_URL}{path}"), Into::into)
+}
+
 impl MangaDto {
     fn to_smanga(&self) -> SManga {
+        let rating = (self.ratings_count > 0)
+            .then(|| {
+                self.average_rating
+                    .and_then(|avg| rating_from_scale(avg, 10.0, Some(self.ratings_count)))
+            })
+            .flatten();
+        let extra_info = self.release_year.map_or_default(|year| {
+            vec![ExtraInfo {
+                label: "سنة الإصدار".to_owned(),
+                value: year.to_string(),
+            }]
+        });
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
-            thumbnail_url: self
-                .cover_url
-                .as_deref()
-                .map(|cover| format!("{API_URL}{cover}")),
+            alt_titles: self.alternative_titles(),
+            thumbnail_url: self.cover_url.as_deref().map(resolve_api_url),
             author: joined_names(&self.authors),
             artist: joined_names(&self.artists),
             description: self.description(),
             genre: joined_names(&self.genres),
+            genres: self.genres.iter().map(|entry| entry.name.clone()).collect(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            content_rating: self.is_nsfw.then_some(ContentRating::Adults),
+            rating,
+            extra_info,
+            stats: MangaStats {
+                views: self.view_count,
+                likes: None,
+                followers: None,
+            },
             status: match self.status.as_deref() {
                 Some("RELEASING") => ONGOING_STATUS,
                 Some("COMPLETED") => COMPLETED_STATUS,
@@ -205,6 +249,7 @@ impl ChapterDto {
             url: format!("/manga/{slug}/chapter/{}", self.number),
             name,
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
+            number: self.number.parse::<f64>().ok().map(chapter_number_string),
             scanlator: None,
             date_upload: self.created_at.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
@@ -600,7 +645,7 @@ impl Source for RocksManga {
             .map(|(index, path)| Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
                 url: String::new(),
-                image_url: Some(format!("{API_URL}{path}")),
+                image_url: Some(resolve_api_url(path)),
                 music_key: None,
             })
             .collect())
@@ -675,7 +720,13 @@ mod tests {
             alternative_titles: Some(r#"[{"title":"Cross of Six Men"},{"title":"X6"}]"#.to_owned()),
             synopsis: Some("synopsis".to_owned()),
             cover_url: Some("/cover.jpg".to_owned()),
+            kind: None,
             status: Some("COMPLETED".to_owned()),
+            is_nsfw: false,
+            release_year: None,
+            view_count: None,
+            average_rating: None,
+            ratings_count: 0,
             authors: Vec::new(),
             artists: Vec::new(),
             genres: Vec::new(),

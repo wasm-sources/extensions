@@ -2,7 +2,11 @@ use std::collections::HashMap;
 
 use chrono::{NaiveDate, TimeZone};
 use chrono_tz::Europe::Paris;
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{
+    ContentRating, ExtraInfo, MangaStats, MangasPage, Page, SChapter, SManga, SourceError,
+    UpdateStrategy,
+};
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
 use serde_json::Map;
@@ -14,8 +18,9 @@ use crate::html::{abs_url, jsoup_text, own_text, select_all, select_first, url_w
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
-const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_DROPPED: i32 = 7;
+const UNKNOWN_NAME: &str = "Inconnu";
 const DATE_FORMAT: &str = "%d/%m/%Y";
 
 #[derive(Deserialize)]
@@ -64,7 +69,10 @@ pub(crate) fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, Source
         mangas.push(SManga {
             title: Some(jsoup_text(title)),
             thumbnail_url: image_of(base, card)?,
-            ..blank_manga(url_without_domain(&abs_url(base, card, "href")))
+            ..blank_manga(format!(
+                "/manga.php?id={}",
+                series_id(&abs_url(base, card, "href"))?
+            ))
         });
     }
     Ok(MangasPage {
@@ -112,7 +120,7 @@ fn series_id(href: &str) -> Result<String, SourceError> {
         .ok_or_else(|| missing("series id"))
 }
 
-pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title = select_first(root, "h1.manga-title")?.ok_or_else(|| missing("series title"))?;
     let info = info_labels(root)?;
@@ -126,16 +134,54 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     } else {
         UpdateStrategy::AlwaysUpdate
     };
+    let average = select_first(root, ".rating-avg-number")?
+        .map(jsoup_text)
+        .and_then(|text| text.parse::<f64>().ok());
+    let votes = select_first(root, ".rating-avg-count")?
+        .map(jsoup_text)
+        .and_then(|text| text.split(' ').next().and_then(|count| count.parse().ok()));
+    let rating = average.and_then(|avg| rating_from_scale(avg, 5.0, votes));
+    let original_language = info
+        .get("Type")
+        .map(|kind| kind.split(" (").next().unwrap_or(kind))
+        .and_then(comic_type_language)
+        .map(str::to_owned);
+    let content_rating = genres
+        .iter()
+        .any(|genre| genre == "Adulte")
+        .then_some(ContentRating::Adults);
+    let extra_info = info.get("Commencé le").map_or_default(|value| {
+        vec![ExtraInfo {
+            label: "Commencé le".to_owned(),
+            value: value.clone(),
+        }]
+    });
+    let views =
+        select_first(root, ".views-badge")?.and_then(|badge| parse_count(&jsoup_text(badge)));
     Ok(SManga {
         title: Some(jsoup_text(title)),
         thumbnail_url: select_first(root, "img.manga-cover")?.map(|img| abs_url(base, img, "src")),
-        author: info.get("Auteur").cloned(),
-        artist: info.get("Artiste").cloned(),
+        author: info
+            .get("Auteur")
+            .filter(|v| v.as_str() != UNKNOWN_NAME)
+            .cloned(),
+        artist: info
+            .get("Artiste")
+            .filter(|v| v.as_str() != UNKNOWN_NAME)
+            .cloned(),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status,
+        original_language,
+        content_rating,
+        rating,
+        extra_info,
+        stats: MangaStats {
+            views,
+            ..MangaStats::default()
+        },
         update_strategy,
         description: description(root, base, &info)?,
-        ..blank_manga(String::new())
+        ..blank_manga(url.to_owned())
     })
 }
 
@@ -154,10 +200,45 @@ fn status_code(label: Option<&str>) -> i32 {
     match label.map(str::to_lowercase).as_deref() {
         Some("en cours") => STATUS_ONGOING,
         Some("terminé") => STATUS_COMPLETED,
-        Some("abandonné") => STATUS_CANCELLED,
+        Some("abandonné") => STATUS_DROPPED,
         Some("en pause") => STATUS_ON_HIATUS,
         _ => STATUS_UNKNOWN,
     }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned: String = text
+        .chars()
+        .filter(|c| {
+            c.is_ascii_digit() || matches!(c, '.' | ',' | 'k' | 'K' | 'm' | 'M' | 'b' | 'B')
+        })
+        .collect();
+    if cleaned.is_empty() {
+        return None;
+    }
+    let last = cleaned.chars().last()?;
+    let (num_part, multiplier) = match last {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let normalized = if multiplier > 1.0 {
+        num_part.replace(',', ".")
+    } else {
+        num_part.replace([',', '.'], "")
+    };
+    let value = normalized.parse::<f64>().ok()?;
+    let scaled = (value * multiplier).round();
+    if !scaled.is_finite() || scaled < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled is finite and non-negative"
+    )]
+    Some(scaled as i64)
 }
 
 fn description(
@@ -166,17 +247,7 @@ fn description(
     info: &HashMap<String, String>,
 ) -> Result<Option<String>, SourceError> {
     let mut description = Description::default();
-    let average = select_first(root, ".rating-avg-number")?
-        .map(jsoup_text)
-        .and_then(|text| text.parse::<f64>().ok());
-    let votes = select_first(root, ".rating-avg-count")?
-        .map(jsoup_text)
-        .and_then(|text| text.split(' ').next().and_then(|count| count.parse().ok()));
-    description.rating(average, 5, votes);
-    let commenced = info
-        .get("Commencé le")
-        .map(|date| format!("Commencé le {date}"));
-    description.info(&[info.get("Type").map(String::as_str), commenced.as_deref()]);
+    description.info(&[info.get("Type").map(String::as_str)]);
     if let Some(synopsis) = select_first(root, ".synopsis-section p")? {
         description.description_html(&synopsis.inner_html(), base.as_str());
     }

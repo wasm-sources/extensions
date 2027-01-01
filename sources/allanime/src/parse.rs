@@ -1,10 +1,11 @@
 use crate::{BASE, LIMIT, PROXY, error};
 use ext_common::api::{
-    ChapterThumbnail, ContentRating, ExtraInfo, MangaRating, MangaTracker, MangaUpdate, MangasPage,
-    ReadingMode, SChapter, SManga, STATUS_CANCELLED, STATUS_COMPLETED, STATUS_ONGOING,
-    STATUS_UNKNOWN, STATUS_UPCOMING, SourceError,
+    ChapterThumbnail, ContentRating, ExternalLink, ExtraInfo, MangaRating, MangaTracker,
+    MangaUpdate, MangasPage, ReadingMode, SChapter, SManga, STATUS_CANCELLED, STATUS_COMPLETED,
+    STATUS_ONGOING, STATUS_UNKNOWN, STATUS_UPCOMING, SourceError,
 };
 use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::country_language;
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
@@ -148,7 +149,13 @@ fn description(m: &mut SManga, v: &Value) -> Option<String> {
         ),
     ] {
         if let Some(id) = scalar(&v[key]).filter(|s| !s.is_empty()) {
-            links.push((label.into(), format!("https://{host}/manga/{id}")));
+            let url = format!("https://{host}/manga/{id}");
+            links.push((label.into(), url.clone()));
+            m.external_links.push(ExternalLink {
+                label: label.into(),
+                url,
+                language: None,
+            });
             m.trackers.insert(tracker, id);
         }
     }
@@ -194,13 +201,10 @@ fn manga(v: &Value) -> Result<SManga, SourceError> {
         Some("Not Yet Released") => STATUS_UPCOMING,
         _ => STATUS_UNKNOWN,
     };
-    m.original_language = match v["countryOfOrigin"].as_str() {
-        Some("JP") => Some("ja"),
-        Some("KR") => Some("ko"),
-        Some("CN") => Some("zh"),
-        _ => None,
-    }
-    .map(String::from);
+    m.original_language = v["countryOfOrigin"]
+        .as_str()
+        .and_then(country_language)
+        .map(String::from);
     m.content_rating = (v["isAdult"] == true).then_some(ContentRating::Adults);
     m.reading_mode = strings(&v["tags"])
         .any(|s| s == "format:long_strip")

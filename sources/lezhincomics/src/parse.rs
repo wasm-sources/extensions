@@ -1,11 +1,10 @@
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ContentAccess, ExtraInfo, SChapter, SManga};
 
 use crate::dto::{Comic, ComicSummary, Episode, Volume};
 use crate::markdown::{MarkdownDescription, html_to_markdown};
 
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_UNKNOWN: i32 = 0;
-const LOCK_MARK: &str = "🔒";
 const TRIAL_SCANLATOR: &str = "試し読み";
 const DEFAULT_VOLUME_NAME: &str = "1巻";
 
@@ -31,6 +30,30 @@ pub(crate) fn apply_details(comic: &Comic, manga: &mut SManga) {
         STATUS_UNKNOWN
     };
     manga.description = description(comic);
+    let mut extra_info = Vec::new();
+    if let Some(name) = comic
+        .publisher
+        .as_ref()
+        .map(|publisher| publisher.name.trim())
+        .filter(|name| !name.is_empty())
+    {
+        extra_info.push(ExtraInfo {
+            label: "出版社".to_owned(),
+            value: name.to_owned(),
+        });
+    }
+    if let Some(copyright) = comic
+        .copyright
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        extra_info.push(ExtraInfo {
+            label: "著作権".to_owned(),
+            value: copyright.to_owned(),
+        });
+    }
+    manga.extra_info = extra_info;
 }
 
 fn author_names(comic: &Comic) -> Option<String> {
@@ -53,26 +76,18 @@ fn description(comic: &Comic) -> Option<String> {
             .and_then(html_to_markdown)
             .as_deref(),
     );
-    builder.field(
-        "出版社",
-        comic
-            .publisher
-            .as_ref()
-            .map(|publisher| publisher.name.as_str()),
-    );
-    builder.field("著作権", comic.copyright.as_deref());
     builder.build()
 }
 
 pub(crate) fn episode_to_schapter(episode: &Episode, title_id: &str) -> SChapter {
-    let name = if episode.is_locked() {
-        format!("{LOCK_MARK} {}", episode.name)
-    } else {
-        episode.name.clone()
-    };
     SChapter {
         url: format!("{title_id}/chapter/{}", episode.hash_id),
-        name,
+        name: episode.name.clone(),
+        content_access: if episode.is_locked() {
+            ContentAccess::Locked
+        } else {
+            ContentAccess::Open
+        },
         ..SChapter::default()
     }
 }
@@ -87,15 +102,15 @@ pub(crate) fn volume_to_schapter(
     } else {
         volume.name.as_str()
     };
-    let name = if volume.is_locked() && !volume.is_trial() {
-        format!("{LOCK_MARK} {volume_name}")
-    } else {
-        volume_name.to_owned()
-    };
     SChapter {
         url: format!("{title_id}/volume/{}", volume.hash_id),
-        name,
+        name: volume_name.to_owned(),
         scanlator: volume.is_trial().then(|| TRIAL_SCANLATOR.to_owned()),
+        content_access: if volume.is_locked() && !volume.is_trial() {
+            ContentAccess::Locked
+        } else {
+            ContentAccess::Open
+        },
         ..SChapter::default()
     }
 }
@@ -106,7 +121,7 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn marks_locked_episodes_with_a_lock() {
+    fn marks_locked_episodes_with_content_access() {
         let locked: Episode = serde_json::from_value(json!({
             "hash_id": "h",
             "name": "ep",
@@ -116,7 +131,8 @@ mod tests {
         .expect("episode");
         let built = episode_to_schapter(&locked, "title");
         assert_eq!(built.url, "title/chapter/h");
-        assert_eq!(built.name, "🔒 ep");
+        assert_eq!(built.name, "ep");
+        assert_eq!(built.content_access, ContentAccess::Locked);
 
         let free: Episode = serde_json::from_value(json!({
             "hash_id": "h",
@@ -125,7 +141,9 @@ mod tests {
             "is_bought": false,
         }))
         .expect("episode");
-        assert_eq!(episode_to_schapter(&free, "title").name, "ep");
+        let built_free = episode_to_schapter(&free, "title");
+        assert_eq!(built_free.name, "ep");
+        assert_eq!(built_free.content_access, ContentAccess::Open);
     }
 
     #[test]
@@ -141,6 +159,7 @@ mod tests {
         let built = volume_to_schapter(&volume, "title", Some("夜行"));
         assert_eq!(built.name, "1巻");
         assert_eq!(built.scanlator.as_deref(), Some("試し読み"));
+        assert_eq!(built.content_access, ContentAccess::Open);
 
         let locked: Volume = serde_json::from_value(json!({
             "hash_id": "v",
@@ -151,12 +170,13 @@ mod tests {
         }))
         .expect("volume");
         let built = volume_to_schapter(&locked, "title", Some("夜行"));
-        assert_eq!(built.name, "🔒 2巻");
+        assert_eq!(built.name, "2巻");
         assert_eq!(built.scanlator, None);
+        assert_eq!(built.content_access, ContentAccess::Locked);
     }
 
     #[test]
-    fn builds_the_description_from_the_comic_fields() {
+    fn builds_the_description_and_extra_info_from_the_comic_fields() {
         let comic: Comic = serde_json::from_value(json!({
             "name": "夜行",
             "description": "一行目<br>二行目",
@@ -169,9 +189,19 @@ mod tests {
         .expect("comic");
         let mut manga = SManga::default();
         apply_details(&comic, &mut manga);
+        assert_eq!(manga.description.as_deref(), Some("一行目\n二行目"));
         assert_eq!(
-            manga.description.as_deref(),
-            Some("一行目\n二行目\n\n**出版社:** レジンコミックス · **著作権:** © 2026")
+            manga.extra_info,
+            vec![
+                ExtraInfo {
+                    label: "出版社".to_owned(),
+                    value: "レジンコミックス".to_owned(),
+                },
+                ExtraInfo {
+                    label: "著作権".to_owned(),
+                    value: "© 2026".to_owned(),
+                },
+            ]
         );
         assert_eq!(manga.genre.as_deref(), Some("青年マンガ, 完結"));
         assert_eq!(manga.author.as_deref(), Some("コナガイヌ"));

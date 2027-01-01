@@ -7,7 +7,7 @@ use ext_common::api::{Http, Package, Source};
 use crate::ToomicsGlobal;
 
 const LANGS: &[&str] = &[
-    "de", "en", "es", "es-419", "fr", "it", "pt-BR", "zh-Hans", "zh-Hant", "ja", "th",
+    "de", "en", "es", "es-419", "fr", "it", "pt-BR", "zh-Hans", "zh-Hant", "ja", "ko", "th",
 ];
 
 fn build(http: Arc<dyn Http>) -> Sources {

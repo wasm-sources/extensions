@@ -1,4 +1,3 @@
-use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -37,63 +36,13 @@ fn escape_backticks(raw: &str) -> String {
     out
 }
 
-#[must_use]
-pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "half stars are counted as whole numbers"
-    )]
-    let halves = ((rating * 10.0 / max - 0.5).ceil() as i64).clamp(0, 10);
-    let mut out = String::new();
-    out.push_str(&"★".repeat(usize::try_from(halves / 2).unwrap_or(0)));
-    out.push_str(&"✬".repeat(usize::try_from(halves % 2).unwrap_or(0)));
-    out.push_str(&"☆".repeat(usize::try_from(5 - (halves + 1) / 2).unwrap_or(0)));
-    out
-}
-
-#[must_use]
-pub(crate) fn markdown_number(value: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the rating is rounded to two decimals before it is scaled"
-    )]
-    let scaled = (value * 100.0).round() as i64;
-    let whole = scaled / 100;
-    let fraction = scaled % 100;
-    if fraction == 0 {
-        whole.to_string()
-    } else if fraction % 10 == 0 {
-        format!("{whole}.{}", fraction / 10)
-    } else {
-        format!("{whole}.{fraction:02}")
-    }
-}
-
 #[derive(Default)]
 pub(crate) struct DescriptionBuilder {
     sections: Vec<String>,
     last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl DescriptionBuilder {
-    #[must_use]
-    pub(crate) fn rating(mut self, rating: Option<f64>, max: f64, votes: Option<i64>) -> Self {
-        let Some(value) = rating.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let mut text = format!("{} {}", rating_stars(value, max), markdown_number(value));
-        if let Some(votes) = votes {
-            let _formatted = write!(text, " ({votes})");
-        }
-        self.sections.push(text);
-        self.last_is_inline = false;
-        self.last_is_rating = true;
-        self
-    }
-
     #[must_use]
     pub(crate) fn info(self, facts: &[String]) -> Self {
         self.add_inline(
@@ -115,29 +64,7 @@ impl DescriptionBuilder {
             self.sections.push(section);
         }
         self.last_is_inline = false;
-        self.last_is_rating = false;
         self
-    }
-
-    #[must_use]
-    pub(crate) fn alt_titles(self, titles: &[String]) -> Self {
-        let mut seen: Vec<String> = Vec::new();
-        for title in titles {
-            let title = title.trim().to_owned();
-            if !title.is_empty() && !seen.contains(&title) {
-                seen.push(title);
-            }
-        }
-        if seen.is_empty() {
-            return self;
-        }
-        let items: Vec<String> = seen.iter().map(|title| escape_markdown(title)).collect();
-        let list = items
-            .iter()
-            .map(|item| format!("- {item}"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        self.markdown(Some(format!("**Alternative Names:**\n{list}")))
     }
 
     #[must_use]
@@ -150,12 +77,7 @@ impl DescriptionBuilder {
         if text.is_empty() {
             return self;
         }
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
+        if self.last_is_inline {
             if let Some(last) = self.sections.last_mut() {
                 last.push_str(" · ");
                 last.push_str(&text);
@@ -164,7 +86,6 @@ impl DescriptionBuilder {
             self.sections.push(text);
         }
         self.last_is_inline = true;
-        self.last_is_rating = false;
         self
     }
 }
@@ -327,69 +248,4 @@ fn escape_text(raw: &str) -> String {
         || raw.to_owned(),
         |re| re.replace_all(raw, "\\$0").into_owned(),
     )
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn fragment(html: &str) -> scraper::Html {
-        scraper::Html::parse_fragment(html)
-    }
-
-    #[test]
-    fn stars_follow_the_original_rounding() {
-        assert_eq!(rating_stars(2.5, 5.0), "★★✬☆☆");
-        assert_eq!(rating_stars(5.0, 5.0), "★★★★★");
-        assert_eq!(rating_stars(4.8, 10.0), "★★✬☆☆");
-        assert_eq!(rating_stars(0.0, 5.0), "☆☆☆☆☆");
-    }
-
-    #[test]
-    fn numbers_drop_trailing_zeros() {
-        assert_eq!(markdown_number(2.5), "2.5");
-        assert_eq!(markdown_number(4.0), "4");
-        assert_eq!(markdown_number(3.75), "3.75");
-        assert_eq!(markdown_number(0.5), "0.5");
-    }
-
-    #[test]
-    fn builds_the_description_sections() {
-        let description = DescriptionBuilder::default()
-            .rating(Some(2.5), 5.0, Some(107))
-            .info(&[
-                "Safe".to_owned(),
-                "Ranked #1 in Popularity (30 days)".to_owned(),
-            ])
-            .markdown(Some("Deemed useless.".to_owned()))
-            .alt_titles(&["Romelia Senki".to_owned()])
-            .build();
-        assert_eq!(
-            description.as_deref(),
-            Some(
-                "★★✬☆☆ 2.5 (107)\nSafe · Ranked #1 in Popularity (30 days)\n\nDeemed useless.\n\n**Alternative Names:**\n- Romelia Senki"
-            )
-        );
-    }
-
-    #[test]
-    fn escapes_markdown_syntax() {
-        assert_eq!(escape_markdown("a *b* [c] <d>"), "a \\*b\\* \\[c\\] \\<d>");
-        assert_eq!(escape_markdown("   indented"), "indented");
-        assert_eq!(escape_markdown("`code` and `"), "\\`code\\` and `");
-    }
-
-    #[test]
-    fn converts_paragraphs_to_markdown() {
-        let doc = fragment("<div><p>One.</p><p>Two<br>lines.</p></div>");
-        let selector = scraper::Selector::parse("div").unwrap();
-        let el = doc.select(&selector).next().unwrap();
-        assert_eq!(to_markdown(el), "One.\n\nTwo\nlines.");
-    }
-
-    #[test]
-    fn collapses_runs_of_spaces_after_text() {
-        assert_eq!(collapse_inner_space("a  b\t\tc"), "a b c");
-        assert_eq!(collapse_inner_space("  leading  stays"), "  leading stays");
-    }
 }

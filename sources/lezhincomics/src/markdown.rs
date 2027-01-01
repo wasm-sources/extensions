@@ -132,6 +132,7 @@ impl MarkdownDescription {
         self
     }
 
+    #[cfg(test)]
     pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         let rendered = value
             .map(str::trim)
@@ -149,6 +150,7 @@ impl MarkdownDescription {
         self.last_is_inline = false;
     }
 
+    #[cfg(test)]
     fn add_inline(&mut self, text: Option<&str>) {
         let Some(text) = text else { return };
         if self.last_is_inline {

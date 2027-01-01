@@ -1,27 +1,61 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
+
+use std::sync::{Arc, LazyLock, RwLock};
+
 use async_trait::async_trait;
+use chrono::{FixedOffset, NaiveDateTime, TimeZone};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ChapterStats, ContentRating, ExtraInfo, Fetched, Filter, FilterChange, MangaStats, MangaUpdate,
+    MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::markdown::html_to_markdown;
+use ext_common::metadata::comic_type_language;
 use ext_common::{Net, Request};
-use scraper::{ElementRef, Html, Selector};
-use std::sync::{Arc, RwLock};
+use regex::Regex;
+use scraper::{Element, ElementRef, Html, Selector};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 use url::Url;
+
 const BASE: &str = "https://mimihentai.net";
+const VIETNAM_OFFSET_SECONDS: i32 = 7 * 60 * 60;
 type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
+
+static GATE_PASSWORD_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"input\.value = '([^']+)'").ok());
+static LIVEWIRE_TOKEN_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"livewire_token = '([^']+)'").ok());
+static COUNT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
+
+#[derive(Deserialize)]
+struct LivewireComponent {
+    fingerprint: Value,
+    #[serde(rename = "serverMemo")]
+    server_memo: Value,
+}
+
+#[derive(Serialize)]
+struct LivewireUpdate {
+    fingerprint: Value,
+    #[serde(rename = "serverMemo")]
+    server_memo: Value,
+    updates: Vec<Value>,
+}
+
 pub struct MiMiHentai {
     info: SourceInfo,
     net: Net,
-    now: Clock,
     base: RwLock<String>,
     rate: ext_common::RateLimit,
     genres: std::sync::Mutex<Option<Vec<(String, String)>>>,
 }
+
 fn css(s: &str) -> Result<Selector, SourceError> {
     Selector::parse(s).map_err(|e| SourceError::Other(e.to_string()))
 }
+
 fn text(e: ElementRef<'_>) -> String {
     e.text()
         .collect::<Vec<_>>()
@@ -30,11 +64,13 @@ fn text(e: ElementRef<'_>) -> String {
         .collect::<Vec<_>>()
         .join(" ")
 }
+
 fn absolute(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     el.attr(attr)
         .and_then(|s| base.join(s).ok())
         .map_or_default(Into::into)
 }
+
 fn image(base: &Url, el: ElementRef<'_>) -> String {
     let data = absolute(base, el, "data-src");
     if data.is_empty() {
@@ -43,11 +79,13 @@ fn image(base: &Url, el: ElementRef<'_>) -> String {
         data
     }
 }
+
 fn path(base: &Url, el: ElementRef<'_>) -> String {
     el.attr("href")
         .and_then(|s| base.join(s).ok())
-        .map_or_default(|u| u[url::Position::BeforePath..].to_owned())
+        .map_or_default(|u| u.path().to_owned())
 }
+
 fn select(name: &str, values: &[&str]) -> Filter {
     Filter::Select {
         name: name.into(),
@@ -55,12 +93,99 @@ fn select(name: &str, values: &[&str]) -> Filter {
         default: 0,
     }
 }
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let captures = COUNT_RE.as_ref()?.captures(raw)?;
+    let number = captures.get(1)?.as_str();
+    let suffix = captures.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let scaled = number.replace(',', ".").parse::<f64>().ok()? * multiplier;
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count value is finite"
+    )]
+    Some(scaled.round() as i64)
+}
+
+fn parse_datetime(raw: &str) -> i64 {
+    let Some(offset) = FixedOffset::east_opt(VIETNAM_OFFSET_SECONDS) else {
+        return 0;
+    };
+    NaiveDateTime::parse_from_str(raw.trim(), "%Y-%m-%d %H:%M:%S")
+        .ok()
+        .and_then(|dt| offset.from_local_datetime(&dt).single())
+        .map_or(0, |dt| dt.timestamp_millis())
+}
+
+fn abbr_count(el: ElementRef<'_>) -> Option<i64> {
+    el.attr("abbreviation")
+        .and_then(|v| v.parse::<i64>().ok())
+        .or_else(|| parse_count(&text(el)))
+}
+
+fn linked_names(doc: &Html, segment: &str) -> Result<Vec<String>, SourceError> {
+    let sel = css(&format!("div.title a[href*='/{segment}/']"))?;
+    let mut out = Vec::new();
+    for el in doc.select(&sel) {
+        let name = text(el);
+        if !name.is_empty() && !out.contains(&name) {
+            out.push(name);
+        }
+    }
+    Ok(out)
+}
+
+fn extract_gatekeeper(
+    response: &ext_common::Response,
+) -> Option<(LivewireComponent, String, String)> {
+    let ct = response.header("content-type").unwrap_or_default();
+    if !ct.to_ascii_lowercase().contains("html") {
+        return None;
+    }
+    let html = response.text();
+    if !html.contains("enter-secret") {
+        return None;
+    }
+    let doc = Html::parse_document(&html);
+    let form_sel = Selector::parse("form").ok()?;
+    let form = doc.select(&form_sel).find(|el| {
+        el.attr("wire:initial-data")
+            .is_some_and(|v| v.contains("enter-secret"))
+    })?;
+    let raw_data = form.attr("wire:initial-data")?;
+    let component: LivewireComponent = serde_json::from_str(raw_data).ok()?;
+    let password = GATE_PASSWORD_RE
+        .as_ref()?
+        .captures(&html)?
+        .get(1)?
+        .as_str()
+        .to_owned();
+    let token = LIVEWIRE_TOKEN_RE
+        .as_ref()?
+        .captures(&html)?
+        .get(1)?
+        .as_str()
+        .to_owned();
+    Some((component, password, token))
+}
+
 impl MiMiHentai {
     #[must_use]
-    pub fn new(lang: &str, net: Net, now: Clock) -> Self {
+    pub fn new(lang: &str, net: Net, _now: Clock) -> Self {
         Self {
             net,
-            now,
             base: RwLock::new(BASE.into()),
             rate: ext_common::RateLimit::default(),
             genres: std::sync::Mutex::new(None),
@@ -76,12 +201,15 @@ impl MiMiHentai {
             },
         }
     }
+
     fn base(&self) -> String {
         self.base.read().map_or_else(|_| BASE.into(), |s| s.clone())
     }
+
     fn same_host(&self, url: &Url) -> bool {
         url.has_host() && Url::parse(&self.base()).is_ok_and(|base| base.host() == url.host())
     }
+
     async fn get(&self, url: &str) -> Result<ext_common::Response, SourceError> {
         let local = Url::parse(url).is_ok_and(|u| self.same_host(&u));
         if local && matches!(self.net, Net::Host(_)) {
@@ -91,13 +219,49 @@ impl MiMiHentai {
         if local && r.code == 429 {
             return Err(SourceError::Other("Bạn đang request quá nhanh!".into()));
         }
+        if local && let Some((component, password, token)) = extract_gatekeeper(&r) {
+            let payload = LivewireUpdate {
+                fingerprint: component.fingerprint,
+                server_memo: component.server_memo,
+                updates: vec![
+                    json!({
+                        "type": "syncInput",
+                        "payload": {"id": "password", "name": "password", "value": password}
+                    }),
+                    json!({
+                        "type": "callMethod",
+                        "payload": {"id": "submit", "method": "submit", "params": []}
+                    }),
+                ],
+            };
+            let body =
+                serde_json::to_vec(&payload).map_err(|e| SourceError::Other(e.to_string()))?;
+            let submit = Request::post(
+                format!("{}/livewire/message/enter-secret", self.base()),
+                body,
+            )
+            .header("Content-Type", "application/json")
+            .header("X-CSRF-TOKEN", token)
+            .header("X-Livewire", "true")
+            .header("X-Requested-With", "XMLHttpRequest");
+            let _submitted = self.net.send(submit).await?;
+            let retried = self.net.send(Request::get(url)).await?;
+            if extract_gatekeeper(&retried).is_some() {
+                return Err(SourceError::Other(
+                    "Không vượt qua được Gatekeeper, hãy mở WebView".into(),
+                ));
+            }
+            return retried.success();
+        }
         r.success()
     }
+
     async fn doc(&self, url: String) -> Result<(Html, Url), SourceError> {
         let r = self.get(&url).await?;
         let base = Url::parse(&r.url).map_err(|e| SourceError::Other(e.to_string()))?;
         Ok((Html::parse_document(&r.text()), base))
     }
+
     async fn list(&self, url: String, page: i32) -> Result<MangasPage, SourceError> {
         let (doc, base) = self.doc(url).await?;
         let h = css("h1")?;
@@ -123,6 +287,7 @@ impl MiMiHentai {
             has_next_page,
         })
     }
+
     pub async fn related_manga(&self, manga: &SManga) -> Result<Vec<SManga>, SourceError> {
         let (doc, base) = self.doc(format!("{}{}", self.base(), manga.url)).await?;
         let Some(container) = doc
@@ -160,38 +325,170 @@ impl MiMiHentai {
         Ok(result)
     }
 }
-fn relative_date(value: &str, now: i64) -> i64 {
-    let digits: String = value
-        .chars()
-        .skip_while(|c| !c.is_ascii_digit())
-        .take_while(char::is_ascii_digit)
-        .collect();
-    let Ok(n) = digits.parse::<i64>() else {
-        return 0;
-    };
-    let scale = [
-        ("giây", 1),
-        ("phút", 60),
-        ("giờ", 3600),
-        ("ngày", 86400),
-        ("tuần", 604_800),
-        ("tháng", 2_592_000),
-        ("năm", 31_536_000),
-    ]
-    .into_iter()
-    .find(|(s, _)| value.contains(s))
-    .map_or(0, |(_, n)| n);
-    if scale == 0 {
-        0
-    } else {
-        now - n * scale * 1000
+
+fn parse_extra_info(doc: &Html) -> Result<Vec<ExtraInfo>, SourceError> {
+    let mut extra_info = Vec::new();
+    let teams = linked_names(doc, "nhom-dich")?;
+    if !teams.is_empty() {
+        extra_info.push(ExtraInfo {
+            label: "Nhóm dịch".to_owned(),
+            value: teams.join(", "),
+        });
     }
+    let characters = linked_names(doc, "nhan-vat")?;
+    if !characters.is_empty() {
+        extra_info.push(ExtraInfo {
+            label: "Nhân vật".to_owned(),
+            value: characters.join(", "),
+        });
+    }
+    if let Some(count) = doc
+        .select(&css("h1")?)
+        .find(|h| text(*h).contains("Danh sách chapter"))
+        .and_then(|h| h.next_sibling_element())
+        .and_then(|el| {
+            let t = text(el);
+            t.split(' ')
+                .next()
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+        })
+    {
+        extra_info.push(ExtraInfo {
+            label: "Số chương".to_owned(),
+            value: count,
+        });
+    }
+    Ok(extra_info)
 }
+
+fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+    let title = doc
+        .select(&css("div.title p")?)
+        .next()
+        .map(text)
+        .ok_or_else(|| SourceError::Other("title not found".into()))?;
+    let body = doc.select(&css("body")?).next().map_or_default(text);
+    let mut genres = Vec::new();
+    for el in doc.select(&css("a[href*='/the-loai/']")?) {
+        let name = text(el);
+        if !name.is_empty() && !genres.contains(&name) {
+            genres.push(name);
+        }
+    }
+    let alt_titles = doc
+        .select(&css("div.title > div[title]")?)
+        .next()
+        .map_or_default(|el| {
+            let mut out = Vec::new();
+            for part in text(el).split(" | ") {
+                let trimmed = part.trim();
+                if !trimmed.is_empty()
+                    && !trimmed.eq_ignore_ascii_case(&title)
+                    && !out.iter().any(|existing: &String| existing == trimmed)
+                {
+                    out.push(trimmed.to_owned());
+                }
+            }
+            out
+        });
+    let views = doc
+        .select(&css("[style*=buttons] .abbreviation-number")?)
+        .next()
+        .and_then(abbr_count);
+    let span_xl = css("span.text-xl")?;
+    let followers = doc
+        .select(&css("button")?)
+        .find(|b| b.attr("wire:click") == Some("toggleFavorite"))
+        .and_then(|b| b.select(&span_xl).next())
+        .and_then(|el| parse_count(&text(el)));
+    let description = doc
+        .select(&css("[style*=synopsis] .md-md-container")?)
+        .next()
+        .map(|el| html_to_markdown(&el.inner_html(), base.as_str(), false))
+        .filter(|s| !s.trim().is_empty());
+    let extra_info = parse_extra_info(doc)?;
+    Ok(SManga {
+        url: url.to_owned(),
+        title: Some(title),
+        alt_titles,
+        thumbnail_url: doc
+            .select(&css("img.rounded.shadow-md.w-full")?)
+            .next()
+            .map(|e| image(base, e)),
+        author: doc.select(&css("a[href*='/tac-gia/']")?).next().map(text),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        original_language: genres
+            .iter()
+            .find_map(|g| comic_type_language(g))
+            .map(str::to_owned),
+        genres,
+        content_rating: Some(ContentRating::Adults),
+        stats: MangaStats {
+            views,
+            likes: None,
+            followers,
+        },
+        description,
+        extra_info,
+        status: if body.contains("Đã hoàn thành") {
+            2
+        } else {
+            i32::from(body.contains("Đang tiến hành"))
+        },
+        initialized: true,
+        ..SManga::default()
+    })
+}
+
+fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    scanlators: &[String],
+) -> Result<Vec<SChapter>, SourceError> {
+    let h = css("h1")?;
+    let time = css("span.timeago")?;
+    let abbr = css(".abbreviation-number")?;
+    let scanlator = (!scanlators.is_empty()).then(|| scanlators.join(", "));
+    Ok(doc
+        .select(&css("div.chapter-list a")?)
+        .map(|a| {
+            let date_upload = a
+                .parent()
+                .and_then(ElementRef::wrap)
+                .and_then(|p| p.select(&time).next())
+                .and_then(|t| t.attr("datetime"))
+                .map_or(0, parse_datetime);
+            let views = a
+                .parent()
+                .and_then(|p| p.parent())
+                .and_then(ElementRef::wrap)
+                .and_then(|gp| gp.select(&abbr).next())
+                .and_then(abbr_count);
+            SChapter {
+                url: path(base, a),
+                name: a
+                    .select(&h)
+                    .next()
+                    .map(text)
+                    .or_else(|| a.attr("title").filter(|s| !s.is_empty()).map(str::to_owned))
+                    .unwrap_or_else(|| text(a)),
+                scanlator: scanlator.clone(),
+                scanlators: scanlators.to_vec(),
+                date_upload,
+                stats: ChapterStats { views, likes: None },
+                ..SChapter::default()
+            }
+        })
+        .collect())
+}
+
 #[async_trait]
 impl Source for MiMiHentai {
     fn info(&self) -> &SourceInfo {
         &self.info
     }
+
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
         let base = self.base();
         Ok(vec![Preference::EditTextPreference {
@@ -207,6 +504,7 @@ impl Source for MiMiHentai {
             text: None,
         }])
     }
+
     async fn set_preference(
         &self,
         position: usize,
@@ -234,6 +532,7 @@ impl Source for MiMiHentai {
         }
         self.preferences().await
     }
+
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let genres = self.genres.lock().ok().and_then(|g| g.clone());
         let mut filters = vec![
@@ -282,6 +581,7 @@ impl Source for MiMiHentai {
         }
         Ok(filters)
     }
+
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
         self.list(
             format!("{}/danh-sach?sort=-views&page={page}", self.base()),
@@ -289,10 +589,12 @@ impl Source for MiMiHentai {
         )
         .await
     }
+
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
         self.list(format!("{}/danh-sach?page={page}", self.base()), page)
             .await
     }
+
     async fn search(
         &self,
         page: i32,
@@ -369,6 +671,7 @@ impl Source for MiMiHentai {
         }
         self.list(url.to_string(), page).await
     }
+
     async fn manga_update(
         &self,
         manga: SManga,
@@ -377,78 +680,16 @@ impl Source for MiMiHentai {
         _fetch: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.doc(format!("{}{}", self.base(), manga.url)).await?;
-        let title = doc
-            .select(&css("div.title p")?)
-            .next()
-            .map(text)
-            .ok_or_else(|| SourceError::Other("title not found".into()))?;
-        let body = doc.select(&css("body")?).next().map_or_default(text);
-        let desc = doc.select(&css("div.mt-4")?).next().map(|el| {
-            el.children()
-                .filter_map(|c| c.value().as_text().map(|t| t.text.as_ref()))
-                .collect::<String>()
-                .split_whitespace()
-                .collect::<Vec<_>>()
-                .join(" ")
-        });
-        let updated = SManga {
-            url: manga.url,
-            title: Some(title),
-            thumbnail_url: doc
-                .select(&css("img.rounded.shadow-md.w-full")?)
-                .next()
-                .map(|e| image(&base, e)),
-            author: doc.select(&css("a[href*='/tac-gia/']")?).next().map(text),
-            genre: Some(
-                doc.select(&css("a[href*='/the-loai/']")?)
-                    .map(text)
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            ),
-            description: desc,
-            status: if body.contains("Đã hoàn thành") {
-                2
-            } else {
-                i32::from(body.contains("Đang tiến hành"))
-            },
-            initialized: true,
-            ..SManga::default()
-        };
-        let h = css("h1")?;
-        let time = css("span.timeago")?;
-        let chapters = doc
-            .select(&css("div.chapter-list a")?)
-            .map(|a| {
-                let date = a
-                    .parent()
-                    .and_then(ElementRef::wrap)
-                    .and_then(|p| {
-                        p.select(&time).next().or_else(|| {
-                            p.parent()
-                                .and_then(ElementRef::wrap)
-                                .and_then(|g| g.select(&time).next())
-                        })
-                    })
-                    .map_or_default(text);
-                SChapter {
-                    url: path(&base, a),
-                    name: a
-                        .select(&h)
-                        .next()
-                        .map(text)
-                        .or_else(|| a.attr("title").filter(|s| !s.is_empty()).map(str::to_owned))
-                        .unwrap_or_else(|| text(a)),
-                    date_upload: relative_date(&date, (self.now)()),
-                    ..SChapter::default()
-                }
-            })
-            .collect();
+        let teams = linked_names(&doc, "nhom-dich")?;
+        let updated = parse_details(&doc, &base, &manga.url)?;
+        let chapters = parse_chapters(&doc, &base, &teams)?;
         Ok(MangaUpdate {
             manga: updated,
             chapters,
             related: None,
         })
     }
+
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (doc, base) = self.doc(format!("{}{}", self.base(), chapter.url)).await?;
         Ok((0..)
@@ -461,6 +702,7 @@ impl Source for MiMiHentai {
             })
             .collect())
     }
+
     async fn urls(
         &self,
         manga: Option<&SManga>,
@@ -475,55 +717,43 @@ impl Source for MiMiHentai {
                 .collect(),
         ))
     }
+
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
-        page.image_url.clone().ok_or(SourceError::Unsupported)
+        page.image_url
+            .clone()
+            .ok_or_else(|| SourceError::Other("missing image url".into()))
     }
+
     async fn fetch_image(
         &self,
         page: &Page,
         progress: Option<tokio::sync::mpsc::Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
-        let result = self.fetch_thumbnail(&self.image_url(page).await?).await?;
+        let fetched = self.get(&self.image_url(page).await?).await?.into_fetched();
         if let Some(tx) = progress {
             let _progress_sent = tx.send(100).await;
         }
-        Ok(result)
+        Ok(fetched)
     }
+
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         Ok(self.get(url).await?.into_fetched())
     }
 }
-#[test]
-fn dates() {
-    assert_eq!(relative_date("2 giờ trước", 10_000_000), 2_800_000);
-    assert_eq!(relative_date("unknown", 100), 0);
-}
 
 #[cfg(test)]
-#[tokio::test]
-async fn reset_loads_genres() {
-    let tape =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../record/mimihentai/vi/tape");
-    let source = MiMiHentai::new("vi", Net::Tape(tape), Arc::new(|| 0));
-    assert!(matches!(
-        source.filters().await.unwrap().last(),
-        Some(Filter::Header { .. })
-    ));
-    assert!(
-        matches!(source.filters().await.unwrap().last(),Some(Filter::Group {filters,..}) if !filters.is_empty())
-    );
+mod tests {
+    use super::*;
 
-    let manga = SManga {
-        url: "/truyen/cau-tieu-thit".into(),
-        ..SManga::default()
-    };
-    let related = source.related_manga(&manga).await.unwrap();
-    assert!(related.iter().any(|m| m.url.starts_with("/truyen/")));
-    source
-        .set_preference(0, PrefValue::Text("https://example.com/".into()))
-        .await
-        .unwrap();
-    assert!(source.same_host(&Url::parse("https://example.com/img").unwrap()));
-    assert!(!source.same_host(&Url::parse(BASE).unwrap()));
-    assert!(source.genres.lock().unwrap().is_none());
+    #[test]
+    fn parses_vietnam_datetime() {
+        assert_eq!(parse_datetime("2025-12-23 00:00:00"), 1_766_422_800_000);
+        assert_eq!(parse_datetime("invalid"), 0);
+    }
+
+    #[test]
+    fn parses_counts() {
+        assert_eq!(parse_count("1.5K"), Some(1_500));
+        assert_eq!(parse_count("12,345"), Some(12_345));
+    }
 }

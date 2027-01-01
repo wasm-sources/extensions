@@ -104,8 +104,18 @@ pub(crate) struct ProjectDetails {
     pub sinopsis: Option<String>,
     #[serde(default)]
     pub slug: String,
+    #[serde(default, rename = "alternativeName")]
+    pub alternative_name: Option<String>,
     #[serde(default, rename = "urlImg")]
     pub url_img: Option<String>,
+    #[serde(default)]
+    pub banner: Option<String>,
+    #[serde(default, rename = "averageRating")]
+    pub average_rating: Option<f64>,
+    #[serde(default, rename = "ratingCount")]
+    pub rating_count: Option<i32>,
+    #[serde(default)]
+    pub trending: Option<Trending>,
     #[serde(default)]
     pub state: Option<ProjectState>,
     #[serde(default)]
@@ -157,7 +167,21 @@ pub(crate) struct Chapter {
     #[serde(default)]
     pub slug: String,
     #[serde(default)]
+    pub portada: Option<String>,
+    #[serde(default)]
     pub created_at: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct ReaderDto {
+    #[serde(default)]
+    pub pages: Option<PagesDto>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct PagesDto {
+    #[serde(rename = "urlImg")]
+    pub url_img: String,
 }
 
 #[cfg(test)]

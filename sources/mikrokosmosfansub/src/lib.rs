@@ -240,17 +240,7 @@ impl Source for MikrokosmosFansub {
                     "Collection contains no element matching the predicate".to_owned(),
                 )
             })?;
-        Ok(found
-            .images
-            .iter()
-            .enumerate()
-            .map(|(index, url)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: String::new(),
-                image_url: Some(url.clone()),
-                music_key: None,
-            })
-            .collect())
+        Ok(found.to_pages())
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {

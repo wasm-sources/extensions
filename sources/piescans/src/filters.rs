@@ -60,9 +60,9 @@ const TYPE_OPTIONS: Options = &[
 const STATUS_OPTIONS: Options = &[
     ("Tümü", None),
     ("Devam Ediyor", Some("publishing")),
-    ("Final", Some("finished")),
-    ("Askıda", Some("on-hiatus")),
-    ("Bırakıldı", Some("discontinued")),
+    ("Tamamlandı", Some("finished")),
+    ("Ara Verildi", Some("on-hiatus")),
+    ("Yayından Kalktı", Some("discontinued")),
     ("Henüz Yayınlanmadı", Some("not-yet-published")),
 ];
 

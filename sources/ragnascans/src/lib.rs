@@ -11,9 +11,10 @@ use async_trait::async_trait;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
+    ChapterStats, Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use ext_common::{Net, Request};
 use scraper::{Html, Selector};
 use serde_json::{Map, Value};
@@ -107,10 +108,17 @@ impl RagnaScans {
 
         let author = labelled_value(document, &people, "Autor:");
         let artist = labelled_value(document, &people, "Ilustrador:");
-        let description = document.select(&synopsis).next().map(jsoup_text);
+        let description = document
+            .select(&synopsis)
+            .next()
+            .map(|el| {
+                ext_common::markdown::html_to_markdown(&el.inner_html(), base.as_str(), false)
+            })
+            .filter(|text| !text.trim().is_empty());
 
         let mut genre = None;
         let mut status = 0;
+        let mut original_language = None;
         for row in document.select(&rows) {
             let label = row
                 .select(&labels)
@@ -131,8 +139,19 @@ impl RagnaScans {
                     Some("cancelado") => 5,
                     _ => 0,
                 };
+            } else if label == "tipo" {
+                original_language = row
+                    .select(&values)
+                    .next()
+                    .and_then(|value| comic_type_language(&jsoup_text(value)))
+                    .map(str::to_owned);
             }
         }
+        let follow_sel = parse_selector("#btnSeguirCount")?;
+        let followers = document
+            .select(&follow_sel)
+            .next()
+            .and_then(|el| parse_count(&jsoup_text(el)));
 
         let mut memo = Map::new();
         if let Some(slug) = base.path_segments().and_then(|mut segments| {
@@ -152,6 +171,11 @@ impl RagnaScans {
             description,
             genre,
             status,
+            original_language,
+            stats: MangaStats {
+                followers,
+                ..MangaStats::default()
+            },
             thumbnail_url: document
                 .select(&covers)
                 .next()
@@ -167,6 +191,7 @@ impl RagnaScans {
         let items = parse_selector("#chaptersContainer .chapter-item")?;
         let titles = parse_selector(".chapter-item-title h4")?;
         let dates = parse_selector(".chapter-item-date")?;
+        let meta = parse_selector(".chapter-item-meta span")?;
         let locks = parse_selector(".ph-lock-key")?;
         let mut chapters = Vec::new();
         for item in document.select(&items) {
@@ -177,11 +202,25 @@ impl RagnaScans {
                 return Err(SourceError::Other("missing chapter title".to_owned()));
             };
             let date = item.select(&dates).next().map(jsoup_text);
+            let num = item
+                .value()
+                .attr("data-chapter-number")
+                .and_then(|v| v.parse::<f64>().ok())
+                .filter(|n| n.is_finite());
+            let views = item
+                .select(&meta)
+                .next()
+                .and_then(|el| parse_count(&jsoup_text(el)));
             chapters.push(SChapter {
                 url: strip_domain(&abs_url(base, item, "href")),
                 name: title.strip_suffix(".00").unwrap_or(&title).to_owned(),
                 chapter_number: -1.0,
+                number: num.map(chapter_number_string),
                 date_upload: parse_date(date.as_deref()),
+                stats: ChapterStats {
+                    views,
+                    ..ChapterStats::default()
+                },
                 scanlator: None,
                 memo: Map::new(),
                 ..Default::default()
@@ -226,6 +265,42 @@ fn labelled_value(document: &Html, selector: &Selector, label: &str) -> Option<S
             text.split_once(label)
                 .map(|(_, value)| value.trim().to_owned())
         })
+        .filter(|value| value != "Desconocido")
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned: String = text
+        .chars()
+        .filter(|c| {
+            c.is_ascii_digit() || matches!(c, '.' | ',' | 'k' | 'K' | 'm' | 'M' | 'b' | 'B')
+        })
+        .collect();
+    if cleaned.is_empty() {
+        return None;
+    }
+    let last = cleaned.chars().last()?;
+    let (num_part, multiplier) = match last {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let normalized = if multiplier > 1.0 {
+        num_part.replace(',', ".")
+    } else {
+        num_part.replace([',', '.'], "")
+    };
+    let value = normalized.parse::<f64>().ok()?;
+    let scaled = (value * multiplier).round();
+    if !scaled.is_finite() || scaled < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled is finite and non-negative"
+    )]
+    Some(scaled as i64)
 }
 
 #[async_trait]

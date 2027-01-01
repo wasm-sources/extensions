@@ -44,7 +44,7 @@ impl YiqiqiManhua {
                 id: SOURCE_ID,
                 name: "177漫畫".to_owned(),
                 lang: lang.to_owned(),
-                supports_latest: true,
+                supports_latest: false,
                 is_configurable: false,
                 display_name: format!("177漫畫 ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
@@ -74,14 +74,29 @@ impl YiqiqiManhua {
 
     fn list_url(path: &str, page: i32) -> String {
         let mut url = format!("{BASE_URL}/");
-        if !path.is_empty() {
-            url.push_str(path.trim_matches('/'));
-            url.push('/');
-        }
-        if page > 1 {
-            let _formatted = write!(url, "page/{page}/");
+        let trimmed = path.trim_matches('/');
+        if !trimmed.is_empty() {
+            url.push_str(trimmed);
+            if page > 1 {
+                let _formatted = write!(url, "/page/{page}");
+            }
+        } else if page > 1 {
+            let _formatted = write!(url, "page/{page}");
         }
         url
+    }
+
+    fn all_posts_url(page: i32) -> String {
+        let cats = CATEGORIES
+            .iter()
+            .map(|(id, _, _)| id.to_string())
+            .collect::<Vec<_>>()
+            .join(",");
+        format!(
+            "{}?cat={}",
+            Self::list_url("", page),
+            encode_query_component(&cats)
+        )
     }
 
     fn post_url(id: &str) -> String {
@@ -303,11 +318,6 @@ fn category_names(categories: &[i32]) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-struct PostLink {
-    link: String,
-}
-
-#[derive(Deserialize)]
 struct Rendered {
     rendered: String,
 }
@@ -397,36 +407,12 @@ impl Source for YiqiqiManhua {
         Ok(Vec::new())
     }
 
-    async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        let url = format!("{}&per_page=1&_fields=link", Self::rest_url("/wp/v2/posts"));
-        let posts: Vec<PostLink> = self.get_json(&url).await?;
-        let newest = posts
-            .into_iter()
-            .next()
-            .ok_or_else(|| SourceError::Other("no newest post".to_owned()))?;
-        let (doc, base) = self.get_doc(&newest.link).await?;
-        let items = selector("#hot_post_widget li")?;
-        let title_selector = selector(".new-title a")?;
-        let image_selector = selector("img")?;
-        let mangas = doc
-            .select(&items)
-            .map(|item| {
-                let link = item
-                    .select(&title_selector)
-                    .next()
-                    .ok_or_else(|| SourceError::Other("missing popular title".to_owned()))?;
-                let image = item.select(&image_selector).next();
-                post_manga(link, image, &base)
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        Ok(MangasPage {
-            mangas,
-            has_next_page: false,
-        })
+    async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.get_list(&Self::all_posts_url(page)).await
     }
 
-    async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.get_list(&Self::list_url("", page)).await
+    async fn latest(&self, _page: i32) -> Result<MangasPage, SourceError> {
+        Err(SourceError::Other("Unsupported".to_owned()))
     }
 
     async fn search(
@@ -442,9 +428,7 @@ impl Source for YiqiqiManhua {
             .and_then(|state| usize::try_from(state).ok())
             .and_then(|state| state.checked_sub(1))
             .and_then(|index| CATEGORIES.get(index));
-        let url = if query.trim().is_empty() {
-            Self::list_url(category.map_or("", |(_, _, path)| *path), page)
-        } else {
+        let url = if !query.trim().is_empty() {
             let mut url = format!(
                 "{}?s={}",
                 Self::list_url("", page),
@@ -454,6 +438,10 @@ impl Source for YiqiqiManhua {
                 let _formatted = write!(url, "&cat={id}");
             }
             url
+        } else if let Some((_, _, path)) = category {
+            Self::list_url(path, page)
+        } else {
+            Self::all_posts_url(page)
         };
         self.get_list(&url).await
     }
@@ -558,11 +546,15 @@ mod tests {
         assert_eq!(YiqiqiManhua::list_url("", 1), "https://www.177pica.com/");
         assert_eq!(
             YiqiqiManhua::list_url("", 2),
-            "https://www.177pica.com/page/2/"
+            "https://www.177pica.com/page/2"
         );
         assert_eq!(
             YiqiqiManhua::list_url("html/category/cg/cg-jp", 1),
-            "https://www.177pica.com/html/category/cg/cg-jp/"
+            "https://www.177pica.com/html/category/cg/cg-jp"
+        );
+        assert_eq!(
+            YiqiqiManhua::all_posts_url(1),
+            "https://www.177pica.com/?cat=30%2C24%2C32%2C36%2C37%2C35"
         );
     }
 

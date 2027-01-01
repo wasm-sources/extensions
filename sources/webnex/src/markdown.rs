@@ -58,27 +58,9 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    if items.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for item in items {
-        out.push_str("\n- ");
-        out.push_str(item);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl MarkdownDescription {
@@ -90,88 +72,6 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "clamped to 0..=10 before cast"
-    )]
-    pub(crate) fn rating(&mut self, value: Option<f64>) {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return;
-        };
-        let halves = (value - 0.5).ceil().clamp(0.0, 10.0) as usize;
-        let stars = format!(
-            "{}{}{}",
-            "★".repeat(halves / 2),
-            "✬".repeat(halves % 2),
-            "☆".repeat(5 - halves.div_ceil(2))
-        );
-        let rounded = (value * 100.0).round() / 100.0;
-        let formatted = format!("{rounded:.2}");
-        let number = formatted.trim_end_matches('0').trim_end_matches('.');
-        self.add(Some(format!("{stars} {number}")));
-        self.last_is_rating = true;
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = std::collections::HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| seen.insert((*title).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list("Alternative Names", &items));
-    }
-
-    pub(crate) fn links(&mut self, links: &[(String, String)], label: &str) {
-        let items: Vec<String> = links
-            .iter()
-            .filter(|(_, url)| !url.trim().is_empty())
-            .map(|(text, url)| format!("[{}]({})", escape_markdown(text), encode_markdown_url(url)))
-            .collect();
-        self.add(markdown_list(label, &items));
-    }
-
-    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
-        let joined = facts
-            .iter()
-            .filter_map(|fact| fact.as_deref())
-            .filter(|fact| !fact.trim().is_empty())
-            .map(|fact| escape_markdown(fact.trim()))
-            .collect::<Vec<_>>()
-            .join(" · ");
-        self.add_inline(Some(joined));
     }
 
     pub(crate) fn description_html(&mut self, element: Option<ElementRef<'_>>, base: &Url) {

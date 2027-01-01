@@ -4,15 +4,17 @@ mod wasm;
 mod markdown;
 mod nextjs;
 
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
 use chrono::DateTime;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ContentRating, Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use ext_common::{Net, Request};
+use regex::Regex;
 use serde::Deserialize;
 use serde_json::Value;
 use tokio::sync::mpsc::Sender;
@@ -26,7 +28,6 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://toonjai.com";
 const SOURCE_ID: i64 = 4_083_371_529_884_897_098;
 const NEXT_PAGE: &str = "หน้าถัดไป";
-const LOCKED_PREFIX: &str = "🔒";
 
 const CATEGORIES: &[(&str, &str)] = &[
     ("ทั้งหมด", ""),
@@ -54,16 +55,37 @@ struct ItemsDto {
     items: Vec<ContentDto>,
 }
 
+static SCRIPT_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    #[expect(clippy::expect_used, reason = "static regex is valid")]
+    Regex::new(r#"/_next/static/chunks/[^"\\]+\.js"#).expect("script regex")
+});
+
+static ACTION_ID_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    #[expect(clippy::expect_used, reason = "static regex is valid")]
+    Regex::new(r#"createServerReference\)?\("(\w+)"[^)]*"getEpisodeImages"\)"#)
+        .expect("action id regex")
+});
+
 #[derive(Deserialize)]
 struct ContentDto {
     name: String,
     slug: String,
     #[serde(default)]
     description: Option<String>,
+    #[serde(default, rename = "countryOrigin")]
+    country_origin: Option<String>,
     #[serde(default, rename = "ageRating")]
     age_rating: Option<String>,
     #[serde(default, rename = "thumbnailImage")]
     thumbnail_image: Option<String>,
+    #[serde(default, rename = "coverImage")]
+    cover_image: Option<String>,
+    #[serde(default, rename = "viewTotal")]
+    view_total: Option<i64>,
+    #[serde(default, rename = "likeTotal")]
+    like_total: Option<i64>,
+    #[serde(default, rename = "bookmarkTotal")]
+    bookmark_total: Option<i64>,
     #[serde(default, rename = "ratingValue")]
     rating_value: f64,
     #[serde(default, rename = "ratingTotal")]
@@ -77,27 +99,25 @@ struct ContentDto {
 }
 
 impl ContentDto {
-    fn is_locked(&self) -> bool {
-        matches!(self.age_rating.as_deref(), Some("R" | "NC"))
-    }
-
     fn to_smanga(&self) -> SManga {
-        SManga {
-            url: format!("/content/{}", self.slug),
-            title: Some(self.name.clone()),
-            thumbnail_url: self.thumbnail_image.clone(),
-            ..SManga::default()
-        }
-    }
-
-    fn to_smanga_details(&self) -> SManga {
-        let mut manga = self.to_smanga();
-        let genres: Vec<&str> = self.genres.iter().map(GenreDto::label).collect();
-        manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
-        manga.status = match self.completion_status.as_deref() {
+        let genres: Vec<String> = self.genres.iter().map(|g| g.label().to_owned()).collect();
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
+        let status = match self.completion_status.as_deref() {
             Some("ONGOING") => 1,
             Some("COMPLETED") => 2,
             _ => 0,
+        };
+        let original_language = match self.country_origin.as_deref() {
+            Some("jp") => Some("ja".to_owned()),
+            Some("kr") => Some("ko".to_owned()),
+            Some("cn") => Some("zh".to_owned()),
+            other => other.map(str::to_owned),
+        };
+        let content_rating = match self.age_rating.as_deref() {
+            Some("G" | "PG") => Some(ContentRating::Everyone),
+            Some("R") => Some(ContentRating::Mature),
+            Some("NC") => Some(ContentRating::Adults),
+            _ => None,
         };
         #[expect(
             clippy::as_conversions,
@@ -105,17 +125,36 @@ impl ContentDto {
             reason = "rating counts are small integers"
         )]
         let total = self.rating_total as f64;
-        let rating = if self.rating_total > 0 {
-            Some(self.rating_value / total)
-        } else {
-            None
-        };
+        let rating = (self.rating_total > 0)
+            .then_some(self.rating_value / total)
+            .and_then(|v| rating_from_scale(v, 5.0, i32::try_from(self.rating_total).ok()));
         let mut description = MarkdownBuilder::new();
-        description.rating(rating, 5.0, Some(self.rating_total));
         if let Some(html) = &self.description {
             description.description_html(html, false);
         }
-        manga.description = description.build();
+        SManga {
+            url: format!("/content/{}", self.slug),
+            title: Some(self.name.clone()),
+            thumbnail_url: self.thumbnail_image.clone(),
+            banner: self.cover_image.clone(),
+            status,
+            original_language,
+            content_rating,
+            rating,
+            description: description.build(),
+            genre,
+            genres,
+            stats: MangaStats {
+                views: self.view_total,
+                likes: self.like_total,
+                followers: self.bookmark_total,
+            },
+            ..SManga::default()
+        }
+    }
+
+    fn to_smanga_details(&self) -> SManga {
+        let mut manga = self.to_smanga();
         manga.initialized = true;
         manga
     }
@@ -125,7 +164,7 @@ impl ContentDto {
         episodes.sort_by(|a, b| b.no.total_cmp(&a.no));
         episodes
             .into_iter()
-            .map(|episode| episode.to_schapter(&self.slug, self.is_locked()))
+            .map(|episode| episode.to_schapter(&self.slug))
             .collect()
     }
 }
@@ -153,7 +192,7 @@ struct EpisodeDto {
 }
 
 impl EpisodeDto {
-    fn to_schapter(&self, slug: &str, locked: bool) -> SChapter {
+    fn to_schapter(&self, slug: &str) -> SChapter {
         let number = format_number(self.no);
         let label = format!("ตอนที่ {number}");
         let name = [
@@ -166,11 +205,6 @@ impl EpisodeDto {
         .flatten()
         .collect::<Vec<_>>()
         .join(" ");
-        let name = if locked {
-            format!("{LOCKED_PREFIX} {name}")
-        } else {
-            name
-        };
         #[expect(
             clippy::as_conversions,
             clippy::cast_possible_truncation,
@@ -181,6 +215,7 @@ impl EpisodeDto {
             url: format!("/content/{slug}/episode/{number}"),
             name,
             chapter_number,
+            number: Some(chapter_number_string(self.no)),
             scanlator: None,
             date_upload: self
                 .published_at
@@ -198,11 +233,22 @@ struct ReaderDto {
     images: Vec<String>,
     #[serde(default, rename = "isRestricted")]
     is_restricted: bool,
+    #[serde(default)]
+    slug: String,
+    #[serde(default, rename = "episodeNo")]
+    episode_no: Value,
+}
+
+#[derive(Deserialize)]
+struct ImagesDto {
+    #[serde(rename = "a")]
+    images: Vec<String>,
 }
 
 pub struct Toonjai {
     info: SourceInfo,
     net: Net,
+    images_action_id: Mutex<Option<(String, String)>>,
 }
 
 impl Toonjai {
@@ -220,7 +266,77 @@ impl Toonjai {
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            images_action_id: Mutex::new(None),
         }
+    }
+
+    async fn get_images_action_id(&self, rsc: &str) -> Result<String, SourceError> {
+        if let Ok(guard) = self.images_action_id.lock()
+            && let Some((script, id)) = guard.as_ref()
+            && rsc.contains(script.as_str())
+        {
+            return Ok(id.clone());
+        }
+        let mut scripts: Vec<String> = Vec::new();
+        for m in SCRIPT_REGEX.find_iter(rsc) {
+            let s = m.as_str().to_owned();
+            if !scripts.contains(&s) {
+                scripts.push(s);
+            }
+        }
+        let base = parse_url(BASE_URL)?;
+        for script in scripts.into_iter().rev() {
+            let url = base
+                .join(&script)
+                .map_err(|error| SourceError::Other(error.to_string()))?;
+            let code = self
+                .net
+                .send(Request::get(url.as_str()))
+                .await?
+                .success()?
+                .text();
+            if let Some(caps) = ACTION_ID_REGEX.captures(&code)
+                && let Some(id) = caps.get(1)
+            {
+                let id_str = id.as_str().to_owned();
+                if let Ok(mut guard) = self.images_action_id.lock() {
+                    *guard = Some((script, id_str.clone()));
+                }
+                return Ok(id_str);
+            }
+        }
+        Err(SourceError::Other("action id not found".to_owned()))
+    }
+
+    async fn get_restricted_images(
+        &self,
+        chapter_url: &str,
+        rsc: &str,
+        reader: &ReaderDto,
+    ) -> Result<Vec<String>, SourceError> {
+        let action_id = self.get_images_action_id(rsc).await?;
+        let body = serde_json::json!([reader.slug, reader.episode_no]).to_string();
+        let response = self
+            .net
+            .send(
+                Request::post(chapter_url, body.into_bytes())
+                    .header("Accept", "text/x-component")
+                    .header("Content-Type", "text/plain;charset=UTF-8")
+                    .header("Next-Action", action_id)
+                    .header("Referer", chapter_url),
+            )
+            .await?
+            .success()?;
+        let text = response.text();
+        let Some(value) = extract_nextjs_rsc(&text, &|v| {
+            v.as_object()
+                .is_some_and(|obj| obj.get("a").is_some_and(Value::is_array))
+        }) else {
+            return Err(SourceError::Other("missing restricted images".to_owned()));
+        };
+        let dto: ImagesDto =
+            serde_json::from_value(value).map_err(|error| SourceError::Other(error.to_string()))?;
+        Ok(dto.images)
     }
 
     async fn get_rsc(&self, mut url: Url) -> Result<String, SourceError> {
@@ -363,12 +479,8 @@ impl Source for Toonjai {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        if chapter.name.starts_with(LOCKED_PREFIX) {
-            return Ok(Vec::new());
-        }
-        let rsc = self
-            .get_rsc(parse_url(&format!("{BASE_URL}{}", chapter.url))?)
-            .await?;
+        let chapter_url = format!("{BASE_URL}{}", chapter.url);
+        let rsc = self.get_rsc(parse_url(&chapter_url)?).await?;
         let Some(reader) = extract_nextjs_rsc(&rsc, &|value| {
             value.as_object().is_some_and(|object| {
                 object.contains_key("images") && object.contains_key("isRestricted")
@@ -378,11 +490,13 @@ impl Source for Toonjai {
         };
         let reader: ReaderDto = serde_json::from_value(reader)
             .map_err(|error| SourceError::Other(error.to_string()))?;
-        if reader.is_restricted {
-            return Ok(Vec::new());
-        }
-        Ok(reader
-            .images
+        let images = if reader.is_restricted {
+            self.get_restricted_images(&chapter_url, &rsc, &reader)
+                .await?
+        } else {
+            reader.images
+        };
+        Ok(images
             .into_iter()
             .enumerate()
             .map(|(index, image)| Page {
@@ -497,9 +611,9 @@ mod tests {
             name: Some("END".to_owned()),
             published_at: Some("2026-06-16T15:37:02.000Z".to_owned()),
         };
-        let chapter = episode.to_schapter("jinx", true);
+        let chapter = episode.to_schapter("jinx");
         assert_eq!(chapter.url, "/content/jinx/episode/102");
-        assert_eq!(chapter.name, "🔒 ตอนที่ 102 END");
+        assert_eq!(chapter.name, "ตอนที่ 102 END");
         assert_eq!(chapter.chapter_number, 102.0);
         assert_eq!(chapter.date_upload, 1_781_624_222_000);
     }
@@ -511,7 +625,7 @@ mod tests {
             name: Some("ตอนที่ 1".to_owned()),
             published_at: None,
         };
-        let chapter = episode.to_schapter("x", false);
+        let chapter = episode.to_schapter("x");
         assert_eq!(chapter.name, "ตอนที่ 1");
         assert_eq!(chapter.date_upload, 0);
     }

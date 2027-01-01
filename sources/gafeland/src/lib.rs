@@ -7,13 +7,14 @@ use std::sync::{Arc, LazyLock};
 use async_trait::async_trait;
 use chrono::{DateTime, Months, Utc};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ExtraInfo, Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::{chapter_number_string, comic_type_language, rating_from_scale};
 use ext_common::{Net, Request};
 use regex::Regex;
-use scraper::{ElementRef, Html, Selector};
+use scraper::{Element, ElementRef, Html, Selector};
 use url::Url;
 
 type ProgressTx = tokio::sync::mpsc::Sender<i32>;
@@ -196,36 +197,63 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-fn parse_manga(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
-    let hero = doc
-        .select(&sel(".ymk-series-hero-card")?)
-        .next()
-        .ok_or_else(|| SourceError::Other("missing hero card".to_owned()))?;
-    let title = hero
-        .select(&sel("h1")?)
-        .next()
-        .map(jsoup_text)
-        .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
-    let thumbnail_url = hero
-        .select(&sel("img.ymk-card-poster-img")?)
-        .next()
-        .map(|img| cover_from_img(base, img));
+fn digits_count(el: ElementRef<'_>) -> Option<i64> {
+    let digits: String = jsoup_text(el)
+        .chars()
+        .filter(char::is_ascii_digit)
+        .collect();
+    digits.parse::<i64>().ok()
+}
+
+struct InfoTab {
+    author: Option<String>,
+    artist: Option<String>,
+    extra_info: Vec<ExtraInfo>,
+}
+
+fn parse_info_tab(doc: &Html) -> Result<InfoTab, SourceError> {
     let info = doc.select(&sel("#ymkSeriesTab-info")?).next();
-    let author = match info {
-        Some(el) => info_value(el, "Yazar")?,
-        None => None,
-    };
-    let artist = match info {
-        Some(el) => info_value(el, "Çizer")?,
-        None => None,
-    };
-    let globe_sel = sel("i.fa-globe")?;
-    let alt = hero
-        .select(&sel("h1 + div")?)
-        .find(|d| d.select(&globe_sel).next().is_some())
-        .map(jsoup_text)
-        .filter(|t| !t.is_empty());
-    let mut status_text = None;
+    let author = info
+        .map(|el| info_value(el, "Yazar"))
+        .transpose()?
+        .flatten();
+    let artist = info
+        .map(|el| info_value(el, "Çizer"))
+        .transpose()?
+        .flatten();
+    let year = info
+        .map(|el| info_value(el, "Yayın Yılı"))
+        .transpose()?
+        .flatten()
+        .map(|y| y.split(" •").next().unwrap_or(&y).trim().to_owned())
+        .filter(|y| !y.is_empty());
+    let fansub = info
+        .map(|el| info_value(el, "Fansub"))
+        .transpose()?
+        .flatten()
+        .map(|f| f.strip_suffix(" →").unwrap_or(&f).trim().to_owned())
+        .filter(|f| !f.is_empty());
+    let mut extra_info = Vec::new();
+    if let Some(value) = year {
+        extra_info.push(ExtraInfo {
+            label: "Yayın Yılı".to_owned(),
+            value,
+        });
+    }
+    if let Some(value) = fansub {
+        extra_info.push(ExtraInfo {
+            label: "Fansub".to_owned(),
+            value,
+        });
+    }
+    Ok(InfoTab {
+        author,
+        artist,
+        extra_info,
+    })
+}
+
+fn parse_status_text(doc: &Html) -> Result<Option<String>, SourceError> {
     let label_sel = sel(".ymk-qm-label")?;
     let val_sel = sel(".ymk-qm-value")?;
     for item in doc.select(&sel(".ymk-qm-item")?) {
@@ -233,30 +261,101 @@ fn parse_manga(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError>
             .select(&label_sel)
             .any(|l| jsoup_text(l).contains("Durum"))
         {
-            status_text = item.select(&val_sel).next().map(jsoup_text);
-            break;
+            return Ok(item.select(&val_sel).next().map(jsoup_text));
         }
     }
-    let genres: Vec<String> = doc
+    Ok(None)
+}
+
+fn parse_manga(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+    let hero = doc
+        .select(&sel(".ymk-series-hero-card")?)
+        .next()
+        .ok_or_else(|| SourceError::Other("missing hero card".to_owned()))?;
+    let h1 = hero
+        .select(&sel("h1")?)
+        .next()
+        .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
+    let title = jsoup_text(h1);
+    let badges = h1.prev_sibling_element();
+    let span_sel = sel("span")?;
+    let star_sel = sel("i.fa-star")?;
+    let kind = badges
+        .and_then(|b| b.select(&span_sel).next())
+        .map(jsoup_text)
+        .filter(|s| !s.is_empty());
+    let rating = badges
+        .and_then(|b| {
+            b.select(&span_sel)
+                .find(|s| s.select(&star_sel).next().is_some())
+        })
+        .and_then(|s| jsoup_text(s).replace(',', ".").parse::<f64>().ok())
+        .and_then(|v| rating_from_scale(v, 10.0, None));
+    let thumbnail_url = hero
+        .select(&sel("img.ymk-card-poster-img")?)
+        .next()
+        .map(|img| cover_from_img(base, img));
+    let InfoTab {
+        author,
+        artist,
+        extra_info,
+    } = parse_info_tab(doc)?;
+    let globe_sel = sel("i.fa-globe")?;
+    let alt_titles: Vec<String> = hero
+        .select(&sel("h1 + div")?)
+        .find(|d| d.select(&globe_sel).next().is_some())
+        .map(jsoup_text)
+        .filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case(title.trim()))
+        .into_iter()
+        .collect();
+    let status_text = parse_status_text(doc)?;
+    let mut genres: Vec<String> = Vec::new();
+    if let Some(ref k) = kind {
+        genres.push(k.clone());
+    }
+    for g in doc
         .select(&sel(".ymk-series-genre-pill span")?)
         .map(jsoup_text)
         .filter(|g| !g.is_empty())
-        .collect();
+    {
+        if !genres.contains(&g) {
+            genres.push(g);
+        }
+    }
     let mut md = MarkdownDescription::default();
     if let Some(syn) = doc.select(&sel(".ymk-series-synopsis-content")?).next() {
         md.description_html(&syn.inner_html(), base.as_str(), false);
     }
-    if let Some(alt_title) = alt {
-        md.alt_titles(&[alt_title], "Alternatif isim");
-    }
+    let views = doc
+        .select(&sel("#ymkSeriesTotalViewsBadge")?)
+        .next()
+        .and_then(digits_count);
+    let followers = doc
+        .select(&sel("#ymkFollowCount")?)
+        .next()
+        .and_then(digits_count);
+    let genre_joined = genres.join(", ");
     Ok(SManga {
         url: url.to_owned(),
         title: Some(title),
+        alt_titles,
         thumbnail_url,
         author,
         artist,
         status: parse_status(status_text.as_deref()),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        original_language: kind
+            .as_deref()
+            .and_then(comic_type_language)
+            .map(str::to_owned),
+        rating,
+        genre: (!genre_joined.is_empty()).then_some(genre_joined),
+        genres,
+        extra_info,
+        stats: MangaStats {
+            views,
+            likes: None,
+            followers,
+        },
         description: md.build(),
         initialized: true,
         ..SManga::default()
@@ -266,23 +365,34 @@ fn parse_manga(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError>
 fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = sel("#ymkSeriesChapterListContainer a.ymk-chapter-item")?;
     let label_sel = sel(".ymk-ch-num-label")?;
+    let title_sel = sel(".ymk-ch-read-pill + span")?;
     let mut out = Vec::new();
     for item in doc.select(&item_sel) {
         let Some(label) = item.select(&label_sel).next() else {
             continue;
         };
         let label_text = jsoup_text(label);
-        let title = item.value().attr("data-ch-title").unwrap_or("");
-        let name = if title.trim().is_empty() {
-            label_text
-        } else {
-            format!("{label_text} - {title}")
+        let title_opt = item
+            .select(&title_sel)
+            .next()
+            .map(jsoup_text)
+            .map(|t| t.strip_prefix("— ").unwrap_or(&t).trim().to_owned())
+            .filter(|t| !t.is_empty());
+        let name = match title_opt {
+            Some(ref t) if !label_text.contains(t.as_str()) => format!("{label_text} - {t}"),
+            _ => label_text,
         };
-        let chapter_number = item
+        let parsed_num = item
             .value()
             .attr("data-ch-num")
-            .and_then(|v| v.parse::<f32>().ok())
-            .unwrap_or(-1.0);
+            .and_then(|v| v.trim().parse::<f64>().ok())
+            .filter(|v| v.is_finite());
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32 (ADR-010)"
+        )]
+        let chapter_number = parsed_num.map_or(-1.0_f32, |v| v as f32);
         let date_text = label
             .parent()
             .and_then(ElementRef::wrap)
@@ -292,6 +402,7 @@ fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, 
             url: url_without_domain(&abs_url(base, item, "href")),
             name,
             chapter_number,
+            number: parsed_num.map(chapter_number_string),
             date_upload: parse_relative_date(date_text.as_deref(), now_ms),
             ..SChapter::default()
         });
@@ -384,7 +495,11 @@ impl Source for Gafeland {
         let link_sel = sel("h2 a")?;
         let img_sel = sel("a.ymk-rank-cover img")?;
         let mut mangas = Vec::new();
+        let fmt_sel = sel(".ymk-rank-format")?;
         for row in doc.select(&row_sel) {
+            if row.select(&fmt_sel).next().map(jsoup_text).as_deref() == Some("Novel") {
+                continue;
+            }
             let Some(link) = row.select(&link_sel).next() else {
                 continue;
             };

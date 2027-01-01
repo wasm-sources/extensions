@@ -52,6 +52,7 @@ impl MarkdownBuilder {
         self.sections.push(section);
     }
 
+    #[cfg(test)]
     pub(crate) fn rating(&mut self, rating: Option<f64>, max: f64, votes: Option<i64>) {
         let Some(value) = rating.filter(|v| v.is_finite()) else {
             return;
@@ -88,6 +89,7 @@ impl MarkdownBuilder {
     }
 }
 
+#[cfg(test)]
 fn format_rating(value: f64) -> String {
     let rounded = (value * 100.0).round() / 100.0;
     let formatted = format!("{rounded:.2}");
@@ -103,6 +105,7 @@ fn format_rating(value: f64) -> String {
     clippy::cast_sign_loss,
     reason = "halves is clamped to 0.0..=10.0"
 )]
+#[cfg(test)]
 fn rating_stars(rating: f64, max: f64) -> String {
     let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
     let full = halves / 2;

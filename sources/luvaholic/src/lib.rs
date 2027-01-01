@@ -6,9 +6,11 @@ use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    Fetched, Filter, FilterChange, MangaStats, MangaUpdate, MangasPage, Page, PrefValue,
+    Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::rating_from_scale;
 use ext_common::{Net, Request};
 use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
@@ -26,9 +28,12 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_ON_HIATUS: i32 = 6;
 const STATUS_CANCELLED: i32 = 5;
+const STATUS_DROPPED: i32 = 7;
 
 static ONCLICK_HREF: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"location\.href='([^']+)'").ok());
+static COUNT_RE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").ok());
 
 fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
@@ -158,15 +163,42 @@ fn thumbnail_from_img(base: &Url, img: ElementRef<'_>, configured_base: &str) ->
     }
 }
 
+fn parse_count(raw: &str) -> Option<i64> {
+    let captures = COUNT_RE.as_ref()?.captures(raw)?;
+    let number = captures.get(1)?.as_str();
+    let suffix = captures.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let scaled = number.replace(',', ".").parse::<f64>().ok()? * multiplier;
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count value is finite"
+    )]
+    Some(scaled.round() as i64)
+}
+
 fn parse_status(value: &str) -> i32 {
     let lowered = value.to_lowercase();
     if lowered.contains("hoàn thành") {
         STATUS_COMPLETED
-    } else if lowered.contains("đang cập nhật") {
+    } else if lowered.contains("đang") {
         STATUS_ONGOING
     } else if lowered.contains("tạm") {
         STATUS_ON_HIATUS
-    } else if lowered.contains("drop") || lowered.contains("hủy") {
+    } else if lowered.contains("drop") || lowered.contains("ngừng") {
+        STATUS_DROPPED
+    } else if lowered.contains("hủy") {
         STATUS_CANCELLED
     } else {
         SManga::default().status
@@ -263,6 +295,12 @@ fn parse_details(
             manga.artist = Some(value);
         } else if label.contains("Tình trạng") {
             manga.status = parse_status(&value);
+        } else if label.contains("Lượt xem") {
+            manga.stats = MangaStats {
+                views: parse_count(&value),
+                likes: None,
+                followers: None,
+            };
         }
     }
     let genre_selector = parse_selector("main a.badge[href*=\"/category/\"]")?;
@@ -284,19 +322,24 @@ fn parse_details(
         })
         .and_then(|heading| next_element(heading))
         .filter(|element| element.value().name() == "div");
-    let paragraph_selector = parse_selector("p")?;
-    manga.description = desc_container.map(|container| {
-        let paragraphs: Vec<String> = container
-            .select(&paragraph_selector)
-            .map(jsoup_text)
-            .map(|text| text.trim().to_owned())
-            .collect();
-        if paragraphs.is_empty() {
-            jsoup_text(container).trim().to_owned()
-        } else {
-            paragraphs.join("\n\n")
-        }
-    });
+    let mut desc = MarkdownDescription::default();
+    if let Some(container) = desc_container {
+        desc.description_html(&container.inner_html(), base.as_str(), false);
+    }
+    manga.description = desc.build();
+    let votes = document
+        .select(&parse_selector(".rating-count")?)
+        .next()
+        .and_then(|el| jsoup_text(el).parse::<i32>().ok())
+        .filter(|&count| count > 0);
+    if let Some(votes) = votes {
+        let score = document
+            .select(&parse_selector(".td-rating-box")?)
+            .next()
+            .and_then(|el| el.attr("data-score"))
+            .and_then(|raw| raw.parse::<f64>().ok());
+        manga.rating = score.and_then(|value| rating_from_scale(value, 5.0, Some(votes)));
+    }
     Ok(manga)
 }
 

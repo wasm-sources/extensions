@@ -171,16 +171,41 @@ fn event_id() -> String {
         .collect()
 }
 
-fn chunk(images: &mut Vec<String>, manifest: &Value) -> Option<String> {
+fn merge_json_objects(base: &Value, patch: &Value) -> Value {
+    let (Some(base_map), Some(patch_map)) = (base.as_object(), patch.as_object()) else {
+        return patch.clone();
+    };
+    let mut merged = base_map.clone();
+    for (key, value) in patch_map {
+        let next = match merged.get(key) {
+            Some(existing) if existing.is_object() && value.is_object() => {
+                merge_json_objects(existing, value)
+            }
+            _ => value.clone(),
+        };
+        merged.insert(key.clone(), next);
+    }
+    Value::Object(merged)
+}
+
+fn chunk(
+    images: &mut Vec<String>,
+    manifest: &Value,
+    dispatch_flags: Option<&Value>,
+) -> Option<String> {
     let urls = manifest["u"].as_array().map_or(&[][..], Vec::as_slice);
     let count = manifest["k"]
         .as_u64()
         .and_then(|n| usize::try_from(n).ok())
+        .filter(|&n| n <= urls.len())
         .unwrap_or(urls.len());
-    if manifest["m"] != 1 {
+    if manifest["m"].as_i64().unwrap_or(0) == 0 {
         images.clear();
     }
-    let flags = manifest.get("f");
+    let flags = manifest
+        .get("f")
+        .filter(|v| v.is_array())
+        .or(dispatch_flags);
     for (i, url) in urls.iter().take(count).enumerate() {
         let flag = flags
             .and_then(|values| values.get(i))
@@ -254,10 +279,11 @@ impl LXManga {
         let base = self.base();
         let mut images = vec![];
         let mut cursor: Option<String> = None;
+        let mut server_memo = c["serverMemo"].clone();
         for _ in 0..20 {
             let message = json!({
                 "fingerprint": c["fingerprint"],
-                "serverMemo": c["serverMemo"],
+                "serverMemo": server_memo,
                 "updates": [{
                     "type": "fireEvent",
                     "payload": {
@@ -276,23 +302,28 @@ impl LXManga {
                 .await?
                 .success()?;
             let data: Value = serde_json::from_slice(&r.body).map_err(|e| json_error(&e))?;
-            let Some(payload) = data
+            if let Some(patch) = data.get("serverMemo").filter(|v| v.is_object()) {
+                server_memo = merge_json_objects(&server_memo, patch);
+            }
+            let Some(dispatch) = data
                 .pointer("/effects/dispatches")
                 .unwrap_or(&serde_json::Value::Null)
                 .as_array()
                 .and_then(|ds| ds.iter().find(|d| d["event"] == "lx:srcs"))
-                .and_then(|d| {
-                    d.pointer("/data/data")
-                        .unwrap_or(&serde_json::Value::Null)
-                        .as_str()
-                })
+            else {
+                break;
+            };
+            let Some(payload) = dispatch
+                .pointer("/data/data")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_str()
             else {
                 break;
             };
             let Some(manifest) = decoded(payload, key)? else {
                 break;
             };
-            cursor = chunk(&mut images, &manifest);
+            cursor = chunk(&mut images, &manifest, dispatch.pointer("/data/flags"));
             if cursor.is_none() {
                 break;
             }

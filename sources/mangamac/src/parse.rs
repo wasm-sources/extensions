@@ -1,12 +1,84 @@
+use std::sync::LazyLock;
+
 use chrono::TimeZone as _;
 use chrono_tz::Europe::Istanbul;
-use ext_common::api::{Page, SChapter, SManga, SourceError};
+use ext_common::api::{
+    ChapterStats, ExtraInfo, MangaRating, MangaStats, Page, SChapter, SManga, SourceError,
+};
+use ext_common::metadata::rating_from_scale;
+use regex::Regex;
 use scraper::Html;
 use serde_json::Map;
 use url::Url;
 
 use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 use crate::markdown::MarkdownDescription;
+
+static COUNT_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+    #[expect(clippy::expect_used, reason = "static regex is valid")]
+    Regex::new(r"(?i)(\d[\d.,]*)\s*(?:([KMB])\b)?").expect("count regex")
+});
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let caps = COUNT_REGEX.captures(raw)?;
+    let number = caps.get(1)?.as_str();
+    let suffix = caps.get(2).map(|m| m.as_str().to_ascii_uppercase());
+    let multiplier = match suffix.as_deref() {
+        Some("K") => 1_000.0,
+        Some("M") => 1_000_000.0,
+        Some("B") => 1_000_000_000.0,
+        _ => {
+            let digits: String = number.chars().filter(char::is_ascii_digit).collect();
+            return digits.parse::<i64>().ok();
+        }
+    };
+    let val = number.replace(',', ".").parse::<f64>().ok()?;
+    let scaled = (val * multiplier).round();
+    if !scaled.is_finite() {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled count fits in i64"
+    )]
+    Some(scaled as i64)
+}
+
+fn stat_count(document: &Html, icon: &str) -> Result<Option<i64>, SourceError> {
+    let selector = parse_selector(".stat-value-minimal")?;
+    let icon_selector = parse_selector(&format!("i.{icon}"))?;
+    Ok(document
+        .select(&selector)
+        .find(|el| el.select(&icon_selector).next().is_some())
+        .and_then(|el| parse_count(&jsoup_text(el))))
+}
+
+fn parse_rating(document: &Html) -> Result<Option<MangaRating>, SourceError> {
+    let card_sel = parse_selector(".stat-card-minimal")?;
+    let star_sel = parse_selector("i.fa-star")?;
+    let label_selector = parse_selector(".stat-label-minimal")?;
+    let value_selector = parse_selector(".stat-value-minimal")?;
+    let Some(card) = document
+        .select(&card_sel)
+        .rfind(|el| el.select(&star_sel).next().is_some())
+    else {
+        return Ok(None);
+    };
+    let Some(label_el) = card.select(&label_selector).next() else {
+        return Ok(None);
+    };
+    let Some(votes_i64) = parse_count(&jsoup_text(label_el)).filter(|v| *v > 0) else {
+        return Ok(None);
+    };
+    let Some(value_el) = card.select(&value_selector).next() else {
+        return Ok(None);
+    };
+    let Ok(score) = jsoup_text(value_el).replace(',', ".").parse::<f64>() else {
+        return Ok(None);
+    };
+    Ok(rating_from_scale(score, 5.0, i32::try_from(votes_i64).ok()))
+}
 
 pub(crate) fn parse_results(document: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card = parse_selector("article.bw-card, article.result-card")?;
@@ -41,14 +113,26 @@ pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SM
     let title_selector = parse_selector("h1.manga-title-minimal")?;
     let status_text = meta_item(document, "fa-info-circle")?;
     let cover = parse_selector(".manga-cover-minimal img")?;
-    let genre = parse_selector(".manga-genres-minimal a")?;
+    let genre_sel = parse_selector(".manga-genres-minimal a")?;
     let description_selector = parse_selector(".manga-description-minimal")?;
     let source = parse_selector(".manga-source-box .source-name")?;
-    let genres = document
-        .select(&genre)
+    let genre_list: Vec<String> = document.select(&genre_sel).map(jsoup_text).collect();
+    let genre_joined = genre_list.join(", ");
+    let is_webtoon = url.starts_with("/webtoon/");
+    let hearts = stat_count(document, "fa-heart")?;
+    let mut extra_info = Vec::new();
+    if let Some(src_name) = document
+        .select(&source)
+        .next()
         .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+    {
+        extra_info.push(ExtraInfo {
+            label: "Kaynak".to_owned(),
+            value: src_name,
+        });
+    }
     Ok(SManga {
         url: url.to_owned(),
         title: Some(jsoup_text(
@@ -61,17 +145,20 @@ pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SM
         author: meta_item(document, "fa-pen")?,
         description: MarkdownDescription::default()
             .description(document.select(&description_selector).next())
-            .field(
-                "Kaynak",
-                document
-                    .select(&source)
-                    .next()
-                    .map(jsoup_text)
-                    .as_deref()
-                    .map(str::trim),
-            )
             .build(),
-        genre: (!genres.is_empty()).then_some(genres),
+        genre: (!genre_joined.is_empty()).then_some(genre_joined),
+        genres: genre_list,
+        rating: parse_rating(document)?,
+        extra_info,
+        stats: MangaStats {
+            views: stat_count(document, "fa-eye")?,
+            likes: if is_webtoon { None } else { hearts },
+            followers: if is_webtoon {
+                hearts
+            } else {
+                stat_count(document, "fa-star")?
+            },
+        },
         status: parse_status(status_text.as_deref()),
         thumbnail_url: document
             .select(&cover)
@@ -84,9 +171,21 @@ pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SM
 pub(crate) fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item = parse_selector("#chaptersList a.chapter-item-minimal")?;
     let heading = parse_selector("h4")?;
-    let date = parse_selector(".chapter-meta-minimal span:has(.fa-calendar)")?;
+    let span_sel = parse_selector(".chapter-meta-minimal span")?;
+    let cal_sel = parse_selector(".fa-calendar")?;
+    let eye_sel = parse_selector(".fa-eye")?;
     let mut chapters = Vec::new();
     for element in document.select(&item) {
+        let date_upload = element
+            .select(&span_sel)
+            .find(|s| s.select(&cal_sel).next().is_some())
+            .map(jsoup_text)
+            .as_deref()
+            .map_or(0, parse_date);
+        let views = element
+            .select(&span_sel)
+            .find(|s| s.select(&eye_sel).next().is_some())
+            .and_then(|s| parse_count(&jsoup_text(s)));
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, element, "href")),
             name: jsoup_text(
@@ -97,12 +196,8 @@ pub(crate) fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter
             ),
             chapter_number: -1.0,
             scanlator: None,
-            date_upload: element
-                .select(&date)
-                .next()
-                .map(jsoup_text)
-                .as_deref()
-                .map_or(0, parse_date),
+            date_upload,
+            stats: ChapterStats { views, likes: None },
             memo: Map::new(),
             ..Default::default()
         });
@@ -146,7 +241,7 @@ fn parse_status(status: Option<&str>) -> i32 {
     } else if text.contains("completed") || text.contains("tamamlan") {
         2
     } else if text.contains("hiatus") || text.starts_with("ara") {
-        3
+        6
     } else {
         0
     }
@@ -192,8 +287,8 @@ mod tests {
         assert_eq!(parse_status(Some("Devam Ediyor")), 1);
         assert_eq!(parse_status(Some("Completed")), 2);
         assert_eq!(parse_status(Some("Tamamlandı")), 2);
-        assert_eq!(parse_status(Some("Ara Verildi")), 3);
-        assert_eq!(parse_status(Some("Hiatus")), 3);
+        assert_eq!(parse_status(Some("Ara Verildi")), 6);
+        assert_eq!(parse_status(Some("Hiatus")), 6);
         assert_eq!(parse_status(None), 0);
     }
 

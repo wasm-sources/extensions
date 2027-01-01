@@ -351,7 +351,9 @@ impl Source for JagoDibuja {
             let total = u16::try_from(list.len()).unwrap_or(u16::MAX);
             for (index, chapter) in list.iter_mut().enumerate() {
                 let position = u16::try_from(index).unwrap_or(u16::MAX);
-                chapter.chapter_number = f32::from(total - position);
+                let num = total - position;
+                chapter.chapter_number = f32::from(num);
+                chapter.number = Some(num.to_string());
             }
             list
         } else {
@@ -464,8 +466,42 @@ fn fragment_first_attr(html: &str, tag: &str, attr: &str) -> Option<String> {
         .map(str::to_owned)
 }
 
+fn is_image_href(href: &str) -> bool {
+    std::path::Path::new(href)
+        .extension()
+        .and_then(|ext| ext.to_str())
+        .is_some_and(|ext| {
+            ext.eq_ignore_ascii_case("jpg")
+                || ext.eq_ignore_ascii_case("jpeg")
+                || ext.eq_ignore_ascii_case("png")
+                || ext.eq_ignore_ascii_case("webp")
+        })
+}
+
+fn closest_image_link(base: &Url, image: ElementRef<'_>) -> Option<String> {
+    for ancestor in image.ancestors() {
+        let Some(element) = ElementRef::wrap(ancestor) else {
+            continue;
+        };
+        if element.value().name().eq_ignore_ascii_case("a")
+            && let Some(href) = element.attr("href")
+            && is_image_href(href)
+            && let Ok(resolved) = base.join(href)
+        {
+            return Some(resolved.to_string());
+        }
+    }
+    None
+}
+
 fn largest_image(base: &Url, image: ElementRef<'_>) -> String {
     let srcset = image.attr("srcset").unwrap_or_default();
+    if let Some(linked) = closest_image_link(base, image) {
+        let filename = linked.rsplit_once('/').map_or(linked.as_str(), |(_, f)| f);
+        if !srcset.contains(filename) {
+            return linked;
+        }
+    }
     let mut best: Option<(i32, &str)> = None;
     for candidate in srcset.split(',') {
         let parts: Vec<&str> = candidate.trim().split(' ').collect();

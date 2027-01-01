@@ -258,7 +258,10 @@ fn parse_chapters(root: ElementRef<'_>, base: &Url) -> Result<Vec<SChapter>, Sou
         .rev()
         .map(|episode| {
             let name = first(episode, ".comicInfo p.episodeStitle")
-                .map(text)
+                .map(|node| {
+                    let raw = text(node);
+                    raw.strip_suffix(" - read").unwrap_or(&raw).to_owned()
+                })
                 .ok_or_else(|| error("missing episode title"))?;
             Ok(SChapter {
                 url: relative(&absolute(episode, "href", base)),
@@ -354,15 +357,16 @@ impl Source for HeyToon {
         } else {
             0
         };
-        let genre = elements(root, "#modal_detail a[href*=genres]")
+        let genres: Vec<String> = elements(root, "#modal_detail a[href*=genres]")
             .into_iter()
             .map(text)
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect();
+        let genre = genres.join(", ");
         let manga = SManga {
             title: Some(title),
             description: first(root, "#modal_detail .cont_area p").map(text),
             genre: Some(genre),
+            genres,
             thumbnail_url: first(root, "meta[property='og:image']")
                 .map(|node| node.attr("content").unwrap_or_default().to_owned()),
             status,

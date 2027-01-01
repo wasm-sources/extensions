@@ -6,9 +6,12 @@ use std::sync::{Arc, LazyLock};
 use async_trait::async_trait;
 use chrono::{Datelike, FixedOffset, Months, NaiveDate, TimeZone};
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
+    ChapterStats, ChapterThumbnail, ContentAccess, ContentRating, ExtraInfo, Fetched, Filter,
+    FilterChange, MangaStats, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
     SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use ext_common::{Net, Request, Response};
 use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
@@ -66,7 +69,6 @@ const TYPES: &[(&str, &str)] = &[
     ("Webtoon", "manhwa"),
     ("Manga", "manga"),
     ("Manhua", "manhua"),
-    ("Novel", "novel"),
 ];
 
 const STATUSES: &[(&str, &str)] = &[("Devam Ediyor", "ongoing"), ("Tamamlandı", "completed")];
@@ -111,6 +113,86 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+fn parse_series_status(document: &Html, badge: &str) -> Result<i32, SourceError> {
+    if badge.contains("bırakıl") {
+        return Ok(7);
+    }
+    if badge.contains("sezon finali") {
+        return Ok(6);
+    }
+    if document
+        .select(&selector(".hs-pill.completed")?)
+        .next()
+        .is_some()
+    {
+        return Ok(2);
+    }
+    Ok(i32::from(
+        document
+            .select(&selector(".hs-pill.ongoing")?)
+            .next()
+            .is_some(),
+    ))
+}
+
+fn apply_series_meta(
+    document: &Html,
+    updated: &mut SManga,
+    year: Option<String>,
+) -> Result<(), SourceError> {
+    updated.content_rating = document
+        .select(&selector("[id$=AdultPopup]")?)
+        .next()
+        .map(|_| ContentRating::Adults);
+    let votes = document
+        .select(&selector(".vote-count")?)
+        .next()
+        .and_then(digits_count)
+        .filter(|v| *v > 0)
+        .and_then(|v| i32::try_from(v).ok());
+    let rating_sel = selector(".rating-val")?;
+    updated.rating = votes.and_then(|v| {
+        let score = document
+            .select(&rating_sel)
+            .next()
+            .and_then(|el| jsoup_text(el).replace(',', ".").parse::<f64>().ok())?;
+        rating_from_scale(score, 5.0, Some(v))
+    });
+    if let Some(y) = year {
+        updated.extra_info.push(ExtraInfo {
+            label: "Çıkış Yılı".to_owned(),
+            value: y,
+        });
+    }
+    let stat_row = selector(".hs-stat-row")?;
+    let value = selector(".val")?;
+    updated.stats = MangaStats {
+        views: first_containing(document, &stat_row, "görüntülenme")
+            .and_then(|el| el.select(&value).next())
+            .and_then(digits_count),
+        likes: None,
+        followers: first_containing(document, &stat_row, "kütüphane")
+            .and_then(|el| el.select(&value).next())
+            .and_then(digits_count),
+    };
+    let mut md = MarkdownDescription::default();
+    if let Some(syn) = document.select(&selector(".hs-summary-content")?).next() {
+        let html = syn.inner_html();
+        let trimmed_html = html.split("<h3").next().unwrap_or(&html);
+        md.description_html(trimmed_html, BASE_URL, false);
+    }
+    updated.description = md.build();
+    Ok(())
+}
+
+fn digits_count(el: ElementRef<'_>) -> Option<i64> {
+    let digits: String = jsoup_text(el)
+        .chars()
+        .filter(char::is_ascii_digit)
+        .collect();
+    digits.parse::<i64>().ok()
 }
 
 fn own_text(element: ElementRef<'_>) -> String {
@@ -435,6 +517,7 @@ impl Holyscans {
             .send(Request::get(Self::manga_url(manga)))
             .await?
             .success()?;
+        let base = base_url()?;
         let document = Html::parse_document(&response.text());
         let mut updated = manga.clone();
         let title = document
@@ -443,49 +526,74 @@ impl Holyscans {
             .map(jsoup_text)
             .filter(|title| !title.is_empty())
             .ok_or_else(|| SourceError::Other("Manga başlığı bulunamadı".to_owned()))?;
-        updated.title = Some(title);
-        updated.thumbnail_url = document
-            .select(&selector(r#"meta[property="og:image"]"#)?)
+        let alt_titles: Vec<String> = document
+            .select(&selector(".hs-subtitle")?)
             .next()
-            .and_then(|meta| meta.attr("content"))
-            .map(str::to_owned);
+            .map(jsoup_text)
+            .map_or_default(|raw| {
+                raw.split(", ")
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty() && *s != title.as_str())
+                    .map(str::to_owned)
+                    .collect()
+            });
+        updated.title = Some(title);
+        updated.alt_titles = alt_titles;
+        updated.thumbnail_url = document
+            .select(&selector(".hs-cover img")?)
+            .next()
+            .map(|img| abs_attr(&base, img, "src"))
+            .filter(|src| !src.is_empty() && !src.ends_with("locked-cover.png"))
+            .or_else(|| manga.thumbnail_url.clone());
         let row = selector(".hs-info-row")?;
         let value = selector(".val")?;
-        updated.author = first_containing(&document, &row, "yazar")
-            .and_then(|element| element.select(&value).next())
-            .map(jsoup_text);
-        updated.artist = first_containing(&document, &row, "çizer")
-            .and_then(|element| element.select(&value).next())
-            .map(jsoup_text);
-        updated.genre = Some(
-            document
-                .select(&selector(".hs-genres a")?)
+        let info_row = |needle: &str| {
+            first_containing(&document, &row, needle)
+                .and_then(|element| element.select(&value).next())
                 .map(jsoup_text)
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
-        let pill = selector(".hs-pill")?;
-        let status = first_containing(&document, &row, "durum")
-            .and_then(|element| element.select(&pill).next())
-            .map(|element| jsoup_text(element).to_lowercase());
-        updated.status = match status.as_deref() {
-            Some("devam ediyor") => 1,
-            Some("tamamlandı" | "final") => 2,
-            _ => 0,
+                .filter(|v| !v.is_empty())
         };
-        updated.description = document
-            .select(&selector(".hs-summary-content")?)
+        updated.author = info_row("yazar");
+        updated.artist = info_row("çizer");
+        let kind = info_row("tür");
+        let mut genres: Vec<String> = kind.clone().into_iter().collect();
+        genres.extend(document.select(&selector(".hs-genres a")?).map(jsoup_text));
+        updated.genre = (!genres.is_empty()).then(|| genres.join(", "));
+        updated.genres = genres;
+        updated.original_language = kind
+            .as_deref()
+            .and_then(|k| {
+                if k == "Webtoon" {
+                    Some("ko")
+                } else {
+                    comic_type_language(k)
+                }
+            })
+            .map(str::to_owned);
+        let badge = document
+            .select(&selector(".hs-badge")?)
             .next()
-            .map(jsoup_text);
+            .map_or_default(|el| jsoup_text(el).to_lowercase());
+        updated.status = parse_series_status(&document, &badge)?;
+        apply_series_meta(&document, &mut updated, info_row("çıkış yılı"))?;
+        updated.initialized = true;
         let chapters = self.parse_chapters(&document)?;
         Ok((updated, chapters))
     }
 
     fn parse_chapters(&self, document: &Html) -> Result<Vec<SChapter>, SourceError> {
         let base = base_url()?;
-        let item = selector(".manga-chapter-list-wrap .ch-list-item")?;
+        let members_only = document
+            .select(&selector("[id$=-private-overlay]")?)
+            .next()
+            .is_some();
+        let item =
+            selector("#manga-chapter-list .ch-list-item, .manga-chapter-list-wrap .ch-list-item")?;
         let title = selector(".ch-title")?;
         let date = selector(".ch-date")?;
+        let thumb_sel = selector("img.ch-thumb")?;
+        let coin_sel = selector(".ch-coin-price")?;
+        let views_sel = selector(".ch-views")?;
         let mut chapters = Vec::new();
         for element in document.select(&item) {
             let url = without_domain(&abs_attr(&base, element, "href"));
@@ -498,15 +606,30 @@ impl Holyscans {
             let locked = element
                 .attr("class")
                 .is_some_and(|classes| classes.split(' ').any(|class| class == "ch-locked"));
+            let content_access = if members_only || locked {
+                ContentAccess::Locked
+            } else {
+                ContentAccess::Open
+            };
             let date_text = element.select(&date).next().map_or_default(jsoup_text);
+            let thumbnail = element
+                .select(&thumb_sel)
+                .next()
+                .map(|img| abs_attr(&base, img, "src"))
+                .and_then(|u| ChapterThumbnail::clamped(u, 1.0));
+            let note = element
+                .select(&coin_sel)
+                .next()
+                .map(|el| format!("{} coin", jsoup_text(el)));
+            let views = element.select(&views_sel).next().and_then(digits_count);
             chapters.push(SChapter {
                 url,
-                name: if locked {
-                    format!("🔒 {chapter_name}")
-                } else {
-                    chapter_name
-                },
+                name: chapter_name,
                 date_upload: parse_relative_date((self.now)(), &date_text),
+                thumbnail,
+                content_access,
+                note,
+                stats: ChapterStats { views, likes: None },
                 ..SChapter::default()
             });
         }

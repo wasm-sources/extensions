@@ -1,4 +1,5 @@
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ExtraInfo, SChapter, SManga};
+use ext_common::metadata::{chapter_number_string, comic_type_language};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -103,6 +104,17 @@ impl MangaInfoDto {
             description.push_str("Stav originálu: ");
             description.push_str(state);
         }
+        let extra_info = self
+            .state
+            .as_deref()
+            .map(str::trim)
+            .filter(|state| !state.is_empty())
+            .map_or_default(|state| {
+                vec![ExtraInfo {
+                    label: "Stav originálu".to_owned(),
+                    value: state.to_owned(),
+                }]
+            });
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -117,6 +129,13 @@ impl MangaInfoDto {
             genre: (!genre.is_empty()).then_some(genre),
             status: crate::parse::status_code(self.translate_state.as_deref()),
             description: (!description.is_empty()).then_some(description),
+            alt_titles: alt_names.into_iter().map(str::to_owned).collect(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(comic_type_language)
+                .map(str::to_owned),
+            extra_info,
             ..SManga::default()
         }
     }
@@ -145,6 +164,7 @@ impl ChapterDto {
     #[must_use]
     pub(crate) fn to_schapter(&self, manga_id: &str) -> SChapter {
         let number = self.name_fixed.parse::<f32>().ok();
+        let number_f64 = self.name_fixed.parse::<f64>().ok();
         let name = number.map_or_else(
             || self.name_fixed.clone(),
             |number| format!("{number}. kapitola"),
@@ -155,6 +175,7 @@ impl ChapterDto {
             url: self.id.to_string(),
             name,
             chapter_number: number.unwrap_or(-1.0),
+            number: number_f64.map(chapter_number_string),
             date_upload: chapter_date(self.created.as_ref().map(|created| created.date.as_str())),
             memo,
             ..SChapter::default()

@@ -1,6 +1,5 @@
 mod dto;
 mod filters;
-mod markdown;
 mod nextjs;
 mod preferences;
 mod slice;
@@ -13,9 +12,10 @@ use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ExternalLink, ExtraInfo, Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page,
+    PrefValue, Preference, SChapter, SManga, Source, SourceError, SourceInfo,
 };
+use ext_common::metadata::{parse_trackers, rating_from_scale};
 use ext_common::{Net, Request, Response};
 use serde_json::{Map, Value};
 use tokio::sync::mpsc::Sender;
@@ -26,7 +26,6 @@ use crate::dto::{
     MangaListDto, TagListDto, TagsDto,
 };
 use crate::filters::{build_filter_list, collect_filter_params};
-use crate::markdown::MarkdownDescription;
 use crate::nextjs::extract_nextjs_html;
 use crate::preferences::{ALL_UPLOADS, ONE_PER_CHAPTER, Settings};
 use crate::slice::{is_sliced_svg, stitch_svg};
@@ -234,12 +233,34 @@ impl Toonkotsu {
             .filter(|genre| seen_genres.insert(genre.to_lowercase()))
             .collect();
         manga.genre = (!deduped_genres.is_empty()).then(|| deduped_genres.join(", "));
-        manga.description = build_manga_description(
-            &card,
-            synopsis.as_ref().map(|item| item.text.as_str()),
-            trackers.as_ref(),
-            ld_json.as_ref(),
-        );
+        manga.description = synopsis
+            .as_ref()
+            .map(|item| item.text.trim())
+            .filter(|text| !text.is_empty())
+            .map(str::to_owned);
+        manga.rating = card
+            .rating
+            .and_then(|value| rating_from_scale(value, 10.0, None));
+        if let Some(year) = card.year {
+            manga.extra_info = vec![ExtraInfo {
+                label: "Year".to_owned(),
+                value: year.to_string(),
+            }];
+        }
+        let external_links = trackers.as_ref().map_or_default(find_links);
+        manga.trackers = parse_trackers(external_links.iter().map(|link| link.url.as_str()));
+        manga.external_links = external_links;
+        let mut alt_titles = Vec::new();
+        if let Some(alt) = &card.alt_title {
+            alt_titles.push(alt.clone());
+        }
+        if let Some(native) = &card.native {
+            alt_titles.push(native.clone());
+        }
+        if let Some(ld) = &ld_json {
+            alt_titles.extend(ld.alternate_name.iter().cloned());
+        }
+        manga.alt_titles = alt_titles;
         manga.initialized = true;
         Ok(manga)
     }
@@ -410,34 +431,7 @@ fn select_one_per_chapter<'a>(
     out
 }
 
-fn build_manga_description(
-    card: &dto::MangaDto,
-    synopsis: Option<&str>,
-    trackers: Option<&Value>,
-    ld_json: Option<&LdJsonDto>,
-) -> Option<String> {
-    let year_str = card.year.map(|year| year.to_string());
-    let links = trackers.map_or_default(find_links);
-    let mut alt_titles = Vec::new();
-    if let Some(alt) = &card.alt_title {
-        alt_titles.push(alt.clone());
-    }
-    if let Some(native) = &card.native {
-        alt_titles.push(native.clone());
-    }
-    if let Some(ld) = ld_json {
-        alt_titles.extend(ld.alternate_name.iter().cloned());
-    }
-    let mut md = MarkdownDescription::default();
-    md.rating(card.rating);
-    md.info(&[year_str.as_deref()]);
-    md.markdown(synopsis);
-    md.links(&links);
-    md.alt_titles(&alt_titles);
-    md.build()
-}
-
-fn find_links(element: &Value) -> Vec<(String, Option<String>)> {
+fn find_links(element: &Value) -> Vec<ExternalLink> {
     match element {
         Value::Object(map) => {
             let href = map
@@ -449,7 +443,11 @@ fn find_links(element: &Value) -> Vec<(String, Option<String>)> {
                 .and_then(Value::as_str);
             let label = map.get("label").and_then(Value::as_str);
             if let (Some(label), Some(href)) = (label, href) {
-                vec![(label.to_owned(), Some(href.to_owned()))]
+                vec![ExternalLink {
+                    label: label.to_owned(),
+                    url: href.to_owned(),
+                    language: None,
+                }]
             } else {
                 map.values().flat_map(find_links).collect()
             }

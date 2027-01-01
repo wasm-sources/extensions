@@ -2,33 +2,34 @@
 mod wasm;
 
 mod dto;
+mod filters;
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference,
+    ResolvedResource, SChapter, SManga, Source, SourceError, SourceInfo,
 };
 use ext_common::{Net, Request};
-use serde_json::Map;
 use tokio::sync::mpsc::Sender;
+use url::Url;
 
 use crate::dto::{
-    ConfigResponse, LocalReaderData, PageData, SeriesData, chapter_map, manga_url,
-    to_detailed_smanga, to_smanga,
+    ChaptersDto, DetailsDto, MEMO_ID, MEMO_SLUG, PagesDto, TagDto, WorkDto, WorksDto,
 };
+use crate::filters::{filter_list, query_params};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://lesporoiniens.org";
+const API_URL: &str = "https://api.lesporoiniens.org";
 const SOURCE_ID: i64 = 7_783_284_177_278_678_538;
-const SERIES_DATA_SELECTOR: &str = "#series-data-placeholder";
-const READER_DATA_SELECTOR: &str = "#reader-data-placeholder";
 
 pub struct LesPoroiniens {
     info: SourceInfo,
     net: Net,
+    tags: Mutex<Option<Vec<TagDto>>>,
 }
 
 impl LesPoroiniens {
@@ -39,13 +40,14 @@ impl LesPoroiniens {
                 id: SOURCE_ID,
                 name: "Les Poroiniens".to_owned(),
                 lang: lang.to_owned(),
-                supports_latest: false,
+                supports_latest: true,
                 is_configurable: false,
                 display_name: format!("Les Poroiniens ({})", lang.to_uppercase()),
                 base_url: Some(BASE_URL.to_owned()),
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            tags: Mutex::new(None),
         }
     }
 
@@ -58,150 +60,89 @@ impl LesPoroiniens {
             .map_err(|error| SourceError::Other(error.to_string()))
     }
 
-    async fn fetch_catalogue(&self) -> Result<Vec<SeriesData>, SourceError> {
-        let config: ConfigResponse = self
-            .get_json(format!("{BASE_URL}/data/config.json"))
+    async fn get_works(
+        &self,
+        page: i32,
+        params: &[(String, String)],
+    ) -> Result<MangasPage, SourceError> {
+        let mut url = Url::parse(&format!("{API_URL}/works"))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        {
+            let mut pairs = url.query_pairs_mut();
+            pairs.append_pair("type", "manga");
+            pairs.append_pair("page", &page.to_string());
+            pairs.append_pair("limit", "24");
+            for (key, value) in params {
+                pairs.append_pair(key, value);
+            }
+        }
+        let works: WorksDto = self.get_json(url.to_string()).await?;
+        Ok(works.into_mangas_page())
+    }
+
+    async fn get_details(&self, slug: &str) -> Result<SManga, SourceError> {
+        let details: DetailsDto = self.get_json(format!("{API_URL}/works/{slug}")).await?;
+        Ok(details.into_smanga())
+    }
+
+    async fn get_chapters(&self, slug: &str) -> Result<Vec<SChapter>, SourceError> {
+        let chapters: ChaptersDto = self
+            .get_json(format!("{API_URL}/works/{slug}/chapters?order=desc"))
             .await?;
-        let mut series = Vec::with_capacity(config.local_series_files.len());
-        for file_name in config.local_series_files {
-            let url = format!("{BASE_URL}/data/series/{}", path_segment(&file_name));
-            if let Ok(entry) = self.get_json::<SeriesData>(url).await {
-                series.push(entry);
-            }
+        Ok(chapters.into_schapters(slug))
+    }
+
+    async fn get_slug(&self, manga: &SManga) -> Result<String, SourceError> {
+        if let Some(slug) = manga
+            .memo
+            .get(MEMO_SLUG)
+            .and_then(serde_json::Value::as_str)
+        {
+            return Ok(slug.to_owned());
         }
-        Ok(series)
-    }
-
-    async fn catalogue_page(&self) -> Result<MangasPage, SourceError> {
-        let catalogue = self.fetch_catalogue().await?;
-        Ok(MangasPage {
-            mangas: catalogue.iter().map(to_smanga).collect(),
-            has_next_page: false,
-        })
-    }
-
-    async fn catalogue_search(&self, query: &str) -> Result<MangasPage, SourceError> {
-        let needle = query.to_lowercase();
-        let catalogue = self.fetch_catalogue().await?;
-        let mangas = catalogue
-            .iter()
-            .filter(|series| {
-                contains(Some(&series.title), &needle)
-                    || contains(series.author.as_deref(), &needle)
-                    || contains(series.artist.as_deref(), &needle)
-                    || series.alternative_titles.as_ref().is_some_and(|titles| {
-                        titles.iter().any(|title| contains(Some(title), &needle))
-                    })
-            })
-            .map(to_smanga)
-            .collect();
-        Ok(MangasPage {
-            mangas,
-            has_next_page: false,
-        })
-    }
-
-    async fn get_document(&self, url: String) -> Result<scraper::Html, SourceError> {
-        let response = self.net.send(Request::get(url)).await?.success()?;
-        Ok(scraper::Html::parse_document(&response.text()))
-    }
-
-    async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
-        Ok(self
-            .net
-            .send(Request::get(url))
-            .await?
-            .success()?
-            .into_fetched())
-    }
-}
-
-fn contains(haystack: Option<&str>, needle_lowercase: &str) -> bool {
-    haystack.is_some_and(|value| value.to_lowercase().contains(needle_lowercase))
-}
-
-fn placeholder_json(doc: &scraper::Html, selector: &str) -> Result<String, SourceError> {
-    let selector = scraper::Selector::parse(selector)
-        .map_err(|error| SourceError::Other(format!("invalid selector: {error:?}")))?;
-    let element = doc
-        .select(&selector)
-        .next()
-        .ok_or_else(|| SourceError::Other("placeholder missing".to_owned()))?;
-    Ok(element.text().collect())
-}
-
-fn path_segment(value: &str) -> String {
-    let mut out = String::with_capacity(value.len());
-    for byte in value.bytes() {
-        match byte {
-            b' '
-            | b'"'
-            | b'<'
-            | b'>'
-            | b'^'
-            | b'`'
-            | b'{'
-            | b'}'
-            | b'|'
-            | b'\\'
-            | b'?'
-            | b'#'
-            | 0x00..=0x1f
-            | 0x7f..=0xff => push_encoded(&mut out, byte),
-            _ => out.push(char::from(byte)),
-        }
-    }
-    out
-}
-
-fn push_encoded(out: &mut String, byte: u8) {
-    out.push('%');
-    let _formatted = std::fmt::Write::write_fmt(out, format_args!("{byte:02X}"));
-}
-
-fn build_chapters(series: &SeriesData) -> Result<Vec<SChapter>, SourceError> {
-    let chapters = chapter_map(series.chapters.as_ref())
-        .map_err(|error| SourceError::Other(error.to_string()))?;
-    let multiple = chapters.len() > 1;
-    let base = manga_url(series);
-    let mut list = Vec::with_capacity(chapters.len());
-    for (number, data) in &chapters {
-        if data.licencied {
-            continue;
-        }
-        let title = data.title.clone().unwrap_or_default();
-        let volume = data.volume.clone().unwrap_or_default();
-        let name = if multiple {
-            let mut name = String::new();
-            if !volume.trim().is_empty() {
-                name.push_str("Vol. ");
-                name.push_str(&volume);
-                name.push(' ');
+        let mut page = 1;
+        loop {
+            let works = self
+                .get_works(page, &[("sort".to_owned(), "title".to_owned())])
+                .await?;
+            if let Some(found) = works.mangas.into_iter().find(|item| item.url == manga.url)
+                && let Some(slug) = found
+                    .memo
+                    .get(MEMO_SLUG)
+                    .and_then(serde_json::Value::as_str)
+            {
+                return Ok(slug.to_owned());
             }
-            name.push_str("Ch. ");
-            name.push_str(number);
-            if !title.trim().is_empty() {
-                name.push_str(" – ");
-                name.push_str(&title);
+            if !works.has_next_page {
+                break;
             }
-            name
-        } else if title.trim().is_empty() {
-            "One Shot".to_owned()
-        } else {
-            format!("One Shot – {title}")
-        };
-        list.push(SChapter {
-            url: format!("{base}/{number}"),
-            name,
-            chapter_number: number.parse::<f32>().unwrap_or(-1.0),
-            scanlator: None,
-            date_upload: data.last_updated.saturating_mul(1000),
-            memo: Map::new(),
-            ..Default::default()
-        });
+            page += 1;
+        }
+        Err(SourceError::Other(
+            "Cette série n'est plus sur le site".to_owned(),
+        ))
     }
-    list.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
-    Ok(list)
+
+    pub async fn related_manga(&self, manga: &SManga) -> Result<Vec<SManga>, SourceError> {
+        let slug = self.get_slug(manga).await?;
+        let works: Vec<WorkDto> = self
+            .get_json(format!("{API_URL}/works/{slug}/similar?limit=6"))
+            .await?;
+        Ok(works.into_iter().map(WorkDto::into_smanga).collect())
+    }
+
+    fn tags_snapshot(&self) -> Option<Vec<TagDto>> {
+        self.tags.lock().ok().and_then(|guard| guard.clone())
+    }
+
+    fn extract_slug(url: &Url) -> Option<String> {
+        if url.host_str() != Some("lesporoiniens.org") {
+            return None;
+        }
+        url.path_segments()?
+            .find(|segment| !segment.is_empty() && *segment != "oeuvres")
+            .map(str::to_owned)
+    }
 }
 
 #[async_trait]
@@ -211,7 +152,21 @@ impl Source for LesPoroiniens {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(Vec::new())
+        if let Some(tags) = self.tags_snapshot() {
+            return Ok(filter_list(Some(&tags)));
+        }
+        match self
+            .get_json::<Vec<TagDto>>(format!("{API_URL}/tags"))
+            .await
+        {
+            Ok(tags) => {
+                if let Ok(mut guard) = self.tags.lock() {
+                    *guard = Some(tags.clone());
+                }
+                Ok(filter_list(Some(&tags)))
+            }
+            Err(_) => Ok(filter_list(None)),
+        }
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -226,55 +181,87 @@ impl Source for LesPoroiniens {
         Ok(Vec::new())
     }
 
-    async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        self.catalogue_page().await
+    async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.get_works(page, &[("sort".to_owned(), "popular".to_owned())])
+            .await
     }
 
-    async fn latest(&self, _page: i32) -> Result<MangasPage, SourceError> {
-        Err(SourceError::Unsupported)
+    async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
+        self.get_works(page, &[("sort".to_owned(), "latest".to_owned())])
+            .await
     }
 
     async fn search(
         &self,
         page: i32,
         query: &str,
-        _filters: &[FilterChange],
+        filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         let trimmed = query.trim();
-        if trimmed.is_empty() {
-            return self.catalogue_page().await;
-        }
-        if page > 1 {
+        if let Ok(url) = Url::parse(trimmed)
+            && matches!(url.scheme(), "http" | "https")
+        {
+            let mangas = match Self::extract_slug(&url) {
+                Some(slug) => vec![self.get_details(&slug).await?],
+                None => Vec::new(),
+            };
             return Ok(MangasPage {
-                mangas: Vec::new(),
+                mangas,
                 has_next_page: false,
             });
         }
-        self.catalogue_search(trimmed).await
+        let tags = self.tags_snapshot();
+        let mut params = Vec::new();
+        if !trimmed.is_empty() {
+            params.push(("q".to_owned(), trimmed.to_owned()));
+        }
+        params.extend(query_params(filters, tags.as_deref()));
+        self.get_works(page, &params).await
     }
 
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let json = {
-            let doc = self
-                .get_document(format!("{BASE_URL}{}", manga.url))
-                .await?;
-            placeholder_json(&doc, SERIES_DATA_SELECTOR)?
+        let slug = self.get_slug(&manga).await?;
+        let manga = if fetch_details {
+            self.get_details(&slug).await?
+        } else {
+            manga
         };
-        let series: SeriesData =
-            serde_json::from_str(&json).map_err(|error| SourceError::Other(error.to_string()))?;
-        let mut details = to_detailed_smanga(&series);
-        details.initialized = true;
+        let chapters = if fetch_chapters {
+            self.get_chapters(&slug).await?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
-            chapters: build_chapters(&series)?,
-            manga: details,
+            manga,
+            chapters,
             related: None,
         })
+    }
+
+    async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        let id = chapter
+            .memo
+            .get(MEMO_ID)
+            .and_then(serde_json::Value::as_str)
+            .ok_or_else(|| SourceError::Other("Actualisez la liste des chapitres".to_owned()))?;
+        let pages: PagesDto = self.get_json(format!("{API_URL}/chapters/{id}")).await?;
+        Ok(pages
+            .pages
+            .into_iter()
+            .enumerate()
+            .map(|(index, image_url)| Page {
+                index: i32::try_from(index).unwrap_or(i32::MAX),
+                url: String::new(),
+                image_url: Some(image_url),
+                music_key: None,
+            })
+            .collect())
     }
 
     async fn urls(
@@ -282,78 +269,46 @@ impl Source for LesPoroiniens {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        let manga_url = manga.map(|manga| format!("{BASE_URL}{}", manga.url));
+        let manga_url = manga
+            .and_then(|item| item.memo.get(MEMO_SLUG))
+            .and_then(serde_json::Value::as_str)
+            .map(|slug| format!("{BASE_URL}/oeuvres/{slug}"));
         let chapter_urls = chapters
             .iter()
-            .map(|chapter| Some(format!("{BASE_URL}{}", chapter.url)))
+            .map(|chapter| {
+                let slug = chapter
+                    .memo
+                    .get(MEMO_SLUG)
+                    .and_then(serde_json::Value::as_str)?;
+                let id = chapter
+                    .memo
+                    .get(MEMO_ID)
+                    .and_then(serde_json::Value::as_str)?;
+                Some(format!("{BASE_URL}/oeuvres/{slug}/chapitre/id/{id}"))
+            })
             .collect();
         Ok((manga_url, chapter_urls))
     }
 
-    async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let json = {
-            let doc = self
-                .get_document(format!("{BASE_URL}{}", chapter.url))
-                .await?;
-            placeholder_json(&doc, READER_DATA_SELECTOR)?
-        };
-        let reader: LocalReaderData =
-            serde_json::from_str(&json).map_err(|error| SourceError::Other(error.to_string()))?;
-        let chapter_number = chapter
-            .url
-            .trim_end_matches('/')
-            .rsplit('/')
-            .next()
-            .unwrap_or("");
-        let chapters = chapter_map(reader.series.chapters.as_ref())
-            .map_err(|error| SourceError::Other(error.to_string()))?;
-        let data = chapters
-            .iter()
-            .find(|(key, _)| key == chapter_number)
-            .map(|(_, data)| data)
-            .ok_or_else(|| {
-                SourceError::Other(format!(
-                    "Chapter data not found for chapter {chapter_number}"
-                ))
-            })?;
+    async fn is_resolvable(&self, url: &str) -> Result<bool, SourceError> {
+        Ok(Url::parse(url).is_ok_and(|parsed| Self::extract_slug(&parsed).is_some()))
+    }
 
-        let chapter_url = data
-            .groups
-            .as_ref()
-            .and_then(|groups| groups.values().next())
-            .ok_or_else(|| {
-                SourceError::Other(format!(
-                    "Chapter URL not found for chapter {chapter_number}"
-                ))
-            })?;
-        let image_urls = if chapter_url.contains("imgchest") {
-            let chapter_id = chapter_url.rsplit('/').next().unwrap_or("");
-            let pages: Vec<PageData> = self
-                .get_json(format!(
-                    "{BASE_URL}/api/imgchest-chapter-pages?id={chapter_id}"
-                ))
-                .await?;
-            pages.into_iter().map(|page| page.link).collect()
-        } else {
-            self.get_json::<Vec<String>>(format!("{BASE_URL}{chapter_url}"))
-                .await?
-        };
-        Ok(image_urls
-            .into_iter()
-            .enumerate()
-            .map(|(index, url)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: String::new(),
-                image_url: Some(url),
-                music_key: None,
-            })
-            .collect())
+    async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
+        let parsed = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
+        let slug = Self::extract_slug(&parsed).ok_or(SourceError::NotFound)?;
+        let manga = self.get_details(&slug).await?;
+        Ok(ResolvedResource::Manga {
+            manga,
+            chapter: None,
+        })
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
         page.image_url
             .clone()
-            .ok_or_else(|| SourceError::Other("Page has no image url".to_owned()))
+            .filter(|url| !url.is_empty())
+            .ok_or_else(|| SourceError::Other("missing image url".to_owned()))
     }
 
     async fn fetch_image(
@@ -361,36 +316,25 @@ impl Source for LesPoroiniens {
         page: &Page,
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
-        let url = match &page.image_url {
-            Some(url) if !url.is_empty() => url.clone(),
-            _ => self.image_url(page).await?,
-        };
-        let fetched = self.fetch_to_file(&url).await?;
-        if let Some(progress) = progress {
-            let _progress_sent = progress.send(100).await;
+        let url = self.image_url(page).await?;
+        let fetched = self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched();
+        if let Some(sender) = progress {
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
 
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
-        self.fetch_to_file(url).await
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn series_file_names_are_percent_encoded_like_okhttp() {
-        assert_eq!(
-            path_segment("Les sources thermales secrètes du Nouvel An.json"),
-            "Les%20sources%20thermales%20secr%C3%A8tes%20du%20Nouvel%20An.json"
-        );
-        assert_eq!(
-            path_segment("L'histoire d'une Nageuse, grande.json"),
-            "L'histoire%20d'une%20Nageuse,%20grande.json"
-        );
-        assert_eq!(path_segment("Selfishness100.json"), "Selfishness100.json");
+        Ok(self
+            .net
+            .send(Request::get(url))
+            .await?
+            .success()?
+            .into_fetched())
     }
 }

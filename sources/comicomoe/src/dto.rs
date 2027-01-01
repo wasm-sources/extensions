@@ -1,7 +1,12 @@
 use std::collections::HashSet;
 
 use chrono::DateTime;
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{
+    ChapterStats, ContentRating, ExternalLink, ExtraInfo, MangaStats, SChapter, SManga,
+};
+use ext_common::metadata::{
+    chapter_number_string, comic_type_language, parse_trackers, rating_from_scale,
+};
 use serde::{Deserialize, Serialize};
 use url::Url;
 
@@ -119,6 +124,41 @@ pub(crate) struct ChapterDto {
     pub number: Option<String>,
     pub scanlation_group: Option<String>,
     pub published_at: Option<String>,
+    #[serde(default)]
+    pub view_count: Option<i64>,
+    #[serde(default)]
+    pub like_count: Option<i64>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct DirectDto {
+    pub browser_sources: Vec<BrowserSourceDto>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct BrowserSourceDto {
+    pub reader_source_id: String,
+    pub external_chapter_id: String,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct AtsuDto {
+    pub read_chapter: AtsuChapterDto,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct AtsuChapterDto {
+    pub pages: Vec<AtsuPageDto>,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct AtsuPageDto {
+    pub image: String,
+    #[serde(default)]
+    pub number: i32,
 }
 
 #[derive(Deserialize)]
@@ -156,9 +196,43 @@ pub(crate) struct SessionDto {
 
 impl MangaDto {
     pub(crate) fn to_smanga(&self, base: &Url, metadata: Option<&MetadataDto>) -> SManga {
+        let genres = self.genre_list(metadata);
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
+        let all_links = self.links_for(metadata);
+        let trackers = parse_trackers(all_links.iter().map(|(_, url)| url.as_str()));
+        let external_links = all_links
+            .into_iter()
+            .map(|(label, url)| ExternalLink {
+                label,
+                url,
+                language: None,
+            })
+            .collect();
+        let rating = metadata.and_then(|meta| {
+            let count = meta.rating_count.filter(|c| *c > 0)?;
+            meta.rating
+                .and_then(|score| rating_from_scale(score, 10.0, i32::try_from(count).ok()))
+        });
+        let mut extra_info = Vec::new();
+        if let Some(year) = self.year {
+            extra_info.push(ExtraInfo {
+                label: "Year".to_owned(),
+                value: year.to_string(),
+            });
+        }
+        if let Some(publishers) = metadata
+            .map(|meta| meta.publishers.join(", "))
+            .filter(|value| !value.is_empty())
+        {
+            extra_info.push(ExtraInfo {
+                label: "Publishers".to_owned(),
+                value: publishers,
+            });
+        }
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
+            alt_titles: self.alt_titles_for(metadata),
             thumbnail_url: self
                 .cover_url
                 .as_deref()
@@ -166,7 +240,28 @@ impl MangaDto {
             author: join_role(&self.authors, "author"),
             artist: join_role(&self.authors, "artist"),
             description: self.description_text(metadata),
-            genre: self.genre_text(metadata),
+            genre,
+            genres,
+            original_language: self
+                .original_language
+                .clone()
+                .or_else(|| comic_type_language(&self.format).map(str::to_owned)),
+            content_rating: match self.content_rating.as_str() {
+                "safe" => Some(ContentRating::Everyone),
+                "suggestive" => Some(ContentRating::Teen),
+                "erotica" => Some(ContentRating::Mature),
+                "pornographic" => Some(ContentRating::Adults),
+                _ => None,
+            },
+            rating,
+            external_links,
+            extra_info,
+            trackers,
+            stats: MangaStats {
+                views: None,
+                likes: None,
+                followers: metadata.and_then(|meta| meta.follow_count),
+            },
             status: self.status_code(),
             ..SManga::default()
         }
@@ -182,7 +277,7 @@ impl MangaDto {
         }
     }
 
-    fn genre_text(&self, metadata: Option<&MetadataDto>) -> Option<String> {
+    fn genre_list(&self, metadata: Option<&MetadataDto>) -> Vec<String> {
         let demographic = self
             .demographic
             .as_deref()
@@ -193,14 +288,13 @@ impl MangaDto {
         } else {
             self.comick_tags.clone()
         };
-        let genres = distinct(
+        distinct(
             std::iter::once(capitalize(&self.format))
                 .chain(demographic.map(capitalize))
                 .chain(tags)
                 .chain(extra)
                 .collect(),
-        );
-        (!genres.is_empty()).then(|| genres.join(", "))
+        )
     }
 
     fn description_text(&self, metadata: Option<&MetadataDto>) -> Option<String> {
@@ -272,6 +366,8 @@ impl MangaDto {
 
 impl ChapterDto {
     pub(crate) fn to_schapter(&self, provider: &str) -> SChapter {
+        let scanlators = self.scanlator_list(provider);
+        let scanlator = (!scanlators.is_empty()).then(|| scanlators.join(", "));
         SChapter {
             url: self.id.clone(),
             name: self.chapter_name(),
@@ -280,12 +376,27 @@ impl ChapterDto {
                 .as_deref()
                 .and_then(|number| number.parse::<f32>().ok())
                 .unwrap_or(-1.0),
+            volume: self
+                .volume
+                .as_deref()
+                .and_then(|vol| vol.parse::<i32>().ok())
+                .map(|vol| vol.to_string()),
+            number: self
+                .number
+                .as_deref()
+                .and_then(|num| num.parse::<f64>().ok())
+                .map(chapter_number_string),
             date_upload: self
                 .published_at
                 .as_deref()
                 .and_then(|date| DateTime::parse_from_rfc3339(date).ok())
                 .map_or(0, |date| date.timestamp_millis()),
-            scanlator: Some(self.scanlators(provider)),
+            scanlator,
+            scanlators,
+            stats: ChapterStats {
+                views: self.view_count,
+                likes: self.like_count,
+            },
             ..SChapter::default()
         }
     }
@@ -315,13 +426,16 @@ impl ChapterDto {
         name.trim().to_owned()
     }
 
-    fn scanlators(&self, provider: &str) -> String {
+    fn scanlator_list(&self, provider: &str) -> Vec<String> {
         let mut groups = Vec::new();
         if let Some(group) = &self.scanlation_group {
-            groups.push(group.trim().to_owned());
+            let trimmed = group.trim();
+            if !trimmed.is_empty() {
+                groups.push(trimmed.to_owned());
+            }
         }
         groups.push(provider.to_owned());
-        distinct(groups).join(", ")
+        distinct(groups)
     }
 }
 

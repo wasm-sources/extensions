@@ -72,7 +72,7 @@ impl Lezhincomics {
         vec![Preference::SwitchPreference {
             key: Some(PREF_SHOW_LOCKED.to_owned()),
             title: Some("有料エピソードを表示".to_owned()),
-            summary: Some("購入が必要なエピソードと巻を🔒付きで一覧に表示します".to_owned()),
+            summary: Some("購入が必要なエピソードと巻を一覧に表示します".to_owned()),
             visible: true,
             enabled: true,
             current_value: Some(self.shows_locked()),

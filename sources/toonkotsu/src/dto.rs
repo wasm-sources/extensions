@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 
 use chrono::{DateTime, Local, NaiveDate, TimeZone};
-use ext_common::api::{SChapter, SManga};
+use ext_common::api::{ContentRating, MangaStats, SChapter, SManga};
+use ext_common::metadata::chapter_number_string;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -44,7 +45,17 @@ pub(crate) struct MangaDto {
     #[serde(default)]
     artists: Vec<String>,
     #[serde(default)]
+    original_language: Option<String>,
+    #[serde(default)]
     demographic: Option<String>,
+    #[serde(default)]
+    follows: Option<i64>,
+    #[serde(default)]
+    suggestive: bool,
+    #[serde(default)]
+    adult: bool,
+    #[serde(default, rename = "porn")]
+    pornographic: bool,
     #[serde(default)]
     tag_names: Vec<String>,
     #[serde(default)]
@@ -92,6 +103,15 @@ impl MangaDto {
             Some("cancelled") => 5,
             _ => 0,
         };
+        let content_rating = if self.pornographic {
+            ContentRating::Adults
+        } else if self.adult {
+            ContentRating::Mature
+        } else if self.suggestive {
+            ContentRating::Teen
+        } else {
+            ContentRating::Everyone
+        };
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -99,6 +119,16 @@ impl MangaDto {
             author: (!self.authors.is_empty()).then(|| self.authors.join(", ")),
             artist: (!self.artists.is_empty()).then(|| self.artists.join(", ")),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            original_language: self
+                .original_language
+                .as_deref()
+                .filter(|v| !v.is_empty())
+                .map(str::to_owned),
+            content_rating: Some(content_rating),
+            stats: MangaStats {
+                followers: self.follows,
+                ..MangaStats::default()
+            },
             status,
             ..SManga::default()
         }
@@ -247,11 +277,24 @@ impl ChapterDto {
     pub(crate) fn to_schapter(&self) -> SChapter {
         let mut memo = Map::new();
         memo.insert("pages".to_owned(), Value::from(self.pages));
+        let volume = self
+            .volume_str()
+            .and_then(|v| v.parse::<i32>().ok())
+            .map(|v| v.to_string());
+        let number = self
+            .number
+            .as_deref()
+            .and_then(|value| value.parse::<f64>().ok())
+            .filter(|n| n.is_finite())
+            .map(chapter_number_string);
         SChapter {
             url: self.id.clone(),
             name: self.name(),
             chapter_number: self.chapter_number(),
+            volume,
+            number,
             scanlator: (!self.groups.is_empty()).then(|| self.groups.join(" · ")),
+            scanlators: self.groups.clone(),
             date_upload: self.date_upload(),
             memo,
             ..Default::default()

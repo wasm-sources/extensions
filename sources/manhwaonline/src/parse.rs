@@ -1,6 +1,10 @@
 use chrono::{FixedOffset, NaiveDate, TimeZone, Utc};
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::api::{
+    ContentRating, ExtraInfo, MangaStats, MangasPage, Page, SChapter, SManga, SourceError,
+    UpdateStrategy,
+};
 use ext_common::markdown::MarkdownDescription;
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use scraper::{ElementRef, Html};
 use serde_json::{Map, Value};
 use url::Url;
@@ -70,24 +74,110 @@ fn link_path(base: &Url, link: ElementRef<'_>) -> Result<String, SourceError> {
 
 pub(crate) fn parse_details(manga: SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let root = doc.root_element();
-    let title_el = select_first(root, "h1.comic-title")?.ok_or_else(|| missing("title"))?;
+    let title_el = select_first(root, "h1.comic-title")?
+        .or(select_first(root, "div.post-title h1")?)
+        .ok_or_else(|| missing("title"))?;
     let title = jsoup_text(title_el);
-    let thumbnail_url = select_first(root, "img.manga-cover")?.map(|img| abs_url(base, img, "src"));
-    let author = join_or_none(&texts(root, ".hero-by a[href*=\"/manga-author/\"]")?);
-    let artist = join_or_none(&texts(root, ".hero-by a[href*=\"/manga-artist/\"]")?);
+    let thumbnail_url = select_first(root, "img.manga-cover")?
+        .or(select_first(root, "div.summary_image img")?)
+        .map(|img| abs_url(base, img, "src"));
+    let author = join_or_none(&texts(
+        root,
+        ".hero-by a[href*=\"/manga-author/\"], .author-content a",
+    )?);
+    let artist = join_or_none(&texts(
+        root,
+        ".hero-by a[href*=\"/manga-artist/\"], .artist-content a",
+    )?);
     let genres = distinct_genres(root)?;
     let status = status_code(select_first(root, ".hero-status")?.map(own_text).as_deref());
-    let description = parse_description(root, base, &title)?;
+    let alt_raw = select_first(root, ".manga-alt")?.map_or_else(String::new, jsoup_text);
+    let alt_titles: Vec<String> = alt_raw
+        .split([',', '\n'])
+        .map(str::trim)
+        .filter(|name| !name.is_empty() && name.to_lowercase() != title.to_lowercase())
+        .map(str::to_owned)
+        .collect();
+    let original_language = texts(root, "span[title=\"Tipo\"]")?
+        .into_iter()
+        .find_map(|kind| comic_type_language(&kind).map(str::to_owned));
+    let content_rating = genres
+        .iter()
+        .any(|genre| genre == "+18")
+        .then_some(ContentRating::Adults);
+    let avg = select_first(root, "#averagerate")?
+        .map(jsoup_text)
+        .and_then(|v| v.parse::<f64>().ok());
+    let votes = select_first(root, "#countrate")?
+        .map(jsoup_text)
+        .and_then(|v| v.parse::<i32>().ok());
+    let rating = avg.and_then(|v| rating_from_scale(v, 5.0, votes));
+    let followers = select_first(root, ".add-bookmark .action_detail")?
+        .and_then(|el| parse_count(&jsoup_text(el)));
+    let extra_info = select_first(root, "a[href*=\"/manga-release/\"]")?
+        .map(jsoup_text)
+        .filter(|value| !value.is_empty())
+        .map_or_default(|value| {
+            vec![ExtraInfo {
+                label: "Año de lanzamiento".to_owned(),
+                value,
+            }]
+        });
+    let description = parse_description(root, base)?;
     Ok(SManga {
         title: Some(title),
+        alt_titles,
         thumbnail_url,
         author,
         artist,
         genre: join_or_none(&genres),
+        original_language,
+        content_rating,
+        rating,
+        stats: MangaStats {
+            followers,
+            ..MangaStats::default()
+        },
+        extra_info,
         status,
         description,
         ..manga
     })
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let cleaned: String = text
+        .chars()
+        .filter(|c| {
+            c.is_ascii_digit() || matches!(c, '.' | ',' | 'k' | 'K' | 'm' | 'M' | 'b' | 'B')
+        })
+        .collect();
+    if cleaned.is_empty() {
+        return None;
+    }
+    let last = cleaned.chars().last()?;
+    let (num_part, multiplier) = match last {
+        'k' | 'K' => (&cleaned[..cleaned.len() - 1], 1_000.0),
+        'm' | 'M' => (&cleaned[..cleaned.len() - 1], 1_000_000.0),
+        'b' | 'B' => (&cleaned[..cleaned.len() - 1], 1_000_000_000.0),
+        _ => (cleaned.as_str(), 1.0),
+    };
+    let normalized = if multiplier > 1.0 {
+        num_part.replace(',', ".")
+    } else {
+        num_part.replace([',', '.'], "")
+    };
+    let value = normalized.parse::<f64>().ok()?;
+    let scaled = (value * multiplier).round();
+    if !scaled.is_finite() || scaled < 0.0 {
+        return None;
+    }
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "scaled is finite and non-negative"
+    )]
+    Some(scaled as i64)
 }
 
 fn join_or_none(values: &[String]) -> Option<String> {
@@ -125,22 +215,11 @@ fn status_code(raw: Option<&str>) -> i32 {
     }
 }
 
-fn parse_description(
-    root: ElementRef<'_>,
-    base: &Url,
-    title: &str,
-) -> Result<Option<String>, SourceError> {
+fn parse_description(root: ElementRef<'_>, base: &Url) -> Result<Option<String>, SourceError> {
     let mut description = MarkdownDescription::default();
     if let Some(body) = select_first(root, ".synopsis-body")? {
         description.description_html(&body.inner_html(), base.as_str(), false);
     }
-    let alt = select_first(root, ".manga-alt")?.map_or_else(String::new, jsoup_text);
-    let titles: Vec<String> = alt
-        .split(", ")
-        .filter(|name| name.to_lowercase() != title.to_lowercase())
-        .map(str::to_owned)
-        .collect();
-    description.alt_titles(&titles, "Nombres alternativos");
     Ok(description.build())
 }
 

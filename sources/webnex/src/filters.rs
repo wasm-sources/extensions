@@ -1,15 +1,24 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
+const RATINGS: &[(&str, &str); 4] = &[
+    ("Safe", "safe"),
+    ("Suggestive", "suggestive"),
+    ("Erotica", "erotica"),
+    ("Pornographic", "pornographic"),
+];
+
 pub(crate) const RATING_OPTIONS: &[(&str, &str); 5] = &[
     ("Default (Suggestive)", ""),
     ("Up to Safe", "safe"),
     ("Up to Suggestive", "suggestive"),
     ("Up to Erotica", "erotica"),
-    ("Up to Pornographic (18+)", "pornographic"),
+    ("Up to Pornographic", "pornographic"),
 ];
 
 const SORTS: &[(&str, &str)] = &[
-    ("Most sources", "coverage"),
+    ("Default", ""),
+    ("Popular", "popular"),
+    ("Best match", "relevance"),
     ("Recently updated", "updated"),
     ("Newest releases", "year_newest"),
     ("Oldest releases", "year_oldest"),
@@ -41,15 +50,6 @@ const LANGUAGES: &[(&str, &str)] = &[
     ("Korean", "ko"),
     ("Chinese", "zh"),
     ("Chinese (Hong Kong)", "zh-hk"),
-];
-
-const CHAPTERS: &[(&str, &str)] = &[
-    ("Any", ""),
-    ("Readable now", "1"),
-    ("10 or more", "10"),
-    ("50 or more", "50"),
-    ("100 or more", "100"),
-    ("200 or more", "200"),
 ];
 
 const MATCH: &[(&str, &str)] = &[("All", ""), ("Any", "any")];
@@ -168,6 +168,29 @@ fn select(name: &str, options: &[(&str, &str)], default: &str) -> Filter {
     }
 }
 
+fn rating_defaults(up_to: &str) -> Vec<bool> {
+    let last = RATINGS
+        .iter()
+        .position(|(_, value)| *value == up_to)
+        .map_or(0, |index| index + 1);
+    (0..RATINGS.len()).map(|index| index < last).collect()
+}
+
+fn rating_group(up_to: &str) -> Filter {
+    let defaults = rating_defaults(up_to);
+    Filter::Group {
+        name: "Content rating".to_owned(),
+        filters: RATINGS
+            .iter()
+            .zip(defaults)
+            .map(|((label, _), default)| Filter::CheckBox {
+                name: (*label).to_owned(),
+                default,
+            })
+            .collect(),
+    }
+}
+
 fn check_box_group(name: &str, options: &[(&str, &str)]) -> Filter {
     Filter::Group {
         name: name.to_owned(),
@@ -204,13 +227,13 @@ fn text(name: &str) -> Filter {
 #[must_use]
 pub(crate) fn filter_list(rating: &str) -> Vec<Filter> {
     vec![
-        select("Sort", SORTS, "coverage"),
+        select("Sort", SORTS, ""),
         check_box_group("Type", KINDS),
         check_box_group("Status", STATUSES),
         check_box_group("Demographic", DEMOGRAPHICS),
         check_box_group("Original language", LANGUAGES),
-        select("Content rating", RATING_OPTIONS, rating),
-        select("Chapters", CHAPTERS, ""),
+        rating_group(rating),
+        text("Minimum chapters"),
         select("Genres and tags must match", MATCH, ""),
         tri_state_group("Genres", GENRES),
         tri_state_group("Formats", FORMATS),
@@ -230,7 +253,7 @@ pub(crate) struct SearchState {
     pub statuses: Vec<bool>,
     pub demographics: Vec<bool>,
     pub languages: Vec<bool>,
-    pub rating: String,
+    pub ratings: Vec<bool>,
     pub chapters: String,
     pub matching: String,
     pub genres: Vec<TriState>,
@@ -248,12 +271,12 @@ impl SearchState {
     #[must_use]
     pub(crate) fn new(rating: &str) -> Self {
         Self {
-            sort: "coverage".to_owned(),
+            sort: String::new(),
             kinds: vec![false; KINDS.len()],
             statuses: vec![false; STATUSES.len()],
             demographics: vec![false; DEMOGRAPHICS.len()],
             languages: vec![false; LANGUAGES.len()],
-            rating: rating.to_owned(),
+            ratings: rating_defaults(rating),
             chapters: String::new(),
             matching: String::new(),
             genres: vec![TriState::Ignore; GENRES.len()],
@@ -278,8 +301,12 @@ impl SearchState {
             2 => apply_checks(&mut self.statuses, change, STATUSES),
             3 => apply_checks(&mut self.demographics, change, DEMOGRAPHICS),
             4 => apply_checks(&mut self.languages, change, LANGUAGES),
-            5 => self.rating = select_value(RATING_OPTIONS, change),
-            6 => self.chapters = select_value(CHAPTERS, change),
+            5 => apply_checks(&mut self.ratings, change, RATINGS),
+            6 => {
+                if let Some(text) = &change.text_state {
+                    self.chapters.clone_from(text);
+                }
+            }
             7 => self.matching = select_value(MATCH, change),
             8 => apply_tri_states(&mut self.genres, change),
             9 => apply_tri_states(&mut self.formats, change),
@@ -326,8 +353,11 @@ impl SearchState {
         add_checks(&mut params, "status", &self.statuses, STATUSES);
         add_checks(&mut params, "demographic", &self.demographics, DEMOGRAPHICS);
         add_checks(&mut params, "language", &self.languages, LANGUAGES);
-        add_value(&mut params, "rating", &self.rating);
-        add_value(&mut params, "chapters", &self.chapters);
+        add_checks(&mut params, "rated", &self.ratings, RATINGS);
+        let chapters_trimmed = self.chapters.trim();
+        if chapters_trimmed.parse::<i32>().is_ok() {
+            add_value(&mut params, "chapters", chapters_trimmed);
+        }
         add_value(&mut params, "match", &self.matching);
         add_tri_states(&mut params, "genre", "xgenre", &self.genres, GENRES);
         add_tri_states(&mut params, "tag", "xtag", &self.formats, FORMATS);
@@ -467,10 +497,7 @@ mod tests {
     #[test]
     fn default_state_matches_the_popular_url() {
         let state = SearchState::new("");
-        assert_eq!(
-            state.params(),
-            vec![("sort".to_owned(), "coverage".to_owned())]
-        );
+        assert_eq!(state.params(), Vec::<(String, String)>::new());
     }
 
     #[test]
@@ -490,6 +517,6 @@ mod tests {
         assert!(params.contains(&("genre".to_owned(), "Action".to_owned())));
         assert!(params.contains(&("tag".to_owned(), "Action".to_owned())));
         assert!(params.contains(&("xtag".to_owned(), "Gore".to_owned())));
-        assert!(params.contains(&("rating".to_owned(), "safe".to_owned())));
+        assert!(params.contains(&("rated".to_owned(), "safe".to_owned())));
     }
 }

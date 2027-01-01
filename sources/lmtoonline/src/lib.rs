@@ -18,7 +18,7 @@ use std::collections::HashSet;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::dto::{ChapterList, ChapterPages, MangaList};
+use crate::dto::{ChapterList, ChapterPages, MangaList, ScanDto, ScanPageDto};
 use crate::nextjs::NextJsDoc;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -29,6 +29,7 @@ const SOURCE_ID: i64 = 7_732_736_838_916_328_250;
 pub struct Lmtos {
     info: SourceInfo,
     net: Net,
+    scans: tokio::sync::OnceCell<Vec<ScanDto>>,
 }
 
 impl Lmtos {
@@ -46,7 +47,81 @@ impl Lmtos {
                 home_url: Some(BASE_URL.to_owned()),
             },
             net,
+            scans: tokio::sync::OnceCell::new(),
         }
+    }
+
+    async fn load_scans(&self) -> Result<&[ScanDto], SourceError> {
+        let scans = self
+            .scans
+            .get_or_try_init(|| async {
+                let response = self
+                    .net
+                    .send(Request::get(format!("{BASE_URL}/scans")))
+                    .await?
+                    .success()?;
+                let doc = Html::parse_document(&response.text());
+                let card_sel =
+                    Selector::parse("article").map_err(|e| SourceError::Other(e.to_string()))?;
+                let manga_sel = Selector::parse("a[href^='/manga/']")
+                    .map_err(|e| SourceError::Other(e.to_string()))?;
+                let scan_sel = Selector::parse("a[href^='/scan/']")
+                    .map_err(|e| SourceError::Other(e.to_string()))?;
+                let title_sel =
+                    Selector::parse("h2").map_err(|e| SourceError::Other(e.to_string()))?;
+                let mut scans = Vec::new();
+                for card in doc.select(&card_sel) {
+                    if card.select(&manga_sel).next().is_none() {
+                        continue;
+                    }
+                    let Some(slug) = card
+                        .select(&scan_sel)
+                        .next()
+                        .and_then(|a| a.attr("href"))
+                        .and_then(|href| href.split('/').nth(2))
+                    else {
+                        continue;
+                    };
+                    let Some(name_el) = card.select(&title_sel).next() else {
+                        continue;
+                    };
+                    let name = name_el
+                        .text()
+                        .collect::<String>()
+                        .split_whitespace()
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    scans.push(ScanDto {
+                        slug: slug.to_owned(),
+                        name,
+                    });
+                }
+                scans.sort_by_key(|scan| scan.name.to_lowercase());
+                Ok::<_, SourceError>(scans)
+            })
+            .await?;
+        Ok(scans.as_slice())
+    }
+
+    async fn scan_projects(&self, slug: &str, query: &str) -> Result<MangasPage, SourceError> {
+        let doc = self.fetch_doc(format!("{BASE_URL}/scan/{slug}")).await?;
+        let scan = doc
+            .extract::<ScanPageDto>(&|map| map.contains_key("projects"))
+            .ok_or_else(|| SourceError::Other("Scan no disponible, elige otro".to_owned()))?;
+        let needle = normalize_search(query.trim());
+        let mangas = scan
+            .projects
+            .into_iter()
+            .map(dto::ProjectDto::into_smanga)
+            .filter(|manga| {
+                let title = manga.title.as_deref().unwrap_or_default();
+                normalize_search(title).contains(&needle)
+            })
+            .collect();
+        Ok(MangasPage {
+            mangas,
+            has_next_page: false,
+        })
     }
 
     fn manga_url(manga: &SManga) -> String {
@@ -170,7 +245,8 @@ impl Source for Lmtos {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok(filters::build_filters())
+        let scans = self.load_scans().await.ok();
+        Ok(filters::build_filters(scans))
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -199,6 +275,14 @@ impl Source for Lmtos {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if filters
+            .iter()
+            .any(|change| change.position == 9 && change.select_state.is_some_and(|v| v > 0))
+            && let Ok(scans) = self.load_scans().await
+            && let Some(slug) = filters::selected_scan(filters, scans)
+        {
+            return self.scan_projects(slug, query).await;
+        }
         self.fetch_series(page, query, filters, "title").await
     }
 
@@ -285,4 +369,21 @@ impl Source for Lmtos {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
     }
+}
+
+fn normalize_search(input: &str) -> String {
+    input
+        .to_lowercase()
+        .chars()
+        .map(|c| match c {
+            'á' | 'à' | 'ä' | 'â' | 'ã' => 'a',
+            'é' | 'è' | 'ë' | 'ê' => 'e',
+            'í' | 'ì' | 'ï' | 'î' => 'i',
+            'ó' | 'ò' | 'ö' | 'ô' | 'õ' => 'o',
+            'ú' | 'ù' | 'ü' | 'û' => 'u',
+            'ñ' => 'n',
+            'ç' => 'c',
+            other => other,
+        })
+        .collect()
 }

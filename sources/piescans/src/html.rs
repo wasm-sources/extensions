@@ -1,5 +1,5 @@
 use ext_common::api::SourceError;
-use scraper::{ElementRef, Html, Node, Selector};
+use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
 pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
@@ -15,25 +15,6 @@ pub(crate) fn strip_invisible(text: &str) -> String {
 
 pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
-    strip_invisible(&raw)
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-pub(crate) fn own_text(el: ElementRef<'_>) -> String {
-    let raw: String = el
-        .children()
-        .filter_map(|child| match child.value() {
-            Node::Text(text) => Some(text.text.as_ref()),
-            Node::Document
-            | Node::Fragment
-            | Node::Doctype(_)
-            | Node::Comment(_)
-            | Node::Element(_)
-            | Node::ProcessingInstruction(_) => None,
-        })
-        .collect();
     strip_invisible(&raw)
         .split_whitespace()
         .collect::<Vec<_>>()

@@ -1,5 +1,4 @@
 mod dto;
-mod nextjs;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -16,8 +15,7 @@ use serde_json::Value;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::dto::{BrowseDto, GenreDto, GenresDto, LdJsonDto, MangaPageDto};
-use crate::nextjs::extract_reader_payload;
+use crate::dto::{BrowseDto, GenreDto, GenresDto, MangaPageDto};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -222,9 +220,7 @@ impl Komix {
             return Ok(None);
         };
         let page = self.manga_page(slug).await?;
-        let mut manga = page
-            .manga
-            .to_smanga(&Self::base()?, synopsis(page.json_ld.as_deref()).as_deref());
+        let mut manga = page.manga.to_smanga(&Self::base()?);
         manga.initialized = true;
         Ok(Some(manga))
     }
@@ -248,16 +244,6 @@ fn select_filter(name: &str, options: &[(&str, &str)], default: usize) -> Filter
             .collect(),
         default: i32::try_from(default).unwrap_or(0),
     }
-}
-
-fn synopsis(json_ld: Option<&str>) -> Option<String> {
-    let raw = json_ld?;
-    let parsed: LdJsonDto = serde_json::from_str(raw).ok()?;
-    parsed
-        .graph?
-        .into_iter()
-        .find(|node| node.kind.as_deref() == Some("Book"))?
-        .description
 }
 
 fn encode_component(value: &str) -> String {
@@ -364,13 +350,12 @@ impl Source for Komix {
     ) -> Result<MangaUpdate, SourceError> {
         let page = self.manga_page(&manga.url).await?;
         let base = Self::base()?;
-        let mut updated = page
-            .manga
-            .to_smanga(&base, synopsis(page.json_ld.as_deref()).as_deref());
+        let mut updated = page.manga.to_smanga(&base);
         updated.initialized = true;
         let chapters = page
             .chapters
             .iter()
+            .rev()
             .map(|chapter| chapter.to_schapter(&page.manga.slug))
             .collect();
         Ok(MangaUpdate {
@@ -394,14 +379,25 @@ impl Source for Komix {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+        let chapter_url = Url::parse(&Self::chapter_url(chapter))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let segments: Vec<&str> = chapter_url.path_segments().into_iter().flatten().collect();
+        let slug = segments
+            .get(1)
+            .ok_or_else(|| SourceError::Other("missing chapter slug".to_owned()))?;
+        let number = segments
+            .get(3)
+            .ok_or_else(|| SourceError::Other("missing chapter number".to_owned()))?;
+        let mut api_url = Url::parse(&format!("{BASE_URL}/api/page-data/chapter/{slug}/{number}"))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        api_url.set_query(chapter_url.query());
         let response = self
             .net
-            .send(Request::get(Self::chapter_url(chapter)))
+            .send(Request::get(api_url.as_str()).header("X-Requested-With", "XMLHttpRequest"))
             .await?
             .success()?;
-        let Some(payload) = extract_reader_payload(&response.text())? else {
-            return Ok(Vec::new());
-        };
+        let payload: Value = serde_json::from_slice(&response.body)
+            .map_err(|error| SourceError::Other(error.to_string()))?;
         let pages = payload
             .get("chapter")
             .and_then(|chapter| chapter.get("pages"))

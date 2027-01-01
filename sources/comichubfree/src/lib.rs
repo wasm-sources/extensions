@@ -138,27 +138,48 @@ fn parse_chapter_page(
     doc: &Html,
     base: &Url,
 ) -> Result<(Vec<SChapter>, Option<String>), SourceError> {
-    let row_sel = selector("div.episode-list > div > table > tbody > tr")?;
-    let link_sel = selector("a")?;
-    let date_sel = selector("td:last-of-type")?;
+    let modern_sel = selector("section.episode-list a.m-chapters__link")?;
+    let title_sel = selector("span.m-chapters__title")?;
+    let modern_date_sel = selector("time.m-chapters__date")?;
     let next_sel = selector("ul.pagination a[rel=next]:not(hidden)")?;
     let mut chapters = Vec::new();
-    for row in doc.select(&row_sel) {
-        let link = row
-            .select(&link_sel)
+    for link in doc.select(&modern_sel) {
+        let date = link
+            .select(&modern_date_sel)
             .next()
-            .ok_or_else(|| SourceError::Other("missing chapter link".to_owned()))?;
-        let date = row
-            .select(&date_sel)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(" ");
+            .map_or_else(String::new, jsoup_text);
+        let name = link
+            .select(&title_sel)
+            .next()
+            .map_or_else(|| jsoup_text(link), jsoup_text);
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
-            name: jsoup_text(link),
+            name,
             date_upload: parse_date(&date),
             ..SChapter::default()
         });
+    }
+    if chapters.is_empty() {
+        let row_sel = selector("div.episode-list > div > table > tbody > tr")?;
+        let link_sel = selector("a")?;
+        let date_sel = selector("td:last-of-type")?;
+        for row in doc.select(&row_sel) {
+            let link = row
+                .select(&link_sel)
+                .next()
+                .ok_or_else(|| SourceError::Other("missing chapter link".to_owned()))?;
+            let date = row
+                .select(&date_sel)
+                .map(jsoup_text)
+                .collect::<Vec<_>>()
+                .join(" ");
+            chapters.push(SChapter {
+                url: strip_domain(&abs_url(base, link, "href")),
+                name: jsoup_text(link),
+                date_upload: parse_date(&date),
+                ..SChapter::default()
+            });
+        }
     }
     let next = doc
         .select(&next_sel)
@@ -195,6 +216,39 @@ fn parse_status(status: &str) -> i32 {
 }
 
 fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+    let hero_sel = selector("section.m-hero")?;
+    if let Some(hero) = doc.select(&hero_sel).next() {
+        let meta_dt_sel = selector("dl.m-meta dt")?;
+        let status_sel = selector("a.m-status")?;
+        let chip_sel = selector("ul.m-chips a.m-chip")?;
+        let cover_sel = selector(".m-hero__cover img")?;
+        let desc_sel = selector("#film-content")?;
+        let author = hero
+            .select(&meta_dt_sel)
+            .find(|dt| jsoup_text(*dt).starts_with("Author"))
+            .and_then(next_dd)
+            .map(jsoup_text)
+            .filter(|text| !text.is_empty());
+        let status = hero
+            .select(&status_sel)
+            .next()
+            .map_or_else(String::new, jsoup_text);
+        let genres: Vec<String> = hero.select(&chip_sel).map(jsoup_text).collect();
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
+        let thumbnail_url = hero
+            .select(&cover_sel)
+            .next()
+            .map(|img| image_attr(base, img));
+        return Ok(SManga {
+            description: doc.select(&desc_sel).next().map(jsoup_text),
+            thumbnail_url,
+            author,
+            genre,
+            genres,
+            status: parse_status(&status),
+            ..SManga::default()
+        });
+    }
     let info_sel = selector("div.movie-info")?;
     let Some(info) = doc.select(&info_sel).next() else {
         return Ok(SManga::default());

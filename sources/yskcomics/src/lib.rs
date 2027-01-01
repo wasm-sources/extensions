@@ -6,9 +6,11 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use ext_common::api::{
-    Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo,
+    ChapterStats, ChapterThumbnail, ExtraInfo, Fetched, Filter, FilterChange, MangaRating,
+    MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter, SManga, Source, SourceError,
+    SourceInfo,
 };
+use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use ext_common::{Net, Request};
 use scraper::{Html, Node};
 use serde::Deserialize;
@@ -130,6 +132,15 @@ struct DetailsRaw {
 struct ChapterRaw {
     slug: String,
     rank: String,
+    #[serde(default)]
+    image: Option<String>,
+    #[serde(default)]
+    visitors: Option<i64>,
+}
+
+fn parse_rating(rate: &str, rate_count: Option<i32>) -> Option<MangaRating> {
+    let value = rate.parse::<f64>().ok().filter(|v| *v > 0.0)?;
+    rating_from_scale(value, 5.0, rate_count.filter(|c| *c > 0))
 }
 
 fn join_names(entities: &[NamedEntity]) -> String {
@@ -231,6 +242,12 @@ impl MangaPopularRaw {
             author: Some(self.writer.name.clone()),
             description: Some(description),
             genre: Some(join_names(&self.genres)),
+            genres: self.genres.iter().map(|g| g.name.clone()).collect(),
+            rating: parse_rating(&self.rate, None),
+            extra_info: vec![ExtraInfo {
+                label: "Publisher".to_owned(),
+                value: self.publisher.name.clone(),
+            }],
             status: STATUS_UNKNOWN,
             thumbnail_url: Some(self.image.clone()),
             ..SManga::default()
@@ -252,6 +269,8 @@ impl MangaLatestRaw {
             author: Some(self.writer.clone()),
             description: Some(description),
             genre: Some(join_names(&self.genres)),
+            genres: self.genres.iter().map(|g| g.name.clone()).collect(),
+            rating: parse_rating(&self.rate, Some(self.rate_count)),
             status: STATUS_UNKNOWN,
             thumbnail_url: Some(self.image.clone()),
             ..SManga::default()
@@ -301,6 +320,18 @@ impl DetailsRaw {
             author: Some(self.writer.name.clone()),
             description: Some(description),
             genre: Some(join_names(&self.genres)),
+            genres: self.genres.iter().map(|g| g.name.clone()).collect(),
+            rating: parse_rating(&self.rate, Some(self.rate_count)),
+            extra_info: vec![
+                ExtraInfo {
+                    label: "Publisher".to_owned(),
+                    value: self.publisher.name.clone(),
+                },
+                ExtraInfo {
+                    label: "Published at".to_owned(),
+                    value: self.published_at.clone(),
+                },
+            ],
             status: match self.status.as_str() {
                 "ongoing" => STATUS_ONGOING,
                 "completed" => STATUS_COMPLETED,
@@ -317,6 +348,15 @@ impl ChapterRaw {
         SChapter {
             url: format!("/{lang}/chapter/{}", self.slug),
             name: format!("#{}", self.rank),
+            number: self.rank.parse::<f64>().ok().map(chapter_number_string),
+            thumbnail: self
+                .image
+                .as_deref()
+                .and_then(|url| ChapterThumbnail::clamped(url, 0.65)),
+            stats: ChapterStats {
+                views: self.visitors,
+                likes: None,
+            },
             ..SChapter::default()
         }
     }

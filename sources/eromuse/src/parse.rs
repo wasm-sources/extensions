@@ -148,19 +148,6 @@ mod tests {
 
     #[test]
     fn album_type_uses_the_filter_list_order() {
-        let eightmuses = site("eightmuses").unwrap();
-        assert_eq!(
-            album_type(&eightmuses, "/porn/album/Various-Authors/Disarten-Comics"),
-            AlbumKind::VariousAuthors
-        );
-        assert_eq!(
-            album_type(&eightmuses, "/porn/album/ShadBase-Comics/RickMorty"),
-            AlbumKind::Author
-        );
-        assert_eq!(
-            album_type(&eightmuses, "/porn/album/unknown/thing"),
-            AlbumKind::Author
-        );
         let erofus = site("erofus").unwrap();
         assert_eq!(
             album_type(&erofus, "/comics/various-authors/badonion/x"),

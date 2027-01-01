@@ -501,20 +501,11 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 2);
+        assert_eq!(count, 1);
     }
 
     #[test]
     fn descriptors_carry_the_gradle_config() {
-        let eightmuses = site("eightmuses").unwrap();
-        assert_eq!(eightmuses.base_url, "https://comics.8muses.com");
-        assert_eq!(eightmuses.albums.len(), 73);
-        assert_eq!(eightmuses.sorts.len(), 4);
-        assert_eq!(
-            eightmuses.album_selector,
-            "a.c-tile:has(img):not(:has(.members-only))"
-        );
-        assert_eq!(eightmuses.quirks, Vec::new());
         let erofus = site("erofus").unwrap();
         assert_eq!(erofus.base_url, "https://www.erofus.com");
         assert_eq!(erofus.albums.len(), 81);

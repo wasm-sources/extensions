@@ -396,20 +396,6 @@ mod tests {
 
     #[test]
     fn search_seeds_the_site_routes() -> Result<(), SourceError> {
-        let eightmuses = source("eightmuses");
-        let mut pager = Pager::default();
-        eightmuses.seed(
-            &Browse::Search {
-                query: "love",
-                filters: &[],
-            },
-            &mut pager,
-        )?;
-        assert_eq!(
-            pager.pop_url()?,
-            "https://comics.8muses.com/search?q=love&page=1"
-        );
-
         let erofus = source("erofus");
         let mut pager = Pager::default();
         erofus.seed(
@@ -428,25 +414,11 @@ mod tests {
 
     #[test]
     fn album_selection_seeds_the_album_routes() -> Result<(), SourceError> {
-        let eightmuses = source("eightmuses");
         let filters = [FilterChange {
             position: 2,
             select_state: Some(8),
             ..FilterChange::default()
         }];
-        let mut pager = Pager::default();
-        eightmuses.seed(
-            &Browse::Search {
-                query: "",
-                filters: &filters,
-            },
-            &mut pager,
-        )?;
-        assert_eq!(
-            pager.pop_url()?,
-            "https://comics.8muses.com/porn/album/ZZZ-Comics"
-        );
-
         let erofus = source("erofus");
         let mut pager = Pager::default();
         erofus.seed(

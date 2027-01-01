@@ -174,9 +174,6 @@ pub(crate) fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
     if site.has(Quirk::EmptyFilterList) {
         return Vec::new();
     }
-    if site.has(Quirk::RizzComicApi) {
-        return crate::rizz::filters();
-    }
     if site.has(Quirk::SearchPathAndGenreLinks) {
         return match genres.filter(|genres| !genres.is_empty()) {
             Some(genres) => vec![

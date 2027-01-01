@@ -281,12 +281,12 @@ mod tests {
     #[tokio::test]
     async fn filters_list_the_site_albums_and_sorts() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
-        let source = EroMuse::new(site("eightmuses").unwrap(), net, Arc::new(|| 0));
+        let source = EroMuse::new(site("erofus").unwrap(), net, Arc::new(|| 0));
         let filters = source.filters().await?;
         assert_eq!(filters.len(), 4);
         assert!(matches!(
             filters.get(2).expect("expected test fixture entry"),
-            Filter::Select { name, values, .. } if name == "Album" && values.len() == 73
+            Filter::Select { name, values, .. } if name == "Album" && values.len() == 81
         ));
         Ok(())
     }

@@ -143,7 +143,6 @@ pub enum Quirk {
     LectorHentaiListing,
     LectorHentaiDetails,
     LectorHentaiChapter,
-    RizzComicApi,
     HijalaPairedPages,
     TitleOrderBrowse,
     LiveSearchNonce,
@@ -280,8 +279,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 108);
-        assert_eq!(sites, 109);
+        assert_eq!(files, 107);
+        assert_eq!(sites, 108);
     }
 
     #[test]

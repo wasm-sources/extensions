@@ -1,7 +1,7 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const SORTS: &[&str] = &["Popularidad", "Actualización", "Nombre", "Valoración"];
-pub const STATUSES: &[&str] = &[
+pub(crate) const SORTS: &[&str] = &["Popularidad", "Actualización", "Nombre", "Valoración"];
+pub(crate) const STATUSES: &[&str] = &[
     "Todos",
     "En emisión",
     "En pausa",
@@ -10,7 +10,7 @@ pub const STATUSES: &[&str] = &[
     "Cancelado",
 ];
 const STATUS_VALUES: &[Option<i32>] = &[None, Some(1), Some(2), Some(3), Some(4), Some(5)];
-pub const TYPES: &[&str] = &[
+pub(crate) const TYPES: &[&str] = &[
     "Todos",
     "Manhwa +19",
     "Manhwa",
@@ -21,7 +21,7 @@ pub const TYPES: &[&str] = &[
     "Novela",
 ];
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str] = &[
     "Accion",
     "Adulto",
     "Animación",
@@ -85,7 +85,7 @@ pub const GENRES: &[&str] = &[
     "Villana",
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Ordenar por".to_owned(),
@@ -121,12 +121,12 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub fn selected_status(changes: &[FilterChange]) -> Option<i32> {
+pub(crate) fn selected_status(changes: &[FilterChange]) -> Option<i32> {
     let state = select_state(changes, 1);
     STATUS_VALUES.get(state).copied().flatten()
 }
 
-pub fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
     let state = select_state(changes, 2);
     if state == 0 {
         return None;
@@ -134,7 +134,7 @@ pub fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
     TYPES.get(state).copied()
 }
 
-pub fn sort_selection(changes: &[FilterChange]) -> (usize, bool) {
+pub(crate) fn sort_selection(changes: &[FilterChange]) -> (usize, bool) {
     changes
         .iter()
         .find(|change| change.position == 0)
@@ -145,7 +145,7 @@ pub fn sort_selection(changes: &[FilterChange]) -> (usize, bool) {
         })
 }
 
-pub fn genre_selection(changes: &[FilterChange]) -> (Vec<String>, Vec<String>) {
+pub(crate) fn genre_selection(changes: &[FilterChange]) -> (Vec<String>, Vec<String>) {
     let mut included = Vec::new();
     let mut excluded = Vec::new();
     for change in changes {
@@ -188,12 +188,18 @@ mod tests {
     fn the_filter_list_matches_the_original() {
         let list = filter_list();
         assert_eq!(list.len(), 5);
-        match &list[4] {
+        match list.get(4).unwrap() {
             Filter::Group { name, filters } => {
                 assert_eq!(name, "Géneros");
                 assert_eq!(filters.len(), GENRES.len());
             }
-            _ => panic!("expected a group"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. } => panic!("expected a group"),
         }
     }
 

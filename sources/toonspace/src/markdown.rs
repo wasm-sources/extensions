@@ -1,10 +1,10 @@
-pub fn description(text: Option<&str>) -> Option<String> {
+pub(crate) fn description(text: Option<&str>) -> Option<String> {
     let escaped = text.map(str::trim).filter(|value| !value.is_empty())?;
     Some(escape_markdown(escaped))
 }
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let syntax = escape_markdown_syntax(input);
     escape_markdown_backticks(&syntax)
 }

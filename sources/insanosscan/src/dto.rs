@@ -2,7 +2,7 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     id: i64,
     title: String,
     description: String,
@@ -15,7 +15,7 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn to_s_manga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_s_manga(&self, base_url: &str) -> SManga {
         let mut genres = vec![self.kind.clone()];
         if let Some(genre) = &self.genre {
             genres.extend(genre.split(',').map(str::to_owned));
@@ -42,7 +42,7 @@ impl Series {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: i64,
     #[serde(rename = "series_id")]
     series_id: i32,
@@ -55,7 +55,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn to_s_chapter(&self, show_paid: bool) -> Option<SChapter> {
+    pub(crate) fn to_s_chapter(&self, show_paid: bool) -> Option<SChapter> {
         if !self.is_unlocked && !show_paid {
             return None;
         }
@@ -64,6 +64,7 @@ impl Chapter {
             name.push_str(" \u{1f512}");
         }
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -79,7 +80,7 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Pages {
+pub(crate) struct Pages {
     pub pages: Vec<String>,
 }
 

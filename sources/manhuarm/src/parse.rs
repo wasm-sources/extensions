@@ -23,7 +23,7 @@ const MONTHS: [&str; 12] = [
     "december",
 ];
 
-pub fn parse_archive_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_archive_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = parse_selector(".mrm-results__grid .mrm-r-item")?;
     let link_sel = parse_selector("a.mrm-r-item__link")?;
     let title_sel = parse_selector(".mrm-r-item__title")?;
@@ -48,7 +48,7 @@ pub fn parse_archive_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, Source
     Ok(mangas)
 }
 
-pub fn parse_mtl_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_mtl_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = parse_selector("div.manga-card")?;
     let link_sel = parse_selector(".manga-title a")?;
     let thumb_sel = parse_selector(".manga-thumb img")?;
@@ -68,11 +68,11 @@ pub fn parse_mtl_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceErro
     Ok(mangas)
 }
 
-pub fn has_next_page(doc: &Html, selector: &str) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Html, selector: &str) -> Result<bool, SourceError> {
     Ok(doc.select(&parse_selector(selector)?).next().is_some())
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.mrm-hero__title")?;
     let title = doc
         .select(&title_sel)
@@ -97,7 +97,11 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    now: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = parse_selector("li.wp-manga-chapter")?;
     let link_sel = parse_selector("a")?;
     let date_sel = parse_selector(".chapter-release-date")?;
@@ -247,7 +251,7 @@ fn relative_date(value: &str, now: i64) -> Option<i64> {
             let months = u32::try_from(amount.checked_mul(12)?).ok()?;
             time.checked_sub_months(Months::new(months))?
         }
-        fixed => {
+        fixed @ (Unit::Seconds | Unit::Minutes | Unit::Hours | Unit::Days | Unit::Weeks) => {
             let seconds = amount.checked_mul(seconds_per(fixed))?;
             time.checked_sub_signed(TimeDelta::try_seconds(seconds)?)?
         }

@@ -70,7 +70,7 @@ const ORDERS: &[(&str, &str)] = &[
     ("Valoración", "rating"),
 ];
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         select_filter("Ordenar por", ORDERS),
         Filter::CheckBox {
@@ -118,7 +118,7 @@ fn selected_value<'a>(
     options.get(idx).map(|(_, value)| *value)
 }
 
-pub fn apply_query_params(
+pub(crate) fn apply_query_params(
     url: &mut Url,
     page: i32,
     query: &str,

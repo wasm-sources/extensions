@@ -2,16 +2,16 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     collapse_ascii_whitespace(&el.text().collect::<String>())
 }
 
-pub fn collapse_ascii_whitespace(raw: &str) -> String {
+pub(crate) fn collapse_ascii_whitespace(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let mut pending = false;
     for ch in raw.trim_matches(|c: char| c.is_ascii_whitespace()).chars() {
@@ -28,19 +28,24 @@ pub fn collapse_ascii_whitespace(raw: &str) -> String {
     out
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     collapse_ascii_whitespace(&raw)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(raw) = el
         .attr(attr)
         .map(str::trim)

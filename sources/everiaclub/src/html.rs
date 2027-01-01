@@ -2,17 +2,17 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
     elements
         .map(jsoup_text)
         .filter(|text| !text.is_empty())
@@ -20,14 +20,14 @@ pub fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> Stri
         .join(" ")
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(String::from),
         _ => String::new(),
     }
 }
 
-pub fn img_src(element: ElementRef<'_>) -> String {
+pub(crate) fn img_src(element: ElementRef<'_>) -> String {
     for key in ["data-lazy-src", "data-src", "src"] {
         if let Some(value) = element.attr(key)
             && !value.is_empty()
@@ -38,7 +38,7 @@ pub fn img_src(element: ElementRef<'_>) -> String {
     String::new()
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -56,7 +56,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     if !text.contains('&') {
         return text.to_owned();
     }
@@ -67,8 +67,8 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -78,7 +78,7 @@ fn percent_decode(input: &str) -> String {
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()

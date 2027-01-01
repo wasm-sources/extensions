@@ -5,7 +5,7 @@ use ext_common::api::SourceError;
 
 const AES_KEY_B64: &str = "SGVsbG8gQUVTIDI1NiBTYW1wbGUgS2V5IEZvciBZb3U=";
 
-pub fn decrypt_image_urls(iv_b64: &str, data_b64: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn decrypt_image_urls(iv_b64: &str, data_b64: &str) -> Result<Vec<String>, SourceError> {
     let key = STANDARD
         .decode(AES_KEY_B64)
         .map_err(|error| SourceError::Other(format!("aes key: {error}")))?;
@@ -37,7 +37,10 @@ mod tests {
         let iv = [7_u8; 16];
         let plain = br#"["https://example.test/1.webp","https://example.test/2.webp"]"#;
         let mut buffer = vec![0_u8; plain.len() + 16];
-        buffer[..plain.len()].copy_from_slice(plain);
+        buffer
+            .get_mut(..plain.len())
+            .unwrap()
+            .copy_from_slice(plain);
         let cipher = cbc::Encryptor::<Aes256>::new_from_slices(&key, &iv).unwrap();
         let encrypted = cipher
             .encrypt_padded::<Pkcs7>(&mut buffer, plain.len())

@@ -342,7 +342,7 @@ impl Source for MangaDraft {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -501,6 +501,7 @@ fn chapter_from_element(
         url: abs_url(base, element, "href"),
         name,
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]

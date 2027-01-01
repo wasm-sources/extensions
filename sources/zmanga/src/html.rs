@@ -2,17 +2,17 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn elements_text<'a>(elements: impl IntoIterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(elements: impl IntoIterator<Item = ElementRef<'a>>) -> String {
     elements
         .into_iter()
         .map(jsoup_text)
@@ -21,19 +21,24 @@ pub fn elements_text<'a>(elements: impl IntoIterator<Item = ElementRef<'a>>) -> 
         .join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -47,7 +52,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn resolve_url(base: &Url, raw: &str) -> String {
+pub(crate) fn resolve_url(base: &Url, raw: &str) -> String {
     let value = raw.trim();
     if value.is_empty() {
         return String::new();
@@ -65,12 +70,12 @@ pub fn resolve_url(base: &Url, raw: &str) -> String {
     base.join(value).map_or_default(Into::into)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     el.attr(attr)
         .map_or_else(String::new, |value| resolve_url(base, value))
 }
 
-pub fn elements_abs_url<'a>(
+pub(crate) fn elements_abs_url<'a>(
     base: &Url,
     elements: impl IntoIterator<Item = ElementRef<'a>>,
     attr: &str,
@@ -86,14 +91,14 @@ pub fn elements_abs_url<'a>(
         .unwrap_or_default()
 }
 
-pub fn elements_attr<'a>(
+pub(crate) fn elements_attr<'a>(
     elements: impl IntoIterator<Item = ElementRef<'a>>,
     attr: &str,
 ) -> Option<&'a str> {
     elements.into_iter().find_map(|el| el.attr(attr))
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -115,16 +120,19 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%'
+    while let Some(&byte) = bytes.get(i) {
+        if byte == b'%'
             && i + 2 < bytes.len()
-            && let (Some(hi), Some(lo)) = (hex_val(bytes[i + 1]), hex_val(bytes[i + 2]))
+            && let (Some(hi), Some(lo)) = (
+                bytes.get(i + 1).copied().and_then(hex_val),
+                bytes.get(i + 2).copied().and_then(hex_val),
+            )
         {
             out.push((hi << 4) | lo);
             i += 3;
             continue;
         }
-        out.push(bytes[i]);
+        out.push(byte);
         i += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())

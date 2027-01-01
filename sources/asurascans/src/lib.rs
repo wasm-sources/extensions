@@ -129,7 +129,7 @@ fn encode(value: &str) -> String {
         if ch.is_ascii_alphanumeric() || "-._~!$'()*+,;=:@/".contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -139,19 +139,19 @@ fn list_url(query: &ListQuery<'_>) -> String {
     let offset = (query.page - 1) * PER_PAGE_LIMIT;
     let mut url = format!("{API_URL}/series?offset={offset}&limit={PER_PAGE_LIMIT}");
     if !query.query.trim().is_empty() {
-        let _ = write!(url, "&search={}", encode(query.query));
+        let _formatted = write!(url, "&search={}", encode(query.query));
     }
     let sort = filters::value_at(filters::SORTS, query.sort);
     let order = if query.ascending { "asc" } else { "desc" };
-    let _ = write!(url, "&sort={sort}&order={order}");
+    let _formatted = write!(url, "&sort={sort}&order={order}");
     if !query.status.is_empty() {
-        let _ = write!(url, "&status={}", encode(query.status));
+        let _formatted = write!(url, "&status={}", encode(query.status));
     }
     if !query.kind.is_empty() {
-        let _ = write!(url, "&type={}", encode(query.kind));
+        let _formatted = write!(url, "&type={}", encode(query.kind));
     }
     if !query.min_chapters.is_empty() {
-        let _ = write!(url, "&min_chapters={}", encode(query.min_chapters));
+        let _formatted = write!(url, "&min_chapters={}", encode(query.min_chapters));
     }
     url
 }
@@ -306,7 +306,7 @@ impl Source for Asurascans {
         if !response.is_success() {
             let stripped = URL_RANDOM_PART
                 .as_ref()
-                .map_or(url.clone(), |re| re.replace(&url, "").into_owned());
+                .map_or_else(|| url.clone(), |re| re.replace(&url, "").into_owned());
             response = self.net.send(Request::get(stripped)).await?.success()?;
         }
         let document = Html::parse_document(&response.text());
@@ -389,7 +389,7 @@ impl Source for Asurascans {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

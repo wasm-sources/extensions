@@ -2,35 +2,35 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn select_all<'a>(doc: &'a Html, css: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
+pub(crate) fn select_all<'a>(doc: &'a Html, css: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
     Ok(doc.select(&selector(css)?).collect())
 }
 
-pub fn select_in<'a>(
+pub(crate) fn select_in<'a>(
     element: ElementRef<'a>,
     css: &str,
 ) -> Result<Vec<ElementRef<'a>>, SourceError> {
     Ok(element.select(&selector(css)?).collect())
 }
 
-pub fn first_in<'a>(
+pub(crate) fn first_in<'a>(
     element: ElementRef<'a>,
     css: &str,
 ) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(element.select(&selector(css)?).next())
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn joined_text(elements: &[ElementRef<'_>]) -> String {
+pub(crate) fn joined_text(elements: &[ElementRef<'_>]) -> String {
     elements
         .iter()
         .map(|element| text(*element))
@@ -39,7 +39,7 @@ pub fn joined_text(elements: &[ElementRef<'_>]) -> String {
         .join(" ")
 }
 
-pub fn absolute(base: &Url, value: Option<&str>) -> String {
+pub(crate) fn absolute(base: &Url, value: Option<&str>) -> String {
     let Some(raw) = value.map(str::trim).filter(|raw| !raw.is_empty()) else {
         return String::new();
     };
@@ -54,7 +54,7 @@ pub fn absolute(base: &Url, value: Option<&str>) -> String {
     }
 }
 
-pub fn first_absolute_src(elements: &[ElementRef<'_>], base: &Url) -> String {
+pub(crate) fn first_absolute_src(elements: &[ElementRef<'_>], base: &Url) -> String {
     elements
         .iter()
         .map(|element| absolute(base, element.value().attr("src")))
@@ -62,7 +62,7 @@ pub fn first_absolute_src(elements: &[ElementRef<'_>], base: &Url) -> String {
         .unwrap_or_default()
 }
 
-pub fn first_attr(elements: &[ElementRef<'_>], name: &str) -> String {
+pub(crate) fn first_attr(elements: &[ElementRef<'_>], name: &str) -> String {
     elements
         .iter()
         .find_map(|element| element.value().attr(name))

@@ -9,7 +9,7 @@ const PUSH_MARKER: &str = "self.__next_f.push(";
 const MAX_REF_DEPTH: usize = 64;
 
 #[derive(Default)]
-pub struct Payloads {
+pub(crate) struct Payloads {
     rows: Vec<Value>,
     models: HashMap<String, Value>,
 }
@@ -25,7 +25,7 @@ fn push_payload(data: &str) -> Option<(u64, String)> {
     Some((kind, content))
 }
 
-pub fn from_document(doc: &Html) -> Payloads {
+pub(crate) fn from_document(doc: &Html) -> Payloads {
     let Ok(selector) = Selector::parse("script:not([src])") else {
         return Payloads::default();
     };
@@ -55,7 +55,7 @@ fn json_at(stream: &str, start: usize) -> Option<(Value, usize)> {
     let mut escaped = false;
     let mut index = start;
     while index < bytes.len() {
-        let byte = bytes[index];
+        let byte = *bytes.get(index)?;
         index += 1;
         if escaped {
             escaped = false;
@@ -108,7 +108,7 @@ fn advance(stream: &str, pos: usize) -> usize {
     pos + stream[pos..].chars().next().map_or(1, char::len_utf8)
 }
 
-pub fn from_stream(stream: &str) -> Payloads {
+pub(crate) fn from_stream(stream: &str) -> Payloads {
     let mut payloads = Payloads::default();
     let mut pos = 0usize;
     while pos < stream.len() {
@@ -125,7 +125,7 @@ pub fn from_stream(stream: &str) -> Payloads {
         if pos >= stream.len() {
             break;
         }
-        if stream.as_bytes()[pos] == b'T' {
+        if stream.as_bytes().get(pos) == Some(&b'T') {
             pos = skip_binary_chunk(stream, pos);
             continue;
         }
@@ -143,7 +143,7 @@ pub fn from_stream(stream: &str) -> Payloads {
 
 impl Payloads {
     #[must_use]
-    pub fn find_with_keys(&self, keys: &[&str]) -> Option<Value> {
+    pub(crate) fn find_with_keys(&self, keys: &[&str]) -> Option<Value> {
         for row in &self.rows {
             let resolved = self.resolve(row, 0);
             if let Some(found) = find_in(&resolved, keys) {
@@ -172,7 +172,7 @@ impl Payloads {
             Value::String(text) if text.starts_with('$') && text.len() >= 2 => self
                 .resolve_ref(text, depth)
                 .unwrap_or_else(|| value.clone()),
-            _ => value.clone(),
+            Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
         }
     }
 
@@ -196,8 +196,8 @@ impl Payloads {
             if pair.len() != 2 {
                 continue;
             }
-            let key = pair[0].as_str()?.to_owned();
-            map.insert(key, self.resolve(&pair[1], depth + 1));
+            let key = pair.first()?.as_str()?.to_owned();
+            map.insert(key, self.resolve(pair.get(1)?, depth + 1));
         }
         Some(Value::Object(map))
     }
@@ -232,7 +232,7 @@ impl Payloads {
                     .parse::<usize>()
                     .ok()
                     .and_then(|index| items.get(index).cloned())?,
-                _ => return None,
+                Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => return None,
             };
         }
         Some(self.resolve(&value, depth + 1))
@@ -252,7 +252,7 @@ fn find_in(value: &Value, keys: &[&str]) -> Option<Value> {
             map.values().find_map(|item| find_in(item, keys))
         }
         Value::Array(items) => items.iter().find_map(|item| find_in(item, keys)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -268,7 +268,16 @@ mod tests {
         );
         let payloads = from_stream(stream);
         let found = payloads.find_with_keys(&["titles"]).unwrap();
-        assert_eq!(found["titles"][0]["name"], "hello");
+        assert_eq!(
+            *found
+                .get("titles")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("name")
+                .unwrap(),
+            "hello"
+        );
     }
 
     #[test]

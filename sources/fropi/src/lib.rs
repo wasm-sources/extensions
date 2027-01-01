@@ -109,6 +109,7 @@ impl Source for Fropi {
             && let Ok(data) = self.get::<Batch<String>>("genres").await
         {
             *genres = data.items;
+            drop(genres);
         }
         Ok(out)
     }
@@ -216,7 +217,7 @@ impl Source for Fropi {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -417,7 +418,7 @@ impl Fropi {
         let slot = usize::from(updates);
         let mut current = path.to_owned();
         let mut start = 1;
-        if let Some((key, previous, cursor)) = &self.cursors.lock().await[slot]
+        if let Some(Some((key, previous, cursor))) = self.cursors.lock().await.get(slot)
             && key == path
             && previous.checked_add(1) == Some(page)
         {
@@ -436,7 +437,12 @@ impl Fropi {
             };
             if i == page {
                 let has_next_page = batch.next_cursor.is_some();
-                self.cursors.lock().await[slot] =
+                *self
+                    .cursors
+                    .lock()
+                    .await
+                    .get_mut(slot)
+                    .ok_or(SourceError::NotFound)? =
                     batch.next_cursor.map(|token| (path.into(), page, token));
                 return Ok(MangasPage {
                     mangas: batch.items.into_iter().map(Series::manga).collect(),

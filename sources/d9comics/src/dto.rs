@@ -11,14 +11,14 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
 #[derive(Deserialize)]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     #[serde(default)]
     pub series: Vec<SeriesDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: String,
     #[serde(default)]
     titles: HashMap<String, Option<String>>,
@@ -36,11 +36,11 @@ pub struct SeriesDto {
 
 impl SeriesDto {
     #[must_use]
-    pub fn url(&self, lang: &str) -> String {
+    pub(crate) fn url(&self, lang: &str) -> String {
         format!("/series/{}.html?lang={lang}", self.id)
     }
 
-    pub fn to_smanga(&self, base_url: &str, lang: &str) -> Result<SManga, SourceError> {
+    pub(crate) fn to_smanga(&self, base_url: &str, lang: &str) -> Result<SManga, SourceError> {
         let title = localized(&self.titles, lang)
             .ok_or_else(|| SourceError::Other("java.lang.NullPointerException: null".to_owned()))?;
         Ok(SManga {
@@ -66,14 +66,14 @@ impl SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     #[serde(default)]
     pub comics: Vec<ComicDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub lang: String,
     pub title: String,
     cover: Option<String>,
@@ -93,7 +93,7 @@ pub struct ComicDto {
 
 impl ComicDto {
     #[must_use]
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: self.url.clone(),
             title: Some(self.title.clone()),
@@ -110,7 +110,7 @@ impl ComicDto {
     }
 
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.url.clone(),
             name: if self.exclusive {
@@ -127,6 +127,7 @@ impl ComicDto {
 
 fn issue_number(number: i32) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -135,7 +136,7 @@ fn issue_number(number: i32) -> f32 {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderComicDto {
+pub(crate) struct ReaderComicDto {
     #[serde(default)]
     pub pages: Vec<String>,
 }
@@ -157,20 +158,20 @@ fn join_or_none(values: &[String]) -> Option<String> {
 }
 
 #[must_use]
-pub fn resolve(base: &str, value: &str) -> Option<String> {
+pub(crate) fn resolve(base: &str, value: &str) -> Option<String> {
     Url::parse(base)
         .ok()
         .and_then(|base| base.join(value).ok())
         .map(Into::into)
 }
 
-pub struct Catalogue {
+pub(crate) struct Catalogue {
     pub series: Vec<SeriesDto>,
     pub comics: Vec<ComicDto>,
 }
 
 impl Catalogue {
-    pub fn entries(&self, lang: &str) -> Result<Vec<(SManga, String)>, SourceError> {
+    pub(crate) fn entries(&self, lang: &str) -> Result<Vec<(SManga, String)>, SourceError> {
         let ids: HashSet<&str> = self
             .series
             .iter()

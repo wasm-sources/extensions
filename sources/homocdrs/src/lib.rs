@@ -82,9 +82,10 @@ fn search_accents(ch: char) -> Option<&'static str> {
 
 fn strip_diacritics(input: &str) -> String {
     let normalized: String = input.nfkd().collect();
-    DIACRITICS.as_ref().map_or(normalized.clone(), |re| {
-        re.replace_all(&normalized, "").into_owned()
-    })
+    DIACRITICS.as_ref().map_or_else(
+        || normalized.clone(),
+        |re| re.replace_all(&normalized, "").into_owned(),
+    )
 }
 
 fn to_search_pattern(term: &str) -> String {
@@ -125,9 +126,10 @@ fn to_search_condition(query: &str) -> Option<String> {
 fn slug(input: &str) -> String {
     let unescaped = unescape_entities(input);
     let lowered = strip_diacritics(&unescaped).to_lowercase();
-    let replaced = SLUG_SEPARATOR.as_ref().map_or(lowered.clone(), |re| {
-        re.replace_all(&lowered, "-").into_owned()
-    });
+    let replaced = SLUG_SEPARATOR.as_ref().map_or_else(
+        || lowered.clone(),
+        |re| re.replace_all(&lowered, "-").into_owned(),
+    );
     replaced.trim_matches('-').to_owned()
 }
 
@@ -487,7 +489,7 @@ impl Source for Homocdrs {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

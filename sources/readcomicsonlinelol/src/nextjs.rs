@@ -7,7 +7,7 @@ use serde_json::Value;
 
 const PUSH_MARKER: &str = "self.__next_f.push";
 
-pub fn extract_next_js(doc: &Html, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn extract_next_js(doc: &Html, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
     let scripts = Selector::parse("script:not([src])").ok()?;
     let mut chunks = HashMap::new();
     let mut models = HashMap::new();
@@ -64,7 +64,7 @@ fn find_value(payload: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Val
     match payload {
         Value::Object(map) => map.values().find_map(|child| find_value(child, predicate)),
         Value::Array(items) => items.iter().find_map(|child| find_value(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -183,7 +183,7 @@ fn resolve_refs(
         Value::String(text) if text.len() >= 2 && text.starts_with('$') => {
             resolve_string(text, chunks, models, resolving, element)
         }
-        _ => element.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => element.clone(),
     }
 }
 
@@ -268,7 +268,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
                     .and_then(|index| items.get(index).cloned())
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -291,11 +291,15 @@ fn map_ref(
         if pair.len() != 2 {
             continue;
         }
-        let key = match &pair[0] {
+        let key = match pair.first()? {
             Value::String(text) => text.clone(),
-            other => other.to_string(),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::Array(_)
+            | Value::Object(_)) => other.to_string(),
         };
-        object.insert(key, pair[1].clone());
+        object.insert(key, pair.get(1)?.clone());
     }
     Some(Value::Object(object))
 }
@@ -336,7 +340,7 @@ mod tests {
         let html = page("0:[\"$\",\"div\"]\n1:{\"comics\":[],\"chapters\":[]}\n");
         let found = extract_next_js(&html, &|payload: &Value| payload.get("comics").is_some())
             .expect("payload");
-        assert_eq!(found["chapters"], Value::Array(vec![]));
+        assert_eq!(*found.get("chapters").unwrap(), Value::Array(vec![]));
     }
 
     #[test]
@@ -356,7 +360,10 @@ mod tests {
             payload.get("encryptedMap").is_some()
         })
         .expect("payload");
-        assert_eq!(found["encryptedMap"], Value::String("x".to_owned()));
+        assert_eq!(
+            *found.get("encryptedMap").unwrap(),
+            Value::String("x".to_owned())
+        );
     }
 
     #[test]
@@ -366,7 +373,13 @@ mod tests {
         );
         let found =
             extract_next_js(&html, &|value: &Value| value.get("props").is_some()).expect("payload");
-        assert_eq!(found["props"]["title"], Value::String("x".to_owned()));
-        assert_eq!(found["other"], Value::String("$cash".to_owned()));
+        assert_eq!(
+            *found.get("props").unwrap().get("title").unwrap(),
+            Value::String("x".to_owned())
+        );
+        assert_eq!(
+            *found.get("other").unwrap(),
+            Value::String("$cash".to_owned())
+        );
     }
 }

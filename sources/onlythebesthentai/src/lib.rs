@@ -128,7 +128,7 @@ fn build_description(doc: &Html) -> Result<String, SourceError> {
         .map(jsoup_text)
         .map_or_default(|text| {
             text.strip_prefix("Description:")
-                .map_or(text.clone(), |rest| rest.trim().to_owned())
+                .map_or_else(|| text.clone(), |rest| rest.trim().to_owned())
         });
     if !body.is_empty() {
         if !out.is_empty() {
@@ -230,7 +230,11 @@ impl OnlyTheBestHentai {
     async fn fetch(&self, url: String) -> Result<Response, SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
         let body = response.text();
-        let head = String::from_utf8_lossy(&body.as_bytes()[..512.min(body.len())]);
+        let head = String::from_utf8_lossy(
+            body.as_bytes()
+                .get(..512.min(body.len()))
+                .ok_or_else(|| SourceError::Other("invalid as_bytes() index".to_owned()))?,
+        );
         if head.contains("One moment, please") || head.contains("wsidchk") {
             return Err(SourceError::Other(
                 "Bot protection detected. Open this source in WebView to solve the challenge, then return to Mihon."
@@ -407,7 +411,7 @@ impl Source for OnlyTheBestHentai {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -136,7 +136,6 @@ const CATEGORIES: &[(&str, &str)] = &[
 ];
 
 const ENCODE_SET: &[char] = &[' ', '"', '\'', '<', '>', '#', '&', '='];
-const HEX_DIGITS: &[u8; 16] = b"0123456789ABCDEF";
 
 pub struct MyHentaiComics {
     info: SourceInfo,
@@ -237,10 +236,10 @@ impl MyHentaiComics {
         manga.status = 2;
         let mut text = String::new();
         if !artists.is_empty() {
-            let _ = writeln!(text, "Artists: {}", artists.join(", "));
+            let _formatted = writeln!(text, "Artists: {}", artists.join(", "));
         }
         if !groups.is_empty() {
-            let _ = writeln!(text, "Groups: {}", groups.join(", "));
+            let _formatted = writeln!(text, "Groups: {}", groups.join(", "));
         }
         if let Some(pages) = pages.filter(|pages| !pages.is_empty()) {
             text.push_str(&pages);
@@ -448,7 +447,7 @@ impl Source for MyHentaiComics {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -474,7 +473,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -526,8 +530,7 @@ fn encode_query(value: &str) -> String {
             out.push(ch);
         } else {
             out.push('%');
-            out.push(char::from(HEX_DIGITS[usize::from(byte >> 4)]));
-            out.push(char::from(HEX_DIGITS[usize::from(byte & 0x0F)]));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out

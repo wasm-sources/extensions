@@ -13,17 +13,17 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
-pub struct SeriesPage {
+pub(crate) struct SeriesPage {
     pub manga: SManga,
     pub chapters: Vec<SChapter>,
     pub more: bool,
 }
 
-pub fn missing() -> SourceError {
+pub(crate) fn missing() -> SourceError {
     SourceError::Other("element not found".into())
 }
 
-pub fn listing(raw: &str, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(raw: &str, base: &Url) -> Result<MangasPage, SourceError> {
     let document = Html::parse_document(raw);
     let mangas = document
         .select(&css("div#card-real")?)
@@ -38,7 +38,7 @@ pub fn listing(raw: &str, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn series(raw: &str, base: &Url, now: i64) -> Result<SeriesPage, SourceError> {
+pub(crate) fn series(raw: &str, base: &Url, now: i64) -> Result<SeriesPage, SourceError> {
     let document = Html::parse_document(raw);
     let manga = details(&document, base)?;
     let (chapters, more) = chapter_list(&document, base, now)?;
@@ -49,11 +49,15 @@ pub fn series(raw: &str, base: &Url, now: i64) -> Result<SeriesPage, SourceError
     })
 }
 
-pub fn chapter_page(raw: &str, base: &Url, now: i64) -> Result<(Vec<SChapter>, bool), SourceError> {
+pub(crate) fn chapter_page(
+    raw: &str,
+    base: &Url,
+    now: i64,
+) -> Result<(Vec<SChapter>, bool), SourceError> {
     chapter_list(&Html::parse_document(raw), base, now)
 }
 
-pub fn pages(raw: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(raw: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
     let document = Html::parse_document(raw);
     Ok(document
         .select(&css("div#chapter-container > img")?)
@@ -67,7 +71,7 @@ pub fn pages(raw: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn filter_data(raw: &str) -> Result<FilterData, SourceError> {
+pub(crate) fn filter_data(raw: &str) -> Result<FilterData, SourceError> {
     let document = Html::parse_document(raw);
     Ok(FilterData {
         types: options(&document, "select[name=\"type\"] > option")?,

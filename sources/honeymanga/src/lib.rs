@@ -353,6 +353,7 @@ fn to_schapter(item: &ChapterItem, hide_locked: bool) -> Option<SChapter> {
         return None;
     }
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are small; SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -564,7 +565,7 @@ impl Source for Honeymanga {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

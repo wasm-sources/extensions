@@ -39,7 +39,7 @@ fn language_name(lang: &str) -> Result<&'static str, SourceError> {
     }
 }
 
-pub fn list_url(
+pub(crate) fn list_url(
     site: &Site,
     base: &str,
     page: i32,
@@ -71,7 +71,7 @@ pub fn list_url(
     Ok(url.into())
 }
 
-pub fn genres(doc: &Html) -> Result<Genres, SourceError> {
+pub(crate) fn genres(doc: &Html) -> Result<Genres, SourceError> {
     if first(doc.root_element(), "ul.genrez")?.is_none() {
         return Err(error("Lector Hentai has no genre list"));
     }
@@ -92,14 +92,14 @@ fn labelled<'a>(root: ElementRef<'a>, labels: &[&str]) -> Result<Vec<ElementRef<
     Ok(found)
 }
 
-pub fn genre_names(doc: &Html) -> Result<Vec<String>, SourceError> {
+pub(crate) fn genre_names(doc: &Html) -> Result<Vec<String>, SourceError> {
     Ok(labelled(doc.root_element(), &["generos", "tags"])?
         .into_iter()
         .map(text)
         .collect())
 }
 
-pub fn apply_details(manga: &mut SManga, doc: &Html) -> Result<(), SourceError> {
+pub(crate) fn apply_details(manga: &mut SManga, doc: &Html) -> Result<(), SourceError> {
     let root = doc.root_element();
     let artist = labelled(root, &["artista"])?
         .into_iter()
@@ -222,6 +222,7 @@ fn joined_info(facts: &[Option<String>]) -> Option<String> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "the value is clamped to 0..=10 before the conversion"
@@ -245,7 +246,7 @@ fn number(score: f64) -> String {
     }
 }
 
-pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let root = doc.root_element();
     let link = first(root, "a.leer")?.ok_or_else(|| error("missing reader link"))?;
     let url = strip_domain(&abs(base, link.attr("href").unwrap_or_default()));
@@ -267,18 +268,25 @@ fn parse_madrid(value: &str) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub async fn by_url(source: &MangaThemesia, url: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) async fn by_url(source: &MangaThemesia, url: &Url) -> Result<MangasPage, SourceError> {
     let base_url = source.base_url();
     let base = Url::parse(&base_url).map_err(|err| error(err.to_string()))?;
     let segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
     if url.host_str() != base.host_str()
         || segments.len() < 3
-        || !matches!(segments[0], "manga" | "read")
+        || !matches!(
+            *segments.first().ok_or(SourceError::NotFound)?,
+            "manga" | "read"
+        )
     {
         return Ok(MangasPage::default());
     }
     let doc = source
-        .get_doc(format!("{base_url}/manga/{}/{}", segments[1], segments[2]))
+        .get_doc(format!(
+            "{base_url}/manga/{}/{}",
+            *segments.get(1).ok_or(SourceError::NotFound)?,
+            *segments.get(2).ok_or(SourceError::NotFound)?
+        ))
         .await?;
     let language = language_name(&source.site.lang)?;
     let idioma = first(doc.html.root_element(), ".imptdt:contains(Idioma) i")?.map(text);

@@ -1,12 +1,12 @@
 use ext_common::api::Filter;
 
-pub struct UriSelect {
+pub(crate) struct UriSelect {
     pub name: &'static str,
     pub param: &'static str,
     pub values: &'static [(&'static str, &'static str)],
 }
 
-pub static UPDATE_DAY: UriSelect = UriSelect {
+pub(crate) static UPDATE_DAY: UriSelect = UriSelect {
     name: "Update Day",
     param: "update-day",
     values: &[
@@ -21,7 +21,7 @@ pub static UPDATE_DAY: UriSelect = UriSelect {
     ],
 };
 
-pub static RATING: UriSelect = UriSelect {
+pub(crate) static RATING: UriSelect = UriSelect {
     name: "Rating",
     param: "age",
     values: &[
@@ -33,7 +33,7 @@ pub static RATING: UriSelect = UriSelect {
     ],
 };
 
-pub static GENRE: UriSelect = UriSelect {
+pub(crate) static GENRE: UriSelect = UriSelect {
     name: "Genre",
     param: "genre",
     values: &[
@@ -60,7 +60,7 @@ pub static GENRE: UriSelect = UriSelect {
     ],
 };
 
-pub static TITLE: UriSelect = UriSelect {
+pub(crate) static TITLE: UriSelect = UriSelect {
     name: "Title",
     param: "alpha",
     values: &[
@@ -95,18 +95,18 @@ pub static TITLE: UriSelect = UriSelect {
     ],
 };
 
-pub static SORT: UriSelect = UriSelect {
+pub(crate) static SORT: UriSelect = UriSelect {
     name: "Sort By",
     param: "sortby",
     values: &[("none", "None"), ("a-z", "A-Z"), ("z-a", "Z-A")],
 };
 
-pub const ORIGINALS: i32 = 9;
-pub const KIDS: i32 = 10;
-pub const COMPLETED: i32 = 11;
-pub const HIATUS: i32 = 12;
+pub(crate) const ORIGINALS: i32 = 9;
+pub(crate) const KIDS: i32 = 10;
+pub(crate) const COMPLETED: i32 = 11;
+pub(crate) const HIATUS: i32 = 12;
 
-pub fn select_at(position: i32) -> Option<&'static UriSelect> {
+pub(crate) fn select_at(position: i32) -> Option<&'static UriSelect> {
     match position {
         2 => Some(&UPDATE_DAY),
         3 => Some(&RATING),
@@ -148,7 +148,7 @@ fn header(name: &str) -> Filter {
     }
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         header("Only one filter can be used at a time"),
         separator(),

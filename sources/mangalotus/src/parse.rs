@@ -20,7 +20,7 @@ fn null() -> SourceError {
 }
 
 #[must_use]
-pub fn without_domain(raw: &str) -> String {
+pub(crate) fn without_domain(raw: &str) -> String {
     let Ok(url) = Url::parse(raw) else {
         return raw.to_owned();
     };
@@ -36,17 +36,19 @@ fn decode_percent(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_value(bytes[index + 1]), hex_value(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_value),
+                bytes.get(index + 2).copied().and_then(hex_value),
+            )
         {
             out.push(high * 16 + low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -68,7 +70,7 @@ fn strip_thumbnail_size(src: &str) -> String {
     )
 }
 
-pub fn manga_from_element(link: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn manga_from_element(link: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let title = attr_of(Some(link), "title").ok_or_else(null)?;
     Ok(SManga {
         url: without_domain(&abs_url(base, link, "href")),
@@ -82,7 +84,7 @@ pub fn manga_from_element(link: ElementRef<'_>, base: &Url) -> Result<SManga, So
     })
 }
 
-pub fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let cards = parse_selector(".post:not(.sticky):not(.category-yaoi-anime-online) > div > a")?;
     let mut mangas = Vec::new();
     for link in doc.select(&cards) {
@@ -98,7 +100,7 @@ pub fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> 
     })
 }
 
-pub fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
     let title = doc
         .select(&parse_selector("h1.entry-title")?)
         .next()
@@ -144,7 +146,7 @@ pub fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for link in doc.select(&parse_selector(".mpp-toc a")?) {
         chapters.push(SChapter {
@@ -175,7 +177,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(doc
         .select(&parse_selector(".entry-content img")?)
         .enumerate()
@@ -196,7 +198,7 @@ fn upgrade_scheme(url: &str) -> String {
 }
 
 #[must_use]
-pub fn is_series_post(doc: &Html) -> bool {
+pub(crate) fn is_series_post(doc: &Html) -> bool {
     parse_selector("article.herald-single")
         .is_ok_and(|selector| doc.select(&selector).next().is_some())
 }
@@ -239,10 +241,10 @@ mod tests {
         let base = Url::parse("https://mangalotus.com/x/").unwrap();
         let chapters = parse_chapters(&doc, &base).unwrap();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/x/1/");
-        assert_eq!(chapters[0].name, "1");
-        assert_eq!(chapters[0].date_upload, 1_796_475_747_000);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/x/1/");
+        assert_eq!(chapters.first().unwrap().name, "1");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_796_475_747_000);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 
     #[test]
@@ -251,7 +253,7 @@ mod tests {
         let base = Url::parse("https://mangalotus.com/some-post/").unwrap();
         let chapters = parse_chapters(&doc, &base).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/some-post/");
-        assert_eq!(chapters[0].name, "Chapter");
+        assert_eq!(chapters.first().unwrap().url, "/some-post/");
+        assert_eq!(chapters.first().unwrap().name, "Chapter");
     }
 }

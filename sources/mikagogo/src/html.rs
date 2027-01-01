@@ -1,13 +1,13 @@
 use scraper::{ElementRef, Node};
 use url::Url;
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let mut raw = String::new();
     append_text(element, &mut raw);
     normalize_text(&raw)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     let Some(raw) = element
         .attr(attr)
         .map(str::trim)
@@ -101,7 +101,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

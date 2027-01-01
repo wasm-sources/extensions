@@ -17,56 +17,56 @@ static NUMBER_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new("[0-9]+"
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub posts: Vec<Manga>,
     pub total_count: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PostsResponse {
+pub(crate) struct PostsResponse {
     pub novel_posts: Vec<NovelPost>,
     pub novel_total_count: usize,
 }
 
 #[derive(Deserialize)]
-pub struct NovelPost {
+pub(crate) struct NovelPost {
     pub id: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(default)]
     pub total_chapter_count: Option<usize>,
     pub post: Manga,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub post: ChapterPost,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPost {
+pub(crate) struct ChapterPost {
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct PageResponse {
+pub(crate) struct PageResponse {
     pub chapter: PageData,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ViewQuery {
+pub(crate) struct ViewQuery {
     pub post_id: Option<i32>,
     pub chapter_id: Option<i32>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Manga {
+pub(crate) struct Manga {
     pub id: i32,
     pub slug: String,
     pub post_title: String,
@@ -94,7 +94,7 @@ pub struct Manga {
 
 impl Manga {
     #[must_use]
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.raw_is_novel
             || self
                 .series_type
@@ -103,7 +103,7 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut memo = Map::new();
         memo.insert("id".to_owned(), json!(self.id));
         memo.insert("slug".to_owned(), json!(self.slug));
@@ -170,14 +170,14 @@ impl Manga {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub id: i32,
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i32,
     pub slug: String,
     pub number: Value,
@@ -216,13 +216,13 @@ const fn some_zero() -> Option<i32> {
 
 impl Chapter {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.is_locked == Some(true)
             || self.is_time_locked == Some(true)
             || (self.purchased == Some(false) && self.price != Some(0))
     }
 
-    pub fn to_schapter(&self, manga_slug: Option<&str>) -> Result<SChapter, SourceError> {
+    pub(crate) fn to_schapter(&self, manga_slug: Option<&str>) -> Result<SChapter, SourceError> {
         let prefix = if self.is_locked() { "🔒 " } else { "" };
         let suffix = self
             .title
@@ -261,14 +261,14 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct MangaPostDto {
+pub(crate) struct MangaPostDto {
     #[serde(default)]
     pub slug: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageData {
+pub(crate) struct PageData {
     pub images: Vec<PageParseDto>,
     #[serde(default)]
     pub is_permanently_locked: bool,
@@ -279,14 +279,14 @@ pub struct PageData {
 }
 
 #[derive(Deserialize)]
-pub struct PageParseDto {
+pub(crate) struct PageParseDto {
     pub url: String,
     #[serde(default)]
     pub order: Option<i32>,
 }
 
 #[must_use]
-pub fn sort_pages(mut images: Vec<PageParseDto>, sort_by_filename: bool) -> Vec<Page> {
+pub(crate) fn sort_pages(mut images: Vec<PageParseDto>, sort_by_filename: bool) -> Vec<Page> {
     if sort_by_filename {
         images.sort_by_key(|page| {
             let filename = page.url.rsplit('/').next().unwrap_or(&page.url);
@@ -354,7 +354,11 @@ fn collect_jsoup_text(el: ElementRef<'_>, out: &mut String) {
                     collect_jsoup_text(child_el, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     if block {
@@ -363,7 +367,7 @@ fn collect_jsoup_text(el: ElementRef<'_>, out: &mut String) {
 }
 
 #[must_use]
-pub fn jsoup_parse_text(html: &str) -> String {
+pub(crate) fn jsoup_parse_text(html: &str) -> String {
     let doc = Html::parse_document(html);
     let mut raw = String::new();
     collect_jsoup_text(doc.root_element(), &mut raw);
@@ -446,13 +450,13 @@ mod tests {
 
         let by_order = sort_pages(images(), false);
         assert_eq!(
-            by_order[0].image_url.as_deref(),
+            by_order.first().unwrap().image_url.as_deref(),
             Some("https://cdn.example/page%2010.jpg")
         );
 
         let by_filename = sort_pages(images(), true);
         assert_eq!(
-            by_filename[0].image_url.as_deref(),
+            by_filename.first().unwrap().image_url.as_deref(),
             Some("https://cdn.example/page%202.jpg")
         );
     }

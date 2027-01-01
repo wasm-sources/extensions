@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw = el
         .text()
         .collect::<String>()
@@ -15,7 +15,7 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -29,7 +29,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if value.starts_with("http://") || value.starts_with("https://") => {
             value.to_owned()
@@ -39,7 +39,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -59,13 +59,13 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn inside_noscript(el: ElementRef<'_>) -> bool {
+pub(crate) fn inside_noscript(el: ElementRef<'_>) -> bool {
     el.ancestors()
         .filter_map(ElementRef::wrap)
         .any(|ancestor| ancestor.value().name() == "noscript")
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> Option<String> {
     if el.attr("data-src").is_some() {
         Some(abs_url(base, el, "data-src"))
     } else if el.attr("data-lazy-src").is_some() {
@@ -79,7 +79,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> Option<String> {
     }
 }
 
-pub fn srcset_image(base: &Url, srcset: &str) -> Option<String> {
+pub(crate) fn srcset_image(base: &Url, srcset: &str) -> Option<String> {
     let trimmed = srcset.trim();
     if trimmed.is_empty() {
         return None;

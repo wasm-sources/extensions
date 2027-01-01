@@ -13,7 +13,7 @@ fn failure(message: &str) -> SourceError {
     SourceError::Other(message.to_owned())
 }
 
-pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid response URL: {error}")))?;
     let base = doc
@@ -38,7 +38,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
             scraper::Node::Element(node) if node.name() == "br" => Some(" "),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -60,7 +65,7 @@ fn without_domain(base: &Url, element: ElementRef<'_>, attribute: &str) -> Strin
     Url::parse(&absolute).map_or(absolute, |url| url[Position::BeforePath..].to_owned())
 }
 
-pub fn parse_catalogue(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_catalogue(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let articles = selector("article.ap-rel")?;
     let title_selector = selector("a.ap-rel__title")?;
     let cover_selector = selector("img.dsc-cover-img")?;
@@ -98,7 +103,11 @@ pub fn parse_catalogue(doc: &Html, base: &Url) -> Result<MangasPage, SourceError
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, response_url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &Url,
+    response_url: &str,
+) -> Result<SManga, SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid response URL: {error}")))?;
     let heading = doc
@@ -131,7 +140,7 @@ pub fn parse_details(doc: &Html, base: &Url, response_url: &str) -> Result<SMang
     })
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &Url,
     hide_premium: bool,
@@ -184,7 +193,7 @@ fn has_class(element: &ElementRef<'_>, class: &str) -> bool {
         .is_some_and(|value| value.split_whitespace().any(|token| token == class))
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let images = selector("#dsc-chapter-reader-content .dsc-chapter-strip-img")?;
     Ok(doc
         .select(&images)
@@ -219,7 +228,7 @@ const MONTHS: [&str; 12] = [
     "décembre",
 ];
 
-pub fn parse_chapter_date(raw: &str) -> i64 {
+pub(crate) fn parse_chapter_date(raw: &str) -> i64 {
     let raw = raw.trim();
     if raw.contains('à') {
         parse_local_date_time(raw).unwrap_or(0)
@@ -297,10 +306,13 @@ mod tests {
         let base = Url::parse("https://dassouscan.com/catalogue").unwrap();
         let page = parse_catalogue(&doc, &base).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/manga/a");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("A story"));
+        assert_eq!(page.mangas.first().unwrap().url, "/manga/a");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("A story")
+        );
+        assert_eq!(
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://dassouscan.com/c.webp")
         );
         assert!(page.has_next_page);
@@ -325,8 +337,8 @@ mod tests {
         let base = Url::parse("https://dassouscan.com/manga/a").unwrap();
         let chapters = parse_chapters(&doc, &base, true).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/manga/a/chapitre-1");
-        assert_eq!(chapters[0].name, "Chapitre 1");
-        assert_eq!(chapters[0].date_upload, 1_784_325_600_000);
+        assert_eq!(chapters.first().unwrap().url, "/manga/a/chapitre-1");
+        assert_eq!(chapters.first().unwrap().name, "Chapitre 1");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_784_325_600_000);
     }
 }

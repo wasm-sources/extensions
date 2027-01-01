@@ -2,30 +2,30 @@ use ext_common::api::{Filter, FilterChange};
 
 use crate::dto::{FilterData, NamedId};
 
-pub const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
-pub const TYPE_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
-pub const NSFW_POSITION: i32 = 2;
+pub(crate) const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
+pub(crate) const TYPE_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
+pub(crate) const NSFW_POSITION: i32 = 2;
 const GENRE_POSITION: i32 = 4;
 
-pub const TYPE_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const TYPE_OPTIONS: &[(&str, &str)] = &[
     ("Qualquer", ""),
     ("Mangá", "MANGA"),
     ("Manhwa", "MANHWA"),
     ("Manhua", "MANHUA"),
     ("Novel", "NOVEL"),
 ];
-pub const STATUS_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("Qualquer", ""),
     ("Em andamento", "ONGOING"),
     ("Completo", "COMPLETE"),
     ("Hiato", "HIATUS"),
     ("Cancelado", "CANCELLED"),
 ];
-pub const NSFW_OPTIONS: &[(&str, &str)] =
+pub(crate) const NSFW_OPTIONS: &[(&str, &str)] =
     &[("Qualquer", ""), ("Ocultar", "false"), ("Mostrar", "true")];
 
-pub fn build(data: Option<&FilterData>) -> Vec<Filter> {
+pub(crate) fn build(data: Option<&FilterData>) -> Vec<Filter> {
     let mut filters = vec![
         select("Tipo", TYPE_OPTIONS),
         select("Status", STATUS_OPTIONS),
@@ -49,7 +49,7 @@ pub fn build(data: Option<&FilterData>) -> Vec<Filter> {
     filters
 }
 
-pub fn selected_part(
+pub(crate) fn selected_part(
     changes: &[FilterChange],
     position: i32,
     options: &[(&str, &'static str)],
@@ -63,7 +63,7 @@ pub fn selected_part(
         .map_or("", |(_, part)| *part)
 }
 
-pub fn selected_ids(
+pub(crate) fn selected_ids(
     changes: &[FilterChange],
     data: &FilterData,
 ) -> (Option<String>, Option<String>) {

@@ -3,7 +3,7 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
 #[derive(Deserialize)]
-pub struct SearchResponseDto {
+pub(crate) struct SearchResponseDto {
     #[serde(default)]
     pub page: i32,
     #[serde(rename = "totalPages", default)]
@@ -12,7 +12,7 @@ pub struct SearchResponseDto {
 }
 
 #[derive(Deserialize)]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     name: String,
     slug: String,
     #[serde(rename = "coverImageUrl")]
@@ -21,7 +21,7 @@ pub struct TitleDto {
 
 impl TitleDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
@@ -34,7 +34,7 @@ impl TitleDto {
 }
 
 #[derive(Deserialize)]
-pub struct SMangaDto {
+pub(crate) struct SMangaDto {
     name: String,
     #[serde(rename = "coverImageUrl")]
     cover_image_url: String,
@@ -69,7 +69,7 @@ pub struct SMangaDto {
 
 impl SMangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = String::new();
         description.push_str(self.description.as_deref().unwrap_or("null"));
         description.push_str("\n\nАльтернативні назви: ");
@@ -115,7 +115,7 @@ impl SMangaDto {
     }
 
     #[must_use]
-    pub fn make_schapters(&self, manga_slug: &str) -> Vec<SChapter> {
+    pub(crate) fn make_schapters(&self, manga_slug: &str) -> Vec<SChapter> {
         self.volumes
             .iter()
             .flatten()
@@ -126,7 +126,7 @@ impl SMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct Person {
+pub(crate) struct Person {
     #[serde(rename = "firstName", default)]
     first_name: Option<String>,
     #[serde(rename = "lastName", default)]
@@ -134,17 +134,17 @@ pub struct Person {
 }
 
 #[derive(Deserialize)]
-pub struct Tags {
+pub(crate) struct Tags {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct VolumesListDto {
+pub(crate) struct VolumesListDto {
     pub chapters: Vec<ChaptersListDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersListDto {
+pub(crate) struct ChaptersListDto {
     name: String,
     slug: String,
     #[serde(rename = "volumeOrder")]
@@ -160,7 +160,7 @@ pub struct ChaptersListDto {
 
 impl ChaptersListDto {
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str, age: Option<&str>) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str, age: Option<&str>) -> SChapter {
         let volume = number_text(self.volume_order);
         let chapter = number_text(self.number);
         let name = if self.name.contains("Розділ") {
@@ -193,12 +193,12 @@ impl ChaptersListDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponseList {
+pub(crate) struct ChapterResponseList {
     pub pages: Vec<ResponseImage>,
 }
 
 #[derive(Deserialize)]
-pub struct ResponseImage {
+pub(crate) struct ResponseImage {
     #[serde(rename = "blobName")]
     pub blob_name: String,
     #[serde(rename = "pageNumber")]
@@ -267,6 +267,7 @@ fn fixed(value: f32, precision: usize) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "chapter and volume numbers are small integers on this site"
 )]

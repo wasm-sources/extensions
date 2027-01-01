@@ -6,7 +6,7 @@ use url::Url;
 const STATUS_COMPLETED: i32 = 2;
 
 #[derive(Deserialize)]
-pub struct PostDto {
+pub(crate) struct PostDto {
     pub id: i64,
     pub title: RenderedDto,
     pub content: RenderedDto,
@@ -17,30 +17,30 @@ pub struct PostDto {
 }
 
 #[derive(Deserialize)]
-pub struct PostContentDto {
+pub(crate) struct PostContentDto {
     pub content: RenderedDto,
 }
 
 #[derive(Deserialize)]
-pub struct RenderedDto {
+pub(crate) struct RenderedDto {
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct EmbeddedDto {
+pub(crate) struct EmbeddedDto {
     #[serde(rename = "wp:term", default)]
     pub terms: Vec<Vec<TermDto>>,
 }
 
 #[derive(Deserialize, Clone)]
-pub struct TermDto {
+pub(crate) struct TermDto {
     pub id: i64,
     pub name: String,
 }
 
 impl PostDto {
     #[must_use]
-    pub fn to_smanga(&self, image_base_url: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, image_base_url: &Url) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(unescape_entities(&self.title.rendered)),
@@ -63,7 +63,7 @@ impl PostDto {
 
 impl RenderedDto {
     #[must_use]
-    pub fn image_urls(&self, image_base_url: &Url) -> Vec<String> {
+    pub(crate) fn image_urls(&self, image_base_url: &Url) -> Vec<String> {
         let Ok(selector) = Selector::parse("img[src]") else {
             return Vec::new();
         };
@@ -78,7 +78,7 @@ impl RenderedDto {
 }
 
 #[must_use]
-pub fn unescape_entities(rendered: &str) -> String {
+pub(crate) fn unescape_entities(rendered: &str) -> String {
     Html::parse_fragment(rendered)
         .root_element()
         .text()

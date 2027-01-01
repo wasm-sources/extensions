@@ -255,6 +255,7 @@ impl Dashtoon {
         session.expiry =
             (self.now)().wrapping_add(expiry_seconds.wrapping_sub(300).wrapping_mul(1000));
         session.token = Some(updated);
+        drop(session);
         Ok(id)
     }
 
@@ -492,7 +493,7 @@ impl Source for Dashtoon {
         let url = page.image_url.as_deref().ok_or(SourceError::Unsupported)?;
         let result = self.fetch(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(result)
     }

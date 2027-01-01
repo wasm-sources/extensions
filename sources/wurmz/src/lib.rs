@@ -316,7 +316,7 @@ impl Source for Wurmz {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -368,8 +368,8 @@ mod tests {
     fn chapter_lists_keep_the_server_order() {
         let chapters = chapters_from_body(&body(), "/detail/manhwa/a", 0).unwrap();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/detail/manhwa/a/chapter/89");
-        assert!((chapters[0].chapter_number - 89.0).abs() < f32::EPSILON);
+        assert_eq!(chapters.first().unwrap().url, "/detail/manhwa/a/chapter/89");
+        assert!((chapters.first().unwrap().chapter_number - 89.0).abs() < f32::EPSILON);
     }
 
     #[test]

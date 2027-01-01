@@ -2,7 +2,7 @@ use aes::Aes128;
 use cbc::cipher::{BlockModeDecrypt, KeyIvInit, block_padding::Pkcs7};
 use ext_common::api::SourceError;
 
-pub fn decode_hex(hex: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decode_hex(hex: &str) -> Result<Vec<u8>, SourceError> {
     let bytes = hex.as_bytes();
     if !bytes.len().is_multiple_of(2) {
         return Err(SourceError::Other(format!("Unexpected hex string: {hex}")));
@@ -28,7 +28,11 @@ fn hex_nibble(byte: u8) -> Result<u8, SourceError> {
     }
 }
 
-pub fn aes_cbc_decrypt(key: &[u8], iv: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn aes_cbc_decrypt(
+    key: &[u8],
+    iv: &[u8],
+    ciphertext: &[u8],
+) -> Result<Vec<u8>, SourceError> {
     let mut buf = ciphertext.to_vec();
     let plain = cbc::Decryptor::<Aes128>::new_from_slices(key, iv)
         .map_err(|error| SourceError::Other(format!("aes init failed: {error}")))?

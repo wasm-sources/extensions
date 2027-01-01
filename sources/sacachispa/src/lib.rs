@@ -628,7 +628,7 @@ impl Source for Sacachispa {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -749,7 +749,7 @@ mod tests {
             r#"{"data":[{"id":"a","chapter":{"chapter":"1","title":null,"patreonOnly":false,"freeAt":null},"publishedAt":"2026-11-17T08:53:17.008Z","manga":{"id":"m","slug":"s","title":"T","cover":null,"authors":[],"status":null,"demographic":null,"genres":[]}}],"pagination":{"page":1,"pages":1}}"#,
         )
         .unwrap();
-        assert_eq!(release.data[0].chapter.chapter, "1");
+        assert_eq!(release.data.first().unwrap().chapter.chapter, "1");
         assert_eq!(release.pagination.pages, 1);
     }
 }

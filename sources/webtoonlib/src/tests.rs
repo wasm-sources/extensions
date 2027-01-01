@@ -42,7 +42,10 @@ impl Fixture {
     fn new(steps: &[Step], tape: WebViewTape) -> Self {
         let mock = Arc::new(Mock(Mutex::new(steps.to_vec().into())));
         let view = Arc::new(TapeWebView::new(tape));
-        let source = WebtoonLib::new(Net::Host(mock.clone()), view.clone());
+        let source = WebtoonLib::new(
+            Net::Host(Arc::<Mock>::clone(&mock)),
+            Arc::<TapeWebView>::clone(&view),
+        );
         Self { source, mock, view }
     }
     fn verify(&self) {
@@ -97,7 +100,7 @@ async fn search_challenge_then_catalogue() {
     );
     let result = f.source.search(1, " Cat ", &[]).await.unwrap();
     assert_eq!(result.mangas.len(), 1);
-    assert_eq!(result.mangas[0].url, "cat");
+    assert_eq!(result.mangas.first().unwrap().url, "cat");
     assert!(!result.has_next_page);
     f.verify();
 }
@@ -150,7 +153,9 @@ async fn reader_challenge_then_softsub() {
         challenge("reader-content"),
     );
     let pages = f.source.page_list(&chapter()).await.unwrap();
-    let (url, fragment) = pages[0]
+    let (url, fragment) = pages
+        .first()
+        .unwrap()
         .image_url
         .as_deref()
         .unwrap()
@@ -158,7 +163,7 @@ async fn reader_challenge_then_softsub() {
         .unwrap();
     assert_eq!(url, CLEAN);
     assert_eq!(crate::decode(fragment), r#"[{"text":"Hi"}]"#);
-    assert_eq!(pages[1].image_url.as_deref(), Some("original"));
+    assert_eq!(pages.get(1).unwrap().image_url.as_deref(), Some("original"));
     f.verify();
 }
 
@@ -177,7 +182,11 @@ async fn english_uses_original_without_webview() {
         WebViewTape::default(),
     );
     let pages = f.source.page_list(&chapter()).await.unwrap();
-    let image = f.source.fetch_image(&pages[0], None).await.unwrap();
+    let image = f
+        .source
+        .fetch_image(pages.first().unwrap(), None)
+        .await
+        .unwrap();
     assert_eq!(image.body, b"original");
     f.verify();
 }
@@ -265,7 +274,7 @@ async fn preference_applies_to_browse_and_related() {
         .await
         .unwrap();
     assert_eq!(mangas.len(), 1);
-    assert_eq!(mangas[0].url, "b");
+    assert_eq!(mangas.first().unwrap().url, "b");
     f.verify();
 }
 
@@ -301,7 +310,7 @@ async fn reset_loads_filters_and_search_uses_selected_values() {
         Some(Filter::Header { .. })
     ));
     assert_eq!(
-        f.source.filters().await.unwrap()[2],
+        *f.source.filters().await.unwrap().get(2).unwrap(),
         Filter::Select {
             name: "Category".into(),
             values: vec!["All".into(), "Slice of Life".into()],
@@ -366,16 +375,19 @@ async fn resolved_series_and_paginated_chapters() {
         .await
         .unwrap();
     assert_eq!(update.chapters.len(), 2);
-    assert_eq!(update.chapters[0].name, "Chapter 2.5: Extra");
+    assert_eq!(update.chapters.first().unwrap().name, "Chapter 2.5: Extra");
     assert_eq!(
-        update.chapters[0].chapter_number.to_bits(),
+        update.chapters.first().unwrap().chapter_number.to_bits(),
         2.5_f32.to_bits()
     );
     assert_eq!(
-        update.chapters[0].scanlator.as_deref(),
+        update.chapters.first().unwrap().scanlator.as_deref(),
         Some("WebtoonLib AI")
     );
-    assert_eq!(update.chapters[1].scanlator.as_deref(), Some("Group"));
-    assert_eq!(update.chapters[1].url, "book/one");
+    assert_eq!(
+        update.chapters.get(1).unwrap().scanlator.as_deref(),
+        Some("Group")
+    );
+    assert_eq!(update.chapters.get(1).unwrap().url, "book/one");
     f.verify();
 }

@@ -2,17 +2,17 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -26,7 +26,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => {
             base.join(value).map_or_else(|_| String::new(), Into::into)
@@ -35,7 +35,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -53,18 +53,23 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn img_attr(el: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn img_attr(el: ElementRef<'_>, base: &Url) -> String {
     if let Some(srcset) = el.attr("srcset") {
         return srcset.split(' ').next().unwrap_or("").to_owned();
     }

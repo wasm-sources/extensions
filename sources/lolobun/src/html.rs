@@ -7,19 +7,19 @@ use url::Url;
 static BASE_SELECTOR: LazyLock<Option<Selector>> =
     LazyLock::new(|| Selector::parse("base[href]").ok());
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn select_first<'a>(
+pub(crate) fn select_first<'a>(
     document: &'a Html,
     css: &str,
 ) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(document.select(&parse_selector(css)?).next())
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -28,7 +28,7 @@ pub fn jsoup_text(element: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     let Some(value) = element.attr(attribute).map(str::trim) else {
         return String::new();
     };
@@ -45,7 +45,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     base.join(value).map_or_default(Into::into)
 }
 
-pub fn document_base(document: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(document: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Some(selector) = BASE_SELECTOR.as_ref()

@@ -41,12 +41,18 @@ struct Move {
     transform: Transform,
 }
 
-pub fn descramble_image(bytes: &[u8], mode: &str, args: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble_image(
+    bytes: &[u8],
+    mode: &str,
+    args: &str,
+) -> Result<Vec<u8>, SourceError> {
     let img = image::load_from_memory(bytes)
         .map_err(|error| SourceError::Other(format!("Failed to decode image: {error}")))?
         .to_rgba8();
-    let width = img.width() as usize;
-    let height = img.height() as usize;
+    let width =
+        usize::try_from(img.width()).map_err(|error| SourceError::Other(error.to_string()))?;
+    let height =
+        usize::try_from(img.height()).map_err(|error| SourceError::Other(error.to_string()))?;
     let pixels: Vec<Rgba<u8>> = img.pixels().copied().collect();
 
     let out_pixels = if mode == "canva" {
@@ -159,35 +165,35 @@ fn build_canva_moves(
             canva_shuffle(&mut sa, &mut pair_rng);
             canva_shuffle(&mut sb, &mut pair_rng);
             let count = sa.len().min(sb.len());
-            for i in 0..count {
+            for (i, (&a, &b)) in sa.iter().zip(&sb).enumerate() {
                 let mut rng_ab = SeedRandom::new(&format!("{key}|tf|AtoB|{label_a}|{i}"));
                 moves.insert(
-                    sa[i],
+                    a,
                     Move {
-                        src: sb[i],
+                        src: b,
                         transform: canva_transform(&mut rng_ab, true, false),
                     },
                 );
             }
-            for i in 0..count {
+            for (i, (&a, &b)) in sa.iter().zip(&sb).enumerate() {
                 let mut rng_ba = SeedRandom::new(&format!("{key}|tf|BtoA|{label_b}|{i}"));
                 moves.insert(
-                    sb[i],
+                    b,
                     Move {
-                        src: sa[i],
+                        src: a,
                         transform: canva_transform(&mut rng_ba, true, false),
                     },
                 );
             }
             canva_rest_moves(
-                &sa[count..],
+                sa.split_at(count).1,
                 &format!("{key}|perm|A|{label_a}"),
                 &format!("{key}|tf|A|{label_a}|rest"),
                 square,
                 &mut moves,
             );
             canva_rest_moves(
-                &sb[count..],
+                sb.split_at(count).1,
                 &format!("{key}|perm|B|{label_b}"),
                 &format!("{key}|tf|B|{label_b}|rest"),
                 square,
@@ -197,12 +203,12 @@ fn build_canva_moves(
             let mut order = members.clone();
             let mut perm_rng = SeedRandom::new(&format!("{key}|perm|{label_a}"));
             canva_shuffle(&mut order, &mut perm_rng);
-            for (i, &slot) in members.iter().enumerate() {
+            for (i, (&slot, src)) in members.iter().zip(order).enumerate() {
                 let mut tf_rng = SeedRandom::new(&format!("{key}|tf|self|{label_a}|{i}"));
                 moves.insert(
                     slot,
                     Move {
-                        src: order[i],
+                        src,
                         transform: canva_transform(&mut tf_rng, false, square),
                     },
                 );
@@ -225,12 +231,12 @@ fn canva_rest_moves(
     let mut order = rest.to_vec();
     let mut perm_rng = SeedRandom::new(perm_seed);
     canva_shuffle(&mut order, &mut perm_rng);
-    for (i, &slot) in rest.iter().enumerate() {
+    for (i, (&slot, src)) in rest.iter().zip(order).enumerate() {
         let mut tf_rng = SeedRandom::new(&format!("{tf_seed}|{i}"));
         moves.insert(
             slot,
             Move {
-                src: order[i],
+                src,
                 transform: canva_transform(&mut tf_rng, false, square),
             },
         );
@@ -238,9 +244,11 @@ fn canva_rest_moves(
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
-    clippy::cast_sign_loss
+    clippy::cast_sign_loss,
+    reason = "Preserve the upstream numeric rounding and conversion rules"
 )]
 fn canva_split(total: usize, rng: &mut SeedRandom) -> Vec<usize> {
     let mut count = ((total as f64 / CANVA_TARGET).round() as usize).max(1);
@@ -260,9 +268,11 @@ fn canva_split(total: usize, rng: &mut SeedRandom) -> Vec<usize> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
-    clippy::cast_sign_loss
+    clippy::cast_sign_loss,
+    reason = "Preserve the upstream numeric rounding and conversion rules"
 )]
 fn canva_shuffle(list: &mut [usize], rng: &mut SeedRandom) {
     for i in (1..list.len()).rev() {
@@ -271,7 +281,12 @@ fn canva_shuffle(list: &mut [usize], rng: &mut SeedRandom) {
     }
 }
 
-#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+#[expect(
+    clippy::as_conversions,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "Preserve the upstream numeric rounding and conversion rules"
+)]
 fn canva_transform(rng: &mut SeedRandom, swap: bool, square: bool) -> Transform {
     let rot = if swap {
         if rng.next_double() < 0.5 { 1 } else { 3 }
@@ -289,7 +304,12 @@ fn canva_transform(rng: &mut SeedRandom, swap: bool, square: bool) -> Transform 
     }
 }
 
-#[expect(clippy::cast_possible_wrap, clippy::cast_sign_loss)]
+#[expect(
+    clippy::as_conversions,
+    clippy::cast_possible_wrap,
+    clippy::cast_sign_loss,
+    reason = "Preserve the upstream numeric rounding and conversion rules"
+)]
 fn draw_canva(
     pixels: &[Rgba<u8>],
     width: usize,
@@ -350,7 +370,11 @@ fn descramble_canva2(
 ) -> Vec<Rgba<u8>> {
     let h1 = sha256_hex(format!("{chapter_id}{CANVA2_SALT}").as_bytes());
     let h2 = Sha256::digest(format!("{h1}:nxn:{CANVA2_GRID}:{width}x{height}").as_bytes());
-    let seed = u32::from_be_bytes([h2[0], h2[1], h2[2], h2[3]]);
+    let mut seed_bytes = [0; 4];
+    for (dest, byte) in seed_bytes.iter_mut().zip(h2) {
+        *dest = byte;
+    }
+    let seed = u32::from_be_bytes(seed_bytes);
     let mut rng = Mulberry32 { state: seed };
 
     let tile_w = width / CANVA2_GRID;
@@ -461,9 +485,11 @@ impl Mulberry32 {
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         clippy::cast_possible_truncation,
-        clippy::cast_sign_loss
+        clippy::cast_sign_loss,
+        reason = "Preserve the upstream numeric rounding and conversion rules"
     )]
     fn next_usize(&mut self, bound: usize) -> usize {
         (self.next_double() * bound as f64) as usize
@@ -477,6 +503,10 @@ struct SeedRandom {
 }
 
 impl SeedRandom {
+    #[expect(
+        clippy::indexing_slicing,
+        reason = "Seed indices are masked to the 256-slot state and the effective key is never empty"
+    )]
     fn new(seed: &str) -> Self {
         let mut key = [0usize; SEED_WIDTH];
         let mut smear = 0usize;
@@ -508,6 +538,10 @@ impl SeedRandom {
         rng
     }
 
+    #[expect(
+        clippy::indexing_slicing,
+        reason = "The generator masks each index to the width of the 256-entry state"
+    )]
     fn g(&mut self, count: usize) -> u64 {
         let mut r = 0u64;
         for _ in 0..count {
@@ -517,12 +551,17 @@ impl SeedRandom {
             let sj = self.s[self.j];
             self.s[self.i] = sj;
             self.s[self.j] = t;
-            r = r.wrapping_mul(SEED_WIDTH as u64) + self.s[SEED_MASK & (sj + t)] as u64;
+            r = r.wrapping_mul(u64::try_from(SEED_WIDTH).unwrap_or(u64::MAX))
+                + u64::try_from(self.s[SEED_MASK & (sj + t)]).unwrap_or(u64::MAX);
         }
         r
     }
 
-    #[expect(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_precision_loss,
+        reason = "Preserve the upstream numeric rounding and conversion rules"
+    )]
     fn next_double(&mut self) -> f64 {
         let mut n = self.g(SEED_CHUNKS) as f64;
         let mut d = SEED_STARTDENOM;
@@ -553,11 +592,9 @@ fn sha256_hex(data: &[u8]) -> String {
 }
 
 fn encode_hex(bytes: &[u8]) -> String {
-    const HEX: &[u8; 16] = b"0123456789abcdef";
     let mut out = String::with_capacity(bytes.len() * 2);
     for &byte in bytes {
-        out.push(char::from(HEX[(byte >> 4) as usize]));
-        out.push(char::from(HEX[(byte & 0x0f) as usize]));
+        let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02x}"));
     }
     out
 }

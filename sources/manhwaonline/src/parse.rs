@@ -20,7 +20,7 @@ fn missing(what: &str) -> SourceError {
     SourceError::Other(format!("missing {what}"))
 }
 
-pub fn blank_manga(url: String) -> SManga {
+pub(crate) fn blank_manga(url: String) -> SManga {
     SManga {
         url,
         title: None,
@@ -37,7 +37,7 @@ pub fn blank_manga(url: String) -> SManga {
     }
 }
 
-pub fn parse_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let mut mangas = Vec::new();
     for card in select_all(root, "article.chapter-card")? {
@@ -68,7 +68,7 @@ fn link_path(base: &Url, link: ElementRef<'_>) -> Result<String, SourceError> {
         .map_err(|error| SourceError::Other(format!("url {absolute}: {error}")))
 }
 
-pub fn parse_details(manga: SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(manga: SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title_el = select_first(root, "h1.comic-title")?.ok_or_else(|| missing("title"))?;
     let title = jsoup_text(title_el);
@@ -144,7 +144,7 @@ fn parse_description(
     Ok(description.build())
 }
 
-pub fn parse_chapters(doc: &Html, location: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, location: &Url) -> Result<Vec<SChapter>, SourceError> {
     let manga_path = location.path().to_owned();
     let mut chapters = Vec::new();
     for row in select_all(doc.root_element(), ".chapter-list-full .chapter-row-full")? {
@@ -170,7 +170,7 @@ pub fn parse_chapters(doc: &Html, location: &Url) -> Result<Vec<SChapter>, Sourc
     Ok(chapters)
 }
 
-pub fn parse_date(text: &str) -> i64 {
+pub(crate) fn parse_date(text: &str) -> i64 {
     let Ok(date) = NaiveDate::parse_from_str(text, DATE_FORMAT) else {
         return 0;
     };
@@ -182,7 +182,7 @@ pub fn parse_date(text: &str) -> i64 {
         .map_or(0, |local| local.with_timezone(&Utc).timestamp_millis())
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let images = select_all(doc.root_element(), ".reader-pages img.reader-page")?;
     Ok(images
         .into_iter()

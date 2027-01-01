@@ -112,10 +112,10 @@ impl MH1234 {
                     .next()
                     .map_or_else(String::new, jsoup_text),
             ),
-            author: info
-                .first()
-                .map(|el| jsoup_text(*el))
-                .map(|text| text.strip_suffix(" 著").map_or(text.clone(), str::to_owned)),
+            author: info.first().map(|el| jsoup_text(*el)).map(|text| {
+                text.strip_suffix(" 著")
+                    .map_or_else(|| text.clone(), str::to_owned)
+            }),
             genre,
             status: match info
                 .get(1)
@@ -209,7 +209,8 @@ fn selected_value(changes: &[FilterChange], position: i32, options: &[(&str, &st
         .unwrap_or(0);
     options
         .get(index)
-        .map_or_else(|| options[0].1, |(_, value)| *value)
+        .or_else(|| options.first())
+        .map_or("", |(_, value)| *value)
         .to_owned()
 }
 
@@ -381,7 +382,7 @@ impl Source for MH1234 {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -397,7 +398,7 @@ impl Source for MH1234 {
 }
 
 fn redirect_url(response: &Response) -> Option<String> {
-    let peek = &response.body[..response.body.len().min(10_240)];
+    let peek = response.body.get(..response.body.len().min(10_240))?;
     let text = String::from_utf8_lossy(peek);
     REPLACE_URL_RE
         .as_ref()?
@@ -432,7 +433,7 @@ fn encode_path_segment(segment: &str) -> String {
         if keep {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

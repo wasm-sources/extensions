@@ -1,6 +1,6 @@
 use chrono::{Local, NaiveDate, TimeZone};
 
-pub fn parse_local_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_local_date(raw: Option<&str>) -> i64 {
     let Some(text) = raw.map(str::trim) else {
         return 0;
     };

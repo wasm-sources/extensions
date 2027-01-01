@@ -325,6 +325,10 @@ fn content_type(response: &Response) -> String {
         .to_owned()
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "Both permutation indices wrap modulo 256 in the 256-byte state"
+)]
 fn rc4(key: &[u8], data: &[u8]) -> Vec<u8> {
     let mut state: [u8; 256] = [0; 256];
     for (index, slot) in state.iter_mut().enumerate() {
@@ -531,7 +535,7 @@ impl Source for Cycomi {
         let url = self.image_url(page).await?;
         let fetched = self.decrypt_image(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -602,7 +606,7 @@ mod tests {
         };
         let chapter = chapter.to_s_chapter(true);
         assert_eq!(chapter.name, "🔒 第1話 - Sub");
-        assert_eq!(chapter.memo["titleId"], Value::from(139));
+        assert_eq!(*chapter.memo.get("titleId").unwrap(), Value::from(139));
         assert_eq!(chapter.date_upload, 0);
     }
 }

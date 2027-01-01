@@ -435,7 +435,11 @@ fn parse_instant(raw: &str) -> i64 {
 fn page_list_from(pages: &Value) -> Result<Vec<Page>, SourceError> {
     let page = match pages {
         Value::Array(items) => items.first().cloned().unwrap_or(Value::Null),
-        other => other.clone(),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::String(_)
+        | Value::Object(_)) => other.clone(),
     };
     if page.is_null() {
         return Ok(Vec::new());
@@ -599,7 +603,7 @@ impl Source for SpicyScan {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -631,9 +635,9 @@ mod tests {
             },
             ..SearchStates::default()
         };
-        states.origin.selected[0] = true;
-        states.genre.selected[1] = true;
-        states.genre.selected[2] = true;
+        *states.origin.selected.first_mut().unwrap() = true;
+        *states.genre.selected.get_mut(1).unwrap() = true;
+        *states.genre.selected.get_mut(2).unwrap() = true;
         let url = build_search_url(1, "", &states).unwrap();
         assert_eq!(
             url.as_str(),

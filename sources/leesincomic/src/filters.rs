@@ -1,21 +1,21 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRE_NAME: &str = "Thể loại";
-pub const STATUS_NAME: &str = "Tình trạng";
-pub const SORT_NAME: &str = "Sắp xếp";
+pub(crate) const GENRE_NAME: &str = "Thể loại";
+pub(crate) const STATUS_NAME: &str = "Tình trạng";
+pub(crate) const SORT_NAME: &str = "Sắp xếp";
 
-pub const STATUS_VALUES: &[&str] = &["Tất cả", "Đang ra", "Hoàn thành"];
-pub const SORT_VALUES: &[&str] = &[
+pub(crate) const STATUS_VALUES: &[&str] = &["Tất cả", "Đang ra", "Hoàn thành"];
+pub(crate) const SORT_VALUES: &[&str] = &[
     "Lượt xem nhiều nhất",
     "Yêu thích nhất",
     "Đánh giá cao nhất",
     "Mới cập nhật",
 ];
 
-pub const ONGOING_LABEL: &str = "Đang tiến hành";
-pub const COMPLETED_LABELS: &[&str] = &["Hoàn thành", "Đã hoàn thành"];
+pub(crate) const ONGOING_LABEL: &str = "Đang tiến hành";
+pub(crate) const COMPLETED_LABELS: &[&str] = &["Hoàn thành", "Đã hoàn thành"];
 
-pub fn genre_filter(genres: &[String]) -> Filter {
+pub(crate) fn genre_filter(genres: &[String]) -> Filter {
     let mut values = vec!["Tất cả".to_owned()];
     values.extend(genres.iter().cloned());
     Filter::Select {
@@ -25,7 +25,7 @@ pub fn genre_filter(genres: &[String]) -> Filter {
     }
 }
 
-pub fn status_filter() -> Filter {
+pub(crate) fn status_filter() -> Filter {
     Filter::Select {
         name: STATUS_NAME.to_owned(),
         values: STATUS_VALUES
@@ -36,7 +36,7 @@ pub fn status_filter() -> Filter {
     }
 }
 
-pub fn sort_filter() -> Filter {
+pub(crate) fn sort_filter() -> Filter {
     Filter::Select {
         name: SORT_NAME.to_owned(),
         values: SORT_VALUES
@@ -47,7 +47,7 @@ pub fn sort_filter() -> Filter {
     }
 }
 
-pub fn select_state(changes: &[FilterChange], position: usize) -> usize {
+pub(crate) fn select_state(changes: &[FilterChange], position: usize) -> usize {
     let position = i32::try_from(position).unwrap_or(i32::MAX);
     changes
         .iter()
@@ -57,11 +57,11 @@ pub fn select_state(changes: &[FilterChange], position: usize) -> usize {
         .unwrap_or(0)
 }
 
-pub fn is_ongoing(status: Option<&str>) -> bool {
+pub(crate) fn is_ongoing(status: Option<&str>) -> bool {
     status.is_some_and(|status| status.eq_ignore_ascii_case(ONGOING_LABEL))
 }
 
-pub fn is_completed(status: Option<&str>) -> bool {
+pub(crate) fn is_completed(status: Option<&str>) -> bool {
     status.is_some_and(|status| {
         COMPLETED_LABELS
             .iter()
@@ -107,7 +107,13 @@ mod tests {
                 assert_eq!(values, vec!["Tất cả", "15", "Action"]);
                 assert_eq!(default, 0);
             }
-            _ => panic!("expected a select filter"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("expected a select filter"),
         }
     }
 }

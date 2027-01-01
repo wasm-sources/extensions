@@ -11,9 +11,9 @@ use url::Url;
 use crate::PROMPT;
 use ext_common::markdown::MarkdownDescription;
 
-pub const POST_DATE_ADDED: &str = "added";
-pub const POST_DATE_PUBLISHED: &str = "published";
-pub const POST_DATE_EDITED: &str = "edited";
+pub(crate) const POST_DATE_ADDED: &str = "added";
+pub(crate) const POST_DATE_PUBLISHED: &str = "published";
+pub(crate) const POST_DATE_EDITED: &str = "edited";
 
 const JST_OFFSET_SECS: i32 = 9 * 3600;
 const VALID_IMAGE_EXTENSIONS: &[&str] = &["png", "jpg", "gif", "jpeg", "webp"];
@@ -23,14 +23,14 @@ static POSTGRES_ARRAY_ELEMENT_REGEX: LazyLock<Option<Regex>> =
 static POSTGRES_ESCAPE_REGEX: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\\(.)").ok());
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoFavoritesDto {
+pub(crate) struct KemonoFavoritesDto {
     pub id: String,
     pub service: String,
     pub faved_seq: i64,
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoCreatorDto {
+pub(crate) struct KemonoCreatorDto {
     pub id: String,
     pub name: String,
     pub service: String,
@@ -50,17 +50,17 @@ const fn default_favorited() -> i32 {
 
 impl KemonoCreatorDto {
     #[must_use]
-    pub fn indexed_date(&self) -> i64 {
+    pub(crate) fn indexed_date(&self) -> i64 {
         value_to_epoch_millis(self.indexed.as_ref())
     }
 
     #[must_use]
-    pub fn updated_date(&self) -> i64 {
+    pub(crate) fn updated_date(&self) -> i64 {
         value_to_epoch_millis(self.updated.as_ref())
     }
 
     #[must_use]
-    pub fn to_smanga(&self, icon_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, icon_url: &str) -> SManga {
         SManga {
             url: format!("/{}/user/{}", self.service, self.id),
             title: Some(self.name.clone()),
@@ -72,7 +72,7 @@ impl KemonoCreatorDto {
     }
 
     #[must_use]
-    pub fn to_detailed_smanga(
+    pub(crate) fn to_detailed_smanga(
         &self,
         base_url: &str,
         icon_url: &str,
@@ -131,7 +131,7 @@ impl KemonoCreatorDto {
 }
 
 #[must_use]
-pub fn service_name(service: &str) -> String {
+pub(crate) fn service_name(service: &str) -> String {
     match service {
         "fanbox" => "Pixiv Fanbox".to_owned(),
         "subscribestar" => "SubscribeStar".to_owned(),
@@ -148,14 +148,14 @@ pub fn service_name(service: &str) -> String {
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoTagDto {
+pub(crate) struct KemonoTagDto {
     pub tag: String,
     #[serde(default)]
     pub post_count: i32,
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoAnnouncementDto {
+pub(crate) struct KemonoAnnouncementDto {
     pub content: String,
     #[serde(default)]
     added: Option<String>,
@@ -163,13 +163,13 @@ pub struct KemonoAnnouncementDto {
 
 impl KemonoAnnouncementDto {
     #[must_use]
-    pub fn added_date(&self) -> i64 {
+    pub(crate) fn added_date(&self) -> i64 {
         parse_kemono_date(self.added.as_deref(), 0)
     }
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoFancardDto {
+pub(crate) struct KemonoFancardDto {
     pub hash: String,
     pub ext: String,
     #[serde(default)]
@@ -178,7 +178,7 @@ pub struct KemonoFancardDto {
 
 impl KemonoFancardDto {
     #[must_use]
-    pub fn is_valid_image(&self) -> bool {
+    pub(crate) fn is_valid_image(&self) -> bool {
         let ext = self.ext.strip_prefix('.').unwrap_or(&self.ext);
         self.hash.len() >= 4
             && VALID_IMAGE_EXTENSIONS
@@ -187,12 +187,12 @@ impl KemonoFancardDto {
     }
 
     #[must_use]
-    pub fn added_date(&self) -> i64 {
+    pub(crate) fn added_date(&self) -> i64 {
         parse_kemono_date(self.added.as_deref(), JST_OFFSET_SECS)
     }
 
     #[must_use]
-    pub fn thumbnail_url(&self, img_url: &str) -> String {
+    pub(crate) fn thumbnail_url(&self, img_url: &str) -> String {
         let p1: String = self.hash.chars().take(2).collect();
         let p2: String = self.hash.chars().skip(2).take(2).collect();
         format!(
@@ -203,7 +203,7 @@ impl KemonoFancardDto {
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoPostResponseDto {
+pub(crate) struct KemonoPostResponseDto {
     pub post: KemonoPostDto,
     #[serde(default)]
     previews: Vec<KemonoFileDto>,
@@ -213,7 +213,7 @@ pub struct KemonoPostResponseDto {
 
 impl KemonoPostResponseDto {
     #[must_use]
-    pub fn servers(&self) -> HashMap<String, String> {
+    pub(crate) fn servers(&self) -> HashMap<String, String> {
         self.previews
             .iter()
             .chain(&self.attachments)
@@ -227,7 +227,7 @@ impl KemonoPostResponseDto {
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoPostDto {
+pub(crate) struct KemonoPostDto {
     id: String,
     pub service: String,
     user: String,
@@ -257,12 +257,12 @@ pub struct KemonoPostDto {
 
 impl KemonoPostDto {
     #[must_use]
-    pub fn post_path(&self) -> String {
+    pub(crate) fn post_path(&self) -> String {
         format!("/{}/user/{}/post/{}", self.service, self.user, self.id)
     }
 
     #[must_use]
-    pub fn matches(&self, query: &str) -> bool {
+    pub(crate) fn matches(&self, query: &str) -> bool {
         if query.is_empty() {
             return true;
         }
@@ -286,7 +286,7 @@ impl KemonoPostDto {
     }
 
     #[must_use]
-    pub fn images(&self) -> Vec<&KemonoFileDto> {
+    pub(crate) fn images(&self) -> Vec<&KemonoFileDto> {
         let mut seen = HashSet::new();
         self.files()
             .into_iter()
@@ -299,7 +299,7 @@ impl KemonoPostDto {
     }
 
     #[must_use]
-    pub fn zips(&self) -> Vec<&KemonoFileDto> {
+    pub(crate) fn zips(&self) -> Vec<&KemonoFileDto> {
         let mut seen = HashSet::new();
         self.files()
             .into_iter()
@@ -312,7 +312,7 @@ impl KemonoPostDto {
     }
 
     #[must_use]
-    pub fn has_content(&self, include_zips: bool) -> bool {
+    pub(crate) fn has_content(&self, include_zips: bool) -> bool {
         !self.images().is_empty()
             || (include_zips && !self.zips().is_empty())
             || if self.content.is_some() {
@@ -324,7 +324,7 @@ impl KemonoPostDto {
             }
     }
 
-    pub fn content_images(&self, base: &str) -> Vec<String> {
+    pub(crate) fn content_images(&self, base: &str) -> Vec<String> {
         static IMAGES: LazyLock<Option<scraper::Selector>> =
             LazyLock::new(|| scraper::Selector::parse("img[src^='/']").ok());
         let (Some(html), Some(selector)) = (&self.content, IMAGES.as_ref()) else {
@@ -337,7 +337,7 @@ impl KemonoPostDto {
             .collect()
     }
 
-    pub fn fill_servers(&mut self, servers: &HashMap<String, String>) {
+    pub(crate) fn fill_servers(&mut self, servers: &HashMap<String, String>) {
         if let Some(file) = &mut self.file {
             fill_file_server(file, servers);
         }
@@ -389,7 +389,7 @@ impl KemonoPostDto {
     }
 
     #[must_use]
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         creator: Option<&str>,
         base_url: &str,
@@ -425,7 +425,7 @@ impl KemonoPostDto {
     }
 
     #[must_use]
-    pub fn to_schapter(&self, date_pref: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, date_pref: &str) -> SChapter {
         let post_date = self.parse_date(date_pref);
         SChapter {
             url: self.post_path(),
@@ -447,7 +447,7 @@ fn fill_file_server(file: &mut KemonoFileDto, servers: &HashMap<String, String>)
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct KemonoFileDto {
+pub(crate) struct KemonoFileDto {
     #[serde(default)]
     pub path: Option<String>,
     #[serde(default)]
@@ -458,7 +458,7 @@ pub struct KemonoFileDto {
 
 impl KemonoFileDto {
     #[must_use]
-    pub fn data_url(&self) -> String {
+    pub(crate) fn data_url(&self) -> String {
         format!(
             "{}/data{}",
             self.server.as_deref().unwrap_or_default(),
@@ -467,7 +467,7 @@ impl KemonoFileDto {
     }
 
     #[must_use]
-    pub fn thumbnail_url(&self, img_url: &str) -> String {
+    pub(crate) fn thumbnail_url(&self, img_url: &str) -> String {
         format!(
             "{img_url}/thumbnail/data{}",
             self.path.as_deref().unwrap_or_default()
@@ -475,7 +475,7 @@ impl KemonoFileDto {
     }
 
     #[must_use]
-    pub fn image_url(
+    pub(crate) fn image_url(
         &self,
         img_url: &str,
         has_full: Option<bool>,
@@ -502,7 +502,7 @@ impl KemonoFileDto {
 }
 
 #[must_use]
-pub fn is_image_file(path: &str) -> bool {
+pub(crate) fn is_image_file(path: &str) -> bool {
     let ext = path.rsplit('.').next().unwrap_or_default();
     VALID_IMAGE_EXTENSIONS
         .iter()
@@ -510,7 +510,7 @@ pub fn is_image_file(path: &str) -> bool {
 }
 
 #[must_use]
-pub fn parse_tags(value: Option<&Value>) -> Vec<String> {
+pub(crate) fn parse_tags(value: Option<&Value>) -> Vec<String> {
     match value {
         Some(Value::Array(items)) => items
             .iter()
@@ -551,7 +551,7 @@ pub fn parse_tags(value: Option<&Value>) -> Vec<String> {
 }
 
 #[must_use]
-pub fn parse_kemono_date(input: Option<&str>, zone_offset_secs: i32) -> i64 {
+pub(crate) fn parse_kemono_date(input: Option<&str>, zone_offset_secs: i32) -> i64 {
     let Some(raw) = input.map(str::trim).filter(|s| !s.is_empty()) else {
         return 0;
     };
@@ -574,6 +574,7 @@ pub fn parse_kemono_date(input: Option<&str>, zone_offset_secs: i32) -> i64 {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "matches Kotlin doubleOrNull?.times(1000)?.toLong()"
 )]

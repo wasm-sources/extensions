@@ -166,7 +166,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<Vec<_>>()
         .join("")
@@ -330,7 +335,7 @@ impl RawLazy {
             return true;
         }
         let labels: Vec<&str> = url_host.split('.').collect();
-        labels.len() == 2 && labels[0] == base_host.split('.').next().unwrap_or_default()
+        matches!(labels.as_slice(), [label,_] if *label == base_host.split('.').next().unwrap_or_default())
     }
 
     async fn get_doc(&self, url: String) -> Result<Html, SourceError> {
@@ -354,6 +359,7 @@ impl RawLazy {
         let doc = self.get_doc(format!("{}/", self.base_url())).await?;
         let config = extract_zing_config(&doc)?;
         *guard = Some(config.nonce.clone());
+        drop(guard);
         Ok(config.nonce)
     }
 
@@ -455,12 +461,12 @@ impl RawLazy {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|iter| iter.filter(|s| !s.is_empty()).collect());
-        if segments.len() == 2 && segments[0] == GENRE_PATH {
+        if segments.len() == 2 && *segments.first().ok_or(SourceError::NotFound)? == GENRE_PATH {
             let mut cat_url = Url::parse(&format!("{}{CATEGORIES_PATH}", self.base_url()))
                 .map_err(|error| SourceError::Other(format!("invalid category url: {error}")))?;
             cat_url
                 .query_pairs_mut()
-                .append_pair("slug", segments[1])
+                .append_pair("slug", segments.get(1).ok_or(SourceError::NotFound)?)
                 .append_pair("_fields", "id,name");
             let response = self
                 .net
@@ -481,10 +487,20 @@ impl RawLazy {
                 .map(Some);
         }
         let base = self.base_url();
-        let manga_url = if segments.len() == 2 && segments[0] == MANGA_PATH {
-            format!("{base}/{MANGA_PATH}/{}/", segments[1])
+        let manga_url = if segments.len() == 2
+            && *segments.first().ok_or(SourceError::NotFound)? == MANGA_PATH
+        {
+            format!(
+                "{base}/{MANGA_PATH}/{}/",
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            )
         } else if segments.len() == 1 {
-            let chapter_doc = self.get_doc(format!("{base}/{}/", segments[0])).await?;
+            let chapter_doc = self
+                .get_doc(format!(
+                    "{base}/{}/",
+                    *segments.first().ok_or(SourceError::NotFound)?
+                ))
+                .await?;
             let link_sel = selector(".manga-name a")?;
             let Some(href) = chapter_doc
                 .select(&link_sel)
@@ -524,7 +540,7 @@ impl Source for RawLazy {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let Some(genres) = self.cached_genres() else {
-            let _ = self.load_filter_data().await;
+            let _preload = self.load_filter_data().await;
             return Ok(vec![Filter::Header {
                 name: FILTER_FETCH_HINT.to_owned(),
             }]);
@@ -725,7 +741,7 @@ impl Source for RawLazy {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

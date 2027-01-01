@@ -74,7 +74,11 @@ impl LanorTrad {
         let page_files = js::chapter_page_files(&body)?;
         let index = match index {
             Value::Object(map) => map,
-            _ => Map::new(),
+            Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Array(_) => Map::new(),
         };
         Ok(ChapterData { index, page_files })
     }
@@ -247,7 +251,7 @@ impl Source for LanorTrad {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

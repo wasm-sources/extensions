@@ -34,7 +34,7 @@ const COMPLETED: i32 = 2;
 const UNKNOWN: i32 = 0;
 const CANONICAL_SUFFIX: &str = "bz/";
 
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 4] = &[
     ("mangabz.com", "https://mangabz.com"),
     ("xmanhua.com", "https://xmanhua.com"),
     ("yymanhua.com", "https://yymanhua.com"),
@@ -42,7 +42,7 @@ const MIRRORS: &[(&str, &str)] = &[
 ];
 
 const MIRROR_SUFFIXES: &[&str] = &["bz/", "xm/", "yy/", "yy/"];
-const MIRROR_COOKIES: &[&str] = &[
+const MIRROR_COOKIES: &[&str; 4] = &[
     "mangabz_lang",
     "xmanhua_lang",
     "yymanhua_lang",
@@ -66,16 +66,15 @@ impl ImageCache {
         }
     }
 
-    fn entry(&mut self, chapter_id: i64, page_count: usize) -> &mut Vec<Option<String>> {
+    fn entry(&mut self, chapter_id: i64, page_count: usize) -> Option<&mut Vec<Option<String>>> {
         if let Some(index) = self.entries.iter().position(|(id, _)| *id == chapter_id) {
-            return &mut self.entries[index].1;
+            return Some(&mut self.entries.get_mut(index)?.1);
         }
         self.entries.push((chapter_id, vec![None; page_count + 1]));
         if self.entries.len() > 10 {
             self.entries.remove(0);
         }
-        let last = self.entries.len() - 1;
-        &mut self.entries[last].1
+        Some(&mut self.entries.last_mut()?.1)
     }
 }
 
@@ -195,9 +194,10 @@ impl MangabzTheme {
 
     fn cached_path(&self, chapter_id: i64, page_count: usize, index: usize) -> Option<String> {
         let mut cache = self.image_cache.lock().ok()?;
-        let entry = cache.entry(chapter_id, page_count);
+        let entry = cache.entry(chapter_id, page_count)?;
         let prefix = entry.first()?.clone()?;
         let path = entry.get(index)?.clone()?;
+        drop(cache);
         Some(format!("{prefix}{path}"))
     }
 
@@ -212,7 +212,9 @@ impl MangabzTheme {
         let Ok(mut cache) = self.image_cache.lock() else {
             return;
         };
-        let entry = cache.entry(chapter_id, page_count);
+        let Some(entry) = cache.entry(chapter_id, page_count) else {
+            return;
+        };
         if let Some(slot) = entry.first_mut() {
             *slot = Some(prefix.to_owned());
         }
@@ -567,7 +569,12 @@ impl Source for MangabzTheme {
         if let Some((chapter_id, page_count)) = cache_key {
             self.store_paths(chapter_id, page_count, &prefix, &paths, position);
         }
-        Ok(format!("{prefix}{}", paths[0]))
+        Ok(format!(
+            "{prefix}{}",
+            *paths
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid paths index".to_owned()))?
+        ))
     }
 
     async fn fetch_image(
@@ -581,7 +588,7 @@ impl Source for MangabzTheme {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -618,11 +625,11 @@ mod tests {
     #[test]
     fn list_urls_match_the_original_layout() {
         assert_eq!(
-            format!("{}/manga-list-p{}/", MIRRORS[0].1, 2),
+            format!("{}/manga-list-p{}/", MIRRORS.first().unwrap().1, 2),
             "https://mangabz.com/manga-list-p2/"
         );
         assert_eq!(
-            format!("{}/manga-list-0-0-2-p{}/", MIRRORS[0].1, 1),
+            format!("{}/manga-list-0-0-2-p{}/", MIRRORS.first().unwrap().1, 1),
             "https://mangabz.com/manga-list-0-0-2-p1/"
         );
     }
@@ -654,7 +661,9 @@ mod tests {
         assert_eq!(
             format!(
                 "{}{}chapterimage.ashx?cid={chapter_id}&page={}#{page_count}",
-                MIRRORS[0].1, chapter.url, 1
+                MIRRORS.first().unwrap().1,
+                chapter.url,
+                1
             ),
             "https://mangabz.com/m271588/chapterimage.ashx?cid=271588&page=1#190"
         );

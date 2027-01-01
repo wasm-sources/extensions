@@ -4,7 +4,7 @@ use url::Url;
 
 use crate::html::{abs_url, img_attr, inside_noscript, jsoup_text, parse_selector, strip_domain};
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
     pp_layout: bool,
@@ -112,7 +112,7 @@ fn has_header_h1_sibling_ancestor(el: ElementRef<'_>, h1_sel: &Selector) -> bool
     })
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     doc: &Html,
     manga_url: &str,
     base_url: &str,
@@ -188,7 +188,11 @@ fn capitalize_first(text: &str) -> String {
     }
 }
 
-pub fn parse_pages(doc: &Html, base: &Url, pp_layout: bool) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(
+    doc: &Html,
+    base: &Url,
+    pp_layout: bool,
+) -> Result<Vec<Page>, SourceError> {
     let imgs: Vec<ElementRef<'_>> = if pp_layout {
         let sel = parse_selector("div.pp-comic-content img")?;
         doc.select(&sel).collect()
@@ -247,10 +251,27 @@ mod tests {
         );
         let page = parse_manga_list(&doc, &base("https://chochox.com/porno/page/1"), false)?;
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/comic-1/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Comic 1"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/comic-1/"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Comic 1")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://chochox.com/real.jpg")
         );
         assert!(page.has_next_page);
@@ -279,10 +300,27 @@ mod tests {
         );
         let page = parse_manga_list(&doc, &base("https://vercomicsporno.com/tags/anal"), true)?;
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/a-comic");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("A Comic"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/a-comic"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("A Comic")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://vercomicsporno.com/a.jpg")
         );
         assert!(page.has_next_page);
@@ -337,11 +375,19 @@ mod tests {
         let pages = parse_pages(&doc, &base("https://chochox.com/comic-1/"), false)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://chochox.com/1.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://chochox.com/2.jpg")
         );
         Ok(())

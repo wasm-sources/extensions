@@ -187,7 +187,7 @@ impl Source for Japscan {
     }
 
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         let manga = self.by_url(&url).await?.ok_or(SourceError::NotFound)?;
         Ok(ResolvedResource::Manga {
             manga,
@@ -224,7 +224,7 @@ impl Source for Japscan {
             self.fetch_thumbnail(&url).await?
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

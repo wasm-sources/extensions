@@ -5,7 +5,7 @@ use url::Url;
 
 use crate::html::{abs_url, own_text, parse_selector, strip_domain};
 
-pub fn search_slugs(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
+pub(crate) fn search_slugs(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
     let link_sel = parse_selector(r#"div > a[href*="/manga/"]"#)?;
     let img_sel = parse_selector("img")?;
     let mut slugs = Vec::new();
@@ -25,7 +25,7 @@ pub fn search_slugs(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> 
     Ok(slugs)
 }
 
-pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     let button_sel = parse_selector("button")?;
     let svg_sel = parse_selector("svg")?;
     Ok(doc
@@ -33,7 +33,7 @@ pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
         .any(|button| button.select(&svg_sel).next().is_some()))
 }
 
-pub fn chapter_items(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapter_items(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = parse_selector("div a")?;
     let time_sel = parse_selector("time")?;
     let name_sel = parse_selector("span")?;
@@ -56,11 +56,11 @@ pub fn chapter_items(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErro
     Ok(chapters)
 }
 
-pub fn parse_date(text: &str) -> i64 {
+pub(crate) fn parse_date(text: &str) -> i64 {
     DateTime::parse_from_rfc3339(text).map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("section[data-image-data] img")?;
     Ok(doc
         .select(&img_sel)

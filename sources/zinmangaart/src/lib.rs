@@ -166,7 +166,7 @@ impl ZinMangaArt {
         let layout = self.site.url_layout;
         let slug = match layout {
             UrlLayout::MangaSlugChapterSlug => manga.url.as_str(),
-            _ => manga
+            UrlLayout::LegacyMangaPathChapterPath | UrlLayout::LegacyMangaPathChapterSlug => manga
                 .url
                 .trim_end_matches('/')
                 .rsplit('/')
@@ -308,7 +308,7 @@ impl Source for ZinMangaArt {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_to_file(&self.image_url(page).await?).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

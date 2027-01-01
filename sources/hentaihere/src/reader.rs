@@ -2,12 +2,12 @@ use ext_common::api::Page;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ReaderData {
+pub(crate) struct ReaderData {
     images: Vec<String>,
 }
 
 impl ReaderData {
-    pub fn to_page_list(&self) -> Vec<Page> {
+    pub(crate) fn to_page_list(&self) -> Vec<Page> {
         self.images
             .iter()
             .enumerate()
@@ -31,7 +31,10 @@ mod tests {
             serde_json::from_str(r#"{"images":["https://a/1.jpg","https://a/2.jpg"]}"#).unwrap();
         let pages = data.to_page_list();
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[1].index, 1);
-        assert_eq!(pages[1].image_url.as_deref(), Some("https://a/2.jpg"));
+        assert_eq!(pages.get(1).unwrap().index, 1);
+        assert_eq!(
+            pages.get(1).unwrap().image_url.as_deref(),
+            Some("https://a/2.jpg")
+        );
     }
 }

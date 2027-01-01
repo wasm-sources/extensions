@@ -13,7 +13,7 @@ const SCRIPT: &str = include_str!("crypto.bundle");
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Extensions<'a> {
+pub(crate) struct Extensions<'a> {
     k: &'static str,
     aa_req: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -68,7 +68,9 @@ impl AllManga {
                     }),
                 };
                 let data = self.graphql(QUERY, variables, Some(extensions)).await?;
-                let payload = data["tobeparsed"]
+                let payload = data
+                    .pointer("/tobeparsed")
+                    .unwrap_or(&serde_json::Value::Null)
                     .as_str()
                     .ok_or_else(|| error("Missing encrypted pages"))?;
                 let pages = crypto(session.as_ref(), &json!({"payload":payload})).await?;
@@ -108,7 +110,9 @@ impl AllManga {
 }
 
 fn parse_pages(data: &Value) -> Result<Vec<Page>, SourceError> {
-    let Some((server, images)) = data["chapterPages"]["edges"]
+    let Some((server, images)) = data
+        .pointer("/chapterPages/edges")
+        .unwrap_or(&serde_json::Value::Null)
         .as_array()
         .into_iter()
         .flatten()
@@ -153,7 +157,7 @@ fn parse_pages(data: &Value) -> Result<Vec<Page>, SourceError> {
         .collect()
 }
 
-pub fn image_url(url: &str, quality: Option<&str>) -> Result<String, SourceError> {
+pub(crate) fn image_url(url: &str, quality: Option<&str>) -> Result<String, SourceError> {
     let Some(width) = quality.filter(|w| *w != "original") else {
         return Ok(url.into());
     };
@@ -162,7 +166,7 @@ pub fn image_url(url: &str, quality: Option<&str>) -> Result<String, SourceError
     Ok(format!("{PROXY}/{host}{}?w={width}", url.path()))
 }
 
-pub fn image_request(url: &str) -> Result<Request, SourceError> {
+pub(crate) fn image_request(url: &str) -> Result<Request, SourceError> {
     let url = Url::parse(url).map_err(error)?;
     let request = Request::get(url.as_str())
         .header(

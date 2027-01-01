@@ -2,30 +2,35 @@ use ext_common::api::SourceError;
 use scraper::{Element, ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     append_text(el, &mut raw);
     normalize_text(&raw)
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_text(&raw)
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -39,14 +44,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw: &str) -> String {
+pub(crate) fn strip_domain(raw: &str) -> String {
     Url::parse("https://themanga.site").map_or_else(
         |_| raw.to_owned(),
         |base| {
@@ -57,7 +62,7 @@ pub fn strip_domain(raw: &str) -> String {
     )
 }
 
-pub fn meta(doc: &Html, label: &str) -> Option<String> {
+pub(crate) fn meta(doc: &Html, label: &str) -> Option<String> {
     let labels = Selector::parse(".meta-item-label").ok()?;
     for element in doc.select(&labels) {
         if own_text(element) != label {
@@ -78,21 +83,21 @@ pub fn meta(doc: &Html, label: &str) -> Option<String> {
     None
 }
 
-pub fn is_html_space(ch: char) -> bool {
+pub(crate) fn is_html_space(ch: char) -> bool {
     matches!(
         ch,
         ' ' | '\t' | '\n' | '\r' | '\u{c}' | '\u{1c}'..='\u{1f}' | '\u{a0}'
     )
 }
 
-pub fn normalize_text(text: &str) -> String {
+pub(crate) fn normalize_text(text: &str) -> String {
     text.split(is_html_space)
         .filter(|part| !part.is_empty())
         .collect::<Vec<_>>()
         .join(" ")
 }
 
-pub fn is_block(tag: &str) -> bool {
+pub(crate) fn is_block(tag: &str) -> bool {
     matches!(
         tag,
         "address"
@@ -161,7 +166,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

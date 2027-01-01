@@ -3,7 +3,7 @@ use std::collections::{HashMap, HashSet};
 use serde_json::{Map, Value};
 
 #[must_use]
-pub fn extract(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn extract(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
     let mut chunk_cache = HashMap::new();
     let mut model_cache = HashMap::new();
     for payload in extract_rsc_payloads(body, &mut chunk_cache, &mut model_cache) {
@@ -32,7 +32,7 @@ fn find_matching(value: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Va
                 .iter()
                 .find_map(|child| find_matching(child, predicate))
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -58,7 +58,7 @@ fn extract_rsc_payloads(
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             pos += 1;
             let Some(rel_comma) = body[pos..].find(',') else {
                 break;
@@ -173,7 +173,7 @@ fn resolve_refs(
             resolve_string_ref(s, chunk_cache, model_cache, resolving)
                 .unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
     }
 }
 
@@ -244,7 +244,7 @@ fn walk_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                 segment.parse::<usize>().ok().and_then(|idx| items.get(idx))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -263,13 +263,13 @@ fn resolve_map_ref(
     let mut out = Map::new();
     for entry in entries {
         let resolved = resolve_refs(entry, chunk_cache, model_cache, &guard);
-        let Some(pair) = resolved.as_array().filter(|p| p.len() == 2) else {
+        let Some([raw_key, value]) = resolved.as_array().map(Vec::as_slice) else {
             continue;
         };
-        let key = pair[0]
+        let key = raw_key
             .as_str()
-            .map_or_else(|| pair[0].to_string(), str::to_owned);
-        out.insert(key, pair[1].clone());
+            .map_or_else(|| raw_key.to_string(), str::to_owned);
+        out.insert(key, value.clone());
     }
     Some(Value::Object(out))
 }

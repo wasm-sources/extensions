@@ -1,26 +1,26 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub struct SelectList {
+pub(crate) struct SelectList {
     pub name: &'static str,
     pub param: &'static str,
     pub values: &'static [(&'static str, &'static str)],
 }
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Semua", ""),
     ("Manga", "manga"),
     ("Manhua", "manhua"),
     ("Manhwa", "manhwa"),
 ];
 
-pub const ORDERS: &[(&str, &str)] = &[
+pub(crate) const ORDERS: &[(&str, &str)] = &[
     ("Chapter Terbaru", "modified"),
     ("Komik Terbaru", "date"),
     ("Peringkat", "meta_value_num"),
     ("Acak", "rand"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Semua", ""),
     ("Academy", "academy"),
     ("Action", "action"),
@@ -122,9 +122,10 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Yuri", "yuri"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[("Semua", ""), ("Ongoing", "ongoing"), ("Tamat", "end")];
+pub(crate) const STATUSES: &[(&str, &str)] =
+    &[("Semua", ""), ("Ongoing", "ongoing"), ("Tamat", "end")];
 
-pub const FILTERS: &[SelectList] = &[
+pub(crate) const FILTERS: &[SelectList] = &[
     SelectList {
         name: "Tipe",
         param: "tipe",
@@ -152,7 +153,7 @@ pub const FILTERS: &[SelectList] = &[
     },
 ];
 
-pub fn selected_indexes(changes: &[FilterChange]) -> [usize; FILTERS.len()] {
+pub(crate) fn selected_indexes(changes: &[FilterChange]) -> [usize; FILTERS.len()] {
     let mut indexes = [0; FILTERS.len()];
     for change in changes {
         let Ok(position) = usize::try_from(change.position) else {
@@ -167,18 +168,22 @@ pub fn selected_indexes(changes: &[FilterChange]) -> [usize; FILTERS.len()] {
     indexes
 }
 
-pub fn query_params(indexes: &[usize; FILTERS.len()]) -> Vec<(&'static str, &'static str)> {
+pub(crate) fn query_params(indexes: &[usize; FILTERS.len()]) -> Vec<(&'static str, &'static str)> {
     FILTERS
         .iter()
         .zip(indexes)
         .filter_map(|(filter, index)| {
-            let value = filter.values.get(*index).unwrap_or(&filter.values[0]).1;
+            let value = filter
+                .values
+                .get(*index)
+                .or_else(|| filter.values.first())?
+                .1;
             (!value.is_empty()).then_some((filter.param, value))
         })
         .collect()
 }
 
-pub fn filter_list(indexes: &[usize; FILTERS.len()]) -> Vec<Filter> {
+pub(crate) fn filter_list(indexes: &[usize; FILTERS.len()]) -> Vec<Filter> {
     FILTERS
         .iter()
         .zip(indexes)
@@ -229,7 +234,7 @@ mod tests {
     fn the_filter_list_mirrors_the_select_tables() {
         let list = filter_list(&[0, 0, 1, 0, 2]);
         assert_eq!(list.len(), 5);
-        let Filter::Select { name, default, .. } = &list[2] else {
+        let Filter::Select { name, default, .. } = list.get(2).unwrap() else {
             panic!("expected a select filter");
         };
         assert_eq!(name, "Genre 1");

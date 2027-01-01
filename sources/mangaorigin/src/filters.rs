@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str] = &[
     "آليات",
     "أكشن",
     "ألعاب",
@@ -31,7 +31,7 @@ pub const GENRES: &[&str] = &[
     "ويبتون",
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![Filter::Select {
         name: "التصنيف".to_owned(),
         values: std::iter::once("الكل")
@@ -42,7 +42,7 @@ pub fn filter_list() -> Vec<Filter> {
     }]
 }
 
-pub fn selected_genre(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_genre(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .find(|change| change.position == 0)
@@ -61,13 +61,19 @@ mod tests {
     #[test]
     fn the_first_option_is_every_genre() {
         let filters = filter_list();
-        match &filters[0] {
+        match filters.first().unwrap() {
             Filter::Select { values, .. } => {
                 assert_eq!(values.len(), 29);
-                assert_eq!(values[0], "الكل");
-                assert_eq!(values[28], "ويبتون");
+                assert_eq!(*values.first().unwrap(), "الكل");
+                assert_eq!(*values.get(28).unwrap(), "ويبتون");
             }
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 

@@ -6,10 +6,10 @@ use serde_json::Value;
 
 use crate::markdown::MarkdownDescription;
 
-pub const IMAGE_CDN: &str = "https://static.galleryepic.xyz/image";
+pub(crate) const IMAGE_CDN: &str = "https://static.galleryepic.xyz/image";
 
 #[derive(Deserialize)]
-pub struct CosplayDto {
+pub(crate) struct CosplayDto {
     #[serde(rename = "createdAt")]
     created_at: String,
     cover: String,
@@ -77,7 +77,7 @@ impl ParodyDto {
 }
 
 #[derive(Deserialize)]
-pub struct AlbumDto {
+pub(crate) struct AlbumDto {
     #[serde(rename = "createdAt")]
     created_at: String,
     cover: String,
@@ -128,13 +128,13 @@ impl SerieDto {
     }
 }
 
-pub enum Gallery {
+pub(crate) enum Gallery {
     Cosplay(CosplayDto),
     Album(AlbumDto),
 }
 
 impl Gallery {
-    pub fn from_json(value: Value, cosplay: bool) -> Result<Self, SourceError> {
+    pub(crate) fn from_json(value: Value, cosplay: bool) -> Result<Self, SourceError> {
         if cosplay {
             serde_json::from_value(value)
                 .map(Self::Cosplay)
@@ -146,21 +146,21 @@ impl Gallery {
         }
     }
 
-    pub fn created_at(&self) -> &str {
+    pub(crate) fn created_at(&self) -> &str {
         match self {
             Self::Cosplay(dto) => &dto.created_at,
             Self::Album(dto) => &dto.created_at,
         }
     }
 
-    pub fn images(&self) -> &[String] {
+    pub(crate) fn images(&self) -> &[String] {
         match self {
             Self::Cosplay(dto) => &dto.images,
             Self::Album(dto) => &dto.images,
         }
     }
 
-    pub fn to_manga(&self, mut manga: SManga, lang: &str) -> Result<SManga, SourceError> {
+    pub(crate) fn to_manga(&self, mut manga: SManga, lang: &str) -> Result<SManga, SourceError> {
         match self {
             Self::Cosplay(dto) => {
                 let link = dto
@@ -176,7 +176,7 @@ impl Gallery {
                     .map(|parody| parody.parody_name(lang));
                 let mut title = format!("{coser} – {character} Cosplay");
                 if let Some(parody) = parody {
-                    let _ = write!(title, " ({parody})");
+                    let _formatted = write!(title, " ({parody})");
                 }
                 manga.title = Some(title);
                 manga.author = Some(coser.to_owned());

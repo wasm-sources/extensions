@@ -220,7 +220,7 @@ impl Source for BacaKomikPics {
             default: 0,
         }];
         let Some(genres) = self.cached_genres() else {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -386,7 +386,7 @@ impl Source for BacaKomikPics {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -502,7 +502,12 @@ fn field(scope: ElementRef<'_>, label: &str) -> Option<String> {
         match child.value() {
             Node::Element(element) if element.name() == "strong" => break,
             Node::Text(text) => out.push_str(&normalise_whitespace(&text.text)),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     let trimmed = out.trim().to_owned();
@@ -569,7 +574,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

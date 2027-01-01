@@ -233,12 +233,12 @@ fn multipart(parts: &[(&str, String)]) -> (String, Vec<u8>) {
     const BOUNDARY: &str = "----scanreaderFormBoundary7Mw2Kd9Qx4Ta";
     let mut body = String::new();
     for (name, value) in parts {
-        let _ = write!(
+        let _formatted = write!(
             body,
             "--{BOUNDARY}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n"
         );
     }
-    let _ = write!(body, "--{BOUNDARY}--\r\n");
+    let _formatted = write!(body, "--{BOUNDARY}--\r\n");
     (
         format!("multipart/form-data; boundary={BOUNDARY}"),
         body.into_bytes(),
@@ -325,7 +325,7 @@ impl Source for ScanReader {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

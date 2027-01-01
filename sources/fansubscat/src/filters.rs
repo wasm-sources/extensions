@@ -140,7 +140,7 @@ fn tristate_group(name: &str, labels: impl IntoIterator<Item = &'static str>) ->
     }
 }
 
-pub fn build_filter_list(is_hentai_site: bool) -> Vec<Filter> {
+pub(crate) fn build_filter_list(is_hentai_site: bool) -> Vec<Filter> {
     let mut filters = Vec::with_capacity(if is_hentai_site { 4 } else { 5 });
     filters.push(checkbox_group(
         "Tipus",
@@ -167,7 +167,7 @@ pub fn build_filter_list(is_hentai_site: bool) -> Vec<Filter> {
     filters
 }
 
-pub fn search_query_pairs(
+pub(crate) fn search_query_pairs(
     is_hentai_site: bool,
     query: &str,
     changes: &[FilterChange],
@@ -200,8 +200,8 @@ pub fn search_query_pairs(
     }
 
     let mut pairs = Vec::new();
-    let oneshot = manga_types[0];
-    let serialized = manga_types[1];
+    let oneshot = manga_types.first().copied().unwrap_or(false);
+    let serialized = manga_types.get(1).copied().unwrap_or(false);
     let type_value = match (oneshot, serialized) {
         (true, false) => "oneshot",
         (false, true) => "serialized",

@@ -311,7 +311,11 @@ impl Panel {
         Ok(SChapter {
             url,
             name,
-            #[expect(clippy::cast_precision_loss, reason = "SChapter.chapter_number is f32")]
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_precision_loss,
+                reason = "SChapter.chapter_number is f32"
+            )]
             chapter_number: number as f32,
             date_upload: self.date(),
             ..SChapter::default()
@@ -564,7 +568,7 @@ impl Source for Tinyview {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

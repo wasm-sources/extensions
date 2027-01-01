@@ -132,7 +132,7 @@ impl CosplayRule34 {
             let mut sizes = self
                 .page_sizes
                 .lock()
-                .map_err(|_| SourceError::Other("page size lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("page size lock poisoned".to_owned()))?;
             if page == 1 && next {
                 sizes.insert(list.clone(), mangas.len());
             }
@@ -512,7 +512,7 @@ impl Source for CosplayRule34 {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -596,10 +596,10 @@ mod tests {
         let base = Url::parse(BASE_URL).unwrap();
         let mangas = parse_cards(&doc, &base).unwrap();
         assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].url, "63830");
-        assert_eq!(mangas[0].title.as_deref(), Some("Yuzuki 13"));
+        assert_eq!(mangas.first().unwrap().url, "63830");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("Yuzuki 13"));
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://site/images/a.webp")
         );
     }

@@ -324,7 +324,7 @@ impl Source for Mangainua {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -463,7 +463,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(node) => Some(node.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -724,6 +729,7 @@ impl MarkdownText {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before cast"

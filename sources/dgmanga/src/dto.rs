@@ -2,7 +2,7 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct CatalogResponseDto {
+pub(crate) struct CatalogResponseDto {
     pub titles: Vec<SearchResponseTitlesDto>,
     pub page: i32,
     #[serde(rename = "totalPages")]
@@ -10,7 +10,7 @@ pub struct CatalogResponseDto {
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponseTitlesDto {
+pub(crate) struct SearchResponseTitlesDto {
     #[serde(rename = "_id")]
     id: String,
     title: String,
@@ -23,7 +23,7 @@ pub struct SearchResponseTitlesDto {
 
 impl SearchResponseTitlesDto {
     #[must_use]
-    pub fn to_smanga(&self, ignored_genres: &[String]) -> Option<SManga> {
+    pub(crate) fn to_smanga(&self, ignored_genres: &[String]) -> Option<SManga> {
         if !ignored_genres.is_empty()
             && self
                 .genres
@@ -45,7 +45,7 @@ impl SearchResponseTitlesDto {
 }
 
 #[derive(Deserialize)]
-pub struct SMangaDto {
+pub(crate) struct SMangaDto {
     #[serde(rename = "_id")]
     id: String,
     title: String,
@@ -72,7 +72,7 @@ pub struct SMangaDto {
 
 impl SMangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = self
             .description
             .clone()
@@ -137,13 +137,13 @@ fn manga_type(kind: Option<&str>) -> &'static str {
 }
 
 #[derive(Deserialize)]
-pub struct SMangaStaffDto {
+pub(crate) struct SMangaStaffDto {
     #[serde(default)]
     name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponseDto {
+pub(crate) struct ChapterResponseDto {
     #[serde(rename = "_id")]
     id: String,
     title: String,
@@ -163,7 +163,7 @@ pub struct ChapterResponseDto {
 
 impl ChapterResponseDto {
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let number = format_number(self.chapter_number);
         SChapter {
             url: format!("{}/{number}/{}", self.id, self.title),
@@ -186,7 +186,7 @@ impl ChapterResponseDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesList {
+pub(crate) struct PagesList {
     pub pages: Vec<String>,
 }
 

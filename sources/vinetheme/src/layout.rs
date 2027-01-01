@@ -34,7 +34,7 @@ fn invalid() -> SourceError {
 fn decode(value: &Value) -> Result<Vec<u8>, SourceError> {
     STANDARD
         .decode(value.as_str().ok_or_else(invalid)?)
-        .map_err(|_| invalid())
+        .map_err(|_error| invalid())
 }
 
 pub(super) async fn layout_key(
@@ -49,8 +49,8 @@ pub(super) async fn layout_key(
         )
         .await?
         .success()?;
-    let data: Value = serde_json::from_str(&response.text()).map_err(|_| invalid())?;
-    decode(&data["key"])
+    let data: Value = serde_json::from_str(&response.text()).map_err(|_error| invalid())?;
+    decode(data.pointer("/key").unwrap_or(&serde_json::Value::Null))
 }
 
 fn number(v: &Value) -> Result<u32, SourceError> {
@@ -60,27 +60,33 @@ fn number(v: &Value) -> Result<u32, SourceError> {
 }
 
 pub(super) fn layout_url(base: &str, page: &Value, key: &[u8]) -> Result<String, SourceError> {
-    let mut mac = Hmac::<Sha256>::new_from_slice(key).map_err(|_| invalid())?;
+    let mut mac = Hmac::<Sha256>::new_from_slice(key).map_err(|_error| invalid())?;
     mac.update(page["id"].as_str().ok_or_else(invalid)?.as_bytes());
-    let cipher = Aes256Gcm::new_from_slice(&mac.finalize().into_bytes()).map_err(|_| invalid())?;
+    let cipher =
+        Aes256Gcm::new_from_slice(&mac.finalize().into_bytes()).map_err(|_error| invalid())?;
     let iv: [u8; 12] = decode(&page["fragmentMapIv"])?
         .try_into()
-        .map_err(|_| invalid())?;
+        .map_err(|_error| invalid())?;
     let bytes = cipher
         .decrypt(&Nonce::from(iv), decode(&page["fragmentMap"])?.as_slice())
-        .map_err(|_| invalid())?;
-    let map: Value = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
-    let base = Url::parse(base).map_err(|_| invalid())?;
+        .map_err(|_error| invalid())?;
+    let map: Value = serde_json::from_slice(&bytes).map_err(|_error| invalid())?;
+    let base = Url::parse(base).map_err(|_error| invalid())?;
     let images = page["fragments"].as_array().ok_or_else(invalid)?;
     let mut parts = Vec::new();
-    for rect in map["fragments"].as_array().ok_or_else(invalid)? {
+    for rect in map
+        .pointer("/fragments")
+        .unwrap_or(&serde_json::Value::Null)
+        .as_array()
+        .ok_or_else(invalid)?
+    {
         let image = images
             .iter()
             .find(|v| v["fragmentIndex"] == rect["idx"])
             .ok_or_else(invalid)?;
         let url = base
             .join(image["imageUrl"].as_str().ok_or_else(invalid)?)
-            .map_err(|_| invalid())?;
+            .map_err(|_error| invalid())?;
         parts.push(Part {
             url: url.into(),
             x: number(&rect["x"])?,
@@ -90,14 +96,14 @@ pub(super) fn layout_url(base: &str, page: &Value, key: &[u8]) -> Result<String,
         });
     }
     let layout = Layout {
-        width: number(&map["w"])?,
-        height: number(&map["h"])?,
+        width: number(map.pointer("/w").unwrap_or(&serde_json::Value::Null))?,
+        height: number(map.pointer("/h").unwrap_or(&serde_json::Value::Null))?,
         parts,
     };
     let first = &layout.parts.first().ok_or_else(invalid)?.url;
     Ok(format!(
         "{first}#{}",
-        serde_json::to_string(&layout).map_err(|_| invalid())?
+        serde_json::to_string(&layout).map_err(|_error| invalid())?
     ))
 }
 
@@ -107,8 +113,8 @@ fn valid_size(width: u32, height: u32) -> bool {
 
 pub(super) async fn assemble(net: &Net, url: &str) -> Result<Fetched, SourceError> {
     let (first, json) = url.split_once('#').ok_or_else(invalid)?;
-    let layout: Layout = serde_json::from_str(json).map_err(|_| invalid())?;
-    let origin = Url::parse(first).map_err(|_| invalid())?.origin();
+    let layout: Layout = serde_json::from_str(json).map_err(|_error| invalid())?;
+    let origin = Url::parse(first).map_err(|_error| invalid())?.origin();
     if !valid_size(layout.width, layout.height)
         || layout.parts.first().is_none_or(|p| p.url != first)
     {
@@ -119,13 +125,13 @@ pub(super) async fn assemble(net: &Net, url: &str) -> Result<Fetched, SourceErro
         let width = part.width.saturating_add(1);
         let height = part.height.saturating_add(1);
         if !valid_size(width, height)
-            || Url::parse(&part.url).map_err(|_| invalid())?.origin() != origin
+            || Url::parse(&part.url).map_err(|_error| invalid())?.origin() != origin
         {
             return Err(invalid());
         }
         let response = net.send(Request::get(part.url)).await?.success()?;
         let image = image::load_from_memory(&response.body)
-            .map_err(|_| invalid())?
+            .map_err(|_error| invalid())?
             .into_rgb8();
         let tile = imageops::resize(&image, width, height, imageops::FilterType::Nearest);
         imageops::replace(&mut canvas, &tile, i64::from(part.x), i64::from(part.y));
@@ -133,7 +139,7 @@ pub(super) async fn assemble(net: &Net, url: &str) -> Result<Fetched, SourceErro
     let mut body = Vec::new();
     JpegEncoder::new_with_quality(&mut body, 90)
         .encode_image(&canvas)
-        .map_err(|_| invalid())?;
+        .map_err(|_error| invalid())?;
     Ok(Fetched {
         content_type: "image/jpeg".into(),
         body,
@@ -200,7 +206,7 @@ mod tests {
         };
         let url = format!(
             "{}#{}",
-            layout.parts[0].url,
+            layout.parts.first().unwrap().url,
             serde_json::to_string(&layout).unwrap()
         );
         let result = assemble(&Net::Host(Arc::new(Tiles)), &url).await.unwrap();

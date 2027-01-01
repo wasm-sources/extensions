@@ -72,9 +72,10 @@ pub fn site(stem: &str) -> Result<Site, String> {
 pub fn source_id(name: &str, lang: &str, version_id: i32) -> i64 {
     let key = format!("{}/{lang}/{version_id}", name.to_lowercase());
     let digest = Md5::digest(key.as_bytes());
-    let bytes = [
-        digest[0], digest[1], digest[2], digest[3], digest[4], digest[5], digest[6], digest[7],
-    ];
+    let mut bytes = [0; 8];
+    for (dest, byte) in bytes.iter_mut().zip(digest) {
+        *dest = byte;
+    }
     i64::from_be_bytes(bytes) & i64::MAX
 }
 
@@ -120,6 +121,6 @@ mod tests {
         let apecomics = site("apecomics").unwrap();
         assert_eq!(apecomics.base_url, "https://capitoons.com");
         assert_eq!(apecomics.order_options.len(), 5);
-        assert_eq!(apecomics.year_options[0].value, "2026");
+        assert_eq!(apecomics.year_options.first().unwrap().value, "2026");
     }
 }

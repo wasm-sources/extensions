@@ -1,21 +1,21 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const TYPE_POSITION: i32 = 1;
-pub const SORT_POSITION: i32 = 2;
-pub const CATEGORY_POSITION: i32 = 3;
-pub const GENRE_POSITION: i32 = 4;
-pub const STATUS_POSITION: i32 = 5;
-pub const FORMAT_POSITION: i32 = 6;
+pub(crate) const TYPE_POSITION: i32 = 1;
+pub(crate) const SORT_POSITION: i32 = 2;
+pub(crate) const CATEGORY_POSITION: i32 = 3;
+pub(crate) const GENRE_POSITION: i32 = 4;
+pub(crate) const STATUS_POSITION: i32 = 5;
+pub(crate) const FORMAT_POSITION: i32 = 6;
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Pro and Starter", ""),
     ("Pro", "pro"),
     ("Starter", "starter"),
 ];
 
-pub const SORTS: &[(&str, &str)] = &[("Popular", "popular"), ("Recent", "recent")];
+pub(crate) const SORTS: &[(&str, &str)] = &[("Popular", "popular"), ("Recent", "recent")];
 
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("All", ""),
     ("Manga", "manga"),
     ("Comics", "comics"),
@@ -23,7 +23,7 @@ pub const CATEGORIES: &[(&str, &str)] = &[
     ("BD", "bd"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("All", ""),
     ("Action", "Action"),
     ("Adventure", "Adventure"),
@@ -61,16 +61,17 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Vampire", "Vampire"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("All", ""),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
     ("Paused", "paused"),
 ];
 
-pub const FORMATS: &[(&str, &str)] = &[("All", ""), ("One-shot", "One-shot"), ("Series", "Serie")];
+pub(crate) const FORMATS: &[(&str, &str)] =
+    &[("All", ""), ("One-shot", "One-shot"), ("Series", "Serie")];
 
-pub fn build() -> Vec<Filter> {
+pub(crate) fn build() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Filters are ignored with a text search".to_owned(),
@@ -84,7 +85,7 @@ pub fn build() -> Vec<Filter> {
     ]
 }
 
-pub fn selected(
+pub(crate) fn selected(
     changes: &[FilterChange],
     position: i32,
     options: &[(&str, &str)],
@@ -136,10 +137,10 @@ mod tests {
         let filters = build();
         assert_eq!(filters.len(), 7);
         assert!(
-            matches!(&filters[1], Filter::Select { name, values, .. } if name == "Series" && values.len() == 3)
+            matches!(filters.get(1).unwrap(), Filter::Select { name, values, .. } if name == "Series" && values.len() == 3)
         );
         assert!(
-            matches!(&filters[4], Filter::Select { name, values, .. } if name == "Genre" && values.len() == GENRES.len())
+            matches!(filters.get(4).unwrap(), Filter::Select { name, values, .. } if name == "Genre" && values.len() == GENRES.len())
         );
     }
 }

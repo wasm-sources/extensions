@@ -19,13 +19,13 @@ const STATUS_COMPLETED: i32 = 2;
 static ALT_TITLE_SEPARATOR: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"\s+\|\s+|\s*/\s+").ok());
 
-pub struct Document {
+pub(crate) struct Document {
     pub html: Html,
     pub base: Url,
 }
 
 impl Document {
-    pub fn parse(body: &str, response_url: &str) -> Result<Self, SourceError> {
+    pub(crate) fn parse(body: &str, response_url: &str) -> Result<Self, SourceError> {
         let html = Html::parse_document(body);
         let base = doc_base(&html, response_url)?;
         Ok(Self { html, base })
@@ -69,7 +69,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
             scraper::Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize(&raw)
@@ -133,7 +138,7 @@ fn to_manga(
     })
 }
 
-pub fn popular(doc: &Document) -> Result<MangasPage, SourceError> {
+pub(crate) fn popular(doc: &Document) -> Result<MangasPage, SourceError> {
     let item_sel = sel(".ep-sidebar .list-sidebar li")?;
     let tag_sel = sel(".caption a.tag")?;
     let mut mangas: Vec<SManga> = Vec::new();
@@ -156,7 +161,7 @@ pub fn popular(doc: &Document) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn listing(doc: &Document) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(doc: &Document) -> Result<MangasPage, SourceError> {
     let item_sel = sel(".main-content .list_wrap li:has(.hentai-cover)")?;
     let mangas = doc
         .html
@@ -169,7 +174,7 @@ pub fn listing(doc: &Document) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn has_next_page(doc: &Document) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Document) -> Result<bool, SourceError> {
     Ok(doc
         .html
         .select(&sel(".pagination li.active + li")?)
@@ -177,7 +182,7 @@ pub fn has_next_page(doc: &Document) -> Result<bool, SourceError> {
         .is_some())
 }
 
-pub fn tags(doc: &Document) -> Result<Vec<Tag>, SourceError> {
+pub(crate) fn tags(doc: &Document) -> Result<Vec<Tag>, SourceError> {
     let link_sel = sel(r#"a[href^="/tag/"]:has(.tag-name)"#)?;
     let name_sel = sel(".tag-name")?;
     let mut tags = Vec::new();
@@ -243,7 +248,7 @@ fn joined_or_null(values: &[String]) -> Option<String> {
     (!joined.is_empty()).then_some(joined)
 }
 
-pub fn manga_details(mut manga: SManga, doc: &Document) -> Result<SManga, SourceError> {
+pub(crate) fn manga_details(mut manga: SManga, doc: &Document) -> Result<SManga, SourceError> {
     let root = doc.html.root_element();
     let info = first(root, ".hentai-info")?.ok_or_else(|| missing(".hentai-info"))?;
     let title = first(root, ".main-head h1")?
@@ -305,7 +310,7 @@ fn split_alt_titles(text: &str, title: &str) -> Vec<String> {
         .collect()
 }
 
-pub fn chapter_list(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapter_list(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = sel("#chapter-list .citem")?;
     doc.html
         .select(&item_sel)
@@ -333,7 +338,7 @@ pub fn chapter_list(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
         .collect()
 }
 
-pub fn page_list(doc: &Document) -> Result<Vec<ext_common::api::Page>, SourceError> {
+pub(crate) fn page_list(doc: &Document) -> Result<Vec<ext_common::api::Page>, SourceError> {
     let img_sel = sel(".chapter-content .item-photo img")?;
     Ok(doc
         .html

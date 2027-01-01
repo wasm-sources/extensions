@@ -48,7 +48,7 @@ static GOOGLE_IMAGE_SIZE: LazyLock<Option<Regex>> =
 static AUTO_CHAPTER_TITLE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)^(?:chương|chap|chapter)\s+\d+(?:\.\d+)?\.?$").ok());
 
-pub fn popular_data(script: &str) -> String {
+pub(crate) fn popular_data(script: &str) -> String {
     POPULAR_DATA
         .as_ref()
         .and_then(|re| re.captures(script))
@@ -56,7 +56,7 @@ pub fn popular_data(script: &str) -> String {
         .map_or_else(String::new, |group| group.as_str().to_owned())
 }
 
-pub fn popular_items(data: &str) -> Vec<(String, String, Option<String>)> {
+pub(crate) fn popular_items(data: &str) -> Vec<(String, String, Option<String>)> {
     let Some(re) = POPULAR_ITEM.as_ref() else {
         return Vec::new();
     };
@@ -73,7 +73,7 @@ pub fn popular_items(data: &str) -> Vec<(String, String, Option<String>)> {
         .collect()
 }
 
-pub fn metadata_json(content: &str) -> Option<String> {
+pub(crate) fn metadata_json(content: &str) -> Option<String> {
     METADATA_SCRIPT
         .as_ref()?
         .captures(content)?
@@ -81,7 +81,7 @@ pub fn metadata_json(content: &str) -> Option<String> {
         .map(|group| group.as_str().to_owned())
 }
 
-pub fn secure_payload(content: &str) -> Option<String> {
+pub(crate) fn secure_payload(content: &str) -> Option<String> {
     let raw = SECURE_PAYLOAD.as_ref()?.captures(content)?.get(1)?.as_str();
     let without_tags = HTML_TAG
         .as_ref()
@@ -92,7 +92,7 @@ pub fn secure_payload(content: &str) -> Option<String> {
     ))
 }
 
-pub fn post_id(body: &str) -> Option<String> {
+pub(crate) fn post_id(body: &str) -> Option<String> {
     let capture = |regex: Option<&Regex>| {
         regex
             .and_then(|re| re.captures(body))
@@ -102,7 +102,7 @@ pub fn post_id(body: &str) -> Option<String> {
     capture(POST_ID.as_ref()).or_else(|| capture(POST_ID_FALLBACK.as_ref()))
 }
 
-pub fn high_resolution_image_url(url: &str) -> String {
+pub(crate) fn high_resolution_image_url(url: &str) -> String {
     if !url.to_lowercase().contains("googleusercontent.com") {
         return url.to_owned();
     }
@@ -117,13 +117,13 @@ pub fn high_resolution_image_url(url: &str) -> String {
 }
 
 #[must_use]
-pub fn format_chapter_number(number: f64) -> String {
+pub(crate) fn format_chapter_number(number: f64) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
 
 #[must_use]
-pub fn is_auto_chapter_title(title: &str) -> bool {
+pub(crate) fn is_auto_chapter_title(title: &str) -> bool {
     AUTO_CHAPTER_TITLE
         .as_ref()
         .is_some_and(|re| re.is_match(title))
@@ -168,9 +168,12 @@ mod tests {
         let data = popular_data(script);
         let items = popular_items(&data);
         assert_eq!(items.len(), 2);
-        assert_eq!(items[0].0, "A");
-        assert_eq!(items[0].1, "https://seikowo-app.blogspot.com/a.html");
-        assert_eq!(items[1].2, None);
+        assert_eq!(items.first().unwrap().0, "A");
+        assert_eq!(
+            items.first().unwrap().1,
+            "https://seikowo-app.blogspot.com/a.html"
+        );
+        assert_eq!(items.get(1).unwrap().2, None);
     }
 
     #[test]

@@ -36,7 +36,7 @@ const MAX_RATING_PREF: &str = "MAX_RATING";
 const MAX_RATING_DEFAULT: &str = "pornographic";
 const MAX_RATING_ENTRIES: &[&str] = &["Pornographic", "Erotica", "Suggestive", "Safe"];
 const MAX_RATING_VALUES: &[&str] = &["pornographic", "erotica", "suggestive", "safe"];
-const SORT_VALUES: &[&str] = &[
+const SORT_VALUES: &[&str; 7] = &[
     "relevance",
     "popular",
     "score",
@@ -201,7 +201,7 @@ impl Hiper {
                     "Accept",
                     "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                 );
-            let _ = self.net.send(init_req).await;
+            let _response = self.net.send(init_req).await;
             self.net.send(req).await
         } else {
             Ok(response)
@@ -265,7 +265,7 @@ impl Hiper {
     }
 
     fn get_slug(&self, path_or_url: &str) -> Result<String, SourceError> {
-        let resolved = self.base()?.join(path_or_url).map_err(|_| {
+        let resolved = self.base()?.join(path_or_url).map_err(|_error| {
             SourceError::Other(format!(
                 "Migrate from {} to {}",
                 self.config.name, self.config.name
@@ -505,7 +505,7 @@ impl Hiper {
     async fn build_filters(&self) -> Vec<Filter> {
         let mut filters = self.base_filters();
         let Some(genres) = self.cached_genres() else {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -848,7 +848,7 @@ impl Source for Hiper {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -914,12 +914,12 @@ mod tests {
         let prefs = source.preferences().await?;
         assert_eq!(prefs.len(), 5);
         assert!(matches!(
-            &prefs[4],
+            prefs.get(4).expect("expected test fixture entry"),
             Preference::CheckBoxPreference { visible: false, .. }
         ));
         let prefs = source.set_preference(2, PrefValue::Bool(true)).await?;
         assert!(matches!(
-            &prefs[4],
+            prefs.get(4).expect("expected test fixture entry"),
             Preference::CheckBoxPreference { visible: true, .. }
         ));
         let manga = SManga {

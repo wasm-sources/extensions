@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -16,7 +16,7 @@ pub fn jsoup_text(element: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-pub fn info(doc: &Html, label: &str) -> Option<String> {
+pub(crate) fn info(doc: &Html, label: &str) -> Option<String> {
     let rows = parse_selector("v-row").ok()?;
     let cols = parse_selector("v-col").ok()?;
     let row = doc
@@ -26,7 +26,7 @@ pub fn info(doc: &Html, label: &str) -> Option<String> {
     if value.is_empty() { None } else { Some(value) }
 }
 
-pub fn page_images(doc: &Html, base: &Url) -> Vec<String> {
+pub(crate) fn page_images(doc: &Html, base: &Url) -> Vec<String> {
     let Ok(images) = parse_selector("v-img[src]") else {
         return Vec::new();
     };

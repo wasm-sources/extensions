@@ -176,7 +176,7 @@ impl Source for MyMangaList {
         if let Some(selects) = self.cached_filters() {
             return Ok(selects.into_iter().map(SelectData::into_filter).collect());
         }
-        let _ = self.load_filters().await;
+        let _preload = self.load_filters().await;
         Ok(vec![Filter::Header {
             name: "Tap 'Reset' to load filters".to_owned(),
         }])
@@ -313,7 +313,7 @@ impl Source for MyMangaList {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_thumbnail(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -12,11 +12,11 @@ use crate::html::{
 };
 use crate::markdown::Description;
 
-pub const PAGE_SELECTOR: &str = "a.slideshowGalleryImage";
+pub(crate) const PAGE_SELECTOR: &str = "a.slideshowGalleryImage";
 
 static DATE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"^\d{4}-\d{2}-\d{2}$").ok());
 
-pub fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_selector = parse_selector(".main-content__cards .main-content__tumba")?;
     let link_selector = parse_selector("a.main-content__card-link[href*=\"/galleries/\"]")?;
     let image_selector = parse_selector("img")?;
@@ -121,7 +121,7 @@ fn parse_aside<'a>(aside: ElementRef<'a>, base: &Url) -> Result<Aside<'a>, Sourc
     })
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     doc: &Html,
     base: &Url,
     manga: &SManga,
@@ -204,7 +204,7 @@ pub fn parse_details(
     Ok((smanga, chapter))
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let page_selector = parse_selector(PAGE_SELECTOR)?;
     Ok(doc
         .select(&page_selector)
@@ -248,11 +248,19 @@ mod tests {
         let pages = parse_pages(&doc, &base)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://babesource.com/media/a b 01.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://babesource.com/media/02.jpg")
         );
         Ok(())

@@ -225,6 +225,7 @@ fn to_chapter(chapter: &ChapterData, hide_paid: bool, now_ms: i64) -> Option<SCh
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -413,7 +414,7 @@ impl Source for Tomilolib {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

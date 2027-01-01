@@ -1,20 +1,20 @@
 use ext_common::api::{Filter, FilterChange};
 use serde::Deserialize;
 
-pub const SORTS: [(&str, (&str, &str)); 3] = [
+pub(crate) const SORTS: [(&str, (&str, &str)); 3] = [
     ("Popülerlik", ("totalViews", "desc")),
     ("Yeni eklenen", ("createdAt", "desc")),
     ("A-Z", ("title", "asc")),
 ];
 
-pub const TYPES: [(&str, &str); 4] = [
+pub(crate) const TYPES: [(&str, &str); 4] = [
     ("Tümü", ""),
     ("Manga", "MANGA"),
     ("Manhwa", "MANHWA"),
     ("Manhua", "MANHUA"),
 ];
 
-pub const STATUSES: [(&str, &str); 5] = [
+pub(crate) const STATUSES: [(&str, &str); 5] = [
     ("Tümü", ""),
     ("Devam Ediyor", "DEVAM_EDIYOR"),
     ("Tamamlandı", "TAMAMLANDI"),
@@ -23,17 +23,17 @@ pub const STATUSES: [(&str, &str); 5] = [
 ];
 
 #[derive(Deserialize)]
-pub struct Genres {
+pub(crate) struct Genres {
     pub genres: Vec<Genre>,
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub slug: String,
     name: String,
 }
 
-pub fn build(genres: Option<&[Genre]>) -> Vec<Filter> {
+pub(crate) fn build(genres: Option<&[Genre]>) -> Vec<Filter> {
     let mut filters = vec![
         select("Sıralama", &SORTS),
         select("Tür", &TYPES),
@@ -78,7 +78,7 @@ fn select<T>(name: &str, choices: &[(&str, T)]) -> Filter {
     }
 }
 
-pub fn selection<T: Copy>(
+pub(crate) fn selection<T: Copy>(
     changes: &[FilterChange],
     position: i32,
     choices: &[(&str, T)],
@@ -93,7 +93,7 @@ pub fn selection<T: Copy>(
     Some(*value)
 }
 
-pub fn genres(changes: &[FilterChange], genres: &[Genre]) -> String {
+pub(crate) fn genres(changes: &[FilterChange], genres: &[Genre]) -> String {
     let mut selected = vec![false; genres.len()];
     for change in changes
         .iter()

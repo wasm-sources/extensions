@@ -56,7 +56,7 @@ struct Series {
     #[serde(default, rename = "seriesThumbnailV2ImageUrl")]
     thumbnail: Option<String>,
     #[serde(default, rename = "pairedSeries")]
-    paired: Option<Box<Series>>,
+    paired: Option<Box<Self>>,
 }
 
 impl Series {
@@ -706,7 +706,7 @@ impl Source for Jumptoon {
         }
         let fetched = response.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

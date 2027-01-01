@@ -26,14 +26,14 @@ const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 const STATUS_POSITION: i32 = 0;
 const SORT_POSITION: i32 = 1;
 
-const STATUSES: &[(&str, &str)] = &[
+const STATUSES: &[(&str, &str); 4] = &[
     ("All", "all"),
     ("Hoàn thành", "completed"),
     ("Đang ra", "ongoing"),
     ("Đang chờ xử lý", "pending"),
 ];
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 5] = &[
     ("Cập nhật gần đây", "latest"),
     ("Xếp hạng", "rating"),
     ("Số lượng đánh dấu", "bookmark"),
@@ -44,7 +44,6 @@ const SORTS: &[(&str, &str)] = &[
 const POPULAR_SORT: usize = 1;
 
 const ENCODE_SET: &[char] = &[' ', '"', '\'', '<', '>', '#', '&', '='];
-const HEX_DIGITS: &[u8; 16] = b"0123456789ABCDEF";
 
 static NUMBER: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[0-9]+").ok());
 static DATE: LazyLock<Option<Regex>> =
@@ -374,7 +373,10 @@ impl Source for ThienThaiTruyen {
             &self.base_url(),
             "",
             STATUSES[0].1,
-            SORTS[POPULAR_SORT].1,
+            SORTS
+                .get(POPULAR_SORT)
+                .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+                .1,
             page,
         ))
         .await
@@ -479,7 +481,7 @@ impl Source for ThienThaiTruyen {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -516,7 +518,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -578,8 +585,7 @@ fn encode_query(value: &str) -> String {
             out.push(ch);
         } else {
             out.push('%');
-            out.push(char::from(HEX_DIGITS[usize::from(byte >> 4)]));
-            out.push(char::from(HEX_DIGITS[usize::from(byte & 0x0F)]));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out

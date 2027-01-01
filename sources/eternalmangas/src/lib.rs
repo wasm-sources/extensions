@@ -254,7 +254,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -271,7 +276,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         match node.value() {
             Node::Text(node) => raw.push_str(&node.text),
             Node::Element(tag) if tag.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     normalize_text(&raw)
@@ -299,7 +309,7 @@ fn encode_query_component(input: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
         out
     })
@@ -583,7 +593,7 @@ impl Source for EternalMangas {
         if let Some(groups) = self.cached_filters() {
             return Ok(build_filters(&groups));
         }
-        let _ = self.load_filter_data().await;
+        let _preload = self.load_filter_data().await;
         Ok(vec![Filter::Header {
             name: FILTER_HINT.to_owned(),
         }])
@@ -672,7 +682,7 @@ impl Source for EternalMangas {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

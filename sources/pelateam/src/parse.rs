@@ -7,29 +7,34 @@ use scraper::{ElementRef, Html, Node, Selector};
 use serde_json::Map;
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -41,21 +46,21 @@ static NUMBER_RE: LazyLock<Option<regex::Regex>> =
 static IMAGE_RE: LazyLock<Option<regex::Regex>> =
     LazyLock::new(|| regex::Regex::new(r"imageArray\[\d+]\s*=\s*'([^']+)'").ok());
 
-pub fn parse_series_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_series_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = parse_selector("div.listed")?;
     doc.select(&card_sel)
         .map(|card| parse_series(card, base))
         .collect()
 }
 
-pub fn find_series_card(doc: &Html) -> Result<ElementRef<'_>, SourceError> {
+pub(crate) fn find_series_card(doc: &Html) -> Result<ElementRef<'_>, SourceError> {
     let card_sel = parse_selector("div.listed2")?;
     doc.select(&card_sel)
         .next()
         .ok_or_else(|| SourceError::Other("missing series card".to_owned()))
 }
 
-pub fn parse_series(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_series(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let name_sel = parse_selector(".nomeserie a")?;
     let link = card
         .select(&name_sel)
@@ -126,7 +131,7 @@ fn value(info: ElementRef<'_>, label: &str) -> Option<String> {
     None
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let card = find_series_card(doc)?;
     let latest_sel = parse_selector(".riqcap12")?;
     let latest = card.select(&latest_sel).next();
@@ -176,7 +181,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_rome_date(text: &str) -> i64 {
+pub(crate) fn parse_rome_date(text: &str) -> i64 {
     let parsed = NaiveDate::parse_from_str(text, "%d/%m/%Y")
         .ok()
         .and_then(|date| date.and_hms_opt(0, 0, 0));
@@ -186,7 +191,7 @@ pub fn parse_rome_date(text: &str) -> i64 {
     }
 }
 
-pub fn parse_page_images(doc: &Html, chapter_url: &Url) -> Vec<Page> {
+pub(crate) fn parse_page_images(doc: &Html, chapter_url: &Url) -> Vec<Page> {
     let Ok(script_sel) = Selector::parse("script") else {
         return Vec::new();
     };
@@ -247,12 +252,12 @@ mod tests {
         "#;
         let doc = Html::parse_document(html);
         let series = parse_series_list(&doc, &base()).unwrap();
-        assert_eq!(series[0].url, "Some Series");
-        assert_eq!(series[0].author.as_deref(), Some("One"));
-        assert_eq!(series[0].artist.as_deref(), Some("Two"));
-        assert_eq!(series[0].status, 2);
-        assert_eq!(series[1].status, 1);
-        assert_eq!(series[1].title.as_deref(), Some("Other"));
+        assert_eq!(series.first().unwrap().url, "Some Series");
+        assert_eq!(series.first().unwrap().author.as_deref(), Some("One"));
+        assert_eq!(series.first().unwrap().artist.as_deref(), Some("Two"));
+        assert_eq!(series.first().unwrap().status, 2);
+        assert_eq!(series.get(1).unwrap().status, 1);
+        assert_eq!(series.get(1).unwrap().title.as_deref(), Some("Other"));
     }
 
     #[test]
@@ -269,10 +274,10 @@ mod tests {
         let doc = Html::parse_document(html);
         let chapters = parse_chapters(&doc, &base()).unwrap();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].chapter_number, 12.5);
-        assert_ne!(chapters[0].date_upload, 0);
-        assert_eq!(chapters[1].chapter_number, 11.0);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 12.5);
+        assert_ne!(chapters.first().unwrap().date_upload, 0);
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 11.0);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 
     #[test]
@@ -297,7 +302,7 @@ mod tests {
         let pages = parse_page_images(&doc, &url);
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://pelateam.org/Computer/content/Some%20Series/ch%201/00.jpg")
         );
     }

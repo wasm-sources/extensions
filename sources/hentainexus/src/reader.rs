@@ -5,12 +5,16 @@ const HOSTNAME: &[u8] = b"hentainexus.com";
 const PRIMES: [u16; 8] = [2, 3, 5, 7, 11, 13, 17, 19];
 const PRIME_IDX_XOR_MASK: u8 = 12;
 
-pub fn init_reader_data(script: &str) -> Option<String> {
+pub(crate) fn init_reader_data(script: &str) -> Option<String> {
     let after = script.split_once("initReader(\"")?.1;
     let encoded = after.split_once("\",").map_or(after, |(head, _)| head);
     decrypt(encoded)
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "Every permutation index is reduced modulo the 256-byte state length"
+)]
 fn decrypt(encoded: &str) -> Option<String> {
     let mut data = STANDARD.decode(encoded.trim()).ok()?;
     if data.len() < 64 {
@@ -19,8 +23,8 @@ fn decrypt(encoded: &str) -> Option<String> {
     for (slot, byte) in data.iter_mut().zip(HOSTNAME) {
         *slot ^= byte;
     }
-    let key_stream = &data[..64];
-    let ciphertext = &data[64..];
+    let key_stream = data.get(..64)?;
+    let ciphertext = data.get(64..)?;
 
     let mut digest: Vec<u8> = (0..=255u8).collect();
 
@@ -35,11 +39,12 @@ fn decrypt(encoded: &str) -> Option<String> {
             };
         }
     }
-    let prime = PRIMES[usize::from(prime_idx & 7)];
+    let prime = *PRIMES.get(usize::from(prime_idx & 7))?;
 
     let mut key = 0usize;
     for index in 0..256 {
-        key = (key + usize::from(digest[index]) + usize::from(key_stream[index % 64])) % 256;
+        key = (key + usize::from(*digest.get(index)?) + usize::from(*key_stream.get(index % 64)?))
+            % 256;
         digest.swap(index, key);
     }
 
@@ -51,12 +56,13 @@ fn decrypt(encoded: &str) -> Option<String> {
     let mut out = Vec::with_capacity(ciphertext.len());
     for byte in ciphertext {
         k = (k + prime) % 256;
-        n = (p + usize::from(digest[(n + usize::from(digest[k])) % 256])) % 256;
-        p = (p + k + usize::from(digest[k])) % 256;
+        n = (p + usize::from(digest[(n + usize::from(*digest.get(k)?)) % 256])) % 256;
+        p = (p + k + usize::from(*digest.get(k)?)) % 256;
         digest.swap(k, n);
         xor_key = usize::from(
-            digest[(n + usize::from(digest[(k + usize::from(digest[(xor_key + p) % 256])) % 256]))
-                % 256],
+            digest[(n + usize::from(
+                digest[(k + usize::from(*digest.get((xor_key + p) % 256)?)) % 256],
+            )) % 256],
         );
         out.push(byte ^ u8::try_from(xor_key).unwrap_or_default());
     }

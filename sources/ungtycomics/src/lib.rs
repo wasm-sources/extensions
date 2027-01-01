@@ -439,7 +439,7 @@ fn list_url(page: i32, query: &str, genre: &str, sort: &str) -> String {
     url.push_str("sort=");
     url.push_str(&encode_query(sort));
     url.push_str("&page=");
-    let _ = write!(url, "{page}");
+    let _formatted = write!(url, "{page}");
     url
 }
 
@@ -514,8 +514,14 @@ impl Source for UngTyComics {
                 .filter(|state| *state < options.len())
                 .unwrap_or(default)
         };
-        let genre = GENRE_OPTIONS[state(1, GENRE_OPTIONS, 0)].1;
-        let sort = SORT_OPTIONS[state(0, SORT_OPTIONS, 1)].1;
+        let genre = GENRE_OPTIONS
+            .get(state(1, GENRE_OPTIONS, 0))
+            .ok_or_else(|| SourceError::Other("invalid GENRE_OPTIONS index".to_owned()))?
+            .1;
+        let sort = SORT_OPTIONS
+            .get(state(0, SORT_OPTIONS, 1))
+            .ok_or_else(|| SourceError::Other("invalid SORT_OPTIONS index".to_owned()))?
+            .1;
         self.get_manga_list(page, query, genre, sort).await
     }
 
@@ -591,7 +597,7 @@ impl Source for UngTyComics {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

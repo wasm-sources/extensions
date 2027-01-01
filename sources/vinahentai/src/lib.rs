@@ -304,7 +304,7 @@ impl VinaHentai {
             summary: Some(current.clone()),
             visible: true,
             enabled: true,
-            current_value: Some(current.clone()),
+            current_value: Some(current),
             default: Some(BASE_URL.to_owned()),
             dialog_title: Some(CUSTOM_URL_TITLE.to_owned()),
             dialog_message: Some(CUSTOM_URL_DIALOG_MESSAGE.to_owned()),
@@ -561,7 +561,7 @@ impl Source for VinaHentai {
             out.push(status_filter());
             return Ok(out);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![
             sort_filter(),
             status_filter(),
@@ -710,7 +710,7 @@ impl Source for VinaHentai {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -81,7 +81,7 @@ fn labels(options: &[(&str, &str)]) -> Vec<String> {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Filters don't work with text search".to_owned(),
@@ -137,7 +137,7 @@ fn post(source: &MangaThemesia, endpoint: &str, pairs: &[(&str, &str)]) -> Reque
         .header("X-API-Request", "1")
 }
 
-pub async fn browse(source: &MangaThemesia, order: &str) -> Result<MangasPage, SourceError> {
+pub(crate) async fn browse(source: &MangaThemesia, order: &str) -> Result<MangasPage, SourceError> {
     let pairs = [
         ("StatusValue", "all"),
         ("TypeValue", "all"),
@@ -146,7 +146,7 @@ pub async fn browse(source: &MangaThemesia, order: &str) -> Result<MangasPage, S
     send_list(source, post(source, "filter_series", &pairs)).await
 }
 
-pub async fn search(
+pub(crate) async fn search(
     source: &MangaThemesia,
     query: &str,
     changes: &[FilterChange],

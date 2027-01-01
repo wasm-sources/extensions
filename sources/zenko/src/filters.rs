@@ -47,7 +47,7 @@ fn tri_group(name: &str, table: &[(&str, &str)], excluded: &[String]) -> Filter 
     }
 }
 
-pub fn build(settings: &Settings) -> Vec<Filter> {
+pub(crate) fn build(settings: &Settings) -> Vec<Filter> {
     let hidden = settings.categories();
     let age = settings.age();
     let genres = settings.genres();
@@ -88,7 +88,7 @@ pub fn build(settings: &Settings) -> Vec<Filter> {
     ]
 }
 
-pub struct State {
+pub(crate) struct State {
     pub sort: SortSelection,
     categories: Vec<bool>,
     statuses: Vec<bool>,
@@ -144,7 +144,7 @@ fn split(table: &[(&str, &str)], flags: &[TriState], wanted: TriState) -> Option
 }
 
 impl State {
-    pub fn new(settings: &Settings, changes: &[FilterChange]) -> Self {
+    pub(crate) fn new(settings: &Settings, changes: &[FilterChange]) -> Self {
         let hidden = settings.categories();
         let age = settings.age();
         let genres = settings.genres();
@@ -206,54 +206,54 @@ impl State {
         state
     }
 
-    pub fn sort_value(&self) -> &'static str {
+    pub(crate) fn sort_value(&self) -> &'static str {
         usize::try_from(self.sort.index)
             .ok()
             .and_then(|index| SORT.get(index))
             .map_or("viewsCount", |(_, value)| *value)
     }
 
-    pub fn order(&self) -> &'static str {
+    pub(crate) fn order(&self) -> &'static str {
         if self.sort.ascending { "ASC" } else { "DESC" }
     }
 
-    pub fn categories(&self) -> Option<String> {
+    pub(crate) fn categories(&self) -> Option<String> {
         checked(CATEGORIES, &self.categories)
     }
 
-    pub fn statuses(&self) -> Option<String> {
+    pub(crate) fn statuses(&self) -> Option<String> {
         checked(TITLE_STATUSES, &self.statuses)
     }
 
-    pub fn translations(&self) -> Option<String> {
+    pub(crate) fn translations(&self) -> Option<String> {
         checked(TRANSLATION_STATUSES, &self.translations)
     }
 
-    pub fn age(&self) -> Option<String> {
+    pub(crate) fn age(&self) -> Option<String> {
         checked(AGE, &self.age)
     }
 
-    pub fn genres(&self) -> Option<String> {
+    pub(crate) fn genres(&self) -> Option<String> {
         split(GENRES, &self.genres, TriState::Include)
     }
 
-    pub fn excluded_genres(&self) -> Option<String> {
+    pub(crate) fn excluded_genres(&self) -> Option<String> {
         split(GENRES, &self.genres, TriState::Exclude)
     }
 
-    pub fn tags(&self) -> Option<String> {
+    pub(crate) fn tags(&self) -> Option<String> {
         split(TAGS, &self.tags, TriState::Include)
     }
 
-    pub fn excluded_tags(&self) -> Option<String> {
+    pub(crate) fn excluded_tags(&self) -> Option<String> {
         split(TAGS, &self.tags, TriState::Exclude)
     }
 
-    pub fn year_from(&self) -> Option<&str> {
+    pub(crate) fn year_from(&self) -> Option<&str> {
         Some(self.year_from.as_str()).filter(|value| !value.trim().is_empty())
     }
 
-    pub fn year_to(&self) -> Option<&str> {
+    pub(crate) fn year_to(&self) -> Option<&str> {
         Some(self.year_to.as_str()).filter(|value| !value.trim().is_empty())
     }
 }
@@ -267,21 +267,33 @@ mod tests {
         let settings = Settings::default();
         let filters = build(&settings);
         assert_eq!(filters.len(), 8);
-        let Filter::Sort { default, .. } = &filters[0] else {
+        let Filter::Sort { default, .. } = filters.first().unwrap() else {
             panic!("first filter is the sort");
         };
         assert_eq!(default.map(|sort| sort.index), Some(2));
-        let Filter::Group { filters: cats, .. } = &filters[1] else {
+        let Filter::Group { filters: cats, .. } = filters.get(1).unwrap() else {
             panic!("second filter is the category group");
         };
         assert_eq!(cats.len(), 8);
-        match &cats[6] {
+        match cats.get(6).unwrap() {
             Filter::CheckBox { default, .. } => assert!(!default),
-            _ => panic!("category entries are checkboxes"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("category entries are checkboxes"),
         }
-        match &cats[0] {
+        match cats.first().unwrap() {
             Filter::CheckBox { default, .. } => assert!(default),
-            _ => panic!("category entries are checkboxes"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("category entries are checkboxes"),
         }
     }
 

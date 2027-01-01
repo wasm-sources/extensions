@@ -459,7 +459,7 @@ impl Source for Vomic {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -497,10 +497,10 @@ fn encode(value: &str) -> String {
             | b'('
             | b')' => out.push(char::from(byte)),
             b' ' => {
-                let _ = write!(out, "%20");
+                let _formatted = write!(out, "%20");
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

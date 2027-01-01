@@ -10,7 +10,7 @@ use ext_common::{
 };
 use serde::Deserialize;
 
-const SORT: &[(&str, &str)] = &[
+const SORT: &[(&str, &str); 6] = &[
     ("Popularity", "popularityAll"),
     ("Popular this week", "popularityWeekly"),
     ("Popular this month", "popularityMonthly"),
@@ -28,7 +28,7 @@ struct Access {
     site_key: String,
 }
 
-pub struct Options {
+pub(crate) struct Options {
     name: &'static str,
     param: &'static str,
     items: Vec<(String, String)>,
@@ -75,7 +75,7 @@ fn parameters(changes: &[FilterChange], options: &[Options], hide: bool) -> Stri
     params
 }
 
-pub fn filter_script(html: String) -> String {
+pub(crate) fn filter_script(html: String) -> String {
     format!(
         r#"(() => {{
             const doc = new DOMParser().parseFromString({}, "text/html");
@@ -131,7 +131,7 @@ impl WebtoonLib {
             *cache = Some(self.fetch_filters().await?);
         }
         let mut result = vec![];
-        for (name, options) in [("Sort by", SORT), ("Language", LANGUAGE)] {
+        for (name, options) in [("Sort by", SORT.as_slice()), ("Language", LANGUAGE)] {
             result.push(Filter::Select {
                 name: name.into(),
                 values: options.iter().map(|o| o.0.into()).collect(),
@@ -147,6 +147,7 @@ impl WebtoonLib {
                 default: 0,
             });
         }
+        drop(cache);
         result.push(Filter::CheckBox {
             name: HIDE.into(),
             default: self.hide_adult(),

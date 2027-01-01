@@ -108,6 +108,7 @@ impl EAHentai {
                 "java.lang.IllegalStateException: getMangaUpdate must not be called concurrently for same manga".into(),
             ));
         }
+        drop(keys);
         Ok(ActiveUpdate {
             keys: &self.updates_in_flight,
             key,
@@ -250,7 +251,7 @@ impl Source for EAHentai {
         let url = page.image_url.as_deref().ok_or(SourceError::Unsupported)?;
         let fetched = self.fetch(url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

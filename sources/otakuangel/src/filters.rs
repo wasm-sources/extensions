@@ -26,7 +26,7 @@ fn group(name: &str, labels: impl IntoIterator<Item = String>) -> Filter {
     }
 }
 
-pub fn definitions(now: i64) -> Vec<Filter> {
+pub(crate) fn definitions(now: i64) -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Seçilen etiketlerin hepsi aranır; durumlardan ve yıllardan biri yeterlidir."
@@ -38,7 +38,7 @@ pub fn definitions(now: i64) -> Vec<Filter> {
     ]
 }
 
-pub fn parameters(changes: &[FilterChange], now: i64) -> Vec<(&'static str, String)> {
+pub(crate) fn parameters(changes: &[FilterChange], now: i64) -> Vec<(&'static str, String)> {
     let options = [
         (
             "kategori",

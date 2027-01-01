@@ -34,7 +34,7 @@ const LIST_TYPES: &[&str] = &[
 ];
 const ARTICLE_LISTS: &[&str] = &["rank", "trend", "search"];
 
-const LISTS: &[(&str, &str)] = &[
+const LISTS: &[(&str, &str); 6] = &[
     ("人気 TOP100", "articles/rank"),
     ("トレンド TOP100", "articles/trend"),
     ("エロ漫画", "categories/4"),
@@ -149,8 +149,12 @@ impl NukiBooks {
         }
         let segments = path_segments(url);
         let is_list = segments.len() == 2
-            && (is_numeric_list(&segments[0], &segments[1])
-                || (segments[0] == "articles" && ARTICLE_LISTS.contains(&segments[1].as_str())));
+            && (is_numeric_list(
+                segments.first().ok_or(SourceError::NotFound)?,
+                segments.get(1).ok_or(SourceError::NotFound)?,
+            ) || (*segments.first().ok_or(SourceError::NotFound)? == "articles"
+                && ARTICLE_LISTS
+                    .contains(&segments.get(1).ok_or(SourceError::NotFound)?.as_str())));
         if !is_list {
             return Ok(empty_page());
         }
@@ -165,13 +169,20 @@ impl NukiBooks {
         }
         let segments = path_segments(url);
         if segments.len() != 2
-            || segments[0] != "articles"
-            || !segments[1].chars().all(|ch| ch.is_ascii_digit())
+            || *segments.first().ok_or(SourceError::NotFound)? != "articles"
+            || !segments
+                .get(1)
+                .ok_or(SourceError::NotFound)?
+                .chars()
+                .all(|ch| ch.is_ascii_digit())
         {
             return Ok(None);
         }
         let manga = SManga {
-            url: format!("/articles/{}", segments[1]),
+            url: format!(
+                "/articles/{}",
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            ),
             ..SManga::default()
         };
         let update = self.fetch_details(manga).await?;
@@ -406,7 +417,7 @@ impl Source for NukiBooks {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

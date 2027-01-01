@@ -289,7 +289,7 @@ impl Source for Rimuscans {
                 "Numéro de chapitre absent de la requête".to_owned(),
             ));
         };
-        let images = chapter_with_images(&doc, number).map_err(|_| {
+        let images = chapter_with_images(&doc, number).map_err(|_error| {
             if chapter.name.starts_with('🔒') {
                 SourceError::Other("Ce chapitre est premium. Lisez-le sur le site.".to_owned())
             } else {
@@ -325,7 +325,7 @@ impl Source for Rimuscans {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

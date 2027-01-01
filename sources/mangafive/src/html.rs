@@ -57,12 +57,12 @@ const BLOCKS: &[&str] = &[
     "br",
 ];
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let mut out = String::new();
     walk(element, &mut out);
     while out.ends_with(' ') {
@@ -71,12 +71,12 @@ pub fn jsoup_text(element: ElementRef<'_>) -> String {
     out
 }
 
-pub fn text_or_none(element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_none(element: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(element);
     (!text.is_empty()).then_some(text)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     match element.attr(attribute).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -84,7 +84,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
 }
 
 #[must_use]
-pub fn has_next_page(doc: &Html) -> bool {
+pub(crate) fn has_next_page(doc: &Html) -> bool {
     selector(".pagination-list-item.to-next:not(.disabled)")
         .is_ok_and(|selector| doc.select(&selector).next().is_some())
 }
@@ -105,7 +105,11 @@ fn walk(element: ElementRef<'_>, out: &mut String) {
                     push_space(out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

@@ -1,6 +1,6 @@
 const VIETNAM_OFFSET_SECONDS: i64 = 7 * 3600;
 
-pub fn parse_chapter_date(text: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_chapter_date(text: &str, now_ms: i64) -> i64 {
     if text.trim().is_empty() {
         return 0;
     }

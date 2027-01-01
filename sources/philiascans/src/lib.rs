@@ -128,6 +128,7 @@ impl XorKeystreamSource {
             token: parsed.token.clone(),
             expires_at_ms: parsed.expires_at.saturating_mul(1000),
         });
+        drop(guard);
         Ok(parsed.token)
     }
 
@@ -215,7 +216,7 @@ fn encode(value: &str) -> String {
         if ch.is_ascii_alphanumeric() || "-._~!$'()*+,;=:@/?".contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -234,22 +235,22 @@ struct ListRequest<'a> {
 fn list_url(request: &ListRequest<'_>) -> String {
     let mut url = format!("{API_URL}/manga?page={}&perPage=20", request.page);
     if !request.query.trim().is_empty() {
-        let _ = write!(url, "&q={}", encode(request.query));
+        let _formatted = write!(url, "&q={}", encode(request.query));
     }
     if !request.sort.is_empty() {
-        let _ = write!(url, "&orderby={}", encode(request.sort));
+        let _formatted = write!(url, "&orderby={}", encode(request.sort));
     }
     if !request.order.is_empty() {
-        let _ = write!(url, "&order={}", encode(request.order));
+        let _formatted = write!(url, "&order={}", encode(request.order));
     }
     for value in request.types {
-        let _ = write!(url, "&types={}", encode(value));
+        let _formatted = write!(url, "&types={}", encode(value));
     }
     for value in request.statuses {
-        let _ = write!(url, "&statuses={}", encode(value));
+        let _formatted = write!(url, "&statuses={}", encode(value));
     }
     for value in request.genres {
-        let _ = write!(url, "&genres={}", encode(value));
+        let _formatted = write!(url, "&genres={}", encode(value));
     }
     url
 }
@@ -485,7 +486,7 @@ impl Source for XorKeystreamSource {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

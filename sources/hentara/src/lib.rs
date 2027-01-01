@@ -157,6 +157,7 @@ fn select_state(filters: &[FilterChange], position: i32) -> Option<i32> {
 
 fn chapter_number(episode: i32) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -279,7 +280,7 @@ impl Source for Hentara {
             .split_once("chapter-")
             .map_or(*encoded, |(_, number)| number)
             .parse::<i32>()
-            .map_err(|_| malformed())?;
+            .map_err(|_error| malformed())?;
         let data: HentaraEpisodeDto = self.get_json(Api::episode(slug, episode)).await?;
         Ok(data
             .pages
@@ -315,7 +316,7 @@ impl Source for Hentara {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

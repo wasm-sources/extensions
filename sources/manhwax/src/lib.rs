@@ -192,7 +192,7 @@ impl Source for ManhwaX {
         if let Some(genres) = self.cached_genres() {
             return Ok(Self::build_filters(&genres));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(Self::unloaded_filters())
     }
 
@@ -227,7 +227,7 @@ impl Source for ManhwaX {
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         if !filters.is_empty() && self.cached_genres().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
         }
         let trimmed = query.trim();
         let query = if trimmed.is_empty() {
@@ -324,7 +324,7 @@ impl Source for ManhwaX {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

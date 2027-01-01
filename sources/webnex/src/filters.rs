@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const RATING_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const RATING_OPTIONS: &[(&str, &str); 5] = &[
     ("Default (Suggestive)", ""),
     ("Up to Safe", "safe"),
     ("Up to Suggestive", "suggestive"),
@@ -54,7 +54,7 @@ const CHAPTERS: &[(&str, &str)] = &[
 
 const MATCH: &[(&str, &str)] = &[("All", ""), ("Any", "any")];
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str] = &[
     "Action",
     "Adventure",
     "Boys' Love",
@@ -95,7 +95,7 @@ pub const GENRES: &[&str] = &[
     "Yuri",
 ];
 
-pub const FORMATS: &[&str] = &[
+pub(crate) const FORMATS: &[&str] = &[
     "4-Koma",
     "Adaptation",
     "Anthology",
@@ -111,7 +111,7 @@ pub const FORMATS: &[&str] = &[
     "Web Comic",
 ];
 
-pub const THEMES: &[&str] = &[
+pub(crate) const THEMES: &[&str] = &[
     "Aliens",
     "Animals",
     "Cooking",
@@ -202,7 +202,7 @@ fn text(name: &str) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list(rating: &str) -> Vec<Filter> {
+pub(crate) fn filter_list(rating: &str) -> Vec<Filter> {
     vec![
         select("Sort", SORTS, "coverage"),
         check_box_group("Type", KINDS),
@@ -224,7 +224,7 @@ pub fn filter_list(rating: &str) -> Vec<Filter> {
     ]
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub sort: String,
     pub kinds: Vec<bool>,
     pub statuses: Vec<bool>,
@@ -246,7 +246,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn new(rating: &str) -> Self {
+    pub(crate) fn new(rating: &str) -> Self {
         Self {
             sort: "coverage".to_owned(),
             kinds: vec![false; KINDS.len()],
@@ -268,7 +268,7 @@ impl SearchState {
         }
     }
 
-    pub fn apply(&mut self, change: &FilterChange) {
+    pub(crate) fn apply(&mut self, change: &FilterChange) {
         let Ok(position) = usize::try_from(change.position) else {
             return;
         };
@@ -319,7 +319,7 @@ impl SearchState {
     }
 
     #[must_use]
-    pub fn params(&self) -> Vec<(String, String)> {
+    pub(crate) fn params(&self) -> Vec<(String, String)> {
         let mut params = Vec::new();
         add_value(&mut params, "sort", &self.sort);
         add_checks(&mut params, "kind", &self.kinds, KINDS);
@@ -375,8 +375,10 @@ fn apply_checks(target: &mut [bool], change: &FilterChange, options: &[(&str, &s
     if position >= options.len() {
         return;
     }
-    if let Some(value) = child.check_box_state {
-        target[position] = value;
+    if let Some(value) = child.check_box_state
+        && let Some(slot) = target.get_mut(position)
+    {
+        *slot = value;
     }
 }
 
@@ -390,8 +392,10 @@ fn apply_tri_states(target: &mut [TriState], change: &FilterChange) {
     if position >= target.len() {
         return;
     }
-    if let Some(state) = child.tri_state {
-        target[position] = state;
+    if let Some(state) = child.tri_state
+        && let Some(slot) = target.get_mut(position)
+    {
+        *slot = state;
     }
 }
 

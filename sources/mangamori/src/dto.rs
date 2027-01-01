@@ -2,12 +2,12 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub data: Vec<SearchComic>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchComic {
+pub(crate) struct SearchComic {
     slug: String,
     title: String,
     thumbnail: String,
@@ -15,7 +15,7 @@ pub struct SearchComic {
 }
 
 impl SearchComic {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -28,13 +28,13 @@ impl SearchComic {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterPayload {
+pub(crate) struct ChapterPayload {
     chapters: Vec<ChapterDto>,
     raw_chapters: Vec<ChapterDto>,
 }
 
 impl ChapterPayload {
-    pub fn to_s_chapters(&self, slug: &str) -> Vec<SChapter> {
+    pub(crate) fn to_s_chapters(&self, slug: &str) -> Vec<SChapter> {
         let mut chapters: Vec<SChapter> = self
             .chapters
             .iter()
@@ -52,7 +52,7 @@ impl ChapterPayload {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     chapter_number: f32,
     title: Option<String>,
     created_at: Option<String>,
@@ -83,32 +83,33 @@ impl ChapterDto {
     }
 }
 
-pub fn number_text(chapter_number: f32) -> String {
+pub(crate) fn number_text(chapter_number: f32) -> String {
     let text = format!("{chapter_number}");
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderPayload {
+pub(crate) struct ReaderPayload {
     pub chapter: ReaderChapter,
     pub encrypted_map: Option<String>,
     pub map_nonce: Option<String>,
 }
 
 impl ReaderPayload {
-    pub const ROWS: u32 = 8;
-    pub const COLS: u32 = 8;
+    pub(crate) const ROWS: u32 = 8;
+    pub(crate) const COLS: u32 = 8;
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapter {
+pub(crate) struct ReaderChapter {
     pub pages: Vec<ReaderPage>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderPage {
+pub(crate) struct ReaderPage {
     pub image_url: String,
     pub page_order: i32,
     #[serde(default)]
@@ -154,8 +155,8 @@ mod tests {
             .map(|chapter| chapter.url.as_str())
             .collect();
         assert_eq!(urls, vec!["slug/3", "slug/3?mode=raw", "slug/2"]);
-        assert_eq!(chapters[0].name, "Ch. 3 (VietSub)");
-        assert_eq!(chapters[1].name, "Ch. 3 (Raw) - Three");
-        assert_eq!(chapters[1].scanlator.as_deref(), Some("Raw"));
+        assert_eq!(chapters.first().unwrap().name, "Ch. 3 (VietSub)");
+        assert_eq!(chapters.get(1).unwrap().name, "Ch. 3 (Raw) - Three");
+        assert_eq!(chapters.get(1).unwrap().scanlator.as_deref(), Some("Raw"));
     }
 }

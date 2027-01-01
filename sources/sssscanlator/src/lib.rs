@@ -161,7 +161,7 @@ impl Source for Sssscanlator {
         if let Some(genres) = self.cached_genres() {
             return Ok(filters::filter_list(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(filters::filter_list(None))
     }
 
@@ -241,7 +241,7 @@ impl Source for Sssscanlator {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

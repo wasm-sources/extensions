@@ -1,10 +1,10 @@
 use url::Url;
 
-pub const KNOWN_LOCALES: &[&str] = &["en", "ja", "zh", "zh-tw", "ko"];
+pub(crate) const KNOWN_LOCALES: &[&str] = &["en", "ja", "zh", "zh-tw", "ko"];
 const BASE_URL: &str = "https://www.pixiv.net";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Target {
+pub(crate) enum Target {
     User(String),
     Series {
         series_id: String,
@@ -24,7 +24,7 @@ impl Target {
     }
 
     #[must_use]
-    pub fn from_search_query(query: &str) -> Option<Self> {
+    pub(crate) fn from_search_query(query: &str) -> Option<Self> {
         if let Some(id) = Self::from_search_prefix("user:", query) {
             return Some(Self::User(id));
         }
@@ -38,7 +38,7 @@ impl Target {
     }
 
     #[must_use]
-    pub fn from_uri(raw: &str) -> Option<Self> {
+    pub(crate) fn from_uri(raw: &str) -> Option<Self> {
         let url = Url::parse(raw).ok()?;
         if !matches!(url.scheme(), "http" | "https") {
             return None;
@@ -49,31 +49,31 @@ impl Target {
         }
         let mut segments: Vec<String> = url
             .path_segments()?
-            .map(ToString::to_string)
+            .map(str::to_owned)
             .filter(|segment| !segment.is_empty())
             .collect();
         if segments.is_empty() {
             return None;
         }
-        if KNOWN_LOCALES.contains(&segments[0].as_str()) {
+        if KNOWN_LOCALES.contains(&segments.first()?.as_str()) {
             segments.remove(0);
         }
         if segments.len() < 2 {
             return None;
         }
-        match segments[0].as_str() {
-            "artworks" => Some(Self::Illustration(segments[1].clone())),
-            "users" => Some(Self::User(segments[1].clone())),
-            "user" if segments.len() >= 4 && segments[2] == "series" => Some(Self::Series {
-                series_id: segments[3].clone(),
-                author_user_id: Some(segments[1].clone()),
+        match segments.first()?.as_str() {
+            "artworks" => Some(Self::Illustration(segments.get(1)?.clone())),
+            "users" => Some(Self::User(segments.get(1)?.clone())),
+            "user" if segments.len() >= 4 && *segments.get(2)? == "series" => Some(Self::Series {
+                series_id: segments.get(3)?.clone(),
+                author_user_id: Some(segments.get(1)?.clone()),
             }),
             _ => None,
         }
     }
 
     #[must_use]
-    pub fn to_url(&self) -> Option<String> {
+    pub(crate) fn to_url(&self) -> Option<String> {
         match self {
             Self::User(user_id) => Some(format!("{BASE_URL}/users/{user_id}")),
             Self::Illustration(illust_id) => Some(format!("{BASE_URL}/artworks/{illust_id}")),

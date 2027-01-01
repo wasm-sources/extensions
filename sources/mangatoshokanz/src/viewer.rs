@@ -5,7 +5,7 @@ use base64::engine::general_purpose::STANDARD;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ViewerDoc {
+pub(crate) struct ViewerDoc {
     #[serde(rename = "Location")]
     pub location: Location,
     #[serde(rename = "Orders")]
@@ -13,31 +13,31 @@ pub struct ViewerDoc {
 }
 
 #[derive(Deserialize)]
-pub struct Location {
+pub(crate) struct Location {
     pub base: String,
     #[serde(rename = "scramble_dir")]
     pub scramble_dir: String,
 }
 
 #[derive(Deserialize)]
-pub struct Order {
+pub(crate) struct Order {
     pub no: i32,
     pub name: String,
     pub scramble: Scramble,
 }
 
 #[derive(Deserialize)]
-pub struct Scramble {
+pub(crate) struct Scramble {
     w: i32,
     h: i32,
     crops: Vec<Crop>,
 }
 
 impl Scramble {
-    pub fn encode(&self) -> String {
+    pub(crate) fn encode(&self) -> String {
         let mut out = format!("{},{}", self.w, self.h);
         for crop in &self.crops {
-            let _ = write!(
+            let _formatted = write!(
                 out,
                 ";{},{},{},{},{},{}",
                 crop.x, crop.y, crop.x2, crop.y2, crop.w, crop.h
@@ -48,7 +48,7 @@ impl Scramble {
 }
 
 #[derive(Deserialize)]
-pub struct Crop {
+pub(crate) struct Crop {
     pub x: i32,
     pub y: i32,
     pub x2: i32,
@@ -57,7 +57,7 @@ pub struct Crop {
     pub h: i32,
 }
 
-pub fn decode_document(encoded: &str) -> Option<ViewerDoc> {
+pub(crate) fn decode_document(encoded: &str) -> Option<ViewerDoc> {
     let bytes = STANDARD.decode(encoded.trim()).ok()?;
     serde_json::from_slice(&bytes).ok()
 }

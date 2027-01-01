@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, SortSelection};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Latest Update", "latest"),
     ("Popular", "popular"),
     ("Rating", "rating"),
@@ -8,7 +8,7 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Newest", "update"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("All", ""),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
@@ -17,7 +17,7 @@ pub const STATUSES: &[(&str, &str)] = &[
     ("Axed", "axed"),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("All", ""),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
@@ -36,7 +36,7 @@ fn select(name: &str, values: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Sort By".to_owned(),
@@ -56,12 +56,12 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
+pub(crate) fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
     values.get(index).map_or("", |(_, value)| *value)
 }
 
 #[must_use]
-pub fn sort_label_index(value: &str) -> usize {
+pub(crate) fn sort_label_index(value: &str) -> usize {
     SORTS
         .iter()
         .position(|(_, candidate)| *candidate == value)

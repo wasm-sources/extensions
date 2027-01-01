@@ -1,12 +1,12 @@
 use scraper::ElementRef;
 use url::Url;
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => {
             base.join(value).map_or_else(|_| String::new(), Into::into)
@@ -15,7 +15,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn attr_or_null(element: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_or_null(element: ElementRef<'_>, attr: &str) -> Option<String> {
     element
         .attr(attr)
         .map(str::trim)
@@ -23,21 +23,21 @@ pub fn attr_or_null(element: ElementRef<'_>, attr: &str) -> Option<String> {
         .map(str::to_owned)
 }
 
-pub fn text_or_null(element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_null(element: ElementRef<'_>) -> Option<String> {
     Some(jsoup_text(element)).filter(|text| !text.is_empty())
 }
 
-pub fn next_element_sibling(element: ElementRef<'_>) -> Option<ElementRef<'_>> {
+pub(crate) fn next_element_sibling(element: ElementRef<'_>) -> Option<ElementRef<'_>> {
     element.next_siblings().find_map(ElementRef::wrap)
 }
 
-pub fn contains_text(element: ElementRef<'_>, needle: &str) -> bool {
+pub(crate) fn contains_text(element: ElementRef<'_>, needle: &str) -> bool {
     jsoup_text(element)
         .to_lowercase()
         .contains(&needle.to_lowercase())
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -59,16 +59,19 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) = (hex_val(bytes[index + 1]), hex_val(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_val),
+                bytes.get(index + 2).copied().and_then(hex_val),
+            )
         {
             out.push((high << 4) | low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())

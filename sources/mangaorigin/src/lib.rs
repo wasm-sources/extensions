@@ -280,7 +280,7 @@ fn encode_query_value(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -312,7 +312,7 @@ fn encode_path_segment(value: &str) -> String {
         {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -472,7 +472,7 @@ impl Source for MangaOrigin {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -491,10 +491,10 @@ impl MangaOrigin {
     ) -> Result<MangasPage, SourceError> {
         let mut search = format!("\"{}\"", crate::dto::SERIES_SENTENCE);
         if let Some(genre) = filters::selected_genre(changes) {
-            let _ = write!(search, " label:\"{genre}\"");
+            let _formatted = write!(search, " label:\"{genre}\"");
         }
         if !query.trim().is_empty() {
-            let _ = write!(search, " {}", query.trim());
+            let _formatted = write!(search, " {}", query.trim());
         }
         let url = format!(
             "{}&q={}&start-index={}&max-results={}",

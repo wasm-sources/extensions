@@ -2,17 +2,17 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -26,14 +26,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     if el.attr("data-src").is_some() {
         abs_url(base, el, "data-src")
     } else {
@@ -41,7 +41,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -63,8 +63,8 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%'
+    while let Some(&byte) = bytes.get(i) {
+        if byte == b'%'
             && let Some(hi) = bytes.get(i + 1).and_then(|&b| hex_val(b))
             && let Some(lo) = bytes.get(i + 2).and_then(|&b| hex_val(b))
         {
@@ -72,7 +72,7 @@ fn percent_decode(input: &str) -> String {
             i += 3;
             continue;
         }
-        out.push(bytes[i]);
+        out.push(byte);
         i += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())
@@ -87,7 +87,7 @@ const fn hex_val(byte: u8) -> Option<u8> {
     }
 }
 
-pub fn without_size(input: &str) -> String {
+pub(crate) fn without_size(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = String::with_capacity(input.len());
     let mut i = 0;

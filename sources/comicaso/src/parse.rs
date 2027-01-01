@@ -19,7 +19,7 @@ const STATUSES: &[(&str, i32)] = &[
     ("hiatus", STATUS_ON_HIATUS),
 ];
 
-pub fn parse_trending(doc: &Html, base: &str) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_trending(doc: &Html, base: &str) -> Result<Vec<SManga>, SourceError> {
     let card_selector = parse_selector("a.trending-card")?;
     let title_selector = parse_selector("h3")?;
     let image_selector = parse_selector("img")?;
@@ -44,7 +44,11 @@ pub fn parse_trending(doc: &Html, base: &str) -> Result<Vec<SManga>, SourceError
     Ok(mangas)
 }
 
-pub fn parse_catalog(doc: &Html, base: &str, by_genre: bool) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_catalog(
+    doc: &Html,
+    base: &str,
+    by_genre: bool,
+) -> Result<Vec<SManga>, SourceError> {
     let mut mangas = Vec::new();
     if by_genre {
         let row_selector = parse_selector("article.story-row")?;
@@ -113,7 +117,7 @@ fn fact(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-pub fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga, SourceError> {
     let title_selector = parse_selector("h1.detail-title")?;
     let title = doc
         .select(&title_selector)
@@ -188,7 +192,7 @@ pub fn parse_details(doc: &Html, base: &str, path: &str) -> Result<SManga, Sourc
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> {
     let row_selector = parse_selector("a.detail-chapter-row")?;
     let name_selector = parse_selector("strong")?;
     let time_selector = parse_selector("time")?;
@@ -222,7 +226,7 @@ fn parse_iso(value: &str) -> Option<i64> {
         .map(|moment| moment.timestamp_millis())
 }
 
-pub fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
     let image_selector = parse_selector("#reader-images img")?;
     let mut pages = Vec::new();
     for image in doc.select(&image_selector) {

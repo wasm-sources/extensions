@@ -3,13 +3,13 @@ use ext_common::api::{Filter, FilterChange};
 use crate::dto::Genre;
 use crate::i18n::strings;
 
-pub const STATUS_KEY: &str = "seriesStatus";
-pub const TYPE_KEY: &str = "seriesType";
-pub const SORT_KEY: &str = "orderBy";
-pub const SORT_DIRECTION_KEY: &str = "orderDirection";
-pub const GENRE_KEY: &str = "genreIds";
+pub(crate) const STATUS_KEY: &str = "seriesStatus";
+pub(crate) const TYPE_KEY: &str = "seriesType";
+pub(crate) const SORT_KEY: &str = "orderBy";
+pub(crate) const SORT_DIRECTION_KEY: &str = "orderDirection";
+pub(crate) const GENRE_KEY: &str = "genreIds";
 
-pub const STATUS_VALUES: &[&str] = &[
+pub(crate) const STATUS_VALUES: &[&str] = &[
     "",
     "ONGOING",
     "COMPLETED",
@@ -19,9 +19,9 @@ pub const STATUS_VALUES: &[&str] = &[
     "MASS_RELEASED",
 ];
 
-pub const TYPE_VALUES: &[&str] = &["", "MANGA", "MANHUA", "MANHWA", "RUSSIAN", "SPANISH"];
+pub(crate) const TYPE_VALUES: &[&str] = &["", "MANGA", "MANHUA", "MANHWA", "RUSSIAN", "SPANISH"];
 
-pub const SORT_VALUES: &[&str] = &[
+pub(crate) const SORT_VALUES: &[&str] = &[
     "lastChapterAddedAt",
     "totalViews",
     "createdAt",
@@ -29,9 +29,9 @@ pub const SORT_VALUES: &[&str] = &[
     "postTitle",
 ];
 
-pub const SORT_DIRECTION_VALUES: &[&str] = &["desc", "asc"];
+pub(crate) const SORT_DIRECTION_VALUES: &[&str] = &["desc", "asc"];
 
-pub struct SearchParams {
+pub(crate) struct SearchParams {
     pub status: &'static str,
     pub series_type: &'static str,
     pub sort: &'static str,
@@ -40,7 +40,7 @@ pub struct SearchParams {
 }
 
 #[must_use]
-pub fn build_filters(lang: &str, cached_genres: Option<&[Genre]>) -> Vec<Filter> {
+pub(crate) fn build_filters(lang: &str, cached_genres: Option<&[Genre]>) -> Vec<Filter> {
     let text = strings(lang);
     let mut filters = vec![
         Filter::Select {
@@ -123,7 +123,7 @@ pub fn build_filters(lang: &str, cached_genres: Option<&[Genre]>) -> Vec<Filter>
 }
 
 #[must_use]
-pub fn parse_search_params(changes: &[FilterChange]) -> SearchParams {
+pub(crate) fn parse_search_params(changes: &[FilterChange]) -> SearchParams {
     let mut status_idx = 0usize;
     let mut type_idx = 0usize;
     let mut sort_idx = 0usize;

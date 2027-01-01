@@ -24,7 +24,7 @@ const SOURCE_ID: i64 = 2_561_264_003_659_474_410;
 const PAGE_SIZE: &str = "20";
 const FILTER_HINT: &str = "「リセット」をタップしてフィルターを読み込む";
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 5] = &[
     ("All", ""),
     ("新着順", "last_episode_published_at"),
     ("閲覧数順", "total_view_count"),
@@ -149,7 +149,11 @@ impl MangaMeets {
 fn memo_number(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),
-        other => other.to_string(),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::Array(_)
+        | Value::Object(_)) => other.to_string(),
     }
 }
 
@@ -282,6 +286,7 @@ fn to_chapter(attributes: &EpisodeAttributes, dir_name: &str) -> SChapter {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 and chapter volumes are small"
 )]
@@ -299,7 +304,7 @@ impl Source for MangaMeets {
         if let Some(entries) = self.cached_filters() {
             return Ok(Self::build_filter_list(Some(&entries)));
         }
-        let _ = self.load_filters().await;
+        let _preload = self.load_filters().await;
         let mut out = Self::build_filter_list(None);
         out.push(Filter::Separator {
             name: String::new(),
@@ -454,7 +459,7 @@ impl Source for MangaMeets {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -487,7 +492,7 @@ fn selected_sort(filters: &[FilterChange]) -> &'static str {
         .and_then(|state| usize::try_from(state).ok())
         .filter(|index| *index < SORTS.len())
         .unwrap_or_default();
-    SORTS[index].1
+    SORTS.get(index).unwrap_or(&SORTS[0]).1
 }
 
 #[derive(Deserialize)]

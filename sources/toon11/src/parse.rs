@@ -10,7 +10,7 @@ use url::Url;
 
 use crate::html::{abs_url, jsoup_text, next_span_after_label, own_text, parse_selector, raw_text};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("인기만화", "/bbs/board.php?bo_table=toon_c"),
     (
         "최신만화",
@@ -18,9 +18,9 @@ pub const SORTS: &[(&str, &str)] = &[
     ),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[("전체", "0"), ("완결", "1")];
+pub(crate) const STATUSES: &[(&str, &str)] = &[("전체", "0"), ("완결", "1")];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("전체", ""),
     ("SF", "SF"),
     ("무협", "무협"),
@@ -59,7 +59,7 @@ static IMG_LIST_RE: LazyLock<Option<Regex>> =
 static IMG_LIST_2_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?s)img_list_2\s*=\s*(\[.*?])").ok());
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Note: can't combine search query with filters, status filter only has effect in 인기만화"
@@ -96,20 +96,20 @@ fn select_option<'a>(options: &'a [(&str, &str)], index: Option<i32>) -> &'a str
         .map_or("", |(_, value)| *value)
 }
 
-pub fn sort_path(index: Option<i32>) -> &'static str {
+pub(crate) fn sort_path(index: Option<i32>) -> &'static str {
     select_option(SORTS, index)
 }
 
-pub fn status_value(index: Option<i32>) -> &'static str {
+pub(crate) fn status_value(index: Option<i32>) -> &'static str {
     select_option(STATUSES, index)
 }
 
-pub fn genre_value(index: Option<i32>) -> &'static str {
+pub(crate) fn genre_value(index: Option<i32>) -> &'static str {
     select_option(GENRES, index)
 }
 
 #[must_use]
-pub fn manga_url(title: &str, id: &str) -> String {
+pub(crate) fn manga_url(title: &str, id: &str) -> String {
     format!("/bbs/board.php?bo_table=toons&stx={title}&is={id}")
 }
 
@@ -119,14 +119,14 @@ fn encode_query(raw: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
 }
 
 #[must_use]
-pub fn search_by_query_url(query: &str) -> String {
+pub(crate) fn search_by_query_url(query: &str) -> String {
     format!(
         "https://www.11toon.com/bbs/search_stx.php?stx={}",
         encode_query(query)
@@ -134,7 +134,7 @@ pub fn search_by_query_url(query: &str) -> String {
 }
 
 #[must_use]
-pub fn search_by_filters_url(
+pub(crate) fn search_by_filters_url(
     page: i32,
     sort: Option<i32>,
     status: Option<i32>,
@@ -143,19 +143,19 @@ pub fn search_by_filters_url(
     let path = sort_path(sort);
     let mut url = format!("https://www.11toon.com{}", encode_uri(path));
     url.push(if path.contains('?') { '&' } else { '?' });
-    let _ = write!(url, "is_over={}", encode_query(status_value(status)));
+    let _formatted = write!(url, "is_over={}", encode_query(status_value(status)));
     if page > 1 {
-        let _ = write!(url, "&page={page}");
+        let _formatted = write!(url, "&page={page}");
     }
     let genre = genre_value(genre);
     if !genre.is_empty() {
-        let _ = write!(url, "&sca={}", encode_query(genre));
+        let _formatted = write!(url, "&sca={}", encode_query(genre));
     }
     url
 }
 
 #[must_use]
-pub fn encode_uri(raw: &str) -> String {
+pub(crate) fn encode_uri(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     for byte in raw.bytes() {
         if !(0x21..0x7F).contains(&byte)
@@ -164,7 +164,7 @@ pub fn encode_uri(raw: &str) -> String {
                 b'"' | b'<' | b'>' | b'`' | b'{' | b'}' | b'|' | b'\\' | b'^' | b'[' | b']'
             )
         {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -172,7 +172,7 @@ pub fn encode_uri(raw: &str) -> String {
     out
 }
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
     thumbnail_from_style: bool,
@@ -227,7 +227,7 @@ fn style_image_url(style: &str) -> String {
         .to_owned()
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h2.title")?;
     let banner_sel = parse_selector("img.banner")?;
     let title = doc
@@ -274,7 +274,7 @@ fn parse_status(text: &str) -> i32 {
     i32::from(u8::from(ongoing))
 }
 
-pub fn collect_chapters(doc: &Html, chapters: &mut Vec<SChapter>) {
+pub(crate) fn collect_chapters(doc: &Html, chapters: &mut Vec<SChapter>) {
     let Ok(list_sel) = parse_selector("#comic-episode-list > li") else {
         return;
     };
@@ -283,18 +283,18 @@ pub fn collect_chapters(doc: &Html, chapters: &mut Vec<SChapter>) {
     }
 }
 
-pub fn has_pagination(doc: &Html) -> bool {
+pub(crate) fn has_pagination(doc: &Html) -> bool {
     parse_selector("span.pg").is_ok_and(|selector| doc.select(&selector).next().is_some())
 }
 
-pub fn next_page_url(doc: &Html, base: &Url) -> Option<String> {
+pub(crate) fn next_page_url(doc: &Html, base: &Url) -> Option<String> {
     let selector = parse_selector(".pg_current ~ .pg_page").ok()?;
     let link = doc.select(&selector).next()?;
     let url = abs_url(base, link, "href");
     (!url.trim().is_empty()).then_some(url)
 }
 
-pub fn parse_chapter(element: ElementRef<'_>) -> SChapter {
+pub(crate) fn parse_chapter(element: ElementRef<'_>) -> SChapter {
     let mut chapter = SChapter::default();
     let Ok(button_sel) = parse_selector("button") else {
         return chapter;
@@ -326,7 +326,7 @@ fn substring_between(raw: &str, after: &str, before: &str) -> String {
 }
 
 #[must_use]
-pub fn parse_date(raw: &str) -> i64 {
+pub(crate) fn parse_date(raw: &str) -> i64 {
     let Some(re) = DATE_RE.as_ref() else {
         return 0;
     };
@@ -350,7 +350,10 @@ pub fn parse_date(raw: &str) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn extract_image_list(regex: Option<&Regex>, script: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn extract_image_list(
+    regex: Option<&Regex>,
+    script: &str,
+) -> Result<Vec<String>, SourceError> {
     let Some(re) = regex else {
         return Ok(Vec::new());
     };
@@ -363,11 +366,11 @@ pub fn extract_image_list(regex: Option<&Regex>, script: &str) -> Result<Vec<Str
     serde_json::from_str(list.as_str()).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn image_lists() -> (Option<&'static Regex>, Option<&'static Regex>) {
+pub(crate) fn image_lists() -> (Option<&'static Regex>, Option<&'static Regex>) {
     (IMG_LIST_RE.as_ref(), IMG_LIST_2_RE.as_ref())
 }
 
-pub fn find_script(doc: &Html, needle: &str) -> Option<String> {
+pub(crate) fn find_script(doc: &Html, needle: &str) -> Option<String> {
     let selector = parse_selector("script").ok()?;
     doc.select(&selector)
         .find(|script| {

@@ -22,7 +22,7 @@ const FILTER_FETCH_HINT: &str = "Нажмите «Сбросить», чтобы
 const SHORT_QUERY: &str =
     "Запрос должен содержать не менее 3-х символов / The query must contain at least 3 characters";
 
-const SECTIONS: &[(&str, &str)] = &[
+const SECTIONS: &[(&str, &str); 3] = &[
     ("Песочница", "sandbox"),
     ("Каталог", "comics"),
     ("Рекомендуемые", "featured"),
@@ -31,11 +31,11 @@ const SECTIONS_DEFAULT: usize = 1;
 
 const SORT_VALUES: &[&str] = &["last_update", "subscr_count", "issue_count", "serial_name"];
 const SORT_DEFAULT: usize = 1;
-const TYPE_VALUES: &[&str] = &["orig", "trans", "0"];
+const TYPE_VALUES: &[&str; 3] = &["orig", "trans", "0"];
 const TYPE_DEFAULT: usize = 2;
-const PUBLICATION_VALUES: &[&str] = &["no", "yes", "0"];
+const PUBLICATION_VALUES: &[&str; 3] = &["no", "yes", "0"];
 const PUBLICATION_DEFAULT: usize = 2;
-const SUBSCRIPTION_VALUES: &[&str] = &["yes", "no", "0"];
+const SUBSCRIPTION_VALUES: &[&str; 3] = &["yes", "no", "0"];
 const SUBSCRIPTION_DEFAULT: usize = 2;
 const RATINGS: &[(&str, &str)] = &[
     ("NR", "1"),
@@ -85,7 +85,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -238,11 +243,17 @@ fn build_catalog_url(
             }
             segments.push("search");
         } else {
-            let section = filters.map_or(SECTIONS[SECTIONS_DEFAULT].1, |changes| {
+            let section = filters.map_or(
                 SECTIONS
-                    .get(selected_state(changes, 0, SECTIONS_DEFAULT))
-                    .map_or(SECTIONS[SECTIONS_DEFAULT].1, |(_, value)| *value)
-            });
+                    .get(SECTIONS_DEFAULT)
+                    .ok_or_else(|| SourceError::Other("invalid SECTIONS index".to_owned()))?
+                    .1,
+                |changes| {
+                    SECTIONS
+                        .get(selected_state(changes, 0, SECTIONS_DEFAULT))
+                        .map_or(SECTIONS[SECTIONS_DEFAULT].1, |(_, value)| *value)
+                },
+            );
             segments.push(section);
         }
     }
@@ -412,6 +423,7 @@ fn parse_details(doc: &Html, manga_url: &str) -> Result<(SManga, Vec<SChapter>),
         .map(|number| SChapter {
             url: without_domain(&format!("{comic_path}/{number}")),
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "SChapter.chapter_number is f32 (ADR-010)"
             )]
@@ -565,7 +577,7 @@ impl Source for AComics {
         };
         let fetched = self.net.send(request(url)).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -596,10 +608,10 @@ mod tests {
         let base = Url::parse("https://acomics.ru/").expect("base");
         let page = parse_catalog(&doc, &base).expect("catalog");
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/~x/about");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Title"));
+        assert_eq!(page.mangas.first().unwrap().url, "/~x/about");
+        assert_eq!(page.mangas.first().unwrap().title.as_deref(), Some("Title"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://acomics.ru/upload/b/b1.jpg")
         );
         assert!(!page.has_next_page);

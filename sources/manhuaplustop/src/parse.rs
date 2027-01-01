@@ -19,7 +19,7 @@ const NEXT_PAGE_SELECTOR: &str = "ul.pagination li.active + li";
 static ALT_TITLE_SEPARATOR_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"\s*;\s*|\s+/\s+").ok());
 
-pub fn parse_manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let manga_selector = parse_selector(MANGA_SELECTOR)?;
     let link_selector = parse_selector(LINK_SELECTOR)?;
     let thumbnail_selector = parse_selector(THUMBNAIL_SELECTOR)?;
@@ -55,7 +55,7 @@ pub fn parse_manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info_selector = parse_selector("article#item-detail")?;
     let info = doc
         .select(&info_selector)
@@ -91,11 +91,11 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn chapter_selector() -> Result<Selector, SourceError> {
+pub(crate) fn chapter_selector() -> Result<Selector, SourceError> {
     parse_selector("div.list-chapter li.row:not(.heading)")
 }
 
-pub fn parse_chapter(
+pub(crate) fn parse_chapter(
     element: ElementRef<'_>,
     base: &Url,
     now_ms: i64,
@@ -118,7 +118,7 @@ pub fn parse_chapter(
     })
 }
 
-pub fn parse_page_list(html: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(html: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
     let fragment = Html::parse_fragment(html);
     let selector = parse_selector("div.page-chapter > img")?;
     Ok(fragment
@@ -186,6 +186,6 @@ fn split_alt_titles(text: &str) -> Vec<String> {
 }
 
 #[derive(Deserialize)]
-pub struct ImageList {
+pub(crate) struct ImageList {
     pub html: String,
 }

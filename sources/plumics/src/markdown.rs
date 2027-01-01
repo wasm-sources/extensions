@@ -6,14 +6,14 @@ use regex::Regex;
 static INDENT_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
 static INLINE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[\\*_\[\]<]").ok());
 
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
 }
 
 impl Builder {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -21,14 +21,14 @@ impl Builder {
         }
     }
 
-    pub fn rating(mut self, rating: Option<f32>, max: i32, votes: Option<i32>) -> Self {
+    pub(crate) fn rating(mut self, rating: Option<f32>, max: i32, votes: Option<i32>) -> Self {
         let Some(rating) = rating.filter(|value| value.is_finite()) else {
             return self;
         };
         let value = f64::from(rating);
         let mut text = format!("{} {}", stars(value, max), format_rating(value));
         if let Some(votes) = votes {
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.sections.push(text);
         self.last_is_inline = false;
@@ -36,7 +36,7 @@ impl Builder {
         self
     }
 
-    pub fn description(mut self, text: Option<&str>) -> Self {
+    pub(crate) fn description(mut self, text: Option<&str>) -> Self {
         let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) else {
             return self;
         };
@@ -46,7 +46,7 @@ impl Builder {
         self
     }
 
-    pub fn field(mut self, label: &str, value: Option<&str>) -> Self {
+    pub(crate) fn field(mut self, label: &str, value: Option<&str>) -> Self {
         let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
             return self;
         };
@@ -69,13 +69,13 @@ impl Builder {
         self
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let unindented = INDENT_RE.as_ref().map_or_else(
         || text.to_owned(),
         |regex| regex.replace_all(text, "").into_owned(),
@@ -157,9 +157,10 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub fn stars(rating: f64, max: i32) -> String {
+pub(crate) fn stars(rating: f64, max: i32) -> String {
     let halves = (rating * 10.0 / f64::from(max) - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]
@@ -181,7 +182,7 @@ pub fn stars(rating: f64, max: i32) -> String {
     out
 }
 
-pub fn format_rating(value: f64) -> String {
+pub(crate) fn format_rating(value: f64) -> String {
     let text = format!("{value}");
     if text.contains(['e', 'E']) {
         return trim_zeros(&format!("{value:.2}"));
@@ -191,16 +192,15 @@ pub fn format_rating(value: f64) -> String {
         .chars()
         .filter(|character| character.is_ascii_digit() || *character == '.')
         .collect();
-    let (int_part, frac_part) = digits
-        .split_once('.')
-        .map_or((digits.clone(), String::new()), |(int, frac)| {
-            (int.to_owned(), frac.to_owned())
-        });
+    let (int_part, frac_part) = digits.split_once('.').map_or_else(
+        || (digits.clone(), String::new()),
+        |(int, frac)| (int.to_owned(), frac.to_owned()),
+    );
     let mut frac: Vec<char> = frac_part.chars().collect();
     while frac.len() < 3 {
         frac.push('0');
     }
-    let round_up = frac[2] >= '5';
+    let round_up = frac.get(2).is_some_and(|&d| d >= '5');
     let mut kept: Vec<char> = int_part.chars().collect();
     let mut int_len = kept.len();
     kept.extend(frac.iter().take(2));
@@ -213,11 +213,14 @@ pub fn format_rating(value: f64) -> String {
                 break;
             }
             position -= 1;
-            if kept[position] == '9' {
-                kept[position] = '0';
+            let Some(digit) = kept.get_mut(position) else {
+                break;
+            };
+            if *digit == '9' {
+                *digit = '0';
             } else {
-                let next = kept[position] as u32 - u32::from(b'0') + 1;
-                kept[position] = char::from_u32(u32::from(b'0') + next).unwrap_or('0');
+                let next = u32::from(*digit) - u32::from(b'0') + 1;
+                *digit = char::from_u32(u32::from(b'0') + next).unwrap_or('0');
                 break;
             }
         }
@@ -226,9 +229,10 @@ pub fn format_rating(value: f64) -> String {
     if negative {
         out.push('-');
     }
-    out.extend(&kept[..int_len]);
+    let (whole, fraction) = kept.split_at(int_len);
+    out.extend(whole);
     out.push('.');
-    out.extend(&kept[int_len..]);
+    out.extend(fraction);
     trim_zeros(&out)
 }
 

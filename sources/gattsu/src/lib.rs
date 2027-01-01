@@ -213,7 +213,7 @@ impl Source for Gattsu {
         }
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -244,7 +244,11 @@ mod tests {
     fn urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Gattsu::new(sites::site("hentaitokyo").unwrap(), net, clock);
+        let source = Gattsu::new(
+            sites::site("hentaitokyo").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(source.popular_url(1), "https://hentaitokyo.net/");
         assert_eq!(source.popular_url(2), "https://hentaitokyo.net/page/2");
         assert_eq!(

@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ProjectList {
+pub(crate) struct ProjectList {
     #[serde(default)]
     pub data: Vec<Project>,
     #[serde(default, rename = "next_page_url")]
@@ -9,7 +9,7 @@ pub struct ProjectList {
 }
 
 #[derive(Deserialize)]
-pub struct Project {
+pub(crate) struct Project {
     pub name: String,
     pub slug: String,
     #[serde(default)]
@@ -21,12 +21,12 @@ pub struct Project {
 }
 
 #[derive(Deserialize)]
-pub struct ProjectResponse {
+pub(crate) struct ProjectResponse {
     pub project: ProjectDetails,
 }
 
 #[derive(Deserialize)]
-pub struct ProjectDetails {
+pub(crate) struct ProjectDetails {
     pub id: i64,
     pub name: String,
     pub slug: String,
@@ -57,12 +57,12 @@ pub struct ProjectDetails {
 }
 
 #[derive(Deserialize)]
-pub struct User {
+pub(crate) struct User {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     #[serde(default)]
     pub data: Vec<Chapter>,
     pub total: i32,
@@ -71,13 +71,13 @@ pub struct ChapterList {
 }
 
 impl ChapterList {
-    pub fn last_page(&self) -> i32 {
+    pub(crate) fn last_page(&self) -> i32 {
         (self.total + self.per_page - 1) / self.per_page
     }
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i64,
     pub number: f32,
     #[serde(default)]
@@ -89,22 +89,22 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderResponse {
+pub(crate) struct ReaderResponse {
     pub chapter: ReaderChapter,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapter {
+pub(crate) struct ReaderChapter {
     pub project_id: i64,
 }
 
 #[derive(Deserialize)]
-pub struct PageList {
+pub(crate) struct PageList {
     #[serde(default)]
     pub pages: Vec<PageEntry>,
 }
 
 #[derive(Deserialize)]
-pub struct PageEntry {
+pub(crate) struct PageEntry {
     pub id: i64,
 }

@@ -2,17 +2,17 @@ use ext_common::api::{SManga, SourceError};
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(selector) = Selector::parse("base[href]")
@@ -26,7 +26,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn resolve_url(base: &Url, raw: &str) -> String {
+pub(crate) fn resolve_url(base: &Url, raw: &str) -> String {
     let value = raw.trim();
     if value.is_empty() {
         return String::new();
@@ -44,13 +44,13 @@ pub fn resolve_url(base: &Url, raw: &str) -> String {
     base.join(value).map_or_default(Into::into)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     element
         .attr(attribute)
         .map_or_else(String::new, |value| resolve_url(base, value))
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -68,11 +68,15 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn abs_url_without_domain(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url_without_domain(
+    base: &Url,
+    element: ElementRef<'_>,
+    attribute: &str,
+) -> String {
     strip_domain(&abs_url(base, element, attribute))
 }
 
-pub fn background_url(element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn background_url(element: ElementRef<'_>) -> Option<String> {
     let style = element.attr("style")?;
     let start = style.find("url('")? + "url('".len();
     let rest = style.get(start..)?;
@@ -80,7 +84,7 @@ pub fn background_url(element: ElementRef<'_>) -> Option<String> {
     Some(rest.get(..end)?.to_owned())
 }
 
-pub fn card_manga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn card_manga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let link_selector = parse_selector("a")?;
     let title_selector = parse_selector(".series-title a")?;
     let lazy_selector = parse_selector(".lazy-bg")?;
@@ -112,8 +116,8 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -123,7 +127,7 @@ fn percent_decode(input: &str) -> String {
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())

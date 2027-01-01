@@ -166,7 +166,7 @@ impl Source for Yomumangas {
         if let Some(data) = self.cached_filter_data() {
             return Ok(filters::build(Some(&data)));
         }
-        let _ = self.load_filter_data().await;
+        let _preload = self.load_filter_data().await;
         Ok(filters::build(None))
     }
 
@@ -297,7 +297,7 @@ impl Source for Yomumangas {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -339,7 +339,7 @@ mod tests {
         let pages = page_list_from_html(html).unwrap_or_default();
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://b2.yomumangas.com/chapters/two.webp")
         );
         assert!(page_list_from_html("<html></html>").is_err());

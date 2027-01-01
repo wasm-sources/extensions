@@ -17,10 +17,10 @@ fn scalar(v: &Value) -> Option<String> {
     match v {
         Value::String(s) => Some(s.clone()),
         Value::Number(n) => Some(n.to_string()),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     }
 }
-pub fn card(v: &Value) -> Result<SManga, SourceError> {
+pub(crate) fn card(v: &Value) -> Result<SManga, SourceError> {
     let id = v["_id"].as_str().ok_or_else(|| error("Missing manga ID"))?;
     let title = v["englishName"]
         .as_str()
@@ -40,7 +40,7 @@ pub fn card(v: &Value) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn list(v: &Value, popular: bool) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(v: &Value, popular: bool) -> Result<MangasPage, SourceError> {
     let items = v.as_array().ok_or_else(|| error("Missing manga list"))?;
     let mangas = items
         .iter()
@@ -84,6 +84,7 @@ fn stats(m: &mut SManga, status: &Value) -> String {
             scalar(&status["userScoreAverValue"]).and_then(|s| s.parse::<f64>().ok())
     {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "Rounded percentage is clamped to 0 through 100"
         )]
@@ -120,7 +121,11 @@ fn description(m: &mut SManga, v: &Value) -> Option<String> {
         desc.description_html(html, BASE, true);
     }
     for (label, value) in [
-        ("Year", &v["airedStart"]["year"]),
+        (
+            "Year",
+            v.pointer("/airedStart/year")
+                .unwrap_or(&serde_json::Value::Null),
+        ),
         ("Magazine", &v["magazine"]),
     ] {
         if let Some(value) = scalar(value).filter(|s| !s.is_empty()) {
@@ -252,7 +257,9 @@ fn chapter(
     let thumbnail = strings(&v["thumbnails"])
         .find(|t| t.contains("_tbs/"))
         .and_then(|t| ChapterThumbnail::clamped(format!("https://{CDN}/{t}"), 16.0 / 9.0));
-    let date_upload = v["uploadDates"]["sub"]
+    let date_upload = v
+        .pointer("/uploadDates/sub")
+        .unwrap_or(&serde_json::Value::Null)
         .as_str()
         .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
         .map_or(0, |d| d.timestamp_millis());
@@ -271,7 +278,7 @@ fn chapter(
     Ok(c)
 }
 
-pub fn update(v: &Value, id: &str, slug: Option<&str>) -> Result<MangaUpdate, SourceError> {
+pub(crate) fn update(v: &Value, id: &str, slug: Option<&str>) -> Result<MangaUpdate, SourceError> {
     let manga = manga(&v["manga"])?;
     let mut index = HashMap::new();
     for item in v["episodeInfos"]
@@ -281,7 +288,9 @@ pub fn update(v: &Value, id: &str, slug: Option<&str>) -> Result<MangaUpdate, So
         index.insert(number(&item["episodeIdNum"])?.to_bits(), item);
     }
     let suffix = regex::Regex::new(r"\d+(?:\.\d+)?$").map_err(error)?;
-    let chapters = v["manga"]["availableChaptersDetail"]["sub"]
+    let chapters = v
+        .pointer("/manga/availableChaptersDetail/sub")
+        .unwrap_or(&serde_json::Value::Null)
         .as_array()
         .ok_or_else(|| error("Missing chapters"))?
         .iter()

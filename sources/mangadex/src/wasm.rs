@@ -9,8 +9,8 @@ use crate::{IDS, MangaDex};
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, IDS.len())
         .zip(IDS)
-        .map(|(http, (lang, _))| {
-            Box::new(MangaDex::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, (lang, _))| -> Box<dyn Source> {
+            Box::new(MangaDex::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

@@ -586,7 +586,7 @@ impl Source for Doujindesu {
             response.into_fetched()
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -692,7 +692,7 @@ mod tests {
             ..FilterChange::default()
         }];
         assert_eq!(selected_genres(&changes), vec!["big-ass".to_owned()]);
-        assert_eq!(GENRES[12], "Big Ass");
+        assert_eq!(*GENRES.get(12).unwrap(), "Big Ass");
     }
 
     #[test]

@@ -91,7 +91,12 @@ impl ReaderSession {
         let mut mac =
             Hmac::<Sha256>::new_from_slice(&self.key).map_err(|e| error(e.to_string()))?;
         mac.update(message.as_bytes());
-        let sig = URL_SAFE_NO_PAD.encode(&mac.finalize().into_bytes()[..16]);
+        let sig = URL_SAFE_NO_PAD.encode(
+            mac.finalize()
+                .into_bytes()
+                .first_chunk::<16>()
+                .ok_or(SourceError::NotFound)?,
+        );
         request = request.header("X-Reader-Sig", format!("v1.{}.{ts}.-.{sig}", self.kid));
         if let Some(pass) = self.pass(now) {
             request = request.header("X-Reader-Pass", pass);
@@ -144,7 +149,7 @@ impl ReiManga {
             && rejected.is_none_or(|r| !Arc::ptr_eq(r, session))
             && (!challenge || session.pass(now).is_some())
         {
-            return Ok(session.clone());
+            return Ok(Arc::clone(session));
         }
         let updated = if challenge && let Some(session) = current {
             let key = session
@@ -181,7 +186,8 @@ impl ReiManga {
             }
         };
         let session = Arc::new(updated);
-        *cache = Some(session.clone());
+        *cache = Some(Arc::clone(&session));
+        drop(cache);
         Ok(session)
     }
 
@@ -213,9 +219,20 @@ impl ReiManga {
                 return Err(failure);
             }
             let refusal: Value = decode(&response)?;
-            let challenge = refusal["error"] == "challenge_required";
-            if refusal["guard"] != true
-                || std::mem::replace(&mut retried[usize::from(challenge)], true)
+            let challenge = *refusal
+                .pointer("/error")
+                .unwrap_or(&serde_json::Value::Null)
+                == "challenge_required";
+            if *refusal
+                .pointer("/guard")
+                .unwrap_or(&serde_json::Value::Null)
+                != true
+                || std::mem::replace(
+                    retried
+                        .get_mut(usize::from(challenge))
+                        .ok_or_else(|| SourceError::Other("invalid retried index".to_owned()))?,
+                    true,
+                )
             {
                 return Err(failure);
             }
@@ -228,7 +245,10 @@ impl ReiManga {
     pub(super) async fn pages(&self, url: &str) -> Result<Vec<Page>, SourceError> {
         let Some(handoff) = self
             .rsc::<Handoff>(url, |v| {
-                v["readerNonce"].is_string() && v["chapter"]["chapterId"].is_number()
+                v["readerNonce"].is_string()
+                    && v.pointer("/chapter/chapterId")
+                        .unwrap_or(&serde_json::Value::Null)
+                        .is_number()
             })
             .await?
         else {

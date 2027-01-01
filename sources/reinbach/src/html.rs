@@ -1,43 +1,34 @@
 use scraper::ElementRef;
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
-pub fn unescape(raw: &str) -> String {
+pub(crate) fn unescape(raw: &str) -> String {
     let fragment = scraper::Html::parse_fragment(raw);
     jsoup_text(fragment.root_element())
 }
 
 const QUERY_SAFE: &[u8] = b"-._~*";
-const HEX: [&str; 16] = [
-    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F",
-];
 
-pub fn encode_query(raw: &str) -> String {
+pub(crate) fn encode_query(raw: &str) -> String {
     let bytes = raw.as_bytes();
     let mut out = String::with_capacity(raw.len());
-    let mut index = 0;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    for (index, &byte) in bytes.iter().enumerate() {
         if byte.is_ascii_alphanumeric() || QUERY_SAFE.contains(&byte) {
             out.push(char::from(byte));
-            index += 1;
-        } else if byte == b'%' && is_escape(&bytes[index + 1..]) {
+        } else if byte == b'%' && bytes.get(index + 1..).is_some_and(is_escape) {
             out.push('%');
-            index += 1;
         } else {
             out.push('%');
-            out.push_str(HEX[usize::from(byte >> 4)]);
-            out.push_str(HEX[usize::from(byte & 0x0f)]);
-            index += 1;
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out
 }
 
 fn is_escape(rest: &[u8]) -> bool {
-    rest.len() >= 2 && rest[0].is_ascii_hexdigit() && rest[1].is_ascii_hexdigit()
+    matches!(rest, [hi, lo, ..] if hi.is_ascii_hexdigit() && lo.is_ascii_hexdigit())
 }
 
 #[cfg(test)]

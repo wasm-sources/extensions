@@ -5,22 +5,22 @@ use ext_common::api::{PrefValue, Preference};
 const PREF_MIRROR: &str = "preferred_mirror";
 const PREF_SCOPE: &str = "pref_scope";
 
-pub const MIRRORS: &[(&str, &str)] = &[
+pub(crate) const MIRRORS: &[(&str, &str); 3] = &[
     ("comicaso.co", "https://comicaso.co"),
     ("comicaso.cc", "https://comicaso.cc"),
     ("comicaso.one", "https://comicaso.one"),
 ];
 
-const SCOPES: &[(&str, &str)] = &[("Umum", "general"), ("Dewasa", "adult"), ("Semua", "all")];
+const SCOPES: &[(&str, &str); 3] = &[("Umum", "general"), ("Dewasa", "adult"), ("Semua", "all")];
 
-pub struct Settings {
+pub(crate) struct Settings {
     mirror_index: Mutex<usize>,
     scope: Mutex<String>,
 }
 
 impl Settings {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             mirror_index: Mutex::new(0),
             scope: Mutex::new(SCOPES[0].1.to_owned()),
@@ -28,17 +28,17 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         let index = self
             .mirror_index
             .lock()
             .map_or(0, |index| *index)
             .min(MIRRORS.len() - 1);
-        MIRRORS[index].1.to_owned()
+        MIRRORS.get(index).unwrap_or(&MIRRORS[0]).1.to_owned()
     }
 
     #[must_use]
-    pub fn scope(&self) -> String {
+    pub(crate) fn scope(&self) -> String {
         self.scope
             .lock()
             .map_or_else(|_error| SCOPES[0].1.to_owned(), |scope| scope.clone())
@@ -48,7 +48,7 @@ impl Settings {
         self.mirror_index.lock().map_or(0, |index| *index)
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let PrefValue::Text(raw) = value else {
             return;
         };
@@ -74,7 +74,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         vec![
             Preference::ListPreference {
                 key: Some(PREF_MIRROR.to_owned()),

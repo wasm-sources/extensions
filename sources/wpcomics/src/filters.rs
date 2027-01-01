@@ -5,7 +5,7 @@ use crate::sites::{Quirk, Site};
 
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const TOP_TRUYEN_STATIC_GENRES: &[(&str, &str)] = &[
+pub(crate) const TOP_TRUYEN_STATIC_GENRES: &[(&str, &str)] = &[
     ("", "Tất cả"),
     ("action", "Action"),
     ("truong-thanh", "Adult"),
@@ -80,14 +80,14 @@ const NET_TRUYEN_VIET_WEBSITES: &[(Option<&str>, &str)] = &[
     (Some("/tag/toptruyen"), "TopTruyện"),
 ];
 
-pub struct SelectedFilters {
+pub(crate) struct SelectedFilters {
     pub status: Option<String>,
     pub sort: Option<String>,
     pub genre: Option<String>,
     pub website: Option<String>,
 }
 
-pub fn status_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
+pub(crate) fn status_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
     let intl = i18n::for_lang(&site.lang);
     if site.has_quirk(Quirk::BlKomikStatusAndSort) {
         return vec![
@@ -109,7 +109,7 @@ pub fn status_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
     ]
 }
 
-pub fn sort_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
+pub(crate) fn sort_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
     let intl = i18n::for_lang(&site.lang);
     if site.has_quirk(Quirk::BlKomikStatusAndSort) {
         return vec![
@@ -140,7 +140,7 @@ pub fn sort_list(site: &Site) -> Vec<(Option<&'static str>, &'static str)> {
     Vec::new()
 }
 
-pub fn effective_genres(
+pub(crate) fn effective_genres(
     site: &Site,
     fetched: Option<&[(Option<String>, String)]>,
 ) -> Vec<(Option<String>, String)> {
@@ -161,7 +161,7 @@ pub fn effective_genres(
     Vec::new()
 }
 
-pub fn build_filters(
+pub(crate) fn build_filters(
     site: &Site,
     fetched_genres: Option<&[(Option<String>, String)]>,
 ) -> Vec<Filter> {
@@ -241,7 +241,7 @@ pub fn build_filters(
     out
 }
 
-pub fn resolve_filters(
+pub(crate) fn resolve_filters(
     site: &Site,
     fetched_genres: Option<&[(Option<String>, String)]>,
     changes: &[FilterChange],

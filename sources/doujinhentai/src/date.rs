@@ -21,7 +21,7 @@ const MONTHS: &[(&str, u32)] = &[
     ("dec", 12),
 ];
 
-pub fn parse_chapter_date(text: &str) -> i64 {
+pub(crate) fn parse_chapter_date(text: &str) -> i64 {
     let Some(captures) = CHAPTER_DATE_RE
         .as_ref()
         .and_then(|re| re.captures(text.trim()))

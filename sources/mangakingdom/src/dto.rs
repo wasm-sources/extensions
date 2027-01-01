@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct HeaderResponse {
+pub(crate) struct HeaderResponse {
     #[serde(rename = "contentInfos")]
     pub content_infos: Vec<ContentInfo>,
     #[serde(default)]
@@ -9,7 +9,7 @@ pub struct HeaderResponse {
 }
 
 #[derive(Deserialize)]
-pub struct ContentInfo {
+pub(crate) struct ContentInfo {
     pub name: String,
     #[serde(rename = "startSceneNo")]
     pub start_scene_no: i32,
@@ -18,19 +18,19 @@ pub struct ContentInfo {
 }
 
 #[derive(Deserialize)]
-pub struct ContentResponse {
+pub(crate) struct ContentResponse {
     pub scenes: Vec<Scene>,
 }
 
 #[derive(Deserialize)]
-pub struct Scene {
+pub(crate) struct Scene {
     #[serde(rename = "sceneNo")]
     pub scene_no: i32,
     pub images: Vec<SceneImage>,
 }
 
 #[derive(Deserialize)]
-pub struct SceneImage {
+pub(crate) struct SceneImage {
     pub width: u32,
     pub height: u32,
     pub key: i64,

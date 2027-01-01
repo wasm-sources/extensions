@@ -17,7 +17,7 @@ struct BookData {
     value: String,
 }
 
-pub async fn fetch_book_search(net: &Net) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) async fn fetch_book_search(net: &Net) -> Result<Vec<(String, String)>, SourceError> {
     let request = Request::post(format!("{BASE_URL}/api/book/search"), b"{}".to_vec())
         .header("Content-Type", "application/json")
         .header("X-Requested-With", "XMLHttpRequest")
@@ -32,7 +32,7 @@ pub async fn fetch_book_search(net: &Net) -> Result<Vec<(String, String)>, Sourc
         .collect())
 }
 
-pub fn simple_search_mangas_page(books: &[(String, String)], query: &str) -> Vec<Book> {
+pub(crate) fn simple_search_mangas_page(books: &[(String, String)], query: &str) -> Vec<Book> {
     let words: Vec<String> = word_regex()
         .find_iter(query)
         .map(|found| found.as_str().to_owned())
@@ -79,7 +79,7 @@ fn count_occurrences(title: &str, word: &str) -> usize {
     }
     let mut count = 0;
     for start in 0..=haystack.len() - needle.len() {
-        if haystack[start..start + needle.len()] == needle[..] {
+        if haystack.get(start..start + needle.len()) == Some(needle.as_slice()) {
             count += 1;
         }
     }
@@ -106,11 +106,14 @@ mod tests {
         ];
         let results = simple_search_mangas_page(&books, "love");
         assert_eq!(results.len(), 2);
-        assert_eq!(results[0].raw_title, "Love 4 a Walk");
-        assert_eq!(results[1].raw_title, "True Love");
-        assert_eq!(results[0].url.as_str(), "https://projectsuki.com/book/1");
+        assert_eq!(results.first().unwrap().raw_title, "Love 4 a Walk");
+        assert_eq!(results.get(1).unwrap().raw_title, "True Love");
         assert_eq!(
-            results[0].thumbnail.as_str(),
+            results.first().unwrap().url.as_str(),
+            "https://projectsuki.com/book/1"
+        );
+        assert_eq!(
+            results.first().unwrap().thumbnail.as_str(),
             "https://projectsuki.com/images/gallery/1/thumb"
         );
     }

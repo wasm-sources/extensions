@@ -15,7 +15,7 @@ fn push_albums(doc: &Doc, pager: &mut Pager, kind: AlbumKind) {
     }
 }
 
-pub enum Browse<'a> {
+pub(crate) enum Browse<'a> {
     Popular,
     Latest,
     Search {

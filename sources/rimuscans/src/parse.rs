@@ -5,12 +5,12 @@ use serde_json::{Map, Value};
 use crate::dto::{ComicSeriesLd, NextChapterDto};
 use crate::flight::Flight;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     let mut out = String::new();
     let mut pending_space = false;
@@ -28,7 +28,7 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
     out
 }
 
-pub fn parse_manga_details(doc: &Html, base_url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(doc: &Html, base_url: &str) -> Result<SManga, SourceError> {
     let ld = comic_series(doc)?;
     let badges = badges(doc);
     Ok(ld.to_smanga(
@@ -71,7 +71,7 @@ fn badges(doc: &Html) -> Vec<String> {
     })
 }
 
-pub fn parse_chapters(doc: &Html, slug: &str, show_premium: bool) -> Vec<SChapter> {
+pub(crate) fn parse_chapters(doc: &Html, slug: &str, show_premium: bool) -> Vec<SChapter> {
     let flight = Flight::from_document(doc);
     chapters_from_maps(flight.find_objects(&["number", "type"]), show_premium, slug)
 }
@@ -107,7 +107,7 @@ fn chapters_from_maps(
         .collect()
 }
 
-pub fn chapter_with_images(
+pub(crate) fn chapter_with_images(
     doc: &Html,
     chapter_number: f64,
 ) -> Result<Vec<crate::dto::ImageDto>, SourceError> {
@@ -150,7 +150,11 @@ mod tests {
         .into_iter()
         .filter_map(|value| match value {
             Value::Object(map) => Some(map),
-            _ => None,
+            Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Array(_) => None,
         })
         .collect();
         let free = chapters_from_maps(objects.clone(), false, "slug");
@@ -162,6 +166,6 @@ mod tests {
         );
         let all = chapters_from_maps(objects, true, "slug");
         assert_eq!(all.len(), 3);
-        assert_eq!(all[0].name, "🔒 Chapitre 3 : Trois");
+        assert_eq!(all.first().unwrap().name, "🔒 Chapitre 3 : Trois");
     }
 }

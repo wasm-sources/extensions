@@ -1,20 +1,20 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[(&str, &str)] = &[
     ("En Yeni", "new"),
     ("En Popüler", "popular"),
     ("A-Z", "name"),
     ("Son Güncelleme", "update"),
 ];
 
-pub const STATUS_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("Seçiniz...", ""),
     ("Devam Ediyor", "1"),
     ("Tamamlandı", "2"),
     ("Durduruldu", "3"),
 ];
 
-pub const COUNTRY_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const COUNTRY_OPTIONS: &[(&str, &str)] = &[
     ("Seçiniz...", ""),
     ("Japonya", "1"),
     ("Güney Kore", "2"),
@@ -22,7 +22,7 @@ pub const COUNTRY_OPTIONS: &[(&str, &str)] = &[
     ("Diğer", "4"),
 ];
 
-pub const CATEGORY_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const CATEGORY_OPTIONS: &[(&str, &str)] = &[
     ("Seçiniz...", ""),
     ("Aksiyon", "aksiyon"),
     ("Avcı", "avci"),
@@ -83,7 +83,7 @@ pub const CATEGORY_OPTIONS: &[(&str, &str)] = &[
     ("Zorbalar", "zorbalar"),
 ];
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         select_filter("Sıralama", SORT_OPTIONS),
         select_filter("Kategori", CATEGORY_OPTIONS),
@@ -103,7 +103,7 @@ fn select_filter(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn select_state(filters: &[FilterChange], position: i32) -> usize {
+pub(crate) fn select_state(filters: &[FilterChange], position: i32) -> usize {
     filters
         .iter()
         .find(|change| change.position == position)

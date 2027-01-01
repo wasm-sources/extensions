@@ -142,6 +142,7 @@ impl ReadVagabondManga {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -264,6 +265,7 @@ impl Source for ReadVagabondManga {
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let id = manga_id(&chapter.url)?;
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "the chapter number is an integer in the API"
         )]
@@ -305,7 +307,7 @@ impl Source for ReadVagabondManga {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

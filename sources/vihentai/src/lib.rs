@@ -22,7 +22,7 @@ use url::Url;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 2] = &[
     ("vi-hentai.moe", "https://vi-hentai.moe"),
     ("vi-hentai.pro", "https://vi-hentai.pro"),
 ];
@@ -655,7 +655,7 @@ impl Source for Vihentai {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

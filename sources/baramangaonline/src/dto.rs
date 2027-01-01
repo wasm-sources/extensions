@@ -4,11 +4,11 @@ use serde::Deserialize;
 
 use crate::markdown::MarkdownBuilder;
 
-pub const LIST_FIELDS: &str = "id,title,categories,yoast_head_json.og_image";
-pub const DETAILS_FIELDS: &str =
+pub(crate) const LIST_FIELDS: &str = "id,title,categories,yoast_head_json.og_image";
+pub(crate) const DETAILS_FIELDS: &str =
     "id,title,date_gmt,yoast_head_json.og_image,_links.wp:term,_embedded";
 
-pub const TYPES: &[(&str, i32)] = &[
+pub(crate) const TYPES: &[(&str, i32)] = &[
     ("3D", 151),
     ("AI", 929),
     ("Bisexual", 300),
@@ -20,7 +20,7 @@ pub const TYPES: &[(&str, i32)] = &[
 ];
 
 #[derive(Deserialize)]
-pub struct PostDto {
+pub(crate) struct PostDto {
     id: i32,
     title: RenderedDto,
     #[serde(rename = "yoast_head_json")]
@@ -28,7 +28,7 @@ pub struct PostDto {
 }
 
 impl PostDto {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.text()),
@@ -39,7 +39,7 @@ impl PostDto {
 }
 
 #[derive(Deserialize)]
-pub struct PostDetailsDto {
+pub(crate) struct PostDetailsDto {
     id: i32,
     title: RenderedDto,
     #[serde(rename = "date_gmt")]
@@ -51,7 +51,7 @@ pub struct PostDetailsDto {
 }
 
 impl PostDetailsDto {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         let terms: Vec<&TermDto> = self
             .embedded
             .terms
@@ -87,7 +87,7 @@ impl PostDetailsDto {
     }
 
     #[must_use]
-    pub fn date_gmt(&self) -> &str {
+    pub(crate) fn date_gmt(&self) -> &str {
         &self.date_gmt
     }
 }
@@ -102,24 +102,24 @@ fn join_names(terms: &[&TermDto]) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct PostContentDto {
+pub(crate) struct PostContentDto {
     pub content: RenderedDto,
 }
 
 impl RenderedDto {
     #[must_use]
-    pub fn rendered(&self) -> &str {
+    pub(crate) fn rendered(&self) -> &str {
         &self.rendered
     }
 
     #[must_use]
-    pub fn text(&self) -> String {
+    pub(crate) fn text(&self) -> String {
         unescape_entities(&self.rendered)
     }
 }
 
 #[derive(Deserialize)]
-pub struct RenderedDto {
+pub(crate) struct RenderedDto {
     rendered: String,
 }
 
@@ -178,7 +178,7 @@ impl TermDto {
     }
 }
 
-pub fn unescape_entities(input: &str) -> String {
+pub(crate) fn unescape_entities(input: &str) -> String {
     if !input.contains('&') {
         return input.to_owned();
     }

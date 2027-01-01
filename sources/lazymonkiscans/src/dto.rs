@@ -8,7 +8,7 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub title: String,
     #[serde(rename = "coverUrl")]
     pub cover_url: Option<String>,
@@ -27,12 +27,12 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn created_at_millis(&self) -> i64 {
+    pub(crate) fn created_at_millis(&self) -> i64 {
         millis(self.created_at.as_ref())
     }
 
     #[must_use]
-    pub fn to_s_manga(&self, id: &str, cover_url: Option<&str>) -> SManga {
+    pub(crate) fn to_s_manga(&self, id: &str, cover_url: Option<&str>) -> SManga {
         SManga {
             url: format!("/?view=manga&manga={id}"),
             title: Some(self.title.clone()),
@@ -42,7 +42,7 @@ impl MangaDto {
     }
 
     #[must_use]
-    pub fn to_s_manga_details(&self, id: &str, cover_url: Option<&str>) -> SManga {
+    pub(crate) fn to_s_manga_details(&self, id: &str, cover_url: Option<&str>) -> SManga {
         let mut manga = self.to_s_manga(id, cover_url);
         let votes = self.rating_count.unwrap_or(0);
         let mut sections = Vec::new();
@@ -69,7 +69,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "mangaId")]
     pub manga_id: String,
     number: Option<Value>,
@@ -83,12 +83,12 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn created_at_millis(&self) -> i64 {
+    pub(crate) fn created_at_millis(&self) -> i64 {
         millis(self.created_at.as_ref())
     }
 
     #[must_use]
-    pub fn list_order(&self) -> f32 {
+    pub(crate) fn list_order(&self) -> f32 {
         scalar_text(self.chapter_number.as_ref())
             .and_then(|text| text.parse::<f32>().ok())
             .filter(|value| value.is_finite())
@@ -96,7 +96,7 @@ impl ChapterDto {
     }
 
     #[must_use]
-    pub fn to_s_chapter(&self, id: &str) -> SChapter {
+    pub(crate) fn to_s_chapter(&self, id: &str) -> SChapter {
         let number_text: Option<String> = [self.number.as_ref(), self.chapter_number.as_ref()]
             .into_iter()
             .find_map(|value| {
@@ -134,7 +134,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     #[serde(default)]
     pages: Vec<Value>,
     pub source: Option<String>,
@@ -144,19 +144,23 @@ pub struct ChapterPagesDto {
 
 impl ChapterPagesDto {
     #[must_use]
-    pub fn image_urls(&self) -> Vec<String> {
+    pub(crate) fn image_urls(&self) -> Vec<String> {
         self.pages
             .iter()
             .filter_map(|page| match page {
                 Value::Object(fields) => fields.get("imageUrl").and_then(scalar),
-                other => scalar(other),
+                other @ (Value::Null
+                | Value::Bool(_)
+                | Value::Number(_)
+                | Value::String(_)
+                | Value::Array(_)) => scalar(other),
             })
             .collect()
     }
 }
 
 #[derive(Deserialize)]
-pub struct AtHomeDto {
+pub(crate) struct AtHomeDto {
     #[serde(rename = "baseUrl")]
     base_url: String,
     chapter: AtHomeChapterDto,
@@ -171,7 +175,7 @@ struct AtHomeChapterDto {
 
 impl AtHomeDto {
     #[must_use]
-    pub fn image_urls(&self) -> Vec<String> {
+    pub(crate) fn image_urls(&self) -> Vec<String> {
         self.chapter
             .data
             .iter()
@@ -185,7 +189,7 @@ fn scalar(value: &Value) -> Option<String> {
         Value::String(text) => Some(text.clone()),
         Value::Number(number) => Some(number.to_string()),
         Value::Bool(boolean) => Some(boolean.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -208,12 +212,13 @@ fn millis(value: Option<&Value>) -> i64 {
                     .map(|date| date.timestamp_millis())
             })
             .unwrap_or(0),
-        _ => 0,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => 0,
     }
 }
 
 fn rating_text(rating: f64, max: f64, votes: i32) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is an integral count clamped to 0..=10"
     )]

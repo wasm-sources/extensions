@@ -2,7 +2,7 @@ use ext_common::api::SourceError;
 use image::codecs::jpeg::JpegEncoder;
 use image::{DynamicImage, GenericImageView, RgbaImage};
 
-pub const PUZZLE_FRAGMENT: &str = "puzzle";
+pub(crate) const PUZZLE_FRAGMENT: &str = "puzzle";
 const CELL: u32 = 50;
 
 fn digit_sum(name: &str) -> u32 {
@@ -29,9 +29,9 @@ fn shift_rows(cells: &[Vec<(u32, u32)>]) -> Vec<Vec<(u32, u32)>> {
                 let target = (i64::try_from(position).unwrap_or(0) + step)
                     .rem_euclid(i64::try_from(size).unwrap_or(1));
                 if let Ok(target) = usize::try_from(target)
-                    && target < size
+                    && let Some(dest) = shifted.get_mut(target)
                 {
-                    shifted[target] = *cell;
+                    *dest = *cell;
                 }
             }
             shifted
@@ -44,7 +44,7 @@ fn transpose(cells: &[Vec<(u32, u32)>]) -> Vec<Vec<(u32, u32)>> {
         return Vec::new();
     };
     (0..width)
-        .map(|x| cells.iter().map(|row| row[x]).collect())
+        .map(|x| cells.iter().filter_map(|row| row.get(x).copied()).collect())
         .collect()
 }
 
@@ -78,7 +78,7 @@ fn unscramble(image: &RgbaImage, file_name: &str) -> RgbaImage {
     result
 }
 
-pub fn decode_and_unscramble(bytes: &[u8], file_name: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decode_and_unscramble(bytes: &[u8], file_name: &str) -> Result<Vec<u8>, SourceError> {
     let image =
         image::load_from_memory(bytes).map_err(|error| SourceError::Other(error.to_string()))?;
     let unscrambled = unscramble(&image.to_rgba8(), file_name);
@@ -90,7 +90,7 @@ pub fn decode_and_unscramble(bytes: &[u8], file_name: &str) -> Result<Vec<u8>, S
     Ok(out)
 }
 
-pub fn file_name(url: &str) -> String {
+pub(crate) fn file_name(url: &str) -> String {
     url.split('#')
         .next()
         .unwrap_or(url)
@@ -100,7 +100,7 @@ pub fn file_name(url: &str) -> String {
         .to_owned()
 }
 
-pub fn is_puzzle(url: &str) -> bool {
+pub(crate) fn is_puzzle(url: &str) -> bool {
     url.split_once('#')
         .is_some_and(|(_, fragment)| fragment == PUZZLE_FRAGMENT)
 }
@@ -124,8 +124,8 @@ mod tests {
     fn shifts_each_row_by_its_index() {
         let cells = vec![vec![(0, 0), (1, 0), (2, 0)], vec![(0, 1), (1, 1), (2, 1)]];
         let shifted = shift_rows(&cells);
-        assert_eq!(shifted[0], vec![(1, 0), (2, 0), (0, 0)]);
-        assert_eq!(shifted[1], vec![(1, 1), (2, 1), (0, 1)]);
+        assert_eq!(*shifted.first().unwrap(), vec![(1, 0), (2, 0), (0, 0)]);
+        assert_eq!(*shifted.get(1).unwrap(), vec![(1, 1), (2, 1), (0, 1)]);
     }
 
     #[test]

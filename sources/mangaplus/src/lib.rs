@@ -32,7 +32,7 @@ const QUALITY_DEFAULT: &str = "super_high";
 const SPLIT_DEFAULT: bool = true;
 const SUBTITLE_ONLY_DEFAULT: bool = false;
 
-const TYPES: &[&str] = &["serializing", "completed", "one-shot"];
+const TYPES: &[&str; 3] = &["serializing", "completed", "one-shot"];
 
 const SOURCE_IDS: &[(&str, i64, &str, i32)] = &[
     ("de", 1_893_513_843_840_146_580, "deu", dto::LANGUAGE_GERMAN),
@@ -206,6 +206,7 @@ impl Mangaplus {
             .map_or_else(|| QUALITY_DEFAULT.to_owned(), |prefs| prefs.quality.clone());
         let split = prefs.as_ref().is_none_or(|prefs| prefs.split);
         let subtitle_only = prefs.as_ref().is_some_and(|prefs| prefs.subtitle_only);
+        drop(prefs);
         vec![
             Preference::ListPreference {
                 key: Some(self.pref_key(QUALITY_PREF_KEY)),
@@ -521,7 +522,7 @@ impl Source for Mangaplus {
         let request = Request::get(clean).header("Plus-Vw-Token", page.url.clone());
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

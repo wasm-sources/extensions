@@ -6,24 +6,24 @@ use serde_json::Map;
 use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
-pub struct Rendered {
+pub(crate) struct Rendered {
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct Media {
+pub(crate) struct Media {
     #[serde(rename = "source_url")]
     source_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Term {
+pub(crate) struct Term {
     name: String,
     taxonomy: String,
 }
 
 #[derive(Deserialize)]
-pub struct Embedded {
+pub(crate) struct Embedded {
     #[serde(rename = "wp:featuredmedia")]
     featured_media: Option<Vec<Media>>,
     #[serde(rename = "wp:term")]
@@ -31,7 +31,7 @@ pub struct Embedded {
 }
 
 #[derive(Deserialize)]
-pub struct Post {
+pub(crate) struct Post {
     slug: String,
     title: Rendered,
     #[serde(rename = "date_gmt")]
@@ -42,13 +42,13 @@ pub struct Post {
 }
 
 #[derive(Deserialize)]
-pub struct TermId {
+pub(crate) struct TermId {
     pub id: i64,
 }
 
 impl Post {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/{}/", self.slug),
             title: Some(unescape_entities(&self.title.rendered)),
@@ -63,7 +63,7 @@ impl Post {
     }
 
     #[must_use]
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         let mut manga = self.to_smanga();
         let terms: Vec<&Term> = self
             .embedded
@@ -88,7 +88,7 @@ impl Post {
     }
 
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: format!("/{}/", self.slug),
             name: "Capítulo".to_owned(),
@@ -111,7 +111,7 @@ fn joined(names: &[String]) -> Option<String> {
     (!joined.is_empty()).then_some(joined)
 }
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     if !text.contains('&') {
         return text.to_owned();
     }

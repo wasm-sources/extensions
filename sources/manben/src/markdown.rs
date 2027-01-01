@@ -18,20 +18,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -39,11 +44,11 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
-pub fn description(text: Option<&str>) -> Option<String> {
+pub(crate) fn description(text: Option<&str>) -> Option<String> {
     let escaped = escape_markdown(text?.trim());
     (!escaped.trim().is_empty()).then_some(escaped)
 }

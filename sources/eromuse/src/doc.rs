@@ -6,7 +6,7 @@ use crate::EroMuse;
 use crate::html::{abs_url, jsoup_text, select_jsoup, strip_domain};
 use crate::parse::{img_attr, manga_from_element, next_page_url};
 
-pub struct Doc {
+pub(crate) struct Doc {
     pub location: String,
     pub albums: Vec<(String, SManga)>,
     pub linked: Vec<(String, String)>,
@@ -16,7 +16,7 @@ pub struct Doc {
 }
 
 impl Doc {
-    pub fn mangas(&self) -> Vec<SManga> {
+    pub(crate) fn mangas(&self) -> Vec<SManga> {
         self.albums.iter().map(|(_, manga)| manga.clone()).collect()
     }
 }

@@ -70,11 +70,11 @@ const LANGUAGES: [(&str, &str); 64] = [
     ("Latvian", "lv"),
 ];
 
-pub fn default_languages() -> Vec<String> {
+pub(crate) fn default_languages() -> Vec<String> {
     vec!["en".to_owned()]
 }
 
-pub fn preferences(mirror: usize, languages: &[String]) -> Vec<Preference> {
+pub(crate) fn preferences(mirror: usize, languages: &[String]) -> Vec<Preference> {
     let mirror = mirror.min(MIRROR_ENTRIES.len() - 1);
     vec![
         Preference::ListPreference {

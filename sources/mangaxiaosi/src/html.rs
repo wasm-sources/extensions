@@ -2,17 +2,20 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn first<'a>(document: &'a Html, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn first<'a>(
+    document: &'a Html,
+    css: &str,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     let selector = parse_selector(css)?;
     Ok(document.select(&selector).next())
 }
 
-pub fn containing<'a>(
+pub(crate) fn containing<'a>(
     document: &'a Html,
     css: &str,
     needle: &str,
@@ -24,7 +27,7 @@ pub fn containing<'a>(
         .find(|element| jsoup_text(*element).to_lowercase().contains(&needle)))
 }
 
-pub fn containing_in<'a>(
+pub(crate) fn containing_in<'a>(
     element: ElementRef<'a>,
     css: &str,
     needle: &str,
@@ -36,12 +39,12 @@ pub fn containing_in<'a>(
         .find(|child| jsoup_text(*child).to_lowercase().contains(&needle)))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(document: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(document: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(selector) = Selector::parse("base[href]")
@@ -55,14 +58,14 @@ pub fn doc_base_url(document: &Html, response_url: &str) -> Result<Url, SourceEr
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     match element.attr(attribute).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {

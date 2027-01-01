@@ -98,7 +98,7 @@ impl Yellownote {
             encode_query_component(query)
         );
         if page > 1 {
-            let _ = write!(url, "&page={page}");
+            let _formatted = write!(url, "&page={page}");
         }
         url
     }
@@ -468,7 +468,7 @@ impl Source for Yellownote {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -489,10 +489,13 @@ mod tests {
         let document = Html::parse_document(html);
         let chapters = chapters(&document, "/photo/abc").unwrap();
         assert_eq!(chapters.len(), 3);
-        assert_eq!(chapters[0].url, "/photo/abc/3");
-        assert_eq!(chapters[2].url, "/photo/abc");
-        assert_eq!(chapters[0].name, "Page 3");
-        assert_eq!(chapters[0].date_upload, parse_date("2026-12-06"));
+        assert_eq!(chapters.first().unwrap().url, "/photo/abc/3");
+        assert_eq!(chapters.get(2).unwrap().url, "/photo/abc");
+        assert_eq!(chapters.first().unwrap().name, "Page 3");
+        assert_eq!(
+            chapters.first().unwrap().date_upload,
+            parse_date("2026-12-06")
+        );
     }
 
     #[test]
@@ -501,7 +504,7 @@ mod tests {
         let document = Html::parse_document(html);
         let chapters = chapters(&document, "/photo/abc").unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().date_upload, 0);
     }
 
     #[test]

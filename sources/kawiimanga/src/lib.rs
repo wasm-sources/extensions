@@ -78,7 +78,9 @@ impl KawiiManga {
     fn cached_token(&self) -> Option<String> {
         let guard = self.token.lock().ok()?;
         let (token, expiry) = guard.as_ref()?;
-        (*expiry > (self.now)()).then(|| token.clone())
+        let result = (*expiry > (self.now)()).then(|| token.clone());
+        drop(guard);
+        result
     }
 
     async fn fetch_token(&self) -> Result<String, SourceError> {
@@ -276,7 +278,7 @@ impl Source for KawiiManga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

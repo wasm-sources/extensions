@@ -4,7 +4,7 @@ const MONTHS: [&str; 12] = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 
-pub fn parse_list_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_list_date(raw: Option<&str>) -> i64 {
     raw.and_then(parse_fields)
         .and_then(|(year, month, day)| NaiveDate::from_ymd_opt(year, month, day))
         .and_then(|date| date.and_hms_opt(0, 0, 0))
@@ -17,9 +17,9 @@ fn parse_fields(text: &str) -> Option<(i32, u32, u32)> {
     let mut day = 1;
     let bytes = rest.as_bytes();
     if bytes.len() >= 3
-        && bytes[0].is_ascii_digit()
-        && bytes[1].is_ascii_digit()
-        && bytes[2] == b' '
+        && bytes.first()?.is_ascii_digit()
+        && bytes.get(1)?.is_ascii_digit()
+        && *bytes.get(2)? == b' '
     {
         day = rest.get(..2)?.parse().ok()?;
         rest = rest.get(3..)?;

@@ -1,6 +1,6 @@
 use chrono::{Local, NaiveDate, TimeZone};
 
-pub fn parse_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>) -> i64 {
     raw.and_then(parse_ymd)
         .and_then(|(year, month, day)| NaiveDate::from_ymd_opt(year, month, day))
         .and_then(|date| date.and_hms_opt(0, 0, 0))

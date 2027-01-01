@@ -150,7 +150,12 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
         match node.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(child) if child.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     normalize_text(&raw)
@@ -162,7 +167,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_text(&raw)
@@ -226,17 +236,19 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_value(bytes[index + 1]), hex_value(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_value),
+                bytes.get(index + 2).copied().and_then(hex_value),
+            )
         {
             decoded.push((high << 4) | low);
             index += 3;
             continue;
         }
-        decoded.push(bytes[index]);
+        decoded.push(byte);
         index += 1;
     }
     String::from_utf8(decoded).unwrap_or_else(|_| input.to_owned())
@@ -288,7 +300,7 @@ fn encode_query_component(value: &str) -> String {
             b'&' => out.push_str("%26"),
             b'=' => out.push_str("%3D"),
             0x00..=0x1F | 0x7F..=0xFF => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
             _ => out.push(char::from(byte)),
         }
@@ -302,7 +314,7 @@ fn search_url(query: &str, page: i32) -> String {
         encode_query_component(query)
     );
     if page > 1 {
-        let _ = write!(url, "&page={page}");
+        let _formatted = write!(url, "&page={page}");
     }
     url
 }
@@ -723,7 +735,7 @@ impl Source for DongmanManhua {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn normalize_whitespace(raw: &str) -> String {
+pub(crate) fn normalize_whitespace(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let mut pending_space = false;
     for ch in raw.chars() {
@@ -24,12 +24,12 @@ pub fn normalize_whitespace(raw: &str) -> String {
     out
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     normalize_whitespace(&raw)
 }
 
-pub fn text_or_null(element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_null(element: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(element);
     if text.trim().is_empty() {
         None
@@ -38,7 +38,7 @@ pub fn text_or_null(element: ElementRef<'_>) -> Option<String> {
     }
 }
 
-pub fn attr_or_null(element: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_or_null(element: ElementRef<'_>, attr: &str) -> Option<String> {
     element
         .attr(attr)
         .map(str::trim)
@@ -46,14 +46,14 @@ pub fn attr_or_null(element: ElementRef<'_>, attr: &str) -> Option<String> {
         .map(str::to_owned)
 }
 
-pub fn image_url(base: &Url, element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn image_url(base: &Url, element: ElementRef<'_>) -> Option<String> {
     if let Some(data_src) = attr_or_null(element, "data-src") {
         return Some(resolve(base, &data_src));
     }
     attr_or_null(element, "src").map(|src| resolve(base, &src))
 }
 
-pub fn resolve(base: &Url, value: &str) -> String {
+pub(crate) fn resolve(base: &Url, value: &str) -> String {
     let value = value.trim();
     if value.contains("://") {
         return value.to_owned();
@@ -62,24 +62,24 @@ pub fn resolve(base: &Url, value: &str) -> String {
         .map_or_else(|_| value.to_owned(), Into::into)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     element
         .attr(attr)
         .map_or_else(String::new, |value| resolve(base, value))
 }
 
-pub fn manga_path(raw_url: &str) -> String {
+pub(crate) fn manga_path(raw_url: &str) -> String {
     let Ok(parsed) = Url::parse(raw_url.trim()) else {
         return raw_url.to_owned();
     };
     let segments: Vec<&str> = parsed.path_segments().map_or_default(Iterator::collect);
-    if segments.len() < 2 {
+    let [kind, slug, ..] = segments.as_slice() else {
         return raw_url.to_owned();
-    }
-    format!("/{}/{}", segments[0].to_lowercase(), segments[1])
+    };
+    format!("/{}/{slug}", kind.to_lowercase())
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     let Some((_, rest)) = raw_url.split_once("://") else {
         return percent_encoding::percent_decode_str(raw_url)
             .decode_utf8_lossy()
@@ -101,11 +101,11 @@ pub fn strip_domain(raw_url: &str) -> String {
     out
 }
 
-pub fn base_url() -> Result<Url, SourceError> {
+pub(crate) fn base_url() -> Result<Url, SourceError> {
     Url::parse(crate::BASE_URL).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")

@@ -2,26 +2,26 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangasListDto {
+pub(crate) struct MangasListDto {
     pub projects: Vec<MangaDto>,
     pub pagination: PaginationDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PaginationDto {
+pub(crate) struct PaginationDto {
     pub has_next_page: bool,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LatestMangas {
+pub(crate) struct LatestMangas {
     pub last_updates: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: String,
     pub title: String,
     #[serde(rename = "cover_image")]
@@ -34,7 +34,7 @@ pub struct MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     pub title: String,
     #[serde(rename = "alt_titles", default)]
     pub alt_titles: Vec<String>,
@@ -53,23 +53,23 @@ pub struct MangaDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct NamedValue {
+pub(crate) struct NamedValue {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct VolumeChapterDto {
+pub(crate) struct VolumeChapterDto {
     #[serde(rename = "groups")]
     pub volumes: Vec<ChapterListDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "title")]
     pub number: f32,
     #[serde(rename = "created_at")]
@@ -77,12 +77,12 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub pages: Vec<ImageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     #[serde(rename = "photo")]
     pub src: String,
 }

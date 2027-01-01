@@ -375,7 +375,11 @@ fn collect_blocks(elem: ElementRef<'_>, blocks: &mut Vec<String>) {
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     flush_inline(&mut inline, blocks);
@@ -503,7 +507,7 @@ fn extract_chapter_data(html: &str) -> Option<ChapterData> {
     let mut depth = 0i32;
     while start > 0 {
         start -= 1;
-        match bytes[start] {
+        match *bytes.get(start)? {
             b'}' => depth += 1,
             b'{' => {
                 if depth == 0 {
@@ -707,7 +711,7 @@ impl Source for ReadRealm {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

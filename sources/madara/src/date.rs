@@ -127,7 +127,7 @@ fn relative(value: &str, clock: i64) -> Option<i64> {
         0 => now.checked_sub_months(Months::new(u32::try_from(amount.checked_mul(12)?).ok()?)),
         1 => now.checked_sub_months(Months::new(u32::try_from(amount).ok()?)),
         _ => now.checked_sub_signed(TimeDelta::try_seconds(
-            amount.checked_mul([604_800, 86_400, 3_600, 60, 1][unit - 2])?,
+            amount.checked_mul(*[604_800, 86_400, 3_600, 60, 1].get(unit.checked_sub(2)?)?)?,
         )?),
     }?;
     Some(date.timestamp_millis())

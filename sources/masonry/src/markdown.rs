@@ -5,7 +5,7 @@ use url::Url;
 
 use crate::html::{abs_url, is_block, normalized_text};
 
-pub fn description(element: ElementRef<'_>, base: &Url) -> Option<String> {
+pub(crate) fn description(element: ElementRef<'_>, base: &Url) -> Option<String> {
     let rendered = children(element, base, false);
     let mut clean = Vec::new();
     for line in rendered.trim().lines() {
@@ -65,7 +65,11 @@ fn append_children(out: &mut String, element: ElementRef<'_>, base: &Url, bold: 
                     append_element(out, element, base, bold);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -117,7 +121,7 @@ fn append_inline(
         let opens = !(out.ends_with(char::is_alphanumeric) && text.starts_with(is_punctuation));
         let closes = !(after.is_some_and(char::is_alphanumeric) && text.ends_with(is_punctuation));
         if opens && closes && !text.contains('\n') {
-            let _ = write!(out, "{marker}{text}{marker}");
+            let _formatted = write!(out, "{marker}{text}{marker}");
         } else {
             out.push_str(text);
         }
@@ -128,7 +132,7 @@ fn append_inline(
                 out.insert(out.len() - 1, '\\');
             }
             let url = url.replace('(', "%28").replace(')', "%29");
-            let _ = write!(out, "[{text}]({url})");
+            let _formatted = write!(out, "[{text}]({url})");
         } else {
             out.push_str(text);
         }
@@ -150,7 +154,12 @@ fn append_list(out: &mut String, list: ElementRef<'_>, base: &Url, bold: bool) {
                     append_element(out, element, base, bold);
                 }
             }
-            _ => continue,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => continue,
         }
         out.push_str("\n\n");
     }
@@ -168,9 +177,9 @@ fn append_list(out: &mut String, list: ElementRef<'_>, base: &Url, bold: bool) {
         let text = children(item, base, bold);
         let mut lines = text.trim().lines().filter(|line| !line.is_empty());
         if let Some(first) = lines.next() {
-            let _ = writeln!(out, "{marker}{first}");
+            let _formatted = writeln!(out, "{marker}{first}");
             for line in lines {
-                let _ = writeln!(out, "{:width$}{line}", "", width = marker.len());
+                let _formatted = writeln!(out, "{:width$}{line}", "", width = marker.len());
             }
         }
     }
@@ -182,7 +191,7 @@ fn numbered_marker(text: &str) -> Option<usize> {
     let tail = &text[index..];
     if (1..=9).contains(&index)
         && tail.starts_with(['.', ')'])
-        && (tail.len() == 1 || tail.as_bytes()[1].is_ascii_whitespace())
+        && (tail.len() == 1 || tail.as_bytes().get(1)?.is_ascii_whitespace())
     {
         Some(index)
     } else {

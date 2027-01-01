@@ -2,17 +2,17 @@ use ext_common::api::{Filter, FilterChange, SourceError};
 
 use crate::i18n::Intl;
 
-pub const SORT_FILTER_POSITION: i32 = 0;
-pub const CATEGORY_FILTER_POSITION: i32 = 3;
+pub(crate) const SORT_FILTER_POSITION: i32 = 0;
+pub(crate) const CATEGORY_FILTER_POSITION: i32 = 3;
 
-pub const SORTS: [(&str, &str); 4] = [
+pub(crate) const SORTS: [(&str, &str); 4] = [
     ("filter.sort.option.last-update", ""),
     ("filter.sort.option.popularity", "hot"),
     ("filter.sort.option.most-comments", "comment"),
     ("filter.sort.option.latest-comments", "recent"),
 ];
 
-pub const CATEGORIES: [(&str, &str); 64] = [
+pub(crate) const CATEGORIES: [(&str, &str); 64] = [
     (
         "filter.category.option.theme.xiuren-featured",
         "photo-album/1",
@@ -241,7 +241,7 @@ pub const CATEGORIES: [(&str, &str); 64] = [
     ),
 ];
 
-pub fn build_filters(intl: &Intl) -> Vec<Filter> {
+pub(crate) fn build_filters(intl: &Intl) -> Vec<Filter> {
     vec![
         Filter::Select {
             name: intl.get("filter.sort.title"),
@@ -279,11 +279,11 @@ fn select_value(
         .ok_or_else(|| SourceError::Other(format!("invalid filter selection {state}")))
 }
 
-pub fn sort_of(changes: &[FilterChange]) -> Result<String, SourceError> {
+pub(crate) fn sort_of(changes: &[FilterChange]) -> Result<String, SourceError> {
     select_value(changes, SORT_FILTER_POSITION, &SORTS)
 }
 
-pub fn category_of(changes: &[FilterChange]) -> Result<String, SourceError> {
+pub(crate) fn category_of(changes: &[FilterChange]) -> Result<String, SourceError> {
     select_value(changes, CATEGORY_FILTER_POSITION, &CATEGORIES)
 }
 
@@ -309,10 +309,10 @@ mod tests {
     #[test]
     fn the_english_filters_list_every_category() {
         let filters = build_filters(&Intl::new("en"));
-        let Filter::Select { values, .. } = &filters[3] else {
+        let Filter::Select { values, .. } = filters.get(3).unwrap() else {
             panic!("category filter missing");
         };
         assert_eq!(values.len(), 64);
-        assert_eq!(values[0], "Theme: Xiuren Featured");
+        assert_eq!(*values.first().unwrap(), "Theme: Xiuren Featured");
     }
 }

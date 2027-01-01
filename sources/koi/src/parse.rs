@@ -24,7 +24,7 @@ static MEDAM_CHAPTER_NUM_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]+(?:[.,][0-9]+)?").ok());
 
 #[derive(Clone, Debug)]
-pub struct FilterOption {
+pub(crate) struct FilterOption {
     pub name: String,
     pub path: String,
 }
@@ -43,7 +43,11 @@ struct SearchResultDto {
     img: Option<serde_json::Value>,
 }
 
-pub fn parse_popular(doc: &Html, base: &Url, manga_path: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular(
+    doc: &Html,
+    base: &Url,
+    manga_path: &str,
+) -> Result<MangasPage, SourceError> {
     let sel = parse_selector("ul.most-views.single-list-comic li.position-relative")?;
     let mangas = doc
         .select(&sel)
@@ -55,7 +59,7 @@ pub fn parse_popular(doc: &Html, base: &Url, manga_path: &str) -> Result<MangasP
     })
 }
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
     manga_path: &str,
@@ -79,7 +83,7 @@ pub fn parse_manga_list(
     })
 }
 
-pub fn parse_manga_grid(
+pub(crate) fn parse_manga_grid(
     doc: &Html,
     base: &Url,
     manga_path: &str,
@@ -95,7 +99,7 @@ pub fn parse_manga_grid(
     })
 }
 
-pub fn parse_search_json(body: &str, manga_path: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search_json(body: &str, manga_path: &str) -> Result<MangasPage, SourceError> {
     let parsed: SearchResponse = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid search json: {error}")))?;
     let needle = format!("/{manga_path}/");
@@ -190,7 +194,7 @@ fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     Ok(doc.select(&sel).next().is_some())
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h2.info-title")?;
     let title = doc
         .select(&title_sel)
@@ -238,7 +242,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_status(status: Option<&str>) -> i32 {
+pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     let Some(raw) = status else {
         return 0;
     };
@@ -252,7 +256,7 @@ pub fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters_page(
+pub(crate) fn parse_chapters_page(
     doc: &Html,
     base: &Url,
 ) -> Result<(Vec<SChapter>, Option<String>), SourceError> {
@@ -296,15 +300,16 @@ pub fn parse_chapters_page(
     Ok((chapters, next_url))
 }
 
-pub fn normalize_chapter_name(raw_name: &str) -> String {
+pub(crate) fn normalize_chapter_name(raw_name: &str) -> String {
     if let Some(matched) = CHAPTER_NAME_RE.as_ref().and_then(|re| re.find(raw_name)) {
         let with_chap = CHAPTER_WORD_RE.as_ref().map_or_else(
             || matched.as_str().to_owned(),
             |re| re.replace_all(matched.as_str(), "Chap").into_owned(),
         );
-        return MULTI_SPACE_RE.as_ref().map_or(with_chap.clone(), |re| {
-            re.replace_all(&with_chap, " ").into_owned()
-        });
+        return MULTI_SPACE_RE.as_ref().map_or_else(
+            || with_chap.clone(),
+            |re| re.replace_all(&with_chap, " ").into_owned(),
+        );
     }
     let after_en_dash = raw_name
         .rsplit_once('–')
@@ -320,7 +325,7 @@ pub fn normalize_chapter_name(raw_name: &str) -> String {
     }
 }
 
-pub fn parse_filter_tabs(
+pub(crate) fn parse_filter_tabs(
     doc: &Html,
     base: &Url,
     tabs: &[(String, String)],
@@ -348,7 +353,7 @@ pub fn parse_filter_tabs(
     Ok(out)
 }
 
-pub fn parse_medam_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_medam_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let sel = parse_selector("#day-charts .sidebar-comic-block")?;
     let mangas = dedup_mangas(
         doc.select(&sel)
@@ -360,7 +365,7 @@ pub fn parse_medam_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceE
     })
 }
 
-pub fn parse_medam_filter_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_medam_filter_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let sel = parse_selector("div.comic-list-item")?;
     let mangas = dedup_mangas(
         doc.select(&sel)
@@ -400,7 +405,7 @@ fn medam_manga_from_block(el: ElementRef<'_>, base: &Url) -> Result<Option<SMang
     }))
 }
 
-pub fn parse_medam_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_medam_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h2.comic-title")?;
     let title = doc
         .select(&title_sel)
@@ -473,7 +478,7 @@ pub fn parse_medam_details(doc: &Html, base: &Url) -> Result<SManga, SourceError
     })
 }
 
-pub fn parse_medam_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_medam_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = parse_selector("div.chapter-list div.chapter-item")?;
     let link_sel = parse_selector("a.chapter-link[href*=\"-chap-\"]")?;
     let title_sel = parse_selector("p.chapter-title")?;
@@ -531,12 +536,13 @@ fn normalize_medam_chapter_name(raw_name: &str) -> String {
         || matched.as_str().to_owned(),
         |re| re.replace_all(matched.as_str(), "Chap").into_owned(),
     );
-    MULTI_SPACE_RE.as_ref().map_or(with_chap.clone(), |re| {
-        re.replace_all(&with_chap, " ").into_owned()
-    })
+    MULTI_SPACE_RE.as_ref().map_or_else(
+        || with_chap.clone(),
+        |re| re.replace_all(&with_chap, " ").into_owned(),
+    )
 }
 
-pub fn find_chapter_manga_link(
+pub(crate) fn find_chapter_manga_link(
     doc: &Html,
     base: &Url,
     selector: &str,
@@ -610,15 +616,17 @@ mod tests {
         let body = r#"{"data":[{"title":"A","link":"https://site.com/truyen-tranh/a/","img":"https://site.com/a-150x150.jpg"},{"title":"B","link":"https://site.com/truyen-tranh/b/","img":false},{"title":"C","link":"https://site.com/other/c/","img":false}]}"#;
         let page = parse_search_json(body, "truyen-tranh").unwrap();
         assert_eq!(page.mangas.len(), 2);
-        assert_eq!(page.mangas[0].url, "/truyen-tranh/a/");
+        assert_eq!(page.mangas.first().unwrap().url, "/truyen-tranh/a/");
         assert!(
-            page.mangas[0]
+            page.mangas
+                .first()
+                .unwrap()
                 .thumbnail_url
                 .as_deref()
                 .unwrap()
                 .contains("#fallback-url:")
         );
-        assert_eq!(page.mangas[1].url, "/truyen-tranh/b/");
-        assert_eq!(page.mangas[1].thumbnail_url, None);
+        assert_eq!(page.mangas.get(1).unwrap().url, "/truyen-tranh/b/");
+        assert_eq!(page.mangas.get(1).unwrap().thumbnail_url, None);
     }
 }

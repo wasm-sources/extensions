@@ -72,7 +72,7 @@ impl DesireScans {
             url.push('=');
             url.push_str(&encode_query_value(value));
         }
-        let _ = write!(url, "&page={page}&limit={PAGE_SIZE}&contentMode=comics");
+        let _formatted = write!(url, "&page={page}&limit={PAGE_SIZE}&contentMode=comics");
         let response = self.net.send(Request::get(url)).await?.success()?;
         let list: SeriesList = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(error.to_string()))?;
@@ -89,7 +89,7 @@ impl DesireScans {
     async fn get_series_page(&self, slug: &str, page: i32) -> Result<SeriesPage, SourceError> {
         let mut url = format!("{BASE_URL}/series/comic/{slug}");
         if page > 1 {
-            let _ = write!(url, "?page={page}");
+            let _formatted = write!(url, "?page={page}");
         }
         let doc = self.get_document(&url).await?;
         let payloads = flight::extract(&doc);
@@ -108,10 +108,13 @@ impl DesireScans {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.len() < 3 || segments[0] != "series" || segments[1] != "comic" {
+        if segments.len() < 3
+            || *segments.first().ok_or(SourceError::NotFound)? != "series"
+            || *segments.get(1).ok_or(SourceError::NotFound)? != "comic"
+        {
             return Ok(None);
         }
-        let slug = segments[2];
+        let slug = *segments.get(2).ok_or(SourceError::NotFound)?;
         let page = self.get_series_page(slug, 1).await?;
         let mut manga = page.series.to_smanga(BASE_URL);
         slug.clone_into(&mut manga.url);
@@ -135,7 +138,7 @@ fn encode_query_value(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -282,7 +285,7 @@ impl Source for DesireScans {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -307,7 +310,7 @@ mod tests {
             url.push('=');
             url.push_str(&value);
         }
-        let _ = write!(
+        let _formatted = write!(
             url,
             "&page={PAGE_SIZE_ONE}&limit={PAGE_SIZE}&contentMode=comics"
         );

@@ -108,7 +108,7 @@ fn memo_id(manga: &SManga) -> Option<String> {
     match manga.memo.get("id")? {
         Value::String(id) => Some(id.clone()),
         Value::Number(id) => Some(id.to_string()),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -122,7 +122,7 @@ impl Source for Komikucom {
         if let Some(data) = self.cached_filters() {
             return Ok(data.filters());
         }
-        let _ = self.filter_data().await;
+        let _preload = self.filter_data().await;
         Ok(vec![Filter::Header {
             name: FILTER_HINT.to_owned(),
         }])
@@ -268,7 +268,7 @@ impl Source for Komikucom {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_thumbnail(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

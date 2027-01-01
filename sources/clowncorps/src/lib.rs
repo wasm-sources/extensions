@@ -311,7 +311,7 @@ impl Source for Clowncorps {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -402,13 +402,7 @@ fn parse_chapter_date(text: &str) -> i64 {
 fn is_generic_chapter_title(title: &str) -> bool {
     let lower = title.to_lowercase();
     let parts = lower.split_whitespace().collect::<Vec<_>>();
-    parts.len() == 4
-        && parts[0] == "chapter"
-        && parts[2] == "page"
-        && parts[1].chars().all(|ch| ch.is_ascii_digit())
-        && parts[3].chars().all(|ch| ch.is_ascii_digit())
-        && !parts[1].is_empty()
-        && !parts[3].is_empty()
+    matches!(parts.as_slice(), ["chapter",chapter,"page",page] if chapter.bytes().all(|b|b.is_ascii_digit()) && page.bytes().all(|b|b.is_ascii_digit()))
 }
 
 fn strip_domain(url: &str) -> String {
@@ -437,9 +431,9 @@ fn encode_uri(value: &str) -> String {
             | b'*'
             | b'\''
             | b'('
-            | b')' => out.push(*byte as char),
+            | b')' => out.push(char::from(*byte)),
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

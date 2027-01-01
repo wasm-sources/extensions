@@ -96,6 +96,7 @@ impl EntryDto {
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -201,12 +202,12 @@ impl SunshineButterflyScans {
     }
 
     fn by_series(mut groups: Vec<Vec<EntryDto>>) -> Vec<Vec<EntryDto>> {
-        groups.sort_by(|left, right| left[0].series.cmp(&right[0].series));
+        groups.sort_by_key(|group| group.first().map(|entry| entry.series.clone()));
         groups
     }
 
     fn by_timestamp(mut groups: Vec<Vec<EntryDto>>) -> Vec<Vec<EntryDto>> {
-        groups.sort_by(|left, right| right[0].timestamp_value().cmp(&left[0].timestamp_value()));
+        groups.sort_by_key(|group| std::cmp::Reverse(group.first().map(EntryDto::timestamp_value)));
         groups
     }
 
@@ -216,7 +217,11 @@ impl SunshineButterflyScans {
     ) -> Result<&'a Vec<EntryDto>, SourceError> {
         groups
             .iter()
-            .find(|group| group[0].project_name == name)
+            .find(|group| {
+                group
+                    .first()
+                    .is_some_and(|entry| entry.project_name == name)
+            })
             .ok_or_else(|| {
                 SourceError::Other(
                     "Collection contains no element matching the predicate.".to_owned(),
@@ -320,10 +325,11 @@ impl SunshineButterflyScans {
 fn group_entries(entries: Vec<EntryDto>) -> Vec<Vec<EntryDto>> {
     let mut groups: Vec<Vec<EntryDto>> = Vec::new();
     for entry in entries {
-        if let Some(group) = groups
-            .iter_mut()
-            .find(|group| group[0].series == entry.series)
-        {
+        if let Some(group) = groups.iter_mut().find(|group| {
+            group
+                .first()
+                .is_some_and(|first| first.series == entry.series)
+        }) {
             group.push(entry);
         } else {
             groups.push(vec![entry]);
@@ -392,7 +398,10 @@ impl Source for SunshineButterflyScans {
     async fn popular(&self, _page: i32) -> Result<MangasPage, SourceError> {
         let groups = Self::by_series(self.chapters_data().await?);
         Ok(MangasPage {
-            mangas: groups.iter().map(|group| group[0].to_smanga()).collect(),
+            mangas: groups
+                .iter()
+                .filter_map(|group| group.first().map(EntryDto::to_smanga))
+                .collect(),
             has_next_page: false,
         })
     }
@@ -400,7 +409,10 @@ impl Source for SunshineButterflyScans {
     async fn latest(&self, _page: i32) -> Result<MangasPage, SourceError> {
         let groups = Self::by_timestamp(self.chapters_data().await?);
         Ok(MangasPage {
-            mangas: groups.iter().map(|group| group[0].to_smanga()).collect(),
+            mangas: groups
+                .iter()
+                .filter_map(|group| group.first().map(EntryDto::to_smanga))
+                .collect(),
             has_next_page: false,
         })
     }
@@ -421,14 +433,19 @@ impl Source for SunshineButterflyScans {
         };
         let lowered = query.to_lowercase();
         sorted.retain(|group| {
-            let entry = &group[0];
+            let Some(entry) = group.first() else {
+                return false;
+            };
             entry.series.to_lowercase().contains(&lowered) && entry.project_status.contains(status)
         });
         if ascending {
             sorted.reverse();
         }
         Ok(MangasPage {
-            mangas: sorted.iter().map(|group| group[0].to_smanga()).collect(),
+            mangas: sorted
+                .iter()
+                .filter_map(|group| group.first().map(EntryDto::to_smanga))
+                .collect(),
             has_next_page: false,
         })
     }
@@ -447,7 +464,10 @@ impl Source for SunshineButterflyScans {
             .map_or(manga.url.as_str(), |(_, name)| name);
         let group = Self::find_group(&groups, name)?;
         Ok(MangaUpdate {
-            manga: group[0].to_smanga(),
+            manga: group
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid group index".to_owned()))?
+                .to_smanga(),
             chapters: group.iter().map(EntryDto::to_schapter).collect(),
             related: None,
         })
@@ -489,7 +509,7 @@ impl Source for SunshineButterflyScans {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -555,9 +575,14 @@ mod tests {
             entry("B", 2, "current"),
         ]);
         assert_eq!(groups.len(), 2);
-        assert_eq!(groups[0][0].series, "B");
+        assert_eq!(groups.first().unwrap().first().unwrap().series, "B");
         assert_eq!(
-            groups[0].iter().map(|entry| entry.num).collect::<Vec<_>>(),
+            groups
+                .first()
+                .unwrap()
+                .iter()
+                .map(|entry| entry.num)
+                .collect::<Vec<_>>(),
             vec![3, 2, 1]
         );
     }

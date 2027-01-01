@@ -30,7 +30,7 @@ const ARABIC_MONTHS: [&str; 12] = [
     "ديسمبر",
 ];
 
-pub fn parse_date(raw: Option<&str>, locale: &str) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>, locale: &str) -> i64 {
     let Some(date) = raw else {
         return 0;
     };
@@ -48,17 +48,17 @@ fn parse_local_date(date: &str, locale: &str) -> Option<NaiveDate> {
         "en" => {
             let parts: Vec<&str> = date.split_whitespace().collect();
             if parts.len() == 3 {
-                let day = parts[1].trim_end_matches(',');
-                let month = month_number(parts[0], &MONTHS)?;
-                return build(parts[2], month, day);
+                let day = parts.get(1)?.trim_end_matches(',');
+                let month = month_number(parts.first()?, &MONTHS)?;
+                return build(parts.get(2)?, month, day);
             }
             None
         }
         "ar" => {
             let parts: Vec<&str> = date.split_whitespace().collect();
             if parts.len() == 3 {
-                let month = month_number(parts[1], &ARABIC_MONTHS)?;
-                return build(parts[2], month, parts[0]);
+                let month = month_number(parts.get(1)?, &ARABIC_MONTHS)?;
+                return build(parts.get(2)?, month, parts.first()?);
             }
             None
         }

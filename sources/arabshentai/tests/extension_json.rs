@@ -9,7 +9,7 @@ fn extension_json_lists_the_built_source() {
     let source = ArabsHentai::new(Net::Tape("unused".into()));
     let info = source.info();
     assert_eq!(
-        manifest["sources"],
+        *manifest.get("sources").unwrap(),
         serde_json::json!([{
             "id": info.id,
             "name": info.name,

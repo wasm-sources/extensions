@@ -440,7 +440,12 @@ fn append_text(element: ElementRef<'_>, output: &mut String) {
                     output.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -624,7 +629,11 @@ fn escape_backticks(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let characters: Vec<char> = text.chars().collect();
     for (index, character) in characters.iter().enumerate() {
-        if *character == '`' && characters[index + 1..].contains(&'`') {
+        if *character == '`'
+            && characters
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*character);
@@ -778,7 +787,7 @@ impl Source for Xsnvshen {
         let request = Request::get(url).header("Referer", page.url.as_str());
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -833,9 +842,9 @@ mod tests {
         let base = Url::parse(BASE_URL).expect("base url");
         let page = Xsnvshen::parse_album_list(&doc, &base).unwrap_or_default();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/album/12");
+        assert_eq!(page.mangas.first().unwrap().url, "/album/12");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://img.example/12.jpg")
         );
     }

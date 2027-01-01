@@ -79,7 +79,7 @@ fn paris_start_of_day_millis(date: NaiveDate) -> Option<i64> {
 }
 
 #[must_use]
-pub fn parse_chapter_date(date: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_chapter_date(date: Option<&str>, now_ms: i64) -> i64 {
     let Some(captures) = DATE_REGEX
         .as_ref()
         .and_then(|re| re.captures(date.unwrap_or_default()))

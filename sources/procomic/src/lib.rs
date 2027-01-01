@@ -307,7 +307,7 @@ impl Source for ProComic {
     }
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
         let manga = self
-            .by_url(&Url::parse(url).map_err(|_| SourceError::NotFound)?)
+            .by_url(&Url::parse(url).map_err(|_error| SourceError::NotFound)?)
             .await
             .map_err(|e| {
                 if matches!(e, SourceError::Http { code: 404 }) {
@@ -334,7 +334,7 @@ impl Source for ProComic {
     ) -> Result<Fetched, SourceError> {
         let result = self.download(page).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(result)
     }

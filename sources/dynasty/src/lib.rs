@@ -95,7 +95,12 @@ impl Dynasty {
             serde_json::Value::Object(mut map) if map.contains_key("data") => {
                 map.remove("data").unwrap_or(serde_json::Value::Null)
             }
-            other => other,
+            other @ (serde_json::Value::Null
+            | serde_json::Value::Bool(_)
+            | serde_json::Value::Number(_)
+            | serde_json::Value::String(_)
+            | serde_json::Value::Array(_)
+            | serde_json::Value::Object(_)) => other,
         };
         let manga: MangaDto = serde_json::from_value(data)
             .map_err(|error| SourceError::Other(format!("invalid manga json: {error}")))?;
@@ -131,12 +136,12 @@ pub fn search_url(page: i32, query: &str, sort: &str, genre: Option<&str>) -> St
     let mut url = format!("{BASE_URL}/api/mangas?page={page}&limit={PAGE_LIMIT}");
     if query.trim().is_empty() {
         if let Some(genre) = genre {
-            let _ = write!(url, "&genre={genre}");
+            let _formatted = write!(url, "&genre={genre}");
         }
     } else {
-        let _ = write!(url, "&search={}", encode_query(query));
+        let _formatted = write!(url, "&search={}", encode_query(query));
     }
-    let _ = write!(url, "&sort={sort}");
+    let _formatted = write!(url, "&sort={sort}");
     url
 }
 
@@ -149,7 +154,7 @@ pub fn encode_query(value: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -306,7 +311,7 @@ impl Source for Dynasty {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

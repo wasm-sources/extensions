@@ -218,7 +218,7 @@ impl Source for HentaiReadio {
         let url = page.image_url.as_deref().ok_or(SourceError::Unsupported)?;
         let result = self.fetch(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(result)
     }
@@ -247,7 +247,7 @@ fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> Result<String
     let mut url = format!("{BASE}/?act=search&pageNum={page}");
     if !query.is_empty() {
         let encoded = utf8_percent_encode(query, QUERY_COMPONENT);
-        let _ = write!(url, "&f%5Bkeyword%5D={encoded}");
+        let _formatted = write!(url, "&f%5Bkeyword%5D={encoded}");
     }
     for &(position, name, choices) in SEARCH_FILTERS {
         let state = changes
@@ -266,7 +266,7 @@ fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> Result<String
             })?
             .1;
         if !value.is_empty() {
-            let _ = write!(url, "&{name}={value}");
+            let _formatted = write!(url, "&{name}={value}");
         }
     }
     Ok(url)

@@ -61,7 +61,9 @@ impl SpyFakku {
         }
     }
     fn base(&self) -> &'static str {
-        BASES[self.mirror.load(Ordering::Relaxed)]
+        BASES
+            .get(self.mirror.load(Ordering::Relaxed))
+            .unwrap_or(&BASES[0])
     }
     fn full_title(&self) -> bool {
         self.full.load(Ordering::Relaxed)
@@ -152,7 +154,9 @@ impl Source for SpyFakku {
         let (pages, hash) = if let Some((_, params)) = chapter.url.split_once('?') {
             let (count, hash) = params.split_once("&hash=").ok_or(SourceError::NotFound)?;
             (
-                count.parse::<i32>().map_err(|_| SourceError::NotFound)?,
+                count
+                    .parse::<i32>()
+                    .map_err(|_error| SourceError::NotFound)?,
                 hash.to_owned(),
             )
         } else {
@@ -177,12 +181,12 @@ impl Source for SpyFakku {
     ) -> Result<Fetched, SourceError> {
         let image = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         let target = if url.host_str() == Some("127.0.0.1") {
             format!("{}{}", self.base(), &url[url::Position::BeforePath..])
         } else {

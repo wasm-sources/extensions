@@ -178,9 +178,12 @@ fn results(html: &str, selected: [bool; 5]) -> Result<MangasPage> {
         .collect::<Vec<_>>();
     let first = mangas.first().cloned();
     mangas.retain(|m| {
-        [0, 1, 3]
-            .into_iter()
-            .all(|i| selected[i] || !m.url.starts_with(&format!("/{}/", DIRS[i])))
+        [0, 1, 3].into_iter().all(|i| {
+            selected.get(i).copied().unwrap_or(false)
+                || !m
+                    .url
+                    .starts_with(&format!("/{}/", (*DIRS.get(i).unwrap_or(&DIRS[0]))))
+        })
     });
     if mangas.is_empty() {
         mangas.extend(first);
@@ -206,7 +209,11 @@ impl DynastyScans {
                     && i != 1
                 {
                     linked |= i == 0;
-                    mangas.push(entry(DIRS[i], &tag.permalink, tag.name));
+                    mangas.push(entry(
+                        DIRS.get(i).unwrap_or(&DIRS[0]),
+                        &tag.permalink,
+                        tag.name,
+                    ));
                 }
             }
             if !linked {

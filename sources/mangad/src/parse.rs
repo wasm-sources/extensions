@@ -11,7 +11,10 @@ fn selector(css: &str) -> Result<Selector, ext_common::api::SourceError> {
     })
 }
 
-pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, ext_common::api::SourceError> {
+pub(crate) fn document_base(
+    doc: &Html,
+    response_url: &str,
+) -> Result<Url, ext_common::api::SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| ext_common::api::SourceError::Other(format!("invalid URL: {error}")))?;
     let base = doc
@@ -30,7 +33,7 @@ fn text(element: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-pub fn absolute(element: ElementRef<'_>, attribute: &str, base: &Url) -> Option<String> {
+pub(crate) fn absolute(element: ElementRef<'_>, attribute: &str, base: &Url) -> Option<String> {
     let value = element.attr(attribute)?.trim();
     if value.is_empty() {
         return None;
@@ -50,7 +53,7 @@ fn decode_path(url: &str) -> String {
         .into_owned()
 }
 
-pub fn decoded_segments(url: &Url) -> Vec<String> {
+pub(crate) fn decoded_segments(url: &Url) -> Vec<String> {
     url.path_segments().map_or_else(Vec::new, |segments| {
         segments
             .map(|segment| percent_decode_str(segment).decode_utf8_lossy().into_owned())
@@ -58,7 +61,7 @@ pub fn decoded_segments(url: &Url) -> Vec<String> {
     })
 }
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
 ) -> Result<Vec<SManga>, ext_common::api::SourceError> {
@@ -84,11 +87,11 @@ pub fn parse_manga_list(
         .collect()
 }
 
-pub fn chapter_url(link: &str) -> String {
+pub(crate) fn chapter_url(link: &str) -> String {
     Url::parse(link).map_or_else(|_| link.to_owned(), |url| url.path().to_owned())
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     base: &Url,
 ) -> Result<Vec<ext_common::api::Page>, ext_common::api::SourceError> {
@@ -120,7 +123,7 @@ pub fn parse_pages(
         .collect())
 }
 
-pub fn series_path(link: &str) -> String {
+pub(crate) fn series_path(link: &str) -> String {
     let segments = Url::parse(link)
         .ok()
         .map_or_else(Vec::new, |url| decoded_segments(&url));
@@ -130,7 +133,7 @@ pub fn series_path(link: &str) -> String {
     }
 }
 
-pub fn chapter_from_dto(date_gmt: &str, rendered: &str, link: &str) -> SChapter {
+pub(crate) fn chapter_from_dto(date_gmt: &str, rendered: &str, link: &str) -> SChapter {
     SChapter {
         url: chapter_url(link),
         name: unescape(rendered),
@@ -145,7 +148,7 @@ fn parse_date(raw: &str) -> i64 {
         .map_or(0, |date| date.and_utc().timestamp_millis())
 }
 
-pub fn unescape(text: &str) -> String {
+pub(crate) fn unescape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(position) = rest.find('&') {

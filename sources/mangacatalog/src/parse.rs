@@ -9,7 +9,11 @@ use url::Url;
 use crate::html::{abs_url, elements_text, selector, text};
 use crate::sites::Quirk;
 
-pub fn parse_details(doc: &Html, base: &Url, quirks: &[Quirk]) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &Url,
+    quirks: &[Quirk],
+) -> Result<SManga, SourceError> {
     if quirks.contains(&Quirk::TowerOfGodLayout) {
         return Ok(SManga {
             title: Some("Tower of God".to_owned()),
@@ -155,7 +159,7 @@ fn first_abs_url<'a>(
         .unwrap_or_default()
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &Url,
     quirks: &[Quirk],
@@ -294,7 +298,11 @@ fn parse_date(text: &str) -> Option<NaiveDate> {
         .find_map(|day| NaiveDate::from_ymd_opt(year, month, day))
 }
 
-pub fn parse_pages(doc: &Html, base: &Url, quirks: &[Quirk]) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(
+    doc: &Html,
+    base: &Url,
+    quirks: &[Quirk],
+) -> Result<Vec<Page>, SourceError> {
     let tower = quirks.contains(&Quirk::TowerOfGodLayout);
     let berserk = quirks.contains(&Quirk::BerserkLayout);
     let css = if tower {
@@ -359,8 +367,8 @@ mod tests {
              </div></div></div>",
         );
         let chapters = parse_chapters(&doc, &base, &[Quirk::AttackOnTitanChapters]).unwrap();
-        assert_eq!(chapters[0].name, "Chapter 1 - Subtitle");
-        assert_eq!(chapters[0].url, "/chapter/1/");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1 - Subtitle");
+        assert_eq!(chapters.first().unwrap().url, "/chapter/1/");
     }
 
     #[test]
@@ -376,9 +384,9 @@ mod tests {
         let details = parse_details(&doc, &base, quirks).unwrap();
         assert_eq!(details.title.as_deref(), Some("Title"));
         let chapters = parse_chapters(&doc, &base, quirks).unwrap();
-        assert_eq!(chapters[0].url, "/first/");
-        assert_eq!(chapters[0].name, "Chapter 1");
-        assert_ne!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/first/");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1");
+        assert_ne!(chapters.first().unwrap().date_upload, 0);
     }
 
     #[test]
@@ -392,10 +400,10 @@ mod tests {
         );
         let quirks = &[Quirk::TowerOfGodLayout];
         let chapters = parse_chapters(&doc, &base, quirks).unwrap();
-        assert_eq!(chapters[0].name, "Chapter 096");
-        assert!((chapters[0].chapter_number - 96.0).abs() < f32::EPSILON);
+        assert_eq!(chapters.first().unwrap().name, "Chapter 096");
+        assert!((chapters.first().unwrap().chapter_number - 96.0).abs() < f32::EPSILON);
         let pages = parse_pages(&doc, &base, quirks).unwrap();
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[1].index, 1);
+        assert_eq!(pages.get(1).unwrap().index, 1);
     }
 }

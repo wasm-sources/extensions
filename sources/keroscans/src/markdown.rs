@@ -5,17 +5,20 @@ use regex::Regex;
 static INDENT: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
 static INLINE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[\\*_\[\]<]").ok());
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let unindented = INDENT.as_ref().map_or_else(
         || text.to_owned(),
         |re| re.replace_all(text, "").into_owned(),
     );
-    let inlined = INLINE.as_ref().map_or(unindented.clone(), |re| {
-        re.replace_all(&unindented, |caps: &regex::Captures<'_>| {
-            format!("\\{}", &caps[0])
-        })
-        .into_owned()
-    });
+    let inlined = INLINE.as_ref().map_or_else(
+        || unindented.clone(),
+        |re| {
+            re.replace_all(&unindented, |caps: &regex::Captures<'_>| {
+                format!("\\{}", &caps[0])
+            })
+            .into_owned()
+        },
+    );
     escape_backticks(&escape_block_starts(&inlined))
 }
 
@@ -89,20 +92,20 @@ fn block_marker(chars: &[char]) -> Option<usize> {
     None
 }
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl MarkdownDescription {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
         }
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
         let text = facts
             .iter()
             .flatten()
@@ -114,13 +117,13 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         let section = text.map(|text| escape_markdown(text.trim()));
         self.add(section);
         self
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) -> &mut Self {
         let mut seen: Vec<String> = Vec::new();
         let mut escaped: Vec<String> = Vec::new();
         for title in titles {
@@ -135,7 +138,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         let Some(value) = value else {
             return self;
         };
@@ -151,7 +154,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         if self.sections.is_empty() {
             return None;
         }

@@ -3,7 +3,7 @@ use serde::Deserialize;
 
 use crate::dto::{CheckboxValues, FilterValue, PagesValues, SearchRequest, SpecialFilter};
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 4] = &[
     ("Views", "views"),
     ("Date", "date"),
     ("Likes", "likes"),
@@ -24,7 +24,7 @@ const DEFAULT_MIN_PAGES: &str = "0";
 const DEFAULT_MAX_PAGES: &str = "2000";
 
 #[derive(Deserialize)]
-pub struct SourceFilters {
+pub(crate) struct SourceFilters {
     pub artists: Vec<SourceFilter>,
     pub characters: Vec<SourceFilter>,
     pub circles: Vec<SourceFilter>,
@@ -37,19 +37,19 @@ pub struct SourceFilters {
 }
 
 #[derive(Deserialize)]
-pub struct SourceFilter {
+pub(crate) struct SourceFilter {
     pub id: i32,
     pub name: String,
     pub slug: String,
 }
 
-pub fn load() -> Result<SourceFilters, SourceError> {
+pub(crate) fn load() -> Result<SourceFilters, SourceError> {
     serde_json::from_str(include_str!("filters.json"))
         .map_err(|error| SourceError::Other(error.to_string()))
 }
 
 impl SourceFilters {
-    pub fn build(&self) -> Vec<Filter> {
+    pub(crate) fn build(&self) -> Vec<Filter> {
         let mut filters = vec![
             Filter::Select {
                 name: "Sort".to_owned(),
@@ -117,7 +117,7 @@ impl SourceFilters {
     }
 }
 
-pub struct FilterState<'a> {
+pub(crate) struct FilterState<'a> {
     data: &'a SourceFilters,
     sort: usize,
     release: usize,
@@ -129,7 +129,7 @@ pub struct FilterState<'a> {
 }
 
 impl<'a> FilterState<'a> {
-    pub fn new(data: &'a SourceFilters, changes: &[FilterChange]) -> Self {
+    pub(crate) fn new(data: &'a SourceFilters, changes: &[FilterChange]) -> Self {
         let mut state = Self {
             data,
             sort: 0,
@@ -223,7 +223,7 @@ impl<'a> FilterState<'a> {
             .collect()
     }
 
-    pub fn active_filter(&self) -> Result<Option<(String, Option<String>)>, SourceError> {
+    pub(crate) fn active_filter(&self) -> Result<Option<(String, Option<String>)>, SourceError> {
         let mut active: Option<(String, Option<String>)> = None;
         if self.release != 0 {
             let Some(release) = self.data.releases.get(self.release - 1) else {
@@ -279,11 +279,11 @@ impl<'a> FilterState<'a> {
         page_count(&self.max_pages)
     }
 
-    pub fn sort(&self) -> &'static str {
+    pub(crate) fn sort(&self) -> &'static str {
         SORTS.get(self.sort).map_or(SORTS[0].1, |(_, value)| *value)
     }
 
-    pub fn search_request(&self, query: &str) -> Result<String, SourceError> {
+    pub(crate) fn search_request(&self, query: &str) -> Result<String, SourceError> {
         let request = SearchRequest {
             query: query.trim().to_owned(),
             filters: vec![

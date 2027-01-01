@@ -21,14 +21,14 @@ fn row_selector() -> Result<Selector, SourceError> {
     parse_selector(".abbgBib-row, .search-comic")
 }
 
-pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     Ok(doc
         .select(&parse_selector("a.pageNav-jump--next")?)
         .next()
         .is_some())
 }
 
-pub fn parse_list(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_list(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
     let link_selector = parse_selector("a.abbgBib-row-link, a.search-comic-link")?;
     let image_selector = parse_selector("img")?;
     let row = row_selector()?;
@@ -117,7 +117,11 @@ fn rating(doc: &Html) -> Result<Option<f64>, SourceError> {
         .filter(|value| *value > 0.0))
 }
 
-pub fn parse_details(doc: &Html, base: &str, manga_url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &str,
+    manga_url: &str,
+) -> Result<SManga, SourceError> {
     let title_selector = parse_selector("h1.abbgFicha-title")?;
     let title = doc
         .select(&title_selector)
@@ -185,7 +189,7 @@ pub fn parse_details(doc: &Html, base: &str, manga_url: &str) -> Result<SManga, 
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> {
     let row_selector = parse_selector("li.abbgChRow")?;
     let link_selector = parse_selector("a.abbgChRow-link")?;
     let number_selector = parse_selector(".abbgChRow-num")?;
@@ -246,7 +250,7 @@ fn parse_iso(value: &str) -> Option<i64> {
         .map(|moment| moment.timestamp_millis())
 }
 
-pub fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
     let selector = parse_selector("img.abbgReader-img")?;
     Ok(doc
         .select(&selector)

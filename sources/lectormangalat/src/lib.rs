@@ -149,7 +149,11 @@ struct Chapter {
 fn primitive_content(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),
-        other => other.to_string(),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::Array(_)
+        | Value::Object(_)) => other.to_string(),
     }
 }
 
@@ -277,11 +281,14 @@ impl LectorMangaLat {
             .flatten()
             .filter(|segment| !segment.is_empty())
             .collect();
-        if segments.len() < 2 || segments[0] != "comics" {
+        if segments.len() < 2 || *segments.first().ok_or(SourceError::NotFound)? != "comics" {
             return Ok(None);
         }
         let details: SeriesDetails = self
-            .read(&format!("{API_URL}/series/{}", segments[1]))
+            .read(&format!(
+                "{API_URL}/series/{}",
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            ))
             .await?;
         Ok(Some(details.data.to_manga_details()))
     }
@@ -343,8 +350,14 @@ impl Source for LectorMangaLat {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let sort = SORTS[selected(filters, 0, &SORTS, 1)].1;
-        let status = STATUSES[selected(filters, 1, &STATUSES, 0)].1;
+        let sort = SORTS
+            .get(selected(filters, 0, &SORTS, 1))
+            .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+            .1;
+        let status = STATUSES
+            .get(selected(filters, 1, &STATUSES, 0))
+            .ok_or_else(|| SourceError::Other("invalid STATUSES index".to_owned()))?
+            .1;
         self.search(page, query, sort, status).await
     }
 
@@ -432,7 +445,7 @@ impl Source for LectorMangaLat {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -252,7 +252,7 @@ impl HeanCms {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (
                 prefs.user.clone(),
                 prefs.password.clone(),
@@ -454,7 +454,7 @@ impl Source for HeanCms {
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let mut filters = Self::base_filters();
         let Some(genres) = self.cached_genres() else {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -482,7 +482,7 @@ impl Source for HeanCms {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
         let summary = if prefs.show_paid_chapters {
             "Paid chapters will appear."
         } else {
@@ -522,6 +522,7 @@ impl Source for HeanCms {
                 dialog_message: None,
                 text: None,
             });
+            drop(prefs);
         }
         Ok(list)
     }
@@ -535,7 +536,7 @@ impl Source for HeanCms {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             match (position, value) {
                 (0, PrefValue::Bool(val)) => prefs.show_paid_chapters = val,
                 (1, PrefValue::Text(val)) if self.config.enable_login => {
@@ -664,7 +665,7 @@ impl Source for HeanCms {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -681,7 +682,7 @@ mod tests {
     #[test]
     fn query_url_encodes_params_like_okhttp() -> Result<(), SourceError> {
         let source = HeanCms::new(
-            sites::site("luascans").unwrap(),
+            sites::site("luascans").map_err(SourceError::Other)?,
             Net::Tape("unused".into()),
             Arc::new(|| 0),
         );

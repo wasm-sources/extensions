@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const FILTER_HINT: &str = "Pulse 'Restablecer' para cargar los filtros";
-pub const LATEST_SORT: &str = "actualizado";
-pub const POPULAR_SORT: &str = "vistas";
+pub(crate) const FILTER_HINT: &str = "Pulse 'Restablecer' para cargar los filtros";
+pub(crate) const LATEST_SORT: &str = "actualizado";
+pub(crate) const POPULAR_SORT: &str = "vistas";
 
 const POPULAR_INDEX: usize = 1;
 const SORT_POSITION: usize = 0;
@@ -34,7 +34,7 @@ const STATUS_OPTIONS: [(&str, Option<&str>); 5] = [
 ];
 
 #[derive(Debug, Default)]
-pub struct Browse {
+pub(crate) struct Browse {
     pub query: String,
     pub sort: &'static str,
     pub kind: Option<&'static str>,
@@ -43,14 +43,18 @@ pub struct Browse {
 }
 
 impl Browse {
-    pub fn sorted_by(sort: &'static str) -> Self {
+    pub(crate) fn sorted_by(sort: &'static str) -> Self {
         Self {
             sort,
             ..Self::default()
         }
     }
 
-    pub fn from_changes(query: &str, changes: &[FilterChange], genres: Option<&[String]>) -> Self {
+    pub(crate) fn from_changes(
+        query: &str,
+        changes: &[FilterChange],
+        genres: Option<&[String]>,
+    ) -> Self {
         let mut browse = Self {
             query: query.trim().to_owned(),
             sort: POPULAR_SORT,
@@ -66,7 +70,7 @@ impl Browse {
         browse
     }
 
-    pub fn query_pairs(&self, page: i32) -> Vec<(&'static str, String)> {
+    pub(crate) fn query_pairs(&self, page: i32) -> Vec<(&'static str, String)> {
         let mut pairs = Vec::new();
         if !self.query.is_empty() {
             pairs.push(("q", self.query.clone()));
@@ -124,7 +128,7 @@ fn checked_genres(changes: &[FilterChange], genres: &[String]) -> Vec<String> {
         .collect()
 }
 
-pub fn filter_list(genres: Option<&[String]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[String]>) -> Vec<Filter> {
     let sort = Filter::Select {
         name: "Ordenar por".to_owned(),
         values: SORT_OPTIONS
@@ -180,7 +184,7 @@ mod tests {
     fn without_genres_the_hint_follows_the_basic_filters() {
         let filters = filter_list(None);
         assert_eq!(filters.len(), 5);
-        assert!(matches!(filters[4], Filter::Header { .. }));
+        assert!(matches!(*filters.get(4).unwrap(), Filter::Header { .. }));
     }
 
     #[test]

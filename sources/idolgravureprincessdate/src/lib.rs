@@ -316,7 +316,7 @@ impl IdolGravureprincessDate {
             .feed
             .entry
             .iter()
-            .map(IdolGravureprincessDate::to_manga)
+            .map(Self::to_manga)
             .collect::<Result<Vec<_>, _>>()?;
         Ok(MangasPage {
             has_next_page: dto.feed.entry.len() == MAX_RESULTS,
@@ -415,12 +415,10 @@ impl Source for IdolGravureprincessDate {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let (url, date) = manga
-            .url
-            .split_once('#')
-            .map_or((manga.url.clone(), manga.url.clone()), |(url, date)| {
-                (url.to_owned(), date.to_owned())
-            });
+        let (url, date) = manga.url.split_once('#').map_or_else(
+            || (manga.url.clone(), manga.url.clone()),
+            |(url, date)| (url.to_owned(), date.to_owned()),
+        );
         let chapter = SChapter {
             url,
             name: "Gallery".to_owned(),
@@ -498,7 +496,7 @@ impl Source for IdolGravureprincessDate {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

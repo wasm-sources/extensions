@@ -51,18 +51,18 @@ const ONGOING_WORDS: [&str; 10] = [
 ];
 
 #[must_use]
-pub fn substring_after<'a>(text: &'a str, delimiter: &str) -> &'a str {
+pub(crate) fn substring_after<'a>(text: &'a str, delimiter: &str) -> &'a str {
     text.split_once(delimiter).map_or(text, |(_, after)| after)
 }
 
 #[must_use]
-pub fn substring_before<'a>(text: &'a str, delimiter: &str) -> &'a str {
+pub(crate) fn substring_before<'a>(text: &'a str, delimiter: &str) -> &'a str {
     text.split_once(delimiter)
         .map_or(text, |(before, _)| before)
 }
 
 #[must_use]
-pub fn remove_surrounding(text: &str, ch: char) -> String {
+pub(crate) fn remove_surrounding(text: &str, ch: char) -> String {
     if text.len() >= 2 && text.starts_with(ch) && text.ends_with(ch) {
         text[ch.len_utf8()..text.len() - ch.len_utf8()].to_owned()
     } else {
@@ -71,7 +71,7 @@ pub fn remove_surrounding(text: &str, ch: char) -> String {
 }
 
 #[must_use]
-pub fn extract_mid(manga_url: &str) -> Option<String> {
+pub(crate) fn extract_mid(manga_url: &str) -> Option<String> {
     MID_URL_RE
         .as_ref()?
         .captures(manga_url)?
@@ -80,7 +80,7 @@ pub fn extract_mid(manga_url: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn extract_ddos_key(body: &str) -> Option<String> {
+pub(crate) fn extract_ddos_key(body: &str) -> Option<String> {
     if !body.contains("DDoS protection is activated for your IP") {
         return None;
     }
@@ -92,7 +92,7 @@ pub fn extract_ddos_key(body: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn decode_base64_str(raw: &str) -> Option<String> {
+pub(crate) fn decode_base64_str(raw: &str) -> Option<String> {
     let compact: String = raw.chars().filter(|c| !c.is_ascii_whitespace()).collect();
     let bytes = STANDARD
         .decode(&compact)
@@ -102,7 +102,7 @@ pub fn decode_base64_str(raw: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn get_img_attr(site: &Site, el: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn get_img_attr(site: &Site, el: ElementRef<'_>, base: &Url) -> String {
     if el.attr("data-original").is_some() {
         return abs_url(base, el, "data-original");
     }
@@ -126,7 +126,11 @@ pub fn get_img_attr(site: &Site, el: ElementRef<'_>, base: &Url) -> String {
     abs_url(base, el, "src")
 }
 
-pub fn parse_manga_list(site: &Site, doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(
+    site: &Site,
+    doc: &Html,
+    base: &Url,
+) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let items = select_jsoup(root, &site.popular_selector)?;
     let mut mangas = Vec::with_capacity(items.len());
@@ -209,7 +213,7 @@ fn parse_manga_item(site: &Site, el: ElementRef<'_>, base: &Url) -> Result<SMang
     })
 }
 
-pub fn parse_manga_title(site: &Site, doc: &Html) -> Result<Option<String>, SourceError> {
+pub(crate) fn parse_manga_title(site: &Site, doc: &Html) -> Result<Option<String>, SourceError> {
     if site.has(Quirk::NihonKuniTitle) {
         let crumb_sel = parse_selector(".breadcrumb-item.active")?;
         if let Some(el) = doc.select(&crumb_sel).next() {
@@ -226,7 +230,7 @@ pub fn parse_manga_title(site: &Site, doc: &Html) -> Result<Option<String>, Sour
     Ok(doc.select(&sel).next().map(jsoup_text))
 }
 
-pub fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let info_el = select_jsoup(root, &site.info_element_selector)?
         .into_iter()
@@ -289,7 +293,7 @@ pub fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, Sour
 }
 
 #[must_use]
-pub fn parse_status(raw: Option<&str>) -> i32 {
+pub(crate) fn parse_status(raw: Option<&str>) -> i32 {
     let Some(text) = raw else {
         return STATUS_UNKNOWN;
     };
@@ -309,7 +313,7 @@ pub fn parse_status(raw: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     site: &Site,
     doc: &Html,
     base: &Url,
@@ -457,7 +461,7 @@ fn parse_chapter_row(
     })
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     site: &Site,
     doc: &Html,
     base: &Url,

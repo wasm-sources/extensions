@@ -14,7 +14,7 @@ use crate::filters::Genre;
 
 const FALLBACK_IMAGE_HOST: &str = "rx.rzyn.net";
 
-pub fn other(error: impl std::fmt::Display) -> SourceError {
+pub(crate) fn other(error: impl std::fmt::Display) -> SourceError {
     SourceError::Other(error.to_string())
 }
 
@@ -22,7 +22,7 @@ fn has_page_props(value: &Value) -> bool {
     value.get("pageProps").is_some()
 }
 
-pub fn is_retry_host(host: &str) -> bool {
+pub(crate) fn is_retry_host(host: &str) -> bool {
     host.strip_prefix("rx.qvzr")
         .and_then(|rest| rest.strip_suffix(".org"))
         .is_some_and(|letter| letter.len() == 1 && letter.chars().all(|c| c.is_ascii_lowercase()))
@@ -116,7 +116,7 @@ impl MangaK {
         let response = self.net.send(Request::get(url)).await?.success()?;
         let doc = Html::parse_document(&response.text());
         let selector =
-            Selector::parse(r#"a[href^="/genres/"]"#).map_err(|_| other("bad selector"))?;
+            Selector::parse(r#"a[href^="/genres/"]"#).map_err(|_error| other("bad selector"))?;
         let mut genres: Vec<String> = Vec::new();
         for link in doc.select(&selector) {
             let text = link.text().collect::<String>().trim().to_owned();

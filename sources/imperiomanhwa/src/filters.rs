@@ -137,6 +137,7 @@ impl ImperioManhwa {
                 name: "Tap 'Reset' to load filters".into(),
             });
         }
+        drop(data);
         Ok(result)
     }
 

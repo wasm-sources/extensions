@@ -5,7 +5,7 @@ use regex::Regex;
 
 static NUMBER_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[0-9]+").ok());
 
-pub fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
     let Some(number) = NUMBER_RE
         .as_ref()
         .and_then(|regex| regex.find(text))

@@ -1,13 +1,13 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const NAME_POSITION: i32 = 0;
-pub const TYPE_POSITION: i32 = 1;
-pub const COMPLETED_POSITION: i32 = 2;
-pub const AUTHOR_POSITION: i32 = 3;
-pub const ARTIST_POSITION: i32 = 4;
-pub const RATING_POSITION: i32 = 5;
-pub const YEAR_POSITION: i32 = 6;
-pub const GENRE_POSITION: i32 = 7;
+pub(crate) const NAME_POSITION: i32 = 0;
+pub(crate) const TYPE_POSITION: i32 = 1;
+pub(crate) const COMPLETED_POSITION: i32 = 2;
+pub(crate) const AUTHOR_POSITION: i32 = 3;
+pub(crate) const ARTIST_POSITION: i32 = 4;
+pub(crate) const RATING_POSITION: i32 = 5;
+pub(crate) const YEAR_POSITION: i32 = 6;
+pub(crate) const GENRE_POSITION: i32 = 7;
 
 const TYPE_OPTIONS: &[(&str, &str)] = &[
     ("Any", "0"),
@@ -98,7 +98,7 @@ fn method_and_text(group: &str, field: &str, methods: &[(&str, &str)]) -> Filter
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         text("Name"),
         select("Type", TYPE_OPTIONS),
@@ -126,7 +126,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub struct SearchQuery {
+pub(crate) struct SearchQuery {
     pub params: Vec<(&'static str, String)>,
     pub genres: Vec<i32>,
     pub excluded_genres: Vec<i32>,
@@ -156,7 +156,7 @@ fn group_child(
 }
 
 #[must_use]
-pub fn search_query(query: &str, changes: &[FilterChange]) -> SearchQuery {
+pub(crate) fn search_query(query: &str, changes: &[FilterChange]) -> SearchQuery {
     let by_position = |position: i32| changes.iter().find(|change| change.position == position);
     let mut params: Vec<(&'static str, String)> = vec![
         ("title", query.to_owned()),
@@ -255,12 +255,18 @@ mod tests {
     fn the_filter_list_keeps_the_original_shape() {
         let filters = filter_list();
         assert_eq!(filters.len(), 8);
-        match &filters[7] {
+        match filters.get(7).unwrap() {
             Filter::Group { name, filters } => {
                 assert_eq!(name, "Genre");
                 assert_eq!(filters.len(), 37);
             }
-            _ => panic!("expected a group"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. } => panic!("expected a group"),
         }
     }
 
@@ -285,9 +291,9 @@ mod tests {
                 "released"
             ]
         );
-        assert_eq!(search.params[0].1, "love");
-        assert_eq!(search.params[2].1, "0");
-        assert_eq!(search.params[4].1, "cw");
+        assert_eq!(search.params.first().unwrap().1, "love");
+        assert_eq!(search.params.get(2).unwrap().1, "0");
+        assert_eq!(search.params.get(4).unwrap().1, "cw");
         assert_eq!(search.genres, Vec::<i32>::new());
     }
 

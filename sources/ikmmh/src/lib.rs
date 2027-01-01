@@ -26,7 +26,7 @@ const LATEST_MAX_PAGES: i32 = 7;
 const MAX_PAGES: usize = 1000;
 const FILTER_HEADER: &str = "分类/题材/状态筛选（应用于分类浏览）";
 
-const AREAS: &[(&str, &str)] = &[
+const AREAS: &[(&str, &str); 5] = &[
     ("9", "全部"),
     ("1", "日漫"),
     ("4", "国漫"),
@@ -34,7 +34,7 @@ const AREAS: &[(&str, &str)] = &[
     ("6", "未分类"),
 ];
 
-const TAGS: &[&str] = &[
+const TAGS: &[&str; 40] = &[
     "全部",
     "长条",
     "大女主",
@@ -205,7 +205,7 @@ fn encode(part: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -345,6 +345,7 @@ fn parse_chapter_date(text: Option<&str>) -> i64 {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "chapter counts stay far below the f32 exact integer range"
 )]
@@ -376,14 +377,20 @@ fn book_id(manga_url: &str) -> &str {
 
 fn chapter_ids(chapter_url: &str) -> Result<(String, String), SourceError> {
     let parts: Vec<&str> = chapter_url.trim_matches('/').split('/').collect();
-    if parts.len() != 3 || parts[0] != "chapter" {
+    if parts.len() != 3 || *parts.first().ok_or(SourceError::NotFound)? != "chapter" {
         return Err(SourceError::Other(format!(
             "Unexpected chapter URL: {chapter_url}"
         )));
     }
     Ok((
-        parts[1].to_owned(),
-        parts[2].split('.').next().unwrap_or("").to_owned(),
+        (*parts.get(1).ok_or(SourceError::NotFound)?).to_owned(),
+        parts
+            .get(2)
+            .ok_or(SourceError::NotFound)?
+            .split('.')
+            .next()
+            .unwrap_or("")
+            .to_owned(),
     ))
 }
 
@@ -616,7 +623,7 @@ impl Source for Ikmmh {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -687,9 +694,9 @@ mod tests {
             ],
         };
         let chapters = chapters_from(&dto);
-        assert_eq!(chapters[0].chapter_number, 2.0);
-        assert_eq!(chapters[1].chapter_number, 1.0);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 
     #[test]

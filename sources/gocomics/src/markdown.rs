@@ -1,7 +1,7 @@
 const INLINE: &[char] = &['\\', '*', '_', '[', ']', '<'];
 const SETEXT: &[char] = &['-', '=', ':', '|', '~'];
 
-pub fn build_description(text: &str) -> Option<String> {
+pub(crate) fn build_description(text: &str) -> Option<String> {
     let escaped = escape_markdown(text.trim());
     if escaped.trim().is_empty() {
         None
@@ -10,7 +10,7 @@ pub fn build_description(text: &str) -> Option<String> {
     }
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {

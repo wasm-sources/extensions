@@ -1,6 +1,6 @@
 const HOST_OFFSET_MS: i64 = 7 * 3_600_000;
 
-pub fn parse_chapter_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_chapter_date(raw: Option<&str>) -> i64 {
     let Some(text) = raw else {
         return 0;
     };

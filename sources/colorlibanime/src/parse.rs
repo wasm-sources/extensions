@@ -3,11 +3,11 @@ use percent_encoding::percent_decode_str;
 use scraper::{ElementRef, Html, Selector};
 use url::{Position, Url};
 
-pub fn url(raw: &str) -> Result<Url, SourceError> {
+pub(crate) fn url(raw: &str) -> Result<Url, SourceError> {
     Url::parse(raw).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|error| SourceError::Other(error.to_string()))
 }
 
@@ -51,7 +51,7 @@ fn thumbnail(element: ElementRef<'_>, base: &Url) -> Result<String, SourceError>
     }))
 }
 
-pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let cards = selector(".product__page__content > [style]:has(.col-6) .product__item")?;
     let links = selector("a.img-link")?;
     let mangas = doc
@@ -72,7 +72,7 @@ pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn details(doc: &Html, base: &Url) -> Result<Option<SManga>, SourceError> {
+pub(crate) fn details(doc: &Html, base: &Url) -> Result<Option<SManga>, SourceError> {
     let Some(element) = doc.select(&selector(".anime__details__content")?).next() else {
         return Ok(None);
     };
@@ -98,7 +98,7 @@ pub fn details(doc: &Html, base: &Url) -> Result<Option<SManga>, SourceError> {
     }))
 }
 
-pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let time = regex::Regex::new(r"Date\((\d+)\)")
         .map_err(|error| SourceError::Other(error.to_string()))?;
     let date = doc
@@ -121,7 +121,7 @@ pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
         .collect())
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(doc
         .select(&selector(".container .read-img > img")?)
         .enumerate()

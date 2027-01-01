@@ -10,13 +10,13 @@ static NUMBER_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]+(?:\.[0-9]+)?").ok());
 
 #[derive(Deserialize)]
-pub struct WrapperContent {
+pub(crate) struct WrapperContent {
     pub hits: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: i64,
     pub slug: String,
     pub title: String,
@@ -39,7 +39,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn into_smanga(self, manga_path: &str) -> SManga {
+    pub(crate) fn into_smanga(self, manga_path: &str) -> SManga {
         let mut genre_parts = self.genres.unwrap_or_default();
         if let Some(kind) = self.r#type {
             genre_parts.push(kind);
@@ -74,7 +74,7 @@ impl MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i64,
     pub number: f32,
     #[serde(default)]
@@ -83,7 +83,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn into_schapter(self, manga_url: &str, is_duplicate: bool) -> SChapter {
+    pub(crate) fn into_schapter(self, manga_url: &str, is_duplicate: bool) -> SChapter {
         let name = self.build_chapter_name();
         let date_upload =
             DateTime::parse_from_rfc3339(&self.created_at).map_or(0, |dt| dt.timestamp_millis());
@@ -128,13 +128,13 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub page_order: i32,
     pub webp_url: String,
     #[serde(default)]
@@ -142,7 +142,7 @@ pub struct PageDto {
 }
 
 impl PageDto {
-    pub fn into_page(self) -> Page {
+    pub(crate) fn into_page(self) -> Page {
         Page {
             index: self.page_order,
             url: String::new(),
@@ -152,7 +152,7 @@ impl PageDto {
     }
 }
 
-pub fn normalized_f32_bits(value: f32) -> u32 {
+pub(crate) fn normalized_f32_bits(value: f32) -> u32 {
     if value == 0.0 {
         0.0_f32.to_bits()
     } else {
@@ -160,7 +160,7 @@ pub fn normalized_f32_bits(value: f32) -> u32 {
     }
 }
 
-pub fn format_kotlin_float(value: f32) -> String {
+pub(crate) fn format_kotlin_float(value: f32) -> String {
     if value.is_finite() && value.fract() == 0.0 {
         format!("{value:.1}")
     } else {
@@ -168,7 +168,7 @@ pub fn format_kotlin_float(value: f32) -> String {
     }
 }
 
-pub fn format_chapter_label(value: f32) -> String {
+pub(crate) fn format_chapter_label(value: f32) -> String {
     let formatted = format_kotlin_float(value);
     formatted
         .strip_suffix(".0")

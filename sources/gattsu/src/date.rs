@@ -1,6 +1,6 @@
 use chrono::{Local, NaiveDate, TimeZone};
 
-pub fn parse_published_date(raw: &str) -> i64 {
+pub(crate) fn parse_published_date(raw: &str) -> i64 {
     let date_part = raw.split('T').next().unwrap_or(raw);
     NaiveDate::parse_from_str(date_part, "%Y-%m-%d")
         .ok()

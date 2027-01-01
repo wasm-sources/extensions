@@ -1,14 +1,14 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
-pub struct Data<T> {
+pub(crate) struct Data<T> {
     #[serde(default)]
     pub success: bool,
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct AdvancedSearchResponse {
+pub(crate) struct AdvancedSearchResponse {
     #[serde(default)]
     pub more: bool,
     #[serde(default)]
@@ -18,31 +18,31 @@ pub struct AdvancedSearchResponse {
 }
 
 #[derive(Deserialize)]
-pub struct QuerySearchResponse {
+pub(crate) struct QuerySearchResponse {
     pub posts: Vec<QueryPost>,
 }
 
 #[derive(Deserialize)]
-pub struct QueryPost {
+pub(crate) struct QueryPost {
     pub title: String,
     pub thumb: String,
     pub link: String,
 }
 
 #[derive(Deserialize)]
-pub struct SchemaGraph {
+pub(crate) struct SchemaGraph {
     #[serde(rename = "@graph")]
     pub graph: Vec<GraphItem>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphItem {
+pub(crate) struct GraphItem {
     #[serde(rename = "datePublished", default)]
     pub date_published: Option<String>,
 }
 
 #[derive(Serialize)]
-pub struct SearchRequest {
+pub(crate) struct SearchRequest {
     pub query: String,
     pub filters: Vec<FilterValue>,
     #[serde(rename = "specialFilters")]
@@ -51,7 +51,7 @@ pub struct SearchRequest {
 }
 
 #[derive(Serialize)]
-pub struct FilterValue {
+pub(crate) struct FilterValue {
     pub name: String,
     #[serde(rename = "filterValues")]
     pub filter_values: Vec<String>,
@@ -60,7 +60,7 @@ pub struct FilterValue {
 
 #[derive(Serialize)]
 #[serde(tag = "name")]
-pub enum SpecialFilter {
+pub(crate) enum SpecialFilter {
     #[serde(rename = "yearFilter")]
     Year {
         #[serde(rename = "yearOperator")]
@@ -75,13 +75,13 @@ pub enum SpecialFilter {
 }
 
 #[derive(Serialize)]
-pub struct PagesValues {
+pub(crate) struct PagesValues {
     pub min: i32,
     pub max: i32,
 }
 
 #[derive(Serialize)]
-pub struct CheckboxValues {
+pub(crate) struct CheckboxValues {
     pub purpose: String,
     pub checked: bool,
 }

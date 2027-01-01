@@ -1,4 +1,4 @@
-pub const POPULAR_QUERY: &str = r"query RankingsMonthly {
+pub(crate) const POPULAR_QUERY: &str = r"query RankingsMonthly {
   ranking {
     monthly2(first: 100) {
       edges {
@@ -14,7 +14,7 @@ pub const POPULAR_QUERY: &str = r"query RankingsMonthly {
   }
 }";
 
-pub const LATEST_QUERY: &str = r"query NewWorks($after: String) {
+pub(crate) const LATEST_QUERY: &str = r"query NewWorks($after: String) {
   newWorks2(first: 50, after: $after) {
     edges {
       node {
@@ -32,7 +32,7 @@ pub const LATEST_QUERY: &str = r"query NewWorks($after: String) {
   }
 }";
 
-pub const SEARCH_QUERY: &str = r"query Search($keyword: String!, $after: String) {
+pub(crate) const SEARCH_QUERY: &str = r"query Search($keyword: String!, $after: String) {
   search(
     keyword: $keyword
     first: 50
@@ -56,7 +56,7 @@ pub const SEARCH_QUERY: &str = r"query Search($keyword: String!, $after: String)
   }
 }";
 
-pub const TAG_QUERY: &str = r"query Tag($title: String!, $first: Int!, $after: String) {
+pub(crate) const TAG_QUERY: &str = r"query Tag($title: String!, $first: Int!, $after: String) {
   tag(title: $title) {
     works(first: $first, after: $after) {
       edges {
@@ -76,7 +76,7 @@ pub const TAG_QUERY: &str = r"query Tag($title: String!, $first: Int!, $after: S
   }
 }";
 
-pub const DETAILS_QUERY: &str = r"query MangaDetails($id: ID!) {
+pub(crate) const DETAILS_QUERY: &str = r"query MangaDetails($id: ID!) {
   node(id: $id) {
     ... on Work {
       id
@@ -111,7 +111,7 @@ pub const DETAILS_QUERY: &str = r"query MangaDetails($id: ID!) {
   }
 }";
 
-pub const VIEWER_QUERY: &str = r"query GetEpisode($id: ID!) {
+pub(crate) const VIEWER_QUERY: &str = r"query GetEpisode($id: ID!) {
   node(id: $id) {
     ... on Episode {
       allPagesConnection: pages(first: 2000) {
@@ -127,7 +127,7 @@ pub const VIEWER_QUERY: &str = r"query GetEpisode($id: ID!) {
   }
 }";
 
-pub const TAGS: &[&str] = &[
+pub(crate) const TAGS: &[&str; 16] = &[
     "日常",
     "コメディ・ギャグ",
     "ファンタジー",

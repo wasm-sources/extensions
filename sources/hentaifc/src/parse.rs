@@ -13,7 +13,7 @@ use crate::html::{abs_url, jsoup_text, parse_selector};
 static RELATIVE_DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago").ok());
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("#book_list .wrap_item")?;
     let next_sel = parse_selector("a.next.page-numbers")?;
     let mangas = doc
@@ -66,7 +66,7 @@ fn parse_entry(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, mut manga: SManga) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, mut manga: SManga) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.heading")?;
     let raw_title = doc
         .select(&title_sel)
@@ -109,7 +109,7 @@ fn non_empty_attr(element: ElementRef<'_>, first: &str, second: &str) -> String 
     }
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     gallery_url: &str,
     now_ms: i64,
@@ -144,6 +144,7 @@ pub fn parse_chapters(
             |parsed| parsed.path().trim_start_matches('/').to_owned(),
         );
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "the name uses the integer part, as the original does"
         )]
@@ -160,7 +161,7 @@ pub fn parse_chapters(
     Ok(chapters)
 }
 
-pub fn parse_page_list(doc: &Html, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
     let chapter_number = chapter.url.rsplit("/c").next().unwrap_or("");
     let item_sel = parse_selector(".thumbs .wrap_item")?;
     let link_sel = parse_selector("a[href]")?;
@@ -202,7 +203,7 @@ pub fn parse_page_list(doc: &Html, chapter: &SChapter) -> Result<Vec<Page>, Sour
         .collect())
 }
 
-pub fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
     let Some(caps) = RELATIVE_DATE_RE.as_ref().and_then(|re| re.captures(text)) else {
         return 0;
     };
@@ -235,7 +236,7 @@ pub fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
     }
 }
 
-pub fn search_url(query: &str) -> Result<String, SourceError> {
+pub(crate) fn search_url(query: &str) -> Result<String, SourceError> {
     let mut url = Url::parse(crate::BASE_URL)
         .map_err(|error| SourceError::Other(format!("invalid base url: {error}")))?;
     url.query_pairs_mut()

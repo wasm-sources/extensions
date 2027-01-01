@@ -138,7 +138,7 @@ fn percent_encode_query(value: &str) -> String {
             b' ' => out.push('+'),
             b'"' | b'\'' | b'<' | b'>' | b'#' | b'&' | b'=' | b'%' | 0x00..=0x1F | 0x7F..=0xFF => {
                 out.push('%');
-                let _ = write!(out, "{byte:02X}");
+                let _formatted = write!(out, "{byte:02X}");
             }
             _ => out.push(char::from(*byte)),
         }
@@ -149,7 +149,7 @@ fn percent_encode_query(value: &str) -> String {
 fn has_page_pair(url: &str) -> bool {
     url.as_bytes()
         .windows(3)
-        .any(|window| window[0].is_ascii_digit() && window[1] == b'_' && window[2].is_ascii_digit())
+        .any(|window| matches!(window, [a,b'_',b] if a.is_ascii_digit() && b.is_ascii_digit()))
 }
 
 fn parse_date(raw: &str) -> i64 {
@@ -337,7 +337,7 @@ impl Source for FoamGirl {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

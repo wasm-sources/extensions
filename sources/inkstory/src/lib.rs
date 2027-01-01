@@ -113,7 +113,7 @@ impl InkStory {
         self.prefs
             .lock()
             .map(|guard| guard.clone())
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))
     }
 
     fn cached_labels(&self) -> Option<FilterLabels> {
@@ -298,8 +298,8 @@ fn dedupe_chapters(
     let mut groups: Vec<Vec<ChapterDto>> = Vec::new();
     for ch in chapters {
         let key = ch.key();
-        if let Some(&idx) = group_indices.get(&key) {
-            groups[idx].push(ch);
+        if let Some(group) = group_indices.get(&key).and_then(|&idx| groups.get_mut(idx)) {
+            group.push(ch);
         } else {
             let idx = groups.len();
             group_indices.insert(key, idx);
@@ -443,7 +443,7 @@ impl Source for InkStory {
         if let Some(labels) = self.cached_labels() {
             return Ok(build_filters(Some(&labels)));
         }
-        let _ = self.load_labels().await;
+        let _preload = self.load_labels().await;
         Ok(build_filters(None))
     }
 
@@ -552,7 +552,7 @@ impl Source for InkStory {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -646,7 +646,7 @@ impl Source for InkStory {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             match (position, value) {
                 (0, PrefValue::Text(val)) => prefs.title_language = val,
                 (1, PrefValue::Bool(val)) => prefs.dedupe = val,
@@ -724,6 +724,6 @@ mod tests {
             .timestamp_millis();
         let result = filter_chapters(list, "slug", &prefs, now);
         assert_eq!(result.len(), 1);
-        assert_eq!(result[0].url, "c1");
+        assert_eq!(result.first().unwrap().url, "c1");
     }
 }

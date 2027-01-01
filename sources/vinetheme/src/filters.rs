@@ -120,7 +120,7 @@ impl Filters {
         if let Some(data) = self.data.get() {
             return Ok(definitions(Some(data)));
         }
-        let _ = self.load(net, base).await;
+        let _preload = self.load(net, base).await;
         let mut filters = definitions(None);
         filters.push(Filter::Separator {
             name: String::new(),
@@ -148,7 +148,7 @@ impl Filters {
         if self.data.get().is_none()
             && let Some(data) = fetch(net, base).await?
         {
-            let _ = self.data.set(data);
+            return Ok(Some(self.data.get_or_init(|| data)));
         }
         Ok(self.data.get())
     }

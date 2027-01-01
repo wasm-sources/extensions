@@ -1,12 +1,12 @@
 const SEPARATOR: &str = "---";
 
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl Builder {
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -28,7 +28,7 @@ impl Builder {
         self.last_is_inline = true;
     }
 
-    pub fn info(&mut self, facts: &[String]) {
+    pub(crate) fn info(&mut self, facts: &[String]) {
         let joined: Vec<String> = facts
             .iter()
             .filter(|fact| !fact.trim().is_empty())
@@ -39,7 +39,7 @@ impl Builder {
         }
     }
 
-    pub fn field(&mut self, label: &str, values: &[String]) {
+    pub(crate) fn field(&mut self, label: &str, values: &[String]) {
         let joined: Vec<&str> = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -55,7 +55,7 @@ impl Builder {
         )));
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {
             if section == SEPARATOR && (kept.is_empty() || kept.last() == Some(&SEPARATOR)) {
@@ -74,7 +74,7 @@ impl Builder {
     }
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
@@ -97,30 +97,36 @@ pub fn escape_markdown(text: &str) -> String {
 }
 
 fn escape_block_start(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && (hashes == bytes.len() || line[hashes..].starts_with(char::is_whitespace))
+            && (hashes == bytes.len()
+                || line
+                    .get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && (bytes.len() == 1 || line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && (bytes.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && line
             .bytes()
             .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))

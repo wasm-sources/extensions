@@ -160,7 +160,12 @@ fn jsoup_text(document: &Html) -> String {
         match node.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(element) if element.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -370,6 +375,7 @@ impl Comicskingdom {
             .ok_or_else(|| SourceError::Other("no chapter count".to_owned()))?;
         let max_page = (post_count / f64::from(CHAPTER_PER_PAGE)).ceil();
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "the page count comes from an integer total of chapters"
         )]
@@ -377,12 +383,14 @@ impl Comicskingdom {
         let mut chapters = Vec::new();
         for index in 0..max_page {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "chapter counts fit in f32 like the original"
             )]
             let chapter_number = (index as f32) * 0.01;
             let end = if post_count - f64::from((index + 1) * CHAPTER_PER_PAGE) < 0.0 {
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_possible_truncation,
                     reason = "the total chapter count is a whole number"
                 )]
@@ -644,7 +652,7 @@ impl Source for Comicskingdom {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -752,7 +760,7 @@ mod tests {
             ..FilterChange::default()
         };
         let states = genre_states(&[change]);
-        assert_eq!(states[2], TriState::Include);
-        assert_eq!(states[0], TriState::Ignore);
+        assert_eq!(*states.get(2).unwrap(), TriState::Include);
+        assert_eq!(*states.first().unwrap(), TriState::Ignore);
     }
 }

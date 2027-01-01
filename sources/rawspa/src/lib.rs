@@ -184,7 +184,11 @@ fn select_value<'a>(
         .and_then(|change| change.select_state)
         .and_then(|state| usize::try_from(state).ok())
         .unwrap_or(default);
-    values.get(index).copied().unwrap_or(values[default])
+    values
+        .get(index)
+        .or_else(|| values.get(default))
+        .copied()
+        .unwrap_or_default()
 }
 
 fn absolute_url(query: &str) -> Option<Url> {
@@ -316,7 +320,7 @@ impl Source for RawSpa {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

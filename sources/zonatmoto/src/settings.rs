@@ -2,23 +2,23 @@ use std::sync::Mutex;
 
 use ext_common::api::{PrefValue, Preference};
 
-pub const MIRROR_KEY: &str = "preferred_mirror";
-pub const MIRRORS: &[&str] = &["https://zonatmo.to", "https://otakuteca.net"];
+pub(crate) const MIRROR_KEY: &str = "preferred_mirror";
+pub(crate) const MIRRORS: &[&str; 2] = &["https://zonatmo.to", "https://otakuteca.net"];
 
-pub struct Settings {
+pub(crate) struct Settings {
     mirror: Mutex<usize>,
 }
 
 impl Settings {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             mirror: Mutex::new(0),
         }
     }
 
     #[must_use]
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         let index = self
             .mirror
             .lock()
@@ -27,7 +27,7 @@ impl Settings {
         MIRRORS.get(index).copied().unwrap_or_default().to_owned()
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let (0, PrefValue::Text(raw)) = (position, value) else {
             return;
         };
@@ -38,7 +38,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let current = self
             .mirror
             .lock()
@@ -92,7 +92,7 @@ mod tests {
             entry_values,
             current_value,
             ..
-        } = &preferences[0]
+        } = preferences.first().unwrap()
         else {
             panic!("expected ListPreference")
         };

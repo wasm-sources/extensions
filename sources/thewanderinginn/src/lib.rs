@@ -90,7 +90,7 @@ pub(crate) fn parse_instant(text: &str) -> i64 {
 
 fn unescape_entities(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
-    let mut chars = text.char_indices().peekable();
+    let mut chars = text.char_indices();
     while let Some((index, ch)) = chars.next() {
         if ch != '&' {
             out.push(ch);
@@ -454,7 +454,7 @@ impl Source for Thewanderinginn {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -510,11 +510,11 @@ mod tests {
                 class_list: Vec::new(),
             },
         ];
-        let chapters = chapters_from(&terms, &posts, &COMICS[0], false);
+        let chapters = chapters_from(&terms, &posts, COMICS.first().unwrap(), false);
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/tag/chapter-26/");
-        assert_eq!(chapters[1].url, "/tag/chapter-25/");
-        assert_eq!(chapters[0].memo["id"], 50);
+        assert_eq!(chapters.first().unwrap().url, "/tag/chapter-26/");
+        assert_eq!(chapters.get(1).unwrap().url, "/tag/chapter-25/");
+        assert_eq!(*chapters.first().unwrap().memo.get("id").unwrap(), 50);
     }
 
     #[test]
@@ -531,9 +531,12 @@ mod tests {
             },
             class_list: vec!["post-password-required".to_owned()],
         }];
-        assert_eq!(chapters_from(&terms, &posts, &COMICS[0], false).len(), 0);
-        let shown = chapters_from(&terms, &posts, &COMICS[0], true);
-        assert_eq!(shown[0].name, "🔒 Chapter 7");
+        assert_eq!(
+            chapters_from(&terms, &posts, COMICS.first().unwrap(), false).len(),
+            0
+        );
+        let shown = chapters_from(&terms, &posts, COMICS.first().unwrap(), true);
+        assert_eq!(shown.first().unwrap().name, "🔒 Chapter 7");
     }
 
     #[test]

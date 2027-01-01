@@ -144,7 +144,7 @@ impl Tulinhtruyen {
         let mut url =
             format!("{BASE_URL}/manga?limit={PAGE_LIMIT}&offset={offset}&includes%5B%5D=cover_art");
         if let Some((key, direction)) = order {
-            let _ = write!(url, "&order%5B{}%5D={direction}", encode(key));
+            let _formatted = write!(url, "&order%5B{}%5D={direction}", encode(key));
         }
         url
     }
@@ -205,7 +205,7 @@ fn encode(value: &str) -> String {
             | b'('
             | b')' => out.push(char::from(byte)),
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -353,23 +353,23 @@ impl Source for Tulinhtruyen {
         let mut url = Self::manga_list_url(page, None);
         let trimmed = query.trim();
         if !trimmed.is_empty() {
-            let _ = write!(url, "&title={}", encode(trimmed));
+            let _formatted = write!(url, "&title={}", encode(trimmed));
         }
         let selection = sort_selection(changes);
         let is_default = selection.index == 0 && !selection.ascending;
         if !is_default {
             let (key, direction) = sort_order(selection);
-            let _ = write!(url, "&order%5B{}%5D={direction}", encode(&key));
+            let _formatted = write!(url, "&order%5B{}%5D={direction}", encode(&key));
         } else if !trimmed.is_empty() {
             url.push_str("&order%5Brelevance%5D=desc");
         } else {
             url.push_str("&order%5Bview_count%5D=desc");
         }
         for status in checked_values(changes, 2, &STATUSES) {
-            let _ = write!(url, "&status%5B%5D={}", encode(&status));
+            let _formatted = write!(url, "&status%5B%5D={}", encode(&status));
         }
         for language in checked_values(changes, 4, &LANGUAGES) {
-            let _ = write!(url, "&originalLanguage%5B%5D={}", encode(&language));
+            let _formatted = write!(url, "&originalLanguage%5B%5D={}", encode(&language));
         }
         self.manga_list_page(url).await
     }
@@ -477,7 +477,7 @@ impl Source for Tulinhtruyen {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

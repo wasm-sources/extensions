@@ -13,25 +13,25 @@ const STATUS_ON_HIATUS: i32 = 6;
 static PARAGRAPH_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"</?p\s*/?>").ok());
 
 #[derive(Deserialize)]
-pub struct EncryptedEnvelopeDto {
+pub(crate) struct EncryptedEnvelopeDto {
     pub data: String,
     pub time: f64,
 }
 
 #[derive(Deserialize)]
-pub struct PayloadDto<T> {
+pub(crate) struct PayloadDto<T> {
     pub data: T,
     pub meta: Option<MetaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MetaDto {
+pub(crate) struct MetaDto {
     pub page: i32,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub title: String,
     pub slug: String,
     pub alternative_name: Option<String>,
@@ -44,7 +44,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let genres: Vec<&str> = self
             .genres
             .iter()
@@ -99,7 +99,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub number: String,
     pub title: String,
     pub slug: String,
@@ -108,7 +108,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let seconds = self
             .scheduled_release_at
             .as_ref()
@@ -127,17 +127,17 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct DateDto {
+pub(crate) struct DateDto {
     pub time: i64,
 }
 
 #[derive(Deserialize)]
-pub struct PageListDto {
+pub(crate) struct PageListDto {
     pub images: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 

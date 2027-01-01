@@ -12,7 +12,7 @@ static CHAPTER_PREFIX_RE: LazyLock<Option<Regex>> =
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     pub data: Vec<SeriesDto>,
     pub total_pages: i32,
     #[serde(rename = "current")]
@@ -21,7 +21,7 @@ pub struct SeriesListDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     pub title: String,
     pub cover: Option<String>,
@@ -36,13 +36,13 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub data: Vec<ChapterDto>,
     #[serde(default = "default_page")]
     pub total_pages: i32,
@@ -56,7 +56,7 @@ const fn default_page() -> i32 {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub slug: String,
     pub number: Option<f64>,
     pub title: Option<String>,
@@ -68,14 +68,14 @@ pub struct ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageListDto {
+pub(crate) struct PageListDto {
     pub images: Option<Vec<ImageDto>>,
     pub requires_purchase: Option<bool>,
     pub total_images: Option<i32>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub url: String,
 }
 
@@ -88,7 +88,7 @@ fn trimmed_non_empty(value: Option<&str>) -> Option<String> {
 
 impl SeriesDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut desc = String::new();
         if let Some(raw_desc) = self.description.as_deref() {
             desc.push_str(&jsoup_doc_text(raw_desc));
@@ -130,7 +130,11 @@ impl SeriesDto {
 
 fn format_chapter_number(number: f64) -> String {
     if (number % 1.0).abs() == 0.0 && number.is_finite() {
-        #[expect(clippy::cast_possible_truncation)]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Preserve the upstream numeric rounding and conversion rules"
+        )]
         let int_value = number as i32;
         int_value.to_string()
     } else {
@@ -145,7 +149,7 @@ fn is_chapter_title(title: &str, num_str: &str) -> bool {
             .is_some_and(|re| re.is_match(title))
 }
 
-pub fn format_chapter_name(
+pub(crate) fn format_chapter_name(
     number: Option<f64>,
     title: Option<&str>,
     requires_purchase: Option<bool>,
@@ -174,7 +178,7 @@ pub fn format_chapter_name(
 }
 
 #[must_use]
-pub fn parse_iso_date(date: Option<&str>) -> i64 {
+pub(crate) fn parse_iso_date(date: Option<&str>) -> i64 {
     let Some(raw) = date else {
         return 0;
     };
@@ -184,8 +188,12 @@ pub fn parse_iso_date(date: Option<&str>) -> i64 {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, series_slug: &str) -> SChapter {
-        #[expect(clippy::cast_possible_truncation)]
+    pub(crate) fn to_schapter(&self, series_slug: &str) -> SChapter {
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Preserve the upstream numeric rounding and conversion rules"
+        )]
         let chapter_number = self.number.map_or(-1.0_f32, |n| n as f32);
         let date_str = self
             .became_free_at

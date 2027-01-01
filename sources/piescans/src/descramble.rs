@@ -10,19 +10,19 @@ const JPEG_QUALITY: u8 = 95;
 
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Scramble {
+pub(crate) struct Scramble {
     pub cols: u32,
     pub tile_width: u32,
     pub tile_height: u32,
     pub tiles: Vec<u32>,
 }
 
-pub fn descramble(bytes: &[u8], scramble: &Scramble) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble(bytes: &[u8], scramble: &Scramble) -> Result<Vec<u8>, SourceError> {
     let source = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(error.to_string()))?
         .decode()
-        .map_err(|_| SourceError::Other("Failed to decode image".to_owned()))?
+        .map_err(|_error| SourceError::Other("Failed to decode image".to_owned()))?
         .to_rgba8();
     let output = assemble(&source, scramble);
     let mut encoded = Vec::new();

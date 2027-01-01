@@ -4,14 +4,14 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub groups: Vec<ChapterGroupDto>,
     pub sources: HashMap<String, String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterGroupDto {
+pub(crate) struct ChapterGroupDto {
     pub label: String,
     pub num: Option<f32>,
     pub num_real: i32,
@@ -23,21 +23,21 @@ pub struct ChapterGroupDto {
 }
 
 impl ChapterGroupDto {
-    pub fn is_numbered(&self) -> bool {
+    pub(crate) fn is_numbered(&self) -> bool {
         !self.extra && self.num_real == 1 && self.num.is_some()
     }
 
-    pub fn whole_number(&self) -> f32 {
+    pub(crate) fn whole_number(&self) -> f32 {
         self.num.unwrap_or_default().floor()
     }
 
-    pub fn number(&self) -> f32 {
+    pub(crate) fn number(&self) -> f32 {
         self.num.filter(|_| self.num_real == 1).unwrap_or(-1.0)
     }
 }
 
 #[derive(Deserialize)]
-pub struct VariantDto {
+pub(crate) struct VariantDto {
     pub id: i64,
     pub s: i32,
     pub lang: Option<String>,
@@ -46,19 +46,19 @@ pub struct VariantDto {
 }
 
 impl VariantDto {
-    pub fn language(&self) -> &str {
+    pub(crate) fn language(&self) -> &str {
         self.lang.as_deref().unwrap_or("en")
     }
 }
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub chapter: ReaderChapterDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderChapterDto {
+pub(crate) struct ReaderChapterDto {
     pub pages: Vec<ReaderPageDto>,
     pub sealed: Option<String>,
     #[serde(default)]
@@ -66,19 +66,19 @@ pub struct ReaderChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderPageDto {
+pub(crate) struct ReaderPageDto {
     pub hash: String,
     pub w: Option<i32>,
 }
 
 #[derive(Deserialize)]
-pub struct SealedPagesDto {
+pub(crate) struct SealedPagesDto {
     pub p: Vec<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesLdDto {
+pub(crate) struct SeriesLdDto {
     #[serde(rename = "@type")]
     pub kind: String,
     pub url: Option<String>,
@@ -89,7 +89,7 @@ pub struct SeriesLdDto {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct FilterDataDto {
+pub(crate) struct FilterDataDto {
     pub genres: Vec<NamedDto>,
     pub tags: Vec<NamedDto>,
     pub types: Vec<ValueDto>,
@@ -99,11 +99,11 @@ pub struct FilterDataDto {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct NamedDto {
+pub(crate) struct NamedDto {
     pub name: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct ValueDto {
+pub(crate) struct ValueDto {
     pub value: String,
 }

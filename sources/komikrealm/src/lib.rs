@@ -128,11 +128,18 @@ impl KomikRealm {
         let base = Url::parse(BASE_URL)
             .map_err(|error| SourceError::Other(format!("invalid base url: {error}")))?;
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if url.host() != base.host() || segments.len() < 2 || !TYPES.contains(&segments[0]) {
+        if url.host() != base.host()
+            || segments.len() < 2
+            || !TYPES.contains(segments.first().ok_or(SourceError::NotFound)?)
+        {
             return Ok(None);
         }
         let manga = SManga {
-            url: format!("/{}/{}/", segments[0], segments[1]),
+            url: format!(
+                "/{}/{}/",
+                *segments.first().ok_or(SourceError::NotFound)?,
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            ),
             ..SManga::default()
         };
         Ok(Some(self.fetch_manga_update(manga).await?.manga))
@@ -280,7 +287,7 @@ impl Source for KomikRealm {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

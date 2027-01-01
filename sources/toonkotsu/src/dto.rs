@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 const MAX_PAGES: i32 = 250;
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub items: Vec<MangaDto>,
     #[serde(default)]
     page: i32,
@@ -17,14 +17,14 @@ pub struct MangaListDto {
 }
 
 impl MangaListDto {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.page + 1 < self.pages.min(MAX_PAGES)
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: String,
     title: String,
     #[serde(default)]
@@ -52,7 +52,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn genres(&self) -> Vec<String> {
+    pub(crate) fn genres(&self) -> Vec<String> {
         let mut out = Vec::with_capacity(self.tag_names.len() + 1);
         if let Some(demo) = self.demographic.as_deref() {
             out.push(capitalize_first(demo));
@@ -80,7 +80,7 @@ impl MangaDto {
         preferred.or_else(|| self.cover.clone())
     }
 
-    pub fn to_smanga(&self, image_url: &str, english_covers: bool) -> SManga {
+    pub(crate) fn to_smanga(&self, image_url: &str, english_covers: bool) -> SManga {
         let thumbnail_url = self
             .cover_file(english_covers)
             .map(|file| format!("{image_url}/api/cover/{}/{file}", self.id));
@@ -114,7 +114,7 @@ fn capitalize_first(input: &str) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct EditionsDto {
+pub(crate) struct EditionsDto {
     #[serde(default)]
     pub e: Option<String>,
     #[serde(default)]
@@ -122,44 +122,44 @@ pub struct EditionsDto {
 }
 
 #[derive(Deserialize)]
-pub struct DescriptionDto {
+pub(crate) struct DescriptionDto {
     pub text: String,
 }
 
 #[derive(Deserialize)]
-pub struct TagListDto {
+pub(crate) struct TagListDto {
     pub tags: Vec<TagDto>,
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub name: String,
     pub spoiler: bool,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LdJsonDto {
+pub(crate) struct LdJsonDto {
     #[serde(default)]
     pub alternate_name: Vec<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChaptersDto {
+pub(crate) struct ChaptersDto {
     pub chapters: Vec<ChapterDto>,
     #[serde(default)]
     pub numbers_reset: bool,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterLikesDto {
+pub(crate) struct ChapterLikesDto {
     #[serde(default)]
     pub likes: HashMap<String, i32>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     #[serde(default)]
     volume: Option<Value>,
@@ -182,11 +182,11 @@ impl ChapterDto {
             Value::String(text) => Some(text.clone()),
             Value::Number(num) => Some(num.to_string()),
             Value::Bool(flag) => Some(flag.to_string()),
-            _ => None,
+            Value::Null | Value::Array(_) | Value::Object(_) => None,
         }
     }
 
-    pub fn key(&self, numbers_reset: bool) -> String {
+    pub(crate) fn key(&self, numbers_reset: bool) -> String {
         if numbers_reset {
             format!(
                 "{}|{}",
@@ -200,7 +200,7 @@ impl ChapterDto {
         }
     }
 
-    pub fn is_from_group(&self, name: &str) -> bool {
+    pub(crate) fn is_from_group(&self, name: &str) -> bool {
         let needle = name.to_lowercase();
         self.groups
             .iter()
@@ -244,7 +244,7 @@ impl ChapterDto {
         DateTime::parse_from_rfc3339(raw).map_or(0, |dt| dt.timestamp_millis())
     }
 
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let mut memo = Map::new();
         memo.insert("pages".to_owned(), Value::from(self.pages));
         SChapter {
@@ -260,12 +260,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagsDto {
+pub(crate) struct TagsDto {
     pub tags: Vec<FilterTagDto>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct FilterTagDto {
+pub(crate) struct FilterTagDto {
     pub id: String,
     pub name: String,
     pub group: String,

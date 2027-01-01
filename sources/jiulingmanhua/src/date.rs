@@ -11,7 +11,7 @@ fn naive(text: &str) -> Option<NaiveDateTime> {
         .ok()
 }
 
-pub fn parse_upload(text: &str) -> i64 {
+pub(crate) fn parse_upload(text: &str) -> i64 {
     FixedOffset::east_opt(SHANGHAI_OFFSET_SECONDS)
         .and_then(|zone| {
             naive(text.trim()).and_then(|local| zone.from_local_datetime(&local).single())

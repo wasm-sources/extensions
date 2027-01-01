@@ -145,7 +145,7 @@ fn encode(part: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -323,7 +323,7 @@ impl Source for CoTruyenDay {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

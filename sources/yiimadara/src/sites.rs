@@ -22,7 +22,6 @@ pub enum RawEntries {
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-#[allow(clippy::struct_excessive_bools)]
 pub struct Site {
     pub id: i64,
     pub name: String,
@@ -87,7 +86,10 @@ fn default_manga_path() -> String {
     "manga".to_owned()
 }
 
-#[allow(clippy::unnecessary_wraps)]
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "Serde requires the default to match the optional field type"
+)]
 fn default_directory_path() -> Option<String> {
     Some("manga".to_owned())
 }
@@ -96,7 +98,10 @@ fn default_search_param() -> String {
     "q".to_owned()
 }
 
-#[allow(clippy::unnecessary_wraps)]
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "Serde requires the default to match the optional field type"
+)]
 fn default_completed_path() -> Option<String> {
     Some("completed".to_owned())
 }
@@ -121,9 +126,10 @@ pub fn site(stem: &str) -> Result<Site, String> {
 pub fn source_id(name: &str, lang: &str, version_id: i32) -> i64 {
     let key = format!("{}/{lang}/{version_id}", name.to_lowercase());
     let digest = Md5::digest(key.as_bytes());
-    let bytes = [
-        digest[0], digest[1], digest[2], digest[3], digest[4], digest[5], digest[6], digest[7],
-    ];
+    let mut bytes = [0; 8];
+    for (dest, byte) in bytes.iter_mut().zip(digest) {
+        *dest = byte;
+    }
     i64::from_be_bytes(bytes) & i64::MAX
 }
 

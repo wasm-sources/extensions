@@ -1,11 +1,11 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ArchiveFilterDto {
+pub(crate) struct ArchiveFilterDto {
     pub data: ArchiveFilterDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct ArchiveFilterDataDto {
+pub(crate) struct ArchiveFilterDataDto {
     pub html: String,
 }

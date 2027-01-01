@@ -125,6 +125,7 @@ impl FoolSlide {
             .await?;
         let mut result = self.parse_directory(&doc, &url)?;
         result.mangas.retain(|manga| seen.insert(manga.url.clone()));
+        drop(seen);
         result.has_next_page &= !result.mangas.is_empty();
         Ok(result)
     }
@@ -199,7 +200,7 @@ impl FoolSlide {
             (manga, cover)
         };
         manga.thumbnail_url = self.resolve_cover(base, cover).await?;
-        manga.url = series.path().to_owned();
+        series.path().clone_into(&mut manga.url);
         Ok(MangasPage {
             mangas: vec![manga],
             has_next_page: false,
@@ -404,7 +405,7 @@ impl Source for FoolSlide {
         let url = self.image_url(page).await?;
         let image = self.fetch_to_file(&url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(image)
     }

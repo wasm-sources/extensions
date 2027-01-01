@@ -1,9 +1,9 @@
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("All", ""),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
 ];
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("All", ""),
     ("Comedy", "comedy"),
     ("Fantasy", "fantasy"),

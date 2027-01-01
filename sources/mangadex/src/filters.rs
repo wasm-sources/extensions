@@ -7,9 +7,9 @@ use url::Url;
 use crate::i18n::Intl;
 use crate::prefs::ALL_CONTENT_RATINGS;
 
-pub const ALL_LANGUAGES: &str = "all";
+pub(crate) const ALL_LANGUAGES: &str = "all";
 
-pub struct Tag {
+pub(crate) struct Tag {
     pub id: &'static str,
     pub name: String,
 }
@@ -194,7 +194,7 @@ fn build_tags(raw: &[(&'static str, &str)], intl: &Intl) -> Vec<Tag> {
 }
 
 #[must_use]
-pub fn tag_name_map(intl: &Intl) -> HashMap<&'static str, String> {
+pub(crate) fn tag_name_map(intl: &Intl) -> HashMap<&'static str, String> {
     [CONTENT_TAGS, FORMAT_TAGS, GENRE_TAGS, THEME_TAGS]
         .into_iter()
         .flat_map(|list| build_tags(list, intl))
@@ -203,7 +203,7 @@ pub fn tag_name_map(intl: &Intl) -> HashMap<&'static str, String> {
 }
 
 #[must_use]
-pub fn create_filter_list(
+pub(crate) fn create_filter_list(
     intl: &Intl,
     original_languages: &[String],
     content_ratings: &[&str],
@@ -323,7 +323,7 @@ fn tag_group(name: String, tags: &[Tag]) -> Filter {
 }
 
 #[must_use]
-pub fn author_filter_text(filters: &[FilterChange]) -> Option<String> {
+pub(crate) fn author_filter_text(filters: &[FilterChange]) -> Option<String> {
     filters
         .iter()
         .rev()
@@ -431,7 +431,10 @@ impl FilterState {
                     && let Some(sub) = &change.group_change
                     && let Some(tri) = sub.tri_state
                     && let Ok(idx) = usize::try_from(sub.position)
-                    && let Some(slot) = self.tag_states[group_idx].get_mut(idx)
+                    && let Some(slot) = self
+                        .tag_states
+                        .get_mut(group_idx)
+                        .and_then(|group| group.get_mut(idx))
                 {
                     *slot = tri;
                 }
@@ -486,7 +489,7 @@ impl FilterState {
                 .with_minute(0)
                 .and_then(|dt| dt.with_second(0))
                 .and_then(|dt| dt.with_nanosecond(0))
-                .unwrap_or(now - Duration::days(*days));
+                .unwrap_or_else(|| now - Duration::days(*days));
             pairs.append_pair(
                 "createdAtSince",
                 &since.format("%Y-%m-%dT%H:%M:%S").to_string(),
@@ -516,7 +519,7 @@ impl FilterState {
     }
 }
 
-pub fn apply_filters(
+pub(crate) fn apply_filters(
     url: &mut Url,
     filters: &[FilterChange],
     dex_lang: &str,

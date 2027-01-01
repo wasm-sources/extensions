@@ -1,4 +1,4 @@
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("accion", "Acción"),
     ("aventura", "Aventura"),
     ("comedia", "Comedia"),
@@ -47,14 +47,14 @@ pub const GENRES: &[(&str, &str)] = &[
     ("nsfw", "NSFW"),
 ];
 
-pub fn genres_of(value: &str) -> Option<&'static str> {
+pub(crate) fn genres_of(value: &str) -> Option<&'static str> {
     GENRES
         .iter()
         .find(|(key, _)| *key == value)
         .map(|(_, label)| *label)
 }
 
-pub fn filter_genres() -> impl Iterator<Item = (&'static str, &'static str)> {
+pub(crate) fn filter_genres() -> impl Iterator<Item = (&'static str, &'static str)> {
     GENRES.iter().copied().filter(|(key, _)| *key != "nsfw")
 }
 

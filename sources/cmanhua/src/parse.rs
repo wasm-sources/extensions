@@ -14,7 +14,7 @@ static CHAPTER_RE: LazyLock<Option<Regex>> =
 
 const DATE_FORMAT: &str = "%d/%m/%Y";
 
-pub struct Document {
+pub(crate) struct Document {
     pub html: Html,
     pub base: Url,
     pub body: String,
@@ -22,7 +22,7 @@ pub struct Document {
 }
 
 impl Document {
-    pub fn parse(body: String, url: String) -> Result<Self, SourceError> {
+    pub(crate) fn parse(body: String, url: String) -> Result<Self, SourceError> {
         let html = Html::parse_document(&body);
         let base = doc_base(&html, &url)?;
         Ok(Self {
@@ -87,7 +87,7 @@ fn status_code(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn details(doc: &Document) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Document) -> Result<SManga, SourceError> {
     let title = first(doc, "#MainContent_lblTitle")?
         .map(text_of)
         .ok_or_else(|| missing("title"))?;
@@ -127,7 +127,7 @@ pub fn details(doc: &Document) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn listing(doc: &Document) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn listing(doc: &Document) -> Result<Vec<SManga>, SourceError> {
     let item_sel = sel(r#"#browseSection a[href^="/comic/"]"#)?;
     let title_sel = sel(".comic-title")?;
     let img_sel = sel("img")?;
@@ -166,7 +166,7 @@ pub fn listing(doc: &Document) -> Result<Vec<SManga>, SourceError> {
         .collect()
 }
 
-pub fn next_page_target(doc: &Document) -> Result<Option<String>, SourceError> {
+pub(crate) fn next_page_target(doc: &Document) -> Result<Option<String>, SourceError> {
     let pager_sel = sel("a[id^=MainContent_rptPager_lnkPage]")?;
     Ok(doc
         .html
@@ -175,7 +175,7 @@ pub fn next_page_target(doc: &Document) -> Result<Option<String>, SourceError> {
         .and_then(|link| postback_target(link.value().attr("href").unwrap_or(""))))
 }
 
-pub fn range_targets(doc: &Document) -> Result<Vec<String>, SourceError> {
+pub(crate) fn range_targets(doc: &Document) -> Result<Vec<String>, SourceError> {
     let range_sel = sel("#MainContent_ctl12 a[href*=rptChapterRanges]:not(.btn-primary)")?;
     doc.html
         .select(&range_sel)
@@ -186,7 +186,7 @@ pub fn range_targets(doc: &Document) -> Result<Vec<String>, SourceError> {
         .collect()
 }
 
-pub fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = sel("li.cd-chapter-item")?;
     let link_sel = sel("a.cd-chapter-link")?;
     let date_sel = sel("span.small")?;
@@ -232,7 +232,7 @@ pub fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
         .collect()
 }
 
-pub fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
     let image_sel = sel("img.chapter-image")?;
     Ok(doc
         .html
@@ -255,7 +255,7 @@ pub fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn postback_body(doc: &Document, target: &str) -> Result<(String, String), SourceError> {
+pub(crate) fn postback_body(doc: &Document, target: &str) -> Result<(String, String), SourceError> {
     let form = first(doc, "form#ctl01")?.ok_or_else(|| missing("form#ctl01"))?;
     let mut serializer = form_urlencoded::Serializer::new(String::new());
     serializer.append_pair("__EVENTTARGET", target);

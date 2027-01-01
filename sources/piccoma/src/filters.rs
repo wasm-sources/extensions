@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const RANKINGS: [(&str, &str); 32] = [
+pub(crate) const RANKINGS: [(&str, &str); 32] = [
     ("(マンガ) 総合", "K/P/0"),
     ("(マンガ) ファンタジー", "K/P/2"),
     ("(マンガ) 恋愛", "K/P/1"),
@@ -35,10 +35,10 @@ pub const RANKINGS: [(&str, &str); 32] = [
     ("(ノベル) BL", "N/P/14"),
 ];
 
-pub const RANKING_POSITION: i32 = 0;
+pub(crate) const RANKING_POSITION: i32 = 0;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![Filter::Select {
         name: "ランキング".to_owned(),
         values: RANKINGS
@@ -50,7 +50,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected_ranking(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn selected_ranking(changes: &[FilterChange]) -> &'static str {
     let state = changes
         .iter()
         .rev()

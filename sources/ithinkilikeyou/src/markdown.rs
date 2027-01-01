@@ -81,13 +81,13 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub fn to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut out = String::new();
     append_children(&mut out, element, false, base);
     normalize(&out)
 }
 
-pub fn description(html: &str, base: &Url) -> Option<String> {
+pub(crate) fn description(html: &str, base: &Url) -> Option<String> {
     let document = Html::parse_document(html);
     let body = Selector::parse("body").ok()?;
     let text = to_markdown(document.select(&body).next()?, base);
@@ -103,7 +103,11 @@ fn append_children(out: &mut String, parent: ElementRef<'_>, bold: bool, base: &
                     append_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -162,7 +166,12 @@ fn append_emphasis(
         .next_sibling()
         .and_then(|node| match node.value() {
             Node::Text(text) => Some(normalised_whitespace(&text.text)),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .and_then(|text| text.chars().next());
     let opens = !(out.chars().last().is_some_and(is_alnum)
@@ -229,7 +238,11 @@ fn append_list(out: &mut String, element: ElementRef<'_>, ordered: bool, bold: b
                     append_element(out, other, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }
@@ -362,11 +375,10 @@ fn collapse_inner_spaces(text: &str) -> String {
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     let mut index = 0;
-    while index < chars.len() {
-        let character = chars[index];
+    while let Some(&character) = chars.get(index) {
         if character == ' ' || character == '\t' {
             let mut end = index;
-            while end < chars.len() && (chars[end] == ' ' || chars[end] == '\t') {
+            while matches!(chars.get(end), Some(' ' | '\t')) {
                 end += 1;
             }
             let run = end - index;

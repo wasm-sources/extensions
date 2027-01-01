@@ -307,7 +307,7 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     } else {
         let title_ru = select_first(doc, ".series-main h1")?.map(text);
         let title_en = select_first(doc, ".series-main h2")?.map(text);
-        manga.title = Some(title_ru.or(title_en.clone()).unwrap_or_default());
+        manga.title = Some(title_ru.or_else(|| title_en.clone()).unwrap_or_default());
         manga.thumbnail_url = select_first(doc, ".cover-series img, .cover-series-mobile img")?
             .map(|image| abs_url(base, image, "src"));
         let labels = select_all(doc, ".series-info-grid .label")?;
@@ -385,14 +385,17 @@ fn issue_chapter(doc: &Html, manga: &SManga) -> SChapter {
         .unwrap_or_else(|| manga.url.clone());
     SChapter {
         url: if url.starts_with("http") {
-            Url::parse(&url).map_or(url.clone(), |url| {
-                let mut path = url.path().to_owned();
-                if let Some(query) = url.query() {
-                    path.push('?');
-                    path.push_str(query);
-                }
-                path
-            })
+            Url::parse(&url).map_or_else(
+                |_| url.clone(),
+                |url| {
+                    let mut path = url.path().to_owned();
+                    if let Some(query) = url.query() {
+                        path.push('?');
+                        path.push_str(query);
+                    }
+                    path
+                },
+            )
         } else {
             url
         },
@@ -572,7 +575,7 @@ impl Source for UniComics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

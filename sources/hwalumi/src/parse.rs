@@ -13,7 +13,7 @@ use crate::html::{
     strip_domain,
 };
 
-pub fn manga_slug(base_url: &str, raw_url: &str) -> Result<String, SourceError> {
+pub(crate) fn manga_slug(base_url: &str, raw_url: &str) -> Result<String, SourceError> {
     let full = if raw_url.starts_with("http") {
         raw_url.to_owned()
     } else {
@@ -28,7 +28,7 @@ pub fn manga_slug(base_url: &str, raw_url: &str) -> Result<String, SourceError> 
         .ok_or_else(|| SourceError::Other(format!("missing slug in {full}")))
 }
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -86,7 +86,7 @@ pub fn parse_manga_list(
     })
 }
 
-pub fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let h1_sel = parse_selector("h1")?;
     let cover_sel = parse_selector("aside img[src*=\"/cover\"]")?;
     let sr_sel = parse_selector("div[data-sr]")?;
@@ -181,7 +181,11 @@ fn find_labeled_child(
     Ok(None)
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    now_ms: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = parse_selector("a[href*=\"/read/\"][data-chapter]")?;
     let date_sel = parse_selector("span.tabular-nums:not([title])")?;
 
@@ -208,7 +212,7 @@ pub fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapte
         .collect()
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("img[alt^=\"Page \"]")?;
     let pages = doc
         .select(&img_sel)
@@ -225,7 +229,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(pages)
 }
 
-pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let input_sel = parse_selector("label[data-bf-genre-name] input.bf-genre-cb[value]")?;
     let name_sel = parse_selector("span.truncate")?;
 
@@ -252,7 +256,7 @@ pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     Ok(genres)
 }
 
-pub fn decode_base64(encoded: &str) -> Option<String> {
+pub(crate) fn decode_base64(encoded: &str) -> Option<String> {
     let compact: String = encoded
         .trim()
         .chars()
@@ -314,11 +318,25 @@ mod tests {
             <a href="/all-series?page=2">Next</a>
             "#,
         );
-        let base = Url::parse("https://01.hwago.com/all-series?page=1").unwrap();
+        let base = Url::parse("https://01.hwago.com/all-series?page=1")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
         let page = parse_manga_list(&html, &base, "https://01.hwago.com", 1)?;
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "real-one");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Real One"));
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "real-one"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Real One")
+        );
         assert!(page.has_next_page);
         Ok(())
     }

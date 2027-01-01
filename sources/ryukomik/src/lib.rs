@@ -121,7 +121,7 @@ impl Ryukomik {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().into_iter().flatten().collect();
-        if segments.len() < 3 || segments[0] != "komik" {
+        if segments.len() < 3 || *segments.first().ok_or(SourceError::NotFound)? != "komik" {
             return Ok(None);
         }
         self.manga_by_url_result(url).await
@@ -376,7 +376,7 @@ impl Source for Ryukomik {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

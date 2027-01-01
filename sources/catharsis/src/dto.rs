@@ -9,13 +9,13 @@ use url::Url;
 use crate::markdown::MarkdownBuilder;
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub data: Vec<MangaDto>,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: i32,
     pub slug: String,
     nombre: String,
@@ -61,17 +61,17 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn scanlator(&self) -> Option<String> {
+    pub(crate) fn scanlator(&self) -> Option<String> {
         self.scan.as_ref().map(|s| s.nombre.clone())
     }
 
     #[must_use]
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.tipo.as_deref() == Some("novela")
     }
 
     #[must_use]
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         manga_key: String,
         base_url: &str,
@@ -183,40 +183,40 @@ fn primitive_string(value: &Value) -> Option<String> {
         Value::String(s) => Some(s.clone()),
         Value::Number(n) => Some(n.to_string()),
         Value::Bool(b) => Some(b.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangaChaptersDto {
+pub(crate) struct MangaChaptersDto {
     pub capitulos: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaGenreDto {
+pub(crate) struct MangaGenreDto {
     #[serde(rename = "generos_id")]
     pub genre: GenreDto,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub id: String,
     pub nombre: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct ScanFilterDto {
+pub(crate) struct ScanFilterDto {
     pub id: i32,
     pub nombre: String,
 }
 
 #[derive(Deserialize)]
-pub struct ScanDto {
+pub(crate) struct ScanDto {
     pub nombre: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub numero: f64,
     #[serde(default)]
     titulo: Option<String>,
@@ -232,7 +232,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(
+    pub(crate) fn to_schapter(
         &self,
         manga_url: &str,
         scanlator: Option<String>,
@@ -245,6 +245,7 @@ impl ChapterDto {
             .filter(|t| !t.trim().is_empty())
             .map_or_else(|| format!("Capítulo {num}"), str::to_owned);
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -261,13 +262,13 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ApiErrorDto {
+pub(crate) struct ApiErrorDto {
     #[serde(default)]
     pub code: Option<String>,
 }
 
 #[must_use]
-pub fn format_chapter_number(numero: f64) -> String {
+pub(crate) fn format_chapter_number(numero: f64) -> String {
     if numero.is_finite() && numero.fract() == 0.0 {
         format!("{numero:.0}")
     } else {
@@ -276,7 +277,7 @@ pub fn format_chapter_number(numero: f64) -> String {
 }
 
 #[must_use]
-pub fn parse_iso_instant(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_iso_instant(raw: Option<&str>) -> i64 {
     raw.and_then(|s| DateTime::parse_from_rfc3339(s).ok())
         .map_or(0, |dt| dt.timestamp_millis())
 }

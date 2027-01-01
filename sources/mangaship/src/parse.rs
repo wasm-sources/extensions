@@ -11,11 +11,11 @@ fn missing(what: &str) -> SourceError {
     SourceError::Other(format!("missing {what}"))
 }
 
-pub fn decrypt_url(id: &str) -> String {
+pub(crate) fn decrypt_url(id: &str) -> String {
     format!("{BASE_URL}/decrypt?id={}", url_encode(id))
 }
 
-pub fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector("article.series-card")?;
     let link_sel = parse_selector("a.series-card__link")?;
     let title_sel = parse_selector(".series-card__title")?;
@@ -60,7 +60,7 @@ pub fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_details(doc: &Html, response_url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, response_url: &str) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.manga-detail__title")?;
     let title = doc
         .select(&title_sel)
@@ -141,7 +141,7 @@ fn status(doc: &Html) -> Result<i32, SourceError> {
     })
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &str,
     manga_title: &str,
@@ -196,7 +196,7 @@ fn image_selector() -> Result<scraper::Selector, SourceError> {
     )
 }
 
-pub fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
     let mut urls = Vec::new();
     for script in doc.select(&script_selector()?) {
         let data: String = script.text().collect();
@@ -217,7 +217,7 @@ pub fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
     Ok(urls)
 }
 
-pub fn parse_date(text: &str, now: i64) -> i64 {
+pub(crate) fn parse_date(text: &str, now: i64) -> i64 {
     let digits: String = text.chars().filter(char::is_ascii_digit).collect();
     let num = i64::from(digits.parse::<u32>().unwrap_or(1));
     let lower = text.to_lowercase();

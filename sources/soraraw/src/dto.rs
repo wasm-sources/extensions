@@ -6,7 +6,7 @@ use serde::Deserialize;
 const THUMBNAIL_URL: &str = "https://i.mangaraw.lat";
 
 #[derive(Deserialize)]
-pub struct ConfigDto {
+pub(crate) struct ConfigDto {
     #[serde(rename = "apiImage")]
     pub api_image: String,
     #[serde(rename = "m")]
@@ -14,38 +14,38 @@ pub struct ConfigDto {
 }
 
 #[derive(Deserialize)]
-pub struct RankingDto {
+pub(crate) struct RankingDto {
     pub mangas: Vec<MangaDto>,
     pub manga18s: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ListingDto {
+pub(crate) struct ListingDto {
     pub results: Vec<MangaDto>,
     pub pagination: PaginationDto,
 }
 
 impl ListingDto {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.pagination.current_page < self.pagination.total_page
     }
 }
 
 #[derive(Deserialize)]
-pub struct PaginationDto {
+pub(crate) struct PaginationDto {
     pub current_page: i32,
     pub total_page: i32,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     name: String,
     slug: String,
     image: Option<String>,
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
@@ -59,12 +59,12 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct CatalogDto {
+pub(crate) struct CatalogDto {
     pub list: Vec<CatalogEntryDto>,
 }
 
 #[derive(Deserialize)]
-pub struct CatalogEntryDto {
+pub(crate) struct CatalogEntryDto {
     pub name: String,
     slug: String,
     pub alt_names: Option<String>,
@@ -77,11 +77,11 @@ pub struct CatalogEntryDto {
 }
 
 impl CatalogEntryDto {
-    pub fn is_adult(&self) -> bool {
+    pub(crate) fn is_adult(&self) -> bool {
         self.adult == "yes"
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
@@ -95,7 +95,7 @@ impl CatalogEntryDto {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub id: i32,
     pub name: String,
     pub slug: String,
@@ -105,18 +105,18 @@ pub struct GenreDto {
 }
 
 impl GenreDto {
-    pub fn is_adult(&self) -> bool {
+    pub(crate) fn is_adult(&self) -> bool {
         self.adult == "yes"
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangaPageDto {
+pub(crate) struct MangaPageDto {
     pub manga: MangaDetailsDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     name: String,
     slug: String,
     author: Option<String>,
@@ -132,7 +132,7 @@ pub struct MangaDetailsDto {
 }
 
 impl MangaDetailsDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let author = self.author.clone().filter(|value| value != "更新中");
         let status = match self.manga_type.as_deref() {
             Some("incomplete") => 1,
@@ -206,7 +206,7 @@ impl MangaDetailsDto {
         }
     }
 
-    pub fn to_schapter_list(&self) -> Vec<SChapter> {
+    pub(crate) fn to_schapter_list(&self) -> Vec<SChapter> {
         self.chapters
             .iter()
             .map(|chapter| chapter.to_schapter(&self.slug))
@@ -242,7 +242,7 @@ struct ContentDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     name: Option<f32>,
     title: Option<String>,
     published_at: Option<String>,
@@ -282,12 +282,12 @@ fn format_chapter_number(value: f32) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub chapter: ChapterDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDataDto {
+pub(crate) struct ChapterDataDto {
     pub id: i64,
     pub mode: String,
     pub token: Option<String>,
@@ -299,12 +299,12 @@ pub struct ChapterDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct ManifestDto {
+pub(crate) struct ManifestDto {
     pub d: String,
 }
 
 #[derive(Deserialize)]
-pub struct ManifestEntryDto {
+pub(crate) struct ManifestEntryDto {
     pub order: f32,
     pub b: String,
 }

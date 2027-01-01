@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct RankingResponse {
+pub(crate) struct RankingResponse {
     #[serde(default)]
     pub data: Vec<MangaData>,
     #[serde(default, rename = "current_page")]
@@ -11,29 +11,29 @@ pub struct RankingResponse {
 }
 
 impl RankingResponse {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.current_page < self.last_page
     }
 }
 
 #[derive(Deserialize)]
-pub struct SeriesListResponse {
+pub(crate) struct SeriesListResponse {
     #[serde(default)]
     pub data: Vec<MangaData>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     pub data: SeriesPayload,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPayload {
+pub(crate) struct SeriesPayload {
     pub series: SeriesPage,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPage {
+pub(crate) struct SeriesPage {
     #[serde(default)]
     pub data: Vec<MangaData>,
     #[serde(default, rename = "current_page")]
@@ -43,13 +43,13 @@ pub struct SeriesPage {
 }
 
 impl SeriesPage {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.current_page < self.last_page
     }
 }
 
 #[derive(Deserialize)]
-pub struct LatestResponse {
+pub(crate) struct LatestResponse {
     #[serde(default)]
     pub data: Vec<LatestManga>,
     #[serde(default, rename = "current_page")]
@@ -59,13 +59,13 @@ pub struct LatestResponse {
 }
 
 impl LatestResponse {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.current_page < self.last_page
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangaData {
+pub(crate) struct MangaData {
     #[serde(default)]
     pub id: i32,
     #[serde(default)]
@@ -85,11 +85,11 @@ pub struct MangaData {
 }
 
 impl MangaData {
-    pub fn is_comic(&self) -> bool {
+    pub(crate) fn is_comic(&self) -> bool {
         self.kind.as_deref() == Some("comic")
     }
 
-    pub fn genre_names(&self) -> Option<String> {
+    pub(crate) fn genre_names(&self) -> Option<String> {
         self.genres.as_ref().map(|genres| {
             genres
                 .iter()
@@ -101,7 +101,7 @@ impl MangaData {
 }
 
 #[derive(Deserialize)]
-pub struct LatestManga {
+pub(crate) struct LatestManga {
     #[serde(default)]
     pub id: i32,
     #[serde(default)]
@@ -113,31 +113,31 @@ pub struct LatestManga {
 }
 
 impl LatestManga {
-    pub fn is_comic(&self) -> bool {
+    pub(crate) fn is_comic(&self) -> bool {
         self.kind.as_deref() == Some("comic")
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailResponse {
+pub(crate) struct MangaDetailResponse {
     pub data: MangaData,
 }
 
 #[derive(Deserialize)]
-pub struct StatusData {
+pub(crate) struct StatusData {
     #[serde(default)]
     pub id: i32,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPayload {
+pub(crate) struct ChapterPayload {
     #[serde(default)]
     pub data: Vec<ChapterData>,
     pub meta: ChapterMeta,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     #[serde(default)]
     pub id: i32,
     #[serde(default)]
@@ -147,13 +147,13 @@ pub struct ChapterData {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterMeta {
+pub(crate) struct ChapterMeta {
     #[serde(default)]
     pub total: usize,
 }
 
 #[derive(Deserialize)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     #[serde(default)]
     pub name: String,
 }

@@ -4,21 +4,21 @@ use serde::Deserialize;
 use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub data: Vec<TitleDto>,
     pub pagination: PaginationDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PaginationDto {
+pub(crate) struct PaginationDto {
     pub page: i32,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     pub id: String,
     pub title: String,
     cover_normal: Option<String>,
@@ -29,7 +29,7 @@ pub struct TitleDto {
 }
 
 impl TitleDto {
-    pub fn to_s_manga(&self) -> ext_common::api::SManga {
+    pub(crate) fn to_s_manga(&self) -> ext_common::api::SManga {
         ext_common::api::SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -44,7 +44,7 @@ impl TitleDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DetailDto {
+pub(crate) struct DetailDto {
     pub id: String,
     title: String,
     #[serde(default)]
@@ -69,7 +69,7 @@ pub struct DetailDto {
 }
 
 impl DetailDto {
-    pub fn to_s_manga(&self) -> ext_common::api::SManga {
+    pub(crate) fn to_s_manga(&self) -> ext_common::api::SManga {
         let mut genre_parts: Vec<String> = Vec::new();
         genre_parts.extend(self.kind.clone());
         genre_parts.extend(self.tags.iter().cloned());
@@ -110,7 +110,7 @@ impl DetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub number: String,
     pub title: String,
     pub sources: Vec<UploadDto>,
@@ -118,14 +118,14 @@ pub struct ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UploadDto {
+pub(crate) struct UploadDto {
     pub id: String,
     datetime: Option<String>,
     pub source_name: String,
 }
 
 impl UploadDto {
-    pub fn to_s_chapter(&self, chapter: &ChapterDto, label: &str) -> SChapter {
+    pub(crate) fn to_s_chapter(&self, chapter: &ChapterDto, label: &str) -> SChapter {
         let mut result = SChapter {
             url: self.id.clone(),
             name: chapter.title.clone(),
@@ -141,7 +141,7 @@ impl UploadDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub pages: Vec<String>,
 }
 
@@ -170,7 +170,10 @@ fn parse_instant(raw: Option<&str>) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn chapter_uploads<'a>(chapter: &'a ChapterDto, blocked: &[String]) -> Vec<&'a UploadDto> {
+pub(crate) fn chapter_uploads<'a>(
+    chapter: &'a ChapterDto,
+    blocked: &[String],
+) -> Vec<&'a UploadDto> {
     chapter
         .sources
         .iter()
@@ -178,7 +181,7 @@ pub fn chapter_uploads<'a>(chapter: &'a ChapterDto, blocked: &[String]) -> Vec<&
         .collect()
 }
 
-pub fn to_s_chapters(
+pub(crate) fn to_s_chapters(
     chapter: &ChapterDto,
     mode: &str,
     preferred: &[String],
@@ -190,7 +193,9 @@ pub fn to_s_chapters(
             .iter()
             .enumerate()
             .map(|(index, upload)| {
-                let copy = uploads[..=index]
+                let copy = uploads
+                    .get(..=index)
+                    .unwrap_or_default()
                     .iter()
                     .filter(|other| other.source_name == upload.source_name)
                     .count();

@@ -132,6 +132,7 @@ struct Chapter {
 
 impl Chapter {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -177,11 +178,11 @@ fn parse_date(value: &str) -> i64 {
 fn encode(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || UNRESERVED.contains(character) {
             out.push(character);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -319,7 +320,7 @@ impl Source for Eshadow {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_image(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

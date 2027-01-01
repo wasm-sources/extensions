@@ -2,18 +2,18 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct ResultDto<T> {
+pub(crate) struct ResultDto<T> {
     pub results: T,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto<T> {
+pub(crate) struct PageDto<T> {
     pub data: Vec<T>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct Pagination {
+pub(crate) struct Pagination {
     #[serde(default)]
     current_page: Option<i32>,
     #[serde(default)]
@@ -25,7 +25,7 @@ pub struct Pagination {
 }
 
 impl Pagination {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.has_more_pages.unwrap_or_else(|| {
             self.current_page
                 .unwrap_or_default()
@@ -35,12 +35,12 @@ impl Pagination {
 }
 
 #[derive(Deserialize)]
-pub struct Ranking {
+pub(crate) struct Ranking {
     pub comic: ComicItem,
 }
 
 #[derive(Deserialize)]
-pub struct ComicItem {
+pub(crate) struct ComicItem {
     #[serde(default)]
     id: Option<Value>,
     #[serde(default)]
@@ -61,12 +61,12 @@ impl ComicItem {
         self.title_id.clone().or_else(|| match self.id.as_ref()? {
             Value::String(text) => Some(text.clone()),
             Value::Number(number) => Some(number.to_string()),
-            _ => None,
+            Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
         })
     }
 }
 
-pub struct ComicSummary {
+pub(crate) struct ComicSummary {
     pub url: String,
     pub title: String,
     pub thumbnail: Option<String>,
@@ -75,7 +75,7 @@ pub struct ComicSummary {
 }
 
 impl ComicItem {
-    pub fn to_summary(&self) -> Option<ComicSummary> {
+    pub(crate) fn to_summary(&self) -> Option<ComicSummary> {
         let url = self.alias()?;
         let author = self
             .author
@@ -97,7 +97,7 @@ impl ComicItem {
 }
 
 #[derive(Deserialize)]
-pub struct Named {
+pub(crate) struct Named {
     pub name: String,
 }
 
@@ -109,7 +109,7 @@ fn join_names(items: &[Named]) -> String {
         .join(", ")
 }
 
-pub fn merge_genres(genres: &[Named], tags: &[Named]) -> Option<String> {
+pub(crate) fn merge_genres(genres: &[Named], tags: &[Named]) -> Option<String> {
     let mut seen: Vec<&str> = Vec::new();
     for item in genres.iter().chain(tags) {
         if !seen.contains(&item.name.as_str()) {
@@ -121,13 +121,13 @@ pub fn merge_genres(genres: &[Named], tags: &[Named]) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct ListDto {
+pub(crate) struct ListDto {
     #[serde(default)]
     pub data: Vec<Named>,
 }
 
 #[derive(Deserialize)]
-pub struct Comic {
+pub(crate) struct Comic {
     pub name: String,
     #[serde(default)]
     pub description: Option<String>,
@@ -143,14 +143,14 @@ pub struct Comic {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterGroup {
+pub(crate) struct ChapterGroup {
     #[serde(default)]
     pub chapters: Vec<Episode>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub struct Episode {
+pub(crate) struct Episode {
     #[serde(rename = "hash_id")]
     pub hash_id: String,
     pub name: String,
@@ -159,14 +159,14 @@ pub struct Episode {
 }
 
 impl Episode {
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.viewable_type != "free" && !self.is_bought
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub struct Volume {
+pub(crate) struct Volume {
     #[serde(rename = "hash_id")]
     pub hash_id: String,
     pub name: String,
@@ -176,29 +176,29 @@ pub struct Volume {
 }
 
 impl Volume {
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.viewable_type != "free" && !self.is_bought
     }
 
-    pub fn is_trial(&self) -> bool {
+    pub(crate) fn is_trial(&self) -> bool {
         self.is_locked() && self.is_allow_trial
     }
 }
 
 #[derive(Deserialize)]
-pub struct Viewer {
+pub(crate) struct Viewer {
     #[serde(rename = "image_paths", default)]
     pub images: Vec<Image>,
 }
 
 #[derive(Deserialize)]
-pub struct Image {
+pub(crate) struct Image {
     #[serde(rename = "image_path")]
     pub url: String,
 }
 
 #[derive(Deserialize)]
-pub struct Error {
+pub(crate) struct Error {
     pub message: String,
 }
 

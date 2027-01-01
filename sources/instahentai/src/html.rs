@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn normalize_whitespace(raw: &str) -> String {
+pub(crate) fn normalize_whitespace(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let mut pending_space = false;
     for ch in raw.chars() {
@@ -24,12 +24,12 @@ pub fn normalize_whitespace(raw: &str) -> String {
     out
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     normalize_whitespace(&raw)
 }
 
-pub fn text_or_null(element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_null(element: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(element);
     if text.trim().is_empty() {
         None
@@ -38,11 +38,11 @@ pub fn text_or_null(element: ElementRef<'_>) -> Option<String> {
     }
 }
 
-pub fn joined_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn joined_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
     elements.map(jsoup_text).collect::<Vec<_>>().join(", ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -65,18 +65,18 @@ fn absolute(base: &Url, value: &str) -> String {
         .map_or_else(|_| value.to_owned(), Into::into)
 }
 
-pub fn attr_url(base: &Url, element: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_url(base: &Url, element: ElementRef<'_>, attr: &str) -> Option<String> {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => Some(absolute(base, value)),
         _ => None,
     }
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     attr_url(base, element, attr).unwrap_or_default()
 }
 
-pub fn image_url(base: &Url, element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn image_url(base: &Url, element: ElementRef<'_>) -> Option<String> {
     let data_src = abs_url(base, element, "data-src");
     if !data_src.is_empty() {
         return Some(data_src);
@@ -85,7 +85,7 @@ pub fn image_url(base: &Url, element: ElementRef<'_>) -> Option<String> {
     if src.is_empty() { None } else { Some(src) }
 }
 
-pub fn slug(base: &Url, element: ElementRef<'_>) -> String {
+pub(crate) fn slug(base: &Url, element: ElementRef<'_>) -> String {
     let href = abs_url(base, element, "href");
     Url::parse(&href).map_or_else(
         |_| String::new(),

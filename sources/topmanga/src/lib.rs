@@ -22,7 +22,7 @@ use crate::filters::FilterState;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 3] = &[
     ("topmanga.world", "https://topmanga.world"),
     ("topmanga.click", "https://topmanga.click"),
     ("topmanga.top", "https://topmanga.top"),
@@ -121,10 +121,15 @@ impl Topmanga {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.len() < 2 || segments[0] != "manga" || segments[1].is_empty() {
+        if segments.len() < 2
+            || *segments.first().ok_or(SourceError::NotFound)? != "manga"
+            || segments.get(1).ok_or(SourceError::NotFound)?.is_empty()
+        {
             return Ok(None);
         }
-        let series = self.get_series(segments[1]).await?;
+        let series = self
+            .get_series(segments.get(1).ok_or(SourceError::NotFound)?)
+            .await?;
         Ok(Some(series.to_smanga()))
     }
 
@@ -222,8 +227,8 @@ impl Source for Topmanga {
         }
         if !query.trim().is_empty() {
             let mut url = self.api_url("search");
-            let _ = write!(url, "?q={}", encode_query_value(query.trim()));
-            let _ = write!(url, "&page={page}");
+            let _formatted = write!(url, "?q={}", encode_query_value(query.trim()));
+            let _formatted = write!(url, "&page={page}");
             let payload: ListPayload = self.read(&url).await?;
             let (mangas, has_next_page) = payload.to_mangas_page();
             return Ok(MangasPage {
@@ -292,7 +297,7 @@ impl Source for Topmanga {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -308,7 +313,7 @@ fn encode_query_value(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -344,6 +349,6 @@ mod tests {
     fn install_ids_are_uuid_shaped() {
         let id = install_id(1_796_583_793_577);
         assert_eq!(id.len(), 36);
-        assert_eq!(id.as_bytes()[14], b'4');
+        assert_eq!(*id.as_bytes().get(14).unwrap(), b'4');
     }
 }

@@ -8,14 +8,14 @@ use crate::markdown::escape_markdown;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Catalog {
+pub(crate) struct Catalog {
     pub all_series: Vec<CatalogSeries>,
     pub genres: Vec<Genre>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CatalogSeries {
+pub(crate) struct CatalogSeries {
     pub slug: String,
     pub title: String,
     cover_url: Option<String>,
@@ -26,14 +26,14 @@ pub struct CatalogSeries {
 }
 
 impl CatalogSeries {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         manga(&self.slug, self.title, self.cover_url)
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PopularSeries {
+pub(crate) struct PopularSeries {
     slug: String,
     title: String,
     cover_url: Option<String>,
@@ -41,20 +41,20 @@ pub struct PopularSeries {
 }
 
 impl PopularSeries {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         manga(&self.slug, self.title, self.cover_url)
     }
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
     pub slug: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Series {
+pub(crate) struct Series {
     slug: String,
     title: String,
     cover_url: Option<String>,
@@ -66,7 +66,7 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn into_parts(self, author: Option<String>, status: i32) -> (SManga, Vec<SChapter>) {
+    pub(crate) fn into_parts(self, author: Option<String>, status: i32) -> (SManga, Vec<SChapter>) {
         let chapters = self
             .chapters
             .into_iter()
@@ -125,6 +125,7 @@ fn description(
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "the half-star count is clamped to 0 through 10"
@@ -196,25 +197,25 @@ fn chapter_date(raw: &str) -> i64 {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPages {
+pub(crate) struct ChapterPages {
     pub pages: Vec<Image>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Image {
+pub(crate) struct Image {
     pub page_number: i32,
     pub image_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct JsonLdScript {
+pub(crate) struct JsonLdScript {
     #[serde(rename = "__html")]
     html: String,
 }
 
 impl JsonLdScript {
-    pub fn author(&self) -> Result<Option<String>, serde_json::Error> {
+    pub(crate) fn author(&self) -> Result<Option<String>, serde_json::Error> {
         let json: JsonLd = serde_json::from_str(&self.html)?;
         Ok(json
             .graph

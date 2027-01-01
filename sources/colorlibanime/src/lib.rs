@@ -68,7 +68,7 @@ impl ColorlibAnime {
                 let mut dispatches = self
                     .dispatches
                     .lock()
-                    .map_err(|_| SourceError::Other("rate limiter unavailable".to_owned()))?;
+                    .map_err(|_error| SourceError::Other("rate limiter unavailable".to_owned()))?;
                 let now = Instant::now();
                 while dispatches
                     .front()
@@ -261,7 +261,7 @@ impl Source for ColorlibAnime {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch(&self.image_url(page).await?).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

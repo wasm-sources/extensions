@@ -1,10 +1,10 @@
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl MarkdownDescription {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -40,11 +40,11 @@ impl MarkdownDescription {
         self.last_is_inline = true;
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -52,7 +52,7 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -61,7 +61,7 @@ impl MarkdownDescription {
     }
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (index, line) in input.split('\n').enumerate() {
         if index > 0 {
@@ -81,34 +81,36 @@ pub fn escape_markdown(input: &str) -> String {
 }
 
 fn escape_block_line(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && bytes
-                .get(hashes)
-                .is_none_or(|_| line[hashes..].starts_with(char::is_whitespace))
+            && bytes.get(hashes).is_none_or(|_| {
+                line.get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+            })
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && bytes
-            .get(1)
-            .is_none_or(|_| line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && bytes.get(1).is_none_or(|_| {
+            line.get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+        })
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && bytes
             .iter()
             .all(|&byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))

@@ -399,7 +399,7 @@ impl Source for ZManga {
         if let Some(genres) = self.cached_genres() {
             return Ok(build_standard_filters(&self.config, Some(&genres), false));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(build_standard_filters(&self.config, None, true))
     }
 
@@ -448,7 +448,7 @@ impl Source for ZManga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

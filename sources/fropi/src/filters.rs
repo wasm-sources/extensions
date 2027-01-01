@@ -1,10 +1,10 @@
 use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
 ];
-pub const AGES: &[(&str, &str)] = &[
+pub(crate) const AGES: &[(&str, &str)] = &[
     ("For all", "all_ages"),
     ("13+", "teen_13"),
     ("15+", "teen_15"),
@@ -54,7 +54,7 @@ fn group(name: &str, values: &[(&str, &str)], tri: bool) -> Filter {
             .collect(),
     }
 }
-pub fn list(genres: &[String], year: i32) -> Vec<Filter> {
+pub(crate) fn list(genres: &[String], year: i32) -> Vec<Filter> {
     let mut out = vec![Filter::Sort {
         name: "Sort".into(),
         values: SORTS.iter().map(|p| p.0.into()).collect(),
@@ -105,7 +105,7 @@ pub fn list(genres: &[String], year: i32) -> Vec<Filter> {
     }
     out
 }
-pub fn path(query: &str, changes: &[FilterChange], genres: &[String], year: i32) -> String {
+pub(crate) fn path(query: &str, changes: &[FilterChange], genres: &[String], year: i32) -> String {
     let mut args = url::form_urlencoded::Serializer::new(String::new());
     args.append_pair("limit", "50");
     if !query.trim().is_empty() {

@@ -11,7 +11,7 @@ async fn recorded_cases() {
     let view = Arc::new(TapeWebView::new(WebViewTape::default()));
     let tape = dir.join("tape");
     let failures = run_cases(&dir, |_| {
-        Japscan::new(Net::Tape(tape.clone()), view.clone())
+        Japscan::new(Net::Tape(tape.clone()), Arc::<TapeWebView>::clone(&view))
     })
     .await
     .unwrap();

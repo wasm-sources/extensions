@@ -5,18 +5,18 @@ use serde_json::{Map, Value};
 use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
-pub struct DataDto<T> {
+pub(crate) struct DataDto<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct PagedDto<T> {
+pub(crate) struct PagedDto<T> {
     pub data: Vec<T>,
     pub meta: MetaDto,
 }
 
 #[derive(Deserialize)]
-pub struct MetaDto {
+pub(crate) struct MetaDto {
     #[serde(rename = "current_page")]
     pub current_page: i32,
     #[serde(rename = "total_pages")]
@@ -24,7 +24,7 @@ pub struct MetaDto {
 }
 
 #[derive(Deserialize)]
-pub struct WorkDto {
+pub(crate) struct WorkDto {
     id: String,
     slug: String,
     title: String,
@@ -41,14 +41,14 @@ pub struct WorkDto {
 }
 
 #[derive(Deserialize, Clone)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub slug: String,
     #[serde(rename = "name_en")]
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     #[serde(rename = "chapter_number")]
     number: f64,
@@ -59,7 +59,7 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub images: Vec<String>,
 }
 
@@ -83,7 +83,7 @@ impl WorkDto {
         names
     }
 
-    pub fn to_smanga(&self, api_url: &str, details_genres: Option<&[GenreDto]>) -> SManga {
+    pub(crate) fn to_smanga(&self, api_url: &str, details_genres: Option<&[GenreDto]>) -> SManga {
         let names = self.genre_names(details_genres);
         let mut description = MarkdownDescription::default();
         description.description(self.description.as_deref());
@@ -143,10 +143,11 @@ impl ChapterDto {
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.id.clone(),
             name: self.chapter_name(),

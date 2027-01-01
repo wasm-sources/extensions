@@ -47,20 +47,20 @@ const DATA_TAGS: &[&str] = &["script", "style"];
 
 const QUERY_UNRESERVED: &str = "-._~!$'()*,;:@/?";
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
 #[must_use]
-pub fn encode_component(value: &str) -> String {
+pub(crate) fn encode_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
         let character = char::from(byte);
         if character.is_ascii_alphanumeric() || QUERY_UNRESERVED.contains(character) {
             out.push(character);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -86,7 +86,7 @@ fn append_normalised(out: &mut String, text: &str) {
 }
 
 #[must_use]
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     for node in el.descendants() {
         match node.value() {
@@ -104,20 +104,25 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
             {
                 out.push(' ');
             }
-            _ => {}
+            Node::Document | Node::Fragment | Node::Doctype(_) | Node::Comment(_) | Node::Element(_) | Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
 }
 
 #[must_use]
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     for child in el.children() {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(element) if element.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     let mut out = String::new();
@@ -126,7 +131,7 @@ pub fn own_text(el: ElementRef<'_>) -> String {
 }
 
 #[must_use]
-pub fn whole_text(el: ElementRef<'_>) -> String {
+pub(crate) fn whole_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     append_raw(&mut out, el);
     out
@@ -142,13 +147,17 @@ fn append_raw(out: &mut String, el: ElementRef<'_>) {
                     append_raw(out, child);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -162,13 +171,13 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     base.join(value).map_or_else(|_| String::new(), Into::into)
 }
 
-pub fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }
 
 #[must_use]
-pub fn attr_of(el: Option<ElementRef<'_>>, attr: &str) -> Option<String> {
+pub(crate) fn attr_of(el: Option<ElementRef<'_>>, attr: &str) -> Option<String> {
     el.and_then(|el| el.attr(attr))
         .map(str::trim)
         .filter(|value| !value.is_empty())

@@ -3,7 +3,7 @@ use ext_common::api::{Filter, FilterChange, SortSelection};
 const YEAR_MIN: i64 = 1990;
 const YEAR_MAX: i64 = 2100;
 
-pub const SORT_ENTRIES: [(&str, &str); 5] = [
+pub(crate) const SORT_ENTRIES: [(&str, &str); 5] = [
     ("Обновлениям", "updatedAt"),
     ("Лайкам", "likes"),
     ("Новизне", "createdAt"),
@@ -11,7 +11,7 @@ pub const SORT_ENTRIES: [(&str, &str); 5] = [
     ("Алфавиту", "alphabetical"),
 ];
 
-pub const TYPES: [(&str, &str); 5] = [
+pub(crate) const TYPES: [(&str, &str); 5] = [
     ("Манга", "manga"),
     ("Манхва", "manhwa"),
     ("Манхуа", "manhua"),
@@ -19,7 +19,7 @@ pub const TYPES: [(&str, &str); 5] = [
     ("Рукопись", "manuscript"),
 ];
 
-pub const STATUSES: [(&str, &str); 7] = [
+pub(crate) const STATUSES: [(&str, &str); 7] = [
     ("Онгоинг", "ongoing"),
     ("Завершено", "completed"),
     ("Перерыв", "hiatus"),
@@ -29,9 +29,9 @@ pub const STATUSES: [(&str, &str); 7] = [
     ("Анонсировано", "announced"),
 ];
 
-pub const TRANSLATION_STATUSES: [(&str, &str); 7] = STATUSES;
+pub(crate) const TRANSLATION_STATUSES: [(&str, &str); 7] = STATUSES;
 
-pub const PEGI_RATINGS: [(&str, &str); 5] = [
+pub(crate) const PEGI_RATINGS: [(&str, &str); 5] = [
     ("3+", "3+"),
     ("6+", "6+"),
     ("12+", "12+"),
@@ -52,7 +52,7 @@ fn check_box_group(name: &str, entries: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Сортировать по".to_owned(),
@@ -86,12 +86,12 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[derive(Clone, Copy)]
-pub struct Sort {
+pub(crate) struct Sort {
     pub index: usize,
     pub descending: bool,
 }
 
-pub fn sort(changes: &[FilterChange]) -> Sort {
+pub(crate) fn sort(changes: &[FilterChange]) -> Sort {
     let selection = changes
         .iter()
         .find(|change| change.position == 0)
@@ -110,7 +110,7 @@ pub fn sort(changes: &[FilterChange]) -> Sort {
     }
 }
 
-pub fn checked<'a>(
+pub(crate) fn checked<'a>(
     changes: &[FilterChange],
     position: i32,
     entries: &'a [(&str, &str)],
@@ -132,7 +132,7 @@ pub fn checked<'a>(
         .collect()
 }
 
-pub fn year(changes: &[FilterChange], position: i32, child: i32) -> Option<String> {
+pub(crate) fn year(changes: &[FilterChange], position: i32, child: i32) -> Option<String> {
     let state = changes
         .iter()
         .filter(|change| change.position == position)

@@ -3,7 +3,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 #[derive(Serialize)]
-pub struct LivewireRequest<'a> {
+pub(crate) struct LivewireRequest<'a> {
     #[serde(rename = "_token")]
     token: &'a str,
     components: Vec<LivewireComponent<'a>>,
@@ -24,7 +24,7 @@ struct LivewireCall<'a> {
 }
 
 impl<'a> LivewireRequest<'a> {
-    pub fn boot_load(token: &'a str, snapshot: &'a str) -> Result<String, SourceError> {
+    pub(crate) fn boot_load(token: &'a str, snapshot: &'a str) -> Result<String, SourceError> {
         let request = Self {
             token,
             components: vec![LivewireComponent {
@@ -41,7 +41,7 @@ impl<'a> LivewireRequest<'a> {
     }
 }
 
-pub fn parse_chapters(body: &str) -> Vec<SChapter> {
+pub(crate) fn parse_chapters(body: &str) -> Vec<SChapter> {
     let Ok(update) = serde_json::from_str::<Value>(body) else {
         return Vec::new();
     };

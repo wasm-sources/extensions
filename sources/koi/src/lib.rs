@@ -176,7 +176,12 @@ impl Koi {
             let non_empty: Vec<&str> = url
                 .path_segments()
                 .map_or_default(|segs| segs.filter(|s| !s.is_empty()).collect());
-            let is_chapter = non_empty.len() == 1 && non_empty[0].to_lowercase().contains("-chap-");
+            let is_chapter = non_empty.len() == 1
+                && non_empty
+                    .first()
+                    .ok_or_else(|| SourceError::Other("invalid non_empty index".to_owned()))?
+                    .to_lowercase()
+                    .contains("-chap-");
             if non_empty.first().copied() != Some(self.config.manga_path.as_str()) && !is_chapter {
                 return Ok(None);
             }
@@ -245,7 +250,7 @@ impl Koi {
             name: SEARCH_FILTER_HINT.to_owned(),
         }];
         let Some(tabs) = self.cached_filter_data() else {
-            let _ = self.load_filter_data().await;
+            let _preload = self.load_filter_data().await;
             out.push(Filter::Separator {
                 name: String::new(),
             });
@@ -368,9 +373,12 @@ impl Koi {
             let Ok(mut img_url) = parsed.join(src) else {
                 continue;
             };
-            let _ = img_url.set_scheme(base_http.scheme());
-            if let Some(host) = base_http.host_str() {
-                let _ = img_url.set_host(Some(host));
+            if img_url.set_scheme(base_http.scheme()).is_err()
+                || base_http
+                    .host_str()
+                    .is_some_and(|host| img_url.set_host(Some(host)).is_err())
+            {
+                continue;
             }
             let index = i32::try_from(pages.len()).unwrap_or(i32::MAX);
             pages.push(Page {
@@ -603,7 +611,7 @@ impl Source for Koi {
         }
         let fetched = self.send(request).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

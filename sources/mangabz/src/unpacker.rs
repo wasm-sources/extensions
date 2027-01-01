@@ -2,17 +2,17 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-pub struct SubstringExtractor<'a> {
+pub(crate) struct SubstringExtractor<'a> {
     text: &'a str,
     start: usize,
 }
 
 impl<'a> SubstringExtractor<'a> {
-    pub fn new(text: &'a str) -> Self {
+    pub(crate) fn new(text: &'a str) -> Self {
         Self { text, start: 0 }
     }
 
-    pub fn substring_before(&mut self, pattern: &str) -> String {
+    pub(crate) fn substring_before(&mut self, pattern: &str) -> String {
         let Some(index) = self.text[self.start..].find(pattern) else {
             return String::new();
         };
@@ -21,7 +21,7 @@ impl<'a> SubstringExtractor<'a> {
         result
     }
 
-    pub fn substring_between(&mut self, left: &str, right: &str) -> String {
+    pub(crate) fn substring_between(&mut self, left: &str, right: &str) -> String {
         let Some(index) = self.text[self.start..].find(left) else {
             return String::new();
         };
@@ -37,7 +37,7 @@ impl<'a> SubstringExtractor<'a> {
 
 static WORD_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new("[A-Za-z0-9_]+").ok());
 
-pub fn unpack(script: &str) -> String {
+pub(crate) fn unpack(script: &str) -> String {
     let packed = SubstringExtractor::new(script)
         .substring_between("}('", ".split('|'),0,{}))")
         .replace("\\'", "\"");
@@ -65,7 +65,7 @@ pub fn unpack(script: &str) -> String {
 fn parse_radix62(value: &str) -> usize {
     let mut result: usize = 0;
     for ch in value.chars() {
-        let code = ch as u32;
+        let code = u32::from(ch);
         let digit = if code <= u32::from(b'9') {
             code.wrapping_sub(u32::from(b'0'))
         } else if code >= u32::from(b'a') {

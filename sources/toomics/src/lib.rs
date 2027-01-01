@@ -449,7 +449,7 @@ impl Source for ToomicsGlobal {
         let request = self.request(&url);
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -506,7 +506,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -669,7 +674,7 @@ fn parse_chapter_list(
             },
             chapter_number: number
                 .parse()
-                .map_err(|_| SourceError::Other("Invalid episode number".into()))?,
+                .map_err(|_error| SourceError::Other("Invalid episode number".into()))?,
             number: Some(number),
             scanlator: Some("Toomics".into()),
             scanlators: vec!["Toomics".into()],
@@ -782,8 +787,8 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        match bytes[index] {
+    while let Some(&byte) = bytes.get(index) {
+        match byte {
             b'%' if index + 2 < bytes.len() => {
                 if let Some(hex) = value.get(index + 1..index + 3)
                     && let Ok(decoded) = u8::from_str_radix(hex, 16)
@@ -886,13 +891,13 @@ fn day_month_dot_year(text: &str, months: &[&str]) -> Option<(i32, u32, u32)> {
 
 fn day_de_month_de_year(text: &str, months: &[&str]) -> Option<(i32, u32, u32)> {
     let parts: Vec<&str> = text.split_whitespace().collect();
-    if parts.len() != 5 || parts[1] != "de" || parts[3] != "de" {
+    if parts.len() != 5 || *parts.get(1)? != "de" || *parts.get(3)? != "de" {
         return None;
     }
     validate(
-        parts[4].parse().ok()?,
-        month_number(parts[2], months)?,
-        parts[0].parse().ok()?,
+        parts.get(4)?.parse().ok()?,
+        month_number(parts.get(2)?, months)?,
+        parts.first()?.parse().ok()?,
     )
 }
 

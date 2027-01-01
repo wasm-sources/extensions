@@ -3,37 +3,37 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 
 #[derive(Deserialize)]
-pub struct BrowseResponse {
+pub(crate) struct BrowseResponse {
     #[serde(default)]
     pub data: Vec<BrowseSection>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseSection {
+pub(crate) struct BrowseSection {
     pub key: String,
     #[serde(default)]
     pub items: Option<Value>,
 }
 
 #[derive(Deserialize)]
-pub struct LatestResponse {
+pub(crate) struct LatestResponse {
     #[serde(default)]
     pub data: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub data: SearchData,
 }
 
 #[derive(Deserialize)]
-pub struct SearchData {
+pub(crate) struct SearchData {
     #[serde(default)]
     pub works: Vec<SearchMangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchMangaDto {
+pub(crate) struct SearchMangaDto {
     #[serde(rename = "_id")]
     pub id: String,
     pub name: String,
@@ -44,33 +44,33 @@ pub struct SearchMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreResponse {
+pub(crate) struct GenreResponse {
     #[serde(default)]
     pub data: Vec<MangaDto>,
     pub metadata: Option<MetadataDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MetadataDto {
+pub(crate) struct MetadataDto {
     #[serde(default)]
     pub total: i64,
 }
 
 #[derive(Deserialize)]
-pub struct GenreListResponse {
+pub(crate) struct GenreListResponse {
     #[serde(default)]
     pub data: Vec<GenreItemDto>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreItemDto {
+pub(crate) struct GenreItemDto {
     #[serde(rename = "_id")]
     pub id: String,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(rename = "_id")]
     pub id: String,
     pub name: String,
@@ -81,12 +81,12 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsResponse {
+pub(crate) struct MangaDetailsResponse {
     pub data: MangaDetailsDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     pub name: String,
     pub description: Option<String>,
     pub poster: Option<PosterDto>,
@@ -97,7 +97,7 @@ pub struct MangaDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "_id")]
     pub id: String,
     pub name: Option<String>,
@@ -109,37 +109,37 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailsResponse {
+pub(crate) struct ChapterDetailsResponse {
     pub data: ChapterDetailsDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailsDto {
+pub(crate) struct ChapterDetailsDto {
     #[serde(default)]
     pub images: Vec<ImageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub default_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct OwnerDto {
+pub(crate) struct OwnerDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct PosterDto {
+pub(crate) struct PosterDto {
     pub default_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
-pub fn blank_manga(url: String) -> SManga {
+pub(crate) fn blank_manga(url: String) -> SManga {
     SManga {
         url,
         title: None,
@@ -156,12 +156,12 @@ pub fn blank_manga(url: String) -> SManga {
     }
 }
 
-pub fn join_names(names: &[String]) -> Option<String> {
+pub(crate) fn join_names(names: &[String]) -> Option<String> {
     (!names.is_empty()).then(|| names.join(", "))
 }
 
 impl MangaDto {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         SManga {
             title: Some(self.name),
             thumbnail_url: self.poster.and_then(|poster| poster.default_url),
@@ -179,7 +179,7 @@ impl MangaDto {
 }
 
 impl SearchMangaDto {
-    pub fn into_manga(self, genres: &[(String, String)]) -> SManga {
+    pub(crate) fn into_manga(self, genres: &[(String, String)]) -> SManga {
         let names: Vec<String> = self
             .genres
             .iter()
@@ -197,7 +197,7 @@ impl SearchMangaDto {
 }
 
 impl ChapterDto {
-    pub fn into_chapter(self) -> SChapter {
+    pub(crate) fn into_chapter(self) -> SChapter {
         let name = self
             .name
             .filter(|name| !name.trim().is_empty())

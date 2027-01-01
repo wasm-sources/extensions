@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const SORT_LABELS: &[(&str, &str)] = &[
+pub(crate) const SORT_LABELS: &[(&str, &str)] = &[
     ("Relevance", ""),
     ("Latest", "latest"),
     ("A-Z", "alphabet"),
@@ -9,13 +9,13 @@ pub const SORT_LABELS: &[(&str, &str)] = &[
     ("Más visto", "views"),
     ("Nuevo", "new-manga"),
 ];
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Completado", "end"),
     ("En emisión", "on-going"),
     ("Cancelado", "canceled"),
     ("Pausado", "on-hold"),
 ];
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Ahegao", "ahegao"),
     ("Anal", "anal"),
     ("Bestiality", "bestialidad"),
@@ -62,7 +62,7 @@ pub const GENRES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Text {
             name: "Autor".to_owned(),
@@ -98,7 +98,7 @@ fn group(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub author: String,
     pub release: String,
     pub sort: usize,
@@ -117,18 +117,18 @@ impl SearchState {
     }
 
     #[must_use]
-    pub fn included_statuses(&self) -> Vec<&'static str> {
+    pub(crate) fn included_statuses(&self) -> Vec<&'static str> {
         Self::included(STATUSES, &self.statuses)
     }
 
     #[must_use]
-    pub fn included_genres(&self) -> Vec<&'static str> {
+    pub(crate) fn included_genres(&self) -> Vec<&'static str> {
         Self::included(GENRES, &self.genres)
     }
 }
 
 #[must_use]
-pub fn search_state(changes: &[FilterChange]) -> SearchState {
+pub(crate) fn search_state(changes: &[FilterChange]) -> SearchState {
     let mut state = SearchState {
         author: String::new(),
         release: String::new(),
@@ -193,9 +193,9 @@ mod tests {
 
     #[test]
     fn sort_values_are_indexed() {
-        assert_eq!(SORT_LABELS[0].1, "");
-        assert_eq!(SORT_LABELS[2].1, "alphabet");
-        assert_eq!(SORT_LABELS[6].1, "new-manga");
+        assert_eq!(SORT_LABELS.first().unwrap().1, "");
+        assert_eq!(SORT_LABELS.get(2).unwrap().1, "alphabet");
+        assert_eq!(SORT_LABELS.get(6).unwrap().1, "new-manga");
     }
 
     #[test]

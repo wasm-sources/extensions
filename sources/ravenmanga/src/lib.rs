@@ -93,7 +93,10 @@ impl RavenManga {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().into_iter().flatten().collect();
-        if segments.len() != 2 || segments[0] != "sr2" || segments[1].is_empty() {
+        if segments.len() != 2
+            || *segments.first().ok_or(SourceError::NotFound)? != "sr2"
+            || segments.get(1).ok_or(SourceError::NotFound)?.is_empty()
+        {
             return Ok(None);
         }
         let (document, _) = self.get_doc(url.as_str()).await?;
@@ -407,7 +410,7 @@ impl Source for RavenManga {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -431,8 +434,8 @@ mod tests {
         let html = r#"<script>const proyectos = [{"nombre":"PLAYER","slug":"player","portada":"https:\/\/x\/a.png"},{"nombre":"Otro","slug":"otro","portada":"https:\/\/x\/b.png"}];</script>"#;
         let mangas = parse_project_list(html, "play");
         assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].url, "/sr2/player");
-        assert_eq!(mangas[0].title.as_deref(), Some("PLAYER"));
+        assert_eq!(mangas.first().unwrap().url, "/sr2/player");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("PLAYER"));
     }
 
     #[test]

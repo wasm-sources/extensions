@@ -11,8 +11,8 @@ const LANGS: &[&str] = &["ko"];
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(Toon11::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(Toon11::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

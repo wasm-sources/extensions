@@ -155,6 +155,7 @@ impl Randowiz {
         let total = chapters.len();
         for (index, chapter) in chapters.iter_mut().enumerate() {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "SChapter.chapter_number is f32 (ADR-010)"
             )]
@@ -335,7 +336,7 @@ impl Source for Randowiz {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -389,22 +390,31 @@ mod tests {
             .collect();
         let total = chapters.len();
         for (index, chapter) in chapters.iter_mut().enumerate() {
-            #[expect(clippy::cast_precision_loss, reason = "test helper mirrors ADR-010")]
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_precision_loss,
+                reason = "test helper mirrors ADR-010"
+            )]
             let number = (total - index) as f32;
             chapter.chapter_number = number;
         }
-        assert_eq!(chapters[0].url, "/2026/02/09/c-17/");
-        assert_eq!(chapters[0].name, "We Live In An MMO?! - CHAPTER 17");
-        assert_eq!(chapters[0].chapter_number, 2.0);
-        assert_eq!(chapters[1].chapter_number, 1.0);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/2026/02/09/c-17/");
+        assert_eq!(
+            chapters.first().unwrap().name,
+            "We Live In An MMO?! - CHAPTER 17"
+        );
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 
     #[test]
     fn search_matches_titles_ignoring_case() {
         let mangas = create_mangas();
         assert!(
-            mangas[0]
+            mangas
+                .first()
+                .unwrap()
                 .title
                 .as_deref()
                 .unwrap_or("")
@@ -412,7 +422,9 @@ mod tests {
                 .contains("mmo")
         );
         assert!(
-            !mangas[0]
+            !mangas
+                .first()
+                .unwrap()
                 .title
                 .as_deref()
                 .unwrap_or("")

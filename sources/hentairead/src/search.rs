@@ -31,7 +31,7 @@ const DEFAULT_SORT: SortSelection = SortSelection {
     ascending: false,
 };
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     let text = |name: &str| Filter::Text {
         name: name.into(),
         default: String::new(),
@@ -132,7 +132,7 @@ async fn tag_id(net: &Net, name: &str, kind: &str) -> Result<String, SourceError
         .ok_or_else(|| error(format!("{kind} not found: {name}")))
 }
 
-pub async fn url(
+pub(crate) async fn url(
     net: &Net,
     page: i32,
     query: &str,

@@ -16,7 +16,7 @@ static SCRIPT_SELECTOR: LazyLock<Option<Selector>> =
 static NEXT_DATA_SELECTOR: LazyLock<Option<Selector>> =
     LazyLock::new(|| Selector::parse("script#__NEXT_DATA__").ok());
 
-pub fn extract(html: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn extract(html: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
     let doc = Html::parse_document(html);
     let mut chunk_cache = HashMap::new();
     let mut model_cache = HashMap::new();
@@ -43,7 +43,7 @@ fn find_value(value: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Value
     match value {
         Value::Object(map) => map.values().find_map(|child| find_value(child, predicate)),
         Value::Array(items) => items.iter().find_map(|child| find_value(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -133,7 +133,7 @@ fn extract_rsc_payloads(
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             pos += 1;
             let Some(relative_comma) = body[pos..].find(',') else {
                 break;
@@ -245,7 +245,7 @@ fn resolve_refs(
             resolve_string_ref(text, chunk_cache, model_cache, resolving)
                 .unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
     }
 }
 
@@ -322,7 +322,7 @@ fn walk_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                     .and_then(|index| items.get(index))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -344,10 +344,11 @@ fn resolve_map_ref(
         let Some(pair) = resolved.as_array().filter(|pair| pair.len() == 2) else {
             continue;
         };
-        let key = pair[0]
+        let raw_key = pair.first()?;
+        let key = raw_key
             .as_str()
-            .map_or_else(|| pair[0].to_string(), str::to_owned);
-        out.insert(key, pair[1].clone());
+            .map_or_else(|| raw_key.to_string(), str::to_owned);
+        out.insert(key, pair.get(1)?.clone());
     }
     Some(Value::Object(out))
 }
@@ -378,13 +379,21 @@ mod tests {
             value.get("capitulos").is_some_and(Value::is_array)
         });
         let found = found.expect("payload");
-        assert_eq!(found["titulo"], "hello");
+        assert_eq!(*found.get("titulo").unwrap(), "hello");
     }
 
     #[test]
     fn reads_the_pages_router_payload() {
         let html = r#"<html><body><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"obra":{"slug":"demo"},"ehNovel":false}}}</script></body></html>"#;
         let found = extract(html, &|value| value.get("ehNovel").is_some());
-        assert_eq!(found.expect("payload")["obra"]["slug"], "demo");
+        assert_eq!(
+            *found
+                .expect("payload")
+                .get("obra")
+                .unwrap()
+                .get("slug")
+                .unwrap(),
+            "demo"
+        );
     }
 }

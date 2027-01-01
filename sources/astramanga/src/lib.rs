@@ -164,11 +164,13 @@ impl AstraManga {
                 .filter(|count| *count > 0)
                 .unwrap_or(0);
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "chapter counts are far below f64 precision limits"
             )]
             let total_pages = ((page_size as f64) / f64::from(CHAPTERS_PAGE_SIZE)).ceil();
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_possible_truncation,
                 reason = "chapter counts are far below i32::MAX"
             )]
@@ -229,7 +231,10 @@ fn memo_id(manga: &SManga) -> Option<String> {
     let text = match value {
         serde_json::Value::Number(number) => number.to_string(),
         serde_json::Value::String(text) => text.clone(),
-        _ => return None,
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Array(_)
+        | serde_json::Value::Object(_) => return None,
     };
     (!text.trim().is_empty()).then_some(text)
 }
@@ -362,7 +367,7 @@ impl Source for AstraManga {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

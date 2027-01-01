@@ -1,11 +1,11 @@
-pub struct UriFilter {
+pub(crate) struct UriFilter {
     pub name: &'static str,
     pub pairs: &'static [(&'static str, &'static str)],
 }
 
-pub const RANK_PREFIX: &str = "rank_";
+pub(crate) const RANK_PREFIX: &str = "rank_";
 
-pub const SORT: UriFilter = UriFilter {
+pub(crate) const SORT: UriFilter = UriFilter {
     name: "排序方式",
     pairs: &[
         ("人气最旺", "view"),
@@ -19,7 +19,7 @@ pub const SORT: UriFilter = UriFilter {
     ],
 };
 
-pub const LOCALE: UriFilter = UriFilter {
+pub(crate) const LOCALE: UriFilter = UriFilter {
     name: "按地区",
     pairs: &[
         ("全部", ""),
@@ -32,7 +32,7 @@ pub const LOCALE: UriFilter = UriFilter {
     ],
 };
 
-pub const GENRE: UriFilter = UriFilter {
+pub(crate) const GENRE: UriFilter = UriFilter {
     name: "按剧情",
     pairs: &[
         ("全部", ""),
@@ -77,7 +77,7 @@ pub const GENRE: UriFilter = UriFilter {
     ],
 };
 
-pub const READER: UriFilter = UriFilter {
+pub(crate) const READER: UriFilter = UriFilter {
     name: "按受众",
     pairs: &[
         ("全部", ""),
@@ -89,7 +89,7 @@ pub const READER: UriFilter = UriFilter {
     ],
 };
 
-pub const PUBLISH_DATE: UriFilter = UriFilter {
+pub(crate) const PUBLISH_DATE: UriFilter = UriFilter {
     name: "按年份",
     pairs: &[
         ("全部", ""),
@@ -116,7 +116,7 @@ pub const PUBLISH_DATE: UriFilter = UriFilter {
     ],
 };
 
-pub const FIRST_LETTER: UriFilter = UriFilter {
+pub(crate) const FIRST_LETTER: UriFilter = UriFilter {
     name: "按字母",
     pairs: &[
         ("全部", ""),
@@ -150,12 +150,12 @@ pub const FIRST_LETTER: UriFilter = UriFilter {
     ],
 };
 
-pub const STATUS: UriFilter = UriFilter {
+pub(crate) const STATUS: UriFilter = UriFilter {
     name: "按进度",
     pairs: &[("全部", ""), ("连载", "lianzai"), ("完结", "wanjie")],
 };
 
-pub const FILTERS: [&UriFilter; 6] = [
+pub(crate) const FILTERS: [&UriFilter; 6] = [
     &LOCALE,
     &GENRE,
     &READER,
@@ -165,7 +165,7 @@ pub const FILTERS: [&UriFilter; 6] = [
 ];
 
 #[must_use]
-pub fn uri_part(filter: &UriFilter, state: usize) -> &'static str {
+pub(crate) fn uri_part(filter: &UriFilter, state: usize) -> &'static str {
     filter.pairs.get(state).map_or("", |pair| pair.1)
 }
 
@@ -184,10 +184,10 @@ mod tests {
 
     #[test]
     fn every_filter_starts_with_the_default_entry() {
-        assert_eq!(SORT.pairs[0], ("人气最旺", "view"));
+        assert_eq!(*SORT.pairs.first().unwrap(), ("人气最旺", "view"));
         for filter in FILTERS {
-            assert_eq!(filter.pairs[0].1, "");
-            assert_eq!(filter.pairs[0].0, "全部");
+            assert_eq!(filter.pairs.first().unwrap().1, "");
+            assert_eq!(filter.pairs.first().unwrap().0, "全部");
         }
     }
 }

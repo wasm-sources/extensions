@@ -4,29 +4,29 @@ use serde::Serialize;
 use serde_json::Map;
 use url::Url;
 
-pub const CHAPTER_LIST_SELECTOR: &str = ".cadrelect.chapter";
+pub(crate) const CHAPTER_LIST_SELECTOR: &str = ".cadrelect.chapter";
 
 #[derive(Serialize)]
-pub struct PageLayout {
+pub(crate) struct PageLayout {
     pub scale: f32,
     pub balloons: Vec<BalloonBox>,
 }
 
 #[derive(Serialize)]
-pub struct BalloonBox {
+pub(crate) struct BalloonBox {
     pub text: String,
     pub left: f32,
     pub top: f32,
     pub width: f32,
 }
 
-pub struct Document {
+pub(crate) struct Document {
     pub html: Html,
     pub base: Url,
 }
 
 impl Document {
-    pub fn parse(body: &str, response_url: &str) -> Result<Self, SourceError> {
+    pub(crate) fn parse(body: &str, response_url: &str) -> Result<Self, SourceError> {
         let html = Html::parse_document(body);
         let base = doc_base(&html, response_url)?;
         Ok(Self { html, base })
@@ -73,7 +73,7 @@ fn abs_attr(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
         .map_or_else(String::new, |url| url.to_string())
 }
 
-pub fn path_without_domain(absolute: &str) -> String {
+pub(crate) fn path_without_domain(absolute: &str) -> String {
     let Ok(url) = Url::parse(absolute) else {
         return absolute.to_owned();
     };
@@ -106,7 +106,7 @@ fn empty_manga(url: String, title: String) -> SManga {
     }
 }
 
-pub fn popular(doc: &Document) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn popular(doc: &Document) -> Result<Vec<SManga>, SourceError> {
     let item_sel = sel("#dbm-reads .dbm-read")?;
     let title_sel = sel("h3")?;
     let link_sel = sel("a")?;
@@ -141,7 +141,7 @@ pub fn popular(doc: &Document) -> Result<Vec<SManga>, SourceError> {
         .collect()
 }
 
-pub fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = sel(CHAPTER_LIST_SELECTOR)?;
     let link_sel = sel("a[href]")?;
     let name_sel = sel("h4")?;
@@ -170,7 +170,7 @@ pub fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
-pub fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
     let link_sel = sel(".pageslist a[href]")?;
     Ok(doc
         .html
@@ -185,12 +185,12 @@ pub fn pages(doc: &Document) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub struct ImageLayout {
+pub(crate) struct ImageLayout {
     pub raw_url: String,
     pub layout: PageLayout,
 }
 
-pub fn image_layout(doc: &Document) -> Result<ImageLayout, SourceError> {
+pub(crate) fn image_layout(doc: &Document) -> Result<ImageLayout, SourceError> {
     let element_sel = sel("#balloonsimg")?;
     let element = doc
         .html

@@ -24,7 +24,7 @@ const STATUSES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn filter_list(genres: Option<&[GenreDto]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[GenreDto]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Select {
             name: "Sắp xếp theo".to_owned(),
@@ -65,19 +65,23 @@ pub fn filter_list(genres: Option<&[GenreDto]>) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn sort_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> &'static str {
     let state = select_state(changes, SORT_POSITION).unwrap_or(SORT_DEFAULT);
     SORTS.get(state).map_or("", |(_, value)| value)
 }
 
 #[must_use]
-pub fn status_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn status_value(changes: &[FilterChange]) -> &'static str {
     let state = select_state(changes, STATUS_POSITION).unwrap_or(0);
     STATUSES.get(state).map_or("", |(_, value)| value)
 }
 
 #[must_use]
-pub fn genre_slugs(changes: &[FilterChange], genres: &[GenreDto], wanted: TriState) -> Vec<String> {
+pub(crate) fn genre_slugs(
+    changes: &[FilterChange],
+    genres: &[GenreDto],
+    wanted: TriState,
+) -> Vec<String> {
     let mut states = vec![TriState::Ignore; genres.len()];
     for change in changes
         .iter()

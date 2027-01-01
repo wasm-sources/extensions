@@ -165,7 +165,7 @@ fn selection(changes: &[FilterChange], position: i32) -> Result<usize, SourceErr
         .filter_map(|change| change.select_state)
         .next_back()
         .unwrap_or(0);
-    usize::try_from(index).map_err(|_| invalid_selection(position))
+    usize::try_from(index).map_err(|_error| invalid_selection(position))
 }
 
 fn invalid_selection(position: i32) -> SourceError {

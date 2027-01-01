@@ -4,9 +4,9 @@ use ext_common::api::{Filter, FilterChange, SortSelection};
 
 use crate::dto::SeriesCard;
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
-pub const LATEST: usize = 0;
-pub const POPULAR: usize = 1;
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const LATEST: usize = 0;
+pub(crate) const POPULAR: usize = 1;
 
 const SORT_POSITION: usize = 0;
 const SORT_OPTIONS: [&str; 4] = ["Latest", "Popular", "Rating", "A-Z"];
@@ -14,7 +14,7 @@ const MATCH_OPTIONS: [&str; 2] = ["All picked", "Any picked"];
 const MATCH_ALL: usize = 0;
 
 #[derive(Clone, Default)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     pub genres: Vec<FilterOption>,
     pub demographics: Vec<FilterOption>,
     pub tags: Vec<FilterOption>,
@@ -24,7 +24,7 @@ pub struct FilterData {
 }
 
 #[derive(Clone)]
-pub struct FilterOption {
+pub(crate) struct FilterOption {
     pub name: String,
     pub slug: String,
 }
@@ -70,7 +70,7 @@ impl Layout {
     }
 }
 
-pub struct Criteria {
+pub(crate) struct Criteria {
     query: String,
     sort: usize,
     ascending: bool,
@@ -83,7 +83,11 @@ pub struct Criteria {
 }
 
 impl Criteria {
-    pub fn from_changes(query: &str, changes: &[FilterChange], data: Option<&FilterData>) -> Self {
+    pub(crate) fn from_changes(
+        query: &str,
+        changes: &[FilterChange],
+        data: Option<&FilterData>,
+    ) -> Self {
         let layout = Layout::for_data(data);
         let mut criteria = Self {
             query: query.trim().to_lowercase(),
@@ -141,12 +145,12 @@ impl Criteria {
     }
 
     #[must_use]
-    pub fn with_sort(mut self, sort: usize) -> Self {
+    pub(crate) fn with_sort(mut self, sort: usize) -> Self {
         self.sort = sort;
         self
     }
 
-    pub fn apply(&self, cards: Vec<SeriesCard>) -> Vec<SeriesCard> {
+    pub(crate) fn apply(&self, cards: Vec<SeriesCard>) -> Vec<SeriesCard> {
         let mut matched: Vec<SeriesCard> = cards
             .into_iter()
             .filter(|card| self.matches(card))
@@ -198,7 +202,7 @@ fn matches_list(selected: &[String], values: &[String], match_all: bool) -> bool
         }
 }
 
-pub fn filter_list(data: Option<&FilterData>) -> Vec<Filter> {
+pub(crate) fn filter_list(data: Option<&FilterData>) -> Vec<Filter> {
     let sort = Filter::Sort {
         name: "Sort".to_owned(),
         values: SORT_OPTIONS
@@ -330,8 +334,8 @@ mod tests {
     fn without_filter_data_only_sort_and_match_are_served_with_a_hint() {
         let filters = filter_list(None);
         assert_eq!(filters.len(), 4);
-        assert!(matches!(filters[1], Filter::Select { .. }));
-        assert!(matches!(filters[3], Filter::Header { .. }));
+        assert!(matches!(*filters.get(1).unwrap(), Filter::Select { .. }));
+        assert!(matches!(*filters.get(3).unwrap(), Filter::Header { .. }));
     }
 
     #[test]

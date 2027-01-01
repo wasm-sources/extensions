@@ -2,9 +2,9 @@ use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
 use crate::dto::FilterTagDto;
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Best match", "relevance"),
     ("Most read", "follows"),
     ("Top rated", "rating"),
@@ -14,21 +14,21 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Newest first", "year"),
 ];
 
-pub const ORIGINS: &[(&str, &str)] = &[
+pub(crate) const ORIGINS: &[(&str, &str)] = &[
     ("Manga", "ja"),
     ("Manhwa", "ko"),
     ("Manhua", "zh"),
     ("Comics", "en"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
     ("Hiatus", "hiatus"),
     ("Cancelled", "cancelled"),
 ];
 
-pub const DEMOGRAPHICS: &[(&str, &str)] = &[
+pub(crate) const DEMOGRAPHICS: &[(&str, &str)] = &[
     ("Shounen", "shounen"),
     ("Shoujo", "shoujo"),
     ("Seinen", "seinen"),
@@ -36,14 +36,14 @@ pub const DEMOGRAPHICS: &[(&str, &str)] = &[
     ("None", "none"),
 ];
 
-pub const RATINGS: &[(&str, &str)] = &[
+pub(crate) const RATINGS: &[(&str, &str)] = &[
     ("Safe", "safe"),
     ("Suggestive", "suggestive"),
     ("Erotica", "erotica"),
     ("Pornographic", "pornographic"),
 ];
 
-pub const CHAPTER_COUNTS: &[(&str, Option<&str>)] = &[
+pub(crate) const CHAPTER_COUNTS: &[(&str, Option<&str>)] = &[
     ("Any", None),
     ("Up to 30", Some("-30")),
     ("30 to 100", Some("30-100")),
@@ -81,7 +81,7 @@ fn grouped_tags(tags: &[FilterTagDto]) -> Vec<(&'static str, Vec<&FilterTagDto>)
         .collect()
 }
 
-pub fn build_filter_list(tags: Option<&[FilterTagDto]>) -> Vec<Filter> {
+pub(crate) fn build_filter_list(tags: Option<&[FilterTagDto]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Sort {
             name: "Sort".to_owned(),
@@ -219,14 +219,22 @@ impl FilterState {
                 .iter()
                 .map(|slot| match slot {
                     FilterSlot::CheckBoxGroup { options, .. } => vec![false; options.len()],
-                    _ => Vec::new(),
+                    FilterSlot::Sort
+                    | FilterSlot::TagGroup(_)
+                    | FilterSlot::TagMode
+                    | FilterSlot::Number(_)
+                    | FilterSlot::ChapterCount => Vec::new(),
                 })
                 .collect(),
             tag_states: slots
                 .iter()
                 .map(|slot| match slot {
                     FilterSlot::TagGroup(group) => vec![TriState::Ignore; group.len()],
-                    _ => Vec::new(),
+                    FilterSlot::Sort
+                    | FilterSlot::CheckBoxGroup { .. }
+                    | FilterSlot::TagMode
+                    | FilterSlot::Number(_)
+                    | FilterSlot::ChapterCount => Vec::new(),
                 })
                 .collect(),
             tag_mode: 0,
@@ -257,7 +265,10 @@ impl FilterState {
                 if let Some(inner) = change.group_change.as_deref()
                     && let Some(checked) = inner.check_box_state
                     && let Ok(idx) = usize::try_from(inner.position)
-                    && let Some(flag) = self.checkbox_states[pos].get_mut(idx)
+                    && let Some(flag) = self
+                        .checkbox_states
+                        .get_mut(pos)
+                        .and_then(|group| group.get_mut(idx))
                 {
                     *flag = checked;
                 }
@@ -266,7 +277,10 @@ impl FilterState {
                 if let Some(inner) = change.group_change.as_deref()
                     && let Some(val) = inner.tri_state
                     && let Ok(idx) = usize::try_from(inner.position)
-                    && let Some(slot_state) = self.tag_states[pos].get_mut(idx)
+                    && let Some(slot_state) = self
+                        .tag_states
+                        .get_mut(pos)
+                        .and_then(|group| group.get_mut(idx))
                 {
                     *slot_state = val;
                 }
@@ -295,7 +309,7 @@ impl FilterState {
     }
 }
 
-pub fn collect_filter_params(
+pub(crate) fn collect_filter_params(
     filters: &[FilterChange],
     tags: Option<&[FilterTagDto]>,
 ) -> Vec<(String, String)> {
@@ -323,7 +337,7 @@ pub fn collect_filter_params(
             FilterSlot::CheckBoxGroup { param, options } => {
                 let selected: Vec<&str> = options
                     .iter()
-                    .zip(&state.checkbox_states[pos])
+                    .zip(state.checkbox_states.get(pos).into_iter().flatten())
                     .filter_map(|((_, val), &checked)| checked.then_some(*val))
                     .collect();
                 if !selected.is_empty() {
@@ -331,7 +345,10 @@ pub fn collect_filter_params(
                 }
             }
             FilterSlot::TagGroup(group) => {
-                for (tag, &tri) in group.iter().zip(&state.tag_states[pos]) {
+                for (tag, &tri) in group
+                    .iter()
+                    .zip(state.tag_states.get(pos).into_iter().flatten())
+                {
                     match tri {
                         TriState::Include => included.push(tag.id.as_str()),
                         TriState::Exclude => excluded.push(tag.id.as_str()),

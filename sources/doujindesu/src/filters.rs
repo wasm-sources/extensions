@@ -1,4 +1,4 @@
-pub const AUTHOR_GROUP_SERIES: &[(&str, &str)] = &[
+pub(crate) const AUTHOR_GROUP_SERIES: &[(&str, &str)] = &[
     ("Tidak Ada", ""),
     ("Penulis", "authors"),
     ("Grup", "groups"),
@@ -7,21 +7,21 @@ pub const AUTHOR_GROUP_SERIES: &[(&str, &str)] = &[
     ("Karakter", "characters"),
 ];
 
-pub const STATUS: &[(&str, &str)] = &[
+pub(crate) const STATUS: &[(&str, &str)] = &[
     ("Semua", ""),
     ("Berlanjut", "publishing"),
     ("Selesai", "completed"),
     ("Hiatus", "hiatus"),
 ];
 
-pub const CATEGORY: &[(&str, &str)] = &[
+pub(crate) const CATEGORY: &[(&str, &str)] = &[
     ("Semua", ""),
     ("Doujinshi", "doujinshi"),
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
 ];
 
-pub const ORDER: &[(&str, &str)] = &[
+pub(crate) const ORDER: &[(&str, &str)] = &[
     ("Update Terbaru", "latest_chapter"),
     ("Baru Ditambahkan", "newest"),
     ("Terlama", "oldest"),
@@ -29,7 +29,7 @@ pub const ORDER: &[(&str, &str)] = &[
     ("A-Z", "title_asc"),
 ];
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str] = &[
     "Age Progression",
     "Age Regression",
     "Ahegao",

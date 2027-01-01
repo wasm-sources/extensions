@@ -4,7 +4,7 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use ext_common::api::SourceError;
 use image::codecs::jpeg::JpegEncoder;
 use image::imageops::crop_imm;
-use image::{DynamicImage, GenericImage, ImageReader, RgbaImage};
+use image::{DynamicImage, ImageReader, RgbaImage};
 
 const KEY: &[u8] = b"3141592653589793";
 const MAPPING_PREFIX: &str = "#v4|";
@@ -16,7 +16,7 @@ struct Strip {
     height: u32,
 }
 
-pub fn unscramble(image: &[u8], drm_data: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn unscramble(image: &[u8], drm_data: &str) -> Result<Vec<u8>, SourceError> {
     let strips = parse_mapping(drm_data)?;
     let source = decode(image)?;
     let result = assemble(&source, &strips);
@@ -38,7 +38,7 @@ fn parse_mapping(drm_data: &str) -> Result<Vec<Strip>, SourceError> {
         .map(|(byte, key)| byte ^ key)
         .collect();
     let mapping = String::from_utf8(plain)
-        .map_err(|_| SourceError::Other("Unsupported CuuTruyen page data".to_owned()))?;
+        .map_err(|_error| SourceError::Other("Unsupported CuuTruyen page data".to_owned()))?;
     let Some(rest) = mapping.strip_prefix(MAPPING_PREFIX) else {
         return Err(SourceError::Other(
             "Unsupported CuuTruyen page data".to_owned(),
@@ -60,7 +60,7 @@ fn parse_strip(strip: &str) -> Result<Strip, SourceError> {
 fn parse_offset(value: &str) -> Result<u32, SourceError> {
     value
         .parse::<u32>()
-        .map_err(|_| SourceError::Other(format!("invalid strip value {value}")))
+        .map_err(|_error| SourceError::Other(format!("invalid strip value {value}")))
 }
 
 fn decode(image: &[u8]) -> Result<RgbaImage, SourceError> {
@@ -92,7 +92,7 @@ fn copy_strip(source: &RgbaImage, result: &mut RgbaImage, strip: &Strip, source_
         return;
     }
     let piece = crop_imm(source, 0, source_y, source.width(), rows).to_image();
-    let _ = result.copy_from(&piece, 0, strip.destination_y);
+    image::imageops::replace(result, &piece, 0, i64::from(strip.destination_y));
 }
 
 #[cfg(test)]

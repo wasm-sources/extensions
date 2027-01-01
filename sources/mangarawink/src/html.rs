@@ -3,7 +3,7 @@ use std::collections::HashSet;
 use scraper::ElementRef;
 use url::Url;
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => {
             base.join(value).map_or_else(|_| String::new(), Into::into)
@@ -12,7 +12,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -34,16 +34,19 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) = (hex_val(bytes[index + 1]), hex_val(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_val),
+                bytes.get(index + 2).copied().and_then(hex_val),
+            )
         {
             out.push((high << 4) | low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())
@@ -58,7 +61,7 @@ fn hex_val(byte: u8) -> Option<u8> {
     }
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (index, line) in input.split('\n').enumerate() {
         if index > 0 {
@@ -78,34 +81,36 @@ pub fn escape_markdown(input: &str) -> String {
 }
 
 fn escape_block_line(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && bytes
-                .get(hashes)
-                .is_none_or(|_| line[hashes..].starts_with(char::is_whitespace))
+            && bytes.get(hashes).is_none_or(|_| {
+                line.get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+            })
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && bytes
-            .get(1)
-            .is_none_or(|_| line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && bytes.get(1).is_none_or(|_| {
+            line.get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+        })
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && bytes
             .iter()
             .all(|&byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
@@ -141,7 +146,7 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub fn markdown_description(plot: Option<&str>, alt_titles: &[String]) -> Option<String> {
+pub(crate) fn markdown_description(plot: Option<&str>, alt_titles: &[String]) -> Option<String> {
     let mut sections = Vec::new();
     if let Some(plot) = plot.map(str::trim).filter(|plot| !plot.is_empty()) {
         sections.push(escape_markdown(plot));

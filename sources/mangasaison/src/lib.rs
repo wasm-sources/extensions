@@ -466,7 +466,7 @@ impl Source for Mangasaison {
         let bare = url.split('#').next().unwrap_or_default();
         let fetched = self.fetch_to_file(bare).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -488,10 +488,15 @@ mod tests {
             "{\"genreIds\":[\"overall\"],\"limit\":30}",
         );
         let value: serde_json::Value = serde_json::from_str(&body).expect("valid json");
-        assert_eq!(value["operationName"], "storeLatestWeeklySalesRankings");
-        assert_eq!(value["variables"]["limit"], 30);
+        assert_eq!(
+            *value.get("operationName").unwrap(),
+            "storeLatestWeeklySalesRankings"
+        );
+        assert_eq!(*value.get("variables").unwrap().get("limit").unwrap(), 30);
         assert!(
-            value["query"]
+            value
+                .get("query")
+                .unwrap()
                 .as_str()
                 .expect("query")
                 .contains("storeLatestWeeklySalesRankings")

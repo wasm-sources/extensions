@@ -108,7 +108,12 @@ impl MangaWorld {
         if segments.first().copied() != Some("manga") || segments.len() < 3 {
             return Ok(None);
         }
-        let manga_url = format!("/{}/{}/{}", segments[0], segments[1], segments[2]);
+        let manga_url = format!(
+            "/{}/{}/{}",
+            *segments.first().ok_or(SourceError::NotFound)?,
+            *segments.get(1).ok_or(SourceError::NotFound)?,
+            *segments.get(2).ok_or(SourceError::NotFound)?
+        );
         let (doc, doc_base) = self
             .get_doc(format!("{}{manga_url}", self.config.base_url))
             .await?;
@@ -273,7 +278,7 @@ impl Source for MangaWorld {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -329,7 +334,7 @@ mod tests {
     #[test]
     fn builds_search_url_with_default_sort() -> Result<(), SourceError> {
         let source = MangaWorld::new(
-            sites::site("mangaworld").unwrap(),
+            sites::site("mangaworld").map_err(SourceError::Other)?,
             Net::Tape("unused".into()),
             Arc::new(|| 0),
         );

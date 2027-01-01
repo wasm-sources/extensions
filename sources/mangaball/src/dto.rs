@@ -7,7 +7,7 @@ use crate::markdown::MarkdownDescription;
 const COVER_BASE_URL: &str = "https://bulbasaur.poke-black-and-white.net/covers/";
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub data: Vec<MangaDto>,
     pagination: Pagination,
 }
@@ -19,13 +19,13 @@ struct Pagination {
 }
 
 impl SearchResponse {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.pagination.page < self.pagination.total_pages
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: String,
     slug: Option<String>,
     name: Option<String>,
@@ -33,7 +33,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn to_s_manga(&self) -> Option<SManga> {
+    pub(crate) fn to_s_manga(&self) -> Option<SManga> {
         let slug = self.slug.clone()?;
         let name = self.name.clone()?;
         Some(SManga {
@@ -54,12 +54,12 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct TitleResponse {
+pub(crate) struct TitleResponse {
     pub data: TitleDto,
 }
 
 #[derive(Deserialize)]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     id: String,
     slug: String,
     name: String,
@@ -88,7 +88,7 @@ struct NamedDto {
 }
 
 impl TitleDto {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         let authors = self
             .author
             .iter()
@@ -186,12 +186,12 @@ impl CoverDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     pub data: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     name: Option<String>,
     number: Option<f32>,
@@ -203,7 +203,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_s_chapter(&self, langs: &[&str]) -> Option<SChapter> {
+    pub(crate) fn to_s_chapter(&self, langs: &[&str]) -> Option<SChapter> {
         if !langs.contains(&self.lang.as_str()) {
             return None;
         }
@@ -238,28 +238,28 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailResponse {
+pub(crate) struct ChapterDetailResponse {
     pub data: ChapterDetailData,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailData {
+pub(crate) struct ChapterDetailData {
     pub chapter: ChapterDetailDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailDto {
+pub(crate) struct ChapterDetailDto {
     #[serde(default)]
     pub pages: Vec<String>,
 }
 
 #[derive(serde::Serialize)]
-pub struct TitleIdRequest<'a> {
+pub(crate) struct TitleIdRequest<'a> {
     pub title_id: &'a str,
 }
 
 #[derive(serde::Serialize)]
-pub struct ViewRequest<'a> {
+pub(crate) struct ViewRequest<'a> {
     pub object_id: &'a str,
     pub object_type: &'a str,
 }

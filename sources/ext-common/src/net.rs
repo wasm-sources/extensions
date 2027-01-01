@@ -39,7 +39,7 @@ impl Net {
 }
 
 #[must_use]
-pub fn tape_name(request: &Request) -> String {
+pub(crate) fn tape_name(request: &Request) -> String {
     let mut digest = Sha256::new();
     digest.update(format!("{} {}\n", request.method, request.url).as_bytes());
     if let Some(body) = &request.body {
@@ -53,7 +53,7 @@ pub fn tape_name(request: &Request) -> String {
         .iter()
         .take(8)
         .fold(String::new(), |mut hex, byte| {
-            let _ = write!(hex, "{byte:02x}");
+            let _formatted = write!(hex, "{byte:02x}");
             hex
         });
     let host = request
@@ -93,8 +93,8 @@ fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
 fn recorded_part(part: &[u8], form: &mut Vec<u8>) -> Option<()> {
     let part = part.strip_prefix(b"\r\n")?;
     let split = find(part, b"\r\n\r\n")?;
-    let headers = std::str::from_utf8(&part[..split]).ok()?;
-    let content = part[split + 4..].strip_suffix(b"\r\n")?;
+    let headers = std::str::from_utf8(part.get(..split)?).ok()?;
+    let content = part.get(split + 4..)?.strip_suffix(b"\r\n")?;
     form.extend_from_slice(format!("--{RECORDED_BOUNDARY}\r\n").as_bytes());
     for line in headers.split("\r\n") {
         let (name, _) = line.split_once(':')?;
@@ -119,8 +119,8 @@ fn recorded_form(request: &Request, body: &[u8]) -> Option<Vec<u8>> {
             return Some(form);
         }
         let end = find(rest, &delimiter)?;
-        recorded_part(&rest[..end], &mut form)?;
-        rest = &rest[end + delimiter.len()..];
+        recorded_part(rest.get(..end)?, &mut form)?;
+        rest = rest.get(end + delimiter.len()..)?;
     }
 }
 
@@ -144,9 +144,9 @@ fn cache_parameter(host: &str, path: &str) -> Option<&'static str> {
         "api.mangak.io" | "api.comizy.io" | "api.toontop.io" => {
             let segments: Vec<&str> = path.trim_start_matches('/').split('/').collect();
             let chapters = segments.len() == 3
-                && segments[0] == "titles"
-                && !segments[1].is_empty()
-                && segments[2] == "chapters";
+                && *segments.first()? == "titles"
+                && !segments.get(1)?.is_empty()
+                && *segments.get(2)? == "chapters";
             chapters.then_some("cv")
         }
         "hipapi1.s3file.top" => matches!(path, "/v1/mangas" | "/v1/manga/chapters").then_some("_"),
@@ -230,14 +230,14 @@ fn tape(dir: &std::path::Path, request: &Request) -> Result<Response, SourceErro
     let missing = || SourceError::Io {
         host_unreachable: false,
     };
-    let meta = std::fs::read_to_string(dir.join(format!("{name}.json"))).map_err(|_| {
+    let meta = std::fs::read_to_string(dir.join(format!("{name}.json"))).map_err(|_error| {
         SourceError::Other(format!(
             "tape: no recording for {} {}",
             request.method, request.url
         ))
     })?;
-    let meta: TapeMeta = serde_json::from_str(&meta).map_err(|_| missing())?;
-    let body = std::fs::read(dir.join(format!("{name}.body"))).map_err(|_| missing())?;
+    let meta: TapeMeta = serde_json::from_str(&meta).map_err(|_error| missing())?;
+    let body = std::fs::read(dir.join(format!("{name}.body"))).map_err(|_error| missing())?;
     Ok(Response {
         code: meta.code,
         url: meta.url,

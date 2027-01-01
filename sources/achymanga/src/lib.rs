@@ -191,7 +191,7 @@ impl Source for Achymanga {
             filters.extend(defs.iter().map(select_filter));
             return Ok(filters);
         }
-        let _ = self.load_selects().await;
+        let _preload = self.load_selects().await;
         filters.push(Filter::Separator {
             name: String::new(),
         });
@@ -303,7 +303,7 @@ impl Source for Achymanga {
             None => response.into_fetched(),
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

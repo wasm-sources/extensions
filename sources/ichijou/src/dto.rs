@@ -12,32 +12,32 @@ use unicode_normalization::UnicodeNormalization;
 const COMBINING_MARKS: RangeInclusive<char> = '\u{0300}'..='\u{036f}';
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Catalogue {
+pub(crate) struct Catalogue {
     pub data: Vec<WorkCard>,
     pub meta: Pagination,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Pagination {
+pub(crate) struct Pagination {
     pub has_next: bool,
 }
 
 #[derive(Deserialize)]
-pub struct NamedValue {
+pub(crate) struct NamedValue {
     pub name: String,
     pub code: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkCard {
+pub(crate) struct WorkCard {
     pub id: i64,
     pub title: String,
     pub slug: String,
@@ -52,25 +52,25 @@ pub struct WorkCard {
 }
 
 #[derive(Deserialize)]
-pub struct CardImage {
+pub(crate) struct CardImage {
     pub image_type: NamedValue,
     pub image_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct WorkGenre {
+pub(crate) struct WorkGenre {
     pub genre: NamedValue,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkWarning {
+pub(crate) struct WorkWarning {
     pub content_warning: NamedValue,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkDetails {
+pub(crate) struct WorkDetails {
     pub id: i64,
     pub title: String,
     pub slug: String,
@@ -84,14 +84,14 @@ pub struct WorkDetails {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DetailImage {
+pub(crate) struct DetailImage {
     pub image_type_code: String,
     pub image_url: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ContentWarning {
+pub(crate) struct ContentWarning {
     pub name: String,
     pub min_age: i64,
     pub description: Option<String>,
@@ -99,31 +99,31 @@ pub struct ContentWarning {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AlternativeName {
+pub(crate) struct AlternativeName {
     pub alternative_name: String,
     pub sort_ordex: i64,
 }
 
 #[derive(Deserialize)]
-pub struct Scan {
+pub(crate) struct Scan {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Joint {
+pub(crate) struct Joint {
     pub scan: Scan,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkContent {
+pub(crate) struct WorkContent {
     pub chapters: Option<Vec<Chapter>>,
     pub volumes: Option<Vec<Volume>>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Volume {
+pub(crate) struct Volume {
     pub order_index: i64,
     pub display_number: Option<String>,
     pub chapters: Vec<Chapter>,
@@ -131,7 +131,7 @@ pub struct Volume {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i64,
     pub title: String,
     pub display_number: String,
@@ -141,44 +141,44 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Reader {
+pub(crate) struct Reader {
     pub chapter: ReaderChapter,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapter {
+pub(crate) struct ReaderChapter {
     pub images: Vec<PageImage>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageImage {
+pub(crate) struct PageImage {
     pub page_index: i64,
     pub image_url: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Home {
+pub(crate) struct Home {
     pub new_chapters_mangas: Vec<UpdatedChapter>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UpdatedChapter {
+pub(crate) struct UpdatedChapter {
     pub work_id: i64,
 }
 
 impl WorkCard {
     #[must_use]
-    pub fn has_genre(&self, name: &str) -> bool {
+    pub(crate) fn has_genre(&self, name: &str) -> bool {
         self.work_genres
             .iter()
             .any(|genre| genre.genre.name == name)
     }
 
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let images: Vec<(Option<&str>, &str)> = self
             .work_images
             .iter()
@@ -211,7 +211,7 @@ impl WorkCard {
 
 impl WorkDetails {
     #[must_use]
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         genres: &[NamedValue],
         alternatives: &[AlternativeName],
@@ -281,7 +281,7 @@ impl WorkDetails {
 
 impl WorkContent {
     #[must_use]
-    pub fn to_chapters(
+    pub(crate) fn to_chapters(
         &self,
         work_id: &str,
         work_slug: &str,
@@ -360,7 +360,7 @@ fn lector_chapters(chapters: &[Chapter]) -> Vec<&Chapter> {
 }
 
 #[must_use]
-pub fn slugify(title: &str) -> String {
+pub(crate) fn slugify(title: &str) -> String {
     let mut slug = String::new();
     for character in title
         .to_lowercase()

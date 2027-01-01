@@ -219,7 +219,7 @@ impl Source for Khotruyen {
                 summary: Some(base_url.clone()),
                 visible: true,
                 enabled: true,
-                current_value: Some(base_url.clone()),
+                current_value: Some(base_url),
                 default: Some(BASE_URL.to_owned()),
                 dialog_title: Some(OVERRIDE_BASE_URL_TITLE.to_owned()),
                 dialog_message: Some("Bỏ trống để sử dụng giá trị mặc định".to_owned()),
@@ -383,7 +383,7 @@ impl Source for Khotruyen {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -520,6 +520,7 @@ impl ChapterDto {
             name: self.title.clone(),
             chapter_number: self.num.map_or(-1.0, |number| {
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_possible_truncation,
                     reason = "SChapter.chapter_number is f32 (ADR-010)"
                 )]

@@ -2,22 +2,25 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn select_first<'a>(doc: &'a Html, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn select_first<'a>(
+    doc: &'a Html,
+    css: &str,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     let selector = selector(css)?;
     Ok(doc.select(&selector).next())
 }
 
-pub fn select_all<'a>(doc: &'a Html, css: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
+pub(crate) fn select_all<'a>(doc: &'a Html, css: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
     let selector = selector(css)?;
     Ok(doc.select(&selector).collect())
 }
 
-pub fn child_first<'a>(
+pub(crate) fn child_first<'a>(
     element: ElementRef<'a>,
     css: &str,
 ) -> Result<Option<ElementRef<'a>>, SourceError> {
@@ -25,7 +28,7 @@ pub fn child_first<'a>(
     Ok(element.select(&selector).next())
 }
 
-pub fn child_all<'a>(
+pub(crate) fn child_all<'a>(
     element: ElementRef<'a>,
     css: &str,
 ) -> Result<Vec<ElementRef<'a>>, SourceError> {
@@ -34,7 +37,7 @@ pub fn child_all<'a>(
 }
 
 #[must_use]
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -44,17 +47,17 @@ pub fn text(element: ElementRef<'_>) -> String {
 }
 
 #[must_use]
-pub fn text_or(element: Option<ElementRef<'_>>, fallback: &str) -> String {
+pub(crate) fn text_or(element: Option<ElementRef<'_>>, fallback: &str) -> String {
     element.map_or_else(|| fallback.to_owned(), text)
 }
 
 #[must_use]
-pub fn attr(element: ElementRef<'_>, name: &str) -> String {
+pub(crate) fn attr(element: ElementRef<'_>, name: &str) -> String {
     element.attr(name).unwrap_or_default().to_owned()
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, element: ElementRef<'_>, name: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, name: &str) -> String {
     let raw = element.attr(name).map_or_default(str::trim);
     if raw.is_empty() {
         return String::new();
@@ -64,7 +67,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, name: &str) -> String {
 }
 
 #[must_use]
-pub fn path_of(base: &Url, raw: &str) -> String {
+pub(crate) fn path_of(base: &Url, raw: &str) -> String {
     let Ok(url) = base.join(raw) else {
         return raw.to_owned();
     };

@@ -1,20 +1,20 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct CatalogueDto {
+pub(crate) struct CatalogueDto {
     pub comics: Vec<ComicDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BrowseDto {
+pub(crate) struct BrowseDto {
     pub comics: Vec<ComicDto>,
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub slug: String,
     pub title: String,
     pub cover: Option<String>,
@@ -30,12 +30,12 @@ pub struct ComicDto {
 
 impl ComicDto {
     #[must_use]
-    pub fn url(&self) -> String {
+    pub(crate) fn url(&self) -> String {
         format!("/comic/{}", self.slug)
     }
 
     #[must_use]
-    pub fn manga_status(&self) -> i32 {
+    pub(crate) fn manga_status(&self) -> i32 {
         match self.status.as_deref().map(str::to_lowercase).as_deref() {
             Some("ongoing") => 1,
             Some("completed") => 2,
@@ -44,7 +44,7 @@ impl ComicDto {
     }
 
     #[must_use]
-    pub fn matches(
+    pub(crate) fn matches(
         &self,
         query: &str,
         publisher_name: Option<&str>,
@@ -81,7 +81,7 @@ impl ComicDto {
     }
 
     #[must_use]
-    pub fn updated_at(&self) -> i64 {
+    pub(crate) fn updated_at(&self) -> i64 {
         self.last_updated.as_deref().map_or(0, crate::parse_instant)
     }
 }
@@ -95,7 +95,7 @@ fn searchable(value: &str) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     name: String,
     image: Option<String>,
     description: Option<String>,
@@ -109,7 +109,7 @@ pub struct SeriesDto {
 
 impl SeriesDto {
     #[must_use]
-    pub fn description(&self) -> Option<String> {
+    pub(crate) fn description(&self) -> Option<String> {
         crate::markdown::description(
             self.description.as_deref(),
             self.publisher.as_ref().map(|person| person.name.as_str()),
@@ -117,44 +117,44 @@ impl SeriesDto {
     }
 
     #[must_use]
-    pub fn name(&self) -> &str {
+    pub(crate) fn name(&self) -> &str {
         &self.name
     }
 
     #[must_use]
-    pub fn image(&self) -> Option<&str> {
+    pub(crate) fn image(&self) -> Option<&str> {
         self.image.as_deref()
     }
 
     #[must_use]
-    pub fn writer(&self) -> Option<&str> {
+    pub(crate) fn writer(&self) -> Option<&str> {
         self.writer.as_ref().map(|person| person.name.as_str())
     }
 
     #[must_use]
-    pub fn illustrator(&self) -> Option<&str> {
+    pub(crate) fn illustrator(&self) -> Option<&str> {
         self.illustrator.as_ref().map(|person| person.name.as_str())
     }
 
     #[must_use]
-    pub fn genres(&self) -> Option<String> {
+    pub(crate) fn genres(&self) -> Option<String> {
         (!self.genres.is_empty()).then(|| self.genres.join(", "))
     }
 }
 
 #[derive(Deserialize)]
-pub struct PersonDto {
+pub(crate) struct PersonDto {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct IssuesDto {
+pub(crate) struct IssuesDto {
     pub issues: Vec<IssueDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct IssueDto {
+pub(crate) struct IssueDto {
     title: String,
     slug: String,
     release_date: Option<String>,
@@ -162,7 +162,7 @@ pub struct IssueDto {
 
 impl IssueDto {
     #[must_use]
-    pub fn to_s_chapter(&self, comic_url: &str) -> ext_common::api::SChapter {
+    pub(crate) fn to_s_chapter(&self, comic_url: &str) -> ext_common::api::SChapter {
         ext_common::api::SChapter {
             url: format!("{comic_url}/{}", self.slug),
             name: self.title.clone(),
@@ -177,13 +177,13 @@ impl IssueDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pages: Vec<PageDto>,
 }
 
 impl PagesDto {
     #[must_use]
-    pub fn to_pages(&self) -> Vec<ext_common::api::Page> {
+    pub(crate) fn to_pages(&self) -> Vec<ext_common::api::Page> {
         self.pages
             .iter()
             .enumerate()
@@ -198,7 +198,7 @@ impl PagesDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     url: String,
 }
 
@@ -271,7 +271,10 @@ mod tests {
         let json = r#"{"pages":[{"url":"https://cdn/p001.webp"},{"url":"https://cdn/p002.webp"}]}"#;
         let pages: PagesDto = serde_json::from_str(json).unwrap();
         let pages = pages.to_pages();
-        assert_eq!(pages[0].index, 0);
-        assert_eq!(pages[1].image_url.as_deref(), Some("https://cdn/p002.webp"));
+        assert_eq!(pages.first().unwrap().index, 0);
+        assert_eq!(
+            pages.get(1).unwrap().image_url.as_deref(),
+            Some("https://cdn/p002.webp")
+        );
     }
 }

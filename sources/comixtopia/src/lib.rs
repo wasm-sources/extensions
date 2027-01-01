@@ -29,7 +29,7 @@ const FILTER_HINT: &str = "Натисніть «Скинути», щоб зав�
 const LIST_SELECT: &str = "slug,ukrainian_name,cover,authors:authors!inner(id),genres:genres!inner(id),publishers:publishers!inner(id),metadata:comics_metadata!inner(state,views)";
 const DETAILS_SELECT: &str = "slug,original_name,ukrainian_name,release_year,comic_status,age_limit,description,cover,authors:authors(name),publishers:publishers(name),genres:genres(name),votes:votes(rating),issues:issues(id,issue_no,translator,created_at,image_list,metadata:issues_metadata!inner(state))";
 
-const ORDER_BY: &[(&str, &str)] = &[
+const ORDER_BY: &[(&str, &str); 4] = &[
     ("Датою", "updated_at"),
     ("Популярністю", "metadata(views)"),
     ("Кількістю перекладених випусків", "issue_count"),
@@ -108,23 +108,24 @@ impl MangaFull {
     fn to_smanga(&self) -> SManga {
         let mut description = String::new();
         if let Some(original_name) = &self.original_name {
-            let _ = writeln!(description, "**Оригінальна назва**: {original_name}");
+            let _formatted = writeln!(description, "**Оригінальна назва**: {original_name}");
         }
         if let Some(ratings) = self.votes.as_ref().filter(|votes| !votes.is_empty()) {
             let count = ratings.len();
             let total: i64 = ratings.iter().map(|vote| i64::from(vote.rating)).sum();
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "the rating average is printed with two decimals"
             )]
             let average = total as f64 / count as f64;
-            let _ = writeln!(
+            let _formatted = writeln!(
                 description,
                 "**Рейтинг**: {average:.2}/5 (Голосів: {count})"
             );
         }
         if let Some(release_year) = &self.release_year {
-            let _ = writeln!(description, "**Рік випуску**: {release_year}");
+            let _formatted = writeln!(description, "**Рік випуску**: {release_year}");
         }
         if let Some(source) = &self.description {
             description.push_str(source);
@@ -201,6 +202,7 @@ fn names(items: &[NameDto]) -> String {
 
 fn chapter_number_f32(number: i32) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -580,7 +582,7 @@ impl Source for ComixTopia {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

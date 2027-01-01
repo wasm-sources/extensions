@@ -3,11 +3,11 @@ use std::io::Cursor;
 use ext_common::api::SourceError;
 use image::codecs::jpeg::JpegEncoder;
 use image::imageops::crop_imm;
-use image::{DynamicImage, GenericImage, ImageReader, RgbaImage};
+use image::{DynamicImage, ImageReader, RgbaImage};
 
 const JPEG_QUALITY: u8 = 90;
 
-pub fn descramble(image: &[u8], parts: u32) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble(image: &[u8], parts: u32) -> Result<Vec<u8>, SourceError> {
     let source = ImageReader::new(Cursor::new(image))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(error.to_string()))?
@@ -60,5 +60,5 @@ fn copy(source: &RgbaImage, result: &mut RgbaImage, source_x: u32, dest_x: u32, 
         return;
     }
     let strip = crop_imm(source, source_x, 0, width, source.height()).to_image();
-    let _ = result.copy_from(&strip, dest_x, 0);
+    image::imageops::replace(result, &strip, i64::from(dest_x), 0);
 }

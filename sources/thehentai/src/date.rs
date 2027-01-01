@@ -15,7 +15,7 @@ fn month_number(token: &str, months: &[&str]) -> Option<u32> {
         .map(|index| u32::try_from(index + 1).unwrap_or(1))
 }
 
-pub fn parse_date(raw: Option<&str>, lang: &str) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>, lang: &str) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };

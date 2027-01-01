@@ -187,6 +187,7 @@ impl ChapterDto {
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -621,7 +622,7 @@ impl Source for KariKari {
         let url = self.image_url(page).await?;
         let fetched = self.get(&url, false).await?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -678,8 +679,8 @@ mod tests {
             HashMap::new(),
         );
         let chapters = page.to_schapter_list(0);
-        assert_eq!(chapters[0].chapter_number, 2.0);
-        assert_eq!(chapters[1].chapter_number, 1.0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
     }
 
     #[test]
@@ -696,7 +697,7 @@ mod tests {
         );
         let chapters = page.to_schapter_list(1_000_000_000_000);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].chapter_number, 2.0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
     }
 
     #[test]
@@ -711,8 +712,8 @@ mod tests {
             prices,
         );
         let chapters = page.to_schapter_list(0);
-        assert_eq!(chapters[0].name, "🔒 Capítulo 2");
-        assert_eq!(chapters[1].name, "Capítulo 1");
+        assert_eq!(chapters.first().unwrap().name, "🔒 Capítulo 2");
+        assert_eq!(chapters.get(1).unwrap().name, "Capítulo 1");
     }
 
     #[test]

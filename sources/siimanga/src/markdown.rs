@@ -84,9 +84,9 @@ fn rating_text(rating: f64, max: i32, votes: i32) -> String {
 
 fn round_rating(rating: f64) -> String {
     let decimal = rating.to_string();
-    decimal
-        .split_once('.')
-        .map_or(decimal.clone(), |(whole, fraction)| {
+    decimal.split_once('.').map_or_else(
+        || decimal.clone(),
+        |(whole, fraction)| {
             let mut digits = fraction.bytes().chain(std::iter::repeat(b'0'));
             let cents =
                 (digits.next().unwrap_or(b'0') - b'0') * 10 + digits.next().unwrap_or(b'0') - b'0';
@@ -105,11 +105,12 @@ fn round_rating(rating: f64) -> String {
             format!("{whole}.{cents:02}")
                 .trim_end_matches('0')
                 .to_owned()
-        })
+        },
+    )
 }
 
 #[derive(Default)]
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
 }
 
@@ -124,18 +125,18 @@ impl Builder {
         self.sections.push(section);
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: i32, votes: i32) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: i32, votes: i32) {
         let Some(value) = value.filter(|rating| rating.is_finite()) else {
             return;
         };
         self.add(Some(rating_text(value, max, votes)));
     }
 
-    pub fn description_html(&mut self, html: Option<&str>, base: &Url) {
+    pub(crate) fn description_html(&mut self, html: Option<&str>, base: &Url) {
         self.add(html.and_then(|value| html_to_markdown(value, base)));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -151,12 +152,12 @@ impl Builder {
         }
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         (!self.sections.is_empty()).then(|| self.sections.join("\n\n"))
     }
 }
 
-pub fn html_to_markdown(html: &str, base: &Url) -> Option<String> {
+pub(crate) fn html_to_markdown(html: &str, base: &Url) -> Option<String> {
     let doc = Html::parse_document(&format!("<html><body>{html}</body></html>"));
     let body = doc.select(&Selector::parse("body").ok()?).next()?;
     let text = render(body, base);
@@ -310,7 +311,12 @@ fn append_inline(out: &mut String, element: ElementRef<'_>, base: &Url, bold: bo
     let punctuation = |ch: char| !ch.is_alphanumeric() && !ch.is_whitespace();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(before.is_some_and(char::is_alphanumeric) && text.starts_with(punctuation));
     let closes = !(after.is_some_and(char::is_alphanumeric) && text.ends_with(punctuation));

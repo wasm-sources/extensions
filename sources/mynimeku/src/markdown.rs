@@ -5,12 +5,12 @@ use url::Url;
 
 use crate::html::abs_url;
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -26,12 +26,12 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn description(&mut self, html: Option<ElementRef<'_>>, base: &Url) {
+    pub(crate) fn description(&mut self, html: Option<ElementRef<'_>>, base: &Url) {
         let text = html.map(|el| element_to_markdown(el, base));
         self.add(text);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -43,7 +43,7 @@ impl MarkdownDescription {
         self.add(markdown_list("Alternative Names", &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -68,7 +68,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
     Some(out)
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (index, line) in input.split('\n').enumerate() {
         if index > 0 {
@@ -88,34 +88,36 @@ pub fn escape_markdown(input: &str) -> String {
 }
 
 fn escape_block_line(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && bytes
-                .get(hashes)
-                .is_none_or(|_| line[hashes..].starts_with(char::is_whitespace))
+            && bytes.get(hashes).is_none_or(|_| {
+                line.get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+            })
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && bytes
-            .get(1)
-            .is_none_or(|_| line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && bytes.get(1).is_none_or(|_| {
+            line.get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+        })
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && bytes
             .iter()
             .all(|&byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
@@ -221,7 +223,7 @@ fn is_block_tag(tag: &str) -> bool {
     )
 }
 
-pub fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_children(el, false, base, &mut raw);
     let cleaned = clean_lines(&raw);
@@ -318,7 +320,11 @@ fn append_children(parent: ElementRef<'_>, bold: bool, base: &Url, out: &mut Str
                     append_element(el, bold, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -384,7 +390,12 @@ fn append_emphasis(el: ElementRef<'_>, marker: &str, bold: bool, base: &Url, out
     out.push_str(&leading_whitespace(&content));
     let after = el.next_sibling().and_then(|sibling| match sibling.value() {
         Node::Text(text) => normalize_text_node(text.text.as_ref()).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let first_is_punctuation = text.chars().next().is_some_and(is_punctuation);
     let last_is_punctuation = text.chars().last().is_some_and(is_punctuation);
@@ -467,7 +478,11 @@ fn append_list(el: ElementRef<'_>, ordered: bool, bold: bool, base: &Url, out: &
                     append_element(child_el, bold, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }

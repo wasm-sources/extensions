@@ -27,8 +27,8 @@ const BASE_URL: &str = "https://mangaplus-creators.jp";
 const NAME: &str = "MANGA Plus Creators by SHUEISHA";
 const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36";
 
-const SORT_OPTIONS: &[&str] = &["", "latest_desc", "like_desc"];
-const GENRE_OPTIONS: &[&str] = &[
+const SORT_OPTIONS: &[&str; 3] = &["", "latest_desc", "like_desc"];
+const GENRE_OPTIONS: &[&str; 10] = &[
     "fantasy",
     "action",
     "romance",
@@ -407,7 +407,7 @@ impl Source for MangaPlusCreators {
         let request = Self::get(url).header("Referer", page.url.as_str());
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

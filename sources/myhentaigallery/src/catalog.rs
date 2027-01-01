@@ -1,4 +1,4 @@
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Newest", "gpage"),
     ("Most Viewed", "views"),
     ("Most Favorited", "favorites"),
@@ -6,7 +6,7 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Longest", "amount"),
 ];
 
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("All", ""),
     ("3D Comic", "3"),
     ("Ahegao", "23"),

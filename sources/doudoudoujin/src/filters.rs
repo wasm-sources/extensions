@@ -11,7 +11,7 @@ const GENRES: &[(&str, &str)] = &[
 const GENRE_POSITION: i32 = 0;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     let mut values = vec!["All".to_owned()];
     values.extend(GENRES.iter().map(|(label, _)| (*label).to_owned()));
     vec![Filter::Select {
@@ -22,7 +22,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn genre_slug(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn genre_slug(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .find(|change| change.position == GENRE_POSITION)

@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn select_with_contains<'a>(
+pub(crate) fn select_with_contains<'a>(
     doc: &'a Html,
     css: &str,
 ) -> Result<Vec<ElementRef<'a>>, SourceError> {
@@ -25,24 +25,29 @@ pub fn select_with_contains<'a>(
     Ok(doc.select(&selector).collect())
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -56,7 +61,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn resolve_abs_url(base: &Url, raw: &str) -> String {
+pub(crate) fn resolve_abs_url(base: &Url, raw: &str) -> String {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return String::new();
@@ -81,12 +86,12 @@ pub fn resolve_abs_url(base: &Url, raw: &str) -> String {
     base.join(trimmed).map_or_default(Into::into)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     el.attr(attr)
         .map_or_else(String::new, |value| resolve_abs_url(base, value))
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     if let Some(value) = el.attr("data-src") {
         resolve_abs_url(base, value)
     } else if let Some(value) = el.attr("data-lazy-src") {
@@ -101,7 +106,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -152,8 +157,14 @@ mod tests {
         );
         let sel = Selector::parse("img").unwrap();
         let imgs: Vec<_> = html.select(&sel).collect();
-        assert_eq!(img_attr(&base, imgs[0]), "https://example.com/a.jpg");
-        assert_eq!(img_attr(&base, imgs[1]), "https://example.com/c.jpg");
+        assert_eq!(
+            img_attr(&base, *imgs.first().unwrap()),
+            "https://example.com/a.jpg"
+        );
+        assert_eq!(
+            img_attr(&base, *imgs.get(1).unwrap()),
+            "https://example.com/c.jpg"
+        );
     }
 
     #[test]
@@ -163,6 +174,6 @@ mod tests {
         );
         let matched = select_with_contains(&html, "#slide-top > .item:contains(a)").unwrap();
         assert_eq!(matched.len(), 1);
-        assert_eq!(jsoup_text(matched[0]), "Alpha");
+        assert_eq!(jsoup_text(*matched.first().unwrap()), "Alpha");
     }
 }

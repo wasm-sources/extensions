@@ -176,7 +176,11 @@ impl Details {
             let raw = match links.get(key)? {
                 Value::String(v) if !v.trim().is_empty() => v.clone(),
                 Value::Number(n) => n.to_string(),
-                _ => return None,
+                Value::Null
+                | Value::Bool(_)
+                | Value::String(_)
+                | Value::Array(_)
+                | Value::Object(_) => return None,
             };
             if let Ok(parsed) = url::Url::parse(&raw) {
                 parsed
@@ -247,7 +251,9 @@ impl Details {
                 let url = match url {
                     Value::String(url) if !url.trim().is_empty() => url.clone(),
                     Value::String(_) | Value::Array(_) | Value::Object(_) => return None,
-                    primitive => primitive.to_string(),
+                    primitive @ (Value::Null | Value::Bool(_) | Value::Number(_)) => {
+                        primitive.to_string()
+                    }
                 };
                 Some(markdown::link(label, &url))
             });
@@ -287,6 +293,7 @@ fn release_name(prefix: &str, number: &str, name: Option<&str>) -> String {
 
 impl Volume {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "The original stores volume numbers as Float"
     )]

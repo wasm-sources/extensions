@@ -21,7 +21,7 @@ impl XorShift32 {
     }
 
     fn next_byte(&mut self) -> u8 {
-        (self.next().cast_unsigned() & 0xFF) as u8
+        self.next().to_le_bytes()[0]
     }
 }
 
@@ -34,7 +34,7 @@ fn hash(text: &str, length: i32) -> i32 {
     if result == 0 { 1 } else { result }
 }
 
-pub fn proof(token: &str, chapter_id: &str) -> Result<String, SourceError> {
+pub(crate) fn proof(token: &str, chapter_id: &str) -> Result<String, SourceError> {
     let cid: i32 = chapter_id
         .parse()
         .map_err(|error| SourceError::Other(format!("invalid chapter id {chapter_id}: {error}")))?;
@@ -42,7 +42,7 @@ pub fn proof(token: &str, chapter_id: &str) -> Result<String, SourceError> {
     Ok(value.to_string())
 }
 
-pub fn unlock(
+pub(crate) fn unlock(
     masked_key_b64: &str,
     salt: Option<&str>,
     masked_urls_b64: &str,
@@ -70,24 +70,26 @@ pub fn unlock(
     let masked_urls = decode_base64(masked_urls_b64)?;
     let url_bytes: Vec<u8> = masked_urls
         .iter()
-        .enumerate()
-        .map(|(i, &byte)| byte ^ rng.next_byte() ^ key_bytes[i % 32])
+        .zip(key_bytes.iter().take(32).cycle())
+        .map(|(&byte, &mask)| byte ^ rng.next_byte() ^ mask)
         .collect();
     let urls: Vec<String> = serde_json::from_slice(&url_bytes)
         .map_err(|error| SourceError::Other(format!("failed to parse unlocked urls: {error}")))?;
     Ok((key, urls))
 }
 
-pub fn decrypt(data: &[u8], key: &str) -> Result<(Vec<u8>, Option<&'static str>), SourceError> {
+pub(crate) fn decrypt(
+    data: &[u8],
+    key: &str,
+) -> Result<(Vec<u8>, Option<&'static str>), SourceError> {
     let len = data.len();
-    if len < 68 || data[len - 3] != 0x38 || data[len - 2] != 0x7E {
+    let [.., check, 0x38, 0x7E, flag] = data else {
+        return Err(SourceError::Other("Failed to decrypt image".to_owned()));
+    };
+    if len < 68 || !matches!(flag, 0x91 | 0x92) {
         return Err(SourceError::Other("Failed to decrypt image".to_owned()));
     }
-    let shuffled = match data[len - 1] {
-        0x91 => false,
-        0x92 => true,
-        _ => return Err(SourceError::Other("Failed to decrypt image".to_owned())),
-    };
+    let shuffled = *flag == 0x92;
     let key_units: Vec<u16> = key.encode_utf16().collect();
     if key_units.is_empty() {
         return Err(SourceError::Other("Failed to decrypt image".to_owned()));
@@ -96,6 +98,7 @@ pub fn decrypt(data: &[u8], key: &str) -> Result<(Vec<u8>, Option<&'static str>)
     let total_len = len - 36;
     let scramble_len = 1024.min(total_len - 32);
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_possible_wrap,
         reason = "hash uses low 16 bits of total_len matching Kotlin totalLen.toInt()"
@@ -106,37 +109,68 @@ pub fn decrypt(data: &[u8], key: &str) -> Result<(Vec<u8>, Option<&'static str>)
 
     let mut checksum: u8 = 0x5A;
     let mut header = [0u8; 32];
-    for i in 0..32 {
+    for (i, (dest, mask)) in header.iter_mut().zip(header_mask).enumerate() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "XOR with key char code low byte matching Kotlin"
         )]
-        let key_byte = key_units[(i * 13 + 3) % key_units.len()] as u8;
-        let byte = data[total_len + i] ^ key_byte ^ header_mask[i];
+        let key_byte = *key_units
+            .get((i * 13 + 3) % key_units.len())
+            .ok_or_else(|| SourceError::Other("invalid key_units index".to_owned()))?
+            as u8;
+        let byte = *data
+            .get(total_len + i)
+            .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?
+            ^ key_byte
+            ^ mask;
         checksum ^= byte;
-        header[i] = byte;
+        *dest = byte;
     }
-    if (data[len - 4] ^ 0xA5) != checksum {
+    if (*check ^ 0xA5) != checksum {
         return Err(SourceError::Other("Failed to decrypt image".to_owned()));
     }
 
     let mut image = Vec::with_capacity(total_len);
     image.extend_from_slice(&header);
-    for (i, &enc) in data[32..32 + scramble_len].iter().enumerate() {
+    for (i, &enc) in data
+        .get(32..32 + scramble_len)
+        .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?
+        .iter()
+        .enumerate()
+    {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "XOR with key char code low byte matching Kotlin"
         )]
-        let key_byte = key_units[(i * 7 + 11) % key_units.len()] as u8;
-        let byte = enc ^ key_byte ^ body_mask[i];
+        let key_byte = *key_units
+            .get((i * 7 + 11) % key_units.len())
+            .ok_or_else(|| SourceError::Other("invalid key_units index".to_owned()))?
+            as u8;
+        let byte = enc
+            ^ key_byte
+            ^ *body_mask
+                .get(i)
+                .ok_or_else(|| SourceError::Other("invalid body_mask index".to_owned()))?;
         image.push(byte.rotate_left(4));
     }
-    image.extend_from_slice(&data[32 + scramble_len..total_len]);
+    image.extend_from_slice(
+        data.get(32 + scramble_len..total_len)
+            .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?,
+    );
 
     if !shuffled {
         return Ok((image, None));
     }
 
+    decode_shuffled(image, key)
+}
+
+fn decode_shuffled(
+    image: Vec<u8>,
+    key: &str,
+) -> Result<(Vec<u8>, Option<&'static str>), SourceError> {
     let decoded = image::load_from_memory(&image)
         .map_err(|error| SourceError::Other(format!("failed to decode protected image: {error}")))?
         .to_rgba8();
@@ -155,6 +189,7 @@ pub fn decrypt(data: &[u8], key: &str) -> Result<(Vec<u8>, Option<&'static str>)
 
 fn unshuffle(image: &RgbaImage, strip_height: u32, key: &str) -> Result<RgbaImage, SourceError> {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_possible_wrap,
         reason = "STRIPS is 16"
@@ -162,7 +197,9 @@ fn unshuffle(image: &RgbaImage, strip_height: u32, key: &str) -> Result<RgbaImag
     let mut rng = XorShift32(hash(&format!("{key}_imip_s25"), STRIPS as i32));
     let mut strips: [usize; STRIPS] = std::array::from_fn(|i| i);
     for i in (1..STRIPS).rev() {
-        let j = (rng.next().cast_unsigned() & 0x7FFF_FFFF) as usize % (i + 1);
+        let j = usize::try_from(rng.next().cast_unsigned() & 0x7FFF_FFFF)
+            .map_err(|_error| SourceError::Other("invalid strip index".to_owned()))?
+            % (i + 1);
         strips.swap(i, j);
     }
     let width = image.width();
@@ -204,7 +241,7 @@ mod tests {
         let masked_urls: Vec<u8> = urls_json
             .bytes()
             .enumerate()
-            .map(|(i, b)| b ^ rng.next_byte() ^ plain_key.as_bytes()[i % 32])
+            .map(|(i, b)| b ^ rng.next_byte() ^ *plain_key.as_bytes().get(i % 32).unwrap())
             .collect();
 
         let (key, urls) = unlock(
@@ -236,16 +273,23 @@ mod tests {
 
         let mut blob = vec![0xEEu8; 32];
         for i in 0..scramble_len {
-            let rotated = plain[32 + i].rotate_left(4);
-            blob.push(rotated ^ key_bytes[(i * 7 + 11) % key_bytes.len()] ^ body_mask[i]);
+            let rotated = plain.get(32 + i).unwrap().rotate_left(4);
+            blob.push(
+                rotated
+                    ^ *key_bytes.get((i * 7 + 11) % key_bytes.len()).unwrap()
+                    ^ *body_mask.get(i).unwrap(),
+            );
         }
-        blob.extend_from_slice(&plain[32 + scramble_len..]);
+        blob.extend_from_slice(plain.get(32 + scramble_len..).unwrap());
 
         let mut checksum = 0x5Au8;
         for i in 0..32 {
-            let b = plain[i];
+            let b = *plain.get(i).unwrap();
             checksum ^= b;
-            blob.push(b ^ key_bytes[(i * 13 + 3) % key_bytes.len()] ^ header_mask[i]);
+            blob.push(
+                b ^ *key_bytes.get((i * 13 + 3) % key_bytes.len()).unwrap()
+                    ^ *header_mask.get(i).unwrap(),
+            );
         }
         blob.push(checksum ^ 0xA5);
         blob.push(0x38);

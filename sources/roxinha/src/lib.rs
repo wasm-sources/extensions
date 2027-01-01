@@ -33,7 +33,7 @@ const SESSION_ERRORS: &[&str] = &[
     "usuario inativo ou nao encontrado",
 ];
 
-const SORT_OPTIONS: &[&str] = &["title", "updated", "views", "rating"];
+const SORT_OPTIONS: &[&str; 4] = &["title", "updated", "views", "rating"];
 const SORT_NAMES: &[&str] = &["Título", "Atualização", "Visualizações", "Avaliação"];
 const STATUS_VALUES: &[&str] = &["", "ongoing", "completed"];
 const STATUS_NAMES: &[&str] = &["Todos", "Em andamento", "Concluído"];
@@ -263,7 +263,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -285,16 +285,16 @@ fn build_search_url(
         "{BASE_URL}/api/manga/search/advanced?limit={PAGE_SIZE}&offset={offset}&mode=default"
     );
     if !query.trim().is_empty() {
-        let _ = write!(url, "&q={}", query_encode(query));
+        let _formatted = write!(url, "&q={}", query_encode(query));
     }
     let order = if sort.ascending { "ASC" } else { "DESC" };
-    let _ = write!(
+    let _formatted = write!(
         url,
         "&sort={}&order={order}",
-        query_encode(SORT_OPTIONS[index])
+        query_encode(SORT_OPTIONS.get(index).unwrap_or(&SORT_OPTIONS[0]))
     );
     if with_filters {
-        let _ = write!(
+        let _formatted = write!(
             url,
             "&status={}&type={}",
             query_encode(status),
@@ -746,7 +746,7 @@ impl Source for Roxinha {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

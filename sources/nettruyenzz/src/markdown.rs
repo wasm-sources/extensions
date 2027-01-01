@@ -38,7 +38,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -53,7 +57,7 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_children(&mut raw, element, false, base);
     let mut cleaned = String::with_capacity(raw.len());
@@ -124,7 +128,11 @@ fn append_children(out: &mut String, parent: ElementRef<'_>, bold: bool, base: &
                     append_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -181,7 +189,12 @@ fn append_emphasis(
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalise_whitespace(&text.text).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let before = out.chars().last();
     let opens = !(before.is_some_and(char::is_alphanumeric)
@@ -203,7 +216,7 @@ fn has_empty_path(href: &str) -> bool {
         return false;
     };
     rest.find(['/', '?', '#'])
-        .is_none_or(|end| rest.as_bytes()[end] != b'/')
+        .is_none_or(|end| rest.as_bytes().get(end) != Some(&b'/'))
 }
 
 fn jsoup_abs_url(base: &Url, href: &str) -> Option<String> {
@@ -268,7 +281,11 @@ fn append_list(out: &mut String, list: ElementRef<'_>, ordered: bool, bold: bool
                     append_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }

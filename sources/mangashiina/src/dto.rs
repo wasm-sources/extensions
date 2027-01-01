@@ -3,12 +3,12 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 
 #[derive(Deserialize)]
-pub struct CatalogDto {
+pub(crate) struct CatalogDto {
     pub mangas: Vec<MangaDto>,
 }
 
 #[derive(Deserialize, Clone)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: i32,
     pub titulo: String,
     portada: Option<String>,
@@ -24,7 +24,7 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct DetailsDto {
+pub(crate) struct DetailsDto {
     titulo: String,
     #[serde(rename = "titulo_original")]
     titulo_original: Option<String>,
@@ -37,12 +37,12 @@ pub struct DetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersDto {
+pub(crate) struct ChaptersDto {
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i32,
     #[serde(rename = "chapter_number")]
     chapter_number: f64,
@@ -54,25 +54,25 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     #[serde(default)]
     pub images: Vec<String>,
 }
 
 #[derive(Deserialize, Clone)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     pub types: Vec<String>,
     pub genres: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesRefDto {
+pub(crate) struct SeriesRefDto {
     #[serde(rename = "ero_seri")]
     pub ero_seri: String,
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.titulo.clone()),
@@ -84,7 +84,7 @@ impl MangaDto {
 }
 
 impl DetailsDto {
-    pub fn to_smanga(&self, manga_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, manga_url: &str) -> SManga {
         let mut genre_names: Vec<String> = Vec::new();
         for name in self.tipo.iter().chain(self.genres.iter()) {
             if !genre_names.contains(name) {
@@ -131,10 +131,11 @@ impl DetailsDto {
 
 impl ChapterDto {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.id.to_string(),
             name: if self.is_paid {
@@ -155,7 +156,7 @@ impl ChapterDto {
     }
 }
 
-pub fn manga_memo(id: &str) -> Map<String, Value> {
+pub(crate) fn manga_memo(id: &str) -> Map<String, Value> {
     let mut memo = Map::new();
     memo.insert("id".to_owned(), Value::from(id));
     memo

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const CATEGORY_NAME: &str = "分类";
+pub(crate) const CATEGORY_NAME: &str = "分类";
 
 const CATEGORY_OPTIONS: &[(&str, Option<&str>)] = &[
     ("全部分类", None),
@@ -74,7 +74,7 @@ const CATEGORY_OPTIONS: &[(&str, Option<&str>)] = &[
 ];
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![Filter::Select {
         name: CATEGORY_NAME.to_owned(),
         values: CATEGORY_OPTIONS
@@ -86,7 +86,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected_slug(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_slug(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .filter(|change| change.position == 0)

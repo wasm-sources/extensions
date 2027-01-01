@@ -10,7 +10,7 @@ struct Field<'a> {
     value: Value<'a>,
 }
 
-pub struct Message<'a> {
+pub(crate) struct Message<'a> {
     fields: Vec<Field<'a>>,
 }
 
@@ -42,7 +42,7 @@ fn fields(bytes: &[u8]) -> Result<Vec<Field<'_>>, SourceError> {
     let mut index = 0_usize;
     while index < bytes.len() {
         let key = varint(bytes, &mut index)?;
-        let number = u32::try_from(key >> 3).map_err(|_| malformed("field number"))?;
+        let number = u32::try_from(key >> 3).map_err(|_error| malformed("field number"))?;
         match key & 0x7 {
             0 => {
                 let value = varint(bytes, &mut index)?;
@@ -53,15 +53,19 @@ fn fields(bytes: &[u8]) -> Result<Vec<Field<'_>>, SourceError> {
             }
             1 => index += 8,
             2 => {
-                let length =
-                    usize::try_from(varint(bytes, &mut index)?).map_err(|_| malformed("length"))?;
+                let length = usize::try_from(varint(bytes, &mut index)?)
+                    .map_err(|_error| malformed("length"))?;
                 let end = index
                     .checked_add(length)
                     .filter(|end| *end <= bytes.len())
                     .ok_or_else(|| malformed("truncated field"))?;
                 out.push(Field {
                     number,
-                    value: Value::Bytes(&bytes[index..end]),
+                    value: Value::Bytes(
+                        bytes
+                            .get(index..end)
+                            .ok_or_else(|| SourceError::Other("invalid bytes index".to_owned()))?,
+                    ),
                 });
                 index = end;
             }
@@ -76,7 +80,7 @@ fn fields(bytes: &[u8]) -> Result<Vec<Field<'_>>, SourceError> {
 }
 
 impl<'a> Message<'a> {
-    pub fn parse(bytes: &'a [u8]) -> Result<Self, SourceError> {
+    pub(crate) fn parse(bytes: &'a [u8]) -> Result<Self, SourceError> {
         Ok(Self {
             fields: fields(bytes)?,
         })
@@ -89,21 +93,21 @@ impl<'a> Message<'a> {
             .map(|field| &field.value)
     }
 
-    pub fn int(&self, number: u32) -> Option<i64> {
+    pub(crate) fn int(&self, number: u32) -> Option<i64> {
         match self.values(number).last()? {
             Value::Varint(value) => Some(i64::from_ne_bytes(value.to_ne_bytes())),
             Value::Bytes(_) => None,
         }
     }
 
-    pub fn string(&self, number: u32) -> Option<String> {
+    pub(crate) fn string(&self, number: u32) -> Option<String> {
         match self.values(number).last()? {
             Value::Bytes(bytes) => Some(String::from_utf8_lossy(bytes).into_owned()),
             Value::Varint(_) => None,
         }
     }
 
-    pub fn strings(&self, number: u32) -> Vec<String> {
+    pub(crate) fn strings(&self, number: u32) -> Vec<String> {
         self.values(number)
             .filter_map(|value| match value {
                 Value::Bytes(bytes) => Some(String::from_utf8_lossy(bytes).into_owned()),
@@ -112,14 +116,14 @@ impl<'a> Message<'a> {
             .collect()
     }
 
-    pub fn message(&self, number: u32) -> Result<Option<Self>, SourceError> {
+    pub(crate) fn message(&self, number: u32) -> Result<Option<Self>, SourceError> {
         match self.values(number).last() {
             Some(Value::Bytes(bytes)) => Self::parse(bytes).map(Some),
             _ => Ok(None),
         }
     }
 
-    pub fn messages(&self, number: u32) -> Result<Vec<Self>, SourceError> {
+    pub(crate) fn messages(&self, number: u32) -> Result<Vec<Self>, SourceError> {
         self.values(number)
             .filter_map(|value| match value {
                 Value::Bytes(bytes) => Some(Self::parse(bytes)),

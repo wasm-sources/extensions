@@ -2,30 +2,30 @@ use ext_common::api::{Filter, FilterChange, TriState};
 
 use crate::dto::FilterOption;
 
-pub const COUNTRY_VALUES: [(&str, &str); 5] = [
+pub(crate) const COUNTRY_VALUES: [(&str, &str); 5] = [
     ("Tất cả", ""),
     ("Nhật Bản", "nhat-ban"),
     ("Trung Quốc", "trung-quoc"),
     ("Hàn Quốc", "han-quoc"),
     ("Việt Nam", "viet-nam"),
 ];
-pub const STATUS_VALUES: [(&str, &str); 3] = [
+pub(crate) const STATUS_VALUES: [(&str, &str); 3] = [
     ("Tất cả", ""),
     ("Đang tiến hành", "ongoing"),
     ("Đã hoàn thành", "completed"),
 ];
-pub const SORT_VALUES: [(&str, &str); 4] = [
+pub(crate) const SORT_VALUES: [(&str, &str); 4] = [
     ("Mới cập nhật", "date"),
     ("Xem nhiều nhất", "views"),
     ("Tiêu đề A-Z", "title"),
     ("Yêu thích nhiều nhất", "favorites"),
 ];
-pub const AGE_VALUES: [(&str, &str); 3] = [
+pub(crate) const AGE_VALUES: [(&str, &str); 3] = [
     ("Tất cả", ""),
     ("Không 18+", "non_18"),
     ("18+ (Người lớn)", "is_18"),
 ];
-pub const CHAPTER_VALUES: [(&str, &str); 5] = [
+pub(crate) const CHAPTER_VALUES: [(&str, &str); 5] = [
     ("Tất cả", ""),
     ("Một chương (Oneshot)", "one"),
     ("2 - 10 chương", "two_ten"),
@@ -45,7 +45,7 @@ fn select(name: &str, values: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn build_filters(
+pub(crate) fn build_filters(
     categories: Option<&[FilterOption]>,
     genres: Option<&[FilterOption]>,
 ) -> Vec<Filter> {
@@ -81,7 +81,7 @@ pub fn build_filters(
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub country: usize,
     pub status: usize,
     pub sort: usize,
@@ -92,10 +92,10 @@ pub struct SearchState {
 }
 
 impl SearchState {
-    pub fn from_changes(changes: &[FilterChange], genre_count: usize) -> Self {
-        let mut state = SearchState {
+    pub(crate) fn from_changes(changes: &[FilterChange], genre_count: usize) -> Self {
+        let mut state = Self {
             genres: vec![TriState::Ignore; genre_count],
-            ..SearchState::default()
+            ..Self::default()
         };
         for change in changes {
             match change.position {
@@ -120,17 +120,41 @@ impl SearchState {
         state
     }
 
-    pub fn pairs<'a>(
+    pub(crate) fn pairs<'a>(
         &'a self,
         category_values: &'a [String],
         genres: &'a [FilterOption],
     ) -> Vec<(&'a str, String)> {
         let mut pairs = Vec::new();
-        push_part(&mut pairs, "country", &COUNTRY_VALUES[self.country]);
-        push_part(&mut pairs, "status", &STATUS_VALUES[self.status]);
-        push_part(&mut pairs, "orderby", &SORT_VALUES[self.sort]);
-        push_part(&mut pairs, "age_rating", &AGE_VALUES[self.age]);
-        push_part(&mut pairs, "chapters_range", &CHAPTER_VALUES[self.chapters]);
+        push_part(
+            &mut pairs,
+            "country",
+            COUNTRY_VALUES
+                .get(self.country)
+                .unwrap_or(&COUNTRY_VALUES[0]),
+        );
+        push_part(
+            &mut pairs,
+            "status",
+            STATUS_VALUES.get(self.status).unwrap_or(&STATUS_VALUES[0]),
+        );
+        push_part(
+            &mut pairs,
+            "orderby",
+            SORT_VALUES.get(self.sort).unwrap_or(&SORT_VALUES[0]),
+        );
+        push_part(
+            &mut pairs,
+            "age_rating",
+            AGE_VALUES.get(self.age).unwrap_or(&AGE_VALUES[0]),
+        );
+        push_part(
+            &mut pairs,
+            "chapters_range",
+            CHAPTER_VALUES
+                .get(self.chapters)
+                .unwrap_or(&CHAPTER_VALUES[0]),
+        );
         if let Some(category) = self.category
             && let Some(slug) = category_values.get(category)
             && !slug.is_empty()

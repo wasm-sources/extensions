@@ -2,7 +2,7 @@ use chrono::{FixedOffset, NaiveDateTime, TimeZone};
 
 const SHANGHAI_OFFSET_SECONDS: i32 = 8 * 3600;
 
-pub fn parse_date_time(value: Option<&str>) -> i64 {
+pub(crate) fn parse_date_time(value: Option<&str>) -> i64 {
     let Some(value) = value else {
         return 0;
     };
@@ -19,7 +19,7 @@ pub fn parse_date_time(value: Option<&str>) -> i64 {
 }
 
 #[must_use]
-pub fn group_digits(value: i64) -> String {
+pub(crate) fn group_digits(value: i64) -> String {
     let digits = value.unsigned_abs().to_string();
     let mut out = String::with_capacity(digits.len() + digits.len() / 3 + 1);
     if value < 0 {

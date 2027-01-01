@@ -30,7 +30,7 @@ fn unit_of(text: &str) -> Option<Unit> {
     }
 }
 
-pub fn parse_relative_date(text: Option<&str>, now: i64) -> i64 {
+pub(crate) fn parse_relative_date(text: Option<&str>, now: i64) -> i64 {
     let Some(text) = text else {
         return 0;
     };

@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub resultados: Vec<MangaEntry>,
     pub page: i32,
     #[serde(rename = "total_pages")]
@@ -9,7 +9,7 @@ pub struct MangaListDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaEntry {
+pub(crate) struct MangaEntry {
     pub slug: String,
     pub titulo: String,
     pub portada: Option<String>,

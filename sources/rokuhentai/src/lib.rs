@@ -226,7 +226,11 @@ fn parse_manga(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceErro
     let head = href
         .rsplit_once('/')
         .map_or(href.as_str(), |(head, _)| head);
-    let url = format!("{head}#{},{}", parts[0], parse_date(parts[1]));
+    let url = format!(
+        "{head}#{},{}",
+        *parts.first().ok_or(SourceError::NotFound)?,
+        parse_date(parts.get(1).ok_or(SourceError::NotFound)?)
+    );
     let title = element
         .select(&parse_selector(".site-manga-card__title--primary")?)
         .next()
@@ -452,7 +456,7 @@ impl Source for Rokuhentai {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -485,7 +489,7 @@ fn encode_component(input: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

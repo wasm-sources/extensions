@@ -2,12 +2,12 @@ use ext_common::api::{Page, SourceError};
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -22,7 +22,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -30,7 +30,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
 }
 
 #[must_use]
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     for attr in ["data-lazy-src", "data-src", "data-cfsrc"] {
         if el.attr(attr).is_some() {
             return abs_url(base, el, attr);
@@ -40,12 +40,12 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
 }
 
 #[derive(Debug, PartialEq, Eq)]
-pub struct PostForm {
+pub(crate) struct PostForm {
     pub action: String,
     pub fields: Vec<(String, String)>,
 }
 
-pub fn extract_post_form(doc: &Html) -> Result<Option<PostForm>, SourceError> {
+pub(crate) fn extract_post_form(doc: &Html) -> Result<Option<PostForm>, SourceError> {
     let form_sel = parse_selector("form[method=post]")?;
     let Some(form) = doc.select(&form_sel).next() else {
         return Ok(None);
@@ -64,7 +64,7 @@ pub fn extract_post_form(doc: &Html) -> Result<Option<PostForm>, SourceError> {
     Ok(Some(PostForm { action, fields }))
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     base: &Url,
     block_img_pages: bool,
@@ -122,7 +122,8 @@ mod tests {
 
     #[test]
     fn parses_default_and_block_img_pages() -> Result<(), SourceError> {
-        let base = Url::parse("https://example.org/ver/a/ch-1").unwrap();
+        let base = Url::parse("https://example.org/ver/a/ch-1")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
         let default_doc = Html::parse_document(
             r#"<main class="contenedor read">
                 <img data-lazy-src="/lazy.jpg" src="/fallback.jpg">
@@ -150,7 +151,11 @@ mod tests {
         let block_pages = parse_pages(&block_doc, &base, true)?;
         assert_eq!(block_pages.len(), 1);
         assert_eq!(
-            block_pages[0].image_url.as_deref(),
+            block_pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://example.org/b1.webp")
         );
         Ok(())

@@ -12,12 +12,12 @@ struct State {
     key3: [i32; 32],
 }
 
-pub struct Decoded {
+pub(crate) struct Decoded {
     pub json: String,
     pub keys: Vec<[i32; 32]>,
 }
 
-pub fn decode(data: &str) -> Result<Decoded, String> {
+pub(crate) fn decode(data: &str) -> Result<Decoded, String> {
     let mut state = base64_decode(data)?;
     let filename_key = filename_key();
     mutate(0, &mut state);
@@ -54,41 +54,30 @@ fn b64_value(byte: u8) -> i32 {
 
 fn base64_decode(data: &str) -> Result<State, String> {
     let bytes = data.as_bytes();
-    if bytes.len() < 128 {
-        return Err("publus: header shorter than 128 characters".to_owned());
-    }
+    let (header, payload) = bytes
+        .split_at_checked(128)
+        .ok_or_else(|| "publus: header shorter than 128 characters".to_owned())?;
     let mut key1 = [0_i32; 32];
     let mut key2 = [0_i32; 32];
     let mut key3 = [0_i32; 32];
+    let decoded = header.as_chunks::<4>().0.iter().flat_map(|chunk| {
+        let [a, b, c, d] = chunk.map(b64_value);
+        [
+            (a << 2) | (b >> 4),
+            ((b & 15) << 4) | (c >> 2),
+            ((c & 3) << 6) | d,
+        ]
+    });
+    for (slot, byte) in key1
+        .iter_mut()
+        .chain(&mut key2)
+        .chain(&mut key3)
+        .zip(decoded)
     {
-        let targets = [&mut key1, &mut key2, &mut key3];
-        let mut target = 0_usize;
-        let mut d_idx = 0_usize;
-        let mut s = 0_usize;
-        while s < 128 {
-            let c1 = b64_value(bytes[s]);
-            let c2 = b64_value(bytes[s + 1]);
-            let c3 = b64_value(bytes[s + 2]);
-            let c4 = b64_value(bytes[s + 3]);
-            s += 4;
-            targets[target][d_idx] = (c1 << 2) | (c2 >> 4);
-            d_idx += 1;
-            if s == 88 {
-                target = 2;
-                d_idx = 0;
-            }
-            targets[target][d_idx] = ((c2 & 15) << 4) | (c3 >> 2);
-            d_idx += 1;
-            if s == 44 {
-                target = 1;
-                d_idx = 0;
-            }
-            targets[target][d_idx] = ((c3 & 3) << 6) | c4;
-            d_idx += 1;
-        }
+        *slot = byte;
     }
     let body = STANDARD
-        .decode(&bytes[128..])
+        .decode(payload)
         .map_err(|error| format!("publus: invalid payload: {error}"))?;
     Ok(State {
         payload: body.iter().map(|byte| i32::from(*byte)).collect(),
@@ -162,8 +151,11 @@ fn transform(values: &mut [i32], length: usize, weight: i32, xor_sum: i32) {
         };
         let mut run_sum = weight;
         let mut run_xor = xor_sum;
-        for slot in 0..chunk {
-            let mut value = values[cursor + slot];
+        let Some(block) = values.get_mut(cursor..block_end) else {
+            break;
+        };
+        for (dest, &mut input) in buffer.iter_mut().zip(&mut *block) {
+            let mut value = input;
             if k_flag {
                 value = ((0x55 & value) << 1) | ((value >> 1) & 0x55);
             }
@@ -173,7 +165,7 @@ fn transform(values: &mut [i32], length: usize, weight: i32, xor_sum: i32) {
             if m_flag {
                 value = ((0x0F & value) << 4) | ((value >> 4) & 0x0F);
             }
-            buffer[slot] = value;
+            *dest = value;
             run_sum = (run_sum + value) & 255;
             run_xor ^= value;
         }
@@ -189,18 +181,15 @@ fn transform(values: &mut [i32], length: usize, weight: i32, xor_sum: i32) {
                 }
             }
         }
-        rotate(
-            &mut values[cursor..block_end],
-            &buffer,
-            chunk,
-            run_xor,
-            shift,
-            high_shift,
-        );
+        rotate(block, &buffer, chunk, run_xor, shift, high_shift);
         cursor = block_end;
     }
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The source cursor wraps within the current block of at most 32 bytes"
+)]
 fn rotate(
     data: &mut [i32],
     buffer: &[i32; 32],
@@ -255,6 +244,10 @@ fn block_swap(values: &mut [i32], start: usize, end: usize) {
     }
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The state has 256 slots and callers supply a nonempty key for modulo indexing"
+)]
 fn rc4_ksa(key: &[u8]) -> [u8; 256] {
     let mut s: [u8; 256] = [0; 256];
     for (index, value) in s.iter_mut().enumerate() {
@@ -268,6 +261,10 @@ fn rc4_ksa(key: &[u8]) -> [u8; 256] {
     s
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "Both permutation indices wrap modulo 256 in the 256-byte state"
+)]
 fn rc4(key: &[u8], data: &[u8]) -> Vec<u8> {
     let mut s = rc4_ksa(key);
     let mut out = Vec::with_capacity(data.len());
@@ -304,8 +301,8 @@ fn ints_through_rc4(values: &[i32], key: &[u8]) -> [i32; 32] {
 
 fn xor_loop(filename_key: &[i32], state: &mut State) {
     let s_box = rc4_ksa(&rc4_key(&[&state.key2, filename_key, &state.key3]));
-    for (index, value) in state.payload.iter_mut().enumerate() {
-        *value ^= i32::from(s_box[index % 256]);
+    for (value, &mask) in state.payload.iter_mut().zip(s_box.iter().cycle()) {
+        *value ^= i32::from(mask);
     }
 }
 
@@ -338,41 +335,20 @@ fn xor_keystream_down(state: &mut State, start: i64, key: &[u8]) {
 }
 
 fn mix(state: &mut State) {
-    let limit = state.payload.len().min(32);
-    let mut key1 = state.key1;
-    let mut key2 = state.key2;
-    let mut key3 = state.key3;
-    let mut payload = state.payload.clone();
-    for s in 0..limit {
-        let c = payload[s] ^ key1[s] ^ key2[s] ^ key3[s];
-        let first = usize::try_from((c & 0x0C) >> 2).unwrap_or(0);
-        let second = usize::try_from(c & 0x03).unwrap_or(0);
-        swap_slots(
-            &mut [&mut key1, &mut key2, &mut key3, &mut payload],
-            first,
-            second,
-            s,
-        );
-        let third = usize::try_from((c & 0xC0) >> 6).unwrap_or(0);
-        let fourth = usize::try_from((c & 0x30) >> 4).unwrap_or(0);
-        swap_slots(
-            &mut [&mut key1, &mut key2, &mut key3, &mut payload],
-            third,
-            fourth,
-            s,
-        );
+    for (((a, b), c), d) in state
+        .key1
+        .iter_mut()
+        .zip(&mut state.key2)
+        .zip(&mut state.key3)
+        .zip(&mut state.payload)
+    {
+        let mask = *a ^ *b ^ *c ^ *d;
+        let mut slots = [*a, *b, *c, *d];
+        let index = |shift: u32| usize::try_from((mask >> shift) & 3).unwrap_or(0);
+        slots.swap(index(2), index(0));
+        slots.swap(index(6), index(4));
+        [*a, *b, *c, *d] = slots;
     }
-    state.key1 = key1;
-    state.key2 = key2;
-    state.key3 = key3;
-    state.payload = payload;
-}
-
-fn swap_slots(arrays: &mut [&mut [i32]; 4], first: usize, second: usize, slot: usize) {
-    let first_value = arrays[first][slot];
-    let second_value = arrays[second][slot];
-    arrays[second][slot] = first_value;
-    arrays[first][slot] = second_value;
 }
 
 fn update_keys(filename_key: &[i32], state: &mut State) {
@@ -397,11 +373,10 @@ fn decrypt(filename_key: &[i32], state: &State) -> String {
     String::from_utf8_lossy(&rc4(&key, &data)).into_owned()
 }
 
-pub fn generate_filename(page_id: &str, keys: &[[i32; 32]], no: i32) -> String {
-    if keys.len() < 3 {
+pub(crate) fn generate_filename(page_id: &str, keys: &[[i32; 32]], no: i32) -> String {
+    let [k1, k2, k3, ..] = keys else {
         return format!("{page_id}/{no}.jpeg");
-    }
-    let (k1, k2, k3) = (&keys[0], &keys[1], &keys[2]);
+    };
     let b9w: Vec<i32> = k1
         .iter()
         .zip(k2)
@@ -416,15 +391,9 @@ pub fn generate_filename(page_id: &str, keys: &[[i32; 32]], no: i32) -> String {
         .collect();
     let path_length = i32::try_from(path_chars.len()).unwrap_or(0);
     let table_size = (1 + path_length) << 1;
-    let mut table = vec![0_i32; usize::try_from(table_size).unwrap_or(0)];
-    table[0] = 0;
-    table[1] = 59;
-    let mut position = 2_usize;
+    let mut table = vec![0, 59];
     for unit in &path_chars {
-        table[position] = unit >> 8;
-        position += 1;
-        table[position] = unit & 255;
-        position += 1;
+        table.extend([unit >> 8, unit & 255]);
     }
     let file_name_length = i32::try_from(file_name.len()).unwrap_or(0);
     let mut rounds = 3_i32;
@@ -439,6 +408,10 @@ pub fn generate_filename(page_id: &str, keys: &[[i32; 32]], no: i32) -> String {
     format!("{parent_folder}10{hash}.jpeg")
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The table is built from the path length and the key cursor wraps within the 32-byte key"
+)]
 fn scramble(
     b9w: &[i32],
     table: &[i32],
@@ -481,8 +454,11 @@ fn scramble(
 
 fn hash_string(hash_high: i32, hash_mid: i32, hash_low: i32, b9w: &[i32]) -> String {
     let mut values = [0_u8; 16];
-    for idx in (0..16).step_by(2) {
-        let key_byte = b9w[idx / 2];
+    for ((idx, pair), &key_byte) in (0..16)
+        .step_by(2)
+        .zip(values.as_chunks_mut::<2>().0)
+        .zip(b9w)
+    {
         let value = match idx {
             0 => ushr(hash_high, 13) ^ key_byte,
             2 => (ushr(hash_high, 5) & 0xFF) ^ key_byte,
@@ -494,8 +470,8 @@ fn hash_string(hash_high: i32, hash_mid: i32, hash_low: i32, b9w: &[i32]) -> Str
             14 => (hash_low & 0xFF) ^ key_byte,
             _ => 0,
         };
-        values[idx] = u8::try_from(char_value(value >> 4)).unwrap_or(0);
-        values[idx + 1] = u8::try_from(char_value(value & 15)).unwrap_or(0);
+        pair[0] = u8::try_from(char_value(value >> 4)).unwrap_or(0);
+        pair[1] = u8::try_from(char_value(value & 15)).unwrap_or(0);
     }
     values.iter().map(|value| char::from(*value)).collect()
 }

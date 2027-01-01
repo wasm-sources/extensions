@@ -245,7 +245,7 @@ fn query_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
         if byte <= 0x20 || byte >= 0x7f || QUERY_ENCODED.contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -452,7 +452,7 @@ impl Source for Novelcool {
         };
         let fetched = self.fetch(&url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

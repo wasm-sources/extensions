@@ -64,14 +64,14 @@ fn is_white(ch: char) -> bool {
     matches!(ch, ' ' | '\t' | '\n' | '\u{c}' | '\r' | '\u{1c}'..='\u{1f}')
 }
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     if !text.contains('&') {
         return text.to_owned();
     }
     Html::parse_fragment(text).root_element().text().collect()
 }
 
-pub fn inner_html(markup: &str, selector: &str) -> String {
+pub(crate) fn inner_html(markup: &str, selector: &str) -> String {
     let fragment = Html::parse_fragment(markup);
     if let Ok(selector) = Selector::parse(selector)
         && let Some(element) = fragment.select(&selector).next()
@@ -81,7 +81,7 @@ pub fn inner_html(markup: &str, selector: &str) -> String {
     fragment.root_element().inner_html()
 }
 
-pub fn document_text(html: &str) -> String {
+pub(crate) fn document_text(html: &str) -> String {
     let document = Html::parse_document(html);
     let mut out = String::new();
     push_text(document.root_element(), &mut out);
@@ -103,7 +103,11 @@ fn push_text(element: ElementRef<'_>, out: &mut String) {
                     push_text(child_element, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

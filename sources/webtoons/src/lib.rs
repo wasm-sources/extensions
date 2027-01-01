@@ -165,7 +165,7 @@ impl Webtoons {
     fn prefs(&self) -> Result<MutexGuard<'_, Prefs>, SourceError> {
         self.prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))
     }
 
     fn filter_hint(&self) -> &'static str {
@@ -428,21 +428,52 @@ impl Webtoons {
         let mut current_season = 1;
         let mut season_offset = 0.0_f32;
         for index in 0..chapters.len() {
-            if is_known(chapters[index].chapter_number) {
-                let original = chapters[index].chapter_number;
-                if chapters[index].season_number > current_season {
-                    current_season = chapters[index].season_number;
+            if is_known(
+                chapters
+                    .get(index)
+                    .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                    .chapter_number,
+            ) {
+                let original = chapters
+                    .get(index)
+                    .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                    .chapter_number;
+                if chapters
+                    .get(index)
+                    .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                    .season_number
+                    > current_season
+                {
+                    current_season = chapters
+                        .get(index)
+                        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                        .season_number;
                     if original <= max_chapter {
                         season_offset = max_chapter;
                     }
                 }
-                chapters[index].chapter_number = season_offset + original;
-                max_chapter = max_chapter.max(chapters[index].chapter_number);
+                chapters
+                    .get_mut(index)
+                    .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                    .chapter_number = season_offset + original;
+                max_chapter = max_chapter.max(
+                    chapters
+                        .get(index)
+                        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                        .chapter_number,
+                );
             } else {
-                chapters[index].chapter_number = if index == 0 {
+                chapters
+                    .get_mut(index)
+                    .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                    .chapter_number = if index == 0 {
                     0.0
                 } else {
-                    chapters[index - 1].chapter_number + 0.01
+                    chapters
+                        .get_mut(index - 1)
+                        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+                        .chapter_number
+                        + 0.01
                 };
             }
         }
@@ -771,16 +802,18 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_digit(bytes[index + 1]), hex_digit(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_digit),
+                bytes.get(index + 2).copied().and_then(hex_digit),
+            )
         {
             out.push(high * 16 + low);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
@@ -831,7 +864,12 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
             Node::Element(inner) if inner.name() == "br" || is_block(inner.name()) => {
                 push_space(&mut raw);
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.trim().to_owned()
@@ -877,7 +915,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(inner) if inner.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -938,6 +981,7 @@ fn episode_kind(webtoon: &Url) -> Result<&'static str, SourceError> {
 
 fn chapter_number(number: usize) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are small counts"
     )]
@@ -970,7 +1014,7 @@ fn encode_query_value(value: &str) -> String {
         {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -987,7 +1031,7 @@ fn encode_uri_component(value: &str) -> String {
         {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -1212,7 +1256,7 @@ impl Source for Webtoons {
         url.push_str("?keyword=");
         url.push_str(&encode_query_value(query));
         if page > 1 && search_type(filters).is_some() {
-            let _ = write!(url, "&page={page}");
+            let _formatted = write!(url, "&page={page}");
         }
         let (document, _) = self.get_document(url).await?;
         let base = Url::parse(&format!("{BASE_URL}/"))
@@ -1299,7 +1343,7 @@ impl Source for Webtoons {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -1,4 +1,4 @@
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("unselected", ""),
     ("Top 3 days", "/top3/"),
     ("Top 7 days", "/top7/"),

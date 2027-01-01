@@ -6,12 +6,12 @@ use ext_common::api::SourceError;
 type Aes128CbcDecryptor = Decryptor<Aes128>;
 type Aes256CbcDecryptor = Decryptor<Aes256>;
 
-pub struct Cipher<'a> {
+pub(crate) struct Cipher<'a> {
     pub key: &'a str,
     pub iv: &'a str,
 }
 
-pub fn split_fragment(image_url: &str) -> (&str, Option<Cipher<'_>>) {
+pub(crate) fn split_fragment(image_url: &str) -> (&str, Option<Cipher<'_>>) {
     let Some((request_url, fragment)) = image_url.split_once('#') else {
         return (image_url, None);
     };
@@ -21,22 +21,22 @@ pub fn split_fragment(image_url: &str) -> (&str, Option<Cipher<'_>>) {
     }
 }
 
-pub fn decrypt(body: &[u8], cipher: &Cipher<'_>) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decrypt(body: &[u8], cipher: &Cipher<'_>) -> Result<Vec<u8>, SourceError> {
     let key = decode_hex(cipher.key)?;
     let iv = decode_hex(cipher.iv)?;
     let mut buffer = body.to_vec();
     let plain = match key.len() {
         16 => Aes128CbcDecryptor::new_from_slices(&key, &iv)
-            .map_err(|_| bad_key())?
+            .map_err(|_error| bad_key())?
             .decrypt_padded_mut::<Pkcs7>(&mut buffer)
             .map(<[u8]>::to_vec),
         32 => Aes256CbcDecryptor::new_from_slices(&key, &iv)
-            .map_err(|_| bad_key())?
+            .map_err(|_error| bad_key())?
             .decrypt_padded_mut::<Pkcs7>(&mut buffer)
             .map(<[u8]>::to_vec),
         _ => return Err(bad_key()),
     };
-    plain.map_err(|_| SourceError::Other("could not decrypt the image".to_owned()))
+    plain.map_err(|_error| SourceError::Other("could not decrypt the image".to_owned()))
 }
 
 fn bad_key() -> SourceError {

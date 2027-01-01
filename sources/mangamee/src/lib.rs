@@ -290,7 +290,7 @@ fn okhttp_encode(input: &str) -> String {
         if ch.is_ascii_graphic() && !EXCLUDED.contains(&ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -310,8 +310,8 @@ fn xor(bytes: &mut [u8], key: &[u8]) {
     if key.is_empty() {
         return;
     }
-    for (index, byte) in bytes.iter_mut().enumerate() {
-        *byte ^= key[index % key.len()];
+    for (byte, &mask) in bytes.iter_mut().zip(key.iter().cycle()) {
+        *byte ^= mask;
     }
 }
 
@@ -546,21 +546,22 @@ impl Source for Mangamee {
         progress: Option<Sender<i32>>,
     ) -> Result<Fetched, SourceError> {
         let url = self.image_url(page).await?;
-        let (plain, key) = url
-            .split_once('#')
-            .map_or((url.clone(), None), |(plain, fragment)| {
+        let (plain, key) = url.split_once('#').map_or_else(
+            || (url.clone(), None),
+            |(plain, fragment)| {
                 let key = fragment
                     .strip_prefix("key=")
                     .map(decode_hex)
                     .filter(|key| !key.is_empty());
                 (plain.to_owned(), key)
-            });
+            },
+        );
         let mut fetched = self.fetch_to_file(&plain).await?;
         if let Some(key) = key {
             xor(&mut fetched.body, &key);
         }
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

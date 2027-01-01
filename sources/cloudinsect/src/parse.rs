@@ -27,7 +27,7 @@ fn cover_url(style: &str, base_url: &str) -> Option<String> {
     (!path.trim().is_empty()).then(|| format!("{base_url}/{path}"))
 }
 
-pub fn parse_manga(body: &str, base_url: &str, attr: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga(body: &str, base_url: &str, attr: &str) -> Result<SManga, SourceError> {
     let doc = Html::parse_document(body);
     let root = doc.root_element();
     let title = select_first(root, "#site-title")?.ok_or_else(|| missing("#site-title"))?;
@@ -55,7 +55,11 @@ fn encoded_path(absolute: &str) -> String {
     Url::parse(absolute).map_or_else(|_| absolute.to_owned(), |url| url.path().to_owned())
 }
 
-pub fn parse_chapters(body: &str, base: &Url, attr: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    body: &str,
+    base: &Url,
+    attr: &str,
+) -> Result<Vec<SChapter>, SourceError> {
     let doc = Html::parse_document(body);
     let mut chapters = Vec::new();
     for row in select_all(doc.root_element(), "nav.catalog a.chapter-row")? {
@@ -116,7 +120,7 @@ fn image_page(index: usize, url: String) -> Page {
     }
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     body: &str,
     base: &Url,
     site_lang: &str,
@@ -176,7 +180,7 @@ mod tests {
         let pages = parse_pages(body, &base, "en", "data-en").expect("image-only chapter");
         assert_eq!(pages.len(), 1);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://cloudinsect.com/images/1.jpg")
         );
     }

@@ -27,7 +27,7 @@ struct Tag {
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Archive {
+pub(crate) struct Archive {
     pub hash: String,
     pub pages: i32,
     title: String,
@@ -42,7 +42,12 @@ pub struct Archive {
 
 fn fallback(body: &[u8]) -> Option<Archive> {
     let root: Value = serde_json::from_slice(body).ok()?;
-    let data = root["nodes"].as_array()?.last()?["data"].as_array()?;
+    let data = root
+        .pointer("/nodes")
+        .unwrap_or(&serde_json::Value::Null)
+        .as_array()?
+        .last()?["data"]
+        .as_array()?;
     let indices = data.get(1)?.as_object()?;
     let mut fields = serde_json::Map::new();
     for key in [

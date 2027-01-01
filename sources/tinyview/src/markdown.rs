@@ -15,7 +15,7 @@ static MARKDOWN_INNER_SPACE: LazyLock<Option<Regex>> =
 static MARKDOWN_LINE_BREAKS: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n+").ok());
 static MARKDOWN_BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub fn render(html: &str, base: &Url) -> Option<String> {
+pub(crate) fn render(html: &str, base: &Url) -> Option<String> {
     let doc = Html::parse_document(html);
     let body_sel = Selector::parse("body").ok()?;
     let body = doc.select(&body_sel).next()?;
@@ -77,7 +77,7 @@ fn escape_markdown_backticks(text: &str) -> String {
     out
 }
 
-pub fn escape_markdown_syntax(text: &str) -> String {
+pub(crate) fn escape_markdown_syntax(text: &str) -> String {
     let deindented = MARKDOWN_INDENT.as_ref().map_or_else(
         || text.to_owned(),
         |re| re.replace_all(text, "").into_owned(),
@@ -198,7 +198,11 @@ fn append_node(
                 }
             }
         }
-        _ => {}
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::ProcessingInstruction(_) => {}
     }
 }
 
@@ -260,7 +264,12 @@ fn append_emphasis(
 fn next_text_character(element: ElementRef<'_>) -> Option<char> {
     element.next_siblings().find_map(|node| match node.value() {
         Node::Text(text) => Some(normalise(&text.text)).and_then(|text| text.chars().next()),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     })
 }
 
@@ -348,7 +357,7 @@ fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     }
 }
 
-pub fn encode_url(url: &str) -> String {
+pub(crate) fn encode_url(url: &str) -> String {
     url.replace(' ', "%20")
         .replace('(', "%28")
         .replace(')', "%29")

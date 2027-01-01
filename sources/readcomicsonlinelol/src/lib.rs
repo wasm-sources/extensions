@@ -152,7 +152,7 @@ impl ReadComicsOnlineLol {
         if segments.first() != Some(&"comic") || segments.len() < 2 {
             return Ok(None);
         }
-        let manga_url = format!("/comic/{}", segments[1]);
+        let manga_url = format!("/comic/{}", *segments.get(1).ok_or(SourceError::NotFound)?);
         let status = self.status_of(&manga_url).await.unwrap_or(0);
         let doc = self.get_doc(format!("{BASE_URL}{manga_url}")).await?;
         let Some(series) = Self::series(&doc) else {
@@ -446,7 +446,7 @@ impl Source for ReadComicsOnlineLol {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -470,13 +470,19 @@ mod tests {
     fn filters_keep_the_original_order_and_options() {
         let futures = futures_list();
         assert_eq!(futures.len(), 4);
-        match &futures[3] {
+        match futures.get(3).unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Genre");
                 assert_eq!(values.first().map(String::as_str), Some("All"));
                 assert_eq!(values.last().map(String::as_str), Some("Supernatural"));
             }
-            _ => panic!("expected a select"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("expected a select"),
         }
     }
 

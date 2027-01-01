@@ -5,14 +5,14 @@ use ext_common::api::SourceError;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BrowseData {
+pub(crate) struct BrowseData {
     pub comics_and_ads: Vec<Value>,
     pub number_of_pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BrowseComic {
+pub(crate) struct BrowseComic {
     pub id: i64,
     pub name: String,
     pub slug: String,
@@ -26,13 +26,13 @@ pub struct BrowseComic {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicPageData {
+pub(crate) struct ComicPageData {
     pub comic: Option<Comic>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Comic {
+pub(crate) struct Comic {
     pub id: i64,
     pub name: String,
     pub slug: String,
@@ -54,7 +54,7 @@ pub struct Comic {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicPage {
+pub(crate) struct ComicPage {
     pub token: String,
     pub page_number: i32,
     pub file_type: Option<String>,
@@ -62,19 +62,19 @@ pub struct ComicPage {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LinkedComic {
+pub(crate) struct LinkedComic {
     pub slug: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Artist {
+pub(crate) struct Artist {
     pub name: String,
 }
 
 #[derive(Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: String,
 }
 
@@ -84,7 +84,7 @@ struct DocNode {
     kind: String,
     text: Option<String>,
     #[serde(default)]
-    content: Vec<DocNode>,
+    content: Vec<Self>,
 }
 
 impl DocNode {
@@ -102,7 +102,7 @@ impl DocNode {
     }
 }
 
-pub fn parse_description(description: &str) -> Result<String, SourceError> {
+pub(crate) fn parse_description(description: &str) -> Result<String, SourceError> {
     if description.starts_with('{') {
         let node: DocNode = serde_json::from_str(description)
             .map_err(|error| SourceError::Other(format!("description: {error}")))?;

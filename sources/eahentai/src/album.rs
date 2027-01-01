@@ -8,13 +8,13 @@ const IMAGE_URL: &str = "https://i.eahentai.com/file/ea-gallery/";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AlbumList {
+pub(crate) struct AlbumList {
     items: Vec<Album>,
     total_pages: i32,
 }
 
 impl AlbumList {
-    pub fn into_mangas_page(self, page: i32) -> MangasPage {
+    pub(crate) fn into_mangas_page(self, page: i32) -> MangasPage {
         MangasPage {
             mangas: self.items.into_iter().map(Album::into_manga).collect(),
             has_next_page: page < self.total_pages,
@@ -24,7 +24,7 @@ impl AlbumList {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Album {
+pub(crate) struct Album {
     #[serde(rename = "albumID")]
     id: i32,
     pub add_dt: String,
@@ -42,7 +42,7 @@ pub struct Album {
 }
 
 impl Album {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         self.basic()
     }
 
@@ -63,7 +63,7 @@ impl Album {
         }
     }
 
-    pub fn into_details(self) -> SManga {
+    pub(crate) fn into_details(self) -> SManga {
         let mut manga = self.basic();
         manga.author = nonempty(
             split_values(self.author.as_deref())
@@ -105,7 +105,7 @@ impl Album {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Image {
+pub(crate) struct Image {
     pub image_uri: String,
     pub sort: i32,
 }
@@ -122,7 +122,7 @@ fn split_values(value: Option<&str>) -> impl Iterator<Item = &str> {
         .filter(|part| !part.is_empty())
 }
 
-pub fn image_url(uri: &str) -> String {
+pub(crate) fn image_url(uri: &str) -> String {
     let path = uri
         .split('/')
         .map(|part| byte_serialize(part.as_bytes()).collect::<String>())
@@ -131,7 +131,7 @@ pub fn image_url(uri: &str) -> String {
     format!("{IMAGE_URL}{path}")
 }
 
-pub fn parse_date(value: &str) -> i64 {
+pub(crate) fn parse_date(value: &str) -> i64 {
     let Some((date, time)) = value.split_once(['T', 't']) else {
         return 0;
     };

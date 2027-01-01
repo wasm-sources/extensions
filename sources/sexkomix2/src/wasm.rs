@@ -11,8 +11,8 @@ const LANGS: &[&str] = &["de", "en", "es", "pt", "ru"];
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(SexKomix2::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(SexKomix2::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

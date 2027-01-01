@@ -9,7 +9,7 @@ use crate::dto::ContentResponse;
 const JPEG_QUALITY: u8 = 90;
 const LCG_MODULUS: i64 = 131_071;
 
-pub fn descramble(data: &[u8], scene_no: i32) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble(data: &[u8], scene_no: i32) -> Result<Vec<u8>, SourceError> {
     let content: ContentResponse = serde_json::from_slice(data)
         .map_err(|error| SourceError::Other(format!("parse content: {error}")))?;
     let scene = content

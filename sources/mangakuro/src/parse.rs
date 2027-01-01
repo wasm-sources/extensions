@@ -17,12 +17,12 @@ struct PageListDto {
     html: String,
 }
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     let mut out = String::with_capacity(raw.len());
     let mut pending_space = false;
@@ -64,7 +64,7 @@ fn without_domain(base: &str, element: ElementRef<'_>, attribute: &str) -> Strin
         })
 }
 
-pub fn split_origin(url: &str) -> (&str, &str) {
+pub(crate) fn split_origin(url: &str) -> (&str, &str) {
     url.find("://").map_or(("", url), |scheme| {
         let host_start = scheme + 3;
         let end = url[host_start..]
@@ -105,8 +105,8 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -115,7 +115,7 @@ fn percent_decode(value: &str) -> String {
             out.push(high * 16 + low);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
@@ -171,7 +171,7 @@ fn has_class(element: ElementRef<'_>, class: &str) -> bool {
         .is_some_and(|classes| classes.split_whitespace().any(|name| name == class))
 }
 
-pub fn parse_listing(doc: &Html, base: &str) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &str) -> Result<Vec<SManga>, SourceError> {
     let item_sel = selector("div.story_item")?;
     let anchor_sel = selector("div.mg_name a")?;
     let img_sel = selector("img")?;
@@ -193,7 +193,7 @@ pub fn parse_listing(doc: &Html, base: &str) -> Result<Vec<SManga>, SourceError>
     Ok(mangas)
 }
 
-pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     Ok(doc
         .select(&selector("a[title='Last Page']")?)
         .next()
@@ -239,7 +239,11 @@ fn parse_status(status: Option<String>) -> i32 {
     }
 }
 
-pub fn parse_manga_details(doc: &Html, base: &str, manga: &mut SManga) -> Result<(), SourceError> {
+pub(crate) fn parse_manga_details(
+    doc: &Html,
+    base: &str,
+    manga: &mut SManga,
+) -> Result<(), SourceError> {
     if let Some(title) = doc.select(&selector("div.detail_name > h1")?).next() {
         manga.title = Some(text(title));
     }
@@ -262,7 +266,11 @@ pub fn parse_manga_details(doc: &Html, base: &str, manga: &mut SManga) -> Result
     Ok(())
 }
 
-pub fn parse_chapters(doc: &Html, base: &str, now: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    base: &str,
+    now: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = selector("div.chapter_box .item")?;
     let anchor_sel = selector("a.chapter_num")?;
     let date_sel = selector("p.chapter_info:nth-of-type(2)")?;
@@ -290,7 +298,7 @@ pub fn parse_chapters(doc: &Html, base: &str, now: i64) -> Result<Vec<SChapter>,
     Ok(chapters)
 }
 
-pub fn chapter_id(doc: &Html) -> Result<Option<String>, SourceError> {
+pub(crate) fn chapter_id(doc: &Html) -> Result<Option<String>, SourceError> {
     let script_sel = selector("script")?;
     Ok(doc
         .select(&script_sel)
@@ -304,7 +312,7 @@ pub fn chapter_id(doc: &Html) -> Result<Option<String>, SourceError> {
         }))
 }
 
-pub fn parse_page_list(body: &str, chapter_url: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(body: &str, chapter_url: &str) -> Result<Vec<Page>, SourceError> {
     let dto: PageListDto = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid page list response: {error}")))?;
     if !dto.status {

@@ -10,7 +10,7 @@ static LINE_END_SPACE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(
 static BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
 #[must_use]
-pub fn escape_markdown(raw: &str) -> String {
+pub(crate) fn escape_markdown(raw: &str) -> String {
     let dedented = INDENT
         .as_ref()
         .map_or_else(|| raw.to_owned(), |re| re.replace_all(raw, "").into_owned());
@@ -25,7 +25,11 @@ fn escape_backticks(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let chars: Vec<char> = raw.chars().collect();
     for (index, character) in chars.iter().enumerate() {
-        if *character == '`' && chars[index + 1..].contains(&'`') {
+        if *character == '`'
+            && chars
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*character);
@@ -34,8 +38,9 @@ fn escape_backticks(raw: &str) -> String {
 }
 
 #[must_use]
-pub fn rating_stars(rating: f64, max: f64) -> String {
+pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "half stars are counted as whole numbers"
     )]
@@ -48,8 +53,9 @@ pub fn rating_stars(rating: f64, max: f64) -> String {
 }
 
 #[must_use]
-pub fn markdown_number(value: f64) -> String {
+pub(crate) fn markdown_number(value: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the rating is rounded to two decimals before it is scaled"
     )]
@@ -66,7 +72,7 @@ pub fn markdown_number(value: f64) -> String {
 }
 
 #[derive(Default)]
-pub struct DescriptionBuilder {
+pub(crate) struct DescriptionBuilder {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -74,13 +80,13 @@ pub struct DescriptionBuilder {
 
 impl DescriptionBuilder {
     #[must_use]
-    pub fn rating(mut self, rating: Option<f64>, max: f64, votes: Option<i64>) -> Self {
+    pub(crate) fn rating(mut self, rating: Option<f64>, max: f64, votes: Option<i64>) -> Self {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return self;
         };
         let mut text = format!("{} {}", rating_stars(value, max), markdown_number(value));
         if let Some(votes) = votes {
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.sections.push(text);
         self.last_is_inline = false;
@@ -89,7 +95,7 @@ impl DescriptionBuilder {
     }
 
     #[must_use]
-    pub fn info(self, facts: &[String]) -> Self {
+    pub(crate) fn info(self, facts: &[String]) -> Self {
         self.add_inline(
             facts
                 .iter()
@@ -101,7 +107,7 @@ impl DescriptionBuilder {
     }
 
     #[must_use]
-    pub fn markdown(mut self, markdown: Option<String>) -> Self {
+    pub(crate) fn markdown(mut self, markdown: Option<String>) -> Self {
         if let Some(section) = markdown
             .map(|text| text.trim().to_owned())
             .filter(|text| !text.is_empty())
@@ -114,7 +120,7 @@ impl DescriptionBuilder {
     }
 
     #[must_use]
-    pub fn alt_titles(self, titles: &[String]) -> Self {
+    pub(crate) fn alt_titles(self, titles: &[String]) -> Self {
         let mut seen: Vec<String> = Vec::new();
         for title in titles {
             let title = title.trim().to_owned();
@@ -135,7 +141,7 @@ impl DescriptionBuilder {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
@@ -164,7 +170,7 @@ impl DescriptionBuilder {
 }
 
 #[must_use]
-pub fn to_markdown(el: ElementRef<'_>) -> String {
+pub(crate) fn to_markdown(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     append_children(el, &mut out);
     let trimmed = LINE_END_SPACE
@@ -250,7 +256,11 @@ fn append_children(parent: ElementRef<'_>, out: &mut String) {
                     }
                 }
             },
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

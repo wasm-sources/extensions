@@ -288,7 +288,7 @@ fn encode_component(input: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -302,7 +302,7 @@ fn java_url_encode(input: &str) -> String {
         } else if byte == b' ' {
             out.push('+');
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -411,11 +411,11 @@ fn description(series: &CatalogSeriesDto, title: &str) -> Option<String> {
         ("Native", titles.and_then(|titles| titles.native.as_deref())),
     ] {
         if let Some(value) = value.filter(|value| !value.trim().is_empty() && *value != title) {
-            let _ = writeln!(out, "{label}: {value}");
+            let _formatted = writeln!(out, "{label}: {value}");
         }
     }
     if !series.synonyms.is_empty() {
-        let _ = writeln!(out, "Synonyms: {}", series.synonyms.join(", "));
+        let _formatted = writeln!(out, "Synonyms: {}", series.synonyms.join(", "));
     }
     let some_id = series
         .external_ids
@@ -424,10 +424,10 @@ fn description(series: &CatalogSeriesDto, title: &str) -> Option<String> {
     if some_id {
         out.push('\n');
         if let Some(anilist) = series.external_ids.as_ref().and_then(|ids| ids.anilist) {
-            let _ = writeln!(out, "[AniList](https://anilist.co/manga/{anilist})");
+            let _formatted = writeln!(out, "[AniList](https://anilist.co/manga/{anilist})");
         }
         if let Some(mal) = series.external_ids.as_ref().and_then(|ids| ids.mal) {
-            let _ = writeln!(out, "[MyAnimeList](https://myanimelist.net/manga/{mal})");
+            let _formatted = writeln!(out, "[MyAnimeList](https://myanimelist.net/manga/{mal})");
         }
     }
     let trimmed = out.trim();
@@ -735,7 +735,7 @@ impl Source for Mokuro {
         }
         let body = zip::read_entry(&response.body, request.compressed_size, request.method)?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(Fetched {
             content_type: content_type(&request.name).to_owned(),

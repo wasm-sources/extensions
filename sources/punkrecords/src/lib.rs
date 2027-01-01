@@ -105,11 +105,20 @@ impl PunkRecords {
             .append_pair("perPage", "24");
         let v = self.get(u.as_str()).await?;
         Ok(MangasPage {
-            mangas: v["items"]
+            mangas: v
+                .pointer("/items")
+                .unwrap_or(&serde_json::Value::Null)
                 .as_array()
                 .map_or_else(Vec::new, |a| a.iter().map(|v| manga(v, false)).collect()),
-            has_next_page: v["page"].as_i64().unwrap_or_default()
-                < v["totalPages"].as_i64().unwrap_or_default(),
+            has_next_page: v
+                .pointer("/page")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_i64()
+                .unwrap_or_default()
+                < v.pointer("/totalPages")
+                    .unwrap_or(&serde_json::Value::Null)
+                    .as_i64()
+                    .unwrap_or_default(),
         })
     }
 }
@@ -144,9 +153,9 @@ impl Source for PunkRecords {
                 .collect();
             let slug = if url.host_str() == Some("punkrecordz.com")
                 && parts.len() >= 2
-                && parts[0] == "manga"
+                && *parts.first().ok_or(SourceError::NotFound)? == "manga"
             {
-                Some(format!("/{}", parts[1]))
+                Some(format!("/{}", *parts.get(1).ok_or(SourceError::NotFound)?))
             } else {
                 None
             };
@@ -187,27 +196,34 @@ impl Source for PunkRecords {
                 _m.url.trim_start_matches('/')
             ))
             .await?;
-        let m = manga(&v["manga"], true);
-        let chapters = v["chapters"].as_array().map_or_else(Vec::new, |a| {
-            a.iter()
-                .rev()
-                .map(|c| {
-                    let n = c["number"].as_f64().unwrap_or_default();
-                    let default = format!("Chapitre {n}");
-                    let name = string(c, "title")
-                        .filter(|s| s != &default)
-                        .map_or_else(|| default.clone(), |s| format!("{default} - {s}"));
-                    SChapter {
-                        url: format!("{}/{}", m.url, c["slug"].as_str().unwrap_or_default()),
-                        name,
-                        chapter_number: serde_json::from_value(c["number"].clone())
-                            .unwrap_or_default(),
-                        date_upload: date(c, "publishedAt"),
-                        ..SChapter::default()
-                    }
-                })
-                .collect()
-        });
+        let m = manga(
+            v.pointer("/manga").unwrap_or(&serde_json::Value::Null),
+            true,
+        );
+        let chapters = v
+            .pointer("/chapters")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_array()
+            .map_or_else(Vec::new, |a| {
+                a.iter()
+                    .rev()
+                    .map(|c| {
+                        let n = c["number"].as_f64().unwrap_or_default();
+                        let default = format!("Chapitre {n}");
+                        let name = string(c, "title")
+                            .filter(|s| s != &default)
+                            .map_or_else(|| default.clone(), |s| format!("{default} - {s}"));
+                        SChapter {
+                            url: format!("{}/{}", m.url, c["slug"].as_str().unwrap_or_default()),
+                            name,
+                            chapter_number: serde_json::from_value(c["number"].clone())
+                                .unwrap_or_default(),
+                            date_upload: date(c, "publishedAt"),
+                            ..SChapter::default()
+                        }
+                    })
+                    .collect()
+            });
         Ok(MangaUpdate {
             manga: m,
             chapters,
@@ -223,17 +239,20 @@ impl Source for PunkRecords {
         let v = self
             .get(&format!("{BASE}/api/mangas/{m}/chapters/{ch}/reader"))
             .await?;
-        Ok(v["pages"].as_array().map_or_else(Vec::new, |a| {
-            a.iter()
-                .enumerate()
-                .map(|(i, p)| Page {
-                    index: i32::try_from(i).unwrap_or(i32::MAX),
-                    url: String::new(),
-                    image_url: string(p, "coloredUrl").or_else(|| string(p, "url")),
-                    music_key: None,
-                })
-                .collect()
-        }))
+        Ok(v.pointer("/pages")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_array()
+            .map_or_else(Vec::new, |a| {
+                a.iter()
+                    .enumerate()
+                    .map(|(i, p)| Page {
+                        index: i32::try_from(i).unwrap_or(i32::MAX),
+                        url: String::new(),
+                        image_url: string(p, "coloredUrl").or_else(|| string(p, "url")),
+                        music_key: None,
+                    })
+                    .collect()
+            }))
     }
     async fn urls(
         &self,
@@ -266,7 +285,7 @@ impl Source for PunkRecords {
     ) -> Result<Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }

@@ -35,7 +35,7 @@ fn parse(input: Option<&str>) -> Parsed {
     }
 }
 
-pub fn generate_id(input: Option<&str>) -> f64 {
+pub(crate) fn generate_id(input: Option<&str>) -> f64 {
     let Some(input) = input.filter(|text| !text.is_empty()) else {
         return -1.0;
     };
@@ -59,7 +59,7 @@ pub fn generate_id(input: Option<&str>) -> f64 {
     } else if parsed.chapter.chars().count() == 1 {
         format!("0{}", parsed.chapter)
     } else {
-        parsed.chapter.clone()
+        parsed.chapter
     };
     let id_string = if part_number > 0 {
         format!("{part_number}{formatted_chapter}")
@@ -70,7 +70,7 @@ pub fn generate_id(input: Option<&str>) -> f64 {
 }
 
 #[must_use]
-pub fn format(input: Option<&str>) -> String {
+pub(crate) fn format(input: Option<&str>) -> String {
     let parsed = parse(input);
     let chapter_label = if parsed.chapter.is_empty() {
         String::new()
@@ -97,7 +97,7 @@ pub fn format(input: Option<&str>) -> String {
 }
 
 #[must_use]
-pub fn number(input: Option<&str>) -> f32 {
+pub(crate) fn number(input: Option<&str>) -> f32 {
     let parsed = parse(input);
     if parsed.chapter.is_empty() {
         -1.0

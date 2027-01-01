@@ -1,14 +1,15 @@
 use ext_common::api::Filter;
 
-pub const SORTS: &[(&str, &str)] = &[("Popular", "viewsCount:desc"), ("New", "releasedAt:desc")];
+pub(crate) const SORTS: &[(&str, &str)] =
+    &[("Popular", "viewsCount:desc"), ("New", "releasedAt:desc")];
 
-pub const STATUSES: &[(&str, Option<&str>)] = &[
+pub(crate) const STATUSES: &[(&str, Option<&str>)] = &[
     ("All", None),
     ("Ongoing", Some("false")),
     ("Completed", Some("true")),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("romance", "Romance"),
     ("fantasy", "Fantasy"),
     ("action", "Action"),
@@ -25,14 +26,14 @@ pub const GENRES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn genre_name(kind: &str) -> &str {
+pub(crate) fn genre_name(kind: &str) -> &str {
     GENRES
         .iter()
         .find_map(|(api_type, name)| (*api_type == kind).then_some(*name))
         .unwrap_or(kind)
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort by".to_owned(),

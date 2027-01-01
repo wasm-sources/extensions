@@ -11,19 +11,19 @@ use crate::markdown::MarkdownDescription;
 static SPACES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\s+").ok());
 
 #[derive(Deserialize)]
-pub struct SeriesList {
+pub(crate) struct SeriesList {
     pub data: Vec<Series>,
     pub meta: Meta,
 }
 
 #[derive(Deserialize)]
-pub struct Meta {
+pub(crate) struct Meta {
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     #[serde(rename = "urlSlug")]
     url_slug: String,
     title: String,
@@ -32,7 +32,7 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: self.url_slug.clone(),
             title: Some(self.title.clone()),
@@ -51,7 +51,7 @@ impl Series {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPage {
+pub(crate) struct SeriesPage {
     pub series: SeriesDetails,
     pub chapters: Vec<Chapter>,
     #[serde(rename = "totalPages")]
@@ -59,7 +59,7 @@ pub struct SeriesPage {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetails {
+pub(crate) struct SeriesDetails {
     title: String,
     #[serde(default, rename = "altTitle")]
     alt_title: Option<String>,
@@ -89,7 +89,7 @@ struct Name {
 }
 
 impl SeriesDetails {
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let genre = join_names(&self.genres);
         let mut description = MarkdownDescription::default();
         description.description(self.description.as_deref());
@@ -158,7 +158,7 @@ fn resolve(base_url: &str, path: Option<&str>) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     number: f64,
     #[serde(default)]
     title: Option<String>,
@@ -174,10 +174,11 @@ fn accessible() -> bool {
 
 impl Chapter {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 matching Tachiyomi"
     )]
-    pub fn to_schapter(&self, series_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, series_slug: &str) -> SChapter {
         let number = self.number.to_string();
         let number = number.strip_suffix(".0").unwrap_or(&number).to_owned();
         let name = self
@@ -212,12 +213,12 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPages {
+pub(crate) struct ChapterPages {
     pub pages: Vec<Page>,
 }
 
 #[derive(Deserialize)]
-pub struct Page {
+pub(crate) struct Page {
     #[serde(rename = "pageNumber")]
     number: i64,
     #[serde(rename = "imageUrl")]
@@ -227,7 +228,7 @@ pub struct Page {
 }
 
 impl Page {
-    pub fn visible_image(&self) -> Option<&str> {
+    pub(crate) fn visible_image(&self) -> Option<&str> {
         if self.is_redacted || self.image_url.is_empty() {
             return None;
         }
@@ -235,7 +236,7 @@ impl Page {
     }
 }
 
-pub fn sorted_pages(pages: &[Page]) -> Vec<&str> {
+pub(crate) fn sorted_pages(pages: &[Page]) -> Vec<&str> {
     let mut visible: Vec<(&i64, &str)> = pages
         .iter()
         .filter_map(|page| page.visible_image().map(|image| (&page.number, image)))

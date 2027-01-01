@@ -11,7 +11,7 @@ fn is_mark(ch: char) -> bool {
 }
 
 #[must_use]
-pub fn to_slug(text: &str) -> String {
+pub(crate) fn to_slug(text: &str) -> String {
     let stripped: String = text.nfd().filter(|ch| !is_mark(*ch)).collect();
     let replaced: String = stripped
         .chars()

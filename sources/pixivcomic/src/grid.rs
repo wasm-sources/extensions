@@ -2,13 +2,13 @@ use image::{RgbaImage, imageops};
 use sha2::{Digest, Sha256};
 use url::Url;
 
-pub struct GridShuffle {
+pub(crate) struct GridShuffle {
     pub grid_size: u32,
     pub key: String,
     pub salt: String,
 }
 
-pub fn parse_fragment(url: &str) -> Option<GridShuffle> {
+pub(crate) fn parse_fragment(url: &str) -> Option<GridShuffle> {
     let fragment = Url::parse(url).ok()?.fragment()?.to_owned();
     let parts: Vec<&str> = fragment.splitn(3, ':').collect();
     let [grid, key, salt] = parts.as_slice() else {
@@ -53,7 +53,7 @@ impl Xoshiro128StarStar {
     }
 }
 
-pub fn unshuffle(image: &RgbaImage, shuffle: &GridShuffle) -> RgbaImage {
+pub(crate) fn unshuffle(image: &RgbaImage, shuffle: &GridShuffle) -> RgbaImage {
     let (width, height) = image.dimensions();
     let grid = shuffle.grid_size;
     let columns = width / grid;
@@ -65,12 +65,14 @@ pub fn unshuffle(image: &RgbaImage, shuffle: &GridShuffle) -> RgbaImage {
     for _ in 0..100 {
         random.next_value();
     }
-    for top in (0..height).step_by(grid as usize) {
+    for top in (0..height).step_by(usize::try_from(grid).unwrap_or(usize::MAX)) {
         let tile_height = grid.min(height - top);
         let mut order: Vec<u32> = (0..columns).collect();
         for i in (1..columns).rev() {
             let j = random.next_below(i + 1);
-            order.swap(i as usize, j as usize);
+            if let (Ok(i), Ok(j)) = (usize::try_from(i), usize::try_from(j)) {
+                order.swap(i, j);
+            }
         }
         for (shuffled, original) in (0..columns).zip(order.iter()) {
             let tile =

@@ -47,7 +47,7 @@ const BLOCK_TAGS: &[&str] = &[
     "ul",
 ];
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -86,30 +86,39 @@ fn collect(el: ElementRef<'_>, out: &mut String) {
                     collect(child_el, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
 
-pub fn text(el: ElementRef<'_>) -> String {
+pub(crate) fn text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     collect(el, &mut raw);
     normalize(&raw)
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     for child in el.children() {
         match child.value() {
             Node::Text(node_text) => raw.push_str(node_text.text.as_ref()),
             Node::Element(node_element) if node_element.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     normalize(&raw)
 }
 
-pub fn base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -123,14 +132,14 @@ pub fn base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {

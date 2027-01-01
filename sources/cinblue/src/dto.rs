@@ -1,14 +1,14 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     #[serde(rename = "num_pages")]
     pub num_pages: i64,
     pub result: Vec<GalleryDto>,
 }
 
 #[derive(Deserialize)]
-pub struct GalleryDto {
+pub(crate) struct GalleryDto {
     id: i64,
     title: TitleDto,
     #[serde(default)]
@@ -16,21 +16,21 @@ pub struct GalleryDto {
 }
 
 impl GalleryDto {
-    pub fn id(&self) -> i64 {
+    pub(crate) fn id(&self) -> i64 {
         self.id
     }
 
-    pub fn title(&self) -> &TitleDto {
+    pub(crate) fn title(&self) -> &TitleDto {
         &self.title
     }
 
-    pub fn thumbnail(&self) -> Option<&str> {
+    pub(crate) fn thumbnail(&self) -> Option<&str> {
         self.cover.as_ref().map(|cover| cover.t.as_str())
     }
 }
 
 #[derive(Deserialize)]
-pub struct BookDto {
+pub(crate) struct BookDto {
     id: i64,
     title: TitleDto,
     images: ImagesDto,
@@ -45,31 +45,31 @@ pub struct BookDto {
 }
 
 impl BookDto {
-    pub fn id(&self) -> i64 {
+    pub(crate) fn id(&self) -> i64 {
         self.id
     }
 
-    pub fn title(&self) -> &TitleDto {
+    pub(crate) fn title(&self) -> &TitleDto {
         &self.title
     }
 
-    pub fn thumbnail(&self) -> Option<&str> {
+    pub(crate) fn thumbnail(&self) -> Option<&str> {
         self.images.cover.as_ref().map(|cover| cover.t.as_str())
     }
 
-    pub fn artist(&self) -> Option<String> {
+    pub(crate) fn artist(&self) -> Option<String> {
         join(&self.tag_names("artist"))
     }
 
-    pub fn author(&self) -> Option<String> {
+    pub(crate) fn author(&self) -> Option<String> {
         self.artist().or_else(|| join(&self.tag_names("group")))
     }
 
-    pub fn genre(&self) -> Option<String> {
+    pub(crate) fn genre(&self) -> Option<String> {
         join(&self.tag_names("tag"))
     }
 
-    pub fn tag_names(&self, kind: &str) -> Vec<String> {
+    pub(crate) fn tag_names(&self, kind: &str) -> Vec<String> {
         self.tags
             .iter()
             .filter(|tag| tag.kind == kind)
@@ -77,11 +77,11 @@ impl BookDto {
             .collect()
     }
 
-    pub fn num_pages(&self) -> i64 {
+    pub(crate) fn num_pages(&self) -> i64 {
         self.num_pages
     }
 
-    pub fn scanlator(&self) -> Option<String> {
+    pub(crate) fn scanlator(&self) -> Option<String> {
         self.scanlator
             .as_ref()
             .map(|value| value.trim())
@@ -89,7 +89,7 @@ impl BookDto {
             .map(str::to_owned)
     }
 
-    pub fn date_upload(&self) -> i64 {
+    pub(crate) fn date_upload(&self) -> i64 {
         let Some(content) = self.upload_date.as_ref().and_then(primitive_content) else {
             return 0;
         };
@@ -102,7 +102,7 @@ impl BookDto {
         })
     }
 
-    pub fn pages(&self) -> &[ImageDto] {
+    pub(crate) fn pages(&self) -> &[ImageDto] {
         &self.images.pages
     }
 }
@@ -111,7 +111,10 @@ fn primitive_content(value: &serde_json::Value) -> Option<String> {
     match value {
         serde_json::Value::String(text) => Some(text.clone()),
         serde_json::Value::Number(number) => Some(number.to_string()),
-        _ => None,
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Array(_)
+        | serde_json::Value::Object(_) => None,
     }
 }
 
@@ -125,7 +128,7 @@ fn join(values: &[String]) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     #[serde(default)]
     english: Option<String>,
     #[serde(default)]
@@ -148,32 +151,32 @@ impl TitleDto {
         values
     }
 
-    pub fn main(&self) -> Result<&str, ext_common::api::SourceError> {
+    pub(crate) fn main(&self) -> Result<&str, ext_common::api::SourceError> {
         self.all()
             .first()
             .copied()
             .ok_or_else(|| ext_common::api::SourceError::Other("missing title".to_owned()))
     }
 
-    pub fn others(&self) -> Vec<String> {
+    pub(crate) fn others(&self) -> Vec<String> {
         self.all().into_iter().skip(1).map(str::to_owned).collect()
     }
 }
 
 #[derive(Deserialize)]
-pub struct ImagesDto {
+pub(crate) struct ImagesDto {
     #[serde(default)]
     cover: Option<ImageDto>,
     pub pages: Vec<ImageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub t: String,
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     #[serde(rename = "type")]
     kind: String,
     name: String,

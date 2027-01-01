@@ -320,7 +320,7 @@ impl MangaThemesia {
                 format!("{}/wp-admin/admin-ajax.php", self.base_url()),
                 &[("action", "dynamic_view_ajax"), ("post_id", post)],
             );
-            let _ = self.send(request).await;
+            let _response = self.send(request).await;
         }
     }
 
@@ -498,12 +498,23 @@ impl MangaThemesia {
         let response = self.send(request).await?;
         let parsed: serde_json::Value =
             serde_json::from_str(&response.text()).map_err(|err| error(err.to_string()))?;
-        if parsed["success"].as_bool() != Some(true) {
+        if parsed
+            .pointer("/success")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_bool()
+            != Some(true)
+        {
             return Err(error("Failed to load chapter."));
         }
-        match parsed["data"]["status"].as_str() {
+        match parsed
+            .pointer("/data/status")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+        {
             Some("unlocked") => {
-                let body = parsed["data"]["content"]
+                let body = parsed
+                    .pointer("/data/content")
+                    .unwrap_or(&serde_json::Value::Null)
                     .as_str()
                     .ok_or_else(|| error("Chapter content missing."))?;
                 let doc = Html::parse_document(body);
@@ -569,7 +580,7 @@ fn query_component(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || b"-._".contains(&byte) {
             encoded.push(char::from(byte));
         } else {
-            let _ = write!(encoded, "%{byte:02X}");
+            let _formatted = write!(encoded, "%{byte:02X}");
         }
     }
     encoded
@@ -781,7 +792,7 @@ impl Source for MangaThemesia {
         let url = self.image_url(page).await?;
         let image = self.fetch_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }
@@ -794,7 +805,7 @@ impl Source for MangaThemesia {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| error("preferences unavailable"))?;
+            .map_err(|_error| error("preferences unavailable"))?;
         Ok(prefs.list(&self.site))
     }
 
@@ -806,7 +817,7 @@ impl Source for MangaThemesia {
         let mut prefs = self
             .prefs
             .lock()
-            .map_err(|_| error("preferences unavailable"))?;
+            .map_err(|_error| error("preferences unavailable"))?;
         let changed_base = prefs.set(&self.site, position, value)?;
         if changed_base {
             if let Ok(mut genres) = self.genres.lock() {

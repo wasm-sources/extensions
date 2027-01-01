@@ -7,17 +7,17 @@ use crate::date::parse_date;
 
 const ARCHIVE_OPTION_PREFIXES: &[&str] = &["comic", "egsnp", "sketchbook"];
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -30,7 +30,7 @@ fn matches_section(value: &str) -> bool {
         .any(|prefix| value.starts_with(prefix))
 }
 
-pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let option_sel = parse_selector("select[name=comic] option")?;
     let mut chapters = Vec::new();
     for option in doc.select(&option_sel) {
@@ -73,7 +73,7 @@ fn chapter_number(option: ElementRef<'_>) -> f32 {
         .unwrap_or(0.0)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("#cc-comic")?;
     Ok(doc
         .select(&img_sel)
@@ -119,9 +119,9 @@ mod tests {
                 "/comic/2002-01-21"
             ]
         );
-        assert_eq!(chapters[3].name, "2002-01-21");
-        assert_ne!(chapters[3].date_upload, 0);
-        assert_eq!(chapters[2].chapter_number, 2.0);
+        assert_eq!(chapters.get(3).unwrap().name, "2002-01-21");
+        assert_ne!(chapters.get(3).unwrap().date_upload, 0);
+        assert_eq!(chapters.get(2).unwrap().chapter_number, 2.0);
     }
 
     #[test]
@@ -129,8 +129,8 @@ mod tests {
         let html = r#"<select name="comic"><option value="comic/x">untitled</option></select>"#;
         let doc = Html::parse_document(html);
         let chapters = parse_chapters(&doc).unwrap();
-        assert_eq!(chapters[0].name, "untitled");
-        assert_eq!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().name, "untitled");
+        assert_eq!(chapters.first().unwrap().date_upload, 0);
     }
 
     #[test]
@@ -140,7 +140,7 @@ mod tests {
         let pages = parse_pages(&doc, &base()).unwrap();
         assert_eq!(pages.len(), 1);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://www.egscomics.com/comics/1.png")
         );
     }

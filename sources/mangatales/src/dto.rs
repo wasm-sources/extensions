@@ -1,27 +1,27 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct EncryptedResponse {
+pub(crate) struct EncryptedResponse {
     pub data: String,
 }
 
 #[derive(Deserialize)]
-pub struct LatestChaptersDto {
+pub(crate) struct LatestChaptersDto {
     pub releases: Vec<LatestReleaseDto>,
 }
 
 #[derive(Deserialize)]
-pub struct LatestReleaseDto {
+pub(crate) struct LatestReleaseDto {
     pub manga: BrowseManga,
 }
 
 #[derive(Deserialize)]
-pub struct SearchMangaDto {
+pub(crate) struct SearchMangaDto {
     pub mangas: Vec<BrowseManga>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseManga {
+pub(crate) struct BrowseManga {
     pub id: i64,
     pub title: String,
     pub cover: Option<String>,
@@ -30,13 +30,13 @@ pub struct BrowseManga {
 }
 
 #[derive(Deserialize)]
-pub struct FilterDto {
+pub(crate) struct FilterDto {
     pub name: String,
     pub id: i64,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(rename = "mangaData")]
     pub manga_data: Manga,
     #[serde(rename = "mangaReleases")]
@@ -44,7 +44,7 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     pub id: i64,
     pub cover: Option<String>,
     pub title: String,
@@ -66,18 +66,18 @@ pub struct Manga {
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct TypeDto {
+pub(crate) struct TypeDto {
     pub name: String,
     pub title: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterRelease {
+pub(crate) struct ChapterRelease {
     pub id: i64,
     pub chapter: serde_json::Value,
     pub title: String,
@@ -88,13 +88,13 @@ pub struct ChapterRelease {
 }
 
 #[derive(Deserialize)]
-pub struct ReleaseDto {
+pub(crate) struct ReleaseDto {
     #[serde(rename = "hq_pages")]
     pub hq_pages: String,
 }
 
 impl ReleaseDto {
-    pub fn pages(&self) -> Vec<&str> {
+    pub(crate) fn pages(&self) -> Vec<&str> {
         self.hq_pages
             .split("\r\n")
             .filter(|path| !path.trim().is_empty())

@@ -204,7 +204,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(name) if name.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -294,6 +299,7 @@ fn start_of_day(day: NaiveDate) -> i64 {
 fn chapter_number(day: NaiveDate) -> f32 {
     let epoch = NaiveDate::from_ymd_opt(1970, 1, 1).unwrap_or(day);
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are small epoch-day based f32 values"
     )]
@@ -371,7 +377,11 @@ fn append_children(element: ElementRef<'_>, base: &Url, out: &mut String) {
                     append_element(element, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -650,7 +660,7 @@ impl Source for TheFarSide {
                     .map(jsoup_text)
                     .filter(|text| !text.is_empty());
                 let image_url =
-                    caption.map_or(image.clone(), |caption| format!("{image}#{caption}"));
+                    caption.map_or_else(|| image.clone(), |caption| format!("{image}#{caption}"));
                 Page {
                     index: i32::try_from(index).unwrap_or(i32::MAX),
                     url: String::new(),
@@ -677,7 +687,7 @@ impl Source for TheFarSide {
         let clean = url.split('#').next().unwrap_or(&url);
         let fetched = self.fetch_to_file(clean).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

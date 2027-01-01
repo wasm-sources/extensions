@@ -30,7 +30,7 @@ fn list_field<'a>(value: &'a Json, key: &str) -> Result<&'a [Json], SourceError>
     }
 }
 
-pub struct Series {
+pub(crate) struct Series {
     title: String,
     slug: String,
     type_name: String,
@@ -43,7 +43,7 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn parse_list(value: &Json) -> Result<Vec<Self>, SourceError> {
+    pub(crate) fn parse_list(value: &Json) -> Result<Vec<Self>, SourceError> {
         value
             .as_array()
             .ok_or_else(|| invalid("series list is not an array"))?
@@ -52,7 +52,7 @@ impl Series {
             .collect()
     }
 
-    pub fn parse(value: &Json) -> Result<Self, SourceError> {
+    pub(crate) fn parse(value: &Json) -> Result<Self, SourceError> {
         if value.as_object().is_none() {
             return Err(invalid("series is not an object"));
         }
@@ -75,7 +75,7 @@ impl Series {
         })
     }
 
-    pub fn path(&self) -> String {
+    pub(crate) fn path(&self) -> String {
         let kind = self.type_name.to_lowercase();
         let kind = if OWN_PATHS.contains(&kind.as_str()) {
             kind
@@ -85,7 +85,7 @@ impl Series {
         format!("/{kind}/{}/", self.slug)
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.path(),
             title: Some(self.title.clone()),
@@ -95,7 +95,7 @@ impl Series {
         }
     }
 
-    pub fn to_details(&self) -> SManga {
+    pub(crate) fn to_details(&self) -> SManga {
         let mut manga = self.to_smanga();
         let mut groups: Vec<(String, Vec<String>)> = Vec::new();
         for taxonomy in &self.taxonomies {
@@ -136,7 +136,7 @@ impl Series {
         manga
     }
 
-    pub fn to_schapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_schapters(&self) -> Vec<SChapter> {
         let path = self.path();
         self.chapters
             .iter()
@@ -194,6 +194,7 @@ fn chapter_text(value: f64) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -218,12 +219,12 @@ impl Taxonomy {
     }
 }
 
-pub struct ChapterRoute {
+pub(crate) struct ChapterRoute {
     chapters: Vec<ChapterImages>,
 }
 
 impl ChapterRoute {
-    pub fn parse(value: &Json) -> Result<Self, SourceError> {
+    pub(crate) fn parse(value: &Json) -> Result<Self, SourceError> {
         let data = value
             .get("data")
             .ok_or_else(|| invalid("chapter route without data"))?;
@@ -235,7 +236,7 @@ impl ChapterRoute {
         })
     }
 
-    pub fn pages(&self) -> Result<Vec<String>, SourceError> {
+    pub(crate) fn pages(&self) -> Result<Vec<String>, SourceError> {
         let first = self
             .chapters
             .first()
@@ -362,11 +363,11 @@ mod tests {
             ]),
         ));
         let chapters = series(fields).to_schapters();
-        assert_eq!(chapters[0].url, "/manhwa/a/chapter-325/");
-        assert_eq!(chapters[0].name, "Chapter 325");
-        assert_eq!(chapters[0].date_upload, 1_000);
-        assert_eq!(chapters[1].url, "/manhwa/a/chapter-12.5/");
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/manhwa/a/chapter-325/");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 325");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_000);
+        assert_eq!(chapters.get(1).unwrap().url, "/manhwa/a/chapter-12.5/");
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 
     #[test]

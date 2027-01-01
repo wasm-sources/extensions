@@ -406,7 +406,7 @@ impl Source for AkaitoMangas {
         if let Some(genres) = self.cached_genres() {
             return Ok(filters::build(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         let mut out = filters::build(None);
         out.push(Filter::Separator {
             name: String::new(),
@@ -536,7 +536,7 @@ impl Source for AkaitoMangas {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -569,7 +569,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")

@@ -1,10 +1,10 @@
 use ext_common::api::Filter;
 
-pub const LIST_FILTER_POSITION: i32 = 1;
-pub const SORT_FILTER_POSITION: i32 = 2;
-pub const TAG_FILTER_POSITION: i32 = 5;
+pub(crate) const LIST_FILTER_POSITION: i32 = 1;
+pub(crate) const SORT_FILTER_POSITION: i32 = 2;
+pub(crate) const TAG_FILTER_POSITION: i32 = 5;
 
-pub const LISTS: [(&str, &str); 9] = [
+pub(crate) const LISTS: [(&str, &str); 9] = [
     ("New", "new-manga-hentai"),
     ("Top", "top-hentai"),
     ("Manhwa", "category/manhwa"),
@@ -16,14 +16,14 @@ pub const LISTS: [(&str, &str); 9] = [
     ("Completed", "completed-manhwa-hentai"),
 ];
 
-pub const SORTS: [(&str, Option<&str>); 4] = [
+pub(crate) const SORTS: [(&str, Option<&str>); 4] = [
     ("Default", None),
     ("New", Some("new")),
     ("Popular", Some("popular")),
     ("Rating", Some("rating")),
 ];
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Ignored with a text search".to_owned(),

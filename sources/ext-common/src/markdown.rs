@@ -31,20 +31,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -193,12 +198,14 @@ pub fn html_to_markdown(html: &str, base_url: &str, keep_newlines: bool) -> Stri
         base.as_ref(),
     );
     let cleaned = normalize_markdown_lines(&raw);
-    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "$1 ").into_owned()
-    });
-    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "$1 ").into_owned(),
+    );
+    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     escape_backticks(cleaned.trim())
 }
 
@@ -269,7 +276,11 @@ fn append_markdown_children(
                     append_markdown_element(out, el_ref, bold, keep_newlines, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -348,7 +359,12 @@ fn append_markdown_emphasis(
     out.push_str(&content[..lead_len]);
     let after = el.next_sibling().and_then(|sib| match sib.value() {
         Node::Text(t) => normalise_whitespace(&t.text).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let prev = out.chars().last();
     let first = text.chars().next();
@@ -426,7 +442,11 @@ fn append_markdown_list(
                         append_markdown_element(out, el_ref, bold, keep_newlines, base);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }

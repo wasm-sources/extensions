@@ -2,14 +2,14 @@ use ext_common::api::Filter;
 
 use crate::sites::Quirk;
 
-pub const SORT_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[(&str, &str)] = &[
     ("Latest", "latest"),
     ("Popular", "popular"),
     ("Newest", "newest"),
     ("Alphabetical", "alphabetical"),
 ];
 
-pub const STATUS_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("All", ""),
     ("Ongoing", "ONGOING"),
     ("Completed", "COMPLETED"),
@@ -17,14 +17,14 @@ pub const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("Dropped", "DROPPED"),
 ];
 
-pub const TYPE_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const TYPE_OPTIONS: &[(&str, &str)] = &[
     ("All", ""),
     ("Manga", "MANGA"),
     ("Manhwa", "MANHWA"),
     ("Manhua", "MANHUA"),
 ];
 
-pub const EZMANGA_GENRES: &[(&str, &str)] = &[
+pub(crate) const EZMANGA_GENRES: &[(&str, &str)] = &[
     ("All", ""),
     ("Isekai", "isekai"),
     ("Action", "action"),
@@ -68,7 +68,7 @@ pub const EZMANGA_GENRES: &[(&str, &str)] = &[
     ("White Cat", "white-cat"),
 ];
 
-pub const QISCANS_GENRES: &[(&str, &str)] = &[
+pub(crate) const QISCANS_GENRES: &[(&str, &str)] = &[
     ("All", ""),
     ("Acting", "acting"),
     ("Action", "action"),
@@ -126,7 +126,7 @@ pub const QISCANS_GENRES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn genre_entries(quirks: &[Quirk]) -> Option<&'static [(&'static str, &'static str)]> {
+pub(crate) fn genre_entries(quirks: &[Quirk]) -> Option<&'static [(&'static str, &'static str)]> {
     if quirks.contains(&Quirk::EzmangaGenres) {
         Some(EZMANGA_GENRES)
     } else if quirks.contains(&Quirk::QiscansGenres) {
@@ -148,7 +148,7 @@ fn select_filter(name: &str, entries: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn build_filters(quirks: &[Quirk]) -> Vec<Filter> {
+pub(crate) fn build_filters(quirks: &[Quirk]) -> Vec<Filter> {
     let mut list = vec![
         select_filter("Sort", SORT_OPTIONS),
         select_filter("Status", STATUS_OPTIONS),

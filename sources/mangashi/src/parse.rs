@@ -18,12 +18,12 @@ const STATUS_KEYWORDS: [&str; 7] = [
 
 const TYPE_KEYWORDS: [&str; 4] = ["манга", "манхва", "маньхуа", "комикс"];
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     let mut out = String::new();
     let mut pending_space = false;
@@ -41,21 +41,21 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
     out
 }
 
-pub fn elements_text<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> String {
     els.map(jsoup_text)
         .filter(|text| !text.is_empty())
         .collect::<Vec<_>>()
         .join(" ")
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     if el.attr("data-src").is_some() {
         abs_url(base, el, "data-src")
     } else {
@@ -63,7 +63,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     }
 }
 
-pub fn strip_domain(url: &str) -> String {
+pub(crate) fn strip_domain(url: &str) -> String {
     let Ok(parsed) = Url::parse(url) else {
         return url.to_owned();
     };
@@ -75,7 +75,7 @@ pub fn strip_domain(url: &str) -> String {
     path
 }
 
-pub fn parse_catalog(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_catalog(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let grid_sel = selector("#manga-grid")?;
     let Some(grid) = doc.select(&grid_sel).next() else {
         return Ok(MangasPage {
@@ -126,7 +126,11 @@ fn card_to_manga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError
     })
 }
 
-pub fn parse_manga_details(doc: &Html, base: &Url, new_url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(
+    doc: &Html,
+    base: &Url,
+    new_url: &str,
+) -> Result<SManga, SourceError> {
     let h1_sel = selector("h1")?;
     let title = doc
         .select(&h1_sel)
@@ -231,7 +235,7 @@ fn description(doc: &Html) -> Result<String, SourceError> {
 }
 
 #[must_use]
-pub fn parse_status(raw: Option<&str>) -> i32 {
+pub(crate) fn parse_status(raw: Option<&str>) -> i32 {
     let Some(raw) = raw else {
         return 0;
     };
@@ -252,7 +256,7 @@ pub fn parse_status(raw: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters<'a>(
+pub(crate) fn parse_chapters<'a>(
     links: impl Iterator<Item = ElementRef<'a>>,
     base: &Url,
     now_ms: i64,
@@ -302,7 +306,7 @@ fn chapter_date_text(link: ElementRef<'_>) -> Result<String, SourceError> {
 fn is_date_candidate(text: &str) -> bool {
     crate::date::is_absolute(text) || crate::date::is_relative(text)
 }
-pub fn chapter_number(href: &str) -> f32 {
+pub(crate) fn chapter_number(href: &str) -> f32 {
     let Some(index) = href.find("/glava-").or_else(|| href.find("/glava_")) else {
         return -1.0;
     };

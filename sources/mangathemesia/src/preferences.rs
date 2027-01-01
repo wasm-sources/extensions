@@ -31,7 +31,7 @@ fn settings(site: &Site) -> Vec<Setting> {
 }
 
 impl Preferences {
-    pub fn list(&self, site: &Site) -> Vec<Preference> {
+    pub(crate) fn list(&self, site: &Site) -> Vec<Preference> {
         settings(site).into_iter().map(|setting| match setting {
             Setting::Base => self.base_preference(site),
             Setting::ScriptLocked => Preference::SwitchPreference {
@@ -107,7 +107,7 @@ impl Preferences {
         }
     }
 
-    pub fn set(
+    pub(crate) fn set(
         &mut self,
         site: &Site,
         position: usize,

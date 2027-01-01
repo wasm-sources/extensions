@@ -5,7 +5,7 @@ use serde_json::Value;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LibraryEntry {
+pub(crate) struct LibraryEntry {
     slug: String,
     pub content_type: String,
     pub title: String,
@@ -22,13 +22,13 @@ pub struct LibraryEntry {
 }
 
 impl LibraryEntry {
-    pub fn updated(&self) -> &str {
+    pub(crate) fn updated(&self) -> &str {
         self.latest_published_at
             .as_deref()
             .unwrap_or(&self.updated_at)
     }
 
-    pub fn rating(&self) -> f64 {
+    pub(crate) fn rating(&self) -> f64 {
         if self.rating_count > 0 {
             self.rating_average.unwrap_or(0.0)
         } else {
@@ -36,7 +36,7 @@ impl LibraryEntry {
         }
     }
 
-    pub fn matches(&self, search_text: &str, status: Option<&str>, tags: &[String]) -> bool {
+    pub(crate) fn matches(&self, search_text: &str, status: Option<&str>, tags: &[String]) -> bool {
         self.search_text.contains(search_text)
             && status.is_none_or(|status| self.status == status)
             && tags
@@ -44,11 +44,11 @@ impl LibraryEntry {
                 .all(|tag| self.tags.iter().any(|own| own.to_lowercase() == *tag))
     }
 
-    pub fn path(&self) -> String {
+    pub(crate) fn path(&self) -> String {
         format!("/{}/{}", self.content_type, self.slug)
     }
 
-    pub fn cover_path(&self) -> Option<&str> {
+    pub(crate) fn cover_path(&self) -> Option<&str> {
         self.cover_url
             .as_deref()
             .map(|url| url.strip_prefix("/api/assets").unwrap_or(url))
@@ -57,7 +57,7 @@ impl LibraryEntry {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Series {
+pub(crate) struct Series {
     pub chapters: Vec<Chapter>,
     synopsis: Option<String>,
     pub tags: Vec<String>,
@@ -67,18 +67,18 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn synopsis(&self) -> Option<&str> {
+    pub(crate) fn synopsis(&self) -> Option<&str> {
         self.synopsis.as_deref()
     }
 
-    pub fn translator(&self) -> Option<&str> {
+    pub(crate) fn translator(&self) -> Option<&str> {
         self.translator.as_deref()
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: String,
     #[serde(rename = "chapterNumber")]
     number: f32,
@@ -87,29 +87,29 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn number(&self) -> f32 {
+    pub(crate) fn number(&self) -> f32 {
         self.number
     }
 
-    pub fn label(&self) -> String {
+    pub(crate) fn label(&self) -> String {
         match self.title.as_deref().filter(|title| !title.is_empty()) {
             Some(title) => title.to_owned(),
             None => format!("Chapter {}", self.number),
         }
     }
 
-    pub fn published_at(&self) -> Option<&str> {
+    pub(crate) fn published_at(&self) -> Option<&str> {
         self.published_at.as_deref()
     }
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     pages: Vec<PageDto>,
 }
 
 impl ChapterData {
-    pub fn image_urls(&self) -> Vec<String> {
+    pub(crate) fn image_urls(&self) -> Vec<String> {
         self.pages
             .iter()
             .filter_map(|page| {
@@ -129,20 +129,20 @@ struct PageDto {
 }
 
 #[derive(Deserialize)]
-pub struct JsonLd {
+pub(crate) struct JsonLd {
     #[serde(rename = "@graph")]
     graph: Vec<JsonLdSeries>,
 }
 
 impl JsonLd {
-    pub fn series(&self) -> Option<&JsonLdSeries> {
+    pub(crate) fn series(&self) -> Option<&JsonLdSeries> {
         self.graph.iter().find(|entry| entry.kind == "ComicSeries")
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct JsonLdSeries {
+pub(crate) struct JsonLdSeries {
     #[serde(rename = "@type")]
     kind: String,
     pub name: Option<String>,
@@ -154,6 +154,6 @@ pub struct JsonLdSeries {
 }
 
 #[derive(Deserialize)]
-pub struct JsonLdPerson {
+pub(crate) struct JsonLdPerson {
     pub name: String,
 }

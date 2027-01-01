@@ -11,7 +11,7 @@ enum Last {
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     last: Last,
 }
@@ -47,7 +47,7 @@ impl Description {
         self.last = Last::Inline;
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, max: u32, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, rating: Option<f64>, max: u32, votes: Option<i64>) {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return;
         };
@@ -60,7 +60,7 @@ impl Description {
         self.last = Last::Rating;
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let text = facts
             .iter()
             .flatten()
@@ -72,11 +72,11 @@ impl Description {
         self.add_inline(Some(text));
     }
 
-    pub fn markdown(&mut self, markdown: Option<&str>) {
+    pub(crate) fn markdown(&mut self, markdown: Option<&str>) {
         self.add(markdown.map(|text| text.trim().to_owned()));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen = Vec::new();
         let items = titles
             .iter()
@@ -92,7 +92,7 @@ impl Description {
         self.add(markdown_list(label, items));
     }
 
-    pub fn links(&mut self, links: &[(String, String)], label: &str) {
+    pub(crate) fn links(&mut self, links: &[(String, String)], label: &str) {
         let items = links
             .iter()
             .filter(|(_, url)| !url.trim().is_empty())
@@ -101,7 +101,7 @@ impl Description {
         self.add(markdown_list(label, items));
     }
 
-    pub fn build(mut self) -> Option<String> {
+    pub(crate) fn build(mut self) -> Option<String> {
         let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
         for section in std::mem::take(&mut self.sections) {
             if section != SEPARATOR || kept.last().is_some_and(|last| last != SEPARATOR) {

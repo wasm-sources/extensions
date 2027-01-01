@@ -220,7 +220,7 @@ fn image_url(cdn: &str, image: &dto::Image) -> String {
 fn parse_id(url: &str) -> Result<i64, SourceError> {
     let raw = url.rsplit('/').next().unwrap_or_default();
     raw.parse::<i64>()
-        .map_err(|_| SourceError::Other(format!("For input string: \"{raw}\"")))
+        .map_err(|_error| SourceError::Other(format!("For input string: \"{raw}\"")))
 }
 
 fn to_schapter(chapter: &Chapter) -> SChapter {
@@ -390,7 +390,7 @@ impl Source for ComicFuz {
         };
         let fetched = self.fetch(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

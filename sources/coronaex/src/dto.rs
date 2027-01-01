@@ -2,14 +2,14 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct TitleResponse {
+pub(crate) struct TitleResponse {
     #[serde(default, rename = "next_cursor")]
     pub next_cursor: Option<String>,
     pub resources: Vec<TitleResources>,
 }
 
 #[derive(Deserialize)]
-pub struct TitleResources {
+pub(crate) struct TitleResources {
     #[serde(rename = "cover_image_url")]
     cover_image_url: String,
     id: String,
@@ -18,7 +18,7 @@ pub struct TitleResources {
 
 impl TitleResources {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -29,7 +29,7 @@ impl TitleResources {
 }
 
 #[derive(Deserialize)]
-pub struct TitleDetails {
+pub(crate) struct TitleDetails {
     #[serde(default)]
     authors: Option<Vec<Author>>,
     #[serde(default)]
@@ -53,7 +53,7 @@ pub struct TitleDetails {
 
 impl TitleDetails {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = self
             .description
             .clone()
@@ -95,25 +95,25 @@ impl TitleDetails {
 }
 
 #[derive(Deserialize)]
-pub struct Author {
+pub(crate) struct Author {
     pub name: String,
     pub role: String,
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetails {
+pub(crate) struct ChapterDetails {
     #[serde(default, rename = "next_cursor")]
     pub next_cursor: Option<String>,
     pub resources: Vec<ChapterResources>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResources {
+pub(crate) struct ChapterResources {
     #[serde(rename = "episode_order")]
     episode_order: i32,
     #[serde(default, rename = "episode_status")]
@@ -126,12 +126,12 @@ pub struct ChapterResources {
 
 impl ChapterResources {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.episode_status.as_deref() == Some("only_for_subscription")
     }
 
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let name = if self.is_locked() {
             format!("💳 {}", self.title)
         } else {
@@ -141,6 +141,7 @@ impl ChapterResources {
             url: self.id.clone(),
             name,
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "SChapter.chapter_number is f32 (ADR-010)"
             )]
@@ -152,18 +153,18 @@ impl ChapterResources {
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     pub pages: Vec<ViewerPages>,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerPages {
+pub(crate) struct ViewerPages {
     #[serde(rename = "page_image_url")]
     pub page_image_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct LoginResponse {
+pub(crate) struct LoginResponse {
     #[serde(rename = "id_token", alias = "idToken")]
     pub id_token: String,
     #[serde(rename = "refresh_token", alias = "refreshToken")]

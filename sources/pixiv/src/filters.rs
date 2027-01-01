@@ -1,16 +1,16 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const TYPE_VALUES: &[&str] = &["All", "Illustrations", "Manga"];
+pub(crate) const TYPE_VALUES: &[&str] = &["All", "Illustrations", "Manga"];
 const TYPE_PARAMS: &[Option<&str>] = &[None, Some("illust"), Some("manga")];
 const TAGS_MODE_VALUES: &[&str] = &["Partial", "Full"];
 const TAGS_MODE_PARAMS: &[&str] = &["s_tag", "s_tag_full"];
 const RATING_VALUES: &[&str] = &["All", "All ages", "R-18"];
 const RATING_PARAMS: &[Option<&str>] = &[None, Some("all"), Some("r18")];
 
-pub const DEFAULT_TYPE: usize = 2;
+pub(crate) const DEFAULT_TYPE: usize = 2;
 
 #[derive(Debug, Clone)]
-pub struct FilterState {
+pub(crate) struct FilterState {
     pub type_index: usize,
     pub tags: String,
     pub tags_mode: usize,
@@ -38,7 +38,7 @@ impl Default for FilterState {
 
 impl FilterState {
     #[must_use]
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self::default();
         for change in changes {
             match change.position {
@@ -95,12 +95,12 @@ impl FilterState {
     }
 
     #[must_use]
-    pub fn kind(&self) -> Option<&'static str> {
+    pub(crate) fn kind(&self) -> Option<&'static str> {
         TYPE_PARAMS.get(self.type_index).copied().flatten()
     }
 
     #[must_use]
-    pub fn search_mode(&self) -> &'static str {
+    pub(crate) fn search_mode(&self) -> &'static str {
         TAGS_MODE_PARAMS
             .get(self.tags_mode)
             .copied()
@@ -108,17 +108,17 @@ impl FilterState {
     }
 
     #[must_use]
-    pub fn rating(&self) -> Option<&'static str> {
+    pub(crate) fn rating(&self) -> Option<&'static str> {
         RATING_PARAMS.get(self.rating).copied().flatten()
     }
 
     #[must_use]
-    pub fn order(&self) -> Option<&'static str> {
+    pub(crate) fn order(&self) -> Option<&'static str> {
         self.order_ascending.map(|_| "date")
     }
 
     #[must_use]
-    pub fn key(&self, query: &str) -> String {
+    pub(crate) fn key(&self, query: &str) -> String {
         format!(
             "{query}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}",
             self.type_index,
@@ -133,7 +133,7 @@ impl FilterState {
     }
 
     #[must_use]
-    pub fn tag_predicate(&self) -> Option<(bool, Vec<String>)> {
+    pub(crate) fn tag_predicate(&self) -> Option<(bool, Vec<String>)> {
         if self.tags.trim().is_empty() {
             return None;
         }
@@ -142,7 +142,7 @@ impl FilterState {
     }
 
     #[must_use]
-    pub fn user_predicate(&self) -> Option<Vec<String>> {
+    pub(crate) fn user_predicate(&self) -> Option<Vec<String>> {
         if self.users.trim().is_empty() {
             return None;
         }
@@ -151,14 +151,14 @@ impl FilterState {
 }
 
 #[derive(Debug, Clone, Default)]
-pub struct Predicates {
+pub(crate) struct Predicates {
     pub tags: Option<(bool, Vec<String>)>,
     pub users: Option<Vec<String>>,
 }
 
 impl Predicates {
     #[must_use]
-    pub fn from_state(state: &FilterState) -> Self {
+    pub(crate) fn from_state(state: &FilterState) -> Self {
         Self {
             tags: state.tag_predicate(),
             users: state.user_predicate(),
@@ -166,12 +166,12 @@ impl Predicates {
     }
 
     #[must_use]
-    pub fn is_empty(&self) -> bool {
+    pub(crate) fn is_empty(&self) -> bool {
         self.tags.is_none() && self.users.is_none()
     }
 
     #[must_use]
-    pub fn matches(&self, illust: &crate::dto::Illust) -> bool {
+    pub(crate) fn matches(&self, illust: &crate::dto::Illust) -> bool {
         if let Some((full, tags)) = &self.tags {
             let has = match &illust.tags {
                 Some(illust_tags) => {
@@ -205,7 +205,7 @@ impl Predicates {
 }
 
 #[must_use]
-pub fn build_filter_list() -> Vec<Filter> {
+pub(crate) fn build_filter_list() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Deeplinks supported in search: pixiv link, aid:123, user:123, sid:123".to_owned(),

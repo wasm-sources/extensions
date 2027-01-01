@@ -250,7 +250,7 @@ fn decode_hex(hex: &str) -> Option<Vec<u8>> {
     let bytes = hex.as_bytes();
     let mut i = 0;
     while i < bytes.len() {
-        let pair = std::str::from_utf8(&bytes[i..i + 2]).ok()?;
+        let pair = std::str::from_utf8(bytes.get(i..i + 2)?).ok()?;
         out.push(u8::from_str_radix(pair, 16).ok()?);
         i += 2;
     }
@@ -564,7 +564,9 @@ impl Source for Manhwashot {
             && !key.is_empty()
         {
             for (idx, byte) in resp.body.iter_mut().enumerate() {
-                *byte ^= key[idx % key.len()];
+                *byte ^= *key
+                    .get(idx % key.len())
+                    .ok_or_else(|| SourceError::Other("invalid key index".to_owned()))?;
             }
         }
         Ok(resp.into_fetched())

@@ -238,9 +238,14 @@ impl KomikAV {
                 .iter()
                 .position(|child| *child == paragraph)
                 .unwrap_or(0);
-            let labelled = children[..position].iter().any(|child| {
-                child.value().name() == "p" && own_text(*child).to_lowercase().contains("author")
-            });
+            let labelled = children
+                .get(..position)
+                .ok_or_else(|| SourceError::Other("invalid children index".to_owned()))?
+                .iter()
+                .any(|child| {
+                    child.value().name() == "p"
+                        && own_text(*child).to_lowercase().contains("author")
+                });
             if labelled {
                 found.push(jsoup_text(paragraph));
             }
@@ -532,7 +537,7 @@ impl Source for KomikAV {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

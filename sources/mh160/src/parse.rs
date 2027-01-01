@@ -40,7 +40,7 @@ fn list_items(
     Ok(mangas)
 }
 
-pub fn mobile_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn mobile_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     list_items(html.root_element(), ".itemBox", |item| {
         let Some(link) = find(item, ".itemTxt a.title")? else {
             return Ok(None);
@@ -54,7 +54,7 @@ pub fn mobile_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> 
     })
 }
 
-pub fn search_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn search_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     list_items(html.root_element(), "ul.mh-search-list > li", |item| {
         let Some(link) = find(item, ".mh-works-title h4 a")? else {
             return Ok(None);
@@ -68,7 +68,7 @@ pub fn search_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> 
     })
 }
 
-pub fn category_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn category_list(html: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     list_items(html.root_element(), "#listbody li", |item| {
         let Some(link) = find(item, "a.ImgA")? else {
             return Ok(None);
@@ -91,7 +91,7 @@ fn fallback_title(href: &str) -> String {
         .to_owned()
 }
 
-pub fn details(html: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn details(html: &Html, base: &Url) -> Result<SManga, SourceError> {
     let root = html.root_element();
     let title = match find(root, ".mh-date-info-name h4 a")? {
         Some(link) => text(link),
@@ -157,7 +157,7 @@ fn status(html: &Html) -> Result<i32, SourceError> {
     Ok(STATUS_UNKNOWN)
 }
 
-pub fn chapters(html: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(html: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let chapter_links = selector("ul[id^=mh-chapter-list-ol] li a, ul[id^=chapterList_ul] li a")?;
     let mut chapters = Vec::new();
     for link in html.select(&chapter_links) {

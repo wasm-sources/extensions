@@ -24,7 +24,7 @@ const ARABIC_MONTHS: &[(&str, u32)] = &[
     ("ديسمبر", 12),
 ];
 
-pub fn parse_arabic_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_arabic_date(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };

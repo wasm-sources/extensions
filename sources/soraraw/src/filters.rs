@@ -4,7 +4,7 @@ use ext_common::api::{Filter, FilterChange};
 
 use crate::dto::GenreDto;
 
-pub const LISTS: &[(&str, &str)] = &[
+pub(crate) const LISTS: &[(&str, &str); 7] = &[
     ("今週の人気", "top/last7Days.json"),
     ("今月の人気", "top/last30Days.json"),
     ("急上昇", "top/rising.json"),
@@ -15,14 +15,14 @@ pub const LISTS: &[(&str, &str)] = &[
 ];
 
 #[derive(Clone)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
     pub slug: String,
     pub ids: HashSet<i32>,
     pub total: i32,
 }
 
-pub fn build_genres(raw: &[GenreDto], show_adult: bool) -> Vec<Genre> {
+pub(crate) fn build_genres(raw: &[GenreDto], show_adult: bool) -> Vec<Genre> {
     let mut grouped: HashMap<&str, Vec<&GenreDto>> = HashMap::new();
     for entry in raw {
         if !entry.slug.is_empty() && (show_adult || !entry.is_adult()) {
@@ -47,7 +47,7 @@ pub fn build_genres(raw: &[GenreDto], show_adult: bool) -> Vec<Genre> {
     genres
 }
 
-pub fn build_filter_list(genres: Option<&[Genre]>) -> Vec<Filter> {
+pub(crate) fn build_filter_list(genres: Option<&[Genre]>) -> Vec<Filter> {
     let mut list = vec![
         Filter::Select {
             name: "一覧".to_owned(),
@@ -86,7 +86,7 @@ pub fn build_filter_list(genres: Option<&[Genre]>) -> Vec<Filter> {
     list
 }
 
-pub fn selected_list_path(filters: &[FilterChange]) -> &'static str {
+pub(crate) fn selected_list_path(filters: &[FilterChange]) -> &'static str {
     let index = filters
         .iter()
         .find_map(|change| {
@@ -99,7 +99,10 @@ pub fn selected_list_path(filters: &[FilterChange]) -> &'static str {
     LISTS.get(index).map_or(LISTS[0].1, |(_, path)| *path)
 }
 
-pub fn selected_genre<'a>(filters: &[FilterChange], genres: &'a [Genre]) -> Option<&'a Genre> {
+pub(crate) fn selected_genre<'a>(
+    filters: &[FilterChange],
+    genres: &'a [Genre],
+) -> Option<&'a Genre> {
     let state = filters.iter().find_map(|change| {
         (change.position == 4)
             .then_some(change.select_state)

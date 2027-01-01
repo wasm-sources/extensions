@@ -212,7 +212,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -298,10 +298,18 @@ fn largest_image_url(element: ElementRef<'_>, base: &Url) -> String {
         .map(str::trim)
         .map(|entry| entry.split(' ').collect::<Vec<_>>())
         .filter(|parts| parts.len() == 2)
-        .max_by_key(|parts| parts[1].trim_end_matches('w').parse::<i64>().unwrap_or(0));
+        .max_by_key(|parts| {
+            parts
+                .get(1)
+                .copied()
+                .unwrap_or_default()
+                .trim_end_matches('w')
+                .parse::<i64>()
+                .unwrap_or(0)
+        });
     match largest {
         Some(parts) => base
-            .join(parts[0])
+            .join(parts.first().copied().unwrap_or_default())
             .map_or_else(|_| abs_url(base, element, "src"), Into::into),
         None => abs_url(base, element, "src"),
     }
@@ -351,7 +359,7 @@ impl Source for Lapkzone {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let Some(categories) = self.cached_categories() else {
-            let _ = self.load_categories().await;
+            let _preload = self.load_categories().await;
             return Ok(vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }]);
@@ -566,7 +574,7 @@ impl Source for Lapkzone {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -636,8 +644,16 @@ mod tests {
         );
         let base = Url::parse("https://lapkzone.com/x/").unwrap();
         let images: Vec<_> = fragment.select(&Selector::parse("img").unwrap()).collect();
-        assert!(links_elsewhere(images[0], &base, "lapkzone.com"));
-        assert!(!links_elsewhere(images[1], &base, "lapkzone.com"));
+        assert!(links_elsewhere(
+            *images.first().unwrap(),
+            &base,
+            "lapkzone.com"
+        ));
+        assert!(!links_elsewhere(
+            *images.get(1).unwrap(),
+            &base,
+            "lapkzone.com"
+        ));
     }
 
     #[test]

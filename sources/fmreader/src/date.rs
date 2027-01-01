@@ -1,7 +1,7 @@
 use chrono::{Days, Duration, Local, Months, NaiveDate, TimeZone, Timelike, Utc};
 
 #[must_use]
-pub fn parse_relative_date(
+pub(crate) fn parse_relative_date(
     date: &str,
     now_ms: i64,
     value_index: usize,
@@ -104,7 +104,7 @@ fn sub_calendar_months(
 }
 
 #[must_use]
-pub fn parse_absolute_date(raw: &str) -> i64 {
+pub(crate) fn parse_absolute_date(raw: &str) -> i64 {
     let mut parts = raw.trim().split('/');
     let Some(day) = parts.next().and_then(parse_1_or_2_digits) else {
         return 0;

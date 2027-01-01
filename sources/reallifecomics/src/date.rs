@@ -1,14 +1,14 @@
 use chrono::{DateTime, Datelike, Local, NaiveDate, TimeZone};
 
-pub fn local_datetime(ms: i64) -> Option<DateTime<Local>> {
+pub(crate) fn local_datetime(ms: i64) -> Option<DateTime<Local>> {
     DateTime::from_timestamp_millis(ms).map(|utc| utc.with_timezone(&Local))
 }
 
-pub fn year_of(ms: i64) -> i32 {
+pub(crate) fn year_of(ms: i64) -> i32 {
     local_datetime(ms).map_or(1970, |dt| dt.year())
 }
 
-pub fn parse_start_of_day(text: &str, format: &str) -> i64 {
+pub(crate) fn parse_start_of_day(text: &str, format: &str) -> i64 {
     NaiveDate::parse_from_str(text, format)
         .ok()
         .and_then(|date| date.and_hms_opt(0, 0, 0))
@@ -16,7 +16,7 @@ pub fn parse_start_of_day(text: &str, format: &str) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn format_local(ms: i64, format: &str) -> Option<String> {
+pub(crate) fn format_local(ms: i64, format: &str) -> Option<String> {
     local_datetime(ms).map(|dt| dt.format(format).to_string())
 }
 

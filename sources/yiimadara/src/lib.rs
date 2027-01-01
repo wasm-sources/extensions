@@ -491,7 +491,7 @@ impl Source for YiiMadara {
         };
         let fetched = cached.is_some();
         if !fetched && self.config.supports_filter_fetching {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
         }
 
         let mut out = vec![Filter::Header {
@@ -598,7 +598,7 @@ impl Source for YiiMadara {
         let req = Request::get(url).header("Referer", format!("{}/", self.base_url()));
         let fetched = self.send(req).await?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -642,7 +642,12 @@ fn own_text(el: ElementRef<'_>) -> String {
     el.children()
         .filter_map(|c| match c.value() {
             Node::Text(t) => Some(t.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()

@@ -208,7 +208,11 @@ fn append_text(element: ElementRef<'_>, out: &mut String) {
                     append_text(inner, out);
                 }
             }
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -664,12 +668,12 @@ impl Source for Flowercomics {
             let mut fetched = response.into_fetched();
             fetched.body = decrypt(key, iv, &fetched.body)?;
             if let Some(tx) = progress {
-                let _ = tx.send(100).await;
+                let _progress_sent = tx.send(100).await;
             }
             return Ok(fetched);
         }
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(response.into_fetched())
     }
@@ -698,17 +702,17 @@ fn decode_hex(value: &str) -> Result<Vec<u8>, SourceError> {
 fn unpad<E>(result: Result<&[u8], E>) -> Result<Vec<u8>, SourceError> {
     result
         .map(<[u8]>::to_vec)
-        .map_err(|_| error("AES decrypt failed"))
+        .map_err(|_error| error("AES decrypt failed"))
 }
 
 fn decrypt(key: &str, iv: &str, body: &[u8]) -> Result<Vec<u8>, SourceError> {
     let key = decode_hex(key)?;
     let iv = decode_hex(iv)?;
     let invalid = || error("invalid AES key or IV");
-    let iv: [u8; 16] = iv.as_slice().try_into().map_err(|_| invalid())?;
+    let iv: [u8; 16] = iv.as_slice().try_into().map_err(|_error| invalid())?;
     match key.len() {
         16 => {
-            let key: [u8; 16] = key.as_slice().try_into().map_err(|_| invalid())?;
+            let key: [u8; 16] = key.as_slice().try_into().map_err(|_error| invalid())?;
             let mut out = body.to_vec();
             unpad(
                 cbc::Decryptor::<Aes128>::new(&key.into(), &iv.into())
@@ -716,7 +720,7 @@ fn decrypt(key: &str, iv: &str, body: &[u8]) -> Result<Vec<u8>, SourceError> {
             )
         }
         24 => {
-            let key: [u8; 24] = key.as_slice().try_into().map_err(|_| invalid())?;
+            let key: [u8; 24] = key.as_slice().try_into().map_err(|_error| invalid())?;
             let mut out = body.to_vec();
             unpad(
                 cbc::Decryptor::<Aes192>::new(&key.into(), &iv.into())
@@ -724,7 +728,7 @@ fn decrypt(key: &str, iv: &str, body: &[u8]) -> Result<Vec<u8>, SourceError> {
             )
         }
         32 => {
-            let key: [u8; 32] = key.as_slice().try_into().map_err(|_| invalid())?;
+            let key: [u8; 32] = key.as_slice().try_into().map_err(|_error| invalid())?;
             let mut out = body.to_vec();
             unpad(
                 cbc::Decryptor::<Aes256>::new(&key.into(), &iv.into())

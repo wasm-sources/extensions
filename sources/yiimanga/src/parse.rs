@@ -6,7 +6,7 @@ use url::Url;
 use crate::date::parse_list_date;
 use crate::html::{abs_url, jsoup_text, own_text, parse_selector, strip_domain};
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector(".latest-list .latest-item, .list .list-item")?;
     let title_sel = parse_selector(".latest-right a, .item-title a")?;
     let heading_sel = parse_selector("h3, h4")?;
@@ -31,7 +31,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_homepage_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_homepage_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector(".item-move")?;
     let title_sel = parse_selector(".name a")?;
     let thumb_sel = parse_selector("img")?;
@@ -74,7 +74,7 @@ fn title_link<'a>(
         .ok_or_else(|| SourceError::Other("missing manga title link".to_owned()))
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.main-info-title, .post-title h1, .manga-detail .info h1")?;
     let title = doc
         .select(&title_sel)
@@ -116,7 +116,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item_sel =
         parse_selector("ul.chapter-list li, ul.row-content-chapter li, .list-items li.item")?;
     let link_sel = parse_selector("a[href]")?;
@@ -144,7 +144,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector(".reading-content img, .read-content img")?;
     Ok(doc
         .select(&img_sel)
@@ -158,7 +158,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector(
         ".genre-list a, a.item-nav[href*=\"/genre/\"], a.item-nav-mb[href*=\"/genre/\"]",
     )?;
@@ -309,13 +309,33 @@ mod tests {
         );
         let page = parse_manga_list(&doc, &url()?)?;
         assert_eq!(page.mangas.len(), 2);
-        assert_eq!(page.mangas[0].url, "/manga/a/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("A"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/manga/a/"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("A")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://manhwaddict.com/uploads/a.jpg")
         );
-        assert_eq!(page.mangas[1].url, "/manga/b/");
+        assert_eq!(
+            page.mangas.get(1).expect("expected test fixture entry").url,
+            "/manga/b/"
+        );
         assert!(page.has_next_page);
         Ok(())
     }
@@ -382,11 +402,35 @@ mod tests {
         );
         let chapters = parse_chapters(&doc, &url()?)?;
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/manga/a/chapter-2/");
-        assert_eq!(chapters[0].name, "Chapter 2");
-        assert_eq!(chapters[0].date_upload, parse_list_date(Some("Nov 26")));
-        assert_eq!(chapters[1].date_upload, 0);
-        assert_eq!(chapters[1].chapter_number, -1.0);
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").url,
+            "/manga/a/chapter-2/"
+        );
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").name,
+            "Chapter 2"
+        );
+        assert_eq!(
+            chapters
+                .first()
+                .expect("expected test fixture entry")
+                .date_upload,
+            parse_list_date(Some("Nov 26"))
+        );
+        assert_eq!(
+            chapters
+                .get(1)
+                .expect("expected test fixture entry")
+                .date_upload,
+            0
+        );
+        assert_eq!(
+            chapters
+                .get(1)
+                .expect("expected test fixture entry")
+                .chapter_number,
+            -1.0
+        );
         Ok(())
     }
 
@@ -402,13 +446,21 @@ mod tests {
         );
         let pages = parse_pages(&doc, &url()?)?;
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].index, 0);
+        assert_eq!(pages.first().expect("expected test fixture entry").index, 0);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://img11.manhwaddict.com/1.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://manhwaddict.com/uploads/2.jpg")
         );
         Ok(())

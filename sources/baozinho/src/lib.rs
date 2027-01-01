@@ -139,6 +139,7 @@ impl Baozinho {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let hide_paid = prefs.hide_paid && !prefs.has_credentials();
+        drop(prefs);
         Ok(chapters
             .into_iter()
             .filter(|chapter| !hide_paid || chapter.free)
@@ -178,6 +179,7 @@ impl Source for Baozinho {
         if cache.should_fetch((self.now)()) {
             let data = self.fetch_filters().await.ok();
             cache.finish_fetch(data, (self.now)());
+            drop(cache);
         }
         Ok(filters)
     }
@@ -331,7 +333,7 @@ impl Source for Baozinho {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_image_bytes(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

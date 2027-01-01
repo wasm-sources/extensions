@@ -137,7 +137,7 @@ fn strip_domain(url: &Url) -> String {
 fn percent_encode(out: &mut String, ch: char) {
     let mut buffer = [0u8; 4];
     for byte in ch.encode_utf8(&mut buffer).as_bytes() {
-        let _ = std::fmt::Write::write_fmt(out, format_args!("%{byte:02X}"));
+        let _formatted = std::fmt::Write::write_fmt(out, format_args!("%{byte:02X}"));
     }
 }
 
@@ -146,7 +146,7 @@ fn query_encode(value: &str) -> String {
     for ch in value.chars() {
         match ch {
             '"' | '#' | '<' | '>' | '&' | '=' | '%' => percent_encode(&mut out, ch),
-            ch if ch.is_whitespace() || (ch as u32) < 0x20 || ch == '\u{7f}' => {
+            ch if ch.is_whitespace() || (u32::from(ch)) < 0x20 || ch == '\u{7f}' => {
                 percent_encode(&mut out, ch);
             }
             ch => out.push(ch),
@@ -547,7 +547,7 @@ impl Source for V2ph {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

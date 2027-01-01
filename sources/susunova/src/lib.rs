@@ -20,8 +20,8 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://susunova.xyz";
 const SOURCE_ID: i64 = 7_992_964_878_104_442_620;
 
-const SORTS: &[(&str, &str)] = &[("Popular", "popular"), ("Latest", "latest")];
-const GENRES: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 2] = &[("Popular", "popular"), ("Latest", "latest")];
+const GENRES: &[(&str, &str); 28] = &[
     ("All", ""),
     ("Action", "action"),
     ("Adult", "adult"),
@@ -51,14 +51,14 @@ const GENRES: &[(&str, &str)] = &[
     ("Tragedy", "tragedy"),
     ("Yaoi", "yaoi"),
 ];
-const TYPES: &[(&str, &str)] = &[
+const TYPES: &[(&str, &str); 5] = &[
     ("All", ""),
     ("Manga", "Manga"),
     ("Manhwa", "Manhwa"),
     ("Manhua", "Manhua"),
     ("Comic", "Comic"),
 ];
-const LANGUAGES: &[(&str, &str)] = &[
+const LANGUAGES: &[(&str, &str); 7] = &[
     ("All", ""),
     ("Indonesia", "indonesia"),
     ("English", "english"),
@@ -67,7 +67,7 @@ const LANGUAGES: &[(&str, &str)] = &[
     ("Chinese (Simplified)", "chinese_simplified"),
     ("Chinese (Traditional)", "chinese_traditional"),
 ];
-const NATIONS: &[(&str, &str)] = &[
+const NATIONS: &[(&str, &str); 6] = &[
     ("All", ""),
     ("Japan", "japan"),
     ("Korea", "korea"),
@@ -75,7 +75,7 @@ const NATIONS: &[(&str, &str)] = &[
     ("Western", "western"),
     ("China", "china"),
 ];
-const STATUSES: &[(&str, &str)] = &[
+const STATUSES: &[(&str, &str); 4] = &[
     ("All", ""),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
@@ -125,16 +125,22 @@ impl Catalog {
     }
 
     fn sort(&self) -> &'static str {
-        SORTS[self.sort].1
+        SORTS.get(self.sort).unwrap_or(&SORTS[0]).1
     }
 
     fn pairs(&self) -> [(&'static str, &'static str); 5] {
         [
-            ("genre", GENRES[self.genre].1),
-            ("criteria", TYPES[self.kind].1),
-            ("language", LANGUAGES[self.language].1),
-            ("nation", NATIONS[self.nation].1),
-            ("status", STATUSES[self.status].1),
+            ("genre", GENRES.get(self.genre).unwrap_or(&GENRES[0]).1),
+            ("criteria", TYPES.get(self.kind).unwrap_or(&TYPES[0]).1),
+            (
+                "language",
+                LANGUAGES.get(self.language).unwrap_or(&LANGUAGES[0]).1,
+            ),
+            ("nation", NATIONS.get(self.nation).unwrap_or(&NATIONS[0]).1),
+            (
+                "status",
+                STATUSES.get(self.status).unwrap_or(&STATUSES[0]).1,
+            ),
         ]
     }
 }
@@ -250,18 +256,25 @@ impl Source for Susunova {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok([SORTS, GENRES, TYPES, LANGUAGES, NATIONS, STATUSES]
-            .iter()
-            .zip(["Sort by", "Genre", "Type", "Language", "Nation", "Status"])
-            .map(|(options, name)| Filter::Select {
-                name: name.to_owned(),
-                values: options
-                    .iter()
-                    .map(|(label, _)| (*label).to_owned())
-                    .collect(),
-                default: 0,
-            })
-            .collect())
+        Ok([
+            SORTS.as_slice(),
+            GENRES,
+            TYPES,
+            LANGUAGES,
+            NATIONS,
+            STATUSES,
+        ]
+        .iter()
+        .zip(["Sort by", "Genre", "Type", "Language", "Nation", "Status"])
+        .map(|(options, name)| Filter::Select {
+            name: name.to_owned(),
+            values: options
+                .iter()
+                .map(|(label, _)| (*label).to_owned())
+                .collect(),
+            default: 0,
+        })
+        .collect())
     }
 
     async fn preferences(&self) -> Result<Vec<Preference>, SourceError> {
@@ -361,7 +374,7 @@ impl Source for Susunova {
         };
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -582,7 +595,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -641,7 +659,7 @@ mod tests {
             .unwrap();
         assert_eq!(filters.len(), 6);
         assert_eq!(
-            filters[1],
+            *filters.get(1).unwrap(),
             Filter::Select {
                 name: "Genre".to_owned(),
                 values: GENRES

@@ -1,15 +1,15 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
+pub(crate) const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
 
-pub const SORTS: [(&str, &str); 4] = [
+pub(crate) const SORTS: [(&str, &str); 4] = [
     ("Mais vistos", "VIEWS"),
     ("A-Z", "AZ"),
     ("Recentes", "DATE"),
     ("Melhor avaliados", "RATING"),
 ];
 
-pub const FORMATS: [(&str, &str); 6] = [
+pub(crate) const FORMATS: [(&str, &str); 6] = [
     ("Todos", "ALL"),
     ("Webtoon", "WEBTOON"),
     ("Manhwa", "MANHWA"),
@@ -18,7 +18,7 @@ pub const FORMATS: [(&str, &str); 6] = [
     ("Shoujo", "SHOUJO"),
 ];
 
-pub const STATUSES: [(&str, &str); 5] = [
+pub(crate) const STATUSES: [(&str, &str); 5] = [
     ("Todos", "ALL"),
     ("Em lançamento", "LANÇANDO"),
     ("Completo", "COMPLETO"),
@@ -37,7 +37,7 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Ordenar por", &SORTS),
         select("Formato", &FORMATS),
@@ -51,7 +51,11 @@ pub fn filters() -> Vec<Filter> {
     ]
 }
 
-pub fn selected(changes: &[FilterChange], position: i32, options: &[(&str, &str)]) -> String {
+pub(crate) fn selected(
+    changes: &[FilterChange],
+    position: i32,
+    options: &[(&str, &str)],
+) -> String {
     let index = changes
         .iter()
         .find(|change| change.position == position)

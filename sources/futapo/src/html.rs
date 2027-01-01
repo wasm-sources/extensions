@@ -4,13 +4,13 @@ use url::Url;
 
 use crate::{ARTIST_TAG, PAGE_SELECTOR, other};
 
-pub struct Document {
+pub(crate) struct Document {
     pub html: Html,
     base: Url,
 }
 
 impl Document {
-    pub fn new(response: &Response) -> Result<Self, SourceError> {
+    pub(crate) fn new(response: &Response) -> Result<Self, SourceError> {
         let html = Html::parse_document(&response.text());
         let mut base = Url::parse(&response.url).map_err(|error| other(error.to_string()))?;
         if let Some(href) = html
@@ -25,7 +25,7 @@ impl Document {
         Ok(Self { html, base })
     }
 
-    pub fn abs(&self, element: ElementRef<'_>, attribute: &str) -> String {
+    pub(crate) fn abs(&self, element: ElementRef<'_>, attribute: &str) -> String {
         element
             .attr(attribute)
             .map(str::trim)
@@ -34,15 +34,15 @@ impl Document {
             .map_or_else(String::new, Into::into)
     }
 
-    pub fn has(&self, css: &str) -> Result<bool, SourceError> {
+    pub(crate) fn has(&self, css: &str) -> Result<bool, SourceError> {
         Ok(self.html.select(&selector(css)?).next().is_some())
     }
 
-    pub fn is_comic(&self) -> Result<bool, SourceError> {
+    pub(crate) fn is_comic(&self) -> Result<bool, SourceError> {
         self.has("body.page")
     }
 
-    pub fn first_image(&self) -> Result<Option<String>, SourceError> {
+    pub(crate) fn first_image(&self) -> Result<Option<String>, SourceError> {
         Ok(self
             .html
             .select(&selector(PAGE_SELECTOR)?)
@@ -50,7 +50,7 @@ impl Document {
             .map(|link| self.abs(link, "href")))
     }
 
-    pub fn post_metadata(&self) -> Result<(Option<String>, Option<String>), SourceError> {
+    pub(crate) fn post_metadata(&self) -> Result<(Option<String>, Option<String>), SourceError> {
         let mut artists = Vec::new();
         let mut genres = Vec::new();
         for tag in self
@@ -70,7 +70,7 @@ impl Document {
         ))
     }
 
-    pub fn description(&self) -> Result<Option<String>, SourceError> {
+    pub(crate) fn description(&self) -> Result<Option<String>, SourceError> {
         let paragraphs: Vec<_> = self
             .html
             .select(&selector(".entry-content > p:not(:has(img))")?)
@@ -101,7 +101,11 @@ impl Document {
                         self.append_element(&mut output, element, bold);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
         }
         output
@@ -133,7 +137,7 @@ impl Document {
                             .replace('(', "%28")
                             .replace(')', "%29")
                             .replace('`', "%60");
-                        let _ = write!(output, "[{trimmed}]({url})");
+                        let _formatted = write!(output, "[{trimmed}]({url})");
                     } else {
                         output.push_str(trimmed);
                     }
@@ -173,17 +177,17 @@ impl Document {
     }
 }
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|error| other(format!("Invalid selector {css}: {error}")))
 }
 
-pub fn first<'a>(html: &'a Html, css: &str) -> Result<ElementRef<'a>, SourceError> {
+pub(crate) fn first<'a>(html: &'a Html, css: &str) -> Result<ElementRef<'a>, SourceError> {
     html.select(&selector(css)?)
         .next()
         .ok_or_else(|| other(format!("Missing {css}")))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     let mut out = String::new();
     for child in element.children() {
         match child.value() {
@@ -196,13 +200,17 @@ pub fn text(element: ElementRef<'_>) -> String {
                     out.extend(child.text());
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     collapse_whitespace(&out).trim_matches(' ').to_owned()
 }
 
-pub fn decode_entities(value: &str) -> String {
+pub(crate) fn decode_entities(value: &str) -> String {
     if !value.contains('&') {
         return value.to_owned();
     }

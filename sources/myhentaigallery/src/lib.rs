@@ -354,7 +354,7 @@ impl Source for MyHentaiGallery {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -366,22 +366,20 @@ impl Source for MyHentaiGallery {
 
 mod query {
     const QUERY_SAFE: &[u8] = b"-._~*";
-    const HEX: [&str; 16] = [
-        "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F",
-    ];
 
-    pub fn encode(raw: &str) -> String {
+    pub(crate) fn encode(raw: &str) -> String {
         let bytes = raw.as_bytes();
         let mut out = String::with_capacity(raw.len());
         let mut index = 0;
         while index < bytes.len() {
-            let byte = bytes[index];
+            let Some(&byte) = bytes.get(index) else {
+                break;
+            };
             if byte.is_ascii_alphanumeric() || QUERY_SAFE.contains(&byte) {
                 out.push(char::from(byte));
             } else {
                 out.push('%');
-                out.push_str(HEX[usize::from(byte >> 4)]);
-                out.push_str(HEX[usize::from(byte & 0x0f)]);
+                let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
             }
             index += 1;
         }
@@ -416,10 +414,10 @@ mod tests {
     #[test]
     fn filter_positions_match_the_original_list() {
         let filters = filter_list();
-        assert!(matches!(filters[2], Filter::Select { .. }));
-        assert!(matches!(filters[4], Filter::Select { .. }));
-        assert!(matches!(filters[8], Filter::Text { .. }));
-        assert!(matches!(filters[9], Filter::Text { .. }));
+        assert!(matches!(*filters.get(2).unwrap(), Filter::Select { .. }));
+        assert!(matches!(*filters.get(4).unwrap(), Filter::Select { .. }));
+        assert!(matches!(*filters.get(8).unwrap(), Filter::Text { .. }));
+        assert!(matches!(*filters.get(9).unwrap(), Filter::Text { .. }));
     }
 
     #[test]

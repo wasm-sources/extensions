@@ -110,10 +110,10 @@ impl OnePieceTube {
 
     fn manga_url(manga: &SManga) -> String {
         let path: Vec<&str> = manga.url.split('/').collect();
-        if path.len() <= 3 {
+        let [_, _, slug, _, ..] = path.as_slice() else {
             return format!("{BASE_URL}{}", manga.url);
-        }
-        format!("{BASE_URL}/manga/{}{LIST_SUFFIX}", path[2])
+        };
+        format!("{BASE_URL}/manga/{slug}{LIST_SUFFIX}")
     }
 
     async fn fetch_first_page(&self, url: &str) -> Result<Option<String>, SourceError> {
@@ -473,7 +473,7 @@ impl Source for OnePieceTube {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

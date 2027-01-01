@@ -3,13 +3,13 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ManhwaPageDto {
+pub(crate) struct ManhwaPageDto {
     pub next: Option<String>,
     pub results: Vec<ManhwaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ManhwaDto {
+pub(crate) struct ManhwaDto {
     id: i64,
     title: String,
     description: Option<String>,
@@ -22,7 +22,7 @@ pub struct ManhwaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i64,
     title: String,
     #[serde(rename = "created_at")]
@@ -30,33 +30,33 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     images: ImagesDto,
 }
 
 #[derive(Deserialize, Clone, Default)]
-pub struct ImagesDto {
+pub(crate) struct ImagesDto {
     original: Option<String>,
     translated: Option<String>,
     raw: Option<String>,
 }
 
 #[derive(Clone, Copy)]
-pub enum Variant {
+pub(crate) enum Variant {
     Translated,
     Original,
     Raw,
 }
 
 impl Variant {
-    pub const ALL: [Self; 3] = [Self::Translated, Self::Original, Self::Raw];
+    pub(crate) const ALL: [Self; 3] = [Self::Translated, Self::Original, Self::Raw];
 
-    pub fn from_key(key: &str) -> Option<Self> {
+    pub(crate) fn from_key(key: &str) -> Option<Self> {
         match key {
             "translated" => Some(Self::Translated),
             "original" => Some(Self::Original),
@@ -65,7 +65,7 @@ impl Variant {
         }
     }
 
-    pub fn key(self) -> &'static str {
+    pub(crate) fn key(self) -> &'static str {
         match self {
             Self::Translated => "translated",
             Self::Original => "original",
@@ -73,7 +73,7 @@ impl Variant {
         }
     }
 
-    pub fn label(self) -> &'static str {
+    pub(crate) fn label(self) -> &'static str {
         match self {
             Self::Translated => "Português",
             Self::Original => "Original",
@@ -97,7 +97,7 @@ impl ImagesDto {
 }
 
 impl ManhwaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/manga/{}", self.id),
             title: Some(self.title.clone()),
@@ -122,7 +122,7 @@ impl ManhwaDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, manga_url: &str, variant: Variant) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_url: &str, variant: Variant) -> SChapter {
         SChapter {
             url: format!("{manga_url}/chapter/{}?variant={}", self.id, variant.key()),
             name: self.title.clone(),
@@ -136,7 +136,7 @@ impl ChapterDto {
 }
 
 impl PageDto {
-    pub fn image_url(&self, variant: Variant) -> Option<String> {
+    pub(crate) fn image_url(&self, variant: Variant) -> Option<String> {
         self.images.url(variant)
     }
 }
@@ -232,7 +232,10 @@ fn block_marker_position(line: &str) -> Option<usize> {
     }
     if let Some(first) = bytes.first()
         && b"-=:|~".contains(first)
-        && bytes[1..].iter().all(|byte| b"-=:|~ \t".contains(byte))
+        && bytes
+            .get(1..)?
+            .iter()
+            .all(|byte| b"-=:|~ \t".contains(byte))
     {
         return Some(0);
     }
@@ -259,7 +262,11 @@ fn escape_backticks(text: &str) -> String {
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     for (index, ch) in chars.iter().enumerate() {
-        if *ch == '`' && chars[index + 1..].contains(&'`') {
+        if *ch == '`'
+            && chars
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*ch);

@@ -49,7 +49,7 @@ fn is_block(name: &str) -> bool {
 }
 
 #[must_use]
-pub fn to_markdown(root: ElementRef<'_>) -> String {
+pub(crate) fn to_markdown(root: ElementRef<'_>) -> String {
     let mut out = String::new();
     append_children(root, false, &mut out);
     let mut lines = Vec::new();
@@ -62,7 +62,7 @@ pub fn to_markdown(root: ElementRef<'_>) -> String {
     escape_backticks(blanks.trim())
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let deindented: String = text
         .split('\n')
         .map(strip_indent)
@@ -102,23 +102,25 @@ fn collapse_inner_space(text: &str) -> String {
     let characters: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     let mut index = 0;
-    while index < characters.len() {
-        let character = characters[index];
+    while let Some(&character) = characters.get(index) {
         if !matches!(character, ' ' | '\t') {
             out.push(character);
             index += 1;
             continue;
         }
         let start = index;
-        while index < characters.len() && matches!(characters[index], ' ' | '\t') {
+        while matches!(characters.get(index), Some(' ' | '\t')) {
             index += 1;
         }
         let run = index - start;
-        let after_word = start > 0 && !characters[start - 1].is_whitespace();
+        let after_word = start
+            .checked_sub(1)
+            .and_then(|before| characters.get(before))
+            .is_some_and(|ch| !ch.is_whitespace());
         if run >= 2 && after_word {
             out.push(' ');
         } else {
-            out.extend(&characters[start..index]);
+            out.extend(characters.iter().take(index).skip(start));
         }
     }
     out
@@ -221,7 +223,11 @@ fn append_children(parent: ElementRef<'_>, bold: bool, out: &mut String) {
                     append_element(element, bold, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -269,7 +275,12 @@ fn append_emphasis(element: ElementRef<'_>, marker: &str, bold: bool, out: &mut 
     out.push_str(content_prefix(&content));
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(out.chars().last().is_some_and(char::is_alphanumeric)
         && text.chars().next().is_some_and(is_punctuation));
@@ -325,7 +336,11 @@ fn append_list(element: ElementRef<'_>, ordered: bool, bold: bool, out: &mut Str
                     append_element(element, bold, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }

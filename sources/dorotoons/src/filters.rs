@@ -1,12 +1,12 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub struct SelectSpec {
+pub(crate) struct SelectSpec {
     pub name: &'static str,
     pub param: &'static str,
     pub options: &'static [(&'static str, &'static str)],
 }
 
-pub const SORT: SelectSpec = SelectSpec {
+pub(crate) const SORT: SelectSpec = SelectSpec {
     name: "Sort by",
     param: "sort",
     options: &[
@@ -20,7 +20,7 @@ pub const SORT: SelectSpec = SelectSpec {
     ],
 };
 
-pub const KIND: SelectSpec = SelectSpec {
+pub(crate) const KIND: SelectSpec = SelectSpec {
     name: "Type",
     param: "kind",
     options: &[
@@ -32,7 +32,7 @@ pub const KIND: SelectSpec = SelectSpec {
     ],
 };
 
-pub const STATUS: SelectSpec = SelectSpec {
+pub(crate) const STATUS: SelectSpec = SelectSpec {
     name: "Status",
     param: "status",
     options: &[
@@ -44,7 +44,7 @@ pub const STATUS: SelectSpec = SelectSpec {
     ],
 };
 
-pub const DAY: SelectSpec = SelectSpec {
+pub(crate) const DAY: SelectSpec = SelectSpec {
     name: "New chapters on",
     param: "day",
     options: &[
@@ -59,7 +59,7 @@ pub const DAY: SelectSpec = SelectSpec {
     ],
 };
 
-pub const RATING: SelectSpec = SelectSpec {
+pub(crate) const RATING: SelectSpec = SelectSpec {
     name: "Rating",
     param: "minrate",
     options: &[
@@ -71,7 +71,7 @@ pub const RATING: SelectSpec = SelectSpec {
     ],
 };
 
-pub const LENGTH: SelectSpec = SelectSpec {
+pub(crate) const LENGTH: SelectSpec = SelectSpec {
     name: "Length",
     param: "minch",
     options: &[
@@ -83,10 +83,10 @@ pub const LENGTH: SelectSpec = SelectSpec {
     ],
 };
 
-pub const YEAR_HEADER: &str = "Released between (years)";
+pub(crate) const YEAR_HEADER: &str = "Released between (years)";
 
 #[derive(Default)]
-pub struct Filters {
+pub(crate) struct Filters {
     sort: usize,
     kind: usize,
     status: usize,
@@ -98,7 +98,7 @@ pub struct Filters {
 }
 
 impl Filters {
-    pub fn apply(&mut self, changes: &[FilterChange]) {
+    pub(crate) fn apply(&mut self, changes: &[FilterChange]) {
         for change in changes {
             match change.position {
                 0 => self.sort = select(change, SORT.options.len()).unwrap_or(self.sort),
@@ -122,7 +122,7 @@ impl Filters {
         }
     }
 
-    pub fn params(&self) -> Vec<(&'static str, String)> {
+    pub(crate) fn params(&self) -> Vec<(&'static str, String)> {
         let mut params = Vec::new();
         for (spec, index) in [
             (&SORT, self.sort),
@@ -156,7 +156,7 @@ fn select(change: &FilterChange, len: usize) -> Option<usize> {
         .filter(|state| *state < len)
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     let mut filters = Vec::new();
     for spec in [&SORT, &KIND, &STATUS, &DAY, &RATING, &LENGTH] {
         filters.push(Filter::Select {
@@ -244,7 +244,7 @@ mod tests {
     fn labels_match_the_select_options() {
         let filters = filter_list();
         assert!(matches!(
-            &filters[0],
+            filters.first().unwrap(),
             Filter::Select { name, .. } if name == "Sort by"
         ));
         assert_eq!(filters.len(), 11);

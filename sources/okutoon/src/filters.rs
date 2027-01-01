@@ -2,7 +2,7 @@ use ext_common::api::{Filter, FilterChange};
 
 use crate::dto::CategoryDto;
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 const SORT_POSITION: usize = 0;
 const PERIOD_POSITION: usize = 1;
 const STATUS_POSITION: usize = 2;
@@ -16,10 +16,10 @@ const MIN_POSITION: usize = 8;
 const MAX_POSITION: usize = 9;
 const GENRE_POSITION: usize = 10;
 
-pub const DEFAULT_SORT: usize = 2;
-pub const DEFAULT_PERIOD: usize = 0;
+pub(crate) const DEFAULT_SORT: usize = 2;
+pub(crate) const DEFAULT_PERIOD: usize = 0;
 
-pub const SORT_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[(&str, &str)] = &[
     ("En yeni", "newest"),
     ("Son güncellenen", "updated"),
     ("En popüler", "popular"),
@@ -40,7 +40,7 @@ const STATUS_OPTIONS: &[(&str, &str)] = &[
 ];
 const TYPE_OPTIONS: &[(&str, &str)] = &[("Tümü", ""), ("Manga", "manga"), ("Webtoon", "webtoon")];
 
-pub fn filter_list(genres: Option<&[CategoryDto]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[CategoryDto]>) -> Vec<Filter> {
     let mut filters = vec![
         select("Sıralama", SORT_OPTIONS, DEFAULT_SORT),
         select("Popülerlik dönemi", PERIOD_OPTIONS, DEFAULT_PERIOD),
@@ -92,7 +92,7 @@ fn select(name: &str, options: &[(&str, &str)], default: usize) -> Filter {
     }
 }
 
-pub fn browse_params(
+pub(crate) fn browse_params(
     changes: &[FilterChange],
     genres: &[CategoryDto],
 ) -> Vec<(&'static str, String)> {

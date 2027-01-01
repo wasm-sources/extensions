@@ -448,7 +448,7 @@ impl Source for SoraRaw {
             response.into_fetched()
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -516,8 +516,8 @@ fn xor_in_place(data: &mut [u8], key: &[u8]) {
     if key.is_empty() {
         return;
     }
-    for (idx, byte) in data.iter_mut().enumerate() {
-        *byte ^= key[idx % key.len()];
+    for (byte, &mask) in data.iter_mut().zip(key.iter().cycle()) {
+        *byte ^= mask;
     }
 }
 

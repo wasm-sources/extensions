@@ -1,33 +1,38 @@
 use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn whole_text(el: ElementRef<'_>) -> String {
+pub(crate) fn whole_text(el: ElementRef<'_>) -> String {
     el.text().collect()
 }
 
-pub fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
     let value = el.attr(attr)?.trim();
     if value.is_empty() {
         None
@@ -36,7 +41,7 @@ pub fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
     }
 }
 
-pub fn resolve_href(base: &str, href: &str) -> String {
+pub(crate) fn resolve_href(base: &str, href: &str) -> String {
     let href = href.trim();
     if href.is_empty() {
         return String::new();
@@ -75,14 +80,14 @@ pub fn resolve_href(base: &str, href: &str) -> String {
     format!("{head}{href}")
 }
 
-pub fn abs_url(base: &str, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &str, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => resolve_href(base, value),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     let Some((_, rest)) = raw_url.split_once("://") else {
         return raw_url.to_owned();
     };
@@ -92,7 +97,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     }
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> String {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> String {
     if let Ok(selector) = Selector::parse("base[href]")
         && let Some(base_el) = doc.select(&selector).next()
         && let Some(href) = base_el.attr("href").map(str::trim)

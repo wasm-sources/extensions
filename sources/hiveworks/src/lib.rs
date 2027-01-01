@@ -234,15 +234,11 @@ impl Source for Hiveworks {
                 continue;
             }
             let checked = change.check_box_state.unwrap_or(false);
-            let extra = match change.position {
-                filters::ORIGINALS if checked => {
-                    Some(("originals", parse::original_block as BlockParser))
-                }
-                filters::KIDS if checked => Some(("kids", parse::block_manga as BlockParser)),
-                filters::COMPLETED if checked => {
-                    Some(("completed", parse::block_manga as BlockParser))
-                }
-                filters::HIATUS if checked => Some(("hiatus", parse::block_manga as BlockParser)),
+            let extra: Option<(&str, BlockParser)> = match change.position {
+                filters::ORIGINALS if checked => Some(("originals", parse::original_block)),
+                filters::KIDS if checked => Some(("kids", parse::block_manga)),
+                filters::COMPLETED if checked => Some(("completed", parse::block_manga)),
+                filters::HIATUS if checked => Some(("hiatus", parse::block_manga)),
                 _ => None,
             };
             if let Some((path, transform)) = extra {
@@ -315,7 +311,7 @@ impl Source for Hiveworks {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_thumbnail(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

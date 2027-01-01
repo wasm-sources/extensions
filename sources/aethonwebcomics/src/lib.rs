@@ -30,7 +30,7 @@ const EPISODE_SERIES_FIELDS: &str = "meta.webcomic_series_id";
 const SERIES_FIELDS: &str = "slug,title,_links,_embedded,meta.webcomic_status,meta.webcomic_series_card_image_id,\
 meta.webcomic_series_description,meta.webcomic_logline,meta.webcomic_age_rating,\
 meta.webcomic_update_cadence,meta.webcomic_update_day";
-const SORT_ORDERS: &[(&str, &str)] = &[("date", "asc"), ("date", "desc"), ("title", "asc")];
+const SORT_ORDERS: &[(&str, &str); 3] = &[("date", "asc"), ("date", "desc"), ("title", "asc")];
 
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
@@ -116,7 +116,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -698,8 +698,16 @@ impl Source for Aethonwebcomics {
                 extra.push(("webcomic_genre", genre.id.to_string()));
             }
         }
-        self.fetch_series(Some(SORT_ORDERS[sort]), &extra, page)
-            .await
+        self.fetch_series(
+            Some(
+                *SORT_ORDERS
+                    .get(sort)
+                    .ok_or_else(|| SourceError::Other("invalid SORT_ORDERS index".to_owned()))?,
+            ),
+            &extra,
+            page,
+        )
+        .await
     }
 
     async fn manga_update(
@@ -795,7 +803,7 @@ impl Source for Aethonwebcomics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

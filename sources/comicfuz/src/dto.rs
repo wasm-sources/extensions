@@ -2,7 +2,7 @@ use ext_common::api::SourceError;
 
 use crate::proto::{Field, fields};
 
-pub struct Manga {
+pub(crate) struct Manga {
     pub id: i64,
     pub title: String,
     pub cover: String,
@@ -32,7 +32,7 @@ impl Manga {
     }
 }
 
-pub fn manga_list(bytes: &[u8]) -> Result<Vec<Manga>, SourceError> {
+pub(crate) fn manga_list(bytes: &[u8]) -> Result<Vec<Manga>, SourceError> {
     let mut mangas = Vec::new();
     for (field, value) in fields(bytes)? {
         if field == 1
@@ -45,12 +45,12 @@ pub fn manga_list(bytes: &[u8]) -> Result<Vec<Manga>, SourceError> {
     Ok(mangas)
 }
 
-pub struct SearchResults {
+pub(crate) struct SearchResults {
     pub mangas: Vec<Manga>,
     pub page_count: i64,
 }
 
-pub fn search(bytes: &[u8]) -> Result<SearchResults, SourceError> {
+pub(crate) fn search(bytes: &[u8]) -> Result<SearchResults, SourceError> {
     let mut mangas = Vec::new();
     let mut page_count = 0;
     for (field, value) in fields(bytes)? {
@@ -67,21 +67,21 @@ pub fn search(bytes: &[u8]) -> Result<SearchResults, SourceError> {
     Ok(SearchResults { mangas, page_count })
 }
 
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i64,
     pub title: String,
     pub date: String,
     pub points: i64,
 }
 
-pub struct MangaDetails {
+pub(crate) struct MangaDetails {
     pub manga: Manga,
     pub chapters: Vec<Chapter>,
     pub authors: Vec<String>,
     pub tags: Vec<String>,
 }
 
-pub fn manga_details(bytes: &[u8]) -> Result<MangaDetails, SourceError> {
+pub(crate) fn manga_details(bytes: &[u8]) -> Result<MangaDetails, SourceError> {
     let mut details = MangaDetails {
         manga: Manga {
             id: 0,
@@ -227,9 +227,9 @@ mod tests {
         });
         let mangas = manga_list(&body).unwrap();
         assert_eq!(mangas.len(), 2);
-        assert_eq!(mangas[0].id, 4303);
-        assert_eq!(mangas[0].title, "阿修羅式");
-        assert_eq!(mangas[1].description, "desc");
+        assert_eq!(mangas.first().unwrap().id, 4303);
+        assert_eq!(mangas.first().unwrap().title, "阿修羅式");
+        assert_eq!(mangas.get(1).unwrap().description, "desc");
     }
 
     #[test]
@@ -284,7 +284,7 @@ mod tests {
         let details = manga_details(&body).unwrap();
         assert_eq!(details.manga.title, "タイトル");
         assert_eq!(details.chapters.len(), 1);
-        assert_eq!(details.chapters[0].points, 60);
+        assert_eq!(details.chapters.first().unwrap().points, 60);
         assert_eq!(details.authors, vec!["木下ネリ".to_owned()]);
         assert_eq!(details.tags, vec!["土曜日".to_owned()]);
     }
@@ -301,18 +301,18 @@ mod tests {
 }
 
 #[derive(Default)]
-pub struct Image {
+pub(crate) struct Image {
     pub url: String,
     pub iv: String,
     pub encryption_key: String,
     pub is_extra_page: bool,
 }
 
-pub struct ViewerPage {
+pub(crate) struct ViewerPage {
     pub image: Option<Image>,
 }
 
-pub fn viewer_pages(bytes: &[u8]) -> Result<Vec<Image>, SourceError> {
+pub(crate) fn viewer_pages(bytes: &[u8]) -> Result<Vec<Image>, SourceError> {
     let response = fields(bytes)?;
     let data = response
         .iter()
@@ -385,6 +385,6 @@ mod viewer_tests {
         write_message(&mut response, 2, &body);
         let pages = viewer_pages(&response).unwrap();
         assert_eq!(pages.len(), 1);
-        assert_eq!(pages[0].url, "/a.webp");
+        assert_eq!(pages.first().unwrap().url, "/a.webp");
     }
 }

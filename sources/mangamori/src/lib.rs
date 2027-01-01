@@ -86,7 +86,7 @@ impl MangaMori {
             {
                 url.push(char::from(byte));
             } else {
-                let _ = write!(url, "%{byte:02X}");
+                let _formatted = write!(url, "%{byte:02X}");
             }
         }
         url
@@ -150,7 +150,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
             scraper::Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split([' ', '\t', '\n', '\r', '\u{c}', '\u{a0}'])
@@ -175,7 +180,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -533,7 +543,7 @@ impl Source for MangaMori {
             None => response.into_fetched(),
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

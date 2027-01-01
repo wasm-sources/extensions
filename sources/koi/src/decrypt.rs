@@ -43,13 +43,16 @@ impl Secrets {
     }
 
     fn deobfuscate(&self, url: &str) -> String {
-        url.replace(&self.parts[0], ".")
-            .replace(&self.parts[1], ":")
-            .replace(&self.parts[2], "/")
+        let [dot, colon, slash, ..] = self.parts.as_slice() else {
+            return url.to_owned();
+        };
+        url.replace(dot, ".")
+            .replace(colon, ":")
+            .replace(slash, "/")
     }
 }
 
-pub fn extract_image_urls(
+pub(crate) fn extract_image_urls(
     html: &str,
     document: &Html,
     base: &Url,
@@ -104,7 +107,7 @@ fn find_secrets(html: &str) -> Option<Secrets> {
             .filter_map(|cap| cap.get(1).map(|m| m.as_str().to_owned()))
             .collect();
         if inlined.len() >= 3 {
-            let data_key = inlined[0].to_lowercase();
+            let data_key = inlined.first()?.to_lowercase();
             return Some(Secrets {
                 parts: inlined,
                 data_key,
@@ -201,14 +204,16 @@ fn hmac_sha512(key: &[u8], data: &[u8]) -> [u8; 64] {
         let digest = Sha512::digest(key);
         key_block[..64].copy_from_slice(&digest);
     } else {
-        key_block[..key.len()].copy_from_slice(key);
+        for (dest, &byte) in key_block.iter_mut().zip(key) {
+            *dest = byte;
+        }
     }
 
     let mut ipad = [0x36u8; BLOCK];
     let mut opad = [0x5cu8; BLOCK];
-    for i in 0..BLOCK {
-        ipad[i] ^= key_block[i];
-        opad[i] ^= key_block[i];
+    for ((inner, outer), byte) in ipad.iter_mut().zip(&mut opad).zip(key_block) {
+        *inner ^= byte;
+        *outer ^= byte;
     }
 
     let mut inner = Sha512::new();
@@ -234,8 +239,8 @@ fn pbkdf2_hmac_sha512(password: &[u8], salt: &[u8], iterations: u32) -> [u8; 32]
     let mut t = u;
     for _ in 1..iterations {
         u = hmac_sha512(password, &u);
-        for i in 0..64 {
-            t[i] ^= u[i];
+        for (dest, byte) in t.iter_mut().zip(u) {
+            *dest ^= byte;
         }
     }
     let mut key = [0u8; 32];
@@ -272,7 +277,9 @@ mod tests {
         let plaintext = r#"<img data-p3cr24="https4zAFC2GJ6m5eGJ6m5ecdn1p3Cr24examplep3Cr24comGJ6m5e1p3Cr24jpg">"#;
         let cipher = cbc::Encryptor::<Aes256>::new_from_slices(&key, &iv).unwrap();
         let mut buf = vec![0u8; plaintext.len() + 16];
-        buf[..plaintext.len()].copy_from_slice(plaintext.as_bytes());
+        buf.get_mut(..plaintext.len())
+            .unwrap()
+            .copy_from_slice(plaintext.as_bytes());
         let encrypted = cipher
             .encrypt_padded::<Pkcs7>(&mut buf, plaintext.len())
             .unwrap();

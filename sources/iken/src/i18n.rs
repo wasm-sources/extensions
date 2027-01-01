@@ -1,4 +1,4 @@
-pub struct Strings {
+pub(crate) struct Strings {
     pub status_filter_title: &'static str,
     pub status_filter_all: &'static str,
     pub status_filter_ongoing: &'static str,
@@ -107,7 +107,7 @@ const AR: Strings = Strings {
 };
 
 #[must_use]
-pub fn strings(lang: &str) -> &'static Strings {
+pub(crate) fn strings(lang: &str) -> &'static Strings {
     match lang {
         "ar" => &AR,
         _ => &EN,

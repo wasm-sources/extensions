@@ -32,7 +32,7 @@ fn algorithm(name: &str) -> Option<Algorithm> {
     }
 }
 
-pub fn parse_fragment(fragment: &str) -> Option<(String, i64, u32)> {
+pub(crate) fn parse_fragment(fragment: &str) -> Option<(String, i64, u32)> {
     let mut parts = fragment.splitn(3, ':');
     let algorithm = parts.next()?.to_owned();
     let seed = parts.next()?.parse::<i64>().ok()?;
@@ -40,7 +40,7 @@ pub fn parse_fragment(fragment: &str) -> Option<(String, i64, u32)> {
     Some((algorithm, seed, width))
 }
 
-pub fn unscramble(
+pub(crate) fn unscramble(
     bytes: &[u8],
     algorithm_name: &str,
     seed: i64,
@@ -142,7 +142,7 @@ fn order_columns(columns: u32, seed: i64, remainder: u32) -> Vec<u32> {
 }
 
 #[must_use]
-pub fn seed_of(series_id: &str, number: &str) -> i64 {
+pub(crate) fn seed_of(series_id: &str, number: &str) -> i64 {
     format!("{series_id}:{number}")
         .chars()
         .map(|ch| i64::from(u32::from(ch)))
@@ -170,7 +170,7 @@ mod tests {
     #[test]
     fn column_order_is_a_permutation() {
         let order = order_columns(10, 583, 0);
-        let mut sorted = order.clone();
+        let mut sorted = order;
         sorted.sort_unstable();
         assert_eq!(sorted, (0..10).collect::<Vec<u32>>());
     }

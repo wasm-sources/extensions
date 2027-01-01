@@ -1,7 +1,7 @@
 const SECONDS_PER_DAY: i64 = 86_400;
 
 #[must_use]
-pub fn parse_rfc1123(date: &str) -> i64 {
+pub(crate) fn parse_rfc1123(date: &str) -> i64 {
     let Some((_, rest)) = date.split_once(", ") else {
         return 0;
     };
@@ -30,7 +30,7 @@ pub fn parse_rfc1123(date: &str) -> i64 {
 }
 
 #[must_use]
-pub fn parse_iso_offset(date: &str) -> i64 {
+pub(crate) fn parse_iso_offset(date: &str) -> i64 {
     let Some((date_part, time_part)) = date.split_once('T') else {
         return 0;
     };

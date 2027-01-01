@@ -1,7 +1,7 @@
 use ext_common::api::SourceError;
 use scraper::{ElementRef, Node, Selector};
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -91,7 +91,7 @@ fn append_normalized_whitespace(accum: &mut String, raw: &str) {
     }
 }
 
-pub fn element_text(element: ElementRef<'_>) -> String {
+pub(crate) fn element_text(element: ElementRef<'_>) -> String {
     let mut accum = String::new();
     for node in element.descendants() {
         match node.value() {
@@ -105,13 +105,17 @@ pub fn element_text(element: ElementRef<'_>) -> String {
                     accum.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     accum.trim().to_owned()
 }
 
-pub fn abs_url(element: ElementRef<'_>, attr: &str, base: Option<&str>) -> String {
+pub(crate) fn abs_url(element: ElementRef<'_>, attr: &str, base: Option<&str>) -> String {
     let Some(raw) = element
         .attr(attr)
         .map(str::trim)

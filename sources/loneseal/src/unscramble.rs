@@ -4,7 +4,7 @@ use ext_common::api::SourceError;
 use image::{GenericImage, GenericImageView, ImageFormat, RgbaImage};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct ScrambleKey {
+pub(crate) struct ScrambleKey {
     pub cols: u32,
     pub rows: u32,
     pub order: Vec<usize>,
@@ -12,7 +12,7 @@ pub struct ScrambleKey {
 
 impl ScrambleKey {
     #[must_use]
-    pub fn parse(data: &str) -> Option<Self> {
+    pub(crate) fn parse(data: &str) -> Option<Self> {
         let (dims, rest) = data.split_once(':')?;
         let (cols_s, rows_s) = dims.split_once('x')?;
         let cols: u32 = cols_s.parse().ok()?;
@@ -32,9 +32,12 @@ impl ScrambleKey {
     }
 }
 
-pub fn unscramble_image(bytes: &[u8], key: &ScrambleKey) -> Result<(Vec<u8>, String), SourceError> {
+pub(crate) fn unscramble_image(
+    bytes: &[u8],
+    key: &ScrambleKey,
+) -> Result<(Vec<u8>, String), SourceError> {
     let img = image::load_from_memory(bytes)
-        .map_err(|_| SourceError::Other("Gagal membaca gambar".to_owned()))?;
+        .map_err(|_error| SourceError::Other("Gagal membaca gambar".to_owned()))?;
     let tile_w = img.width() / key.cols;
     let tile_h = img.height() / key.rows;
     if tile_w == 0 || tile_h == 0 {

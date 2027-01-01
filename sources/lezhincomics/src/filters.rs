@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const PREF_SHOW_LOCKED: &str = "show_locked";
+pub(crate) const PREF_SHOW_LOCKED: &str = "show_locked";
 
-pub const LIST_OPTIONS: [(&str, Option<&str>); 9] = [
+pub(crate) const LIST_OPTIONS: [(&str, Option<&str>); 9] = [
     ("デイリーランキング", Some("daily")),
     ("月間ランキング", Some("monthly")),
     ("月曜連載", None),
@@ -14,9 +14,9 @@ pub const LIST_OPTIONS: [(&str, Option<&str>); 9] = [
     ("日曜連載", None),
 ];
 
-pub const WEEK_DAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+pub(crate) const WEEK_DAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
-pub const SEARCH_TYPES: [(&str, &str); 5] = [
+pub(crate) const SEARCH_TYPES: [(&str, &str); 5] = [
     ("すべて", "all"),
     ("作品名", "comic"),
     ("作家名", "author"),
@@ -24,9 +24,9 @@ pub const SEARCH_TYPES: [(&str, &str); 5] = [
     ("タグ", "tag"),
 ];
 
-pub const FILTER_HINT: &str = "「リセット」をタップしてフィルターを読み込む";
+pub(crate) const FILTER_HINT: &str = "「リセット」をタップしてフィルターを読み込む";
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "一覧".to_owned(),
@@ -54,12 +54,12 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum ListChoice {
+pub(crate) enum ListChoice {
     Ranking(&'static str),
     WeekDay(&'static str),
 }
 
-pub fn list_choice(changes: &[FilterChange]) -> ListChoice {
+pub(crate) fn list_choice(changes: &[FilterChange]) -> ListChoice {
     let index = changes
         .iter()
         .find(|change| change.position == 0)
@@ -74,7 +74,7 @@ pub fn list_choice(changes: &[FilterChange]) -> ListChoice {
     }
 }
 
-pub fn search_type(changes: &[FilterChange], position: i32) -> String {
+pub(crate) fn search_type(changes: &[FilterChange], position: i32) -> String {
     let index = changes
         .iter()
         .find(|change| change.position == position)

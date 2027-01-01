@@ -70,6 +70,7 @@ impl ReaderChapterDto {
         (1..=page_count)
             .map(|page| {
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_precision_loss,
                     reason = "chapter page counts fit exactly in f64"
                 )]
@@ -506,7 +507,7 @@ impl Source for ShonenSemanal {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

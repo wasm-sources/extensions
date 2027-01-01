@@ -40,7 +40,7 @@ const BLOCK_TAGS: &[&str] = &[
 ];
 
 #[must_use]
-pub fn build_description(
+pub(crate) fn build_description(
     release_year: Option<i32>,
     description_html: Option<&str>,
     alt_titles: Option<&str>,
@@ -88,7 +88,7 @@ fn format_alt_titles(titles: &[&str]) -> Option<String> {
 }
 
 #[must_use]
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     escape_markdown_backticks(&escape_markdown_syntax(text))
 }
 
@@ -172,7 +172,7 @@ fn escape_markdown_backticks(text: &str) -> String {
 }
 
 #[must_use]
-pub fn to_markdown(el: ElementRef<'_>) -> String {
+pub(crate) fn to_markdown(el: ElementRef<'_>) -> String {
     let mut buf = String::new();
     append_children(&mut buf, el, false);
     let normalized = clean_markdown(&buf);
@@ -250,7 +250,11 @@ fn append_children(buf: &mut String, parent: ElementRef<'_>, bold: bool) {
                     append_element(buf, el, bold);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -324,7 +328,12 @@ fn append_emphasis(buf: &mut String, el: ElementRef<'_>, marker: &str, bold: boo
     buf.push_str(&leading);
     let after = el.next_sibling().and_then(|n| match n.value() {
         Node::Text(t) => normalize_text_node(&t.text).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(buf.chars().last().is_some_and(char::is_alphanumeric)
         && text.chars().next().is_some_and(is_punctuation));
@@ -402,7 +411,12 @@ fn append_list(buf: &mut String, list: ElementRef<'_>, ordered: bool, bold: bool
                     buf.push_str("\n\n");
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     let mut index = 0usize;

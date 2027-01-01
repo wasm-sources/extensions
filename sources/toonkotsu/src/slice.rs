@@ -8,7 +8,7 @@ use image::imageops::{FilterType, overlay, resize};
 use image::{DynamicImage, RgbaImage};
 use roxmltree::{Document, Node};
 
-pub fn is_sliced_svg(content_type: &str, url: &str) -> bool {
+pub(crate) fn is_sliced_svg(content_type: &str, url: &str) -> bool {
     let is_svg = content_type.to_ascii_lowercase().contains("svg+xml");
     if !is_svg {
         return false;
@@ -24,8 +24,9 @@ pub fn is_sliced_svg(content_type: &str, url: &str) -> bool {
         .is_some_and(|seg| seg == "page")
 }
 
-pub fn stitch_svg(svg_bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
-    stitch_inner(svg_bytes).map_err(|_| SourceError::Other("Couldn't read this page".to_owned()))
+pub(crate) fn stitch_svg(svg_bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
+    stitch_inner(svg_bytes)
+        .map_err(|_error| SourceError::Other("Couldn't read this page".to_owned()))
 }
 
 fn stitch_inner(svg_bytes: &[u8]) -> Result<Vec<u8>, String> {
@@ -97,6 +98,7 @@ fn stitch_inner(svg_bytes: &[u8]) -> Result<Vec<u8>, String> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "canvas coordinates are rounded pixel positions"
 )]
@@ -119,6 +121,7 @@ fn attr_f32(node: Node<'_, '_>, name: &str) -> Result<f32, String> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to non-negative finite pixel dimensions"

@@ -1,12 +1,12 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub pages: Vec<ReaderPageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderPageDto {
+pub(crate) struct ReaderPageDto {
     pub full: String,
     pub lite: String,
 }

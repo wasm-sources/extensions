@@ -176,7 +176,7 @@ fn encode_query(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -519,7 +519,12 @@ impl Source for Hentainexus {
 
         let format = self.image_format();
         let field = image_field(&format);
-        if images[0].get(field).is_none_or(serde_json::Value::is_null) {
+        if images
+            .first()
+            .ok_or_else(|| SourceError::Other("invalid images index".to_owned()))?
+            .get(field)
+            .is_none_or(serde_json::Value::is_null)
+        {
             let label = image_format_label(&format);
             return Err(SourceError::Other(format!(
                 "Selected quality '{label}' is not available. Login or select another quality."
@@ -559,7 +564,7 @@ impl Source for Hentainexus {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

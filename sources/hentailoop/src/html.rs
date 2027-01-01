@@ -3,32 +3,37 @@ use url::Url;
 
 use ext_common::api::SourceError;
 
-pub fn parse_html(response: &ext_common::Response) -> Html {
+pub(crate) fn parse_html(response: &ext_common::Response) -> Html {
     Html::parse_document(&response.text())
 }
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(element: ElementRef<'_>) -> String {
+pub(crate) fn own_text(element: ElementRef<'_>) -> String {
     let raw: String = element
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<String> {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<String> {
     let value = element.attr(attribute)?.trim();
     if value.is_empty() {
         return None;
@@ -36,11 +41,11 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<S
     base.join(value).ok().map(|url| url.to_string())
 }
 
-pub fn base_url(response: &ext_common::Response) -> Result<Url, SourceError> {
+pub(crate) fn base_url(response: &ext_common::Response) -> Result<Url, SourceError> {
     Url::parse(&response.url).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn img_attr(base: &Url, element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn img_attr(base: &Url, element: ElementRef<'_>) -> Option<String> {
     if element
         .attr("data-src")
         .is_some_and(|value| !value.trim().is_empty())

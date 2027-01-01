@@ -182,7 +182,9 @@ impl Rule34Comic {
             .collect();
         let list_page = segments.get(1).and_then(|page| page.parse::<i32>().ok());
         if segments == ["comic"]
-            || (segments.len() == 2 && segments[0] == "comic" && list_page.is_some())
+            || (segments.len() == 2
+                && *segments.first().ok_or(SourceError::NotFound)? == "comic"
+                && list_page.is_some())
         {
             let from = list_page.unwrap_or(1) + page - 1;
             return Ok(Some(
@@ -190,22 +192,27 @@ impl Rule34Comic {
                     .await?,
             ));
         }
-        if segments.len() == 2 && segments[0] == "search" {
+        if segments.len() == 2 && *segments.first().ok_or(SourceError::NotFound)? == "search" {
             return Ok(Some(
                 self.album_list(
                     Self::site_url(&["search"])?,
                     SEARCH_BLOCK,
                     "post_date",
                     page,
-                    Some(segments[1]),
+                    Some(*segments.get(1).ok_or(SourceError::NotFound)?),
                 )
                 .await?,
             ));
         }
-        if segments.len() == 2 && LIST_TYPES.contains(&segments[0]) {
+        if segments.len() == 2
+            && LIST_TYPES.contains(segments.first().ok_or(SourceError::NotFound)?)
+        {
             return Ok(Some(
                 self.album_list(
-                    Self::site_url(&[segments[0], segments[1]])?,
+                    Self::site_url(&[
+                        *segments.first().ok_or(SourceError::NotFound)?,
+                        *segments.get(1).ok_or(SourceError::NotFound)?,
+                    ])?,
                     LIST_BLOCK,
                     "post_date",
                     page,
@@ -214,8 +221,12 @@ impl Rule34Comic {
                 .await?,
             ));
         }
-        if segments.len() == 3 && segments[0] == "comic" {
-            let path = format!("/comic/{}/{}/", segments[1], segments[2]);
+        if segments.len() == 3 && *segments.first().ok_or(SourceError::NotFound)? == "comic" {
+            let path = format!(
+                "/comic/{}/{}/",
+                *segments.get(1).ok_or(SourceError::NotFound)?,
+                *segments.get(2).ok_or(SourceError::NotFound)?
+            );
             let manga = Self::empty_manga(&path);
             let update = self.manga_update(manga, Vec::new(), true, false).await?;
             return Ok(Some(MangasPage {
@@ -485,7 +496,7 @@ impl Source for Rule34Comic {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

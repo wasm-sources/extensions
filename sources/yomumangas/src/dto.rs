@@ -5,7 +5,7 @@ use serde_json::Map;
 const B2_SCHEME: &str = "b2://";
 const B2_HOST: &str = "https://b2.yomumangas.com/";
 
-pub fn replace_b2_uri(value: &str) -> String {
+pub(crate) fn replace_b2_uri(value: &str) -> String {
     value.replace(B2_SCHEME, B2_HOST)
 }
 
@@ -37,13 +37,13 @@ fn status_code(status: Option<&str>) -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct LatestUpdatesResponse {
+pub(crate) struct LatestUpdatesResponse {
     #[serde(default)]
     pub medias: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     #[serde(default)]
     pub mangas: Vec<SearchMangaDto>,
     #[serde(default = "default_pages")]
@@ -55,7 +55,7 @@ fn default_pages() -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct SearchMangaDto {
+pub(crate) struct SearchMangaDto {
     id: i64,
     slug: String,
     title: String,
@@ -63,7 +63,7 @@ pub struct SearchMangaDto {
 }
 
 impl SearchMangaDto {
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         base_manga(
             format!("{}#{}", self.id, self.slug),
             self.title.clone(),
@@ -73,12 +73,12 @@ impl SearchMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsResponse {
+pub(crate) struct MangaDetailsResponse {
     pub manga: MangaDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: i64,
     slug: String,
     title: String,
@@ -98,7 +98,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         let mut manga = base_manga(
             format!("{}#{}", self.id, self.slug),
             self.title.clone(),
@@ -125,18 +125,18 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersResponse {
+pub(crate) struct ChaptersResponse {
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "chapter")]
     chapter_number: String,
     title: Option<String>,
@@ -145,7 +145,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_chapter(&self, manga_id: &str, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_chapter(&self, manga_id: &str, manga_slug: &str) -> SChapter {
         let title = self
             .title
             .as_deref()
@@ -168,14 +168,14 @@ impl ChapterDto {
     }
 }
 
-pub fn parse_instant_millis(value: Option<&str>) -> i64 {
+pub(crate) fn parse_instant_millis(value: Option<&str>) -> i64 {
     value
         .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
         .map_or(0, |time| time.timestamp_millis())
 }
 
 #[derive(Deserialize, Clone, Default)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     #[serde(default)]
     pub tags: Vec<NamedId>,
     #[serde(default)]
@@ -183,7 +183,7 @@ pub struct FilterData {
 }
 
 #[derive(Deserialize, Clone)]
-pub struct NamedId {
+pub(crate) struct NamedId {
     pub id: i64,
     pub name: String,
 }

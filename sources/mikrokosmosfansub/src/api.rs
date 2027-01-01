@@ -6,12 +6,12 @@ use serde_json::Map;
 const ISTANBUL_OFFSET_SECS: i32 = 3 * 3600;
 
 #[derive(Deserialize)]
-pub struct SeriesList {
+pub(crate) struct SeriesList {
     pub data: Vec<Series>,
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     pub slug: String,
     pub title: String,
     #[serde(rename = "type")]
@@ -37,7 +37,7 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut genres = vec![self.kind.clone()];
         genres.extend(self.genres.iter().cloned());
         SManga {
@@ -62,12 +62,12 @@ impl Series {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: String,
     pub number: f32,
     #[serde(default, rename = "publishedDate")]
@@ -78,7 +78,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn to_schapter(&self, slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, slug: &str) -> SChapter {
         SChapter {
             url: format!("{slug}/{}", self.id),
             name: self.title.clone(),

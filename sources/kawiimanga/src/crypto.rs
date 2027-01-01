@@ -11,7 +11,7 @@ use sha2::{Digest, Sha256};
 const IV_SIZE: usize = 12;
 const BOX_KEY: &str = "1153b3c534368ded1f8386fe03beaa5ebb166a15f4275e25";
 
-pub fn sha256_key(input: &str) -> Vec<u8> {
+pub(crate) fn sha256_key(input: &str) -> Vec<u8> {
     Sha256::digest(input.as_bytes()).to_vec()
 }
 
@@ -22,7 +22,7 @@ fn last_chars(text: &str, count: usize) -> &str {
     }
 }
 
-pub fn decrypt_box(iv: &str, data: &str, token: &str) -> Result<String, SourceError> {
+pub(crate) fn decrypt_box(iv: &str, data: &str, token: &str) -> Result<String, SourceError> {
     let key = sha256_key(&format!("{BOX_KEY}|{}", last_chars(token, 24)));
     let iv = STANDARD
         .decode(iv)
@@ -42,7 +42,7 @@ pub fn decrypt_box(iv: &str, data: &str, token: &str) -> Result<String, SourceEr
         .map_err(|error| SourceError::Other(format!("invalid utf-8: {error}")))
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     static INDENT: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
     static INLINE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[\\*_\[\]<]").ok());
     static BLOCK: LazyLock<Option<Regex>> = LazyLock::new(|| {
@@ -74,7 +74,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -84,6 +88,7 @@ fn escape_backticks(input: &str) -> String {
 
 fn rating_stars(rating: f64, max: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "the value is clamped to 0..=10 before the cast"
@@ -122,7 +127,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_rating: bool,
 }
@@ -139,7 +144,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) -> &mut Self {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) -> &mut Self {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return self;
         };
@@ -153,12 +158,12 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         self.add(text.map(|text| escape_markdown(text.trim())));
         self
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
         let mut seen: Vec<&str> = Vec::new();
         let items: Vec<String> = titles
             .iter()
@@ -178,7 +183,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         (!self.sections.is_empty()).then(|| self.sections.join("\n\n"))
     }
 }

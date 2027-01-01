@@ -4,34 +4,34 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn whole_text(el: ElementRef<'_>) -> String {
+pub(crate) fn whole_text(el: ElementRef<'_>) -> String {
     el.text().collect()
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn first_named<'a>(root: ElementRef<'a>, name: &str) -> Option<ElementRef<'a>> {
+pub(crate) fn first_named<'a>(root: ElementRef<'a>, name: &str) -> Option<ElementRef<'a>> {
     root.descendants()
         .filter_map(ElementRef::wrap)
         .find(|el| el.value().name() == name)
 }
 
-pub fn strip_domain(raw: &str) -> String {
+pub(crate) fn strip_domain(raw: &str) -> String {
     let normalized = raw.replace(' ', "+");
     Url::parse(&normalized).map_or_else(
         |_| raw.to_owned(),
@@ -54,8 +54,8 @@ fn percent_decode(raw: &str) -> String {
     let bytes = raw.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).and_then(|byte| hex_digit(*byte)),
                 bytes.get(index + 2).and_then(|byte| hex_digit(*byte)),
@@ -65,7 +65,7 @@ fn percent_decode(raw: &str) -> String {
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -81,12 +81,12 @@ fn hex_digit(byte: u8) -> Option<u8> {
 }
 
 #[must_use]
-pub fn encode_query_component(raw: &str) -> String {
+pub(crate) fn encode_query_component(raw: &str) -> String {
     const ENCODED: &str = " \"':;<=>@[]^`{}|/\\?#&!$(),~";
     let mut out = String::with_capacity(raw.len());
     for byte in raw.bytes() {
         if !(0x20..0x7f).contains(&byte) || ENCODED.as_bytes().contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }

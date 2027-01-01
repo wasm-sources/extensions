@@ -1,5 +1,5 @@
 #[derive(Clone, Copy, Debug)]
-pub struct Strings {
+pub(crate) struct Strings {
     pub sort_by: &'static str,
     pub status: &'static str,
     pub sort_name: &'static str,
@@ -51,7 +51,7 @@ const ES: Strings = Strings {
 };
 
 #[must_use]
-pub fn for_lang(lang: &str) -> &'static Strings {
+pub(crate) fn for_lang(lang: &str) -> &'static Strings {
     if lang.eq_ignore_ascii_case("es")
         || lang
             .split('-')

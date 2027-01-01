@@ -36,7 +36,7 @@ const PREF_HIDE_LOCKED: &str = "hide_paid_chapters";
 const LOCK_PREFIX: &str = "🔒 ";
 const ZONE_OFFSET_SECONDS: i32 = 7 * 3600;
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 4] = &[
     ("Most viewed", "views"),
     ("Latest update", "updated"),
     ("Newest series", "new"),
@@ -634,12 +634,12 @@ fn parse_date(text: &str) -> i64 {
 fn encode_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || matches!(character, '-' | '.' | '_' | '~') {
             out.push(character);
         } else {
             out.push('%');
-            let _ = write!(out, "{byte:02X}");
+            let _formatted = write!(out, "{byte:02X}");
         }
     }
     out
@@ -661,7 +661,7 @@ impl Source for Rinkocomics {
         if let Some(genres) = self.cached_genres() {
             return Ok(Self::build_filters(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(Self::build_filters(None))
     }
 
@@ -770,7 +770,7 @@ impl Source for Rinkocomics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

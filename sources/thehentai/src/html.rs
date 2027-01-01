@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn select(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn select(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn text(el: ElementRef<'_>) -> String {
+pub(crate) fn text(el: ElementRef<'_>) -> String {
     el.text()
         .collect::<String>()
         .split_whitespace()
@@ -15,7 +15,7 @@ pub fn text(el: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-pub fn base_url(document: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url(document: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -29,7 +29,7 @@ pub fn base_url(document: &Html, response_url: &str) -> Result<Url, SourceError>
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
     let value = el.attr(attr).map(str::trim).filter(|v| !v.is_empty())?;
     Some(resolve(base.as_str(), value))
 }
@@ -112,7 +112,7 @@ fn resolve(base: &str, rel: &str) -> String {
     remove_dot_segments(&format!("{}{rel}", &path[..=dir_end]))
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -130,7 +130,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn has_class(el: ElementRef<'_>, name: &str) -> bool {
+pub(crate) fn has_class(el: ElementRef<'_>, name: &str) -> bool {
     el.value()
         .attr("class")
         .is_some_and(|classes| classes.split_ascii_whitespace().any(|class| class == name))

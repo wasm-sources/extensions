@@ -2,7 +2,7 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: i32,
     pub name: String,
     #[serde(rename = "name_lowercase")]
@@ -23,13 +23,13 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct NamedDto {
+pub(crate) struct NamedDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesAccessDto {
+pub(crate) struct SeriesAccessDto {
     #[serde(rename = "maxFreeChapterNumber")]
     pub max_free_chapter_number: Option<f64>,
     #[serde(rename = "maxMeteredReadingChapterNumber")]
@@ -39,7 +39,7 @@ pub struct SeriesAccessDto {
 }
 
 impl SeriesAccessDto {
-    pub fn max_metered_chapter_number(&self) -> Option<f32> {
+    pub(crate) fn max_metered_chapter_number(&self) -> Option<f32> {
         self.max_metered_reading_chapter_number
             .as_ref()
             .and_then(serde_json::Value::as_f64)
@@ -49,7 +49,7 @@ impl SeriesAccessDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i32,
     #[serde(rename = "seriesId")]
     pub series_id: i32,
@@ -68,39 +68,39 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn is_volume(&self) -> bool {
+    pub(crate) fn is_volume(&self) -> bool {
         self.chapter_type.as_deref() == Some("volume")
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UserDto {
+pub(crate) struct UserDto {
     #[serde(rename = "isSubscribed")]
     pub is_subscribed: Option<bool>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub page_number: i32,
     pub uri: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SignUpDto {
+pub(crate) struct SignUpDto {
     pub local_id: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LoginDto {
+pub(crate) struct LoginDto {
     pub access_token: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenDto {
+pub(crate) struct TokenDto {
     pub id_token: String,
 }

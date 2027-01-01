@@ -13,7 +13,11 @@ const STATUS_COMPLETED: i32 = 2;
 const ONGOING_STATUS: &[&str] = &["ongoing", "đang ra"];
 const COMPLETED_STATUS: &[&str] = &["completed", "hoàn thành", "truyện full"];
 
-pub fn parse_popular(doc: &Html, base: &Url, selector: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular(
+    doc: &Html,
+    base: &Url,
+    selector: &str,
+) -> Result<MangasPage, SourceError> {
     let link_sel = parse_selector(".info-item a")?;
     let img_sel = parse_selector(".img-item img")?;
     let mut mangas = Vec::new();
@@ -35,7 +39,7 @@ pub fn parse_popular(doc: &Html, base: &Url, selector: &str) -> Result<MangasPag
     })
 }
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
     selector: &str,
@@ -97,7 +101,7 @@ fn next_element_sibling(el: ElementRef<'_>) -> Option<ElementRef<'_>> {
     None
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     doc: &Html,
     base: &Url,
     author_heading: &str,
@@ -138,7 +142,7 @@ pub fn parse_details(
     })
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     selector: &str,
     now_ms: i64,
@@ -166,7 +170,7 @@ pub fn parse_chapters(
     Ok(chapters)
 }
 
-pub fn parse_readmore_url(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
+pub(crate) fn parse_readmore_url(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     let sel = parse_selector(".c-chapter-readmore")?;
     let url = doc
         .select(&sel)
@@ -176,7 +180,11 @@ pub fn parse_readmore_url(doc: &Html, base: &Url) -> Result<Option<String>, Sour
     Ok(url)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url, selector: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(
+    doc: &Html,
+    base: &Url,
+    selector: &str,
+) -> Result<Vec<Page>, SourceError> {
     let sel = parse_selector(selector)?;
     let mut pages = Vec::new();
     for (idx, el) in doc.select(&sel).enumerate() {
@@ -190,7 +198,7 @@ pub fn parse_pages(doc: &Html, base: &Url, selector: &str) -> Result<Vec<Page>, 
     Ok(pages)
 }
 
-pub fn parse_genres(
+pub(crate) fn parse_genres(
     doc: &Html,
     base: &Url,
     selector: &str,

@@ -102,7 +102,7 @@ impl Zonatmoorgunoriginal {
         changes: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         if !changes.is_empty() && self.cached_genres().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
         }
         let genres = self.cached_genres().unwrap_or_default();
         let url = filters::search_url(page, query, changes, &genres);
@@ -257,7 +257,7 @@ impl Source for Zonatmoorgunoriginal {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -1,12 +1,12 @@
 #[derive(Clone, Copy)]
-pub enum Value<'a> {
+pub(crate) enum Value<'a> {
     Varint(u64),
     Bytes(&'a [u8]),
 }
 
-pub type Fields<'a> = Vec<(u32, Value<'a>)>;
+pub(crate) type Fields<'a> = Vec<(u32, Value<'a>)>;
 
-pub fn parse(data: &[u8]) -> Fields<'_> {
+pub(crate) fn parse(data: &[u8]) -> Fields<'_> {
     let mut fields = Vec::new();
     let mut position = 0;
     while position < data.len() {
@@ -30,7 +30,10 @@ pub fn parse(data: &[u8]) -> Fields<'_> {
                 if position + length > data.len() {
                     break;
                 }
-                let value = Value::Bytes(&data[position..position + length]);
+                let Some(bytes) = data.get(position..position + length) else {
+                    break;
+                };
+                let value = Value::Bytes(bytes);
                 position += length;
                 value
             }
@@ -66,34 +69,34 @@ fn read_varint(data: &[u8], position: &mut usize) -> Option<u64> {
     }
 }
 
-pub fn bytes<'a>(fields: &Fields<'a>, number: u32) -> Option<&'a [u8]> {
+pub(crate) fn bytes<'a>(fields: &Fields<'a>, number: u32) -> Option<&'a [u8]> {
     fields.iter().find_map(|(field, value)| match value {
         Value::Bytes(data) if *field == number => Some(*data),
-        _ => None,
+        Value::Varint(_) | Value::Bytes(_) => None,
     })
 }
 
-pub fn string<'a>(fields: &Fields<'a>, number: u32) -> Option<&'a str> {
+pub(crate) fn string<'a>(fields: &Fields<'a>, number: u32) -> Option<&'a str> {
     bytes(fields, number).and_then(|data| std::str::from_utf8(data).ok())
 }
 
-pub fn int(fields: &Fields<'_>, number: u32) -> Option<i64> {
+pub(crate) fn int(fields: &Fields<'_>, number: u32) -> Option<i64> {
     fields.iter().find_map(|(field, value)| match value {
         Value::Varint(data) if *field == number => Some(i64::try_from(*data).unwrap_or_default()),
-        _ => None,
+        Value::Varint(_) | Value::Bytes(_) => None,
     })
 }
 
-pub fn message<'a>(fields: &Fields<'a>, number: u32) -> Option<Fields<'a>> {
+pub(crate) fn message<'a>(fields: &Fields<'a>, number: u32) -> Option<Fields<'a>> {
     bytes(fields, number).map(parse)
 }
 
-pub fn messages<'a>(fields: &Fields<'a>, number: u32) -> Vec<Fields<'a>> {
+pub(crate) fn messages<'a>(fields: &Fields<'a>, number: u32) -> Vec<Fields<'a>> {
     fields
         .iter()
         .filter_map(|(field, value)| match value {
             Value::Bytes(data) if *field == number => Some(parse(data)),
-            _ => None,
+            Value::Varint(_) | Value::Bytes(_) => None,
         })
         .collect()
 }

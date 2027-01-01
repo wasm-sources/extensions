@@ -80,7 +80,10 @@ fn matches(expected: &Result<Value, Value>, actual: &Result<Value, SourceError>)
                         .get("message")
                         .and_then(Value::as_str)
                         .is_some_and(|message| message.ends_with(&code.to_string())),
-                    _ => true,
+                    SourceError::Io { .. }
+                    | SourceError::Unsupported
+                    | SourceError::NotFound
+                    | SourceError::Other(_) => true,
                 }
         }
         _ => false,
@@ -120,6 +123,7 @@ fn same(expected: &Value, actual: &Value) -> bool {
                     "url" if value.is_null() => true,
                     "chapter_number" => match (value.as_f64(), other.as_f64()) {
                         #[expect(
+                            clippy::as_conversions,
                             clippy::cast_possible_truncation,
                             reason = "SChapter.chapter_number is f32 (ADR-010)"
                         )]

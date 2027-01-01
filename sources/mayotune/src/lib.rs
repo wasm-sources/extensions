@@ -37,6 +37,7 @@ struct ChapterDto {
 
 impl ChapterDto {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "Kotlin Float.toInt() truncates and saturates like an f32 to i32 cast"
     )]
@@ -360,7 +361,7 @@ impl Source for MayoTune {
         let url = page.image_url.clone().ok_or(SourceError::Unsupported)?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

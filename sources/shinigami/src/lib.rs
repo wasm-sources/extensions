@@ -151,7 +151,7 @@ fn query_encode(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for byte in input.bytes() {
         if !(0x20..0x7f).contains(&byte) || b" \"'<>#&=%".contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -234,6 +234,7 @@ fn compact_count(value: i64) -> String {
         return value.to_string();
     }
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "counts are formatted to one decimal"
     )]
@@ -274,6 +275,7 @@ fn to_chapter(item: &ShinigamiChapterListDataDto) -> SChapter {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -605,7 +607,7 @@ impl Source for Shinigami {
         let request = Request::get(url).header("DNT", "1").header("Sec-GPC", "1");
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

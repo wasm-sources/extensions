@@ -6,13 +6,13 @@ use image::{GenericImage, GenericImageView, ImageReader, RgbaImage};
 
 const JPEG_QUALITY: u8 = 90;
 
-pub struct Descriptor {
+pub(crate) struct Descriptor {
     pub width: u32,
     pub height: u32,
     pub crops: Vec<Crop>,
 }
 
-pub struct Crop {
+pub(crate) struct Crop {
     pub x: u32,
     pub y: u32,
     pub x2: u32,
@@ -21,7 +21,7 @@ pub struct Crop {
     pub h: u32,
 }
 
-pub fn parse_descriptor(fragment: &str) -> Option<Descriptor> {
+pub(crate) fn parse_descriptor(fragment: &str) -> Option<Descriptor> {
     let mut parts = fragment.split(';');
     let mut size = parts.next()?.split(',').map(str::parse::<u32>);
     let width = size.next()?.ok()?;
@@ -45,7 +45,10 @@ pub fn parse_descriptor(fragment: &str) -> Option<Descriptor> {
     })
 }
 
-pub fn descramble_jpeg(body: &[u8], descriptor: &Descriptor) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble_jpeg(
+    body: &[u8],
+    descriptor: &Descriptor,
+) -> Result<Vec<u8>, SourceError> {
     let image = ImageReader::new(Cursor::new(body))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("guess image format: {error}")))?
@@ -77,8 +80,8 @@ mod tests {
         assert_eq!(descriptor.width, 4);
         assert_eq!(descriptor.height, 2);
         assert_eq!(descriptor.crops.len(), 2);
-        assert_eq!(descriptor.crops[0].x2, 2);
-        assert_eq!(descriptor.crops[1].x, 2);
+        assert_eq!(descriptor.crops.first().unwrap().x2, 2);
+        assert_eq!(descriptor.crops.get(1).unwrap().x, 2);
         assert!(parse_descriptor("827,1170").unwrap().crops.is_empty());
         assert!(parse_descriptor("nonsense").is_none());
         assert!(parse_descriptor("4,2;1,2").is_none());

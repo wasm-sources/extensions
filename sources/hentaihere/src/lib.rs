@@ -468,7 +468,7 @@ impl Source for HentaiHere {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -489,7 +489,7 @@ fn encode_query(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
         if !(0x20..0x7f).contains(&byte) || b" \"'<>#&=".contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -513,10 +513,10 @@ mod tests {
     fn alphabet_values_cover_digits_and_letters() {
         let values = alphabet_values();
         assert_eq!(values.len(), 28);
-        assert_eq!(values[0], "All");
-        assert_eq!(values[1], "#");
-        assert_eq!(values[2], "A");
-        assert_eq!(values[27], "Z");
+        assert_eq!(*values.first().unwrap(), "All");
+        assert_eq!(*values.get(1).unwrap(), "#");
+        assert_eq!(*values.get(2).unwrap(), "A");
+        assert_eq!(*values.get(27).unwrap(), "Z");
     }
 
     #[test]

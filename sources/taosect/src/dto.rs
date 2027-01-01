@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct TaoSectProjectDto {
+pub(crate) struct TaoSectProjectDto {
     #[serde(default)]
     pub content: Option<TaoSectContentDto>,
     #[serde(default)]
@@ -15,13 +15,13 @@ pub struct TaoSectProjectDto {
 }
 
 #[derive(Deserialize)]
-pub struct TaoSectContentDto {
+pub(crate) struct TaoSectContentDto {
     #[serde(default)]
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct TaoSectProjectInfoDto {
+pub(crate) struct TaoSectProjectInfoDto {
     #[serde(rename = "arte", default)]
     pub art: String,
     #[serde(rename = "generos", default)]
@@ -37,13 +37,13 @@ pub struct TaoSectProjectInfoDto {
 }
 
 #[derive(Deserialize)]
-pub struct TaoSectTagDto {
+pub(crate) struct TaoSectTagDto {
     #[serde(rename = "nome", default)]
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct TaoSectChapterDto {
+pub(crate) struct TaoSectChapterDto {
     #[serde(rename = "data_insercao", default)]
     pub date: String,
     #[serde(rename = "id_capitulo", default)]

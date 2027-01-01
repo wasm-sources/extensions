@@ -158,10 +158,18 @@ impl LectorTmoOnlineUnoriginal {
         let v: Value = serde_json::from_slice(&response.body)
             .map_err(|e| SourceError::Other(e.to_string()))?;
         Ok(MangasPage {
-            mangas: v["data"]
+            mangas: v
+                .pointer("/data")
+                .unwrap_or(&serde_json::Value::Null)
                 .as_array()
                 .map_or_else(Vec::new, |a| a.iter().map(manga).collect()),
-            has_next_page: v["meta"]["current_page"].as_i64() < v["meta"]["last_page"].as_i64(),
+            has_next_page: v
+                .pointer("/meta/current_page")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_i64()
+                < v.pointer("/meta/last_page")
+                    .unwrap_or(&serde_json::Value::Null)
+                    .as_i64(),
         })
     }
 }
@@ -186,7 +194,7 @@ impl Source for LectorTmoOnlineUnoriginal {
                 },
             );
         } else {
-            let _ = self.genres.get_or_try_init(|| self.load_genres()).await;
+            let _preload = self.genres.get_or_try_init(|| self.load_genres()).await;
             out.extend([
                 Filter::Separator {
                     name: String::new(),
@@ -228,14 +236,23 @@ impl Source for LectorTmoOnlineUnoriginal {
                         if (200..300).contains(&response.code) {
                             let data: Value = serde_json::from_slice(&response.body)
                                 .map_err(|e| SourceError::Other(e.to_string()))?;
-                            slug = field(&data["data"]["manga"], "slug");
+                            slug = field(
+                                data.pointer("/data/manga")
+                                    .unwrap_or(&serde_json::Value::Null),
+                                "slug",
+                            );
                         }
                     }
                     _ => {}
                 }
             }
             let mangas = if let Some(slug) = slug {
-                vec![manga(&self.json(&format!("mangas/{slug}")).await?["data"])]
+                vec![manga(
+                    self.json(&format!("mangas/{slug}"))
+                        .await?
+                        .get("data")
+                        .ok_or(SourceError::NotFound)?,
+                )]
             } else {
                 Vec::new()
             };
@@ -291,7 +308,7 @@ impl Source for LectorTmoOnlineUnoriginal {
         _fetch: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let v = self.json(&format!("mangas/{}", m.url)).await?;
-        let data = &v["data"];
+        let data = v.pointer("/data").unwrap_or(&serde_json::Value::Null);
         let mut m = manga(data);
         m.initialized = true;
         let chapters = data["chapters"]
@@ -305,17 +322,20 @@ impl Source for LectorTmoOnlineUnoriginal {
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let v = self.json(&format!("chapters/{}", c.url)).await?;
-        Ok(v["data"]["pages"].as_array().map_or_else(Vec::new, |a| {
-            a.iter()
-                .enumerate()
-                .map(|(i, v)| Page {
-                    index: i32::try_from(i).unwrap_or(i32::MAX),
-                    url: String::new(),
-                    image_url: v.as_str().map(str::to_owned),
-                    music_key: None,
-                })
-                .collect()
-        }))
+        Ok(v.pointer("/data/pages")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_array()
+            .map_or_else(Vec::new, |a| {
+                a.iter()
+                    .enumerate()
+                    .map(|(i, v)| Page {
+                        index: i32::try_from(i).unwrap_or(i32::MAX),
+                        url: String::new(),
+                        image_url: v.as_str().map(str::to_owned),
+                        music_key: None,
+                    })
+                    .collect()
+            }))
     }
     async fn urls(
         &self,
@@ -354,7 +374,7 @@ impl Source for LectorTmoOnlineUnoriginal {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }
@@ -376,6 +396,6 @@ async fn genres_appear_on_reset() {
     ));
     let filters = source.filters().await.unwrap();
     assert!(
-        matches!(&filters[3], Filter::Select {name,values,..} if name=="Género" && values.len()>1)
+        matches!(filters.get(3).unwrap(), Filter::Select {name,values,..} if name=="Género" && values.len()>1)
     );
 }

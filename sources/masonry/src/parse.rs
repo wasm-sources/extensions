@@ -8,7 +8,7 @@ use crate::markdown::description;
 
 const PAGE_SIZE: usize = 20;
 
-pub fn parse_listing(doc: &Html, base: &Url, grid: bool) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &Url, grid: bool) -> Result<MangasPage, SourceError> {
     let figures = parse_selector(if grid {
         "figure"
     } else {
@@ -71,7 +71,7 @@ fn joined_text(element: ElementRef<'_>, selector: &Selector) -> String {
         .join(", ")
 }
 
-pub fn image_url(img: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn image_url(img: ElementRef<'_>, base: &Url) -> String {
     if let Some(srcset) = img.attr("srcset") {
         let first = srcset
             .trim_start()
@@ -86,7 +86,7 @@ pub fn image_url(img: ElementRef<'_>, base: &Url) -> String {
     abs_url(base, value)
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let mut manga = SManga {
         description: doc
             .select(&parse_selector("#content > p")?)
@@ -108,13 +108,13 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     Ok(manga)
 }
 
-pub fn gallery_links(doc: &Html) -> Result<Vec<ElementRef<'_>>, SourceError> {
+pub(crate) fn gallery_links(doc: &Html) -> Result<Vec<ElementRef<'_>>, SourceError> {
     Ok(doc
         .select(&parse_selector(r#".list-gallery a[href^="https://cdn."]"#)?)
         .collect())
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(gallery_links(doc)?
         .into_iter()
         .enumerate()
@@ -127,7 +127,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn parse_tags(doc: &Html) -> Result<Vec<Tag>, SourceError> {
+pub(crate) fn parse_tags(doc: &Html) -> Result<Vec<Tag>, SourceError> {
     let labels = parse_selector(r#"#filter-a section[data-slot="tags"] label"#)?;
     let text = parse_selector(".txt")?;
     let input = parse_selector("input")?;

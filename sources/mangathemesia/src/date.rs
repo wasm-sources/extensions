@@ -155,7 +155,7 @@ fn months(lang: &str) -> [&'static str; 12] {
     }
 }
 
-pub fn parse_date(value: &str, pattern: &str, lang: &str) -> i64 {
+pub(crate) fn parse_date(value: &str, pattern: &str, lang: &str) -> i64 {
     parse_day(value, pattern, lang)
         .and_then(|date| date.and_hms_opt(0, 0, 0))
         .and_then(|date| Local.from_local_datetime(&date).earliest())

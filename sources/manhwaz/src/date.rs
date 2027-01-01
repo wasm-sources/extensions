@@ -1,6 +1,6 @@
 use chrono::{DateTime, Duration, Months};
 
-pub fn parse_relative_date(date: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(date: &str, now_ms: i64) -> i64 {
     let Some((prefix, _)) = date.rsplit_once(' ') else {
         return 0;
     };

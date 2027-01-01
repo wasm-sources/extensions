@@ -5,12 +5,12 @@ use serde::Deserialize;
 const STATUS_COMPLETED: i32 = 2;
 
 #[derive(Deserialize)]
-pub struct TwicomiResponse<T> {
+pub(crate) struct TwicomiResponse<T> {
     pub response: T,
 }
 
 #[derive(Deserialize)]
-pub struct MangaListWithCount {
+pub(crate) struct MangaListWithCount {
     #[serde(rename = "total_count")]
     pub total_count: i32,
     #[serde(rename = "manga_list")]
@@ -18,13 +18,13 @@ pub struct MangaListWithCount {
 }
 
 #[derive(Deserialize)]
-pub struct MangaListItem {
+pub(crate) struct MangaListItem {
     author: AuthorDto,
     pub tweet: TweetDto,
 }
 
 #[derive(Deserialize)]
-pub struct AuthorListWithCount {
+pub(crate) struct AuthorListWithCount {
     #[serde(rename = "total_count")]
     pub total_count: i32,
     #[serde(rename = "author_list")]
@@ -32,12 +32,12 @@ pub struct AuthorListWithCount {
 }
 
 #[derive(Deserialize)]
-pub struct AuthorWrapperDto {
+pub(crate) struct AuthorWrapperDto {
     pub author: AuthorDto,
 }
 
 #[derive(Deserialize)]
-pub struct AuthorDto {
+pub(crate) struct AuthorDto {
     #[serde(rename = "screen_name")]
     screen_name: String,
     name: String,
@@ -47,7 +47,7 @@ pub struct AuthorDto {
 }
 
 #[derive(Deserialize)]
-pub struct TweetDto {
+pub(crate) struct TweetDto {
     #[serde(rename = "tweet_id")]
     tweet_id: String,
     #[serde(rename = "tweet_text")]
@@ -63,7 +63,7 @@ pub struct TweetDto {
 
 impl MangaListItem {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let timestamp = parse_date(&self.tweet.tweet_create_time);
         let extra = format!("{timestamp},{}", self.tweet.attach_image_urls.join(", "));
         let genre = self
@@ -104,7 +104,7 @@ impl MangaListItem {
 
 impl AuthorDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/author/{}", self.screen_name),
             title: Some(self.name.clone()),
@@ -118,7 +118,7 @@ impl AuthorDto {
 }
 
 #[must_use]
-pub fn parse_date(value: &str) -> i64 {
+pub(crate) fn parse_date(value: &str) -> i64 {
     NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S").map_or(0, |date| {
         date.and_utc().timestamp_millis() - 9 * 60 * 60 * 1000
     })

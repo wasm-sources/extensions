@@ -44,19 +44,32 @@ async fn reader_selects_webp_and_closes() -> Result<(), SourceError> {
         ]}
     });
     for (direction, file) in [("ttb", "wide"), ("rtl", "tall")] {
-        payload["manifest"]["metadata"]["readingProgression"] = json!(direction);
+        *payload
+            .get_mut("manifest")
+            .expect("expected test fixture entry")
+            .get_mut("metadata")
+            .expect("expected test fixture entry")
+            .get_mut("readingProgression")
+            .expect("expected test fixture entry") = json!(direction);
         let view = tape(&json!({"Ok":payload.to_string()}))?;
         let pages = source(SOURCES[0], &view).page_list(&chapter()).await?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url,
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url,
             Some(format!("https://cdn.example/dir/{file}?sig=1&act=a%2Bb"))
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.example/page?act=own")
         );
-        assert_eq!(pages[1].index, 1);
+        assert_eq!(pages.get(1).expect("expected test fixture entry").index, 1);
         view.verify()?;
     }
     Ok(())
@@ -91,7 +104,11 @@ async fn source_ids_and_hosts() -> Result<(), SourceError> {
     for (i, config) in SOURCES.into_iter().enumerate() {
         let s = source(config, &view);
         let info = s.info();
-        let entry = &manifest["sources"][i];
+        let entry = manifest
+            .get("sources")
+            .expect("expected test fixture entry")
+            .get(i)
+            .expect("expected test fixture entry");
         assert_eq!(entry["id"], info.id);
         assert_eq!(entry["name"], info.name);
         assert_eq!(entry["lang"], info.lang);
@@ -138,15 +155,30 @@ fn episode_ids_numbers_and_visibility() -> Result<(), SourceError> {
     };
     let list = chapters("id", false, true)?;
     assert_eq!(list.len(), 2);
-    assert_eq!(list[0].url, "/read/book/ab-c/bab-bahasa-2-5/");
-    assert_eq!(list[0].name, "Owned: Title");
-    assert_eq!(list[1].url, "/read/book/plain/bab-bahasa-0/");
     assert_eq!(
-        chapters("es", true, false)?[0].url,
+        list.first().expect("expected test fixture entry").url,
+        "/read/book/ab-c/bab-bahasa-2-5/"
+    );
+    assert_eq!(
+        list.first().expect("expected test fixture entry").name,
+        "Owned: Title"
+    );
+    assert_eq!(
+        list.get(1).expect("expected test fixture entry").url,
+        "/read/book/plain/bab-bahasa-0/"
+    );
+    assert_eq!(
+        chapters("es", true, false)?
+            .first()
+            .expect("expected test fixture entry")
+            .url,
         "/read/book/locked/episode-0/"
     );
     assert_eq!(
-        chapters("pt-BR", false, true)?[0].url,
+        chapters("pt-BR", false, true)?
+            .first()
+            .expect("expected test fixture entry")
+            .url,
         "/read/book/ab-c/chapter-2-5/"
     );
     assert_eq!(
@@ -162,7 +194,7 @@ async fn portuguese_settings_and_status() -> Result<(), SourceError> {
     let s = source(SOURCES[4], &view);
     let prefs = s.set_preference(0, PrefValue::Bool(true)).await?;
     assert!(matches!(
-        prefs[0],
+        *prefs.first().expect("expected test fixture entry"),
         Preference::SwitchPreference {
             current_value: Some(true),
             ..
@@ -215,9 +247,21 @@ fn details_extract_token_and_related_series() -> Result<(), SourceError> {
     assert_eq!(detail.token.as_deref(), Some("abc+def"));
     assert!(detail.webtoon);
     assert_eq!(detail.related.len(), 1);
-    assert_eq!(detail.related[0].url, "/comics/other/11/");
     assert_eq!(
-        detail.related[0].thumbnail_url.as_deref(),
+        detail
+            .related
+            .first()
+            .expect("expected test fixture entry")
+            .url,
+        "/comics/other/11/"
+    );
+    assert_eq!(
+        detail
+            .related
+            .first()
+            .expect("expected test fixture entry")
+            .thumbnail_url
+            .as_deref(),
         Some("https://br.comikey.com/img")
     );
     Ok(())

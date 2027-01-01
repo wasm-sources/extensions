@@ -1,9 +1,9 @@
 use ext_common::api::{PrefValue, Preference};
 
-pub const BASE: &str = "https://manwa.me";
+pub(crate) const BASE: &str = "https://manwa.me";
 
 #[derive(Default)]
-pub struct Prefs {
+pub(crate) struct Prefs {
     pub mirror: Option<String>,
     pub custom: Option<String>,
     pub image_host: String,
@@ -13,7 +13,7 @@ pub struct Prefs {
 }
 
 impl Prefs {
-    pub fn base(&self) -> &str {
+    pub(crate) fn base(&self) -> &str {
         self.custom
             .as_deref()
             .filter(|url| !url.trim().is_empty())
@@ -21,14 +21,14 @@ impl Prefs {
             .unwrap_or(BASE)
     }
 
-    pub fn redirect(&self) -> &str {
+    pub(crate) fn redirect(&self) -> &str {
         self.redirect
             .as_deref()
             .filter(|url| !url.trim().is_empty())
             .unwrap_or("https://fuwt.cc/mw666")
     }
 
-    pub fn set(&mut self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&mut self, position: usize, value: PrefValue) {
         if let PrefValue::Text(value) = value {
             match position {
                 0 => self.mirror = Some(value),
@@ -40,7 +40,7 @@ impl Prefs {
         }
     }
 
-    pub fn screen(&self) -> Vec<Preference> {
+    pub(crate) fn screen(&self) -> Vec<Preference> {
         let mut hosts = vec![("None".to_owned(), String::new())];
         hosts.extend(self.image_hosts.iter().cloned());
         let (host_names, host_values) = hosts.into_iter().unzip();

@@ -175,13 +175,31 @@ async fn popular_to_reader_and_image_bytes() -> Result<(), SourceError> {
         Some("First.\n\nSecond.\n\n**Alternative Names:**\n- Book\n- Hon")
     );
     assert_eq!(chapters.len(), 2);
-    assert_eq!(chapters[0].name, "第2話");
-    assert_eq!(chapters[0].date_upload, NOW - 7_200_000);
-    assert_eq!(chapters[1].date_upload, 0);
+    assert_eq!(
+        chapters.first().expect("expected test fixture entry").name,
+        "第2話"
+    );
+    assert_eq!(
+        chapters
+            .first()
+            .expect("expected test fixture entry")
+            .date_upload,
+        NOW - 7_200_000
+    );
+    assert_eq!(
+        chapters
+            .get(1)
+            .expect("expected test fixture entry")
+            .date_upload,
+        0
+    );
     let (url, links) = source.urls(Some(&manga), &chapters).await?;
     assert_eq!(url.as_deref(), Some("https://mangaraw.best/raw/book"));
     assert_eq!(
-        links[1].as_deref(),
+        links
+            .get(1)
+            .expect("expected test fixture entry")
+            .as_deref(),
         Some("https://mangaraw.best/raw/book/1")
     );
     assert_eq!(
@@ -191,16 +209,25 @@ async fn popular_to_reader_and_image_bytes() -> Result<(), SourceError> {
             .body,
         b"cover"
     );
-    let pages = source.page_list(&chapters[0]).await?;
+    let pages = source
+        .page_list(chapters.first().expect("expected test fixture entry"))
+        .await?;
     assert_eq!(pages.len(), 2);
-    assert_eq!(pages[0].index, 0);
-    assert_eq!(pages[1].index, 1);
+    assert_eq!(pages.first().expect("expected test fixture entry").index, 0);
+    assert_eq!(pages.get(1).expect("expected test fixture entry").index, 1);
     assert_eq!(
-        source.image_url(&pages[1]).await?,
+        source
+            .image_url(pages.get(1).expect("expected test fixture entry"))
+            .await?,
         "https://cdn.example/1.jpg"
     );
     let (tx, mut rx) = tokio::sync::mpsc::channel(1);
-    let fetched = source.fetch_image(&pages[0], Some(tx)).await?;
+    let fetched = source
+        .fetch_image(
+            pages.first().expect("expected test fixture entry"),
+            Some(tx),
+        )
+        .await?;
     assert_eq!(fetched.content_type, "image/jpeg");
     assert_eq!(fetched.body, b"image");
     assert_eq!(rx.try_recv(), Ok(100));
@@ -228,7 +255,14 @@ async fn listing_resolution_and_chapters_decode_paths_once() -> Result<(), Sourc
     let book = source.popular(1).await?.mangas.remove(0);
     assert_eq!(book.url, "/raw/本 A+B");
     let update = source.manga_update(book, vec![], true, true).await?;
-    assert_eq!(update.chapters[0].url, "/raw/本 A+B/話 2+%20");
+    assert_eq!(
+        update
+            .chapters
+            .first()
+            .expect("expected test fixture entry")
+            .url,
+        "/raw/本 A+B/話 2+%20"
+    );
     let ResolvedResource::Manga { manga, .. } = source
         .resolve("https://mangaraw.best/manga/%E6%9C%AC%20A+B/1")
         .await?;
@@ -263,10 +297,10 @@ async fn latest_search_and_filters() -> Result<(), SourceError> {
     assert!(source.latest(2).await?.has_next_page);
     let filters = source.filters().await?;
     assert!(
-        matches!(&filters[0], Filter::Select { name, values, default: 0 } if name == "並び替え" && values[6] == "A-Z")
+        matches!(filters.first().expect("expected test fixture entry"), Filter::Select { name, values, default: 0 } if name == "並び替え" && *values.get(6).expect("expected test fixture entry") == "A-Z")
     );
     assert!(
-        matches!(&filters[1], Filter::Select { name, values, default: 0 } if name == "状態" && values[2] == "完了")
+        matches!(filters.get(1).expect("expected test fixture entry"), Filter::Select { name, values, default: 0 } if name == "状態" && *values.get(2).expect("expected test fixture entry") == "完了")
     );
     let changes = [(0, 6), (1, 2)].map(|(position, state)| FilterChange {
         position,
@@ -306,7 +340,14 @@ async fn deep_links_and_http_errors() -> Result<(), SourceError> {
     );
     let url = "https://mangaraw.best/manga/book/2?lang=ja";
     let results = source.search(1, url, &[]).await?;
-    assert_eq!(results.mangas[0].url, "/raw/book");
+    assert_eq!(
+        results
+            .mangas
+            .first()
+            .expect("expected test fixture entry")
+            .url,
+        "/raw/book"
+    );
     let ResolvedResource::Manga { manga, chapter } = source.resolve(url).await?;
     assert_eq!(results.mangas, [manga]);
     assert!(chapter.is_none());
@@ -355,11 +396,44 @@ fn urls_and_manifest() {
     let manifest: Value = serde_json::from_str(include_str!("../extension.json")).unwrap();
     let source = source(vec![], &TapeWebView::new(WebViewTape::default()));
     let info = source.info();
-    assert_eq!(manifest["sources"][0]["id"], info.id);
-    assert_eq!(manifest["sources"][0]["name"], info.name);
-    assert_eq!(manifest["sources"][0]["lang"], info.lang);
     assert_eq!(
-        manifest["sources"][0]["baseUrl"],
+        *manifest
+            .get("sources")
+            .unwrap()
+            .get(0)
+            .unwrap()
+            .get("id")
+            .unwrap(),
+        info.id
+    );
+    assert_eq!(
+        *manifest
+            .get("sources")
+            .unwrap()
+            .get(0)
+            .unwrap()
+            .get("name")
+            .unwrap(),
+        info.name
+    );
+    assert_eq!(
+        *manifest
+            .get("sources")
+            .unwrap()
+            .get(0)
+            .unwrap()
+            .get("lang")
+            .unwrap(),
+        info.lang
+    );
+    assert_eq!(
+        *manifest
+            .get("sources")
+            .unwrap()
+            .get(0)
+            .unwrap()
+            .get("baseUrl")
+            .unwrap(),
         info.base_url.as_deref().unwrap()
     );
     assert!(info.supports_latest);

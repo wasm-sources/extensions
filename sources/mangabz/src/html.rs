@@ -1,29 +1,34 @@
 use ext_common::api::SourceError;
 use scraper::{ElementRef, Node, Selector};
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn element_children(el: ElementRef<'_>) -> Vec<ElementRef<'_>> {
+pub(crate) fn element_children(el: ElementRef<'_>) -> Vec<ElementRef<'_>> {
     el.children().filter_map(ElementRef::wrap).collect()
 }
 
@@ -44,7 +49,7 @@ mod tests {
         assert_eq!(own_text(element), "第2卷");
         let child = element_children(element);
         assert_eq!(child.len(), 1);
-        assert_eq!(own_text(child[0]), "（190P）");
+        assert_eq!(own_text(*child.first().unwrap()), "（190P）");
     }
 
     #[test]

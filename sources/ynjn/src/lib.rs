@@ -129,6 +129,7 @@ impl Ynjn {
             .await?;
         let id = listing.info.ok_or_else(null_data)?.id;
         *cached = Some((today, id));
+        drop(cached);
         Ok(id)
     }
 
@@ -267,6 +268,7 @@ impl Source for Ynjn {
         let mut cache = self.filters.lock().await;
         let filters = cache.display();
         self.update_labels(&mut cache).await;
+        drop(cache);
         Ok(filters)
     }
 
@@ -335,6 +337,7 @@ impl Source for Ynjn {
                 self.update_labels(&mut cache).await;
             }
             let (kind, id) = cache.selection(index)?;
+            drop(cache);
             category_url(kind, "id", &id, page)
         } else {
             category_url("TEXT", "text", query, page)
@@ -415,7 +418,7 @@ impl Source for Ynjn {
             response.into_fetched()
         };
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

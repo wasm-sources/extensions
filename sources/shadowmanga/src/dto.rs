@@ -6,12 +6,12 @@ fn one() -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesWrapper {
+pub(crate) struct SeriesWrapper {
     pub series: Vec<Series>,
 }
 
 #[derive(Deserialize)]
-pub struct RecentChaptersResponse {
+pub(crate) struct RecentChaptersResponse {
     #[serde(default)]
     pub items: Vec<RecentChapterItem>,
     #[serde(default = "one")]
@@ -21,12 +21,12 @@ pub struct RecentChaptersResponse {
 }
 
 #[derive(Deserialize)]
-pub struct RecentChapterItem {
+pub(crate) struct RecentChapterItem {
     pub serie: Series,
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     pub id: i32,
     #[serde(rename = "titulo")]
     pub title: String,
@@ -46,7 +46,7 @@ pub struct Series {
 
 impl Series {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -56,7 +56,7 @@ impl Series {
     }
 
     #[must_use]
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -70,13 +70,13 @@ impl Series {
     }
 
     #[must_use]
-    pub fn genre_list(&self) -> Vec<&str> {
+    pub(crate) fn genre_list(&self) -> Vec<&str> {
         split_genres(self.generos.as_deref().unwrap_or_default())
     }
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: i32,
     #[serde(rename = "numeroCapitulo")]
     pub number: f32,
@@ -88,7 +88,7 @@ pub struct Chapter {
 
 impl Chapter {
     #[must_use]
-    pub fn to_schapter(&self, manga_id: i32) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_id: i32) -> SChapter {
         let mut name = format!("Cap. {}", format_number(self.number));
         if let Some(title) = &self.titulo {
             name.push_str(" - ");
@@ -104,7 +104,7 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct PagesWrapper {
+pub(crate) struct PagesWrapper {
     pub paginas: Vec<String>,
 }
 

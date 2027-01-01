@@ -114,7 +114,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -165,10 +170,8 @@ fn push_page_segments(url: &mut String, page: i32) {
     if page > 1 {
         url.push_str("/page/");
         url.push_str(&page.to_string());
-        url.push('/');
-    } else {
-        url.push('/');
     }
+    url.push('/');
 }
 
 fn full_list_url(page: i32, segments: &[String]) -> String {
@@ -528,7 +531,7 @@ impl Source for MyNimeku {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

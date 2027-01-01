@@ -1,6 +1,6 @@
 use chrono::DateTime;
 
-pub fn parse_instant(value: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(value: Option<&str>) -> i64 {
     value
         .and_then(|text| DateTime::parse_from_rfc3339(text).ok())
         .map_or(0, |date| date.timestamp_millis())

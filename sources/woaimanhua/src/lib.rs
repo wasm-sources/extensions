@@ -325,7 +325,10 @@ fn select_state(filters: &[FilterChange], position: i32) -> usize {
 }
 
 fn option_value<'a>(options: &[(&str, &'a str)], state: usize) -> &'a str {
-    options.get(state).map_or(options[0].1, |(_, value)| *value)
+    options
+        .get(state)
+        .or_else(|| options.first())
+        .map_or("", |(_, value)| *value)
 }
 
 fn tag_value(filters: &[FilterChange]) -> String {
@@ -501,7 +504,7 @@ impl Source for Woaimanhua {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

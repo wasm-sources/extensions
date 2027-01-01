@@ -5,7 +5,7 @@ use scraper::Html;
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
-pub struct Markdown {
+pub(crate) struct Markdown {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -42,7 +42,7 @@ impl Markdown {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
@@ -54,26 +54,26 @@ impl Markdown {
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, text: &str) {
+    pub(crate) fn info(&mut self, text: &str) {
         self.add_inline(escape(text.trim()));
     }
 
-    pub fn field(&mut self, label: &str, value: &str) {
+    pub(crate) fn field(&mut self, label: &str, value: &str) {
         let value = value.trim();
         if !value.is_empty() {
             self.add_inline(format!("**{}:** {}", escape(label), escape(value)));
         }
     }
 
-    pub fn separator(&mut self) {
+    pub(crate) fn separator(&mut self) {
         self.add(SEPARATOR.to_owned());
     }
 
-    pub fn description(&mut self, text: &str) {
+    pub(crate) fn description(&mut self, text: &str) {
         self.add(escape(text.trim()));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -93,7 +93,7 @@ impl Markdown {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
         for section in self.sections {
             if section == SEPARATOR && kept.last().is_none_or(|last| last == SEPARATOR) {
@@ -113,13 +113,14 @@ impl Markdown {
 }
 
 #[must_use]
-pub fn html_text(html: &str) -> String {
+pub(crate) fn html_text(html: &str) -> String {
     let fragment = Html::parse_fragment(html);
     let text: String = fragment.root_element().text().collect();
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before the cast"
@@ -142,7 +143,7 @@ fn number(value: f64) -> String {
     let (whole, fraction) = text.split_once('.').unwrap_or((text.as_str(), ""));
     let padded = format!("{fraction}000");
     let hundredths: u64 = padded[..2].parse().unwrap_or(0);
-    let round_up = u64::from(padded.as_bytes()[2] >= b'5');
+    let round_up = u64::from(padded.as_bytes().get(2).is_some_and(|&byte| byte >= b'5'));
     let total = whole.parse::<u64>().unwrap_or(0) * 100 + hundredths + round_up;
     format!("{}.{:02}", total / 100, total % 100)
         .trim_end_matches('0')
@@ -218,7 +219,7 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[must_use]
-pub fn escape(input: &str) -> String {
+pub(crate) fn escape(input: &str) -> String {
     let lines: Vec<String> = input.split('\n').map(escape_line).collect();
     escape_backticks(&lines.join("\n"))
 }

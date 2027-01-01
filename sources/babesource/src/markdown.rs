@@ -11,7 +11,7 @@ static MARKDOWN_BLOCK_START: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let text = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
@@ -35,7 +35,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -67,7 +71,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
 }
 
@@ -82,7 +86,7 @@ impl Description {
         self.sections.push(section);
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -93,7 +97,7 @@ impl Description {
         self.add(Some(joined));
     }
 
-    pub fn links(&mut self, label: &str, links: &[(String, Option<String>)]) {
+    pub(crate) fn links(&mut self, label: &str, links: &[(String, Option<String>)]) {
         let items: Vec<String> = links
             .iter()
             .filter_map(|(text, url)| {
@@ -108,7 +112,7 @@ impl Description {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

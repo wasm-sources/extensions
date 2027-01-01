@@ -2,19 +2,19 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
 #[must_use]
-pub fn encode_query(value: &str) -> String {
+pub(crate) fn encode_query(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for &byte in value.as_bytes() {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
         }
     }
     out
@@ -45,25 +45,30 @@ fn normalize(raw: &str) -> String {
 }
 
 #[must_use]
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     normalize(&element.text().collect::<String>())
 }
 
 #[must_use]
-pub fn own_text(element: ElementRef<'_>) -> String {
+pub(crate) fn own_text(element: ElementRef<'_>) -> String {
     let raw: String = element
         .children()
         .filter_map(|node| match node.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(node) if node.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize(&raw)
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<String> {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<String> {
     let raw = element.value().attr(attribute)?.trim();
     if raw.is_empty() {
         return None;
@@ -71,16 +76,22 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<S
     base.join(raw).ok().map(Into::into)
 }
 
-pub fn select_text(document: &scraper::Html, css: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn select_text(
+    document: &scraper::Html,
+    css: &str,
+) -> Result<Option<String>, SourceError> {
     let selector = parse_selector(css)?;
     Ok(document.select(&selector).next().map(jsoup_text))
 }
 
-pub fn select_mandatory_text(document: &scraper::Html, css: &str) -> Result<String, SourceError> {
+pub(crate) fn select_mandatory_text(
+    document: &scraper::Html,
+    css: &str,
+) -> Result<String, SourceError> {
     select_text(document, css)?.ok_or_else(|| SourceError::Other(format!("missing element {css}")))
 }
 
-pub fn detail_value<'a>(
+pub(crate) fn detail_value<'a>(
     document: &'a scraper::Html,
     label: &str,
 ) -> Result<Option<ElementRef<'a>>, SourceError> {

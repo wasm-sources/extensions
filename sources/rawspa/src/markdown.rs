@@ -1,6 +1,9 @@
 use std::collections::HashSet;
 
-pub fn build_description(description: Option<&str>, alt_names: Option<&str>) -> Option<String> {
+pub(crate) fn build_description(
+    description: Option<&str>,
+    alt_names: Option<&str>,
+) -> Option<String> {
     let mut sections = Vec::new();
     if let Some(desc) = description.map(str::trim).filter(|s| !s.is_empty()) {
         let escaped = escape_markdown(desc);
@@ -43,7 +46,7 @@ fn build_alt_titles(raw: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let syntax = escape_markdown_syntax(input);
     escape_markdown_backticks(&syntax)
 }

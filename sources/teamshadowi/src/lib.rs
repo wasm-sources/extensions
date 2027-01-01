@@ -70,7 +70,12 @@ impl TeamShadowi {
         };
         Ok(MangasPage {
             mangas: items.iter().map(series).collect(),
-            has_next_page: !search && json["hasMore"].as_bool().unwrap_or(false),
+            has_next_page: !search
+                && json
+                    .pointer("/hasMore")
+                    .unwrap_or(&serde_json::Value::Null)
+                    .as_bool()
+                    .unwrap_or(false),
         })
     }
     async fn ranked(&self, page: i32, sort: &str) -> Result<MangasPage, SourceError> {
@@ -259,7 +264,7 @@ impl Source for TeamShadowi {
             .ok_or_else(|| {
                 SourceError::Other("java.lang.Exception: Failed to extract data".into())
             })?;
-        let details = &data["series"];
+        let details = data.pointer("/series").unwrap_or(&serde_json::Value::Null);
         let mut updated = series(details);
         updated.url.clear();
         updated.initialized = true;
@@ -278,7 +283,9 @@ impl Source for TeamShadowi {
         }
         updated.genre = (!genres.is_empty()).then(|| genres.join(", "));
         let slug = manga.url.rsplit('/').next().unwrap_or_default();
-        let mut chapters: Vec<_> = data["chapters"]
+        let mut chapters: Vec<_> = data
+            .pointer("/chapters")
+            .unwrap_or(&serde_json::Value::Null)
             .as_array()
             .into_iter()
             .flatten()
@@ -309,7 +316,9 @@ impl Source for TeamShadowi {
             .public_data(&chapter.url, "pages")
             .await?
             .unwrap_or_default();
-        Ok(data["pages"]
+        Ok(data
+            .pointer("/pages")
+            .unwrap_or(&serde_json::Value::Null)
             .as_array()
             .into_iter()
             .flatten()
@@ -354,8 +363,8 @@ mod tests {
             .await
             .unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, path);
-        assert!(page.mangas[0].initialized);
+        assert_eq!(page.mangas.first().unwrap().url, path);
+        assert!(page.mangas.first().unwrap().initialized);
         for url in [
             "https://example.com/series/test",
             BASE,

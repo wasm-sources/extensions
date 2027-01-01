@@ -128,6 +128,7 @@ impl<'a> UpdateGuard<'a> {
                 "manga update already in progress".to_owned(),
             ));
         }
+        drop(urls);
         Ok(Self { updating, url })
     }
 }
@@ -298,7 +299,7 @@ impl Source for MangaCatalog {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -326,13 +327,19 @@ mod tests {
         let base = site.base_url.clone();
         let source = MangaCatalog::new(site, Net::Tape("unused".into()), Arc::new(|| 0));
         let matches = source.search(1, "  YoGeN No NaYuTa  ", &[]).await.unwrap();
-        assert_eq!(matches.mangas[0].title.as_deref(), Some("Nayuta"));
+        assert_eq!(
+            matches.mangas.first().unwrap().title.as_deref(),
+            Some("Nayuta")
+        );
         assert!(!matches.has_next_page);
 
         let url = format!("{base}/manga/chainsaw-man-colored?from=search#top");
         let matches = source.search(1, &url, &[]).await.unwrap();
         assert_eq!(matches.mangas.len(), 1);
-        assert_eq!(matches.mangas[0].title.as_deref(), Some("Colored"));
+        assert_eq!(
+            matches.mangas.first().unwrap().title.as_deref(),
+            Some("Colored")
+        );
         let duplicate_entries = source.search(1, "chainsaw man colored", &[]).await.unwrap();
         assert_eq!(duplicate_entries.mangas.len(), 2);
 

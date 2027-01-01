@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-pub fn build_description(
+pub(crate) fn build_description(
     description: Option<&str>,
     alt_titles: Option<&str>,
     alt_label: &str,
@@ -47,7 +47,7 @@ fn build_alt_titles(raw: &str, label: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let syntax = escape_markdown_syntax(input);
     escape_markdown_backticks(&syntax)
 }

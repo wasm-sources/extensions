@@ -349,7 +349,7 @@ impl Source for ZonatmoTo {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -367,9 +367,9 @@ impl Source for ZonatmoTo {
 fn chapter_slugs(base: &str, url: &str) -> Result<(String, String), SourceError> {
     let invalid = || SourceError::Other("Unable to parse chapter pages".to_owned());
     let resolved = Url::parse(base)
-        .map_err(|_| invalid())?
+        .map_err(|_error| invalid())?
         .join(url)
-        .map_err(|_| invalid())?;
+        .map_err(|_error| invalid())?;
     let segments: Vec<&str> = resolved
         .path_segments()
         .map_or_else(Vec::new, Iterator::collect);

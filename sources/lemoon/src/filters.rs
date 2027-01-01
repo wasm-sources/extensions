@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRES: [(&str, &str); 19] = [
+pub(crate) const GENRES: [(&str, &str); 19] = [
     ("Action", "action"),
     ("Adventure", "adventure"),
     ("Boys Love", "boys_love"),
@@ -22,9 +22,9 @@ pub const GENRES: [(&str, &str); 19] = [
     ("Supernatural", "supernatural"),
 ];
 
-pub const GENRE_FILTER_POSITION: i32 = 0;
+pub(crate) const GENRE_FILTER_POSITION: i32 = 0;
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![Filter::Group {
         name: "Genres".to_owned(),
         filters: GENRES
@@ -37,7 +37,7 @@ pub fn build_filters() -> Vec<Filter> {
     }]
 }
 
-pub fn selected_genres(changes: &[FilterChange]) -> Vec<String> {
+pub(crate) fn selected_genres(changes: &[FilterChange]) -> Vec<String> {
     let mut selected = vec![false; GENRES.len()];
     for change in changes
         .iter()
@@ -59,7 +59,7 @@ pub fn selected_genres(changes: &[FilterChange]) -> Vec<String> {
         .collect()
 }
 
-pub fn genre_name(id: &str) -> String {
+pub(crate) fn genre_name(id: &str) -> String {
     GENRES
         .iter()
         .find(|(_, value)| *value == id)

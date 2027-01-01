@@ -7,8 +7,8 @@ const FIRST_GROUP: usize = 8;
 const ACTIVE_TYPE: usize = 5;
 const UNLOADED_HEADER: &str = "Tap 'Reset' to load filters";
 
-#[derive(Clone, Copy, PartialEq)]
-pub enum Kind {
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Kind {
     Category,
     Tag,
     PornStar,
@@ -38,14 +38,14 @@ impl Kind {
 }
 
 #[derive(Default)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     pub categories: Vec<Category>,
     pub tags: Vec<Category>,
     pub pornstars: Vec<Category>,
     pub channels: Vec<Category>,
 }
 
-pub struct Choice {
+pub(crate) struct Choice {
     pub kind: Kind,
     pub name: String,
     pub link: String,
@@ -70,7 +70,7 @@ impl FilterData {
     }
 }
 
-pub fn state(changes: &[FilterChange], position: usize) -> usize {
+pub(crate) fn state(changes: &[FilterChange], position: usize) -> usize {
     changes
         .iter()
         .rev()
@@ -80,7 +80,7 @@ pub fn state(changes: &[FilterChange], position: usize) -> usize {
         .unwrap_or_default()
 }
 
-pub fn list(zh: bool, data: Option<&FilterData>) -> Vec<Filter> {
+pub(crate) fn list(zh: bool, data: Option<&FilterData>) -> Vec<Filter> {
     let label = |key: &str| text(zh, key).to_owned();
     let separator = || Filter::Separator {
         name: String::new(),
@@ -133,7 +133,7 @@ pub fn list(zh: bool, data: Option<&FilterData>) -> Vec<Filter> {
     filters
 }
 
-pub fn selected(data: &FilterData, changes: &[FilterChange]) -> Option<Choice> {
+pub(crate) fn selected(data: &FilterData, changes: &[FilterChange]) -> Option<Choice> {
     let kind = *KINDS.get(state(changes, ACTIVE_TYPE))?;
     let (index, (_, options)) = data
         .groups()

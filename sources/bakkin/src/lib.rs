@@ -247,7 +247,7 @@ impl Source for BakkinReaderX {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -277,7 +277,7 @@ mod tests {
     #[test]
     fn manga_and_chapter_urls_format_fragment_links() -> Result<(), SourceError> {
         let source = BakkinReaderX::new(
-            sites::site("bakkin").unwrap(),
+            sites::site("bakkin").map_err(SourceError::Other)?,
             Net::Tape("unused".into()),
             Arc::new(|| 0),
         );
@@ -313,8 +313,23 @@ mod tests {
             .search(1, "https://bakkin.moe/reader/#m=1_YRYR&v=v21&c=c173", &[])
             .await?;
         assert_eq!(found.mangas.len(), 1);
-        assert_eq!(found.mangas[0].url, "1_YRYR");
-        assert_eq!(found.mangas[0].title.as_deref(), Some("Yuru Yuri"));
+        assert_eq!(
+            found
+                .mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "1_YRYR"
+        );
+        assert_eq!(
+            found
+                .mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Yuru Yuri")
+        );
 
         let wrong_host = source
             .search(1, "https://example.com/reader/#m=1_YRYR", &[])

@@ -2,7 +2,7 @@ use ext_common::api::{Filter, FilterChange, TriState};
 
 use crate::sites::{Quirk, Site};
 
-pub type Genres = Vec<(String, String)>;
+pub(crate) type Genres = Vec<(String, String)>;
 type Options<'a> = &'a [(&'a str, &'a str)];
 
 const TYPES: Options<'static> = &[
@@ -19,7 +19,7 @@ const STATUS: Options<'static> = &[
     ("Hiatus", "hiatus"),
     ("Dropped", "dropped"),
 ];
-pub const ORDER: Options<'static> = &[
+pub(crate) const ORDER: Options<'static> = &[
     ("Default", ""),
     ("A-Z", "title"),
     ("Z-A", "titlereverse"),
@@ -27,7 +27,7 @@ pub const ORDER: Options<'static> = &[
     ("Latest Added", "latest"),
     ("Popular", "popular"),
 ];
-pub const LECTOR_TYPES: Options<'static> = &[
+pub(crate) const LECTOR_TYPES: Options<'static> = &[
     ("All", "all"),
     ("Hentai", "hentai"),
     ("Yaoi", "yaoi"),
@@ -85,7 +85,7 @@ fn orders(site: &Site) -> Options<'static> {
     }
 }
 
-pub fn local(site: &Site, en: &str) -> String {
+pub(crate) fn local(site: &Site, en: &str) -> String {
     let value = if site.lang == "es" {
         match en {
             "Author" => "Autor",
@@ -170,7 +170,7 @@ fn genre_group(site: &Site, genres: &Genres) -> Filter {
     }
 }
 
-pub fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
+pub(crate) fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
     if site.has(Quirk::EmptyFilterList) {
         return Vec::new();
     }
@@ -260,22 +260,31 @@ fn change(changes: &[FilterChange], position: i32) -> Option<&FilterChange> {
         .find(|change| change.position == position)
 }
 
-pub fn selected<'a>(changes: &[FilterChange], position: i32, options: Options<'a>) -> &'a str {
+pub(crate) fn selected<'a>(
+    changes: &[FilterChange],
+    position: i32,
+    options: Options<'a>,
+) -> &'a str {
     change(changes, position)
         .and_then(|c| c.select_state)
         .and_then(|state| usize::try_from(state).ok())
         .and_then(|index| options.get(index))
-        .map_or(options[0].1, |(_, value)| *value)
+        .or_else(|| options.first())
+        .map_or("", |(_, value)| *value)
 }
 
-pub fn project(site: &Site, changes: &[FilterChange], genres: &Genres) -> bool {
+pub(crate) fn project(site: &Site, changes: &[FilterChange], genres: &Genres) -> bool {
     site.has_project_page
         && change(changes, if genres.is_empty() { 9 } else { 11 })
             .and_then(|change| change.select_state)
             == Some(1)
 }
 
-pub fn pairs(site: &Site, changes: &[FilterChange], genres: &Genres) -> Vec<(String, String)> {
+pub(crate) fn pairs(
+    site: &Site,
+    changes: &[FilterChange],
+    genres: &Genres,
+) -> Vec<(String, String)> {
     let mihentai = site.has(Quirk::MihentaiFilters);
     let advanced = site.has(Quirk::AdvancedSearch);
     let mut pairs: Vec<(String, String)> = Vec::new();
@@ -345,7 +354,7 @@ pub fn pairs(site: &Site, changes: &[FilterChange], genres: &Genres) -> Vec<(Str
     pairs
 }
 
-pub fn genre_link<'a>(changes: &[FilterChange], genres: &'a Genres) -> &'a str {
+pub(crate) fn genre_link<'a>(changes: &[FilterChange], genres: &'a Genres) -> &'a str {
     change(changes, 1)
         .and_then(|change| usize::try_from(change.select_state?).ok())
         .and_then(|index| genres.get(index))

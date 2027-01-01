@@ -194,7 +194,7 @@ impl ManhwaZ {
         if let Some(genres) = self.cached_genres() {
             return self.build_filter_list(Some(&genres));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         let mut filters = self.build_filter_list(None);
         filters.push(Filter::Separator {
             name: String::new(),
@@ -432,7 +432,7 @@ impl Source for ManhwaZ {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -466,13 +466,21 @@ mod tests {
     fn search_urls_match_theme_rules() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let mehentai = ManhwaZ::new(sites::site("mehentai").unwrap(), net.clone(), clock.clone());
+        let mehentai = ManhwaZ::new(
+            sites::site("mehentai").map_err(SourceError::Other)?,
+            net.clone(),
+            Arc::clone(&clock),
+        );
         assert_eq!(
             mehentai.search_url(2, "abc", &[])?.as_str(),
             "https://mehentai.live/tim-kiem?s=abc&page=2"
         );
 
-        let sayhentai = ManhwaZ::new(sites::site("sayhentai").unwrap(), net, clock);
+        let sayhentai = ManhwaZ::new(
+            sites::site("sayhentai").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             sayhentai.search_url(1, "love", &[])?.as_str(),
             "https://sayhentai.cx/search?s=love&page=1"

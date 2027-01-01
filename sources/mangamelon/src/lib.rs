@@ -213,8 +213,12 @@ impl Mangamelon {
         }
         let segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
         let manga_id = match segments.first().copied() {
-            Some("manga") if segments.len() >= 2 => segments[1],
-            Some("chapter") if segments.len() >= 3 => segments[1],
+            Some("manga") if segments.len() >= 2 => {
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            }
+            Some("chapter") if segments.len() >= 3 => {
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            }
             _ => return Ok(None),
         };
         Ok(Some(self.fetch_manga_details(manga_id).await?))
@@ -231,7 +235,7 @@ fn form_value(raw: &[u8]) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(*byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -406,7 +410,7 @@ impl Source for Mangamelon {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

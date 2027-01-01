@@ -1,9 +1,9 @@
 use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
-pub const SORT_OPTIONS: &[&str] = &["Name", "Most read", "Last updated"];
-pub const STATUS_LABELS: &[&str] = &["Any", "Ongoing", "Completed"];
-pub const STATUS_VALUES: &[&str] = &["", "2", "1"];
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[&str] = &["Name", "Most read", "Last updated"];
+pub(crate) const STATUS_LABELS: &[&str] = &["Any", "Ongoing", "Completed"];
+pub(crate) const STATUS_VALUES: &[&str] = &["", "2", "1"];
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Action", "action"),
     ("Adult", "adult"),
     ("Adventure", "adventure"),
@@ -39,10 +39,10 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Yaoi", "yaoi"),
     ("Yuri", "yuri"),
 ];
-pub const DEFAULT_SORT_INDEX: i32 = 2;
+pub(crate) const DEFAULT_SORT_INDEX: i32 = 2;
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Sort by".to_owned(),
@@ -81,7 +81,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub sort_index: i32,
     pub ascending: bool,
     pub genres: Vec<TriState>,
@@ -92,7 +92,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn sort_value(&self) -> &'static str {
+    pub(crate) fn sort_value(&self) -> &'static str {
         match self.sort_index {
             0 => "name",
             1 => "views",
@@ -101,7 +101,7 @@ impl SearchState {
     }
 
     #[must_use]
-    pub const fn sort_type(&self) -> &'static str {
+    pub(crate) const fn sort_type(&self) -> &'static str {
         if self.ascending { "ASC" } else { "DESC" }
     }
 
@@ -115,18 +115,18 @@ impl SearchState {
     }
 
     #[must_use]
-    pub fn included_genres(&self) -> Vec<&'static str> {
+    pub(crate) fn included_genres(&self) -> Vec<&'static str> {
         self.genres_where(TriState::Include)
     }
 
     #[must_use]
-    pub fn excluded_genres(&self) -> Vec<&'static str> {
+    pub(crate) fn excluded_genres(&self) -> Vec<&'static str> {
         self.genres_where(TriState::Exclude)
     }
 }
 
 #[must_use]
-pub fn search_state(changes: &[FilterChange]) -> SearchState {
+pub(crate) fn search_state(changes: &[FilterChange]) -> SearchState {
     let mut state = SearchState {
         sort_index: DEFAULT_SORT_INDEX,
         ascending: false,
@@ -201,7 +201,7 @@ mod tests {
         assert_eq!(state.sort_type(), "DESC");
         assert_eq!(state.included_genres(), Vec::<&str>::new());
         assert_eq!(state.excluded_genres(), Vec::<&str>::new());
-        assert_eq!(STATUS_VALUES[state.status], "");
+        assert_eq!(*STATUS_VALUES.get(state.status).unwrap(), "");
     }
 
     #[test]
@@ -237,7 +237,7 @@ mod tests {
         assert_eq!(state.sort_type(), "ASC");
         assert_eq!(state.included_genres(), vec!["action"]);
         assert_eq!(state.excluded_genres(), vec!["adult"]);
-        assert_eq!(STATUS_VALUES[state.status], "2");
+        assert_eq!(*STATUS_VALUES.get(state.status).unwrap(), "2");
         assert_eq!(state.author, "Osamu");
         assert_eq!(state.group, "Group X");
     }
@@ -246,12 +246,18 @@ mod tests {
     fn filter_list_has_the_recorded_shape() {
         let filters = filter_list();
         assert_eq!(filters.len(), 5);
-        match &filters[1] {
+        match filters.get(1).unwrap() {
             Filter::Group { name, filters } => {
                 assert_eq!(name, "Genres");
                 assert_eq!(filters.len(), GENRES.len());
             }
-            _ => panic!("second filter is not a group"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. } => panic!("second filter is not a group"),
         }
     }
 }

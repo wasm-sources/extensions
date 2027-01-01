@@ -359,7 +359,7 @@ impl Source for RevistasEQuadrinhos {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -406,9 +406,12 @@ mod tests {
     fn filter_tables_match_the_original_entries() {
         assert_eq!(CATEGORIES.len(), 59);
         assert_eq!(TAGS.len(), 534);
-        assert_eq!(CATEGORIES[0], ("Selecione uma categoria", ""));
-        assert_eq!(CATEGORIES[1], ("Ben 10", "ben-10"));
-        assert_eq!(TAGS[0], ("Selecione uma tag", ""));
+        assert_eq!(
+            *CATEGORIES.first().unwrap(),
+            ("Selecione uma categoria", "")
+        );
+        assert_eq!(*CATEGORIES.get(1).unwrap(), ("Ben 10", "ben-10"));
+        assert_eq!(*TAGS.first().unwrap(), ("Selecione uma tag", ""));
         assert!(CATEGORIES.contains(&("Revistas", "revistas")));
         assert!(CATEGORIES.contains(&("Tradução Exclusiva", "traducao-exclussiva")));
         assert!(TAGS.contains(&("Peitões", "peitoes")));

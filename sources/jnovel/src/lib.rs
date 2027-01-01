@@ -306,6 +306,7 @@ impl Jnovel {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 and Int.toFloat() does the same"
 )]
@@ -325,7 +326,7 @@ fn thumbnail_url(raw: &str) -> Option<String> {
     let segments: Vec<String> = url.path_segments()?.map(str::to_owned).collect();
     if segments.len() > 2 {
         let mut segments = segments;
-        "1200".clone_into(&mut segments[2]);
+        "1200".clone_into(segments.get_mut(2)?);
         url.path_segments_mut()
             .ok()?
             .clear()
@@ -527,7 +528,7 @@ impl Source for Jnovel {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

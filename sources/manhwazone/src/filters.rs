@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: [(&str, &str); 7] = [
+pub(crate) const SORTS: [(&str, &str); 7] = [
     ("Popularity", "popularity"),
     ("Latest", "latest"),
     ("Rank", "rank"),
@@ -10,7 +10,7 @@ pub const SORTS: [(&str, &str); 7] = [
     ("Z → A", "name_desc"),
 ];
 
-pub const STATUSES: [(&str, &str); 5] = [
+pub(crate) const STATUSES: [(&str, &str); 5] = [
     ("All Status", ""),
     ("Finished", "finished"),
     ("On Hiatus", "on_hiatus"),
@@ -18,7 +18,7 @@ pub const STATUSES: [(&str, &str); 5] = [
     ("Discontinued", "discontinued"),
 ];
 
-pub const GENRES: [(&str, &str); 79] = [
+pub(crate) const GENRES: [(&str, &str); 79] = [
     ("Action", "action"),
     ("Adventure", "adventure"),
     ("Avant Garde", "avant-garde"),
@@ -100,11 +100,11 @@ pub const GENRES: [(&str, &str); 79] = [
     ("Shounen", "shounen"),
 ];
 
-pub const SORT_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
-pub const GENRE_POSITION: i32 = 2;
+pub(crate) const SORT_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
+pub(crate) const GENRE_POSITION: i32 = 2;
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort By".to_owned(),
@@ -132,7 +132,11 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub fn select_state(changes: &[FilterChange], position: i32, values: &[(&str, &str)]) -> usize {
+pub(crate) fn select_state(
+    changes: &[FilterChange],
+    position: i32,
+    values: &[(&str, &str)],
+) -> usize {
     let index = changes
         .iter()
         .rev()
@@ -145,7 +149,7 @@ pub fn select_state(changes: &[FilterChange], position: i32, values: &[(&str, &s
         .unwrap_or(0)
 }
 
-pub fn checked_genres(changes: &[FilterChange]) -> Vec<&'static str> {
+pub(crate) fn checked_genres(changes: &[FilterChange]) -> Vec<&'static str> {
     changes
         .iter()
         .filter(|change| change.position == GENRE_POSITION)

@@ -1,6 +1,6 @@
 use ext_common::api::Filter;
 
-pub const TIMES: &[(&str, &str)] = &[
+pub(crate) const TIMES: &[(&str, &str)] = &[
     ("不查看榜单", ""),
     ("日排行", "0"),
     ("周排行", "1"),
@@ -8,18 +8,18 @@ pub const TIMES: &[(&str, &str)] = &[
     ("总排行", "3"),
 ];
 
-pub const RANK_TYPES: &[(&str, &str)] = &[("人气", "0"), ("吐槽", "1"), ("订阅", "2")];
+pub(crate) const RANK_TYPES: &[(&str, &str)] = &[("人气", "0"), ("吐槽", "1"), ("订阅", "2")];
 
-pub const SORT_TYPES: &[(&str, &str)] = &[("更新排序", "1"), ("人气排序", "2")];
+pub(crate) const SORT_TYPES: &[(&str, &str)] = &[("更新排序", "1"), ("人气排序", "2")];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("全部", "0"),
     ("连载中", "2309"),
     ("已完结", "2310"),
     ("短篇", "29205"),
 ];
 
-pub const CATES: &[(&str, &str)] = &[
+pub(crate) const CATES: &[(&str, &str)] = &[
     ("全部", "0"),
     ("少年漫画", "3262"),
     ("少女漫画", "3263"),
@@ -27,7 +27,7 @@ pub const CATES: &[(&str, &str)] = &[
     ("女青漫画", "13626"),
 ];
 
-pub const ZONES: &[(&str, &str)] = &[
+pub(crate) const ZONES: &[(&str, &str)] = &[
     ("全部", "0"),
     ("日本", "2304"),
     ("韩国", "2305"),
@@ -37,7 +37,7 @@ pub const ZONES: &[(&str, &str)] = &[
     ("其他", "8435"),
 ];
 
-pub const THEMES: &[(&str, &str)] = &[
+pub(crate) const THEMES: &[(&str, &str)] = &[
     ("全部", "0"),
     ("冒险", "4"),
     ("欢乐向", "5"),
@@ -102,7 +102,7 @@ fn select(name: &str, values: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::CheckBox {
             name: "启用ID跳转（搜索纯数字时）".to_owned(),
@@ -132,6 +132,6 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
+pub(crate) fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
     values.get(index).map_or("", |(_, value)| *value)
 }

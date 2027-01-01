@@ -750,7 +750,7 @@ impl Source for Webdexscans {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -847,7 +847,7 @@ mod tests {
         let chapter = info.to_schapter("series", info.is_premium(0));
         assert_eq!(chapter.name, "Chapter 1");
         assert_eq!(chapter.chapter_number, 1.0);
-        assert_eq!(chapter.memo["slug"], "chapter-1");
-        assert_eq!(chapter.memo["isLocked"], false);
+        assert_eq!(*chapter.memo.get("slug").unwrap(), "chapter-1");
+        assert_eq!(*chapter.memo.get("isLocked").unwrap(), false);
     }
 }

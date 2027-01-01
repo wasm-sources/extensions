@@ -155,10 +155,8 @@ fn path_segment(value: &str) -> String {
 }
 
 fn push_encoded(out: &mut String, byte: u8) {
-    const HEX: &[u8; 16] = b"0123456789ABCDEF";
     out.push('%');
-    out.push(char::from(HEX[usize::from(byte >> 4)]));
-    out.push(char::from(HEX[usize::from(byte & 0x0f)]));
+    let _formatted = std::fmt::Write::write_fmt(out, format_args!("{byte:02X}"));
 }
 
 fn build_chapters(series: &SeriesData) -> Result<Vec<SChapter>, SourceError> {
@@ -369,7 +367,7 @@ impl Source for LesPoroiniens {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

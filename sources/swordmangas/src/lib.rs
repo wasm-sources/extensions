@@ -23,7 +23,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://swordmangas.com";
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 4] = &[
     ("Most popular", "popular"),
     ("Newest", "newest"),
     ("Oldest", "oldest"),
@@ -428,7 +428,7 @@ impl Source for SwordMangas {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

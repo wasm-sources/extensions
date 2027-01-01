@@ -63,14 +63,14 @@ const INITIAL_CATEGORIES: &[(&str, &str)] = &[
     ("Girls", "albums/tags/girls"),
 ];
 
-pub const PINNED: &str = "None";
+pub(crate) const PINNED: &str = "None";
 
-pub struct Categories {
+pub(crate) struct Categories {
     entries: Vec<(String, String)>,
 }
 
 impl Categories {
-    pub fn initial() -> Self {
+    pub(crate) fn initial() -> Self {
         Self {
             entries: INITIAL_CATEGORIES
                 .iter()
@@ -79,14 +79,14 @@ impl Categories {
         }
     }
 
-    pub fn register(&mut self, name: &str, path: &str) {
+    pub(crate) fn register(&mut self, name: &str, path: &str) {
         match self.entries.iter_mut().find(|(known, _)| known == name) {
             Some(entry) => path.clone_into(&mut entry.1),
             None => self.entries.push((name.to_owned(), path.to_owned())),
         }
     }
 
-    pub fn choices(&self) -> Vec<(String, String)> {
+    pub(crate) fn choices(&self) -> Vec<(String, String)> {
         let mut sorted: Vec<(String, String)> = self
             .entries
             .iter()
@@ -114,11 +114,10 @@ mod tests {
             .map(|(name, _)| name)
             .collect();
         assert_eq!(names.first().map(String::as_str), Some("None"));
-        let rest = &names[1..];
-        assert!(
-            rest.windows(2)
-                .all(|pair| pair[0].to_lowercase() <= pair[1].to_lowercase())
-        );
+        let rest = names.get(1..).unwrap();
+        assert!(rest.windows(2).all(
+            |pair| pair.first().unwrap().to_lowercase() <= pair.get(1).unwrap().to_lowercase()
+        ));
         assert!(rest.iter().any(|name| name == "alpha lower"));
     }
 

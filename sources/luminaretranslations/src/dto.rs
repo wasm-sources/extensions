@@ -11,12 +11,12 @@ use crate::filters::{FilterData, FilterOption};
 use crate::html::{absolute, first_text, jsoup_text, largest_image, own_text, selector};
 
 #[derive(Deserialize)]
-pub struct ChapterDateDto {
+pub(crate) struct ChapterDateDto {
     pub id: i64,
     pub date_gmt: String,
 }
 
-pub struct SeriesCard {
+pub(crate) struct SeriesCard {
     pub slug: String,
     pub name: String,
     pub title: String,
@@ -34,7 +34,7 @@ pub struct SeriesCard {
 }
 
 impl SeriesCard {
-    pub fn into_smanga(self) -> SManga {
+    pub(crate) fn into_smanga(self) -> SManga {
         SManga {
             url: self.slug,
             title: Some(self.name),
@@ -52,7 +52,7 @@ impl SeriesCard {
     }
 }
 
-pub fn series_cards(document: &Html, base: &Url) -> Result<Vec<SeriesCard>, SourceError> {
+pub(crate) fn series_cards(document: &Html, base: &Url) -> Result<Vec<SeriesCard>, SourceError> {
     let cards = selector("a.s-card[data-type=manga]")?;
     Ok(document
         .select(&cards)
@@ -96,7 +96,10 @@ fn slug_list(value: &str) -> Vec<String> {
         .collect()
 }
 
-pub fn filter_data(document: &Html, cards: &[SeriesCard]) -> Result<FilterData, SourceError> {
+pub(crate) fn filter_data(
+    document: &Html,
+    cards: &[SeriesCard],
+) -> Result<FilterData, SourceError> {
     let genre_chips: Vec<ElementRef<'_>> = document
         .select(&selector(".filters [data-chips=genre]")?)
         .collect();
@@ -189,7 +192,7 @@ fn strip_count(text: &str) -> String {
     }
 }
 
-pub fn details(slug: &str, document: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn details(slug: &str, document: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info = document
         .select(&selector(".series-info")?)
         .next()
@@ -289,6 +292,7 @@ fn rating_number(rating: f64) -> String {
 fn rating_stars(rating: f64, max: f64) -> String {
     let scaled = (rating * 10.0 / max - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]
@@ -304,13 +308,13 @@ fn rating_stars(rating: f64, max: f64) -> String {
     )
 }
 
-pub struct ChapterRow {
+pub(crate) struct ChapterRow {
     pub id: String,
     pub name: String,
     pub chapter_number: f32,
 }
 
-pub fn series_page(
+pub(crate) fn series_page(
     slug: &str,
     body: &str,
     base: &Url,
@@ -329,11 +333,15 @@ fn chapter_rows(document: &Html) -> Result<Vec<ChapterRow>, SourceError> {
         .collect()
 }
 
-pub fn chapter_ids(rows: &[ChapterRow]) -> Vec<String> {
+pub(crate) fn chapter_ids(rows: &[ChapterRow]) -> Vec<String> {
     rows.iter().map(|row| row.id.clone()).collect()
 }
 
-pub fn chapters(slug: &str, rows: Vec<ChapterRow>, dates: &HashMap<String, i64>) -> Vec<SChapter> {
+pub(crate) fn chapters(
+    slug: &str,
+    rows: Vec<ChapterRow>,
+    dates: &HashMap<String, i64>,
+) -> Vec<SChapter> {
     let mut chapters: Vec<SChapter> = rows
         .into_iter()
         .map(|row| {
@@ -389,14 +397,14 @@ fn volume_name(row: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-pub fn page_images(document: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
+pub(crate) fn page_images(document: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
     Ok(document
         .select(&selector("#r-content img[data-src]")?)
         .filter_map(|image| absolute(base, attr(image, "data-src")))
         .collect())
 }
 
-pub fn chapter_date_map(dates: Vec<ChapterDateDto>) -> HashMap<String, i64> {
+pub(crate) fn chapter_date_map(dates: Vec<ChapterDateDto>) -> HashMap<String, i64> {
     dates
         .into_iter()
         .map(|date| (date.id.to_string(), parse_gmt(&date.date_gmt)))

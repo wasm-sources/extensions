@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     desc: String,
     #[serde(rename = "g_url")]
     pub url: String,
@@ -10,13 +10,13 @@ pub struct MangaDto {
 }
 
 #[derive(Clone)]
-pub struct Category {
+pub(crate) struct Category {
     pub name: String,
     pub link: String,
 }
 
 impl MangaDto {
-    pub fn title(&self) -> String {
+    pub(crate) fn title(&self) -> String {
         let trimmed = self.url.trim_end_matches('/');
         let tail = trimmed.rsplit_once('-').map_or(trimmed, |(_, id)| id);
         let id = if tail.chars().all(|c| c.is_ascii_digit()) {

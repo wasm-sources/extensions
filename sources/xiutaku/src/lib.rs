@@ -179,7 +179,7 @@ impl Source for Xiutaku {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -383,9 +383,9 @@ mod tests {
         let chapters = chapter_list_parse(&html, &base);
         let names: Vec<_> = chapters.iter().map(|c| c.name.as_str()).collect();
         assert_eq!(names, ["Page 3", "Page 2", "Page 1"]);
-        assert_eq!(chapters[0].url, "/19735?page=3");
-        assert_eq!(chapters[0].date_upload, 1_795_581_960_000);
-        assert_eq!(chapters[0].chapter_number, -1.0);
+        assert_eq!(chapters.first().unwrap().url, "/19735?page=3");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_795_581_960_000);
+        assert_eq!(chapters.first().unwrap().chapter_number, -1.0);
     }
 
     #[test]
@@ -394,8 +394,8 @@ mod tests {
         let base = Url::parse("https://xiutaku.com/19735?page=2").expect("base");
         let chapters = chapter_list_parse(&html, &base);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/19735?page=1");
-        assert_eq!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/19735?page=1");
+        assert_eq!(chapters.first().unwrap().date_upload, 0);
     }
 
     #[test]
@@ -444,13 +444,13 @@ mod tests {
         let base = Url::parse("https://xiutaku.com/hot?start=0").expect("base");
         let page = parse_mangas_page(&html, &base).expect("page");
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/19735");
+        assert_eq!(page.mangas.first().unwrap().url, "/19735");
         assert_eq!(
-            page.mangas[0].title.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
             Some("[XiuRen秀人网] Title")
         );
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://xiutaku.com/thumb.jpg")
         );
         assert!(!page.has_next_page);

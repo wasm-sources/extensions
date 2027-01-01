@@ -1,12 +1,12 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct LibraryPageDto {
+pub(crate) struct LibraryPageDto {
     pub html: String,
 }
 
 #[derive(Deserialize)]
-pub struct SearchSuggestionDto {
+pub(crate) struct SearchSuggestionDto {
     pub title: Option<String>,
     pub url: Option<String>,
     #[serde(rename = "type")]
@@ -14,7 +14,11 @@ pub struct SearchSuggestionDto {
 }
 
 impl SearchSuggestionDto {
-    pub fn manga_url(&self, expected_title: &str, expected_kind: Option<&str>) -> Option<&str> {
+    pub(crate) fn manga_url(
+        &self,
+        expected_title: &str,
+        expected_kind: Option<&str>,
+    ) -> Option<&str> {
         let url = self.url.as_deref()?;
         let title_matches = self.title.as_deref().is_some_and(|title| {
             title.trim().to_lowercase() == expected_title.trim().to_lowercase()

@@ -203,7 +203,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize(&raw)
@@ -231,7 +236,7 @@ fn encode_query(value: &str) -> String {
 fn list_url(page: i32, extras: &[(String, String)]) -> String {
     let mut url = format!("{BASE_URL}/manhwa/");
     if page > 1 {
-        let _ = write!(url, "page/{page}/");
+        let _formatted = write!(url, "page/{page}/");
     }
     url.push('?');
     let mut first_param = true;
@@ -432,7 +437,10 @@ fn add_group(
     options: &[(&str, &str)],
 ) {
     for index in selected_options(filters, position, options.len()) {
-        extras.push((param.to_owned(), options[index].1.to_owned()));
+        extras.push((
+            param.to_owned(),
+            options.get(index).map_or("", |pair| pair.1).to_owned(),
+        ));
     }
 }
 
@@ -582,7 +590,7 @@ impl Source for WebtoonOku {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

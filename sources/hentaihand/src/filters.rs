@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_PAIRS: &[(&str, &str)] = &[
+pub(crate) const SORT_PAIRS: &[(&str, &str)] = &[
     ("Upload Date", "uploaded_at"),
     ("Title", "title"),
     ("Pages", "pages"),
@@ -8,9 +8,9 @@ pub const SORT_PAIRS: &[(&str, &str)] = &[
     ("Popularity", "popularity"),
 ];
 
-pub const ORDER_PAIRS: &[(&str, &str)] = &[("Descending", "desc"), ("Ascending", "asc")];
+pub(crate) const ORDER_PAIRS: &[(&str, &str)] = &[("Descending", "desc"), ("Ascending", "asc")];
 
-pub const DURATION_PAIRS: &[(&str, &str)] = &[
+pub(crate) const DURATION_PAIRS: &[(&str, &str)] = &[
     ("Today", "day"),
     ("This Week", "week"),
     ("This Month", "month"),
@@ -18,20 +18,20 @@ pub const DURATION_PAIRS: &[(&str, &str)] = &[
     ("All Time", "all"),
 ];
 
-pub const ATTRIBUTE_PAIRS: &[(&str, &str)] = &[
+pub(crate) const ATTRIBUTE_PAIRS: &[(&str, &str)] = &[
     ("Translated", "translated"),
     ("Speechless", "speechless"),
     ("Rewritten", "rewritten"),
 ];
 
-pub const STATUS_PAIRS: &[(&str, &str)] = &[
+pub(crate) const STATUS_PAIRS: &[(&str, &str)] = &[
     ("Ongoing", "ongoing"),
     ("Complete", "complete"),
     ("On Hold", "onhold"),
     ("Canceled", "canceled"),
 ];
 
-pub const LOOKUP_FILTERS: &[(&str, &str, &str)] = &[
+pub(crate) const LOOKUP_FILTERS: &[(&str, &str, &str)] = &[
     ("Categories", "categories", "category"),
     ("Tags", "tags", "tag"),
     ("Artists", "artists", "artist"),
@@ -42,7 +42,7 @@ pub const LOOKUP_FILTERS: &[(&str, &str, &str)] = &[
 ];
 
 #[derive(Default)]
-pub struct SearchFilters {
+pub(crate) struct SearchFilters {
     pub sort: usize,
     pub order: usize,
     pub duration: usize,
@@ -52,7 +52,7 @@ pub struct SearchFilters {
 }
 
 impl SearchFilters {
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self::default();
         for change in changes {
             match change.position {
@@ -83,8 +83,9 @@ impl SearchFilters {
                 4..=10 => {
                     if let Some(text) = &change.text_state
                         && let Ok(idx) = usize::try_from(change.position - 4)
+                        && let Some(slot) = state.lookups.get_mut(idx)
                     {
-                        state.lookups[idx].clone_from(text);
+                        slot.clone_from(text);
                     }
                 }
                 11 => {
@@ -92,8 +93,9 @@ impl SearchFilters {
                         && let Ok(idx) = usize::try_from(item.position)
                         && idx < state.attributes.len()
                         && let Some(val) = item.check_box_state
+                        && let Some(slot) = state.attributes.get_mut(idx)
                     {
-                        state.attributes[idx] = val;
+                        *slot = val;
                     }
                 }
                 12 => {
@@ -101,8 +103,9 @@ impl SearchFilters {
                         && let Ok(idx) = usize::try_from(item.position)
                         && idx < state.statuses.len()
                         && let Some(val) = item.check_box_state
+                        && let Some(slot) = state.statuses.get_mut(idx)
                     {
-                        state.statuses[idx] = val;
+                        *slot = val;
                     }
                 }
                 _ => {}
@@ -111,12 +114,12 @@ impl SearchFilters {
         state
     }
 
-    pub fn has_lookup_state(&self) -> bool {
+    pub(crate) fn has_lookup_state(&self) -> bool {
         self.lookups.iter().any(|s| !s.trim().is_empty())
     }
 }
 
-pub fn build_filter_list() -> Vec<Filter> {
+pub(crate) fn build_filter_list() -> Vec<Filter> {
     let mut filters = vec![
         Filter::Select {
             name: "Sort By".to_owned(),

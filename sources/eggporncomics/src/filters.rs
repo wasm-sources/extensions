@@ -1,6 +1,6 @@
-pub type UriPart = Option<&'static str>;
+pub(crate) type UriPart = Option<&'static str>;
 
-pub const CATEGORIES: &[(&str, UriPart)] = &[
+pub(crate) const CATEGORIES: &[(&str, UriPart)] = &[
     ("Any", None),
     ("3d comics", Some("7/3d-comics")),
     ("Anime Comics", Some("1/anime-comics")),
@@ -18,7 +18,7 @@ pub const CATEGORIES: &[(&str, UriPart)] = &[
     ("Yuri and Lesbian", Some("9/yuri-and-lesbian")),
 ];
 
-pub const COMICS: &[(&str, UriPart)] = &[
+pub(crate) const COMICS: &[(&str, UriPart)] = &[
     ("Any", None),
     ("3d", Some("85/3d")),
     ("Adventure Time", Some("2950/adventure-time")),
@@ -83,12 +83,12 @@ pub const COMICS: &[(&str, UriPart)] = &[
 ];
 
 #[must_use]
-pub fn category_part(state: usize) -> UriPart {
+pub(crate) fn category_part(state: usize) -> UriPart {
     CATEGORIES.get(state).and_then(|(_, part)| *part)
 }
 
 #[must_use]
-pub fn comics_part(state: usize) -> UriPart {
+pub(crate) fn comics_part(state: usize) -> UriPart {
     COMICS.get(state).and_then(|(_, part)| *part)
 }
 
@@ -98,7 +98,7 @@ mod tests {
 
     #[test]
     fn uri_parts_match_the_selected_label() {
-        assert_eq!(CATEGORIES[1].0, "3d comics");
+        assert_eq!(CATEGORIES.get(1).unwrap().0, "3d comics");
         assert_eq!(category_part(0), None);
         assert_eq!(category_part(13), Some("8/yaoi-and-gay"));
         assert_eq!(category_part(99), None);

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str); 5] = &[
     ("Most Popular", "popular"),
     ("Latest Updates", "latest"),
     ("Recently Added", "new"),
@@ -8,9 +8,9 @@ pub const SORTS: &[(&str, &str)] = &[
     ("A - Z (Alphabetical)", "az"),
 ];
 
-pub const FILTER_FETCH_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_FETCH_HINT: &str = "Tap 'Reset' to load filters";
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort by".to_owned(),
@@ -26,7 +26,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub fn sort_value(changes: &[FilterChange]) -> String {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> String {
     let index = changes
         .iter()
         .find(|change| change.position == 0)

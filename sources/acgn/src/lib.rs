@@ -648,7 +648,7 @@ impl Source for Acgn {
         let cached = self.cached_categories();
         let mut filters = Self::build_filters(cached.as_deref().unwrap_or_default());
         if cached.is_none() {
-            let _ = self.load_categories().await;
+            let _preload = self.load_categories().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -776,7 +776,7 @@ impl Source for Acgn {
         let url = self.image_url(page).await?;
         let fetched = self.image(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

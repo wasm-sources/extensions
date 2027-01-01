@@ -13,7 +13,7 @@ const DEFAULT_PAGE_LIST_SELECTOR: &str = "div.meio div.post-box ul.post-fotos li
 const UNIVERSO_PAGE_LIST_SELECTOR: &str = "div.meio div.galeria div.galeria-foto a img";
 const GALLERY_LINK_SELECTOR: &str = r#"a[title="Abrir galeria"]"#;
 
-pub fn parse_manga_list(doc: &Html, site: &Site) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, site: &Site) -> Result<MangasPage, SourceError> {
     let universo = site.has_quirk(Quirk::UniversoHentaiLayout);
     let item_css = if universo {
         format!(
@@ -69,7 +69,7 @@ pub fn parse_manga_list(doc: &Html, site: &Site) -> Result<MangasPage, SourceErr
     })
 }
 
-pub fn parse_details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
     if site.has_quirk(Quirk::UniversoHentaiLayout) {
         return parse_universo_details(doc);
     }
@@ -157,7 +157,7 @@ fn parse_universo_details(doc: &Html) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     response_url: &str,
     site: &Site,
@@ -219,7 +219,7 @@ pub fn parse_chapters(
     Ok(chapters)
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     base: &Url,
     response_url: &str,
@@ -310,10 +310,27 @@ mod tests {
         );
         let page = parse_manga_list(&doc, &config)?;
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/galeria-1/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Doujin One"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/galeria-1/"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Doujin One")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://universohentai.com/d-360x500.jpg")
         );
         assert!(page.has_next_page);
@@ -359,11 +376,27 @@ mod tests {
 
         let chapters = parse_chapters(&doc, "https://universohentai.com/post/", &config)?;
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/galeria/test/");
-        assert_eq!(chapters[0].name, "Capítulo único");
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("Scan Name"));
         assert_eq!(
-            chapters[0].date_upload,
+            chapters.first().expect("expected test fixture entry").url,
+            "/galeria/test/"
+        );
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").name,
+            "Capítulo único"
+        );
+        assert_eq!(
+            chapters
+                .first()
+                .expect("expected test fixture entry")
+                .scanlator
+                .as_deref(),
+            Some("Scan Name")
+        );
+        assert_eq!(
+            chapters
+                .first()
+                .expect("expected test fixture entry")
+                .date_upload,
             parse_published_date("2026-11-10T12:00:00+00:00")
         );
 
@@ -384,11 +417,19 @@ mod tests {
         let pages = parse_pages(&gallery_doc, &base, base.as_str(), &config)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://universohentai.com/img/01.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://universohentai.com/img/02.png")
         );
         Ok(())

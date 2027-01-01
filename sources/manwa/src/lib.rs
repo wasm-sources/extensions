@@ -359,8 +359,7 @@ impl Source for Manwa {
         manga: Option<&SManga>,
         chapters: &[SChapter],
     ) -> Result<(Option<String>, Vec<Option<String>>), SourceError> {
-        let prefs = self.prefs()?;
-        let base = prefs.base();
+        let base = self.prefs()?.base().to_owned();
         Ok((
             manga.map(|manga| format!("{base}{}", manga.url)),
             chapters
@@ -404,7 +403,7 @@ impl Source for Manwa {
             .ok_or(SourceError::Unsupported)?;
         let fetched = self.fetch(image).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

@@ -79,7 +79,7 @@ const BLOCK_TAGS: &[&str] = &[
 
 const DATA_TAGS: &[&str] = &["script", "style"];
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -111,7 +111,7 @@ fn append_normalised(out: &mut String, text: &str) {
     }
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     for node in el.descendants() {
         match node.value() {
@@ -129,13 +129,13 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
             {
                 out.push(' ');
             }
-            _ => {}
+            Node::Document | Node::Fragment | Node::Doctype(_) | Node::Comment(_) | Node::Element(_) | Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim_matches(is_space).to_owned()
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -149,7 +149,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }

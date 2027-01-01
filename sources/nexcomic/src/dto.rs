@@ -3,29 +3,29 @@ use serde::Deserialize;
 use serde_json::Map;
 
 #[derive(Deserialize)]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     pub data: Vec<SeriesDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PopularDto {
+pub(crate) struct PopularDto {
     pub data: Vec<PopularEntryDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PopularEntryDto {
+pub(crate) struct PopularEntryDto {
     pub slug: String,
 }
 
 #[derive(Deserialize)]
-pub struct CatalogDto {
+pub(crate) struct CatalogDto {
     pub series: Vec<SeriesDto>,
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     pub title: String,
     #[serde(rename = "type")]
@@ -46,13 +46,13 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct AssetDto {
+pub(crate) struct AssetDto {
     url: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     pub series_slug: String,
     chapter_number: f32,
@@ -63,31 +63,31 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub page_number: i32,
     pub url: String,
 }
 
 impl SeriesDto {
-    pub fn kind_is(&self, kinds: &[String]) -> bool {
+    pub(crate) fn kind_is(&self, kinds: &[String]) -> bool {
         self.kind
             .as_deref()
             .is_some_and(|kind| kinds.iter().any(|value| value == kind))
     }
 
-    pub fn status_is(&self, statuses: &[String]) -> bool {
+    pub(crate) fn status_is(&self, statuses: &[String]) -> bool {
         self.status
             .as_deref()
             .is_some_and(|status| statuses.iter().any(|value| value == status))
     }
 
-    pub fn to_smanga(&self, base_url: &str, initialized: bool) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str, initialized: bool) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -154,7 +154,7 @@ fn join_or_none(items: &[String]) -> Option<String> {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let mut name = format!("Chapter {}", self.chapter_number);
         if let Some(title) = self
             .title

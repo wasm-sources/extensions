@@ -11,21 +11,21 @@ const ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LatestDto {
+pub(crate) struct LatestDto {
     pub items: Vec<SeriesDto>,
     pub current_page: i32,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPageDto {
+pub(crate) struct SeriesPageDto {
     pub serie: SeriesDto,
     #[serde(rename = "sortedChapters")]
     pub sorted_chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     pub title: String,
     #[serde(rename = "title_en", default)]
@@ -45,7 +45,7 @@ pub struct SeriesDto {
 }
 
 impl SeriesDto {
-    pub fn to_smanga(&self, english: bool) -> SManga {
+    pub(crate) fn to_smanga(&self, english: bool) -> SManga {
         let title = if english {
             self.title_en.clone().unwrap_or_else(|| self.title.clone())
         } else {
@@ -96,7 +96,7 @@ impl SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     number: f32,
     title: String,
     #[serde(default)]
@@ -112,7 +112,7 @@ fn default_true() -> bool {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, slug: &str) -> SChapter {
         let name = if self.is_paid && !self.can_read {
             format!("\u{1f512} {}", self.title)
         } else {
@@ -132,16 +132,16 @@ impl ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub initial_chapter_data: HashMap<String, Vec<String>>,
 }
 
-pub fn chapter_slug(number: f32) -> String {
+pub(crate) fn chapter_slug(number: f32) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
 
-pub fn parse_instant_ms(date: Option<&str>) -> i64 {
+pub(crate) fn parse_instant_ms(date: Option<&str>) -> i64 {
     let Some(text) = date else {
         return 0;
     };

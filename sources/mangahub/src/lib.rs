@@ -699,7 +699,7 @@ impl Source for Mangahub {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -784,10 +784,13 @@ mod tests {
         );
         let pages = parse_pages(&html).unwrap();
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://1hubst.org/a.jpg")
         );
-        assert_eq!(pages[1].image_url.as_deref(), Some("https://x/b.jpg"));
+        assert_eq!(
+            pages.get(1).unwrap().image_url.as_deref(),
+            Some("https://x/b.jpg")
+        );
     }
 
     #[test]

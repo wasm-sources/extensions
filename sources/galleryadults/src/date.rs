@@ -8,7 +8,7 @@ use regex::Regex;
 static RELATIVE_NUM_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]*[^0-9]*([0-9]+)").ok());
 
-pub fn parse_date(raw: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>, now_ms: i64) -> i64 {
     let Some(date) = raw else {
         return 0;
     };
@@ -31,7 +31,7 @@ pub fn parse_date(raw: Option<&str>, now_ms: i64) -> i64 {
     0
 }
 
-pub fn parse_iso_local_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_iso_local_date(raw: Option<&str>) -> i64 {
     let Some(date) = raw.map(str::trim) else {
         return 0;
     };
@@ -44,7 +44,7 @@ pub fn parse_iso_local_date(raw: Option<&str>) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_datetime_utc(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_datetime_utc(raw: Option<&str>) -> i64 {
     let Some(date) = raw.map(str::trim) else {
         return 0;
     };

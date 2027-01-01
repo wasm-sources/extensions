@@ -3,21 +3,21 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Data<T> {
+pub(crate) struct Data<T> {
     pub data: T,
 }
 #[derive(Deserialize)]
-pub struct Items<T> {
+pub(crate) struct Items<T> {
     pub items: Vec<T>,
 }
 #[derive(Deserialize)]
-pub struct Browse {
+pub(crate) struct Browse {
     pub items: Vec<Card>,
     pub pagination: Pagination,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Pagination {
+pub(crate) struct Pagination {
     pub has_next_page: bool,
 }
 
@@ -26,14 +26,14 @@ fn cover(file: &str) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct Card {
+pub(crate) struct Card {
     id: Option<i32>,
     slug: String,
     title: String,
     cover: Option<String>,
 }
 impl Card {
-    pub fn manga(self) -> SManga {
+    pub(crate) fn manga(self) -> SManga {
         let mut manga = SManga {
             url: self.slug,
             title: Some(self.title),
@@ -49,13 +49,13 @@ impl Card {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Details {
+pub(crate) struct Details {
     pub manga_details: Metadata,
     pub recommendations: Vec<Card>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Metadata {
+pub(crate) struct Metadata {
     pub id: i32,
     title: String,
     cover: Option<String>,
@@ -67,7 +67,7 @@ pub struct Metadata {
     status: Option<i32>,
 }
 impl Metadata {
-    pub fn apply(self, m: &mut SManga) {
+    pub(crate) fn apply(self, m: &mut SManga) {
         m.memo.insert("mangaId".into(), self.id.into());
         m.title = Some(self.title);
         m.thumbnail_url = self.cover.as_deref().map(cover);
@@ -101,14 +101,14 @@ impl Metadata {
     }
 }
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     slug: String,
     number: f32,
     title: Option<String>,
     date: Option<String>,
 }
 impl Chapter {
-    pub fn chapter(self, slug: &str) -> SChapter {
+    pub(crate) fn chapter(self, slug: &str) -> SChapter {
         let mut name = format!("الفصل {}", self.number);
         if let Some(title) = self.title {
             name.push_str(" - ");
@@ -127,12 +127,12 @@ impl Chapter {
     }
 }
 #[derive(Deserialize)]
-pub struct Named {
+pub(crate) struct Named {
     pub name: String,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Pages {
+pub(crate) struct Pages {
     pub manga_dir: String,
     pub chapter_dir: String,
     pub images: Vec<Named>,

@@ -2,7 +2,7 @@ use ext_common::api::{Filter, FilterChange, SourceError};
 use percent_encoding::{AsciiSet, CONTROLS, utf8_percent_encode};
 use url::Url;
 
-pub type Genres = Vec<(String, String)>;
+pub(crate) type Genres = Vec<(String, String)>;
 
 const SORTS: [(&str, &str); 7] = [
     ("Relevance", ""),
@@ -58,8 +58,8 @@ const QUERY_COMPONENT: &AsciiSet = &CONTROLS
     .add(b'~');
 
 const MOST_VIEWS: usize = 5;
-pub const POPULAR: &str = SORTS[MOST_VIEWS].1;
-pub const LATEST: &str = SORTS[1].1;
+pub(crate) const POPULAR: &str = SORTS[MOST_VIEWS].1;
+pub(crate) const LATEST: &str = SORTS[1].1;
 
 fn select<'a>(name: &str, values: impl IntoIterator<Item = &'a str>, default: i32) -> Filter {
     Filter::Select {
@@ -88,7 +88,7 @@ fn separator() -> Filter {
     }
 }
 
-pub fn filters(genres: Option<&Genres>) -> Vec<Filter> {
+pub(crate) fn filters(genres: Option<&Genres>) -> Vec<Filter> {
     let mut filters = vec![select("Sort by", SORTS.map(|(label, _)| label), 5)];
     if let Some(genres) = genres.filter(|genres| !genres.is_empty()) {
         filters.extend([
@@ -113,7 +113,7 @@ pub fn filters(genres: Option<&Genres>) -> Vec<Filter> {
     filters
 }
 
-pub struct Search<'a> {
+pub(crate) struct Search<'a> {
     pub order: &'a str,
     genres: Vec<&'a str>,
     operator: &'a str,
@@ -125,7 +125,7 @@ pub struct Search<'a> {
 }
 
 impl<'a> Search<'a> {
-    pub fn sorted(order: &'a str) -> Self {
+    pub(crate) fn sorted(order: &'a str) -> Self {
         Self {
             order,
             genres: Vec::new(),
@@ -138,7 +138,7 @@ impl<'a> Search<'a> {
         }
     }
 
-    pub fn from_changes(
+    pub(crate) fn from_changes(
         changes: &'a [FilterChange],
         genres: Option<&'a Genres>,
     ) -> Result<Self, SourceError> {
@@ -182,7 +182,7 @@ impl<'a> Search<'a> {
         })
     }
 
-    pub fn url(&self, mut url: Url, page: i32, query: &str) -> Result<Url, SourceError> {
+    pub(crate) fn url(&self, mut url: Url, page: i32, query: &str) -> Result<Url, SourceError> {
         if page > 1 {
             url.path_segments_mut()
                 .map_err(|()| SourceError::Other("invalid search path".to_owned()))?

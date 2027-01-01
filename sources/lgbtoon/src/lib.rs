@@ -85,6 +85,7 @@ fn chapter_timestamp(id: &str) -> i64 {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32"
 )]
@@ -400,7 +401,7 @@ impl Source for Lgbtoon {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

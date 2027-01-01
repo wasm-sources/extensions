@@ -425,7 +425,7 @@ impl Source for MangaReader {
         let req = Request::get(&url).header("Referer", &url);
         let fetched = self.net.send(req).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -481,7 +481,12 @@ fn own_text(el: ElementRef<'_>) -> String {
     el.children()
         .filter_map(|c| match c.value() {
             Node::Text(t) => Some(t.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -537,16 +542,19 @@ fn percent_decode_path(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%'
+    while let Some(&byte) = bytes.get(i) {
+        if byte == b'%'
             && i + 2 < bytes.len()
-            && let (Some(hi), Some(lo)) = (hex_val(bytes[i + 1]), hex_val(bytes[i + 2]))
+            && let (Some(hi), Some(lo)) = (
+                bytes.get(i + 1).copied().and_then(hex_val),
+                bytes.get(i + 2).copied().and_then(hex_val),
+            )
         {
             out.push((hi << 4) | lo);
             i += 3;
             continue;
         }
-        out.push(bytes[i]);
+        out.push(byte);
         i += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())
@@ -571,20 +579,25 @@ fn parse_authors(info: ElementRef<'_>, a_sel: &Selector, manga: &mut SManga) {
         .map(|a| own_text(*a).replace(',', ""))
         .collect();
     if authors.len() == 1 {
-        manga.author = Some(names[0].clone());
+        manga.author = names.first().cloned();
         return;
     }
     let mut author_list = Vec::new();
     let mut artist_list = Vec::new();
-    for (idx, a) in authors.iter().enumerate() {
+    for (a, name) in authors.iter().zip(names) {
         let is_art = a.next_sibling().is_some_and(|sib| match sib.value() {
             Node::Text(t) => t.text.contains("(Art)"),
-            _ => false,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => false,
         });
         if is_art {
-            artist_list.push(names[idx].clone());
+            artist_list.push(name);
         } else {
-            author_list.push(names[idx].clone());
+            author_list.push(name);
         }
     }
     if !author_list.is_empty() {

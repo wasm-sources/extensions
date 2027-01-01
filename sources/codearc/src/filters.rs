@@ -213,7 +213,7 @@ const SELECTS: [(&str, &str, Options); 3] = [
     ("Ordenar por", "sort", SORT),
 ];
 
-pub fn all() -> Vec<Filter> {
+pub(crate) fn all() -> Vec<Filter> {
     let mut filters: Vec<_> = SELECTS
         .iter()
         .map(|(name, _, opts)| Filter::Select {
@@ -235,7 +235,7 @@ pub fn all() -> Vec<Filter> {
     filters
 }
 
-pub fn search(
+pub(crate) fn search(
     page: i32,
     query: &str,
     changes: &[FilterChange],
@@ -254,8 +254,9 @@ pub fn search(
             && let Some((_, _, opts)) = SELECTS.get(i)
             && let Some(index) = change.select_state.and_then(|n| usize::try_from(n).ok())
             && let Some((_, value)) = opts.get(index)
+            && let Some(slot) = selected.get_mut(i)
         {
-            selected[i] = value;
+            *slot = value;
         }
     }
     let genres = GENRES

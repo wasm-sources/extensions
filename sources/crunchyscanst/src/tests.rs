@@ -106,12 +106,21 @@ async fn verification_retries_once_and_shares_the_session() -> Result<(), Source
     let pages = engine.page_list(&chapter()).await?;
     assert_eq!(pages.len(), 2);
     assert_eq!(
-        pages[0].image_url.as_deref(),
+        pages
+            .first()
+            .expect("expected test fixture entry")
+            .image_url
+            .as_deref(),
         Some("https://japscan.st/cdn/new?e=2000#/manga/test/1/1")
     );
-    assert_eq!(pages[1].image_url, None);
     assert_eq!(
-        engine.image_url(&pages[1]).await?,
+        pages.get(1).expect("expected test fixture entry").image_url,
+        None
+    );
+    assert_eq!(
+        engine
+            .image_url(pages.get(1).expect("expected test fixture entry"))
+            .await?,
         "https://japscan.st/cdn/new?e=2000#/manga/test/1/2"
     );
     view.verify()
@@ -189,7 +198,14 @@ async fn deep_links_require_matching_host_and_chapters() -> Result<(), SourceErr
     assert!(!engine.is_resolvable("https://other.st/manga/test").await?);
     assert!(!engine.is_resolvable("https://japscan.st/manga").await?);
     let result = engine.search(1, PAGE, &[]).await?;
-    assert_eq!(result.mangas[0].url, "/manga/test");
+    assert_eq!(
+        result
+            .mangas
+            .first()
+            .expect("expected test fixture entry")
+            .url,
+        "/manga/test"
+    );
     assert!(matches!(
         engine.resolve(PAGE).await,
         Err(SourceError::NotFound)

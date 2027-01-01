@@ -665,7 +665,12 @@ impl Source for Seikowo {
             });
         }
         let to = (from + PAGE_SIZE).min(filtered.len());
-        let mangas = filtered[from..to].iter().map(entry_to_manga).collect();
+        let mangas = filtered
+            .get(from..to)
+            .ok_or_else(|| SourceError::Other("invalid filtered index".to_owned()))?
+            .iter()
+            .map(entry_to_manga)
+            .collect();
         Ok(MangasPage {
             mangas,
             has_next_page: to < filtered.len(),
@@ -829,7 +834,7 @@ impl Source for Seikowo {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -859,6 +864,7 @@ impl Seikowo {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -923,9 +929,9 @@ mod tests {
         ];
         let picked = max_per_chapter_number(chapters);
         assert_eq!(picked.len(), 2);
-        assert_eq!(picked[0].number, 1.0);
-        assert_eq!(picked[0].title.as_deref(), Some("new"));
-        assert_eq!(picked[1].number, 2.0);
+        assert_eq!(picked.first().unwrap().number, 1.0);
+        assert_eq!(picked.first().unwrap().title.as_deref(), Some("new"));
+        assert_eq!(picked.get(1).unwrap().number, 2.0);
     }
 
     #[test]

@@ -11,7 +11,7 @@ use crate::html::{abs_url, attr_or_null, jsoup_text, selector, strip_domain, who
 const GRID: usize = 3;
 const ONGOING: i32 = 1;
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     document: &Html,
     base: &Url,
     mut manga: SManga,
@@ -62,7 +62,7 @@ fn description(hero: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     Ok((!joined.is_empty()).then_some(joined))
 }
 
-pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     document
         .select(&selector("div.chapter-list div.chapter-row")?)
         .map(|row| {
@@ -84,7 +84,7 @@ pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, Sour
         .collect()
 }
 
-pub fn cover_url(base: &Url, image: ElementRef<'_>) -> Option<String> {
+pub(crate) fn cover_url(base: &Url, image: ElementRef<'_>) -> Option<String> {
     if let Some(srcset) = attr_or_null(image, "srcset") {
         let mut best: Option<&str> = None;
         let mut best_weight = i32::MIN;
@@ -115,16 +115,21 @@ fn before_last_space(entry: &str) -> &str {
     entry.rfind(' ').map_or(entry, |index| &entry[..index])
 }
 
-pub fn decode_reader_state(state: &str) -> Result<HashMap<String, String>, SourceError> {
+pub(crate) fn decode_reader_state(state: &str) -> Result<HashMap<String, String>, SourceError> {
     let bytes = base64::engine::general_purpose::STANDARD
         .decode(state)
         .map_err(|error| SourceError::Other(format!("invalid reader state: {error}")))?;
     let key = bytes
         .get(1..33)
         .ok_or_else(|| SourceError::Other("reader state is truncated".to_owned()))?;
-    let mut payload: Vec<u8> = bytes[33..].to_vec();
+    let mut payload: Vec<u8> = bytes
+        .get(33..)
+        .ok_or_else(|| SourceError::Other("invalid bytes index".to_owned()))?
+        .to_vec();
     for (index, byte) in payload.iter_mut().enumerate() {
-        *byte ^= key[index % key.len()];
+        *byte ^= *key
+            .get(index % key.len())
+            .ok_or_else(|| SourceError::Other("invalid key index".to_owned()))?;
     }
     payload.reverse();
 
@@ -138,7 +143,7 @@ pub fn decode_reader_state(state: &str) -> Result<HashMap<String, String>, Sourc
         let id = hex(payload.get(offset..offset + 8).ok_or_else(truncated)?);
         let length = read_int_le(&payload, offset + 8)?;
         offset += 12;
-        let length = usize::try_from(length).map_err(|_| truncated())?;
+        let length = usize::try_from(length).map_err(|_error| truncated())?;
         let raw = payload.get(offset..offset + length).ok_or_else(truncated)?;
         let url = String::from_utf8_lossy(raw);
         offset += length;
@@ -163,7 +168,7 @@ fn read_int_le(payload: &[u8], offset: usize) -> Result<i32, SourceError> {
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().fold(String::new(), |mut out, byte| {
-        let _ = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02x}"));
+        let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02x}"));
         out
     })
 }
@@ -173,7 +178,7 @@ fn with_fragment(raw: &str, order: &[u8]) -> Result<String, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid image url {raw}: {error}")))?;
     let order = (0..GRID * GRID)
         .map(|index| {
-            let byte = order[index / 2];
+            let byte = order.get(index / 2).copied().unwrap_or_default();
             if index % 2 == 0 {
                 byte >> 4
             } else {
@@ -187,7 +192,7 @@ fn with_fragment(raw: &str, order: &[u8]) -> Result<String, SourceError> {
     Ok(url.into())
 }
 
-pub fn parse_date(text: Option<&str>) -> i64 {
+pub(crate) fn parse_date(text: Option<&str>) -> i64 {
     let Some(text) = text else {
         return 0;
     };

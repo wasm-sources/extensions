@@ -163,7 +163,12 @@ fn format_rating_value(value: f32) -> String {
 fn build_description(dto: &MangaDetailsDto) -> Option<String> {
     let mut sections = Vec::new();
     if let Some(avg) = dto.rating_average.filter(|_| dto.rating_count != Some(0)) {
-        #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "Preserve the upstream numeric rounding and conversion rules"
+        )]
         let filled = (avg.round().clamp(0.0, 5.0)) as usize;
         let stars = format!("{}{}", "★".repeat(filled), "☆".repeat(5 - filled));
         let score = format_rating_value(avg);
@@ -460,23 +465,33 @@ fn decrypt_pages(cipher: &str, version: i32, chapter_id: &str) -> Result<Vec<Str
     if data.len() < 16 {
         return Err(SourceError::Other("encrypted payload too short".to_owned()));
     }
-    let salt = &data[..8];
-    let encrypted = &data[16..];
+    let salt = data
+        .get(..8)
+        .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?;
+    let encrypted = data
+        .get(16..)
+        .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?;
     let mut block = Vec::with_capacity(key.len() + salt.len() + 4);
     block.extend_from_slice(&key);
     block.extend_from_slice(salt);
     block.extend_from_slice(&[0u8; 4]);
-    let mut decrypted = vec![0u8; encrypted.len()];
+    let mut decrypted = Vec::with_capacity(encrypted.len());
     let mut offset = 0usize;
     while offset < encrypted.len() {
         let counter = u32::try_from(offset / 32).unwrap_or(u32::MAX);
         let len = block.len();
-        block[len - 4..].copy_from_slice(&counter.to_be_bytes());
+        block
+            .get_mut(len - 4..)
+            .ok_or_else(|| SourceError::Other("invalid block index".to_owned()))?
+            .copy_from_slice(&counter.to_be_bytes());
         let stream = Sha256::digest(&block);
-        let chunk = (encrypted.len() - offset).min(32);
-        for i in 0..chunk {
-            decrypted[offset + i] = encrypted[offset + i] ^ stream[i];
-        }
+        decrypted.extend(
+            encrypted
+                .iter()
+                .skip(offset)
+                .zip(stream)
+                .map(|(byte, mask)| byte ^ mask),
+        );
         offset += 32;
     }
     let text = String::from_utf8(decrypted)
@@ -730,7 +745,7 @@ impl Source for HattoriScans {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

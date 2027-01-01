@@ -129,7 +129,11 @@ impl HManga {
             return Ok(None);
         }
         Ok(self
-            .post(segments[0], DETAILS_FIELDS, Some(DETAILS_EMBED))
+            .post(
+                segments.first().ok_or(SourceError::NotFound)?,
+                DETAILS_FIELDS,
+                Some(DETAILS_EMBED),
+            )
             .await?
             .map(|post| post.to_smanga_details()))
     }
@@ -168,7 +172,7 @@ impl HManga {
             .map_err(|error| SourceError::Other(error.to_string()))?;
         {
             let mut pairs = term_url.query_pairs_mut();
-            pairs.append_pair("slug", segments[1]);
+            pairs.append_pair("slug", segments.get(1).ok_or(SourceError::NotFound)?);
             pairs.append_pair("_fields", "id");
         }
         let (terms, _): (Vec<TermId>, _) = self.get_json(term_url.into()).await?;
@@ -350,7 +354,7 @@ impl Source for HManga {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

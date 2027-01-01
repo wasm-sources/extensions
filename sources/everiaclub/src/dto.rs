@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Post {
+pub(crate) struct Post {
     pub link: String,
     pub title: Rendered,
     #[serde(default, rename = "_embedded")]
@@ -10,7 +10,7 @@ pub struct Post {
 
 impl Post {
     #[must_use]
-    pub fn thumbnail(&self) -> Option<String> {
+    pub(crate) fn thumbnail(&self) -> Option<String> {
         self.embedded
             .as_ref()?
             .featured_media
@@ -21,18 +21,18 @@ impl Post {
 }
 
 #[derive(Deserialize)]
-pub struct Rendered {
+pub(crate) struct Rendered {
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct Embedded {
+pub(crate) struct Embedded {
     #[serde(default, rename = "wp:featuredmedia")]
     pub featured_media: Option<Vec<FeaturedMedia>>,
 }
 
 #[derive(Deserialize)]
-pub struct FeaturedMedia {
+pub(crate) struct FeaturedMedia {
     #[serde(rename = "source_url")]
     pub source_url: String,
 }

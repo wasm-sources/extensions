@@ -2,7 +2,7 @@ use chrono::TimeZone;
 
 const CHINA_OFFSET_SECONDS: i32 = 8 * 60 * 60;
 
-pub fn parse_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };

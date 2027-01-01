@@ -7,7 +7,7 @@ use crate::crypto::MarkdownDescription;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaList {
+pub(crate) struct MangaList {
     pub results: Vec<Manga>,
     #[serde(default)]
     pub has_more: bool,
@@ -15,7 +15,7 @@ pub struct MangaList {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Manga {
+pub(crate) struct Manga {
     pub slug: String,
     title: String,
     #[serde(default)]
@@ -44,7 +44,7 @@ pub struct Manga {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: String,
     title: String,
     number: f32,
@@ -53,26 +53,26 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Token {
+pub(crate) struct Token {
     pub token: String,
     #[serde(rename = "expiresIn")]
     pub expires_in: i64,
 }
 
 #[derive(Deserialize)]
-pub struct PagesBox {
+pub(crate) struct PagesBox {
     #[serde(rename = "box")]
     pub box_field: BoxField,
 }
 
 #[derive(Deserialize)]
-pub struct BoxField {
+pub(crate) struct BoxField {
     pub i: String,
     pub d: String,
 }
 
 #[derive(Deserialize)]
-pub struct Pages {
+pub(crate) struct Pages {
     pub pages: Vec<String>,
 }
 
@@ -121,7 +121,7 @@ impl Manga {
         genres.join(", ")
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
         description.rating(self.rating.filter(|rating| *rating > 0.0), 5.0, None);
         description.description(self.description.as_deref());
@@ -148,7 +148,7 @@ impl Manga {
         }
     }
 
-    pub fn to_schapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_schapters(&self) -> Vec<SChapter> {
         self.chapters
             .iter()
             .map(|chapter| chapter.to_schapter(&self.slug))

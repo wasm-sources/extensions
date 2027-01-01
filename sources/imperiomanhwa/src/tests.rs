@@ -35,7 +35,7 @@ async fn spanish_search_and_filters_follow_displayed_positions() -> Result<()> {
     let source = ImperioManhwa::new(
         site,
         Net::Host(Arc::new(Spanish)),
-        view.clone(),
+        Arc::<TapeWebView>::clone(&view),
         Arc::new(|| 0),
     );
     let change = FilterChange {
@@ -44,15 +44,21 @@ async fn spanish_search_and_filters_follow_displayed_positions() -> Result<()> {
         ..FilterChange::default()
     };
     let initial = source.filters().await?;
-    assert!(matches!(&initial[1],Filter::Select{name,..} if name=="Tipo"));
+    assert!(
+        matches!(initial.get(1).expect("expected test fixture entry"),Filter::Select{name,..} if name=="Tipo")
+    );
     let mut target = source.library(1)?;
     source
         .apply_filters(&mut target, std::slice::from_ref(&change))
         .await;
     assert_eq!(target.query(), Some("orden=vistas&tipo=manga"));
     let refreshed = source.filters().await?;
-    assert!(matches!(&refreshed[1],Filter::Select{name,..} if name=="Género"));
-    assert!(matches!(&refreshed[4],Filter::Select{name,..} if name=="Sección"));
+    assert!(
+        matches!(refreshed.get(1).expect("expected test fixture entry"),Filter::Select{name,..} if name=="Género")
+    );
+    assert!(
+        matches!(refreshed.get(4).expect("expected test fixture entry"),Filter::Select{name,..} if name=="Sección")
+    );
     let mut target = source.library(1)?;
     source
         .apply_filters(&mut target, std::slice::from_ref(&change))
@@ -70,7 +76,7 @@ async fn legacy_paths_and_deep_links() -> Result<()> {
     let source = ImperioManhwa::new(
         site,
         Net::Host(Arc::new(Spanish)),
-        view.clone(),
+        Arc::<TapeWebView>::clone(&view),
         Arc::new(|| 0),
     );
     let mut manga = SManga {

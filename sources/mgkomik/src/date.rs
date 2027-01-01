@@ -1,6 +1,6 @@
 use chrono::{Local, Months, TimeZone};
 
-pub fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(text: &str, now_ms: i64) -> i64 {
     let Some(number) = first_number(text) else {
         return 0;
     };

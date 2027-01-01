@@ -1,5 +1,5 @@
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -82,12 +82,12 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     parts: Vec<String>,
 }
 
 impl Description {
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
             return;
         };
@@ -99,7 +99,7 @@ impl Description {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.parts.is_empty() {
             None
         } else {

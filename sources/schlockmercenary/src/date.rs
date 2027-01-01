@@ -1,16 +1,16 @@
 use chrono::{Local, NaiveDate, TimeZone};
 
-pub fn parse_day(text: &str) -> Option<NaiveDate> {
+pub(crate) fn parse_day(text: &str) -> Option<NaiveDate> {
     NaiveDate::parse_from_str(text, "%Y-%m-%d").ok()
 }
 
-pub fn start_of_day(date: NaiveDate) -> i64 {
+pub(crate) fn start_of_day(date: NaiveDate) -> i64 {
     date.and_hms_opt(0, 0, 0)
         .and_then(|naive| Local.from_local_datetime(&naive).earliest())
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_last_day(url: &str) -> Option<NaiveDate> {
+pub(crate) fn parse_last_day(url: &str) -> Option<NaiveDate> {
     let chars: Vec<char> = url.chars().collect();
     let text: String = chars.iter().skip(chars.len().saturating_sub(10)).collect();
     parse_day(&text)

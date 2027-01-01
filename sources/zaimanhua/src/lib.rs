@@ -162,7 +162,7 @@ fn encode(value: &str) -> String {
         if ch.is_ascii_alphanumeric() || "-._~".contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -171,7 +171,7 @@ fn encode(value: &str) -> String {
 fn add_query(url: &mut String, key: &str, values: &[(&'static str, &'static str)], index: usize) {
     let value = filters::value_at(values, index);
     if !value.is_empty() {
-        let _ = write!(url, "&{key}={value}");
+        let _formatted = write!(url, "&{key}={value}");
     }
 }
 
@@ -308,7 +308,7 @@ impl Source for Zaimanhua {
                 filters::RANK_TYPES,
                 select_state(filters, 1, Some(1)),
             );
-            let _ = write!(url, "&page={page}");
+            let _formatted = write!(url, "&page={page}");
             return self.parse_manga_list(url).await;
         }
         if query.is_empty() {
@@ -346,7 +346,7 @@ impl Source for Zaimanhua {
                 filters::THEMES,
                 select_state(filters, 4, Some(4)),
             );
-            let _ = write!(url, "&page={page}");
+            let _formatted = write!(url, "&page={page}");
             let response = self
                 .net
                 .send(self.with_auth(Request::get(url)))
@@ -488,7 +488,7 @@ impl Source for Zaimanhua {
         };
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

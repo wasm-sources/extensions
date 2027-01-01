@@ -1,7 +1,7 @@
 use chrono::DateTime;
 
 #[must_use]
-pub fn parse_instant(value: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(value: Option<&str>) -> i64 {
     let Some(value) = value else {
         return 0;
     };

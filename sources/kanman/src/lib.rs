@@ -157,11 +157,11 @@ impl Kanman {
     }
 
     async fn get_listing_last_page(&self) -> Result<i32, SourceError> {
-        if let Some(cached) = *self
+        let cached = *self
             .listing_last_page
             .lock()
-            .map_err(|_| SourceError::Other("cache lock poisoned".to_owned()))?
-        {
+            .map_err(|_error| SourceError::Other("cache lock poisoned".to_owned()))?;
+        if let Some(cached) = cached {
             return Ok(cached);
         }
         let (doc, _base) = self.document(&format!("{BASE_URL}/sort/all.html")).await?;
@@ -255,7 +255,7 @@ impl Kanman {
             url.push_str("&comic_sort=");
             url.push_str(&query_encode(category));
         }
-        let _ = write!(url, "&page={page}&size={PAGE_SIZE}");
+        let _formatted = write!(url, "&page={page}&size={PAGE_SIZE}");
         let response = self.net.send(Request::get(&url)).await?.success()?;
         let dto: ResponseDto<ComicListDto> = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("invalid comic list: {error}")))?;
@@ -441,11 +441,11 @@ fn parse_date(raw: &str) -> i64 {
 fn query_encode(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     for byte in raw.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if byte.is_ascii_alphanumeric() || "-._~!$&'()*+,;=:@/?".contains(character) {
             out.push(character);
         } else {
-            let _ = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
         }
     }
     out
@@ -645,7 +645,7 @@ impl Source for Kanman {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

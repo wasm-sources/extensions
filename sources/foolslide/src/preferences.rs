@@ -8,14 +8,14 @@ use url::Url;
 
 use crate::sites::Site;
 
-pub struct Settings {
+pub(crate) struct Settings {
     default_base_url: String,
     custom_base_url: Option<Mutex<String>>,
     allow_adult: AtomicBool,
 }
 
 impl Settings {
-    pub fn new(site: &Site) -> Self {
+    pub(crate) fn new(site: &Site) -> Self {
         Self {
             default_base_url: site.base_url.clone(),
             custom_base_url: site
@@ -25,18 +25,18 @@ impl Settings {
         }
     }
 
-    pub fn adult(&self) -> bool {
+    pub(crate) fn adult(&self) -> bool {
         self.allow_adult.load(Ordering::Relaxed)
     }
 
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         self.custom_base_url
             .as_ref()
             .and_then(|url| url.lock().ok())
             .map_or_else(|| self.default_base_url.clone(), |url| url.clone())
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         match (position, value, &self.custom_base_url) {
             (0, PrefValue::Text(value), Some(url)) => {
                 let value = if value.trim().is_empty() {
@@ -57,7 +57,7 @@ impl Settings {
         }
     }
 
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let mut preferences = Vec::new();
         if self.custom_base_url.is_some() {
             let current = self.base_url();
@@ -87,7 +87,7 @@ impl Settings {
     }
 }
 
-pub fn http_url(value: &str) -> Option<Url> {
+pub(crate) fn http_url(value: &str) -> Option<Url> {
     let url = Url::parse(value.trim()).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
 }

@@ -5,37 +5,37 @@ use serde::Deserialize;
 
 use crate::description::build_description;
 
-pub const UNKNOWN: &str = "Tidak Diketahui";
+pub(crate) const UNKNOWN: &str = "Tidak Diketahui";
 const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
 const ON_HIATUS: i32 = 3;
 
 #[derive(Deserialize)]
-pub struct TermsResult {
+pub(crate) struct TermsResult {
     pub terms: Vec<Term>,
 }
 
 #[derive(Deserialize)]
-pub struct Term {
+pub(crate) struct Term {
     pub slug: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TaxonomyMangas {
+pub(crate) struct TaxonomyMangas {
     pub manga_list: Vec<MangaItem>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Pagination {
+pub(crate) struct Pagination {
     pub page: i32,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct MangaItem {
+pub(crate) struct MangaItem {
     pub title: String,
     pub slug: String,
     pub description: Option<String>,
@@ -56,7 +56,7 @@ pub struct MangaItem {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: String,
     #[serde(rename = "chapter_number")]
     pub number: f32,
@@ -67,7 +67,7 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct PageList {
+pub(crate) struct PageList {
     #[serde(rename = "content_urls")]
     pub pages: Vec<String>,
     #[serde(rename = "manga_slug")]
@@ -75,30 +75,30 @@ pub struct PageList {
 }
 
 impl MangaItem {
-    pub fn is_completed(&self) -> bool {
+    pub(crate) fn is_completed(&self) -> bool {
         matches!(
             self.status.to_lowercase().as_str(),
             "completed" | "finished"
         )
     }
 
-    pub fn term_map(&self) -> BTreeMap<String, Vec<String>> {
+    pub(crate) fn term_map(&self) -> BTreeMap<String, Vec<String>> {
         let mut map: BTreeMap<String, Vec<String>> = BTreeMap::new();
         let Some(term_list) = self.term_list.as_deref() else {
             return map;
         };
         for entry in term_list.split('|') {
             let parts: Vec<&str> = entry.split(':').collect();
-            if parts.len() == 3 {
-                map.entry(parts[1].to_owned())
+            if let [value, key, _] = parts.as_slice() {
+                map.entry((*key).to_owned())
                     .or_default()
-                    .push(parts[0].to_owned());
+                    .push((*value).to_owned());
             }
         }
         map
     }
 
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let term_map = self.term_map();
         let author = self
             .author
@@ -144,7 +144,7 @@ impl MangaItem {
 }
 
 impl Chapter {
-    pub fn to_schapter(&self, is_last: bool) -> SChapter {
+    pub(crate) fn to_schapter(&self, is_last: bool) -> SChapter {
         let number = format_number(self.number);
         SChapter {
             url: self.id.clone(),
@@ -185,13 +185,13 @@ fn cleaned(names: &[String]) -> Option<Vec<String>> {
     (!kept.is_empty()).then_some(kept)
 }
 
-pub fn or_unknown(names: Option<&Vec<String>>) -> String {
+pub(crate) fn or_unknown(names: Option<&Vec<String>>) -> String {
     names
         .and_then(|names| cleaned(names))
         .map_or_else(|| UNKNOWN.to_owned(), |names| names.join(", "))
 }
 
-pub fn or_null(names: Option<&Vec<String>>) -> Option<String> {
+pub(crate) fn or_null(names: Option<&Vec<String>>) -> Option<String> {
     names
         .and_then(|names| cleaned(names))
         .map(|names| names.join(", "))

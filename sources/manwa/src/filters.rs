@@ -50,7 +50,7 @@ const SELECTS: [Select; 4] = [
     ),
 ];
 
-pub fn tags(document: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn tags(document: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let mut tags: Vec<(String, String)> = Vec::new();
     for tag in document.select(&select("div.manga-filter-row.tags > a")?) {
         let name = text(tag);
@@ -67,7 +67,7 @@ pub fn tags(document: &Html) -> Result<Vec<(String, String)>, SourceError> {
     Ok(tags)
 }
 
-pub fn filters(tags: Option<&[(String, String)]>) -> Vec<Filter> {
+pub(crate) fn filters(tags: Option<&[(String, String)]>) -> Vec<Filter> {
     let mut result: Vec<_> = SELECTS
         .iter()
         .map(|(name, _, options)| Filter::Select {
@@ -101,7 +101,7 @@ pub fn filters(tags: Option<&[(String, String)]>) -> Vec<Filter> {
     result
 }
 
-pub fn search_url(
+pub(crate) fn search_url(
     base: &str,
     page: i32,
     query: &str,
@@ -166,7 +166,7 @@ fn encode_parameter(value: &str) -> String {
         if (0x21..0x7f).contains(&byte) && !b"!\"#$%&'()+,/:;<=>?@[]\\^`{|}~".contains(&byte) {
             encoded.push(char::from(byte));
         } else {
-            let _ = write!(encoded, "%{byte:02X}");
+            let _formatted = write!(encoded, "%{byte:02X}");
         }
     }
     encoded

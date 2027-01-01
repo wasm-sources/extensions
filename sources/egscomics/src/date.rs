@@ -1,6 +1,6 @@
 use chrono::{Local, NaiveDate, TimeZone};
 
-pub fn parse_date(text: &str) -> i64 {
+pub(crate) fn parse_date(text: &str) -> i64 {
     NaiveDate::parse_from_str(text.trim(), "%B %d, %Y")
         .ok()
         .and_then(|date| date.and_hms_opt(0, 0, 0))

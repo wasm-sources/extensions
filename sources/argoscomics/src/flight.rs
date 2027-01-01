@@ -5,18 +5,18 @@ use serde_json::{Map, Value};
 const MAX_REF_DEPTH: usize = 64;
 
 #[derive(Default)]
-pub struct Payloads {
+pub(crate) struct Payloads {
     rows: Vec<Value>,
     models: HashMap<String, Value>,
     chunks: HashMap<String, String>,
 }
 
-pub fn json_at(stream: &str, start: usize) -> Option<(Value, usize)> {
+pub(crate) fn json_at(stream: &str, start: usize) -> Option<(Value, usize)> {
     let bytes = stream.as_bytes();
     if start >= bytes.len() {
         return None;
     }
-    if !matches!(bytes[start], b'{' | b'[') {
+    if !matches!(*bytes.get(start)?, b'{' | b'[') {
         let end = stream[start..]
             .find('\n')
             .map_or(bytes.len(), |offset| start + offset);
@@ -28,7 +28,7 @@ pub fn json_at(stream: &str, start: usize) -> Option<(Value, usize)> {
     let mut escaped = false;
     let mut index = start;
     while index < bytes.len() {
-        let byte = bytes[index];
+        let byte = *bytes.get(index)?;
         index += 1;
         if escaped {
             escaped = false;
@@ -77,7 +77,7 @@ fn skip_binary_chunk(stream: &str, start: usize) -> usize {
     stream.len()
 }
 
-pub fn extract_stream(stream: &str) -> Payloads {
+pub(crate) fn extract_stream(stream: &str) -> Payloads {
     let mut payloads = Payloads::default();
     let bytes = stream.as_bytes();
     let mut pos = 0usize;
@@ -95,7 +95,7 @@ pub fn extract_stream(stream: &str) -> Payloads {
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             let content_start = pos + 1;
             let end = skip_binary_chunk(stream, pos);
             let mut content = stream[content_start..end].to_owned();
@@ -123,7 +123,7 @@ pub fn extract_stream(stream: &str) -> Payloads {
 
 impl Payloads {
     #[must_use]
-    pub fn find(&self, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+    pub(crate) fn find(&self, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
         for row in &self.rows {
             let resolved = self.resolve(row, 0);
             if let Some(found) = find_in(&resolved, predicate) {
@@ -152,7 +152,7 @@ impl Payloads {
             Value::String(text) if text.starts_with('$') && text.len() >= 2 => self
                 .resolve_ref(text, depth)
                 .unwrap_or_else(|| value.clone()),
-            _ => value.clone(),
+            Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
         }
     }
 
@@ -182,10 +182,11 @@ impl Payloads {
             if pair.len() != 2 {
                 continue;
             }
-            let key = pair[0]
+            let raw_key = pair.first()?;
+            let key = raw_key
                 .as_str()
-                .map_or_else(|| pair[0].to_string(), str::to_owned);
-            map.insert(key, self.resolve(&pair[1], depth + 1));
+                .map_or_else(|| raw_key.to_string(), str::to_owned);
+            map.insert(key, self.resolve(pair.get(1)?, depth + 1));
         }
         Some(Value::Object(map))
     }
@@ -237,7 +238,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
             .parse::<usize>()
             .ok()
             .and_then(|index| items.get(index).cloned()),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -255,7 +256,7 @@ fn find_in(value: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
             }
             items.iter().find_map(|item| find_in(item, predicate))
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -270,7 +271,7 @@ mod tests {
 ";
         let payloads = extract_stream(stream);
         let found = payloads.find(&|value: &Value| value.is_array()).unwrap();
-        assert_eq!(found[0]["slug"], "x");
+        assert_eq!(*found.get(0).unwrap().get("slug").unwrap(), "x");
         let found = payloads
             .find(&|value: &Value| {
                 value
@@ -278,6 +279,9 @@ mod tests {
                     .is_some_and(|object| object.contains_key("a"))
             })
             .unwrap();
-        assert_eq!(found["a"][0]["slug"], "x");
+        assert_eq!(
+            *found.get("a").unwrap().get(0).unwrap().get("slug").unwrap(),
+            "x"
+        );
     }
 }

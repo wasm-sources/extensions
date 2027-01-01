@@ -5,7 +5,7 @@ use chrono::{
 
 use crate::sites::{Quirk, Site};
 
-pub fn parse_api_date(raw: &str, site: &Site) -> i64 {
+pub(crate) fn parse_api_date(raw: &str, site: &Site) -> i64 {
     let trimmed = raw.trim();
     let Ok(naive) = NaiveDateTime::parse_from_str(trimmed, "%Y-%m-%d %H:%M:%S") else {
         return 0;
@@ -13,7 +13,7 @@ pub fn parse_api_date(raw: &str, site: &Site) -> i64 {
     naive_to_millis(naive, site.date_zone_offset_secs)
 }
 
-pub fn parse_blkomik_date(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_blkomik_date(raw: &str, now_ms: i64) -> i64 {
     let Some(amount) = first_number(raw) else {
         return 0;
     };
@@ -39,7 +39,7 @@ pub fn parse_blkomik_date(raw: &str, now_ms: i64) -> i64 {
     dt.timestamp_millis()
 }
 
-pub fn parse_date(raw: &str, now_ms: i64, site: &Site) -> i64 {
+pub(crate) fn parse_date(raw: &str, now_ms: i64, site: &Site) -> i64 {
     if site.has_quirk(Quirk::BlKomikStatusAndSort) {
         return parse_blkomik_date(raw, now_ms);
     }
@@ -152,21 +152,21 @@ fn has_year(text: &str) -> bool {
     let bytes = text.as_bytes();
     let mut i = 0;
     while i < bytes.len() {
-        if bytes[i].is_ascii_digit() {
+        if bytes.get(i).is_some_and(u8::is_ascii_digit) {
             let start = i;
-            while i < bytes.len() && bytes[i].is_ascii_digit() {
+            while bytes.get(i).is_some_and(u8::is_ascii_digit) {
                 i += 1;
             }
-            if i < bytes.len() && matches!(bytes[i], b'-' | b'/' | b'.') {
+            if i < bytes.len() && matches!(bytes.get(i), Some(b'-' | b'/' | b'.')) {
                 i += 1;
                 let mid = i;
-                while i < bytes.len() && bytes[i].is_ascii_digit() {
+                while bytes.get(i).is_some_and(u8::is_ascii_digit) {
                     i += 1;
                 }
-                if i > mid && i < bytes.len() && matches!(bytes[i], b'-' | b'/' | b'.') {
+                if i > mid && i < bytes.len() && matches!(bytes.get(i), Some(b'-' | b'/' | b'.')) {
                     i += 1;
                     let year_start = i;
-                    while i < bytes.len() && bytes[i].is_ascii_digit() {
+                    while bytes.get(i).is_some_and(u8::is_ascii_digit) {
                         i += 1;
                     }
                     if i - year_start >= 2 && start < mid {

@@ -100,7 +100,9 @@ fn sort_columns(categories: &[CategoryDto], changes: &[FilterChange]) -> (String
     else {
         return ("views".to_owned(), "desc".to_owned());
     };
-    let category = &categories[index];
+    let Some(category) = categories.get(index) else {
+        return ("views".to_owned(), "desc".to_owned());
+    };
     let default = category
         .value
         .iter()
@@ -127,7 +129,7 @@ fn category_value(
     let selected = change_at(changes, index)
         .and_then(|change| change.select_state)
         .unwrap_or(0);
-    selected_value(&categories[index], selected)
+    selected_value(categories.get(index)?, selected)
         .filter(|value| *value != "all")
         .map(str::to_owned)
 }
@@ -439,7 +441,7 @@ impl Source for Utifa {
         };
         let fetched = response.success()?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -486,9 +488,12 @@ mod tests {
     fn builds_a_select_and_a_sort_filter_in_tree_order() {
         let filters = build_filters(&tree());
         assert_eq!(filters.len(), 2);
-        assert!(matches!(&filters[0], Filter::Select { default: 0, .. }));
         assert!(matches!(
-            &filters[1],
+            filters.first().unwrap(),
+            Filter::Select { default: 0, .. }
+        ));
+        assert!(matches!(
+            filters.get(1).unwrap(),
             Filter::Sort {
                 default: Some(SortSelection {
                     index: 1,

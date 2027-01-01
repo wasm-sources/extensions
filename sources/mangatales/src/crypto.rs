@@ -4,12 +4,16 @@ use cbc::cipher::{BlockModeDecrypt, KeyIvInit, block_padding::Pkcs7};
 use ext_common::api::SourceError;
 use sha2::{Digest, Sha256};
 
-pub fn decrypt(data: &str) -> Result<String, SourceError> {
+pub(crate) fn decrypt(data: &str) -> Result<String, SourceError> {
     let parts: Vec<&str> = data.split('|').collect();
     if parts.len() < 4 {
         return Err(SourceError::Other("invalid encrypted payload".to_owned()));
     }
-    let (cipher_text, iv, secret) = (parts[0], parts[2], parts[3]);
+    let (cipher_text, iv, secret) = (
+        *parts.first().ok_or(SourceError::NotFound)?,
+        *parts.get(2).ok_or(SourceError::NotFound)?,
+        *parts.get(3).ok_or(SourceError::NotFound)?,
+    );
     let key = Sha256::digest(secret.as_bytes());
     let iv = STANDARD
         .decode(iv.as_bytes())
@@ -39,7 +43,10 @@ mod tests {
         let plaintext = "{\"ok\":true}";
         let cipher = cbc::Encryptor::<Aes256>::new_from_slices(&key, &iv).unwrap();
         let mut buffer = vec![0_u8; plaintext.len() + 16];
-        buffer[..plaintext.len()].copy_from_slice(plaintext.as_bytes());
+        buffer
+            .get_mut(..plaintext.len())
+            .unwrap()
+            .copy_from_slice(plaintext.as_bytes());
         let encrypted = cipher
             .encrypt_padded::<Pkcs7>(&mut buffer, plaintext.len())
             .unwrap()

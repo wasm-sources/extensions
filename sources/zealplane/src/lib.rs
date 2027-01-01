@@ -130,7 +130,10 @@ impl Source for ZealPlane {
                 .then_with(|| b.date_upload.cmp(&a.date_upload))
         });
         Ok(MangaUpdate {
-            manga: series[0].manga(),
+            manga: series
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid series index".to_owned()))?
+                .manga(),
             chapters,
             related: None,
         })
@@ -173,7 +176,7 @@ impl Source for ZealPlane {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -332,7 +335,10 @@ impl ZealPlane {
                 series.push(vec![]);
                 series.len() - 1
             });
-            series[i].push(p);
+            series
+                .get_mut(i)
+                .ok_or_else(|| SourceError::Other("invalid series index".to_owned()))?
+                .push(p);
         }
         Ok(series)
     }

@@ -12,28 +12,28 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     pub series: Vec<SeriesDto>,
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct LatestUpdatesDto {
+pub(crate) struct LatestUpdatesDto {
     pub updates: Vec<SeriesDto>,
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     pub series: SeriesDto,
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: Value,
     pub title: String,
     #[serde(rename = "cover_url", default)]
@@ -57,7 +57,7 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i64,
     #[serde(rename = "chapter_number")]
     pub chapter_number: f32,
@@ -70,22 +70,22 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageListDto {
+pub(crate) struct PageListDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "display_image")]
     pub display_image: String,
 }
 
 impl SeriesDto {
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.kind.as_deref() == Some("novel")
     }
 
-    pub fn to_smanga(&self) -> ext_common::api::SManga {
+    pub(crate) fn to_smanga(&self) -> ext_common::api::SManga {
         let mut genres: Vec<String> = Vec::new();
         if let Some(label) = self.kind.as_deref().and_then(type_label) {
             genres.push(label.to_owned());
@@ -118,7 +118,7 @@ impl SeriesDto {
 }
 
 impl SeriesDetailsDto {
-    pub fn to_chapter_list(&self, series_id: &str) -> Vec<ext_common::api::SChapter> {
+    pub(crate) fn to_chapter_list(&self, series_id: &str) -> Vec<ext_common::api::SChapter> {
         let mut chapters: Vec<&ChapterDto> = self
             .chapters
             .iter()
@@ -133,7 +133,7 @@ impl SeriesDetailsDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, series_id: &str) -> ext_common::api::SChapter {
+    pub(crate) fn to_schapter(&self, series_id: &str) -> ext_common::api::SChapter {
         let number = self.chapter_number.to_string();
         let number = number.strip_suffix(".0").unwrap_or(&number);
         let subtitle = self
@@ -166,7 +166,9 @@ fn value_string(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),
         Value::Null => String::new(),
-        other => other.to_string(),
+        other @ (Value::Bool(_) | Value::Number(_) | Value::Array(_) | Value::Object(_)) => {
+            other.to_string()
+        }
     }
 }
 
@@ -236,6 +238,7 @@ fn rating_stars(rating: f64, max: u32) -> String {
     let halves = f64::from(max);
     let scaled = (rating * 10.0 / halves - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]
@@ -250,7 +253,7 @@ fn rating_stars(rating: f64, max: u32) -> String {
 
 static MARKDOWN_INDENT: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let text = MARKDOWN_INDENT.as_ref().map_or_else(
         || text.to_owned(),
         |regex| regex.replace_all(text, "").into_owned(),

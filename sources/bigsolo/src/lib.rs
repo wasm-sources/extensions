@@ -37,7 +37,11 @@ fn manga(v: &Value) -> SManga {
             "Finis" | "Fini" => 2,
             _ => 0,
         },
-        thumbnail_url: v["cover"]["url_hq"].as_str().map(str::to_owned),
+        thumbnail_url: v
+            .pointer("/cover/url_hq")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+            .map(str::to_owned),
         ..SManga::default()
     }
 }
@@ -115,7 +119,11 @@ impl BigSolo {
         if parts.first() != Some(&"manga") || parts.len() < 2 {
             return Ok(None);
         }
-        Ok(Some(manga(&self.json(&format!("/{}", parts[1])).await?)))
+        Ok(Some(manga(
+            &self
+                .json(&format!("/{}", *parts.get(1).ok_or(SourceError::NotFound)?))
+                .await?,
+        )))
     }
     async fn json(&self, path: &str) -> Result<Value, SourceError> {
         let response = self
@@ -128,15 +136,30 @@ impl BigSolo {
     async fn list(&self, popular: bool, query: &str) -> Result<MangasPage, SourceError> {
         let data = self.json("").await?;
         let mut items = if popular {
-            data["reco"].as_array().cloned().unwrap_or_default()
+            data.pointer("/reco")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
         } else {
             ["series", "os"]
                 .iter()
-                .flat_map(|key| data[key].as_array().cloned().unwrap_or_default())
+                .flat_map(|key| {
+                    data.get(key)
+                        .and_then(Value::as_array)
+                        .cloned()
+                        .unwrap_or_default()
+                })
                 .collect::<Vec<_>>()
         };
         if !popular {
-            items.sort_by_key(|v| std::cmp::Reverse(v["last_chapter"]["timestamp"].as_i64()));
+            items.sort_by_key(|v| {
+                std::cmp::Reverse(
+                    v.pointer("/last_chapter/timestamp")
+                        .unwrap_or(&serde_json::Value::Null)
+                        .as_i64(),
+                )
+            });
         }
         let q = query.to_lowercase();
         Ok(MangasPage {
@@ -206,19 +229,22 @@ impl Source for BigSolo {
     }
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let v = self.json(&c.url).await?;
-        Ok(v["images"].as_array().map_or_default(|a| {
-            a.iter()
-                .enumerate()
-                .filter_map(|(i, v)| {
-                    Some(Page {
-                        index: i32::try_from(i).ok()?,
-                        url: String::new(),
-                        image_url: Some(v.as_str()?.into()),
-                        music_key: None,
+        Ok(v.pointer("/images")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_array()
+            .map_or_default(|a| {
+                a.iter()
+                    .enumerate()
+                    .filter_map(|(i, v)| {
+                        Some(Page {
+                            index: i32::try_from(i).ok()?,
+                            url: String::new(),
+                            image_url: Some(v.as_str()?.into()),
+                            music_key: None,
+                        })
                     })
-                })
-                .collect()
-        }))
+                    .collect()
+            }))
     }
     async fn urls(
         &self,
@@ -242,7 +268,7 @@ impl Source for BigSolo {
     ) -> Result<Fetched, SourceError> {
         let r = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(r)
     }
@@ -259,6 +285,6 @@ impl Source for BigSolo {
 fn chapter_order() {
     let v = serde_json::json!({"slug":"a","chapters":{"1":{"title":"","timestamp":1,"source":{}},"2":{"title":"x","timestamp":2,"source":{}}}});
     let c = chapters(&v);
-    assert_eq!(c[0].name, "Ch. 2 – x");
-    assert_eq!(c[1].date_upload, 1000);
+    assert_eq!(c.first().unwrap().name, "Ch. 2 – x");
+    assert_eq!(c.get(1).unwrap().date_upload, 1000);
 }

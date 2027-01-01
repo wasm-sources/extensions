@@ -135,7 +135,11 @@ fn select_state(changes: &[FilterChange], position: i32) -> usize {
 fn json_text(value: Option<&Value>) -> Option<String> {
     match value? {
         Value::String(text) => Some(text.clone()),
-        other => Some(other.to_string()),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::Array(_)
+        | Value::Object(_)) => Some(other.to_string()),
     }
 }
 
@@ -167,7 +171,7 @@ impl LHentaiUnoriginal {
     async fn get_listing(&self, path: &str, page: i32) -> Result<MangasPage, SourceError> {
         let mut url = format!("{BASE_URL}/{path}");
         if page > 1 {
-            let _ = write!(url, "/page/{page}");
+            let _formatted = write!(url, "/page/{page}");
         }
         let (document, base) = self.get_doc(&url).await?;
         parse_listing(&document, &base)
@@ -280,9 +284,9 @@ impl Source for LHentaiUnoriginal {
         if !query.trim().is_empty() {
             let mut url = format!("{BASE_URL}/search");
             if page > 1 {
-                let _ = write!(url, "/page/{page}");
+                let _formatted = write!(url, "/page/{page}");
             }
-            let _ = write!(url, "?q={}&lang=es", query_value(query.trim()));
+            let _formatted = write!(url, "?q={}&lang=es", query_value(query.trim()));
             let (document, base) = self.get_doc(&url).await?;
             return parse_listing(&document, &base);
         }
@@ -293,7 +297,11 @@ impl Source for LHentaiUnoriginal {
         } else if !artist.is_empty() {
             format!("artist/{artist}")
         } else {
-            CATEGORIES[select_state(filters, 1)].1.to_owned()
+            CATEGORIES
+                .get(select_state(filters, 1))
+                .ok_or_else(|| SourceError::Other("invalid CATEGORIES index".to_owned()))?
+                .1
+                .to_owned()
         };
         self.get_listing(&path, page).await
     }
@@ -393,7 +401,7 @@ impl Source for LHentaiUnoriginal {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

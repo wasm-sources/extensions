@@ -2,11 +2,11 @@ use std::fmt::Write as _;
 
 use ext_common::api::Filter;
 
-pub const BASE_URL: &str = "https://www.yurivan.com";
-pub const PAGE_SIZE: i32 = 30;
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const BASE_URL: &str = "https://www.yurivan.com";
+pub(crate) const PAGE_SIZE: i32 = 30;
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const SORTS: &[(&str, Option<&str>)] = &[
+pub(crate) const SORTS: &[(&str, Option<&str>)] = &[
     ("Default", None),
     ("Relevance", Some("relevance")),
     ("Latest updates", Some("fresh")),
@@ -24,13 +24,13 @@ fn encode(raw: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
 }
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort by".to_owned(),
@@ -47,7 +47,7 @@ pub fn build_filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn sort_value(state: i32) -> Option<&'static str> {
+pub(crate) fn sort_value(state: i32) -> Option<&'static str> {
     usize::try_from(state)
         .ok()
         .and_then(|index| SORTS.get(index))
@@ -55,7 +55,7 @@ pub fn sort_value(state: i32) -> Option<&'static str> {
 }
 
 #[must_use]
-pub fn story_feed_url(
+pub(crate) fn story_feed_url(
     page: i32,
     sort: Option<&str>,
     query: &str,
@@ -66,23 +66,23 @@ pub fn story_feed_url(
     let mut url =
         format!("{BASE_URL}/api/story-feed?type=gallery&limit={PAGE_SIZE}&offset={offset}");
     if let Some(sort) = sort {
-        let _ = write!(url, "&sort={}", encode(sort));
+        let _formatted = write!(url, "&sort={}", encode(sort));
     }
     let query = query.trim();
     if !query.is_empty() {
-        let _ = write!(url, "&search={}", encode(query));
+        let _formatted = write!(url, "&search={}", encode(query));
     }
     if !tags.is_empty() {
-        let _ = write!(url, "&tag={}", encode(&tags.join(",")));
+        let _formatted = write!(url, "&tag={}", encode(&tags.join(",")));
     }
     if !excluded_tags.is_empty() {
-        let _ = write!(url, "&exclude_tag={}", encode(&excluded_tags.join(",")));
+        let _formatted = write!(url, "&exclude_tag={}", encode(&excluded_tags.join(",")));
     }
     url
 }
 
 #[must_use]
-pub fn chapter_read_url(story_id: &str, chapter_index: i64) -> String {
+pub(crate) fn chapter_read_url(story_id: &str, chapter_index: i64) -> String {
     format!(
         "{BASE_URL}/story/{story_id}/read?chapter={}",
         chapter_index + 1

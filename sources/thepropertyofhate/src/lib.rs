@@ -108,7 +108,11 @@ fn parse_chapter_options(document: &Html) -> Result<Vec<SChapter>, SourceError> 
             .attr("style")
             .is_some_and(|style| style.contains("bold"));
         let current = i32::try_from(chapters.len()).unwrap_or(i32::MAX - 1) + 1;
-        #[expect(clippy::cast_precision_loss, reason = "SChapter.chapter_number is f32")]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_precision_loss,
+            reason = "SChapter.chapter_number is f32"
+        )]
         let chapter_number = current as f32;
         if is_bold {
             chapters.push(SChapter {
@@ -257,7 +261,7 @@ impl Source for ThePropertyOfHate {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -312,9 +316,9 @@ mod tests {
             .map(|chapter| chapter.url.as_str())
             .collect();
         assert_eq!(urls, ["/TPoH/Three/", "/TPoH/Two/", "/TPoH/One/"]);
-        assert_eq!(chapters[0].name, "#3 - Three");
-        assert_eq!(chapters[1].name, "#2 - Two");
-        assert_eq!(chapters[2].name, "#1 - One");
-        assert_eq!(chapters[2].chapter_number, 1.0);
+        assert_eq!(chapters.first().unwrap().name, "#3 - Three");
+        assert_eq!(chapters.get(1).unwrap().name, "#2 - Two");
+        assert_eq!(chapters.get(2).unwrap().name, "#1 - One");
+        assert_eq!(chapters.get(2).unwrap().chapter_number, 1.0);
     }
 }

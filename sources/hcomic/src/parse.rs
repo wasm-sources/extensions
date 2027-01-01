@@ -4,7 +4,7 @@ use url::form_urlencoded;
 
 use crate::IMG_URL;
 
-pub struct HManga {
+pub(crate) struct HManga {
     title: Title,
     num_pages: i64,
     author: String,
@@ -52,7 +52,7 @@ impl HManga {
     }
 
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let encoded: String =
             form_urlencoded::byte_serialize(self.title.display.as_bytes()).collect();
         let memo = Map::from_iter([
@@ -97,7 +97,7 @@ impl HManga {
     }
 }
 
-pub fn parse_manga_list(body: &str, page: i32) -> Result<(Vec<HManga>, bool), SourceError> {
+pub(crate) fn parse_manga_list(body: &str, page: i32) -> Result<(Vec<HManga>, bool), SourceError> {
     let data = parse_data(body)?;
     let indexes = data
         .first()
@@ -127,7 +127,7 @@ pub fn parse_manga_list(body: &str, page: i32) -> Result<(Vec<HManga>, bool), So
     Ok((mangas, i64::from(page) < total_pages))
 }
 
-pub fn parse_manga(body: &str) -> Result<HManga, SourceError> {
+pub(crate) fn parse_manga(body: &str) -> Result<HManga, SourceError> {
     let data = parse_data(body)?;
     parse_manga_at(&data, 1)
 }
@@ -231,7 +231,7 @@ fn string_at(data: &[Value], index: usize) -> Result<String, SourceError> {
         Value::String(text) => text.clone(),
         Value::Number(number) => number.to_string(),
         Value::Bool(flag) => flag.to_string(),
-        _ => "null".to_owned(),
+        Value::Null | Value::Array(_) | Value::Object(_) => "null".to_owned(),
     })
 }
 

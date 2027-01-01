@@ -319,7 +319,9 @@ impl Source for HentaiCube {
         value: PrefValue,
     ) -> Result<Vec<Preference>, SourceError> {
         if let (0, PrefValue::Text(v)) = (index, value) {
-            *self.custom.lock().await = v.trim().trim_end_matches('/').to_owned();
+            v.trim()
+                .trim_end_matches('/')
+                .clone_into(&mut *self.custom.lock().await);
         }
         self.preferences().await
     }
@@ -380,7 +382,7 @@ impl Source for HentaiCube {
 
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
         let manga = self
-            .by_url(&Url::parse(url).map_err(|_| SourceError::NotFound)?)
+            .by_url(&Url::parse(url).map_err(|_error| SourceError::NotFound)?)
             .await?;
         Ok(ResolvedResource::Manga {
             manga,
@@ -417,7 +419,7 @@ impl Source for HentaiCube {
             .download(&self.image_url(page).await?, &page.url)
             .await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

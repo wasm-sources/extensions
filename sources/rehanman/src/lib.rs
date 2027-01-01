@@ -181,7 +181,7 @@ impl Source for Rehanman {
                 Self::genre_filter(&genres),
             ]);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![Filter::Header {
             name: FILTER_HINT.to_owned(),
         }])
@@ -290,7 +290,7 @@ impl Source for Rehanman {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

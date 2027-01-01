@@ -71,7 +71,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         match child.value() {
             Node::Text(node) => raw.push_str(&node.text),
             Node::Element(node) if node.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     let mut out = String::with_capacity(raw.len());
@@ -504,7 +509,7 @@ impl Source for Guazimanhua {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

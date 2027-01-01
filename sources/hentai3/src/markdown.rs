@@ -1,12 +1,12 @@
 const SEPARATOR: &str = "---";
 
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl Builder {
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -35,7 +35,7 @@ impl Builder {
         self.last_is_inline = true;
     }
 
-    pub fn field(&mut self, label: &str, value: Option<String>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<String>) {
         self.add_inline(value.and_then(|value| {
             let value = value.trim();
             if value.is_empty() {
@@ -50,7 +50,7 @@ impl Builder {
         }));
     }
 
-    pub fn field_list(&mut self, label: &str, values: &[String]) {
+    pub(crate) fn field_list(&mut self, label: &str, values: &[String]) {
         let joined = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -60,7 +60,7 @@ impl Builder {
         self.field(label, Some(joined));
     }
 
-    pub fn links(&mut self, label: &str, links: &[(String, String)]) {
+    pub(crate) fn links(&mut self, label: &str, links: &[(String, String)]) {
         let items = links
             .iter()
             .filter(|(_, url)| !url.trim().is_empty())
@@ -69,7 +69,7 @@ impl Builder {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn alt_titles(&mut self, label: &str, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, label: &str, titles: &[String]) {
         let mut seen: Vec<&str> = Vec::new();
         let mut items = Vec::new();
         for title in titles {
@@ -90,7 +90,7 @@ impl Builder {
         self.add(Some(out));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {
             if section == SEPARATOR && (kept.is_empty() || kept.last() == Some(&SEPARATOR)) {
@@ -133,7 +133,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
     Some(out)
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     escape_backticks(&escape_markdown_syntax(text))
 }
 
@@ -160,30 +160,36 @@ fn escape_markdown_syntax(text: &str) -> String {
 }
 
 fn escape_block_start(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && (hashes == bytes.len() || line[hashes..].starts_with(char::is_whitespace))
+            && (hashes == bytes.len()
+                || line
+                    .get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && (bytes.len() == 1 || line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && (bytes.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && line
             .bytes()
             .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))

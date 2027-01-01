@@ -71,7 +71,7 @@ fn escape_block(line: &str) -> String {
 }
 
 #[must_use]
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
@@ -138,7 +138,11 @@ fn append_children(parent: ElementRef<'_>, out: &mut String, bold: bool, base: &
                 };
                 append_element(child, element.name(), out, bold, base);
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -338,7 +342,7 @@ fn finalize(raw: &str) -> String {
 }
 
 #[must_use]
-pub fn to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut out = String::new();
     append_children(element, &mut out, false, base);
     finalize(&out)

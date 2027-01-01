@@ -227,7 +227,7 @@ impl Source for SolarAndSundry {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -238,7 +238,11 @@ impl Source for SolarAndSundry {
 }
 
 fn num_to_f32(value: i32) -> f32 {
-    #[expect(clippy::cast_precision_loss, reason = "SChapter.chapter_number is f32")]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_precision_loss,
+        reason = "SChapter.chapter_number is f32"
+    )]
     let number = value as f32;
     number
 }

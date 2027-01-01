@@ -2,13 +2,13 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
 #[must_use]
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     el.text()
         .collect::<String>()
         .split_whitespace()
@@ -17,11 +17,11 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
 }
 
 #[must_use]
-pub fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
     elements.map(jsoup_text).collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -36,7 +36,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -54,7 +54,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
 }
 
 #[must_use]
-pub fn first_abs_url<'a>(
+pub(crate) fn first_abs_url<'a>(
     base: &Url,
     mut elements: impl Iterator<Item = ElementRef<'a>>,
     attr: &str,
@@ -65,12 +65,12 @@ pub fn first_abs_url<'a>(
 }
 
 #[must_use]
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(|_| raw_url.to_owned(), |parsed| parsed.path().to_owned())
 }
 
 #[must_use]
-pub fn first_of_type<'a>(
+pub(crate) fn first_of_type<'a>(
     elements: impl Iterator<Item = ElementRef<'a>>,
     name: &str,
 ) -> Option<ElementRef<'a>> {

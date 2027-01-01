@@ -26,7 +26,7 @@ static FILE_EXT_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\.[a-zA-Z0-9]+)$").ok());
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub title: String,
     pub url: String,
     pub thumb: Option<String>,
@@ -34,7 +34,7 @@ pub struct SearchDto {
 }
 
 #[derive(Deserialize)]
-pub struct EncryptedPayloadDto {
+pub(crate) struct EncryptedPayloadDto {
     pub ciphertext: String,
     pub iv: String,
     pub salt: Option<String>,
@@ -44,13 +44,13 @@ pub struct EncryptedPayloadDto {
 }
 
 #[derive(Deserialize)]
-pub struct InitMangaDataDto {
+pub(crate) struct InitMangaDataDto {
     pub decryption_key: String,
     pub nonce: Option<String>,
 }
 
 #[derive(Serialize)]
-pub struct ChapterKeyRequestDto {
+pub(crate) struct ChapterKeyRequestDto {
     pub chapter_id: i64,
     pub epoch: i64,
     pub grant: String,
@@ -61,25 +61,25 @@ pub struct ChapterKeyRequestDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterKeyResponseDto {
+pub(crate) struct ChapterKeyResponseDto {
     pub key: Option<String>,
     pub code: Option<String>,
     pub data: Option<ChapterKeyErrorDataDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterKeyErrorDataDto {
+pub(crate) struct ChapterKeyErrorDataDto {
     pub token: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub items: Vec<ChapterDto>,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub title: Option<String>,
     pub number: f32,
     pub slug: String,
@@ -89,25 +89,25 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ImageVaultDto {
+pub(crate) struct ImageVaultDto {
     pub url: String,
     pub nonce: String,
     pub tok: String,
 }
 
 #[derive(Deserialize)]
-pub struct ImageKeyResponseDto {
+pub(crate) struct ImageKeyResponseDto {
     pub data: ImageKeyDto,
 }
 
 #[derive(Deserialize)]
-pub struct ImageKeyDto {
+pub(crate) struct ImageKeyDto {
     pub k: String,
     pub s: Option<String>,
     pub u: String,
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector(
         "div.manga-card, div.manga-item-grid > div.uk-panel, div.manga-item-details",
     )?;
@@ -138,7 +138,10 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_advanced_filter_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_advanced_filter_list(
+    doc: &Html,
+    base: &Url,
+) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector("div.manga-item-details")?;
     let link_sel = parse_selector("h2 a")?;
     let img_sel = parse_selector("img")?;
@@ -167,7 +170,7 @@ pub fn parse_advanced_filter_list(doc: &Html, base: &Url) -> Result<MangasPage, 
     })
 }
 
-pub fn parse_search_json(body: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search_json(body: &str) -> Result<MangasPage, SourceError> {
     let results: Vec<SearchDto> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("failed to parse search json: {error}")))?;
     let has_next_page = results.len() == SEARCH_PAGE_SIZE;
@@ -192,7 +195,7 @@ pub fn parse_search_json(body: &str) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SManga, SourceError> {
     let h1_sel = parse_selector("h1")?;
     let title = doc
         .select(&h1_sel)
@@ -294,7 +297,7 @@ fn parse_status(doc: &Html) -> Result<i32, SourceError> {
     })
 }
 
-pub fn extract_post_id(doc: &Html) -> Result<String, SourceError> {
+pub(crate) fn extract_post_id(doc: &Html) -> Result<String, SourceError> {
     let body_sel = parse_selector("body")?;
     let class = doc
         .select(&body_sel)
@@ -309,7 +312,7 @@ pub fn extract_post_id(doc: &Html) -> Result<String, SourceError> {
         .ok_or_else(|| SourceError::Other("missing postid class on body".to_owned()))
 }
 
-pub fn build_chapters(
+pub(crate) fn build_chapters(
     items: Vec<ChapterDto>,
     manga_path: &str,
     hide_locked: bool,
@@ -356,7 +359,7 @@ fn format_chapter_number(number: f32) -> String {
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }
 
-pub fn elements_to_pages<'a>(
+pub(crate) fn elements_to_pages<'a>(
     elements: impl Iterator<Item = ElementRef<'a>>,
     base: &Url,
 ) -> Result<Vec<Page>, SourceError> {
@@ -389,7 +392,10 @@ pub fn elements_to_pages<'a>(
         .collect())
 }
 
-pub fn parse_default_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_default_genres(
+    doc: &Html,
+    base: &Url,
+) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector("ul.uk-list.uk-text-small a")?;
     let mut out = Vec::new();
     for anchor in doc.select(&sel) {
@@ -402,7 +408,7 @@ pub fn parse_default_genres(doc: &Html, base: &Url) -> Result<Vec<(String, Strin
     Ok(out)
 }
 
-pub fn parse_mgread_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_mgread_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector("input[name='genre[]'][data-genre-name][value]:not([value=anime])")?;
     Ok(doc
         .select(&sel)
@@ -415,7 +421,7 @@ pub fn parse_mgread_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceEr
         .collect())
 }
 
-pub fn parse_meosss_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_meosss_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector("input[name='genre[]']")?;
     let mut genres: Vec<(String, String)> = doc
         .select(&sel)
@@ -432,7 +438,7 @@ pub fn parse_meosss_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceEr
     Ok(genres)
 }
 
-pub fn parse_sangchanh_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_sangchanh_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector("input.genre-checkbox[value]")?;
     let mut seen = HashSet::new();
     let mut out = Vec::new();
@@ -450,7 +456,7 @@ pub fn parse_sangchanh_genres(doc: &Html) -> Result<Vec<(String, String)>, Sourc
     Ok(out)
 }
 
-pub fn full_thumbnail_url(original: &str) -> String {
+pub(crate) fn full_thumbnail_url(original: &str) -> String {
     let Some(re) = THUMBNAIL_SIZE_RE.as_ref() else {
         return original.to_owned();
     };
@@ -465,7 +471,7 @@ pub fn full_thumbnail_url(original: &str) -> String {
     parsed.into()
 }
 
-pub fn scaled_thumbnail_url(url: &Url) -> Option<Url> {
+pub(crate) fn scaled_thumbnail_url(url: &Url) -> Option<Url> {
     let re = FILE_EXT_RE.as_ref()?;
     let mut cloned = url.clone();
     cloned.set_fragment(None);
@@ -475,7 +481,7 @@ pub fn scaled_thumbnail_url(url: &Url) -> Option<Url> {
     Some(cloned)
 }
 
-pub fn is_anime_manga(manga: &SManga) -> bool {
+pub(crate) fn is_anime_manga(manga: &SManga) -> bool {
     manga
         .url
         .strip_prefix("/manga/")
@@ -536,6 +542,6 @@ mod tests {
         let base = Url::parse("https://example.com").unwrap();
         let pages = elements_to_pages(html.select(&sel), &base).unwrap();
         assert_eq!(pages.len(), 1);
-        assert_eq!(pages[0].image_url.as_deref(), Some(url));
+        assert_eq!(pages.first().unwrap().image_url.as_deref(), Some(url));
     }
 }

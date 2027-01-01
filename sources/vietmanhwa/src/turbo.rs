@@ -3,7 +3,7 @@ use serde_json::{Map, Value};
 
 const MAX_DEPTH: usize = 512;
 
-pub fn route_data(body: &[u8], route: &str) -> Result<Value, SourceError> {
+pub(crate) fn route_data(body: &[u8], route: &str) -> Result<Value, SourceError> {
     let text = String::from_utf8_lossy(body);
     let first_line = text.lines().next().unwrap_or_default();
     let flat: Value =
@@ -34,7 +34,7 @@ impl Decoder<'_> {
         if index < 0 {
             return Ok(Value::Null);
         }
-        let position = usize::try_from(index).map_err(|_| other("negative turbo index"))?;
+        let position = usize::try_from(index).map_err(|_error| other("negative turbo index"))?;
         if let Some(Some(value)) = self.cache.get(position) {
             return Ok(value.clone());
         }
@@ -55,7 +55,9 @@ impl Decoder<'_> {
                 }
                 Value::Object(decoded)
             }
-            primitive => primitive.clone(),
+            primitive @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+                primitive.clone()
+            }
         };
         if let Some(slot) = self.cache.get_mut(position) {
             *slot = Some(value.clone());
@@ -99,7 +101,7 @@ fn index_of(value: &Value) -> Result<i64, SourceError> {
     let parsed = match value {
         Value::Number(number) => number.as_i64(),
         Value::String(text) => text.parse::<i64>().ok(),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     };
     parsed.ok_or_else(|| other(format!("turbo value {value} is not an index")))
 }

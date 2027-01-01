@@ -5,7 +5,7 @@ use ext_common::api::{Filter, FilterChange, TriState};
 const HINT: &str = "Tap 'Reset' to load filters";
 const PAGE_LIMIT: &str = "24";
 const QUERY_LIMIT: usize = 50;
-pub const GENRE_POSITION: i32 = 12;
+pub(crate) const GENRE_POSITION: i32 = 12;
 const TAG_POSITION: i32 = 10;
 
 type Options = &'static [(&'static str, &'static str)];
@@ -85,7 +85,7 @@ pub struct Genre {
     pub slug: String,
 }
 
-pub fn filter_list(genres: Option<&[Genre]>, excluded: &[String]) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[Genre]>, excluded: &[String]) -> Vec<Filter> {
     let mut filters: Vec<Filter> = SELECTS
         .iter()
         .map(|(name, _, options)| Filter::Select {
@@ -133,7 +133,11 @@ fn separator() -> Filter {
     }
 }
 
-pub fn list_params(sort: &str, page: i32, excluded: &[String]) -> Vec<(&'static str, String)> {
+pub(crate) fn list_params(
+    sort: &str,
+    page: i32,
+    excluded: &[String],
+) -> Vec<(&'static str, String)> {
     let mut params = vec![
         ("sort", sort.to_owned()),
         ("page", page.to_string()),
@@ -143,7 +147,7 @@ pub fn list_params(sort: &str, page: i32, excluded: &[String]) -> Vec<(&'static 
     params
 }
 
-pub fn search_params(
+pub(crate) fn search_params(
     page: i32,
     query: &str,
     changes: &[FilterChange],
@@ -258,7 +262,7 @@ fn genre_selection(
     (included, excluded)
 }
 
-pub fn to_slug(text: &str) -> String {
+pub(crate) fn to_slug(text: &str) -> String {
     let kept: String = text
         .to_lowercase()
         .chars()

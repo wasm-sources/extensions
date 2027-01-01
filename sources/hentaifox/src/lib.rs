@@ -382,7 +382,10 @@ impl Source for HentaiFox {
             }
         }
         if sort_state >= 2 && sort_state < SORT_ORDERS.len() {
-            let category = SORT_ORDERS[sort_state].1;
+            let category = SORT_ORDERS
+                .get(sort_state)
+                .ok_or_else(|| SourceError::Other("invalid SORT_ORDERS index".to_owned()))?
+                .1;
             let req = self.xhr_post(format!("{BASE_URL}/{SIDEBAR_PATH}"), &[("type", category)]);
             let resp = self.net.send(req).await?.success()?;
             let doc = Html::parse_document(&resp.text());
@@ -513,7 +516,7 @@ impl Source for HentaiFox {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

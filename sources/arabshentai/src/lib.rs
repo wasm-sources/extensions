@@ -65,7 +65,7 @@ impl ArabsHentai {
                 let mut dispatches = self
                     .dispatches
                     .lock()
-                    .map_err(|_| error("rate limiter unavailable"))?;
+                    .map_err(|_error| error("rate limiter unavailable"))?;
                 let now = Instant::now();
                 while dispatches
                     .front()
@@ -497,7 +497,7 @@ impl Source for ArabsHentai {
         let mut genres = self
             .visible_genres
             .lock()
-            .map_err(|_| error("genre cache unavailable"))?
+            .map_err(|_error| error("genre cache unavailable"))?
             .clone();
         if self.filters_opened.swap(true, Ordering::Relaxed)
             && genres.is_none()
@@ -506,7 +506,7 @@ impl Source for ArabsHentai {
             *self
                 .visible_genres
                 .lock()
-                .map_err(|_| error("genre cache unavailable"))? = Some(fetched.clone());
+                .map_err(|_error| error("genre cache unavailable"))? = Some(fetched.clone());
             genres = Some(fetched);
         }
         let mut filters = Vec::new();
@@ -542,7 +542,7 @@ impl Source for ArabsHentai {
         let mut genres = self
             .visible_genres
             .lock()
-            .map_err(|_| error("genre cache unavailable"))?
+            .map_err(|_error| error("genre cache unavailable"))?
             .clone();
         if !filters.is_empty() && !self.filters_opened.load(Ordering::Relaxed) {
             genres = self.genres().await.ok();
@@ -632,7 +632,7 @@ impl Source for ArabsHentai {
     ) -> Result<Fetched, SourceError> {
         let result = self.download(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(result)
     }

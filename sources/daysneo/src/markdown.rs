@@ -54,7 +54,7 @@ fn escape_backticks(text: &str) -> String {
     escaped
 }
 
-pub fn description(
+pub(crate) fn description(
     element: Option<ElementRef<'_>>,
     base: &Url,
     keep_newlines: bool,
@@ -220,7 +220,12 @@ fn append_emphasis(
     let punctuation = |ch: char| !ch.is_alphanumeric() && !ch.is_whitespace();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(node) => node.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(before.is_some_and(char::is_alphanumeric) && text.starts_with(punctuation));
     let closes = !(after.is_some_and(char::is_alphanumeric) && text.ends_with(punctuation));

@@ -2,7 +2,7 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     #[serde(default)]
     pub series: Vec<SeriesEntryDto>,
     #[serde(rename = "has_more", default)]
@@ -10,7 +10,7 @@ pub struct SeriesListDto {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesEntryDto {
+pub(crate) struct SeriesEntryDto {
     slug: String,
     title: String,
     #[serde(rename = "cover_url")]
@@ -18,7 +18,7 @@ pub struct SeriesEntryDto {
 }
 
 #[derive(Deserialize)]
-pub struct LatestEntryDto {
+pub(crate) struct LatestEntryDto {
     slug: String,
     title: String,
     cover: String,
@@ -27,7 +27,7 @@ pub struct LatestEntryDto {
 }
 
 #[derive(Deserialize)]
-pub struct ComicSeriesLd {
+pub(crate) struct ComicSeriesLd {
     #[serde(default)]
     name: String,
     #[serde(default)]
@@ -45,13 +45,13 @@ pub struct ComicSeriesLd {
 }
 
 #[derive(Deserialize)]
-pub struct PersonLd {
+pub(crate) struct PersonLd {
     #[serde(default)]
     name: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct NextChapterDto {
+pub(crate) struct NextChapterDto {
     pub number: f64,
     #[serde(default)]
     title: String,
@@ -64,7 +64,7 @@ pub struct NextChapterDto {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub order: i64,
     pub url: String,
 }
@@ -73,7 +73,7 @@ fn normal_type() -> String {
     "NORMAL".to_owned()
 }
 
-pub fn to_absolute_url(base_url: &str, value: &str) -> String {
+pub(crate) fn to_absolute_url(base_url: &str, value: &str) -> String {
     if value.starts_with("http") {
         value.to_owned()
     } else if value.starts_with('/') {
@@ -84,7 +84,7 @@ pub fn to_absolute_url(base_url: &str, value: &str) -> String {
 }
 
 impl SeriesEntryDto {
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
@@ -95,7 +95,7 @@ impl SeriesEntryDto {
 }
 
 impl LatestEntryDto {
-    pub fn last_release(&self) -> String {
+    pub(crate) fn last_release(&self) -> String {
         self.chapters
             .iter()
             .filter_map(|chapter| chapter.release_date.as_deref())
@@ -104,7 +104,7 @@ impl LatestEntryDto {
             .to_owned()
     }
 
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
@@ -115,7 +115,7 @@ impl LatestEntryDto {
 }
 
 impl ComicSeriesLd {
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         base_url: &str,
         type_label: Option<&str>,
@@ -168,7 +168,7 @@ impl ComicSeriesLd {
 }
 
 impl NextChapterDto {
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let number = chapter_number_string(self.number);
         let base = format!("Chapitre {number}");
         let clean = self.title.trim();
@@ -202,10 +202,11 @@ fn chapter_number_string(number: f64) -> String {
         format!("{text}.0")
     };
     text.split_once(".0")
-        .map_or(text.clone(), |(head, _)| head.to_owned())
+        .map_or_else(|| text.clone(), |(head, _)| head.to_owned())
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]

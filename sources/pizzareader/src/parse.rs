@@ -74,6 +74,7 @@ pub(crate) fn chapter(entry: &ChapterDto) -> Result<SChapter, SourceError> {
 
 fn chapter_number(chapter: Option<i64>, subchapter: Option<i64>) -> Result<f32, SourceError> {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "Kotlin Int.toFloat() rounds to the nearest f32, same as this cast"
     )]

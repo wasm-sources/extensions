@@ -17,7 +17,7 @@ static PAGE_URLS_RE: LazyLock<Option<Regex>> =
 static PAGE_ENTRIES_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#""([0-9]+)"\s*:\s*"([^"]+)""#).ok());
 
-pub fn mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_selector = parse_selector(CARD_SELECTOR)?;
     let title_selector = parse_selector("h3.font-bold")?;
     let img_selector = parse_selector("img")?;
@@ -77,7 +77,7 @@ fn abs_src_or_raw(base: &Url, img: ElementRef<'_>) -> String {
     }
 }
 
-pub fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let main = match doc.select(&parse_selector("main#main-content")?).next() {
         Some(main) => main,
         None => doc
@@ -163,7 +163,7 @@ fn status_from(text: &str) -> i32 {
     }
 }
 
-pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let chapter_selector = parse_selector(CHAPTER_SELECTOR)?;
     let bold_link_selector = parse_selector("div.flex-1 > a.font-bold")?;
     let any_link_selector = parse_selector("div.flex-1 a")?;
@@ -236,7 +236,7 @@ fn chapter_from_element(
     }
 }
 
-pub fn page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let script_selector = parse_selector("script")?;
     let script = doc
         .select(&script_selector)
@@ -308,9 +308,12 @@ mod tests {
         let data = r#"const pageUrls = {"2":"https:\/\/cdn\/02.jpg","1":"https:\/\/cdn\/01.jpg"};"#;
         let pages = embedded_pages(data).expect("pages");
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].index, 0);
-        assert_eq!(pages[0].image_url.as_deref(), Some("https://cdn/01.jpg"));
-        assert_eq!(pages[1].index, 1);
+        assert_eq!(pages.first().unwrap().index, 0);
+        assert_eq!(
+            pages.first().unwrap().image_url.as_deref(),
+            Some("https://cdn/01.jpg")
+        );
+        assert_eq!(pages.get(1).unwrap().index, 1);
     }
 
     #[test]

@@ -7,11 +7,13 @@ use mangamillion::Mangamillion;
 #[test]
 fn extension_json_lists_the_built_sources() {
     let file: serde_json::Value = serde_json::from_str(include_str!("../extension.json")).unwrap();
-    let listed: Vec<i64> = file["sources"]
+    let listed: Vec<i64> = file
+        .get("sources")
+        .unwrap()
         .as_array()
         .unwrap()
         .iter()
-        .map(|source| source["id"].as_i64().unwrap())
+        .map(|source| source.get("id").unwrap().as_i64().unwrap())
         .collect();
     let built: Vec<i64> = [
         "en", "zh-TW", "th", "fr", "ko-KR", "es", "it", "de", "pt-BR", "es-MX", "zh-CN", "es-AR",

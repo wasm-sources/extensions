@@ -88,7 +88,9 @@ impl OlympusScanlation {
         let now = (self.now)();
         let guard = self.series.lock().ok()?;
         let (stamp, series) = guard.as_ref()?;
-        (now - stamp < CACHE_TTL_MS).then(|| Arc::clone(series))
+        let result = (now - stamp < CACHE_TTL_MS).then(|| Arc::clone(series));
+        drop(guard);
+        result
     }
 
     async fn fetch_series_list(&self) -> Result<Arc<Vec<MangaData>>, SourceError> {
@@ -479,7 +481,7 @@ impl Source for OlympusScanlation {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -5,7 +5,7 @@ use serde_json::Value;
 const PUSH: &str = "self.__next_f.push(";
 
 #[derive(Deserialize)]
-pub struct Reader {
+pub(crate) struct Reader {
     #[serde(rename = "galleryId")]
     pub gallery_id: String,
     pub pages: Vec<ReaderPage>,
@@ -15,7 +15,7 @@ pub struct Reader {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderPage {
+pub(crate) struct ReaderPage {
     pub page: i64,
     pub ext: String,
 }
@@ -54,11 +54,11 @@ fn find_reader(value: &Value) -> Option<&Value> {
             map.values().find_map(find_reader)
         }
         Value::Array(items) => items.iter().find_map(find_reader),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
-pub fn extract_reader(document: &Html) -> Option<Reader> {
+pub(crate) fn extract_reader(document: &Html) -> Option<Reader> {
     let selector = Selector::parse("script").ok()?;
     let mut stream = String::new();
     for script in document.select(&selector) {
@@ -105,8 +105,8 @@ mod tests {
         assert_eq!(reader.img_dir, "032");
         assert_eq!(reader.server, 4);
         assert_eq!(reader.pages.len(), 1);
-        assert_eq!(reader.pages[0].page, 1);
-        assert_eq!(reader.pages[0].ext, "jpg");
+        assert_eq!(reader.pages.first().unwrap().page, 1);
+        assert_eq!(reader.pages.first().unwrap().ext, "jpg");
     }
 
     #[test]

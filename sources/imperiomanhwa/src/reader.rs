@@ -124,7 +124,11 @@ impl ImperioManhwa {
                 session.load_html(&self.site.base_url, "").await?;
                 let result: Value =
                     serde_json::from_str(&session.eval_js(&js).await?).map_err(error)?;
-                if let Some(message) = result["error"].as_str() {
+                if let Some(message) = result
+                    .pointer("/error")
+                    .unwrap_or(&serde_json::Value::Null)
+                    .as_str()
+                {
                     return Err(error(message));
                 }
                 serde_json::from_value(result).map_err(error)
@@ -224,8 +228,11 @@ impl ImperioManhwa {
 
 fn decode(opened: &Opened, id: i32, body: Value) -> Result<HashMap<i32, Image>> {
     let envelope = match opened.v / 3 {
-        1 if body.is_array() => json!({"c":body[0],"d":body[2]}),
-        2 if body.is_object() => body["r"].clone(),
+        1 if body.is_array() => json!({"c":body.get(0),"d":body.get(2)}),
+        2 if body.is_object() => body
+            .pointer("/r")
+            .unwrap_or(&serde_json::Value::Null)
+            .clone(),
         _ => body,
     };
     let manifest: Manifest = serde_json::from_value(envelope).map_err(error)?;

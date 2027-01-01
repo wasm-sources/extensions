@@ -78,7 +78,9 @@ impl JJCOS {
             });
         }
         let end = (start + PAGE_SIZE).min(posts.len());
-        let mangas = posts[start..end]
+        let mangas = posts
+            .get(start..end)
+            .ok_or_else(|| SourceError::Other("invalid posts index".to_owned()))?
             .iter()
             .map(post_to_manga)
             .collect::<Result<Vec<_>, _>>()?;
@@ -161,7 +163,7 @@ impl JJCOS {
             .map(jsoup_text)
             .map(|text| {
                 text.strip_suffix(" - JJCOS")
-                    .map_or(text.clone(), str::to_owned)
+                    .map_or_else(|| text.clone(), str::to_owned)
             })
             .map(|text| text.trim().to_owned())
             .filter(|text| !text.is_empty())
@@ -379,7 +381,7 @@ impl Source for JJCOS {
         };
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -418,7 +420,7 @@ fn link_to_encoded_path(link: &str) -> Result<String, SourceError> {
         format!("{BASE_URL}/{sanitized}")
     }
     .replace(' ', "%20");
-    let parsed = Url::parse(&absolute).map_err(|_| SourceError::Io {
+    let parsed = Url::parse(&absolute).map_err(|_error| SourceError::Io {
         host_unreachable: false,
     })?;
     Ok(parsed.path().to_owned())
@@ -430,9 +432,10 @@ fn normalize_path(path: &str) -> Result<String, SourceError> {
     } else {
         format!("/{path}")
     };
-    let parsed = Url::parse(&format!("{BASE_URL}{normalized}")).map_err(|_| SourceError::Io {
-        host_unreachable: false,
-    })?;
+    let parsed =
+        Url::parse(&format!("{BASE_URL}{normalized}")).map_err(|_error| SourceError::Io {
+            host_unreachable: false,
+        })?;
     Ok(parsed.path().to_owned())
 }
 
@@ -586,7 +589,7 @@ mod tests {
         let first = JJCOS::to_mangas_page(&posts, 1).unwrap();
         assert_eq!(first.mangas.len(), 20);
         assert!(first.has_next_page);
-        assert_eq!(first.mangas[0].url, "/post/0/");
+        assert_eq!(first.mangas.first().unwrap().url, "/post/0/");
         let second = JJCOS::to_mangas_page(&posts, 2).unwrap();
         assert_eq!(second.mangas.len(), 5);
         assert!(!second.has_next_page);

@@ -15,13 +15,13 @@ fn start_of_day_millis(date: NaiveDate) -> i64 {
         .map_or(0, |value| value.timestamp_millis())
 }
 
-pub fn parse_long_date(text: &str) -> i64 {
+pub(crate) fn parse_long_date(text: &str) -> i64 {
     NaiveDate::parse_from_str(text, "%B %d, %Y")
         .or_else(|_| NaiveDate::parse_from_str(text, "%b %d, %Y"))
         .map_or(0, start_of_day_millis)
 }
 
-pub fn parse_short_date(text: &str) -> i64 {
+pub(crate) fn parse_short_date(text: &str) -> i64 {
     let mut parts = text.split('-');
     let (Some(month), Some(day), Some(year), None) =
         (parts.next(), parts.next(), parts.next(), parts.next())
@@ -38,7 +38,7 @@ pub fn parse_short_date(text: &str) -> i64 {
     NaiveDate::from_ymd_opt(2000 + year, month, day).map_or(0, start_of_day_millis)
 }
 
-pub fn weekday_name(now_ms: i64) -> Option<&'static str> {
+pub(crate) fn weekday_name(now_ms: i64) -> Option<&'static str> {
     let zone = zone()?;
     let local = DateTime::from_timestamp_millis(now_ms)?.with_timezone(&zone);
     Some(match local.weekday() {

@@ -15,7 +15,7 @@ static UPDATED_DATE_RE: LazyLock<Option<Regex>> =
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetails {
+pub(crate) struct MangaDetails {
     pub name: String,
     #[serde(default)]
     alternate_name: Option<String>,
@@ -36,7 +36,7 @@ struct Author {
 
 impl MangaDetails {
     #[must_use]
-    pub fn to_smanga(&self, url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, url: &str) -> SManga {
         let mut description = self.description.clone().unwrap_or_default();
         if let Some(alternate) = self
             .alternate_name
@@ -64,7 +64,7 @@ impl MangaDetails {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     chapters: Vec<ChapterEntry>,
     #[serde(default)]
     source_slug: Option<String>,
@@ -78,7 +78,7 @@ struct ChapterEntry {
 
 impl ChapterList {
     #[must_use]
-    pub fn to_chapters(&self, manga_url: &str) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self, manga_url: &str) -> Vec<SChapter> {
         let slug = self.slug(manga_url);
         self.chapters
             .iter()
@@ -106,13 +106,13 @@ impl ChapterList {
 }
 
 #[derive(Deserialize)]
-pub struct PageList {
+pub(crate) struct PageList {
     images: Vec<String>,
 }
 
 impl PageList {
     #[must_use]
-    pub fn into_urls(self) -> Vec<String> {
+    pub(crate) fn into_urls(self) -> Vec<String> {
         self.images
     }
 }
@@ -122,12 +122,12 @@ fn parse_selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(selector) = Selector::parse("base[href]")
@@ -141,14 +141,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attribute: &str) -> String {
     match element.attr(attribute).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -162,7 +162,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn is_comic_series(value: &Value) -> bool {
+pub(crate) fn is_comic_series(value: &Value) -> bool {
     value
         .as_object()
         .and_then(|object| object.get("@type"))
@@ -170,7 +170,7 @@ pub fn is_comic_series(value: &Value) -> bool {
         == Some("ComicSeries")
 }
 
-pub fn has_html_payload(value: &Value) -> bool {
+pub(crate) fn has_html_payload(value: &Value) -> bool {
     value
         .as_object()
         .and_then(|object| object.get("dangerouslySetInnerHTML"))
@@ -180,7 +180,7 @@ pub fn has_html_payload(value: &Value) -> bool {
         .is_some_and(|html| html.contains("ComicSeries"))
 }
 
-pub fn html_payload(value: &Value) -> Option<&str> {
+pub(crate) fn html_payload(value: &Value) -> Option<&str> {
     value
         .as_object()?
         .get("dangerouslySetInnerHTML")?
@@ -189,18 +189,18 @@ pub fn html_payload(value: &Value) -> Option<&str> {
         .as_str()
 }
 
-pub fn is_status_badge(value: &Value) -> bool {
+pub(crate) fn is_status_badge(value: &Value) -> bool {
     value.as_object().is_some_and(|object| {
         object.get("className").and_then(Value::as_str) == Some("status-badge")
     })
 }
 
-pub fn status_text(value: &Value) -> Option<&str> {
+pub(crate) fn status_text(value: &Value) -> Option<&str> {
     value.as_object()?.get("children")?.as_str()
 }
 
 #[must_use]
-pub fn updated_date(body: &str) -> Option<String> {
+pub(crate) fn updated_date(body: &str) -> Option<String> {
     UPDATED_DATE_RE
         .as_ref()?
         .captures(body)
@@ -209,14 +209,14 @@ pub fn updated_date(body: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn comic_series_json(body: &str) -> Option<&str> {
+pub(crate) fn comic_series_json(body: &str) -> Option<&str> {
     let start = body.find(COMIC_SERIES_HEADER)?;
     let bytes = body.as_bytes();
     let mut index = start + COMIC_SERIES_HEADER.len();
     let mut in_string = false;
     let mut escaped = false;
     while index < bytes.len() {
-        let byte = bytes[index];
+        let byte = *bytes.get(index)?;
         index += 1;
         if escaped {
             escaped = false;
@@ -248,7 +248,7 @@ fn ends_chunk(body: &str, index: usize) -> bool {
     hex_len > 0 && rest[hex_len..].starts_with(':')
 }
 
-pub fn parse_status(status: &str) -> i32 {
+pub(crate) fn parse_status(status: &str) -> i32 {
     match status.to_lowercase().as_str() {
         "ongoing" | "hiatus" => 1,
         "tamat" | "completed" => 2,
@@ -258,7 +258,7 @@ pub fn parse_status(status: &str) -> i32 {
 }
 
 #[must_use]
-pub fn status_badge_from_body(body: &str) -> Option<String> {
+pub(crate) fn status_badge_from_body(body: &str) -> Option<String> {
     STATUS_BADGE_RE
         .as_ref()?
         .captures(body)
@@ -267,7 +267,7 @@ pub fn status_badge_from_body(body: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn contains_next_page(doc: &Html) -> bool {
+pub(crate) fn contains_next_page(doc: &Html) -> bool {
     let Ok(selector) = Selector::parse("a") else {
         return false;
     };
@@ -275,7 +275,7 @@ pub fn contains_next_page(doc: &Html) -> bool {
         .any(|element| jsoup_text(element).to_lowercase().contains("berikutnya"))
 }
 
-pub fn manga_list(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), SourceError> {
+pub(crate) fn manga_list(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), SourceError> {
     let card_sel = parse_selector("article.comic-card")?;
     let link_sel = parse_selector(r#"a[href*="/detail/"]"#)?;
     let heading_sel = parse_selector("h2")?;
@@ -334,14 +334,14 @@ mod tests {
             <article class="comic-card"><a href="/other">x</a></article>"#;
         let (mangas, _) = manga_list(&doc(html), &base()).unwrap();
         assert_eq!(mangas.len(), 2);
-        assert_eq!(mangas[0].url, "/detail/manhwa/a");
-        assert_eq!(mangas[0].title.as_deref(), Some("From Label"));
+        assert_eq!(mangas.first().unwrap().url, "/detail/manhwa/a");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("From Label"));
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://wurmz.net/covers/a.webp")
         );
-        assert_eq!(mangas[1].title.as_deref(), Some("Title B"));
-        assert_eq!(mangas[1].thumbnail_url, None);
+        assert_eq!(mangas.get(1).unwrap().title.as_deref(), Some("Title B"));
+        assert_eq!(mangas.get(1).unwrap().thumbnail_url, None);
     }
 
     #[test]
@@ -404,16 +404,16 @@ mod tests {
         )
         .unwrap();
         let chapters = list.to_chapters("/detail/manhwa/zzz");
-        assert_eq!(chapters[0].url, "/detail/manhwa/a/chapter/89");
-        assert_eq!(chapters[0].name, "Chapter 89");
-        assert_eq!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/detail/manhwa/a/chapter/89");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 89");
+        assert_eq!(chapters.first().unwrap().date_upload, 0);
 
         let no_slug: ChapterList =
             serde_json::from_str(r#"{"chapters":[{"chapter_label":"1","chapter_sort":1.5}]}"#)
                 .unwrap();
         let chapters = no_slug.to_chapters("/detail/manhwa/b/chapter/2");
-        assert_eq!(chapters[0].url, "/detail/manhwa/b/chapter/1");
-        assert!((chapters[0].chapter_number - 1.5).abs() < f32::EPSILON);
+        assert_eq!(chapters.first().unwrap().url, "/detail/manhwa/b/chapter/1");
+        assert!((chapters.first().unwrap().chapter_number - 1.5).abs() < f32::EPSILON);
     }
 
     #[test]

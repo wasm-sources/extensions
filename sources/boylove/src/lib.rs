@@ -33,13 +33,13 @@ const PARTS_COUNT_PARAM: &str = "scrambled_parts_count";
 const VIP_HEADER: &str = "若要观看VIP漫画，请先在Webview中登录网站，并确认您的账户已达到Lv3";
 
 const STATUS_NAMES: &[&str] = &["全部", "连载中", "已完结"];
-const STATUS_KEYS: &[char] = &['2', '0', '1'];
+const STATUS_KEYS: &[char; 3] = &['2', '0', '1'];
 const TYPE_NAMES: &[&str] = &["全部", "清水", "有肉"];
-const TYPE_KEYS: &[char] = &['0', '1', '2'];
+const TYPE_KEYS: &[char; 3] = &['0', '1', '2'];
 const REGION_NAMES: &[&str] = &["全部", "日漫", "韩漫", "国漫", "台漫"];
-const REGION_KEYS: &[&str] = &["0", "日漫", "韩漫", "国漫", "台漫"];
+const REGION_KEYS: &[&str; 5] = &["0", "日漫", "韩漫", "国漫", "台漫"];
 const VIP_NAMES: &[&str] = &["全部", "非会员可观看", "VIP 漫画"];
-const VIP_KEYS: &[char] = &['2', '0', '1'];
+const VIP_KEYS: &[char; 3] = &['2', '0', '1'];
 
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
@@ -132,7 +132,7 @@ fn raw_query_encode(value: &str) -> String {
         if (0x21..=0x7e).contains(&byte) && !matches!(byte, b'"' | b'\'' | b'<' | b'>' | b'#') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -179,7 +179,7 @@ impl Manga {
         let time = match update_time {
             Value::String(text) => text.clone(),
             Value::Number(number) => format_epoch(number.as_i64().unwrap_or_default()),
-            _ => String::new(),
+            Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => String::new(),
         };
         let description = self
             .desc
@@ -610,7 +610,7 @@ impl Source for BoyLove {
             None => response.into_fetched(),
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

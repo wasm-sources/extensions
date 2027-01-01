@@ -333,7 +333,7 @@ impl Source for CommitStrip {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -376,9 +376,9 @@ mod tests {
         );
         let chapters = parse_chapters(&doc, BASE_URL, "en");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "Strip");
+        assert_eq!(chapters.first().unwrap().name, "Strip");
         assert_eq!(
-            chapters[0].url,
+            chapters.first().unwrap().url,
             "https://www.commitstrip.com/en/2024/03/09/strip/"
         );
     }

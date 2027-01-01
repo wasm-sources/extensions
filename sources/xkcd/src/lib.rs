@@ -355,7 +355,10 @@ impl Xkcd {
             });
         }
         let mut mangas = Vec::new();
-        for key in &keys[start..keys.len().min(end)] {
+        for key in keys
+            .get(start..keys.len().min(end))
+            .ok_or_else(|| SourceError::Other("invalid keys index".to_owned()))?
+        {
             let chapters = grouped.get(key);
             let thumbnail_url = match chapters.and_then(|chapters| chapters.first()) {
                 Some(first) if self.organization() != Organization::Single => {
@@ -480,13 +483,8 @@ fn date_to_number(dates: &DateTable) -> HashMap<String, i32> {
 
 fn normalize_date(date: &str) -> String {
     let parts: Vec<&str> = date.split('-').collect();
-    if parts.len() == 3 {
-        format!(
-            "{}-{}-{}",
-            parts[0],
-            pad_left(parts[1], 2),
-            pad_left(parts[2], 2)
-        )
+    if let [first, second, third] = parts.as_slice() {
+        format!("{}-{}-{}", first, pad_left(second, 2), pad_left(third, 2))
     } else {
         date.to_owned()
     }
@@ -620,13 +618,16 @@ fn image_url_from(image: ElementRef<'_>, lang: &str, base: &str) -> String {
 
 fn timestamp(date: &str) -> i64 {
     let parts: Vec<&str> = date.split('-').collect();
-    if parts.len() != 3 || parts[0].len() != 4 {
+    let [first, second, third] = parts.as_slice() else {
+        return 0;
+    };
+    if first.len() != 4 {
         return 0;
     }
     let (Ok(year), Ok(month), Ok(day)) = (
-        parts[0].parse::<i32>(),
-        parts[1].parse::<u32>(),
-        parts[2].parse::<u32>(),
+        first.parse::<i32>(),
+        second.parse::<u32>(),
+        third.parse::<u32>(),
     ) else {
         return 0;
     };
@@ -640,6 +641,7 @@ fn timestamp(date: &str) -> i64 {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -659,7 +661,7 @@ fn parse_document(response: &Response) -> Html {
 }
 
 fn decode_html(body: &[u8]) -> String {
-    let head = &body[..body.len().min(4096)];
+    let head = body.get(..4096).unwrap_or(body);
     if let Some(pattern) = &*META_CHARSET
         && let Some(captures) = pattern.captures(&String::from_utf8_lossy(head))
         && let Some(charset) = captures.get(1)
@@ -817,7 +819,7 @@ fn encode_uri(value: &str) -> String {
             | b')' => out.push(char::from(byte)),
             _ => {
                 use std::fmt::Write as _;
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -978,7 +980,7 @@ impl Source for Xkcd {
         }
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

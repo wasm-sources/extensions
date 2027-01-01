@@ -130,7 +130,7 @@ impl ZipComic {
             url.set_scheme("https")
                 .map_err(|()| SourceError::Unsupported)?;
             url.set_host(Some("www.zipcomic.com"))
-                .map_err(|_| SourceError::Unsupported)?;
+                .map_err(|_error| SourceError::Unsupported)?;
             let params = url
                 .query()
                 .unwrap_or_default()
@@ -162,7 +162,7 @@ impl ZipComic {
             }
             target
         };
-        let series = Url::parse(&target).map_err(|_| SourceError::Unsupported)?;
+        let series = Url::parse(&target).map_err(|_error| SourceError::Unsupported)?;
         let (doc, base) = self.doc(target).await?;
         lookup_series(&doc, &base, series.path())
     }
@@ -478,7 +478,7 @@ impl Source for ZipComic {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -507,8 +507,11 @@ fn series_lookup_requires_status() {
         "<div class='block-content'><div class='col-md-9'><h1>Example</h1><strong>Status:</strong><span>Completed</span><div class='push-10-t'>Synopsis</div></div></div>",
     );
     let result = lookup_series(&doc, &base, "/example").unwrap();
-    assert_eq!(result.mangas[0].description.as_deref(), Some("Synopsis"));
-    assert_eq!(result.mangas[0].status, 2);
+    assert_eq!(
+        result.mangas.first().unwrap().description.as_deref(),
+        Some("Synopsis")
+    );
+    assert_eq!(result.mangas.first().unwrap().status, 2);
     assert_eq!(
         lookup_series(&Html::parse_document("<h1>Missing</h1>"), &base, "/missing")
             .unwrap()

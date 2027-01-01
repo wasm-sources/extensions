@@ -1,15 +1,15 @@
 #[derive(Clone, Copy)]
-pub enum Field<'a> {
+pub(crate) enum Field<'a> {
     Varint(u64),
     Bytes(&'a [u8]),
 }
 
-pub struct Message<'a> {
+pub(crate) struct Message<'a> {
     fields: Vec<(u32, Field<'a>)>,
 }
 
 impl<'a> Message<'a> {
-    pub fn parse(bytes: &'a [u8]) -> Option<Self> {
+    pub(crate) fn parse(bytes: &'a [u8]) -> Option<Self> {
         let mut fields = Vec::new();
         let mut position = 0;
         while position < bytes.len() {
@@ -41,7 +41,7 @@ impl<'a> Message<'a> {
         Some(Self { fields })
     }
 
-    pub fn bytes(&self, number: u32) -> impl Iterator<Item = &'a [u8]> + '_ {
+    pub(crate) fn bytes(&self, number: u32) -> impl Iterator<Item = &'a [u8]> + '_ {
         self.fields.iter().filter_map(move |(field, value)| {
             (*field == number).then_some(match value {
                 Field::Bytes(bytes) => Some(*bytes),
@@ -50,16 +50,16 @@ impl<'a> Message<'a> {
         })
     }
 
-    pub fn message(&self, number: u32) -> Option<Self> {
+    pub(crate) fn message(&self, number: u32) -> Option<Self> {
         let bytes = self.bytes(number).last()?;
         Self::parse(bytes)
     }
 
-    pub fn messages(&self, number: u32) -> Vec<Self> {
+    pub(crate) fn messages(&self, number: u32) -> Vec<Self> {
         self.bytes(number).filter_map(Self::parse).collect()
     }
 
-    pub fn varint(&self, number: u32) -> Option<u64> {
+    pub(crate) fn varint(&self, number: u32) -> Option<u64> {
         self.fields.iter().rev().find_map(|(field, value)| {
             (*field == number).then_some(match value {
                 Field::Varint(value) => Some(*value),
@@ -68,7 +68,7 @@ impl<'a> Message<'a> {
         })
     }
 
-    pub fn text(&self, number: u32) -> Option<String> {
+    pub(crate) fn text(&self, number: u32) -> Option<String> {
         self.bytes(number)
             .last()
             .map(|bytes| String::from_utf8_lossy(bytes).into_owned())
@@ -111,7 +111,7 @@ mod tests {
 
     fn length_delimited(number: u32, body: &[u8]) -> Vec<u8> {
         let mut out = varint(u64::from(number) << 3 | 2);
-        out.extend(varint(body.len() as u64));
+        out.extend(varint(u64::try_from(body.len()).unwrap()));
         out.extend(body);
         out
     }

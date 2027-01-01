@@ -35,7 +35,7 @@ const MONTHS: &[(&str, u32)] = &[
     ("dec", 12),
 ];
 
-pub fn parse_date(raw: &str) -> i64 {
+pub(crate) fn parse_date(raw: &str) -> i64 {
     let cleaned = raw.replace('.', "").replace("Sept", "Sep");
     let Some(captures) = DATE_RE.as_ref().and_then(|re| re.captures(&cleaned)) else {
         return 0;

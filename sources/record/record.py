@@ -6,13 +6,13 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import NotRequired, TextIO, TypedDict, cast
+from typing import NotRequired, TextIO, TypeAlias, TypedDict, cast
 from urllib.parse import urlsplit
 
-type JsonValue = (
-    bool | int | float | str | list[JsonValue] | dict[str, JsonValue] | None
+JsonValue: TypeAlias = (
+    bool | int | float | str | list["JsonValue"] | dict[str, "JsonValue"] | None
 )
-type JsonObject = dict[str, JsonValue]
+JsonObject: TypeAlias = dict[str, JsonValue]
 
 
 class ExtConf(TypedDict):

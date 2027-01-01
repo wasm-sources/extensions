@@ -13,19 +13,19 @@ static THUMBNAIL_SIZE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"-[0-9]+x[0-9]+(\.[A-Za-z0-9_]+)$").ok());
 
 #[derive(Clone, Copy)]
-pub enum ListKind {
+pub(crate) enum ListKind {
     Listing,
     Related,
 }
 
-pub struct Document {
+pub(crate) struct Document {
     pub html: Html,
     location: Url,
     base: Url,
 }
 
 impl Document {
-    pub fn new(html: Html, location: &str) -> Result<Self, SourceError> {
+    pub(crate) fn new(html: Html, location: &str) -> Result<Self, SourceError> {
         let location = Url::parse(location).map_err(other)?;
         let base = html
             .select(&selector("base[href]")?)
@@ -40,18 +40,18 @@ impl Document {
         })
     }
 
-    pub fn first(&self, query: &str) -> Result<Option<ElementRef<'_>>, SourceError> {
+    pub(crate) fn first(&self, query: &str) -> Result<Option<ElementRef<'_>>, SourceError> {
         Ok(self.html.select(&selector(query)?).next())
     }
 
-    pub fn abs_url(&self, el: ElementRef<'_>, attr: &str) -> String {
+    pub(crate) fn abs_url(&self, el: ElementRef<'_>, attr: &str) -> String {
         let Some(value) = el.attr(attr).map(str::trim) else {
             return String::new();
         };
         resolve(&self.base, value)
     }
 
-    pub fn list(&self, kind: ListKind) -> Result<Vec<SManga>, SourceError> {
+    pub(crate) fn list(&self, kind: ListKind) -> Result<Vec<SManga>, SourceError> {
         let query = match kind {
             ListKind::Listing => {
                 ".post:not(.sticky):not(.category-gay-movies):not(.category-yaoi-anime) > div > a"
@@ -83,7 +83,7 @@ impl Document {
             .collect()
     }
 
-    pub fn details(&self) -> Result<SManga, SourceError> {
+    pub(crate) fn details(&self) -> Result<SManga, SourceError> {
         let title = text(self.first("h1.entry-title")?.ok_or_else(missing_element)?);
         let title = title
             .rsplit_once(" by ")
@@ -147,7 +147,7 @@ impl Document {
         Ok((!sections.is_empty()).then(|| sections.join("\n\n")))
     }
 
-    pub fn chapters(&self) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn chapters(&self) -> Result<Vec<SChapter>, SourceError> {
         let mut chapters: Vec<_> = self
             .html
             .select(&selector(".mpp-toc a")?)
@@ -170,7 +170,7 @@ impl Document {
         Ok(chapters)
     }
 
-    pub fn pages(&self) -> Result<Vec<Page>, SourceError> {
+    pub(crate) fn pages(&self) -> Result<Vec<Page>, SourceError> {
         Ok(self
             .html
             .select(&selector(".entry-content img")?)
@@ -214,7 +214,7 @@ fn status(article: ElementRef<'_>) -> i32 {
     }
 }
 
-pub fn manga_slug(url: &Url) -> Option<String> {
+pub(crate) fn manga_slug(url: &Url) -> Option<String> {
     if url.host_str()? != HOST {
         return None;
     }
@@ -231,7 +231,7 @@ pub fn manga_slug(url: &Url) -> Option<String> {
     Some(slug.into_owned())
 }
 
-pub fn resolve(base: &Url, value: &str) -> String {
+pub(crate) fn resolve(base: &Url, value: &str) -> String {
     if let Ok(url) = Url::parse(value) {
         if matches!(url.scheme(), "http" | "https" | "ftp") {
             return value.to_owned();
@@ -254,11 +254,11 @@ fn without_domain(url: &str) -> String {
     url.to_owned()
 }
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(other)
 }
 
-pub fn other(message: impl std::fmt::Display) -> SourceError {
+pub(crate) fn other(message: impl std::fmt::Display) -> SourceError {
     SourceError::Other(message.to_string())
 }
 
@@ -266,7 +266,7 @@ fn missing_element() -> SourceError {
     other("java.lang.NullPointerException: null")
 }
 
-pub fn own_attribute<'a>(el: ElementRef<'a>, name: &str) -> &'a str {
+pub(crate) fn own_attribute<'a>(el: ElementRef<'a>, name: &str) -> &'a str {
     el.attr(name).unwrap_or_default()
 }
 
@@ -281,14 +281,14 @@ fn joined_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> Option<Str
     (!text.is_empty()).then_some(text)
 }
 
-pub fn normalize(text: &str) -> String {
+pub(crate) fn normalize(text: &str) -> String {
     text.replace(['\u{200b}', '\u{ad}'], "")
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ")
 }
 
-pub fn text(el: ElementRef<'_>) -> String {
+pub(crate) fn text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     normalize(&raw)
 }
@@ -299,7 +299,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(value) => Some(value.as_ref()),
             Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize(&raw)

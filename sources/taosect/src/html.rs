@@ -39,7 +39,7 @@ const BLOCK_TAGS: [&str; 33] = [
     "th",
 ];
 
-pub fn html_text(html: &str) -> String {
+pub(crate) fn html_text(html: &str) -> String {
     let doc = Html::parse_fragment(html);
     let mut raw = String::new();
     collect_text(doc.root_element(), &mut raw);
@@ -50,7 +50,12 @@ fn collect_text(element: scraper::ElementRef<'_>, out: &mut String) {
     for child in element.children() {
         let text = match child.value() {
             Node::Text(text) => Some(text.text.to_string()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         };
         if let Some(text) = text {
             out.push_str(&text);
@@ -72,7 +77,7 @@ fn collect_text(element: scraper::ElementRef<'_>, out: &mut String) {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -90,11 +95,11 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn query_encode(input: &str) -> String {
+pub(crate) fn query_encode(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for byte in input.bytes() {
         if !(0x20..0x7f).contains(&byte) || b" \"'<>#&=%,".contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -116,7 +121,7 @@ const NAMED_ENTITIES: [(&str, char); 11] = [
     ("lsquo", '\u{2018}'),
 ];
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(position) = rest.find('&') {

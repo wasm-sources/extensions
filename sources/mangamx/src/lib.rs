@@ -257,13 +257,17 @@ fn pages(encoded: &str) -> Result<Vec<Page>, SourceError> {
     use base64::{Engine, engine::general_purpose::STANDARD};
     let bytes = encoded.as_bytes();
     let raw = STANDARD
-        .decode(&bytes[..bytes.len() / 4 * 4])
+        .decode(
+            bytes
+                .get(..bytes.len() / 4 * 4)
+                .ok_or_else(|| SourceError::Other("invalid bytes index".to_owned()))?,
+        )
         .map_err(|e| SourceError::Other(e.to_string()))?;
     let data = String::from_utf8_lossy(&raw);
     let path = data.split("||").next().unwrap_or_default();
     let list = data
         .split_once('[')
-        .map_or(data.as_ref(), |(_, s)| s)
+        .map_or_else(|| data.as_ref(), |(_, s)| s)
         .split(']')
         .next()
         .unwrap_or_default();
@@ -487,7 +491,7 @@ impl Source for MangaMx {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

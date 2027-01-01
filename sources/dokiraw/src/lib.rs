@@ -461,7 +461,7 @@ impl Source for Dokiraw {
             url.push_str(&encode_query(genre));
             url.push('&');
         }
-        let _ = write!(url, "page={page}");
+        let _formatted = write!(url, "page={page}");
         self.listing(url, RESULTS_PER_PAGE).await
     }
 
@@ -541,7 +541,7 @@ impl Source for Dokiraw {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

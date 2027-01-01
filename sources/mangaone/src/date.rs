@@ -1,6 +1,6 @@
 const JST_OFFSET_MS: i64 = 9 * 3_600_000;
 
-pub fn parse_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>) -> i64 {
     let Some(text) = raw else {
         return 0;
     };
@@ -23,7 +23,7 @@ pub fn parse_date(raw: Option<&str>) -> i64 {
     days_from_civil(year, month, day) * 86_400_000 - JST_OFFSET_MS
 }
 
-pub fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
+pub(crate) fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
     let year = if month <= 2 { year - 1 } else { year };
     let era = if year >= 0 { year } else { year - 399 } / 400;
     let year_of_era = year - era * 400;
@@ -33,7 +33,7 @@ pub fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
     era * 146_097 + day_of_era - 719_468
 }
 
-pub fn jst_day_index(now_ms: i64) -> usize {
+pub(crate) fn jst_day_index(now_ms: i64) -> usize {
     let jst_days = (now_ms + JST_OFFSET_MS).div_euclid(86_400_000);
     usize::try_from((jst_days + 3).rem_euclid(7)).unwrap_or_default()
 }

@@ -4,7 +4,7 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn error(message: impl Into<String>) -> SourceError {
+pub(crate) fn error(message: impl Into<String>) -> SourceError {
     SourceError::Other(message.into())
 }
 
@@ -12,7 +12,10 @@ fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|err| error(format!("invalid selector {css}: {err}")))
 }
 
-pub fn select<'a>(root: ElementRef<'a>, css: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
+pub(crate) fn select<'a>(
+    root: ElementRef<'a>,
+    css: &str,
+) -> Result<Vec<ElementRef<'a>>, SourceError> {
     if !css.contains(":contains(") {
         let sel = selector(css)?;
         return Ok(std::iter::once(root)
@@ -77,7 +80,7 @@ fn select_after<'a>(
         let (head, remainder) = sibling_tail
             .trim_start()
             .split_once(' ')
-            .unwrap_or((sibling_tail.trim_start(), ""));
+            .unwrap_or_else(|| (sibling_tail.trim_start(), ""));
         if !selector(head)?.matches(&sibling) {
             return Ok(Vec::new());
         }
@@ -98,18 +101,21 @@ fn select_after<'a>(
         .collect())
 }
 
-pub fn first<'a>(root: ElementRef<'a>, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn first<'a>(
+    root: ElementRef<'a>,
+    css: &str,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(select(root, css)?.into_iter().next())
 }
 
-pub fn attr<'a>(elements: &[ElementRef<'a>], key: &str) -> &'a str {
+pub(crate) fn attr<'a>(elements: &[ElementRef<'a>], key: &str) -> &'a str {
     elements
         .iter()
         .find_map(|el| el.attr(key))
         .unwrap_or_default()
 }
 
-pub fn text(el: ElementRef<'_>) -> String {
+pub(crate) fn text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     append_text(el, &mut raw);
     normalize(&raw)
@@ -171,18 +177,27 @@ fn append_text(el: ElementRef<'_>, raw: &mut String) {
                     raw.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     normalize(
         &el.children()
             .filter_map(|child| match child.value() {
                 Node::Text(node) => Some(node.text.as_ref()),
                 Node::Element(node) if node.name() == "br" => Some(" "),
-                _ => None,
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::Element(_)
+                | Node::ProcessingInstruction(_) => None,
             })
             .collect::<String>(),
     )
@@ -192,14 +207,14 @@ fn normalize(raw: &str) -> String {
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base(doc: &Html, location: &Url) -> Result<Url, SourceError> {
+pub(crate) fn doc_base(doc: &Html, location: &Url) -> Result<Url, SourceError> {
     let base = first(doc.root_element(), "base[href]")?;
     Ok(base
         .and_then(|el| location.join(el.attr("href")?).ok())
         .unwrap_or_else(|| location.clone()))
 }
 
-pub fn abs(base: &Url, value: &str) -> String {
+pub(crate) fn abs(base: &Url, value: &str) -> String {
     let trimmed = value.trim();
     if trimmed.is_empty() {
         return String::new();
@@ -212,7 +227,7 @@ pub fn abs(base: &Url, value: &str) -> String {
     base.join(trimmed).map_or_default(Into::into)
 }
 
-pub fn strip_domain(value: &str) -> String {
+pub(crate) fn strip_domain(value: &str) -> String {
     let candidate = value.replace(' ', "%20");
     Url::parse(&candidate).map_or_else(
         |_| value.to_owned(),
@@ -235,16 +250,19 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());
     let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%'
+    while let Some(&byte) = bytes.get(i) {
+        if byte == b'%'
             && i + 2 < bytes.len()
-            && let (Some(hi), Some(lo)) = (hex_val(bytes[i + 1]), hex_val(bytes[i + 2]))
+            && let (Some(hi), Some(lo)) = (
+                bytes.get(i + 1).copied().and_then(hex_val),
+                bytes.get(i + 2).copied().and_then(hex_val),
+            )
         {
             decoded.push((hi << 4) | lo);
             i += 3;
             continue;
         }
-        decoded.push(bytes[i]);
+        decoded.push(byte);
         i += 1;
     }
     String::from_utf8(decoded).unwrap_or_else(|_| input.to_owned())
@@ -277,7 +295,7 @@ mod tests {
             found.iter().copied().map(own_text).collect::<Vec<_>>(),
             ["Artist", "Second"]
         );
-        assert_eq!(text(found[0]), "Artist First");
+        assert_eq!(text(*found.first().unwrap()), "Artist First");
     }
 
     #[test]

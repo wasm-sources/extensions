@@ -1,4 +1,4 @@
-pub const SERIES_QUERY: &str = r"query FetchHomeSection($slug: String!, $mangaAfter: String) {
+pub(crate) const SERIES_QUERY: &str = r"query FetchHomeSection($slug: String!, $mangaAfter: String) {
   homeSection(slug: $slug) {
     mangaConn(first: 40, after: $mangaAfter) {
       edges {
@@ -21,7 +21,7 @@ pub const SERIES_QUERY: &str = r"query FetchHomeSection($slug: String!, $mangaAf
   }
 }";
 
-pub const SEARCH_QUERY: &str = r"query Search($input: SearchInput!) {
+pub(crate) const SEARCH_QUERY: &str = r"query Search($input: SearchInput!) {
   search(input: $input) {
     comicId
     slug
@@ -32,7 +32,7 @@ pub const SEARCH_QUERY: &str = r"query Search($input: SearchInput!) {
   }
 }";
 
-pub const COMIC_QUERY: &str = r"query FetchComicData($comicId: String!) {
+pub(crate) const COMIC_QUERY: &str = r"query FetchComicData($comicId: String!) {
   comicVolumes(comicId: $comicId) {
     comic {
       slug
@@ -74,7 +74,7 @@ pub const COMIC_QUERY: &str = r"query FetchComicData($comicId: String!) {
   }
 }";
 
-pub const CHAPTER_QUERY: &str = r"query FetchChapterContents($comicId: String!, $chapterNumber: Int!) {
+pub(crate) const CHAPTER_QUERY: &str = r"query FetchChapterContents($comicId: String!, $chapterNumber: Int!) {
   chapter(comicId: $comicId, chapterNumber: $chapterNumber) {
     contents {
       pages {
@@ -85,7 +85,7 @@ pub const CHAPTER_QUERY: &str = r"query FetchChapterContents($comicId: String!, 
   }
 }";
 
-pub const VOLUME_QUERY: &str = r"query FetchMangaContents($comicId: String!, $volumeNumber: Int!) {
+pub(crate) const VOLUME_QUERY: &str = r"query FetchMangaContents($comicId: String!, $volumeNumber: Int!) {
   manga(comicId: $comicId, volumeNumber: $volumeNumber) {
     contents {
       pages {

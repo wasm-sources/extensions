@@ -1,12 +1,12 @@
 use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn fragment_text(html: &str) -> String {
+pub(crate) fn fragment_text(html: &str) -> String {
     let doc = Html::parse_fragment(html);
     let mut raw = String::new();
     collect(&doc.root_element(), &mut raw);
@@ -29,7 +29,11 @@ fn collect(element: &ElementRef<'_>, out: &mut String) {
                     out.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

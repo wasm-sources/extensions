@@ -308,7 +308,9 @@ fn statuses(form: &mut Form, changes: &[FilterChange], pos: usize, options: &[(&
 
 fn genres(form: &mut Form, routes: &[GenreRoute], changes: &[FilterChange], pos: usize) {
     for index in selected(changes, pos, routes.len()) {
-        form.add("genre[]", &routes[index].slug);
+        if let Some(route) = routes.get(index) {
+            form.add("genre[]", &route.slug);
+        }
     }
 }
 
@@ -950,7 +952,13 @@ impl Madara {
         form.add("s", query);
         form.add("post_type", "wp-manga");
         for index in selected_genres {
-            form.add("genre[]", &categories[index].slug);
+            form.add(
+                "genre[]",
+                &categories
+                    .get(index)
+                    .ok_or_else(|| SourceError::Other("invalid categories index".to_owned()))?
+                    .slug,
+            );
         }
         statuses(form, changes, 1 + shift, &ONGOING_FIRST);
         texts(

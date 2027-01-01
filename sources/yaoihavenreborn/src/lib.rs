@@ -487,7 +487,7 @@ impl Source for YaoiHavenReborn {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -554,7 +554,7 @@ mod tests {
         let base = Url::parse("https://yaoihavenreborn.com/doujinshi/").unwrap();
         let page = parse_list(script, &base).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        let manga = &page.mangas[0];
+        let manga = page.mangas.first().unwrap();
         assert_eq!(manga.url, "/doujinshi/a-eng/");
         assert_eq!(manga.title.as_deref(), Some("Daddy's Boy"));
         assert_eq!(manga.author.as_deref(), Some("Asmodis"));

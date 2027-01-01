@@ -264,7 +264,7 @@ impl Source for WarForRayuba {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -275,6 +275,7 @@ impl Source for WarForRayuba {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "chapter numbers are small integers, as in the original's Int.toFloat()"
 )]
@@ -319,6 +320,9 @@ mod tests {
         .unwrap();
         let keys: Vec<&str> = round.chapters.keys().map(String::as_str).collect();
         assert_eq!(keys, ["2", "10"]);
-        assert_eq!(round.chapters["10"].last_updated.value().ok(), Some(100));
+        assert_eq!(
+            round.chapters.get("10").unwrap().last_updated.value().ok(),
+            Some(100)
+        );
     }
 }

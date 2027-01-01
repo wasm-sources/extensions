@@ -170,9 +170,9 @@ impl MonoManga {
                     if !page.has_more {
                         break;
                     }
-                    offset = page.next_offset.unwrap_or(
-                        offset.saturating_add(i64::try_from(page.data.len()).unwrap_or(0)),
-                    );
+                    offset = page.next_offset.unwrap_or_else(|| {
+                        offset.saturating_add(i64::try_from(page.data.len()).unwrap_or(0))
+                    });
                 }
             }
         }
@@ -403,7 +403,7 @@ impl Source for MonoManga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

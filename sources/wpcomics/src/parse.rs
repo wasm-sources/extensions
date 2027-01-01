@@ -37,13 +37,13 @@ const HIATUS_WORDS: &[&str] = &["Tạm Ngưng", "Tạm Hoãn"];
 const BLKOMIK_PLACEHOLDER: &str = "Sedang diperbarui";
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     #[serde(default)]
     pub data: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(default)]
     pub chapter_id: i32,
     pub chapter_name: String,
@@ -65,7 +65,7 @@ fn contains_any_ci(haystack: &str, needles: &[&str]) -> bool {
 }
 
 #[must_use]
-pub fn parse_status(raw: &str) -> i32 {
+pub(crate) fn parse_status(raw: &str) -> i32 {
     if raw.is_empty() {
         return STATUS_UNKNOWN;
     }
@@ -80,7 +80,7 @@ pub fn parse_status(raw: &str) -> i32 {
     }
 }
 
-pub fn parse_manga_page(
+pub(crate) fn parse_manga_page(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -226,7 +226,7 @@ fn build_description(
     }
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     doc: &Html,
     base: &Url,
     manga_url: &str,
@@ -295,7 +295,11 @@ pub fn parse_details(
     Ok(manga)
 }
 
-pub fn parse_chapters(doc: &Html, site: &Site, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    site: &Site,
+    now_ms: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let list_css = if site.has_quirk(Quirk::DocTruyen3QStyle) {
         "div.list-chapter li.row:not(.heading):not([style])"
     } else {
@@ -327,7 +331,11 @@ pub fn parse_chapters(doc: &Html, site: &Site, now_ms: i64) -> Result<Vec<SChapt
     Ok(chapters)
 }
 
-pub fn chapters_from_api(dto: ChapterListDto, manga_url: &str, site: &Site) -> Vec<SChapter> {
+pub(crate) fn chapters_from_api(
+    dto: ChapterListDto,
+    manga_url: &str,
+    site: &Site,
+) -> Vec<SChapter> {
     let last_seg = manga_url.rsplit('/').next().unwrap_or_default();
     dto.data
         .into_iter()
@@ -352,7 +360,7 @@ pub fn chapters_from_api(dto: ChapterListDto, manga_url: &str, site: &Site) -> V
         .collect()
 }
 
-pub fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Page>, SourceError> {
     if site.has_quirk(Quirk::DocTruyen3QPageList) {
         let sel = parse_selector("div.page-chapter[id] img")?;
         let mut seen = HashSet::new();
@@ -421,8 +429,14 @@ pub fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Page>, Sou
     Ok(pages)
 }
 
-#[expect(dead_code)]
-pub fn parse_genres(doc: &Html, site: &Site) -> Result<Vec<(Option<String>, String)>, SourceError> {
+#[expect(
+    dead_code,
+    reason = "The genre parser is reserved for sites with genre filters"
+)]
+pub(crate) fn parse_genres(
+    doc: &Html,
+    site: &Site,
+) -> Result<Vec<(Option<String>, String)>, SourceError> {
     let css = site
         .genres_selector
         .as_deref()

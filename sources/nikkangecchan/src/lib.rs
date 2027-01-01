@@ -181,7 +181,7 @@ impl Source for Nikkangecchan {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -368,10 +368,13 @@ mod tests {
         );
         let page = parse_popular(&html, &base()).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/comics/sample");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("サンプル作品"));
+        assert_eq!(page.mangas.first().unwrap().url, "/comics/sample");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("サンプル作品")
+        );
+        assert_eq!(
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://nikkangecchan.jp/comics/sample/image")
         );
     }
@@ -396,11 +399,14 @@ mod tests {
         );
         let chapters = parse_chapters(&html, &base()).unwrap();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/comics/sample/725");
-        assert_eq!(chapters[0].name, "370 - 第370話");
-        assert_eq!(chapters[0].chapter_number, 370.0);
-        assert_eq!(chapters[0].scanlator.as_deref(), Some(SCANLATOR));
-        assert_eq!(chapters[1].url, "/comics/sample/1");
+        assert_eq!(chapters.first().unwrap().url, "/comics/sample/725");
+        assert_eq!(chapters.first().unwrap().name, "370 - 第370話");
+        assert_eq!(chapters.first().unwrap().chapter_number, 370.0);
+        assert_eq!(
+            chapters.first().unwrap().scanlator.as_deref(),
+            Some(SCANLATOR)
+        );
+        assert_eq!(chapters.get(1).unwrap().url, "/comics/sample/1");
     }
 
     #[test]

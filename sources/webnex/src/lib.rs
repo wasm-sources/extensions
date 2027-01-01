@@ -286,7 +286,7 @@ impl Webnex {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (
                 Prefs::groups(&prefs.hidden_groups),
                 Prefs::groups(&prefs.preferred_groups),
@@ -534,7 +534,7 @@ fn encode_query(value: &str) -> String {
             out.push(ch);
         } else {
             out.push('%');
-            let _ = write!(out, "{byte:02X}");
+            let _formatted = write!(out, "{byte:02X}");
         }
     }
     out
@@ -579,7 +579,7 @@ fn preferences(prefs: &Prefs) -> Vec<Preference> {
             visible: true,
             enabled: true,
             current_value: Some(prefs.rating.clone()),
-            default: Some(RATING_OPTIONS[rating_default].1.to_owned()),
+            default: Some(RATING_OPTIONS.get(rating_default).unwrap_or(&RATING_OPTIONS[0]).1.to_owned()),
             entries: RATING_OPTIONS
                 .iter()
                 .map(|(label, _)| (*label).to_owned())
@@ -650,7 +650,7 @@ impl Source for Webnex {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
         Ok(preferences(&prefs))
     }
 
@@ -663,7 +663,7 @@ impl Source for Webnex {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             if let PrefValue::Text(text) = value {
                 match position {
                     0 => prefs.rating = text,
@@ -829,7 +829,7 @@ impl Source for Webnex {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

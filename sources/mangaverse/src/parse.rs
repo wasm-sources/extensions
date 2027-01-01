@@ -16,32 +16,32 @@ struct AjaxConfig {
 }
 
 #[derive(Deserialize)]
-pub struct LoadMoreData {
+pub(crate) struct LoadMoreData {
     pub html: String,
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct LoadMore {
+pub(crate) struct LoadMore {
     pub data: LoadMoreData,
 }
 
-pub struct MoreSeed {
+pub(crate) struct MoreSeed {
     pub nonce: String,
     pub category: String,
 }
 
-pub struct SeriesPage {
+pub(crate) struct SeriesPage {
     pub manga: SManga,
     pub chapters: Vec<SChapter>,
     pub more: Option<MoreSeed>,
 }
 
-pub fn missing() -> SourceError {
+pub(crate) fn missing() -> SourceError {
     SourceError::Other("element not found".into())
 }
 
-pub fn grid_page(raw: &str, base: &Url) -> Result<(String, MangasPage), SourceError> {
+pub(crate) fn grid_page(raw: &str, base: &Url) -> Result<(String, MangasPage), SourceError> {
     let document = Html::parse_document(raw);
     let nonce = nonce(&document)?;
     let page = MangasPage {
@@ -51,7 +51,7 @@ pub fn grid_page(raw: &str, base: &Url) -> Result<(String, MangasPage), SourceEr
     Ok((nonce, page))
 }
 
-pub fn grid_fragment(more: &LoadMoreData, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn grid_fragment(more: &LoadMoreData, base: &Url) -> Result<MangasPage, SourceError> {
     let fragment = Html::parse_fragment(&more.html);
     Ok(MangasPage {
         mangas: series(&fragment, base, SERIES_SELECTOR)?,
@@ -59,7 +59,7 @@ pub fn grid_fragment(more: &LoadMoreData, base: &Url) -> Result<MangasPage, Sour
     })
 }
 
-pub fn search_page(raw: &str, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn search_page(raw: &str, base: &Url) -> Result<MangasPage, SourceError> {
     let document = Html::parse_document(raw);
     Ok(MangasPage {
         mangas: series(&document, base, SEARCH_SELECTOR)?,
@@ -67,7 +67,7 @@ pub fn search_page(raw: &str, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn series_page(
+pub(crate) fn series_page(
     raw: &str,
     base: &Url,
     url: &str,
@@ -101,11 +101,11 @@ pub fn series_page(
     })
 }
 
-pub fn chapter_fragment(html: &str, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapter_fragment(html: &str, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     chapters(&Html::parse_fragment(html), base)
 }
 
-pub fn pages(raw: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(raw: &str, base: &Url) -> Result<Vec<Page>, SourceError> {
     let document = Html::parse_document(raw);
     Ok(document
         .select(&css(".entry-content figure > img")?)
@@ -237,7 +237,11 @@ fn inline_markdown(element: ElementRef<'_>) -> String {
                     _ => out.push_str(&inner),
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     out

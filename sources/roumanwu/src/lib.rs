@@ -598,7 +598,7 @@ impl Source for Roumanwu {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -649,7 +649,14 @@ mod tests {
         let body = r#"book:$R[24]={id:"x"},imagePaths:$R[26]=["a.jpg","b.jpg"],total:2"#;
         let pages = tanstack_pages(body)?;
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[1].image_url.as_deref(), Some("b.jpg"));
+        assert_eq!(
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
+            Some("b.jpg")
+        );
         assert_eq!(tanstack_pages("nothing here")?.len(), 0);
         assert_eq!(tanstack_pages("imagePaths:x")?.len(), 0);
         Ok(())

@@ -8,8 +8,8 @@ use url::Url;
 
 use crate::html::{abs_url, encode_spaces, jsoup_text, own_text, parse_selector, strip_domain};
 
-pub const ARTIST_GENRE_PREFIX: &str = "Artist: ";
-pub const PARODY_GENRE_PREFIX: &str = "Parody: ";
+pub(crate) const ARTIST_GENRE_PREFIX: &str = "Artist: ";
+pub(crate) const PARODY_GENRE_PREFIX: &str = "Parody: ";
 const TAG_COUNT_SUFFIX: &str = r"\s*\([0-9]+\)\s*$";
 const WHITESPACE: &str = r"\s+";
 
@@ -22,7 +22,7 @@ fn compile(pattern: &str) -> Result<Regex, SourceError> {
     Regex::new(pattern).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_selector = parse_selector("div.comic-inner")?;
     let title_selector = parse_selector("h2")?;
     let link_selector = parse_selector("a")?;
@@ -87,7 +87,7 @@ fn linked_texts(doc: &Html, needle: &str) -> Result<Vec<String>, SourceError> {
     Ok(texts)
 }
 
-pub fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     let header = doc
         .select(&parse_selector("div.comic-header")?)
         .next()
@@ -149,7 +149,7 @@ fn description(doc: &Html) -> Result<String, SourceError> {
     Ok(out)
 }
 
-pub fn chapter(document_url: &str) -> SChapter {
+pub(crate) fn chapter(document_url: &str) -> SChapter {
     SChapter {
         url: strip_domain(document_url),
         name: "Chapter".to_owned(),
@@ -161,7 +161,7 @@ pub fn chapter(document_url: &str) -> SChapter {
     }
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let selector = parse_selector("div.comic-thumb img[src]")?;
     Ok(doc
         .select(&selector)
@@ -178,23 +178,24 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
 }
 
 #[must_use]
-pub fn normalize_tag_name(raw: &str) -> String {
+pub(crate) fn normalize_tag_name(raw: &str) -> String {
     let without_count = TAG_COUNT_RE
         .as_ref()
         .map_or_else(|| raw.to_owned(), |re| re.replace(raw, "").into_owned());
     let lower = without_count.trim().to_lowercase();
-    WHITESPACE_RE
-        .as_ref()
-        .map_or(lower.clone(), |re| re.replace_all(&lower, " ").into_owned())
+    WHITESPACE_RE.as_ref().map_or_else(
+        || lower.clone(),
+        |re| re.replace_all(&lower, " ").into_owned(),
+    )
 }
 
-pub struct TagLink {
+pub(crate) struct TagLink {
     pub namespace: String,
     pub id: String,
 }
 
 #[must_use]
-pub fn parse_tag_url(value: &str) -> Option<TagLink> {
+pub(crate) fn parse_tag_url(value: &str) -> Option<TagLink> {
     let captures = TAG_URL_RE.as_ref()?.captures(value)?;
     Some(TagLink {
         namespace: captures.get(1)?.as_str().to_lowercase(),
@@ -202,7 +203,7 @@ pub fn parse_tag_url(value: &str) -> Option<TagLink> {
     })
 }
 
-pub fn tag_lookup(doc: &Html, uri_part: &str) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn tag_lookup(doc: &Html, uri_part: &str) -> Result<Vec<(String, String)>, SourceError> {
     let link_selector = parse_selector(&format!("a[href*='/{uri_part}/']"))?;
     let id_re = compile(&format!(r"/{uri_part}/([0-9]+)(?:[/?#]|$)"))?;
     let mut lookup = Vec::new();

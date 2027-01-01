@@ -74,14 +74,14 @@ const DEFAULT_SORT: SortSelection = SortSelection {
     ascending: false,
 };
 
-pub struct Query {
+pub(crate) struct Query {
     status: &'static str,
     sort_index: usize,
     ascending: bool,
     genres: Vec<(&'static str, bool)>,
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Статус".to_owned(),
@@ -114,7 +114,7 @@ fn change_at(changes: &[FilterChange], position: i32) -> Option<&FilterChange> {
     changes.iter().find(|change| change.position == position)
 }
 
-pub fn query(changes: &[FilterChange]) -> Query {
+pub(crate) fn query(changes: &[FilterChange]) -> Query {
     let status = change_at(changes, STATUS_POSITION)
         .and_then(|change| change.select_state)
         .and_then(|value| usize::try_from(value).ok())
@@ -164,7 +164,7 @@ fn pick(options: &[&'static str], index: usize) -> &'static str {
     options.get(index).copied().unwrap_or("")
 }
 
-pub fn listing_path(base: &str, page: i32, query: &Query) -> String {
+pub(crate) fn listing_path(base: &str, page: i32, query: &Query) -> String {
     let offset = 20 * (page - 1);
     let status = query.status;
     let status_param = !(query.ascending && query.sort_index == 0);

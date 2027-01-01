@@ -6,7 +6,7 @@ use url::Url;
 
 use crate::html::{abs_url, img_attr, jsoup_text, own_text, parse_selector, strip_domain};
 
-pub const PAGINATION_NEXT: &str = "ul.pagination > li:last-child:not(.pagination-disabled)";
+pub(crate) const PAGINATION_NEXT: &str = "ul.pagination > li:last-child:not(.pagination-disabled)";
 const LATEST_HEADINGS: [&str; 2] = ["Recent Chapters", "Chapitres récents"];
 const SECONDS: [&str; 4] = ["detik", "segundo", "second", "วินาที"];
 const MINUTES: [&str; 7] = ["menit", "dakika", "min", "minute", "minuto", "นาที", "دقائق"];
@@ -39,24 +39,24 @@ const WEEKS: [&str; 2] = ["week", "sema"];
 const MONTHS: [&str; 2] = ["month", "mes"];
 const YEARS: [&str; 2] = ["year", "año"];
 
-pub struct ChapterPage {
+pub(crate) struct ChapterPage {
     pub chapters: Vec<SChapter>,
     pub has_next: bool,
 }
 
-pub struct MangaPage {
+pub(crate) struct MangaPage {
     pub details: SManga,
     pub chapters: ChapterPage,
 }
 
-pub fn card_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn card_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = parse_selector("div#card-real")?;
     doc.select(&card_sel)
         .map(|card| card_manga(card, base))
         .collect()
 }
 
-pub fn latest_home_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn latest_home_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = parse_selector("div#card-real")?;
     let h2_sel = parse_selector("h2")?;
     doc.select(&card_sel)
@@ -99,12 +99,12 @@ fn card_manga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     let sel = parse_selector(PAGINATION_NEXT)?;
     Ok(doc.select(&sel).next().is_some())
 }
 
-pub fn parse_manga_page(doc: Html, base: &Url, now: i64) -> Result<MangaPage, SourceError> {
+pub(crate) fn parse_manga_page(doc: Html, base: &Url, now: i64) -> Result<MangaPage, SourceError> {
     let scope = scope_element(&doc)?;
     let details = parse_details(scope, &doc, base)?;
     let chapters = parse_chapter_page(&doc, base, now)?;
@@ -200,7 +200,11 @@ fn collect_text<F: Fn(ElementRef<'_>) -> bool>(el: ElementRef<'_>, skip: &F, out
                     collect_text(child_el, skip, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -285,7 +289,11 @@ fn parse_status(text: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapter_page(doc: &Html, base: &Url, now: i64) -> Result<ChapterPage, SourceError> {
+pub(crate) fn parse_chapter_page(
+    doc: &Html,
+    base: &Url,
+    now: i64,
+) -> Result<ChapterPage, SourceError> {
     let item_sel = parse_selector("div#chapters-list > a[href]")?;
     let name_sel = parse_selector("#item-title, span")?;
     let date_sel = parse_selector("span.text-gray-500")?;
@@ -310,7 +318,7 @@ pub fn parse_chapter_page(doc: &Html, base: &Url, now: i64) -> Result<ChapterPag
     })
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("div#chapter-container > img")?;
     Ok(doc
         .select(&img_sel)
@@ -324,7 +332,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn relative_date(text: Option<&str>, now: i64) -> i64 {
+pub(crate) fn relative_date(text: Option<&str>, now: i64) -> i64 {
     let Some(text) = text else {
         return 0;
     };

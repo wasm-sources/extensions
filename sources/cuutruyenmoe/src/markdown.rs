@@ -2,7 +2,7 @@ use scraper::{ElementRef, Node};
 
 const INLINE_CHARS: [char; 6] = ['\\', '*', '_', '[', ']', '<'];
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (index, line) in input.split('\n').enumerate() {
         if index > 0 {
@@ -151,7 +151,11 @@ fn append_children(
                     append_element(out, element, bold);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -203,7 +207,7 @@ fn append_element(out: &mut String, element: ElementRef<'_>, bold: bool) {
     }
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, skip_first_heading_p: bool) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, skip_first_heading_p: bool) -> String {
     let mut raw = String::new();
     append_children(&mut raw, element, false, skip_first_heading_p);
     let mut lines = Vec::new();
@@ -227,13 +231,13 @@ pub fn element_to_markdown(element: ElementRef<'_>, skip_first_heading_p: bool) 
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl MarkdownDescription {
-    pub fn description_element(
+    pub(crate) fn description_element(
         &mut self,
         element: Option<ElementRef<'_>>,
         skip_first_heading_p: bool,
@@ -248,7 +252,7 @@ impl MarkdownDescription {
         }
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
             return;
         };
@@ -264,7 +268,7 @@ impl MarkdownDescription {
         self.last_is_inline = true;
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }

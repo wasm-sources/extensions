@@ -6,14 +6,14 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct Term {
+pub(crate) struct Term {
     pub name: String,
     pub slug: String,
     pub taxonomy: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     pub id: i64,
     pub slug: String,
     pub title: Rendered,
@@ -27,24 +27,24 @@ pub struct Manga {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Rendered {
+pub(crate) struct Rendered {
     pub rendered: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct MangaMeta {
+pub(crate) struct MangaMeta {
     #[serde(default)]
     pub meta: Option<InnerMeta>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct InnerMeta {
+pub(crate) struct InnerMeta {
     #[serde(default, rename = "alternative_title")]
     pub alternative_title: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Embedded {
+pub(crate) struct Embedded {
     #[serde(default, rename = "wp:featuredmedia")]
     pub featured_media: Option<Vec<FeaturedMedia>>,
     #[serde(rename = "wp:term")]
@@ -52,24 +52,24 @@ pub struct Embedded {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct FeaturedMedia {
+pub(crate) struct FeaturedMedia {
     #[serde(default)]
     pub source_url: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Yoast {
+pub(crate) struct Yoast {
     #[serde(default)]
     pub og_image: Option<Vec<OgImage>>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct OgImage {
+pub(crate) struct OgImage {
     pub url: String,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct MangaUrl {
+pub(crate) struct MangaUrl {
     pub id: i64,
     pub slug: String,
 }
@@ -87,7 +87,7 @@ impl Embedded {
 
 impl Manga {
     #[must_use]
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.embedded
             .terms("type")
             .iter()
@@ -95,7 +95,7 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         let title = unescape(&self.title.rendered);
         let main = wholetext(&self.content.rendered).trim().to_owned();
         let mut description = main;
@@ -204,15 +204,24 @@ fn wholetext(html: &str) -> String {
         match node.value() {
             scraper::Node::Text(t) => out.push_str(t),
             scraper::Node::Element(el) if el.name().eq_ignore_ascii_case("br") => out.push('\n'),
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
     out
 }
 
-pub fn memo_id(memo: &Map<String, Value>) -> Option<String> {
+pub(crate) fn memo_id(memo: &Map<String, Value>) -> Option<String> {
     memo.get("id").map(|value| match value {
         Value::String(text) => text.clone(),
-        other => other.to_string(),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::Array(_)
+        | Value::Object(_)) => other.to_string(),
     })
 }

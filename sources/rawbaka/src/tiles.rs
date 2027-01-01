@@ -7,11 +7,11 @@ use image::{GenericImage, GenericImageView, ImageReader, RgbaImage};
 const GRID: u32 = 3;
 const JPEG_QUALITY: u8 = 90;
 
-pub fn descramble_jpeg(bytes: &[u8], order: &[u32]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble_jpeg(bytes: &[u8], order: &[u32]) -> Result<Vec<u8>, SourceError> {
     let reader = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("guess image format: {error}")))?;
-    let image = reader.decode().map_err(|_| SourceError::Io {
+    let image = reader.decode().map_err(|_error| SourceError::Io {
         host_unreachable: false,
     })?;
     let image = image.to_rgba8();
@@ -56,7 +56,7 @@ mod tests {
 
     fn tiles() -> RgbaImage {
         let mut image = RgbaImage::new(9, 9);
-        let grid = GRID as usize;
+        let grid = usize::try_from(GRID).unwrap();
         for (index, pixel) in image.pixels_mut().enumerate() {
             let x = index % 9;
             let y = index / 9;
@@ -87,6 +87,6 @@ mod tests {
             .write_to(&mut Cursor::new(&mut bytes), ImageFormat::Png)
             .unwrap();
         let out = descramble_jpeg(&bytes, &[0, 1, 2, 3, 4, 5, 6, 7, 8]).unwrap();
-        assert_eq!(&out[..2], &[0xFF, 0xD8]);
+        assert_eq!(out.get(..2).unwrap(), &[0xFF, 0xD8]);
     }
 }

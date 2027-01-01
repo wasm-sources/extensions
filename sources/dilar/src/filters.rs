@@ -24,7 +24,7 @@ const STATUS: [(&str, &str); 5] = [
 ];
 
 #[derive(Clone, Deserialize)]
-pub struct Group {
+pub(crate) struct Group {
     name: String,
     categories: Vec<Category>,
 }
@@ -92,7 +92,8 @@ fn child(changes: &[FilterChange], group: usize, index: usize) -> Option<&Filter
 
 impl Dilar {
     async fn groups(&self) -> Result<Vec<Group>> {
-        if let Some(groups) = self.categories.lock().map_err(error)?.clone() {
+        let cached = self.categories.lock().map_err(error)?.clone();
+        if let Some(groups) = cached {
             return Ok(groups);
         }
         let groups: Vec<Group> = self
@@ -121,7 +122,7 @@ impl Dilar {
             );
             return Ok(list);
         }
-        let _ = self.groups().await;
+        let _preload = self.groups().await;
         list.extend([
             Filter::Separator {
                 name: String::new(),

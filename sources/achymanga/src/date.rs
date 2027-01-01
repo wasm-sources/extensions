@@ -49,7 +49,7 @@ fn shift(now: DateTime<Utc>, amount: i64, unit: &Unit) -> Option<DateTime<Utc>> 
     }
 }
 
-pub fn relative_date(text: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn relative_date(text: Option<&str>, now_ms: i64) -> i64 {
     let Some(captures) = text.and_then(|raw| RELATIVE_DATE_REGEX.captures(raw)) else {
         return 0;
     };

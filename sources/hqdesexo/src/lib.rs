@@ -81,7 +81,7 @@ fn encode_query(value: &str) -> String {
     for byte in value.bytes() {
         if !(0x20..0x7f).contains(&byte) || b" \"'<>#&=".contains(&byte) {
             use std::fmt::Write as _;
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -409,7 +409,7 @@ impl Source for HqDeSexo {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

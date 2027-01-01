@@ -368,7 +368,7 @@ fn encode_query_value(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'*') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -528,8 +528,14 @@ impl Source for Mangafive {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let sort = SORTS[sort_index(filters)].1;
-        let genre = GENRES[genre_index(filters)].1;
+        let sort = SORTS
+            .get(sort_index(filters))
+            .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+            .1;
+        let genre = GENRES
+            .get(genre_index(filters))
+            .ok_or_else(|| SourceError::Other("invalid GENRES index".to_owned()))?
+            .1;
         let url = if query.trim().is_empty() {
             format!(
                 "{BASE_URL}/genre/{}?p={page}&order={}",
@@ -568,7 +574,10 @@ impl Source for Mangafive {
         }
         let hide_locked = self.is_hide_locked();
         let mut texts = vec![text];
-        let mut next = has_next_page(&Html::parse_document(&texts[0]));
+        let mut next =
+            has_next_page(&Html::parse_document(texts.first().ok_or_else(|| {
+                SourceError::Other("invalid texts index".to_owned())
+            })?));
         let mut page = 1;
         while next {
             page += 1;
@@ -678,7 +687,7 @@ impl Source for Mangafive {
         let image_url = url.split('#').next().unwrap_or(&url).to_owned();
         let fetched = self.fetch_to_file(&image_url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -692,7 +701,7 @@ fn cty_value(cty: Option<&Value>) -> Option<i64> {
     match cty? {
         Value::Number(number) => number.as_i64(),
         Value::String(text) => text.trim().parse().ok(),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -702,7 +711,7 @@ fn encode_path_segment(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

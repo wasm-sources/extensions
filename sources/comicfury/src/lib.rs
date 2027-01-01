@@ -259,7 +259,8 @@ impl Comicfury {
         }
 
         for (index, chapter) in chapters.iter_mut().enumerate() {
-            chapter.chapter_number = u16::try_from(index).map_or(f32::from(u16::MAX), f32::from);
+            chapter.chapter_number =
+                u16::try_from(index).map_or_else(|_| f32::from(u16::MAX), f32::from);
         }
         chapters.reverse();
         Ok(chapters)
@@ -624,7 +625,7 @@ fn parse_document(response: &Response) -> Html {
 }
 
 fn decode_html(body: &[u8]) -> String {
-    let head = &body[..body.len().min(4096)];
+    let head = body.get(..4096).unwrap_or(body);
     if let Some(pattern) = &*META_CHARSET
         && let Some(captures) = pattern.captures(&String::from_utf8_lossy(head))
         && let Some(charset) = captures.get(1)
@@ -680,7 +681,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -753,20 +759,22 @@ fn encode(value: &str, keep_percent: bool, uri_style: bool) -> String {
 
 fn push_percent(out: &mut String, byte: u8) {
     use std::fmt::Write as _;
-    let _ = write!(out, "%{byte:02X}");
+    let _formatted = write!(out, "%{byte:02X}");
 }
 
 fn strip_ordinals(text: &str) -> String {
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     let mut index = 0;
-    while index < chars.len() {
-        let ch = chars[index];
+    while let Some(&ch) = chars.get(index) {
         if ch == ',' {
             index += 1;
             continue;
         }
-        let after_digit = index > 0 && chars[index - 1].is_ascii_digit();
+        let after_digit = index
+            .checked_sub(1)
+            .and_then(|i| chars.get(i))
+            .is_some_and(char::is_ascii_digit);
         let suffix = chars
             .get(index..index + 2)
             .map(|pair| pair.iter().collect::<String>());
@@ -833,7 +841,7 @@ fn parse_parts(text: &str) -> Option<DateParts> {
     let month_position = tokens
         .iter()
         .position(|token| month_number(token).is_some())?;
-    let month = month_number(tokens[month_position])?;
+    let month = month_number(tokens.get(month_position)?)?;
     let (day_token, year_token) = match month_position {
         0 => (tokens.get(1)?, tokens.get(2)?),
         1 => (tokens.first()?, tokens.get(2)?),
@@ -858,8 +866,8 @@ fn parse_clock(tokens: &[&str]) -> Option<(u32, u32)> {
     if tokens.len() < 5 {
         return Some((0, 0));
     }
-    let meridiem = tokens[4].to_ascii_lowercase();
-    let (hour, minute) = tokens[3].split_once(':')?;
+    let meridiem = tokens.get(4)?.to_ascii_lowercase();
+    let (hour, minute) = tokens.get(3)?.split_once(':')?;
     let mut hour = hour.parse::<u32>().ok()?;
     let minute = minute.parse::<u32>().ok()?;
     if hour == 0 || hour > 12 || minute > 59 {
@@ -1042,7 +1050,7 @@ impl Source for Comicfury {
         }
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -40,7 +40,7 @@ fn make_manga(title: String, raw_url: &str, thumbnail_url: Option<String>) -> SM
     }
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_sel = selector("div[role=link]")?;
     let image_sel = selector(r#"img[src*="api.akayamedia.com/content/"]"#)?;
     let link_sel = selector(r#"a[href*="/serie/"]"#)?;
@@ -94,7 +94,7 @@ fn title_from(link: ElementRef<'_>) -> Result<String, SourceError> {
         .unwrap_or_default())
 }
 
-pub fn parse_livewire_manga_list(html: &str, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_livewire_manga_list(html: &str, base: &Url) -> Result<MangasPage, SourceError> {
     let doc = Html::parse_document(html);
     let link_sel = selector(r#"a[href*="/serie/"]"#)?;
     let image_sel = selector("img")?;
@@ -161,7 +161,7 @@ fn author_names(doc: &Html) -> Result<Vec<String>, SourceError> {
     Ok(names)
 }
 
-pub fn parse_manga_details(doc: &Html) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(doc: &Html) -> Result<SManga, SourceError> {
     let header_sel = selector("header.masthead > div.container > div.row")?;
     let status_sel = selector("span.text-sm.whitespace-nowrap")?;
     let description_sel = selector("p.text-gray-500.text-sm")?;
@@ -216,7 +216,7 @@ fn parse_date(date: Option<&str>) -> i64 {
         .map_or(0, |start| start.timestamp_millis())
 }
 
-pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = selector("#chapters-container a[href*=\"/chapter/\"]")?;
     let date_sel = selector("span.text-gray-300.text-sm")?;
     let mut chapters = Vec::new();
@@ -252,7 +252,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
-pub fn format_chapters(chapters: Vec<SChapter>) -> Vec<SChapter> {
+pub(crate) fn format_chapters(chapters: Vec<SChapter>) -> Vec<SChapter> {
     let mut unique: Vec<SChapter> = Vec::new();
     for chapter in chapters {
         if unique.iter().any(|existing| existing.url == chapter.url) {
@@ -272,7 +272,7 @@ pub fn format_chapters(chapters: Vec<SChapter>) -> Vec<SChapter> {
         .collect()
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let image_sel = selector("img")?;
     let script_sel = selector("script")?;
     let mut urls: Vec<String> = Vec::new();
@@ -366,9 +366,9 @@ mod tests {
         ];
         let formatted = format_chapters(chapters);
         assert_eq!(formatted.len(), 2);
-        assert_eq!(formatted[0].url, "/chapter/1");
-        assert_eq!(formatted[0].name, "Cap 2");
-        assert_eq!(formatted[1].name, "Cap 1");
+        assert_eq!(formatted.first().unwrap().url, "/chapter/1");
+        assert_eq!(formatted.first().unwrap().name, "Cap 2");
+        assert_eq!(formatted.get(1).unwrap().name, "Cap 1");
     }
 
     #[test]
@@ -384,11 +384,11 @@ mod tests {
         let script = r#"var chapterData = {"images":[{"image":"b.png","order_sort":2},{"image":"a.png","order_sort":1}]};"#;
         let pages = images_from_script(script);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://api.akayamedia.com/chapters/a.png")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://api.akayamedia.com/chapters/b.png")
         );
     }

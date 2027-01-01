@@ -1,4 +1,4 @@
-pub struct Intl {
+pub(crate) struct Intl {
     pub status: &'static str,
     pub status_all: &'static str,
     pub status_ongoing: &'static str,
@@ -99,7 +99,7 @@ const JA: Intl = Intl {
 };
 
 #[must_use]
-pub fn for_lang(lang: &str) -> &'static Intl {
+pub(crate) fn for_lang(lang: &str) -> &'static Intl {
     match lang {
         "vi" => &VI,
         "id" => &ID,

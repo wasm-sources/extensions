@@ -319,7 +319,7 @@ impl Source for Renascans {
         if let Some(genres) = self.cached_genres() {
             return Ok(build_filter_list(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(build_filter_list(None))
     }
 
@@ -446,7 +446,7 @@ impl Source for Renascans {
         }
         let fetched = response.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

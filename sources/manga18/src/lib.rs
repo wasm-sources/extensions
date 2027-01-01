@@ -181,7 +181,7 @@ impl Manga18 {
             return Vec::new();
         }
         if self.cached_tags().is_none() {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             return vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }];
@@ -340,7 +340,7 @@ impl Source for Manga18 {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -366,7 +366,11 @@ mod tests {
     fn search_urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Manga18::new(sites::site("eighteenporncomic").unwrap(), net, clock);
+        let source = Manga18::new(
+            sites::site("eighteenporncomic").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             source.search_url(1, " love ", None, None)?.as_str(),
             "https://18porncomic.com/list-manga/1?search=love"

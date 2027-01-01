@@ -3,7 +3,7 @@ use chrono_tz::Asia::Tokyo;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ComicData {
+pub(crate) struct ComicData {
     #[serde(rename = "serial_comic_id")]
     pub serial_comic_id: i32,
     #[serde(rename = "story_number")]
@@ -11,13 +11,13 @@ pub struct ComicData {
 }
 
 #[derive(Deserialize)]
-pub struct ComicPage {
+pub(crate) struct ComicPage {
     pub name: String,
     pub seed: String,
     pub size: i32,
 }
 
-pub fn parse_chapter_date(text: &str) -> i64 {
+pub(crate) fn parse_chapter_date(text: &str) -> i64 {
     NaiveDate::parse_from_str(text, "%Y/%m/%d")
         .ok()
         .and_then(|date| date.and_hms_opt(0, 0, 0))

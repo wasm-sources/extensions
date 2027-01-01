@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[(&str, &str)] = &[
     ("Default", ""),
     ("Latest Update", "latest_update"),
     ("Newest", "newest"),
@@ -12,7 +12,7 @@ pub const SORT_OPTIONS: &[(&str, &str)] = &[
     ("Trending This Year", "trending-year"),
 ];
 
-pub const TYPE_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const TYPE_OPTIONS: &[(&str, &str)] = &[
     ("All types", ""),
     ("Manhwa", "Manhwa"),
     ("Manga", "Manga"),
@@ -20,7 +20,7 @@ pub const TYPE_OPTIONS: &[(&str, &str)] = &[
     ("Webtoons", "Webtoons"),
 ];
 
-pub const STATUS_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("All statuses", ""),
     ("Ongoing", "on-going"),
     ("Completed", "end"),
@@ -28,7 +28,7 @@ pub const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("Canceled", "canceled"),
 ];
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
 fn labels(options: &[(&str, &str)]) -> Vec<String> {
     options
@@ -38,7 +38,7 @@ fn labels(options: &[(&str, &str)]) -> Vec<String> {
 }
 
 #[must_use]
-pub fn filter_list(sort_state: i32) -> Vec<Filter> {
+pub(crate) fn filter_list(sort_state: i32) -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort by".to_owned(),
@@ -75,7 +75,7 @@ fn selected<'a>(changes: &[FilterChange], position: i32, options: &'a [(&str, &s
 }
 
 #[must_use]
-pub fn url_parameters<'a>(
+pub(crate) fn url_parameters<'a>(
     changes: &'a [FilterChange],
     genres: Option<&'a [(String, String)]>,
 ) -> Vec<(&'static str, String)> {
@@ -109,7 +109,7 @@ pub fn url_parameters<'a>(
 }
 
 #[must_use]
-pub fn sort_state(default: &str) -> i32 {
+pub(crate) fn sort_state(default: &str) -> i32 {
     let index = SORT_OPTIONS
         .iter()
         .position(|(_, value)| *value == default)
@@ -125,17 +125,29 @@ mod tests {
     fn filter_list_matches_the_original() {
         let filters = filter_list(0);
         assert_eq!(filters.len(), 5);
-        match &filters[0] {
+        match filters.first().unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Sort by");
-                assert_eq!(values[0], "Default");
-                assert_eq!(values[8], "Trending This Year");
+                assert_eq!(*values.first().unwrap(), "Default");
+                assert_eq!(*values.get(8).unwrap(), "Trending This Year");
             }
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match &filters[4] {
+        match filters.get(4).unwrap() {
             Filter::Header { name } => assert_eq!(name, FILTER_HINT),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 

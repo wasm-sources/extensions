@@ -24,18 +24,18 @@ fn unescape(text: &str) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct WordPress {
+pub(crate) struct WordPress {
     pub id: i32,
 }
 
 #[derive(Deserialize)]
-pub struct Listing {
+pub(crate) struct Listing {
     pub items: Vec<Series>,
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     id: i32,
     title: String,
     url: String,
@@ -43,7 +43,7 @@ pub struct Series {
 }
 
 impl Listing {
-    pub fn page(self) -> Result<MangasPage, SourceError> {
+    pub(crate) fn page(self) -> Result<MangasPage, SourceError> {
         let size = Regex::new(r"-[0-9]+x[0-9]+(\.[a-zA-Z0-9_]+)$").map_err(other)?;
         let mangas = self
             .items
@@ -86,7 +86,7 @@ fn names(terms: Vec<Term>) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct Details {
+pub(crate) struct Details {
     id: i32,
     title: String,
     slug: String,
@@ -106,7 +106,7 @@ pub struct Details {
 }
 
 impl Details {
-    pub fn update(self) -> MangaUpdate {
+    pub(crate) fn update(self) -> MangaUpdate {
         let mut description = unescape(self.description.as_deref().unwrap_or_default())
             .trim()
             .to_owned();
@@ -194,12 +194,12 @@ fn decode(encoded: &str) -> Result<String, SourceError> {
     String::from_utf8(bytes).map_err(other)
 }
 
-pub fn gated(html: &Html) -> Result<bool, SourceError> {
+pub(crate) fn gated(html: &Html) -> Result<bool, SourceError> {
     let selector = Selector::parse(".cf-turnstile, .g-recaptcha").map_err(other)?;
     Ok(html.select(&selector).next().is_some())
 }
 
-pub fn pages(html: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(html: &Html) -> Result<Vec<Page>, SourceError> {
     let selector = Selector::parse(".ao-reader-images__img[data-src]").map_err(other)?;
     html.select(&selector)
         .enumerate()

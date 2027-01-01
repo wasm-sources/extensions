@@ -39,7 +39,12 @@ pub(crate) fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -368,8 +373,8 @@ fn split_combinators(input: &str) -> Vec<(Option<Combinator>, &str)> {
     let mut next_comb: Option<Combinator> = None;
     let bytes = input.as_bytes();
     let mut i = 0;
-    while i < bytes.len() {
-        match bytes[i] {
+    while let Some(&byte) = bytes.get(i) {
+        match byte {
             b'(' => parens += 1,
             b')' => parens = parens.saturating_sub(1),
             b'[' => brackets += 1,
@@ -380,8 +385,8 @@ fn split_combinators(input: &str) -> Vec<(Option<Combinator>, &str)> {
                     steps.push((next_comb, token));
                 }
                 let mut comb = Combinator::Descendant;
-                while i < bytes.len() {
-                    match bytes[i] {
+                while let Some(&byte) = bytes.get(i) {
+                    match byte {
                         b'>' => comb = Combinator::Child,
                         b'+' => comb = Combinator::AdjacentSibling,
                         b'~' => comb = Combinator::GeneralSibling,

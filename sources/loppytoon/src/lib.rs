@@ -71,7 +71,7 @@ impl LoppyToon {
             summary: Some(current.clone()),
             visible: true,
             enabled: true,
-            current_value: Some(current.clone()),
+            current_value: Some(current),
             default: Some(DEFAULT_BASE_URL.to_owned()),
             dialog_title: Some(PREF_TITLE.to_owned()),
             dialog_message: Some(PREF_DIALOG_MESSAGE.to_owned()),
@@ -334,7 +334,7 @@ impl Source for LoppyToon {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

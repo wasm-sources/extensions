@@ -8,7 +8,7 @@ const GRID: u32 = 4;
 const TILE_STEP: u32 = 8;
 const JPEG_QUALITY: u8 = 90;
 
-pub fn descramble_jpeg(bytes: &[u8], permutation: &[usize]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble_jpeg(bytes: &[u8], permutation: &[usize]) -> Result<Vec<u8>, SourceError> {
     let image = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("could not guess image format: {error}")))?
@@ -52,10 +52,10 @@ fn unscramble(image: &RgbaImage, permutation: &[usize]) -> Result<RgbaImage, Sou
 }
 
 fn tile_origin(index: usize, tile_width: u32, tile_height: u32) -> Result<(u32, u32), SourceError> {
-    let column = u32::try_from(index % GRID as usize)
-        .map_err(|error| SourceError::Other(format!("tile column: {error}")))?;
-    let row = u32::try_from(index / GRID as usize)
-        .map_err(|error| SourceError::Other(format!("tile row: {error}")))?;
+    let index =
+        u32::try_from(index).map_err(|error| SourceError::Other(format!("tile index: {error}")))?;
+    let column = index % GRID;
+    let row = index / GRID;
     Ok((column * tile_width, row * tile_height))
 }
 

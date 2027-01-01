@@ -2,7 +2,7 @@ use ext_common::api::SourceError;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
-pub const SEARCH_QUERY: &str = "
+pub(crate) const SEARCH_QUERY: &str = "
 query searchTachiyomiManga(
   $query: String,
   $type: MangaTachiyomiSearchTypeFilter,
@@ -50,7 +50,7 @@ query searchTachiyomiManga(
 }
 ";
 
-pub const FILTERS_QUERY: &str = "
+pub(crate) const FILTERS_QUERY: &str = "
 query fetchTachiyomiSearchFilters {
   mangaTachiyomiSearchFilters {
     labels {
@@ -66,7 +66,7 @@ query fetchTachiyomiSearchFilters {
 }
 ";
 
-pub const DETAILS_QUERY: &str = "
+pub(crate) const DETAILS_QUERY: &str = "
 query fetchTachiyomiManga($mangaId: ID!) {
   mangaTachiyomiInfo(mangaId: $mangaId) {
     id
@@ -116,7 +116,7 @@ query fetchTachiyomiManga($mangaId: ID!) {
 }
 ";
 
-pub const CHAPTERS_QUERY: &str = "
+pub(crate) const CHAPTERS_QUERY: &str = "
 query fetchTachiyomiChapters(
   $mangaId: ID!
 ) {
@@ -144,7 +144,7 @@ query fetchTachiyomiChapters(
 }
 ";
 
-pub const PAGES_QUERY: &str = "
+pub(crate) const PAGES_QUERY: &str = "
 query fetchTachiyomiChapterPages(
   $mangaId: ID!,
   $chapterId: ID!
@@ -170,7 +170,7 @@ struct GraphQlRequest<'a, V: Serialize> {
 
 #[derive(Debug, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchTachiyomiMangaVariables {
+pub(crate) struct SearchTachiyomiMangaVariables {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none", rename = "type")]
@@ -192,7 +192,7 @@ pub struct SearchTachiyomiMangaVariables {
 }
 
 #[derive(Debug, PartialEq, Eq, Serialize)]
-pub struct ExcludeInclude {
+pub(crate) struct ExcludeInclude {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub include: Vec<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -201,38 +201,38 @@ pub struct ExcludeInclude {
 
 impl ExcludeInclude {
     #[must_use]
-    pub fn into_non_empty(self) -> Option<Self> {
+    pub(crate) fn into_non_empty(self) -> Option<Self> {
         (!self.include.is_empty() || !self.exclude.is_empty()).then_some(self)
     }
 }
 
 #[derive(Debug, PartialEq, Eq, Serialize)]
-pub struct OrderByDto {
+pub(crate) struct OrderByDto {
     pub direction: &'static str,
     pub field: &'static str,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FetchTachiyomiMangaVariables<'a> {
+pub(crate) struct FetchTachiyomiMangaVariables<'a> {
     pub manga_id: &'a str,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FetchTachiyomiChaptersVariables<'a> {
+pub(crate) struct FetchTachiyomiChaptersVariables<'a> {
     pub manga_id: &'a str,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FetchTachiyomiChapterPagesVariables<'a> {
+pub(crate) struct FetchTachiyomiChapterPagesVariables<'a> {
     pub manga_id: &'a str,
     pub chapter_id: &'a str,
 }
 
 #[derive(Serialize)]
-pub struct EmptyObject {}
+pub(crate) struct EmptyObject {}
 
 #[derive(Deserialize)]
 struct GraphQlResponse<T> {
@@ -245,7 +245,7 @@ struct GraphQlError {
     message: String,
 }
 
-pub fn graphql_body<V: Serialize>(
+pub(crate) fn graphql_body<V: Serialize>(
     operation_name: &str,
     query: &str,
     variables: V,
@@ -258,7 +258,7 @@ pub fn graphql_body<V: Serialize>(
     .map_err(|error| SourceError::Other(format!("serialize graphql request: {error}")))
 }
 
-pub fn parse_graphql<T: DeserializeOwned>(body: &str) -> Result<T, SourceError> {
+pub(crate) fn parse_graphql<T: DeserializeOwned>(body: &str) -> Result<T, SourceError> {
     let envelope: GraphQlResponse<T> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("parse graphql response: {error}")))?;
     if let Some(errors) = envelope.errors

@@ -243,7 +243,7 @@ impl Source for MangAdventure {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -269,7 +269,11 @@ mod tests {
     fn search_url_includes_all_uri_filters() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = MangAdventure::new(sites::site("arcrelight").unwrap(), net, clock);
+        let source = MangAdventure::new(
+            sites::site("arcrelight").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             source.search_url(1, "love", &[])?.as_str(),
             "https://arc-relight.com/api/v2/series?page=1&title=love&author=&artist=&status=Any&sort=&categories="

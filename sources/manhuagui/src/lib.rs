@@ -22,7 +22,7 @@ use crate::filters::{FILTERS, RANK_PREFIX, SORT, uri_part};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 4] = &[
     ("www.manhuagui.com", "https://www.manhuagui.com"),
     ("tw.manhuagui.com", "https://tw.manhuagui.com"),
     ("www.mhgui.com", "https://www.mhgui.com"),
@@ -101,7 +101,7 @@ impl Manhuagui {
             .prefs
             .lock()
             .map_or(0, |prefs| prefs.mirror.min(MIRRORS.len() - 1));
-        MIRRORS[mirror].1
+        MIRRORS.get(mirror).unwrap_or(&MIRRORS[0]).1
     }
 
     fn show_r18(&self) -> bool {
@@ -323,7 +323,7 @@ impl Source for Manhuagui {
                     .header("Referer", manga.url.clone())
                     .header("X-Requested-With", "XMLHttpRequest")
             };
-            let _ = self
+            let _response = self
                 .net
                 .send(ajax(Request::post(
                     format!(
@@ -333,7 +333,7 @@ impl Source for Manhuagui {
                     Vec::new(),
                 )))
                 .await;
-            let _ = self
+            let _response = self
                 .net
                 .send(ajax(Request::get(format!(
                     "{}/tools/vote.ashx?act=get&bid={gallery_id}",
@@ -394,7 +394,7 @@ impl Source for Manhuagui {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

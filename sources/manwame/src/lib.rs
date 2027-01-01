@@ -45,7 +45,7 @@ const AREAS: &[(&str, &str)] = &[
     ("韩国", "hanguo"),
 ];
 const STATES: &[(&str, &str)] = &[("全部", ""), ("连载", "lianzai"), ("完结", "wanjie")];
-const ORDERS: &[(&str, &str)] = &[
+const ORDERS: &[(&str, &str); 6] = &[
     ("热门人气", "views"),
     ("更新时间", "update"),
     ("今日排行", "ranking/type/today"),
@@ -119,7 +119,7 @@ fn okhttp_encode(input: &str) -> String {
         if ch.is_ascii_graphic() && !EXCLUDED.contains(&ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -205,7 +205,7 @@ fn category_url(state: &SearchState, page: i32) -> String {
         url.push('/');
         url.push_str(value);
     }
-    let _ = write!(url, "/page/{page}?format=json");
+    let _formatted = write!(url, "/page/{page}?format=json");
     url
 }
 
@@ -589,7 +589,7 @@ impl Source for Manwame {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

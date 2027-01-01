@@ -22,7 +22,7 @@ const STATUS_COMPLETED: i32 = 2;
 static ALT_DELIMITER: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"[|/•,;]").ok());
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub html: String,
     #[serde(rename = "mas")]
     pub has_next: bool,
@@ -45,7 +45,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.to_string()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize(&raw)
@@ -94,7 +99,7 @@ fn texts(scope: ElementRef<'_>, css: &str) -> Result<Vec<String>, SourceError> {
         .collect())
 }
 
-pub fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let mut mangas = Vec::new();
     for element in select_all(root, ".series-card")? {
@@ -112,7 +117,7 @@ pub fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> 
     })
 }
 
-pub fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let mut mangas = Vec::new();
     for element in select_all(doc.root_element(), "a.up-card")? {
         let href = abs_url(base, element, "href");
@@ -141,7 +146,7 @@ pub fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let mut mangas = Vec::new();
     for element in select_all(root, "a.lib-card")? {
@@ -159,7 +164,7 @@ pub fn parse_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title = element_text(required(root, ".sr-info > h1")?);
     let thumbnail_url = first(root, "img.sr-cover")?.map(|img| abs_url(base, img, "src"));
@@ -268,7 +273,7 @@ fn credit(meta: Option<ElementRef<'_>>, label: &str) -> Result<Option<String>, S
     Ok(Some(names.join(", ")))
 }
 
-pub fn manga_id(doc: &Html) -> Option<String> {
+pub(crate) fn manga_id(doc: &Html) -> Option<String> {
     doc.root_element()
         .select(&Selector::parse("#item-rating").ok()?)
         .next()
@@ -276,7 +281,7 @@ pub fn manga_id(doc: &Html) -> Option<String> {
         .map(str::to_owned)
 }
 
-pub fn parse_chapters(html: &str, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(html: &str, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let fragment = Html::parse_fragment(html);
     let mut chapters = Vec::new();
     for element in select_all(fragment.root_element(), "[id^=chapter-card]")? {
@@ -296,7 +301,7 @@ pub fn parse_chapters(html: &str, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let mut pages = Vec::new();
     for (index, image) in select_all(doc.root_element(), "#all img")?
         .into_iter()
@@ -325,7 +330,7 @@ fn month_number(name: &str) -> Option<u32> {
         .and_then(|index| u32::try_from(index + 1).ok())
 }
 
-pub fn parse_chapter_date(raw: &str) -> i64 {
+pub(crate) fn parse_chapter_date(raw: &str) -> i64 {
     let mut parts = raw.split_whitespace();
     let (Some(day), Some(month), Some(year), None) =
         (parts.next(), parts.next(), parts.next(), parts.next())

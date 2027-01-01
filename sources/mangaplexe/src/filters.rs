@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const THEMES: usize = 1;
+pub(crate) const THEMES: usize = 1;
 
 const SERIES: &[(&str, &str)] = &[
     ("Adventure Time", "adventure-time-hentai"),
@@ -114,14 +114,14 @@ const SERIES: &[(&str, &str)] = &[
     ("Zootopia", "zootopia-hentai"),
 ];
 
-pub fn series_slug(state: usize) -> Option<&'static str> {
+pub(crate) fn series_slug(state: usize) -> Option<&'static str> {
     state
         .checked_sub(2)
         .and_then(|index| SERIES.get(index))
         .map(|(_, slug)| *slug)
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![Filter::Select {
         name: "Catégorie".to_owned(),
         values: std::iter::once("Héroïnes")
@@ -133,7 +133,7 @@ pub fn filter_list() -> Vec<Filter> {
     }]
 }
 
-pub fn selected_state(changes: &[FilterChange]) -> usize {
+pub(crate) fn selected_state(changes: &[FilterChange]) -> usize {
     changes
         .iter()
         .find(|change| change.position == 0)
@@ -159,17 +159,23 @@ mod tests {
     fn the_category_filter_lists_every_option() {
         let filters = filter_list();
         assert_eq!(filters.len(), 1);
-        match &filters[0] {
+        match filters.first().unwrap() {
             Filter::Select {
                 values, default, ..
             } => {
                 assert_eq!(values.len(), 102);
-                assert_eq!(values[0], "Héroïnes");
-                assert_eq!(values[1], "Thèmes");
-                assert_eq!(values[101], "Zootopia");
+                assert_eq!(*values.first().unwrap(), "Héroïnes");
+                assert_eq!(*values.get(1).unwrap(), "Thèmes");
+                assert_eq!(*values.get(101).unwrap(), "Zootopia");
                 assert_eq!(*default, 0);
             }
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 

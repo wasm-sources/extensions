@@ -1,4 +1,4 @@
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("Selecione uma categoria", ""),
     ("Ben 10", "ben-10"),
     ("Blacknwhite", "blacknwhite"),
@@ -60,7 +60,7 @@ pub const CATEGORIES: &[(&str, &str)] = &[
     ("Y3DF", "y3df"),
 ];
 
-pub const TAGS: &[(&str, &str)] = &[
+pub(crate) const TAGS: &[(&str, &str)] = &[
     ("Selecione uma tag", ""),
     ("3D", "3d"),
     ("3D Comix", "3d-comix"),

@@ -205,6 +205,7 @@ fn parse_status(status: Option<&str>) -> i32 {
 
 fn chapter_number_f32(value: f64) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -218,6 +219,7 @@ fn format_chapter_number(number: Option<f64>) -> String {
     };
     if number.fract() == 0.0 {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "whole chapter numbers fit in i64"
         )]
@@ -330,7 +332,7 @@ fn content_urls(value: &Value) -> Vec<String> {
                 vec![text.clone()]
             }
         }
-        _ => Vec::new(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => Vec::new(),
     }
 }
 
@@ -668,7 +670,7 @@ impl Source for ReizuComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

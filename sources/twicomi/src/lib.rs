@@ -235,9 +235,13 @@ impl Source for Twicomi {
                 ascending: false,
             });
         let sort_index = usize::try_from(selection.index).unwrap_or(0);
-        let order_by = sorts
-            .get(sort_index)
-            .map_or(sorts[0].1, |(_, value)| *value);
+        let order_by = sorts.get(sort_index).map_or(
+            sorts
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid sorts index".to_owned()))?
+                .1,
+            |(_, value)| *value,
+        );
         let order = if selection.ascending { "asc" } else { "desc" };
         let mut url = format!("{API_URL}/{kind}/list?order_by={order_by}&order={order}");
         if !query.trim().is_empty() {
@@ -340,7 +344,7 @@ impl Source for Twicomi {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -351,6 +355,7 @@ impl Source for Twicomi {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -420,7 +425,7 @@ fn encode_query_value(value: &str) -> String {
             }
             _ => {
                 out.push('%');
-                let _ = write!(out, "{byte:02X}");
+                let _formatted = write!(out, "{byte:02X}");
             }
         }
     }

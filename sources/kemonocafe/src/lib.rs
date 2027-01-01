@@ -158,7 +158,10 @@ fn timestamp(date: NaiveDate) -> i64 {
 fn chapters(items: &[Chapter], comic: &Url) -> Result<Vec<SChapter>, SourceError> {
     let mut result = vec![];
     for c in items {
-        let first = &c.posts[0];
+        let first = c
+            .posts
+            .first()
+            .ok_or_else(|| SourceError::Other("invalid posts index".to_owned()))?;
         let url = Url::parse(&first.url).map_err(|e| SourceError::Other(e.to_string()))?;
         result.push(SChapter {
             url: stored(&url),
@@ -359,7 +362,9 @@ impl KemonoCafe {
             let (doc, base) = self.get_archive(&comic).await?;
             archive(&doc, &base)?
         };
-        let own = items.iter().find(|c| c.posts[0].url == start);
+        let own = items
+            .iter()
+            .find(|c| c.posts.first().is_some_and(|post| post.url == start));
         let chapterless = start
             == comic
                 .join("comic/")
@@ -380,8 +385,8 @@ impl KemonoCafe {
         let first = chapterless
             || items
                 .iter()
-                .min_by_key(|c| c.posts[0].date)
-                .is_some_and(|c| c.posts[0].url == start);
+                .min_by_key(|c| c.posts.first().map(|post| post.date))
+                .is_some_and(|c| c.posts.first().is_some_and(|post| post.url == start));
         let mut period = if first {
             None
         } else {
@@ -400,7 +405,7 @@ impl KemonoCafe {
                 let owner = items
                     .iter()
                     .find(|c| c.posts.iter().any(|p| p.url == post))
-                    .map(|c| c.posts[0].url.as_str());
+                    .and_then(|c| c.posts.first().map(|post| post.url.as_str()));
                 if let Some(owner) = owner {
                     current = Some(owner.into());
                 }
@@ -548,7 +553,7 @@ impl Source for KemonoCafe {
     ) -> Result<Fetched, SourceError> {
         let result = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(result)
     }

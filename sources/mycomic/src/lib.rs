@@ -279,7 +279,12 @@ fn build_search_url(
         ));
     }
     for (offset, filter) in URI_FILTERS.iter().enumerate() {
-        let state = usize::try_from(selections[offset + 1]).unwrap_or(usize::MAX);
+        let state = usize::try_from(
+            *selections
+                .get(offset + 1)
+                .ok_or_else(|| SourceError::Other("invalid selections index".to_owned()))?,
+        )
+        .unwrap_or(usize::MAX);
         if let Some((_, Some(value))) = filter.entries.get(state) {
             pairs.push((filter.key, (*value).to_owned()));
         }
@@ -297,7 +302,7 @@ fn build_search_url(
 }
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
-    Selector::parse(css).map_err(|_| SourceError::Other(format!("invalid selector {css}")))
+    Selector::parse(css).map_err(|_error| SourceError::Other(format!("invalid selector {css}")))
 }
 
 fn jsoup_text(element: ElementRef<'_>) -> String {
@@ -647,7 +652,7 @@ impl Source for Mycomic {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

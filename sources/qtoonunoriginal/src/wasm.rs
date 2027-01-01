@@ -6,17 +6,17 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::QtoonUnoriginal;
 
-const LANGS: &[&str] = &["en", "es", "fr", "pt-BR"];
+const LANGS: &[&str; 4] = &["en", "es", "fr", "pt-BR"];
 
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
+        .map(|(http, lang)| -> Box<dyn Source> {
             Box::new(QtoonUnoriginal::new(
                 lang,
                 Net::Host(http),
                 Arc::new(now_ms),
-            )) as Box<dyn Source>
+            ))
         })
         .collect()
 }

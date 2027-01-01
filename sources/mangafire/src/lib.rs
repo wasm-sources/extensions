@@ -474,7 +474,7 @@ impl Source for Mangafire {
     ) -> Result<Fetched, SourceError> {
         let result = self.fetch_media(&self.image_url(page).await?).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(result)
     }

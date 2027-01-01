@@ -4,17 +4,17 @@ use serde::Deserialize;
 use url::Url;
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct PopularResponse {
+pub(crate) struct PopularResponse {
     pub ranking: Vec<Ranking>,
 }
 
 #[derive(Deserialize)]
-pub struct Ranking {
+pub(crate) struct Ranking {
     pub id: i32,
     title: String,
     #[serde(default, rename = "main_image_url")]
@@ -23,7 +23,7 @@ pub struct Ranking {
 
 impl Ranking {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -34,7 +34,7 @@ impl Ranking {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     #[serde(default, rename = "next_page_number")]
     next_page_number: Option<i32>,
     #[serde(default, rename = "next_url")]
@@ -45,13 +45,13 @@ pub struct SeriesResponse {
 
 impl SeriesResponse {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.next_page_number.is_some() || self.next_url.is_some()
     }
 }
 
 #[derive(Deserialize)]
-pub struct StoreSearchResponse {
+pub(crate) struct StoreSearchResponse {
     #[serde(default, rename = "next_page_number")]
     next_page_number: Option<i32>,
     #[serde(default, rename = "next_url")]
@@ -62,13 +62,13 @@ pub struct StoreSearchResponse {
 
 impl StoreSearchResponse {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.next_page_number.is_some() || self.next_url.is_some()
     }
 }
 
 #[derive(Deserialize)]
-pub struct Product {
+pub(crate) struct Product {
     key: String,
     title: String,
     #[serde(default)]
@@ -83,7 +83,7 @@ pub struct Product {
 
 impl Product {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut memo = serde_json::Map::new();
         if self.official_work_id.is_none() {
             memo.insert(
@@ -110,7 +110,7 @@ impl Product {
 }
 
 #[derive(Deserialize)]
-pub struct OfficialWork {
+pub(crate) struct OfficialWork {
     pub id: i32,
     name: String,
     #[serde(default)]
@@ -131,7 +131,7 @@ pub struct OfficialWork {
 
 impl OfficialWork {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
         if let Some(raw) = &self.description {
             description.description_html(raw, "", false);
@@ -155,41 +155,41 @@ impl OfficialWork {
 }
 
 #[derive(Deserialize)]
-pub struct Image {
+pub(crate) struct Image {
     #[serde(default, rename = "main_big")]
     main_big: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Magazine {
+pub(crate) struct Magazine {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Genres {
+pub(crate) struct Genres {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct DetailsResponse {
+pub(crate) struct DetailsResponse {
     #[serde(rename = "official_work")]
     pub official_work: OfficialWork,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     #[serde(default)]
     pub episodes: Vec<Episodes>,
 }
 
 #[derive(Deserialize)]
-pub struct Episodes {
+pub(crate) struct Episodes {
     #[serde(default)]
     pub episode: Option<Episode>,
 }
 
 #[derive(Deserialize)]
-pub struct Episode {
+pub(crate) struct Episode {
     id: i32,
     #[serde(rename = "numbering_title")]
     numbering_title: String,
@@ -203,12 +203,12 @@ pub struct Episode {
 
 impl Episode {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.state.as_deref() != Some("readable")
     }
 
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let lock = if self.is_locked() { "🔒 " } else { "" };
         let subtitle = match &self.sub_title {
             Some(subtitle) if !subtitle.is_empty() => format!(": {subtitle}"),
@@ -224,20 +224,20 @@ impl Episode {
 }
 
 #[derive(Deserialize)]
-pub struct ProductResponse {
+pub(crate) struct ProductResponse {
     pub product: Product,
     #[serde(default)]
     pub variants: Vec<Variant>,
 }
 
 #[derive(Deserialize)]
-pub struct VolumeResponse {
+pub(crate) struct VolumeResponse {
     #[serde(default)]
     pub variants: Vec<Variant>,
 }
 
 #[derive(Deserialize)]
-pub struct Variant {
+pub(crate) struct Variant {
     sku: String,
     name: String,
     #[serde(default, rename = "permit_start_on")]
@@ -250,12 +250,12 @@ pub struct Variant {
 
 impl Variant {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.purchased_at.is_none() && self.price.as_ref().and_then(|price| price.value) != Some(0)
     }
 
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let lock = if self.is_locked() { "🔒 " } else { "" };
         SChapter {
             url: self.sku.clone(),
@@ -267,25 +267,25 @@ impl Variant {
 }
 
 #[derive(Deserialize)]
-pub struct Price {
+pub(crate) struct Price {
     #[serde(default)]
     value: Option<i32>,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     #[serde(rename = "reading_episode")]
     pub reading_episode: ReadingEpisode,
 }
 
 #[derive(Deserialize)]
-pub struct ReadingEpisode {
+pub(crate) struct ReadingEpisode {
     #[serde(default)]
     pub pages: Option<Vec<Page>>,
 }
 
 #[derive(Deserialize)]
-pub struct Page {
+pub(crate) struct Page {
     pub url: String,
     #[serde(default)]
     pub key: Option<String>,
@@ -298,13 +298,13 @@ const fn default_grid_size() -> u32 {
 }
 
 #[derive(Deserialize)]
-pub struct CategoryResponse {
+pub(crate) struct CategoryResponse {
     #[serde(default)]
     pub categories: Vec<Category>,
 }
 
 #[derive(Deserialize)]
-pub struct Category {
+pub(crate) struct Category {
     pub name: String,
 }
 
@@ -319,7 +319,7 @@ fn genre_names(categories: Option<&Vec<Genres>>, tags: Option<&Vec<Genres>>) -> 
 }
 
 #[must_use]
-pub fn strip_two_segments(raw: &str) -> String {
+pub(crate) fn strip_two_segments(raw: &str) -> String {
     let Ok(mut parsed) = Url::parse(raw) else {
         return raw.to_owned();
     };

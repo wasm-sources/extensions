@@ -167,7 +167,7 @@ impl MangaTime {
             body.into_bytes(),
         )
         .header("Content-Type", "application/json");
-        let _ = self.net.send(request).await;
+        let _response = self.net.send(request).await;
     }
 
     async fn fetch_to_file(&self, url: &str) -> Result<Fetched, SourceError> {
@@ -183,12 +183,12 @@ impl MangaTime {
 fn encode_query(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || matches!(character, '-' | '.' | '_' | '~') {
             out.push(character);
         } else {
             out.push('%');
-            let _ = write!(out, "{byte:02X}");
+            let _formatted = write!(out, "{byte:02X}");
         }
     }
     out
@@ -369,7 +369,7 @@ impl Source for MangaTime {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -426,7 +426,9 @@ mod tests {
             "/manga/blue-lock"
         );
         assert_eq!(
-            path_segments("https://mangatime.org/manga/blue-lock/chapter/370")[3],
+            *path_segments("https://mangatime.org/manga/blue-lock/chapter/370")
+                .get(3)
+                .unwrap(),
             "370"
         );
     }

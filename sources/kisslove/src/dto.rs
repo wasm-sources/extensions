@@ -4,14 +4,14 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PagedManga {
+pub(crate) struct PagedManga {
     pub current_page: i64,
     pub items: Vec<Manga>,
     pub total_pages: i64,
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     pub artists: Option<String>,
     pub authors: Option<String>,
     #[serde(default)]
@@ -29,7 +29,7 @@ pub struct Manga {
 }
 
 impl Manga {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
@@ -46,14 +46,14 @@ impl Manga {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ListPagedManga {
+pub(crate) struct ListPagedManga {
     pub current_page: i64,
     pub items: Vec<MangaEntry>,
     pub total_pages: i64,
 }
 
 #[derive(Deserialize)]
-pub struct MangaEntry {
+pub(crate) struct MangaEntry {
     pub artists: Option<String>,
     pub authors: Option<String>,
     pub cover: String,
@@ -69,7 +69,7 @@ pub struct MangaEntry {
 }
 
 impl MangaEntry {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
@@ -85,7 +85,7 @@ impl MangaEntry {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(rename = "chapter")]
     pub number: f64,
     pub id: i64,
@@ -95,7 +95,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn chapter_name(&self) -> String {
+    pub(crate) fn chapter_name(&self) -> String {
         self.name
             .as_deref()
             .map(str::trim)
@@ -105,17 +105,17 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterContent {
+pub(crate) struct ChapterContent {
     #[serde(default)]
     pub content: String,
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
 }
 
-pub fn html_text(raw: &str) -> String {
+pub(crate) fn html_text(raw: &str) -> String {
     let doc = Html::parse_document(raw);
     let mut text = String::new();
     append_text(doc.root_element(), &mut text);
@@ -198,7 +198,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -220,7 +225,7 @@ fn collapse(raw: &str) -> String {
     out
 }
 
-pub fn double(value: f64) -> String {
+pub(crate) fn double(value: f64) -> String {
     if value.fract() == 0.0 && value.is_finite() {
         format!("{value:.1}")
     } else {

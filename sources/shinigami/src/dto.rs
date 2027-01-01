@@ -1,13 +1,13 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ShinigamiBrowseDto {
+pub(crate) struct ShinigamiBrowseDto {
     pub data: Vec<ShinigamiBrowseDataDto>,
     pub meta: MetaDto,
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiBrowseDataDto {
+pub(crate) struct ShinigamiBrowseDataDto {
     #[serde(rename = "cover_portrait_url")]
     portrait_url: Option<String>,
     #[serde(rename = "cover_image_url")]
@@ -18,7 +18,7 @@ pub struct ShinigamiBrowseDataDto {
 }
 
 impl ShinigamiBrowseDataDto {
-    pub fn thumbnail(&self) -> Option<String> {
+    pub(crate) fn thumbnail(&self) -> Option<String> {
         non_blank(self.image_url.as_deref()).or_else(|| non_blank(self.portrait_url.as_deref()))
     }
 }
@@ -30,7 +30,7 @@ fn non_blank(value: Option<&str>) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct MetaDto {
+pub(crate) struct MetaDto {
     #[serde(rename = "has_next")]
     pub has_next: bool,
     #[serde(rename = "next_cursor")]
@@ -38,12 +38,12 @@ pub struct MetaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiMangaDetailDto {
+pub(crate) struct ShinigamiMangaDetailDto {
     pub data: ShinigamiMangaDetailDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiMangaDetailDataDto {
+pub(crate) struct ShinigamiMangaDetailDataDto {
     pub title: Option<String>,
     #[serde(rename = "cover_portrait_url")]
     portrait_url: Option<String>,
@@ -68,11 +68,11 @@ pub struct ShinigamiMangaDetailDataDto {
 }
 
 impl ShinigamiMangaDetailDataDto {
-    pub fn thumbnail(&self) -> Option<String> {
+    pub(crate) fn thumbnail(&self) -> Option<String> {
         non_blank(self.image_url.as_deref()).or_else(|| non_blank(self.portrait_url.as_deref()))
     }
 
-    pub fn taxonomy_names(&self, key: &str) -> Option<String> {
+    pub(crate) fn taxonomy_names(&self, key: &str) -> Option<String> {
         self.taxonomy.get(key).map(|items| {
             items
                 .iter()
@@ -84,19 +84,19 @@ impl ShinigamiMangaDetailDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct TaxonomyItemDto {
+pub(crate) struct TaxonomyItemDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiChapterListDto {
+pub(crate) struct ShinigamiChapterListDto {
     #[serde(rename = "data")]
     pub chapter_list: Vec<ShinigamiChapterListDataDto>,
     pub meta: MetaDto,
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiChapterListDataDto {
+pub(crate) struct ShinigamiChapterListDataDto {
     #[serde(rename = "release_date", default)]
     pub date: String,
     #[serde(rename = "chapter_title", default)]
@@ -108,13 +108,13 @@ pub struct ShinigamiChapterListDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiPageListDto {
+pub(crate) struct ShinigamiPageListDto {
     #[serde(rename = "data")]
     pub page_list: ShinigamiPagesDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiPagesDataDto {
+pub(crate) struct ShinigamiPagesDataDto {
     #[serde(rename = "base_url")]
     pub base_url: String,
     #[serde(rename = "chapter")]
@@ -122,7 +122,7 @@ pub struct ShinigamiPagesDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct ShinigamiPagesData2Dto {
+pub(crate) struct ShinigamiPagesData2Dto {
     pub path: String,
     #[serde(rename = "data", default)]
     pub pages: Vec<String>,

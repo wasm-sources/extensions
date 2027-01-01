@@ -17,7 +17,7 @@ use url::Url;
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const SOURCE_ID: i64 = 6_230_622_879_116_184_108;
-const MIRRORS: &[&str] = &["https://www.311s.com", "https://www.m206.com"];
+const MIRRORS: &[&str; 2] = &["https://www.311s.com", "https://www.m206.com"];
 const MIRROR_LABELS: &[&str] = &["www.311s.com", "www.m206.com"];
 const PREF_MIRROR: &str = "preferred_mirror";
 const MIRROR_TITLE: &str = "镜像站点";
@@ -237,7 +237,7 @@ impl Source for Manhuashe {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -444,10 +444,13 @@ mod tests {
         );
         let page = parse_manga(&html, &base()).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/comic_13871.html");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("示例漫画"));
+        assert_eq!(page.mangas.first().unwrap().url, "/comic_13871.html");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("示例漫画")
+        );
+        assert_eq!(
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://cdn.example.test/cover.webp")
         );
         assert!(page.has_next_page);

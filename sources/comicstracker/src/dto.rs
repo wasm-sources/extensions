@@ -3,25 +3,25 @@ use serde::Deserialize;
 use serde_json::Map;
 
 #[derive(Deserialize)]
-pub struct HomeDto {
+pub(crate) struct HomeDto {
     #[serde(rename = "topEngagement")]
     pub top_engagement: Vec<EditionCardDto>,
 }
 
 #[derive(Deserialize)]
-pub struct EditionListDto {
+pub(crate) struct EditionListDto {
     pub editions: Vec<EditionCardDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub items: Vec<EditionCardDto>,
     #[serde(rename = "has_more")]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct EditionCardDto {
+pub(crate) struct EditionCardDto {
     id: String,
     #[serde(rename = "french_title")]
     french_title: String,
@@ -29,7 +29,7 @@ pub struct EditionCardDto {
 
 impl EditionCardDto {
     #[must_use]
-    pub fn into_manga(self, base_url: &str) -> SManga {
+    pub(crate) fn into_manga(self, base_url: &str) -> SManga {
         SManga {
             url: format!("/comics/{}", self.id),
             title: Some(self.french_title),
@@ -48,14 +48,14 @@ impl EditionCardDto {
 }
 
 #[derive(Deserialize)]
-pub struct EditionPageDto {
+pub(crate) struct EditionPageDto {
     edition: EditionDto,
     breadcrumbs: Vec<Vec<BreadcrumbDto>>,
 }
 
 impl EditionPageDto {
     #[must_use]
-    pub fn into_manga(self, base_url: &str, url: String) -> SManga {
+    pub(crate) fn into_manga(self, base_url: &str, url: String) -> SManga {
         let genre = self
             .breadcrumbs
             .first()
@@ -93,7 +93,7 @@ impl EditionPageDto {
     }
 
     #[must_use]
-    pub fn to_chapter(&self, url: String) -> SChapter {
+    pub(crate) fn to_chapter(&self, url: String) -> SChapter {
         SChapter {
             url,
             name: "Édition".to_owned(),

@@ -43,7 +43,12 @@ fn whole_text(element: scraper::ElementRef<'_>) -> String {
         match node.value() {
             scraper::Node::Text(text) => out.push_str(&text.text),
             scraper::Node::Element(element) if element.name() == "br" => out.push('\n'),
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
     out
@@ -177,6 +182,7 @@ fn to_schapter(chapter: &Chapter) -> SChapter {
 
 fn chapter_number(value: f64) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -398,7 +404,7 @@ impl Source for FlameComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

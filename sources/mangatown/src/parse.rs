@@ -8,7 +8,7 @@ use crate::html::{
     abs_url, has_next_page, jsoup_text, own_text, parse_selector, strip_domain, text_or_none,
 };
 
-pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let cover_selector = parse_selector("a.manga_cover")?;
     let item_selector = parse_selector("li")?;
     let mut mangas = Vec::new();
@@ -52,7 +52,7 @@ fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Result<SManga, Sou
     })
 }
 
-pub fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info = doc
         .select(&parse_selector("div.article_content")?)
         .next()
@@ -143,7 +143,11 @@ fn status_of(info: ElementRef<'_>) -> Result<i32, SourceError> {
     })
 }
 
-pub fn chapters(doc: &Html, base: &Url, now_millis: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(
+    doc: &Html,
+    base: &Url,
+    now_millis: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let item_selector = parse_selector("ul.chapter_list li")?;
     let link_selector = parse_selector("a")?;
     let extra_selector = parse_selector("span")?;
@@ -184,7 +188,7 @@ pub fn chapters(doc: &Html, base: &Url, now_millis: i64) -> Result<Vec<SChapter>
     Ok(chapters)
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let option_selector = parse_selector("select#top_chapter_list ~ div.page_select option")?;
     let options: Vec<ElementRef<'_>> = doc
         .select(&option_selector)
@@ -215,7 +219,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn image_url(doc: &Html, base: &Url) -> Option<String> {
+pub(crate) fn image_url(doc: &Html, base: &Url) -> Option<String> {
     let selector = Selector::parse("div#viewer img").ok()?;
     doc.select(&selector)
         .next()
@@ -238,10 +242,13 @@ mod tests {
         let base = Url::parse("https://www.mangatown.com/directory/0-0-0-0-0-0/1.htm").unwrap();
         let page = listing(&doc, &base).expect("page");
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/manga/x/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("X Title"));
+        assert_eq!(page.mangas.first().unwrap().url, "/manga/x/");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("X Title")
+        );
+        assert_eq!(
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://cdn/x.jpg")
         );
     }
@@ -258,9 +265,9 @@ mod tests {
         let base = Url::parse("https://www.mangatown.com/manga/x/").unwrap();
         let chapters = chapters(&doc, &base, 1_800_000_000_000).expect("chapters");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "X Title 1 ");
-        assert_eq!(chapters[0].url, "/manga/x/c1/");
-        assert_eq!(chapters[0].date_upload, 1_800_000_000_000);
+        assert_eq!(chapters.first().unwrap().name, "X Title 1 ");
+        assert_eq!(chapters.first().unwrap().url, "/manga/x/c1/");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_800_000_000_000);
     }
 
     #[test]
@@ -278,8 +285,14 @@ mod tests {
         let base = Url::parse("https://www.mangatown.com/manga/x/c1/").unwrap();
         let pages = pages(&doc, &base).expect("pages");
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].url, "https://www.mangatown.com/manga/x/c1/");
-        assert_eq!(pages[1].url, "https://www.mangatown.com/manga/x/c1/2.html");
-        assert!(pages[0].image_url.is_none());
+        assert_eq!(
+            pages.first().unwrap().url,
+            "https://www.mangatown.com/manga/x/c1/"
+        );
+        assert_eq!(
+            pages.get(1).unwrap().url,
+            "https://www.mangatown.com/manga/x/c1/2.html"
+        );
+        assert!(pages.first().unwrap().image_url.is_none());
     }
 }

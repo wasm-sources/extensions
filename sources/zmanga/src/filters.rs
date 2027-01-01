@@ -2,9 +2,9 @@ use ext_common::api::{Filter, FilterChange, TriState};
 
 use crate::sites::Site;
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const ORDER_BY: [(&str, &str); 7] = [
+pub(crate) const ORDER_BY: [(&str, &str); 7] = [
     ("<select>", ""),
     ("A-Z", "title"),
     ("Z-A", "titlereverse"),
@@ -14,12 +14,12 @@ pub const ORDER_BY: [(&str, &str); 7] = [
     ("Rating", "rating"),
 ];
 
-pub const PROJECT_OPTIONS: [(&str, &str); 2] = [
+pub(crate) const PROJECT_OPTIONS: [(&str, &str); 2] = [
     ("Show all manga", ""),
     ("Show only project manga", "project-filter-on"),
 ];
 
-pub const RANKER_GENRES: [(&str, &str); 74] = [
+pub(crate) const RANKER_GENRES: [(&str, &str); 74] = [
     ("All", ""),
     ("Action", "action"),
     ("Adult", "adult"),
@@ -97,7 +97,7 @@ pub const RANKER_GENRES: [(&str, &str); 74] = [
 ];
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub author: String,
     pub year: String,
     pub status: String,
@@ -108,7 +108,7 @@ pub struct SearchState {
 }
 
 #[must_use]
-pub fn build_standard_filters(
+pub(crate) fn build_standard_filters(
     config: &Site,
     genres: Option<&[(String, String)]>,
     append_hint: bool,
@@ -195,7 +195,7 @@ pub fn build_standard_filters(
 }
 
 #[must_use]
-pub fn build_ranker_filters() -> Vec<Filter> {
+pub(crate) fn build_ranker_filters() -> Vec<Filter> {
     vec![Filter::Select {
         name: "Genre".to_owned(),
         values: RANKER_GENRES
@@ -207,7 +207,7 @@ pub fn build_ranker_filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn parse_standard_changes(config: &Site, changes: &[FilterChange]) -> SearchState {
+pub(crate) fn parse_standard_changes(config: &Site, changes: &[FilterChange]) -> SearchState {
     let mut state = SearchState::default();
     let mut selected_genres = Vec::new();
     for change in changes {
@@ -273,7 +273,7 @@ pub fn parse_standard_changes(config: &Site, changes: &[FilterChange]) -> Search
 }
 
 #[must_use]
-pub fn parse_ranker_genre(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn parse_ranker_genre(changes: &[FilterChange]) -> Option<&'static str> {
     changes
         .iter()
         .rev()

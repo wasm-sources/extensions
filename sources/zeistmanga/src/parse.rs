@@ -604,7 +604,12 @@ fn apply_lightsaber_details(
         p.children()
             .filter_map(|child| match child.value() {
                 Node::Text(t) => Some(t.text.as_ref()),
-                _ => None,
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::Element(_)
+                | Node::ProcessingInstruction(_) => None,
             })
             .flat_map(str::lines)
             .map(str::trim)
@@ -1070,10 +1075,10 @@ mod tests {
         )
         .unwrap();
         assert_eq!(result.len(), 2);
-        assert_eq!(result[0].name, "الفصل 5.5");
-        assert!((result[0].chapter_number - 5.5).abs() < f32::EPSILON);
-        assert_eq!(result[1].name, "12 Special");
-        assert!((result[1].chapter_number - 12.0).abs() < f32::EPSILON);
+        assert_eq!(result.first().unwrap().name, "الفصل 5.5");
+        assert!((result.first().unwrap().chapter_number - 5.5).abs() < f32::EPSILON);
+        assert_eq!(result.get(1).unwrap().name, "12 Special");
+        assert!((result.get(1).unwrap().chapter_number - 12.0).abs() < f32::EPSILON);
     }
 
     #[test]
@@ -1084,7 +1089,10 @@ mod tests {
             r#"<textarea id="zeist-raw-data">&lt;img src="/p1.jpg"&gt;</textarea>"#,
         );
         assert_eq!(
-            parse_pages(&galax, &raw, &base).unwrap()[0]
+            parse_pages(&galax, &raw, &base)
+                .unwrap()
+                .first()
+                .unwrap()
                 .image_url
                 .as_deref(),
             Some("https://example.org/p1.jpg")
@@ -1096,7 +1104,7 @@ mod tests {
         let ta_pages = parse_pages(&inazumanga, &ta_doc, &base).unwrap();
         assert_eq!(ta_pages.len(), 1);
         assert_eq!(
-            ta_pages[0].image_url.as_deref(),
+            ta_pages.first().unwrap().image_url.as_deref(),
             Some("https://example.org/p1.jpg")
         );
 
@@ -1107,7 +1115,7 @@ mod tests {
         let script_pages = parse_pages(&lipe, &script_doc, &base).unwrap();
         assert_eq!(script_pages.len(), 2);
         assert_eq!(
-            script_pages[1].image_url.as_deref(),
+            script_pages.get(1).unwrap().image_url.as_deref(),
             Some("https://cdn.example/2.jpg")
         );
     }

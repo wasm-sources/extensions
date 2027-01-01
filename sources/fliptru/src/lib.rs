@@ -504,7 +504,7 @@ impl Source for Fliptru {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -536,7 +536,7 @@ mod tests {
     #[test]
     fn genre_slugs_follow_the_filter_order() {
         assert_eq!(GENRE_LABELS.len(), GENRE_SLUGS.len());
-        assert_eq!(GENRE_SLUGS[14], "romance");
-        assert_eq!(GENRE_SLUGS[9], "ficcao-cientifica");
+        assert_eq!(*GENRE_SLUGS.get(14).unwrap(), "romance");
+        assert_eq!(*GENRE_SLUGS.get(9).unwrap(), "ficcao-cientifica");
     }
 }

@@ -4,23 +4,24 @@ const WIDTH_F: f64 = 256.0;
 const DIGITS: i32 = 52;
 const MASK: usize = WIDTH - 1;
 
-pub struct SeedRandom {
+pub(crate) struct SeedRandom {
     arc4: Arc4,
 }
 
 impl SeedRandom {
     #[must_use]
-    pub fn new(seed: &str) -> Self {
+    pub(crate) fn new(seed: &str) -> Self {
         Self {
             arc4: Arc4::new(&mixkey(seed)),
         }
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "the generator is defined over doubles; the mixed values stay below 2^53"
     )]
-    pub fn next_double(&mut self) -> f64 {
+    pub(crate) fn next_double(&mut self) -> f64 {
         let mut n = self.arc4.g(CHUNKS) as f64;
         let mut d = WIDTH_F.powi(i32::try_from(CHUNKS).unwrap_or(6));
         let significance = 2f64.powi(DIGITS);
@@ -40,12 +41,13 @@ impl SeedRandom {
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_precision_loss,
         clippy::cast_sign_loss,
         reason = "floor of a value in [0, len) is a valid index"
     )]
-    pub fn shuffle(&mut self, len: usize) -> Vec<usize> {
+    pub(crate) fn shuffle(&mut self, len: usize) -> Vec<usize> {
         let mut keys: Vec<usize> = (0..len).collect();
         let mut shuffled = Vec::with_capacity(len);
         for _ in 0..len {
@@ -57,6 +59,10 @@ impl SeedRandom {
     }
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The key buffer has WIDTH slots and the slot index is masked with WIDTH - 1"
+)]
 fn mixkey(seed: &str) -> Vec<usize> {
     let units: Vec<u16> = seed.encode_utf16().collect();
     let mut key = [0usize; WIDTH];
@@ -78,6 +84,10 @@ struct Arc4 {
 }
 
 impl Arc4 {
+    #[expect(
+        clippy::indexing_slicing,
+        reason = "Seed indices are masked to the 256-slot state and the effective key is never empty"
+    )]
     fn new(key: &[usize]) -> Self {
         let effective: Vec<usize> = if key.is_empty() {
             vec![0]
@@ -100,6 +110,10 @@ impl Arc4 {
         arc4
     }
 
+    #[expect(
+        clippy::indexing_slicing,
+        reason = "The generator masks each index to the width of the 256-entry state"
+    )]
     fn g(&mut self, count: usize) -> i64 {
         let mut r: i64 = 0;
         for _ in 0..count {
@@ -125,7 +139,7 @@ mod tests {
         let first = SeedRandom::new("abc").shuffle(8);
         let second = SeedRandom::new("abc").shuffle(8);
         assert_eq!(first, second);
-        let mut sorted = first.clone();
+        let mut sorted = first;
         sorted.sort_unstable();
         assert_eq!(sorted, (0..8).collect::<Vec<_>>());
     }

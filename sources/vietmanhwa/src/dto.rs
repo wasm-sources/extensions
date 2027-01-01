@@ -15,7 +15,7 @@ const TRANSLATOR_LABEL: &str = "Dịch giả";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ListDto {
+pub(crate) struct ListDto {
     pub manga: Vec<MangaDto>,
     pub current_page: i32,
     pub total_pages: i32,
@@ -23,13 +23,13 @@ pub struct ListDto {
 
 impl ListDto {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.current_page < self.total_pages
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -38,7 +38,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -58,7 +58,7 @@ impl MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DetailsDto {
+pub(crate) struct DetailsDto {
     pub manga: MangaDetailsDto,
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
@@ -68,7 +68,7 @@ pub struct DetailsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     pub title: String,
     #[serde(default)]
     pub alternate_title: Option<String>,
@@ -92,7 +92,7 @@ pub struct MangaDetailsDto {
 
 impl DetailsDto {
     #[must_use]
-    pub fn chapter_list(&self, slug: &str) -> Vec<SChapter> {
+    pub(crate) fn chapter_list(&self, slug: &str) -> Vec<SChapter> {
         self.chapters
             .iter()
             .map(|chapter| chapter.to_schapter(slug))
@@ -102,7 +102,7 @@ impl DetailsDto {
 
 impl MangaDetailsDto {
     #[must_use]
-    pub fn to_smanga(&self, slug: &str, genre_names: &HashMap<String, String>) -> SManga {
+    pub(crate) fn to_smanga(&self, slug: &str, genre_names: &HashMap<String, String>) -> SManga {
         let authors = self.author_names.join(", ");
         let genres: Vec<String> = self
             .genres
@@ -170,7 +170,7 @@ fn status_code(user_status: Option<i32>) -> i32 {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub title: String,
     pub slug: String,
     #[serde(default)]
@@ -179,7 +179,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         SChapter {
             url: format!("{manga_slug}/{}", self.slug),
             name: self.title.clone(),
@@ -194,20 +194,20 @@ impl ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub chapter: ReaderChapterDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderChapterDto {
+pub(crate) struct ReaderChapterDto {
     #[serde(default)]
     pub content_urls: Vec<String>,
 }
 
 impl ReaderDto {
     #[must_use]
-    pub fn to_pages(&self) -> Vec<Page> {
+    pub(crate) fn to_pages(&self) -> Vec<Page> {
         self.chapter
             .content_urls
             .iter()
@@ -223,12 +223,12 @@ impl ReaderDto {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenresDto {
+pub(crate) struct GenresDto {
     pub genres: Vec<GenreDto>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub slug: String,
     pub name: String,
 }

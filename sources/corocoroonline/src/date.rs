@@ -1,14 +1,14 @@
 const JST_OFFSET_MS: i64 = 9 * 3_600_000;
 
-pub const WEEKDAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+pub(crate) const WEEKDAYS: [&str; 7] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
-pub fn jst_weekday(now_ms: i64) -> &'static str {
+pub(crate) fn jst_weekday(now_ms: i64) -> &'static str {
     let days = (now_ms + JST_OFFSET_MS).div_euclid(86_400_000);
     let index = usize::try_from((days + 3).rem_euclid(7)).unwrap_or_default();
     WEEKDAYS.get(index).copied().unwrap_or("mon")
 }
 
-pub const CATEGORIES: [(&str, &str); 23] = [
+pub(crate) const CATEGORIES: [(&str, &str); 23] = [
     ("月", "mon"),
     ("火", "tue"),
     ("水", "wed"),

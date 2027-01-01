@@ -105,7 +105,9 @@ impl Comicklive {
 
     fn base(&self) -> &'static str {
         let mirror = self.with_state(|state| state.mirror);
-        BASE_URLS[mirror.min(BASE_URLS.len() - 1)]
+        BASE_URLS
+            .get(mirror.min(BASE_URLS.len() - 1))
+            .unwrap_or(&BASE_URLS[0])
     }
 
     fn endpoint(&self, path: &str) -> String {
@@ -423,7 +425,7 @@ impl Source for Comicklive {
         let url = self.image_url(page).await?;
         let fetched = self.send(&url).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

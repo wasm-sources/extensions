@@ -6,7 +6,7 @@ use scraper::{Html, Selector};
 
 static PAGES_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"pages=(\[.*?])").ok());
 
-pub fn parse_page_urls(content: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_page_urls(content: &str) -> Result<Vec<String>, SourceError> {
     let document = Html::parse_document(&format!("<html><body>{content}</body></html>"));
     let selector = Selector::parse("script")
         .map_err(|error| SourceError::Other(format!("invalid selector: {error}")))?;

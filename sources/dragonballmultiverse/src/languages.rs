@@ -1,4 +1,4 @@
-pub fn source_id(lang: &str) -> Option<i64> {
+pub(crate) fn source_id(lang: &str) -> Option<i64> {
     match lang {
         "en" => Some(5_855_032_551_259_176_250),
         "fr_PA" => Some(5_582_703_984_897_222_132),
@@ -41,7 +41,7 @@ pub fn source_id(lang: &str) -> Option<i64> {
     }
 }
 
-pub fn internal_lang(lang: &str) -> &'static str {
+pub(crate) fn internal_lang(lang: &str) -> &'static str {
     match lang {
         "fr_PA" => "fr_PA",
         "fr" => "fr",

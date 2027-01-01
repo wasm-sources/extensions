@@ -173,7 +173,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -912,7 +917,7 @@ impl Source for Mechacomic {
             _ => response.into_fetched(),
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -944,14 +949,17 @@ mod tests {
         let plaintext = b"a decrypted image body";
         let cipher = cbc::Encryptor::<Aes256>::new_from_slices(&key, &iv).expect("key and iv");
         let mut buffer = vec![0_u8; plaintext.len() + 16];
-        buffer[..plaintext.len()].copy_from_slice(plaintext);
+        buffer
+            .get_mut(..plaintext.len())
+            .unwrap()
+            .copy_from_slice(plaintext);
         let encrypted = cipher
             .encrypt_padded::<Pkcs7>(&mut buffer, plaintext.len())
             .expect("padded");
         let mut body = iv.to_vec();
         body.extend_from_slice(encrypted);
         let key_hex = key.iter().fold(String::new(), |mut hex, byte| {
-            let _ = write!(hex, "{byte:02x}");
+            let _formatted = write!(hex, "{byte:02x}");
             hex
         });
         assert_eq!(decrypt_image(&key_hex, &body).expect("decrypts"), plaintext);

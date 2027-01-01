@@ -362,8 +362,8 @@ impl ZeistManga {
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
         if url.host_str() == base.host_str()
             && segments.len() == 3
-            && segments[0] == "search"
-            && segments[1] == "label"
+            && *segments.first().ok_or(SourceError::NotFound)? == "search"
+            && *segments.get(1).ok_or(SourceError::NotFound)? == "label"
         {
             if self.config.has(Quirk::HibonFeed) {
                 let mut list_url = self.latest_updates_url(page)?;
@@ -374,13 +374,23 @@ impl ZeistManga {
                 set_query_param(
                     &mut list_url,
                     "q",
-                    &format!("{existing} label:\"{}\"", segments[2]),
+                    &format!(
+                        "{existing} label:\"{}\"",
+                        *segments.get(2).ok_or(SourceError::NotFound)?
+                    ),
                 );
                 return self.fetch_search_feed(list_url).await;
             }
             if self.config.has(Quirk::HomoFeed) || self.config.has(Quirk::JenFeed) {
                 return self
-                    .search(page, &format!("label:\"{}\"", segments[2]), &[])
+                    .search(
+                        page,
+                        &format!(
+                            "label:\"{}\"",
+                            *segments.get(2).ok_or(SourceError::NotFound)?
+                        ),
+                        &[],
+                    )
                     .await;
             }
         }
@@ -933,7 +943,7 @@ impl Source for ZeistManga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

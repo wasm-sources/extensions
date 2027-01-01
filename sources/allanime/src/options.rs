@@ -86,7 +86,7 @@ const COUNTRY: &[(&str, &str)] = &[
     ("Korea", "KR"),
 ];
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     let select = |name: &str, values: &[(&str, &str)]| Filter::Select {
         name: name.into(),
         values: values.iter().map(|v| v.0.into()).collect(),
@@ -116,13 +116,13 @@ fn selection(filters: &[FilterChange], pos: i32, values: &[(&str, &'static str)]
         .and_then(|f| f.select_state)
         .and_then(|v| usize::try_from(v).ok())
         .and_then(|i| values.get(i))
-        .unwrap_or(&values[0])
-        .1
+        .or_else(|| values.first())
+        .map_or("", |pair| pair.1)
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Search<'a> {
+pub(crate) struct Search<'a> {
     #[serde(skip_serializing_if = "Option::is_none")]
     query: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -136,7 +136,7 @@ pub struct Search<'a> {
     allow_unknown: bool,
 }
 impl<'a> Search<'a> {
-    pub fn new(query: &'a str, filters: &[FilterChange], allow_adult: bool) -> Self {
+    pub(crate) fn new(query: &'a str, filters: &[FilterChange], allow_adult: bool) -> Self {
         let sort = selection(filters, 0, SORT);
         let mut states = [TriState::Ignore; GENRES.len()];
         for change in filters
@@ -168,7 +168,7 @@ impl<'a> Search<'a> {
             allow_unknown: false,
         }
     }
-    pub fn related(genres: Vec<&'a str>, adult: bool) -> Self {
+    pub(crate) fn related(genres: Vec<&'a str>, adult: bool) -> Self {
         Self {
             genres,
             ..Self::new("", &[], adult)
@@ -178,14 +178,14 @@ impl<'a> Search<'a> {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Variables<'a> {
+pub(crate) struct Variables<'a> {
     search: Search<'a>,
     size: usize,
     page: i32,
     translation_type: &'static str,
     country_origin: &'static str,
 }
-pub fn variables<'a>(
+pub(crate) fn variables<'a>(
     page: i32,
     query: &'a str,
     filters: &[FilterChange],
@@ -201,12 +201,12 @@ pub fn variables<'a>(
 }
 
 #[derive(Default)]
-pub struct Preferences {
+pub(crate) struct Preferences {
     pub quality: Option<String>,
     pub adult: bool,
 }
 impl Preferences {
-    pub fn list(&self) -> Vec<Preference> {
+    pub(crate) fn list(&self) -> Vec<Preference> {
         vec![
             Preference::ListPreference {
                 key: Some("pref_quality".into()),

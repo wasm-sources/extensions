@@ -1,4 +1,4 @@
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("Any", ""),
     ("3D Porn Comics", "3d-porn-comics-xxx"),
     ("Adventure Time Porn", "adventure-time"),
@@ -27,7 +27,7 @@ pub const CATEGORIES: &[(&str, &str)] = &[
     ("Teen Titans Porn", "teen-titans-porn-v1"),
 ];
 
-pub const TAGS: &[(&str, &str)] = &[
+pub(crate) const TAGS: &[(&str, &str)] = &[
     ("Any", ""),
     ("Aarokira", "aarokira"),
     ("Accel Art", "accel-art"),

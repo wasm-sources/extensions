@@ -120,8 +120,8 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -130,7 +130,7 @@ fn percent_decode(value: &str) -> String {
             out.push(high * 16 + low);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
@@ -282,6 +282,7 @@ fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> 
         let name = match (&matched, number) {
             (Some((title, _)), Some(number)) => {
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_possible_truncation,
                     reason = "Kotlin formats chapter_number.toInt() in the name"
                 )]
@@ -291,7 +292,7 @@ fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> 
                     |title| format!("{integral} - {title}"),
                 )
             }
-            _ => anchor_text.clone(),
+            _ => anchor_text,
         };
         chapters.push(SChapter {
             url: without_domain(base, anchor, "href"),
@@ -483,7 +484,7 @@ impl Source for Twi4 {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

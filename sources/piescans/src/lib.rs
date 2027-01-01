@@ -345,8 +345,8 @@ fn percent_decode(text: &str) -> String {
     let bytes = text.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        let decoded = (bytes[index] == b'%')
+    while let Some(&byte) = bytes.get(index) {
+        let decoded = (byte == b'%')
             .then(|| bytes.get(index + 1..index + 3))
             .flatten()
             .and_then(|hex| std::str::from_utf8(hex).ok())
@@ -355,7 +355,7 @@ fn percent_decode(text: &str) -> String {
             out.push(byte);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
@@ -488,7 +488,7 @@ impl Source for Piescans {
             None => response.into_fetched(),
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

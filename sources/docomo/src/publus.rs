@@ -4,7 +4,7 @@ use ext_common::api::SourceError;
 
 const B64_CHARS: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-pub struct Decoded {
+pub(crate) struct Decoded {
     pub json: String,
     pub keys: Vec<Vec<i32>>,
 }
@@ -17,7 +17,7 @@ struct State {
     key3: [i32; 32],
 }
 
-pub fn decode(data: &str, filename: &str) -> Result<Decoded, SourceError> {
+pub(crate) fn decode(data: &str, filename: &str) -> Result<Decoded, SourceError> {
     let filename_key: Vec<i32> = filename.bytes().map(i32::from).collect();
     let mut state = base64_header(data)?;
 
@@ -46,7 +46,8 @@ fn base64_header(data: &str) -> Result<State, SourceError> {
     let invalid = || SourceError::Other("invalid publus header".to_owned());
     let mut map = [-1i32; 256];
     for (index, byte) in B64_CHARS.iter().enumerate() {
-        map[usize::from(*byte)] = i32::try_from(index).map_err(|_| invalid())?;
+        *map.get_mut(usize::from(*byte)).ok_or_else(invalid)? =
+            i32::try_from(index).map_err(|_error| invalid())?;
     }
 
     let bytes = data.as_bytes();
@@ -62,10 +63,12 @@ fn base64_header(data: &str) -> Result<State, SourceError> {
         if offset + 3 >= bytes.len() {
             return Err(invalid());
         }
-        let first = map[usize::from(bytes[offset])];
-        let second = map[usize::from(bytes[offset + 1])];
-        let third = map[usize::from(bytes[offset + 2])];
-        let fourth = map[usize::from(bytes[offset + 3])];
+        let chunk = bytes.get(offset..offset + 4).ok_or_else(invalid)?;
+        let [a, b, c, d] = chunk else {
+            return Err(invalid());
+        };
+        let decode = |byte: &u8| map.get(usize::from(*byte)).copied().ok_or_else(invalid);
+        let (first, second, third, fourth) = (decode(a)?, decode(b)?, decode(c)?, decode(d)?);
         offset += 4;
 
         let byte_one = (first << 2) | (second >> 4);
@@ -91,7 +94,7 @@ fn base64_header(data: &str) -> Result<State, SourceError> {
     let payload_bytes = data.get(128..).ok_or_else(invalid)?;
     let payload: Vec<i32> = STANDARD
         .decode(payload_bytes)
-        .map_err(|_| invalid())?
+        .map_err(|_error| invalid())?
         .into_iter()
         .map(i32::from)
         .collect();
@@ -120,6 +123,10 @@ fn write_key(
     Ok(())
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The state has 256 slots and callers supply a nonempty key for modulo indexing"
+)]
 fn rc4_ksa(key: &[u8]) -> [i32; 256] {
     let mut box_state = [0i32; 256];
     for (index, slot) in box_state.iter_mut().enumerate() {
@@ -146,6 +153,10 @@ fn rc4_key(arrays: &[&[i32]]) -> Vec<u8> {
     key
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "Both permutation indices wrap modulo 256 in the 256-byte state"
+)]
 fn rc4(data: &[u8], key: &[u8]) -> Vec<u8> {
     let mut box_state = rc4_ksa(key);
     let mut first = 0usize;
@@ -241,8 +252,11 @@ fn apply_blocks(target: &mut [i32], length: usize, flags: &BlockFlags) {
         let mut run_sum = flags.sum;
         let mut run_xor = flags.xor_sum;
         let mut buffer = [0i32; 32];
-        for offset in 0..width {
-            let mut value = target[position + offset];
+        for (dest, &mut input) in buffer
+            .iter_mut()
+            .zip(target.iter_mut().skip(position).take(width))
+        {
+            let mut value = input;
             if flags.k_flag {
                 value = ((0x55 & value) << 1) | (unsigned_shift(value, 1) & 0x55);
             }
@@ -252,7 +266,7 @@ fn apply_blocks(target: &mut [i32], length: usize, flags: &BlockFlags) {
             if flags.m_flag {
                 value = ((0xF & value) << 4) | (unsigned_shift(value, 4) & 0xF);
             }
-            buffer[offset] = value;
+            *dest = value;
             run_sum = run_sum.wrapping_add(value) & 0xFF;
             run_xor ^= value;
         }
@@ -290,6 +304,10 @@ fn apply_blocks(target: &mut [i32], length: usize, flags: &BlockFlags) {
     }
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The block range is bounded by the input length and rotation wraps within the block width"
+)]
 fn write_block(
     target: &mut [i32],
     start: usize,
@@ -338,6 +356,10 @@ fn block_swap(buffer: &mut [i32], start: usize, end: usize) {
     }
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The loop is bounded by the payload length and cycles through a 256-byte keystream"
+)]
 fn mod6_xor_loop(filename_key: &[i32], state: &mut State) {
     let key = rc4_key(&[&state.key2, filename_key, &state.key3]);
     let sbox = rc4_ksa(&key);
@@ -368,73 +390,29 @@ fn xor_keystream_down(state: &mut State, start: i32, key: &[u8]) {
     let keystream = rc4(&vec![0u8; count], key);
     for (index, byte) in keystream.iter().enumerate() {
         let offset = start - 2 * i32::try_from(index).unwrap_or(0);
-        if let Ok(offset) = usize::try_from(offset) {
-            state.payload[offset] ^= i32::from(*byte);
+        if let Ok(offset) = usize::try_from(offset)
+            && let Some(dest) = state.payload.get_mut(offset)
+        {
+            *dest ^= i32::from(*byte);
         }
     }
 }
 
-fn read_slot(state: &State, slot: usize, index: usize) -> i32 {
-    match slot {
-        0 => state.key1[index],
-        1 => state.key2[index],
-        2 => state.key3[index],
-        _ => state.payload[index],
-    }
-}
-
-fn write_slot(state: &mut State, slot: usize, index: usize, value: i32) {
-    match slot {
-        0 => state.key1[index] = value,
-        1 => state.key2[index] = value,
-        2 => state.key3[index] = value,
-        _ => state.payload[index] = value,
-    }
-}
-
-fn swap_slots(state: &mut State, first: usize, second: usize, index: usize) {
-    if first == second {
-        return;
-    }
-    let left = read_slot(state, first, index);
-    let right = read_slot(state, second, index);
-    write_slot(state, first, index, right);
-    write_slot(state, second, index, left);
-}
-
 fn mod15_mix(state: &mut State) {
-    let limit = state.length.min(32);
-    for index in 0..limit {
-        let value =
-            state.payload[index] ^ state.key1[index] ^ state.key2[index] ^ state.key3[index];
-
-        let high = match value & 0xC {
-            0 => 0,
-            4 => 1,
-            8 => 2,
-            _ => 3,
-        };
-        let low = match value & 0x3 {
-            1 => 1,
-            2 => 2,
-            3 => 3,
-            _ => 0,
-        };
-        swap_slots(state, high, low, index);
-
-        let high_second = match value & 0xC0 {
-            0 => 0,
-            0x40 => 1,
-            0x80 => 2,
-            _ => 3,
-        };
-        let middle = match value & 0x30 {
-            0 => 0,
-            0x10 => 1,
-            0x20 => 2,
-            _ => 3,
-        };
-        swap_slots(state, high_second, middle, index);
+    for (((a, b), c), d) in state
+        .key1
+        .iter_mut()
+        .zip(&mut state.key2)
+        .zip(&mut state.key3)
+        .zip(&mut state.payload)
+        .take(state.length)
+    {
+        let mask = *a ^ *b ^ *c ^ *d;
+        let mut slots = [*a, *b, *c, *d];
+        let index = |shift: u32| usize::try_from((mask >> shift) & 3).unwrap_or(0);
+        slots.swap(index(2), index(0));
+        slots.swap(index(6), index(4));
+        [*a, *b, *c, *d] = slots;
     }
 }
 
@@ -464,10 +442,10 @@ fn mod4_decrypt(filename_key: &[i32], state: &State) -> Result<String, SourceErr
         .map(|value| u8::try_from(*value & 0xFF).unwrap_or(0))
         .collect();
     String::from_utf8(rc4(&raw, &key))
-        .map_err(|_| SourceError::Other("invalid publus payload".to_owned()))
+        .map_err(|_error| SourceError::Other("invalid publus payload".to_owned()))
 }
 
-pub fn generate_filename(page_id: &str, keys: &[Vec<i32>], page_number: i32) -> String {
+pub(crate) fn generate_filename(page_id: &str, keys: &[Vec<i32>], page_number: i32) -> String {
     let Some(key_one) = keys.first().filter(|key| !key.is_empty()) else {
         return format!("{page_id}/{page_number}.jpeg");
     };
@@ -509,14 +487,10 @@ pub fn generate_filename(page_id: &str, keys: &[Vec<i32>], page_number: i32) -> 
 }
 
 fn path_table(path_codes: &[u32]) -> Vec<i32> {
-    let mut table = vec![0i32; (1 + path_codes.len()) * 2];
-    table[0] = 0;
-    table[1] = 59;
-    let mut index = 2;
+    let mut table = vec![0, 59];
     for code in path_codes {
-        table[index] = i32::try_from(*code >> 8).unwrap_or(0);
-        table[index + 1] = i32::try_from(*code & 0xFF).unwrap_or(0);
-        index += 2;
+        table.push(i32::try_from(*code >> 8).unwrap_or(0));
+        table.push(i32::try_from(*code & 0xff).unwrap_or(0));
     }
     table
 }
@@ -529,9 +503,9 @@ fn mix_state(table: &[i32], rounds: i32, key_bytes: &[i32], start: usize) -> (i3
     let mut key_index = 0usize;
 
     for _ in 0..rounds {
-        while position < table.len() {
+        while let Some(&entry) = table.get(position) {
             let key = key_bytes.get(key_index).copied().unwrap_or(0);
-            mix_l ^= table[position] ^ key;
+            mix_l ^= entry ^ key;
             position += 1;
             key_index += 1;
             let product_l = 435i32.wrapping_mul(mix_l);
@@ -604,7 +578,7 @@ mod tests {
         assert!(name.starts_with("p/10"));
         let hash = &name["p/10".len()..];
         assert_eq!(hash.len(), 21);
-        assert_eq!(&hash.as_bytes()[16..], b".jpeg");
+        assert_eq!(hash.as_bytes().get(16..).unwrap(), b".jpeg");
         assert!(
             hash[..16]
                 .bytes()

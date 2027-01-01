@@ -143,6 +143,7 @@ fn join_names(entities: &[NamedEntity]) -> String {
 fn rating_stars(rating: f64, max: u32) -> String {
     let halves = (rating * 10.0 / f64::from(max) - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]
@@ -162,7 +163,7 @@ fn rating_string(rate: &str, rate_count: i32) -> String {
     }
     let mut out = format!("{} {rate}", rating_stars(rating, 5));
     if rate_count > 0 {
-        let _ = write!(out, " ({rate_count})");
+        let _formatted = write!(out, " ({rate_count})");
     }
     out
 }
@@ -179,7 +180,12 @@ fn whole_text(html: &str) -> String {
         match node.value() {
             Node::Text(text) => out.push_str(&text.text),
             Node::Element(element) if element.name() == "br" => out.push('\n'),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     out.replace(crlf, "\r\n").replace(cr, "\r")
@@ -199,7 +205,7 @@ fn language_name(lang: &str) -> String {
 
 fn extract_slug(path: &str) -> Result<String, SourceError> {
     let url = Url::parse(&format!("{BASE_URL}{path}"))
-        .map_err(|_| SourceError::Other(format!("Unable to parse URL:\n{BASE_URL}{path}")))?;
+        .map_err(|_error| SourceError::Other(format!("Unable to parse URL:\n{BASE_URL}{path}")))?;
     url.path_segments()
         .and_then(|mut segments| segments.next_back())
         .map(str::to_owned)
@@ -269,7 +275,7 @@ impl DetailsRaw {
     fn to_s_manga(&self, lang: &str) -> SManga {
         let mut description = String::new();
         if lang != self.language_code {
-            let _ = write!(
+            let _formatted = write!(
                 description,
                 "**Sorry, this content is not available in {}.**\n\n",
                 language_name(lang)
@@ -528,7 +534,7 @@ impl Source for YSKComics {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

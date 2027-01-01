@@ -33,20 +33,20 @@ fn lenient_option_i64<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Opti
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub data: Vec<SearchDetails>,
     pub meta: Meta,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Meta {
+pub(crate) struct Meta {
     pub has_next_page: bool,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchDetails {
+pub(crate) struct SearchDetails {
     #[serde(deserialize_with = "lenient_i64")]
     pub id: i64,
     pub name: String,
@@ -61,7 +61,7 @@ pub struct SearchDetails {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetails {
+pub(crate) struct MangaDetails {
     #[serde(deserialize_with = "lenient_i64")]
     pub id: i64,
     pub cover_img: String,
@@ -81,13 +81,13 @@ pub struct MangaDetails {
 }
 
 #[derive(Deserialize)]
-pub struct NameList {
+pub(crate) struct NameList {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterResponseItem {
+pub(crate) struct ChapterResponseItem {
     #[serde(default, deserialize_with = "lenient_option_i64")]
     pub created_at: Option<i64>,
     #[serde(deserialize_with = "lenient_i64")]
@@ -100,13 +100,13 @@ pub struct ChapterResponseItem {
 }
 
 #[derive(Deserialize)]
-pub struct PageItem {
+pub(crate) struct PageItem {
     #[serde(deserialize_with = "lenient_i32")]
     pub order: i32,
     pub content: String,
 }
 
 #[derive(Deserialize)]
-pub struct Publisher {
+pub(crate) struct Publisher {
     pub name: Option<String>,
 }

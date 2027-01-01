@@ -30,14 +30,14 @@ struct ReaderPage {
     ext: String,
 }
 
-pub fn extract_csrf(doc: &Html) -> Option<String> {
+pub(crate) fn extract_csrf(doc: &Html) -> Option<String> {
     let sel = parse_selector("[name=csrf-token]").ok()?;
     doc.select(&sel)
         .find_map(|el| el.attr("content"))
         .map(str::to_owned)
 }
 
-pub fn parse_popular_or_latest(
+pub(crate) fn parse_popular_or_latest(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -61,7 +61,7 @@ pub fn parse_popular_or_latest(
     })
 }
 
-pub fn parse_sidebar(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_sidebar(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.item")?;
     let img_sel = parse_selector("img")?;
     let a_sel = parse_selector("a")?;
@@ -86,7 +86,7 @@ pub fn parse_sidebar(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> 
     })
 }
 
-pub fn parse_search(
+pub(crate) fn parse_search(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -143,7 +143,7 @@ pub fn parse_search(
     })
 }
 
-pub fn parse_random_entry(
+pub(crate) fn parse_random_entry(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -166,7 +166,7 @@ pub fn parse_random_entry(
     })
 }
 
-pub fn parse_manga_details(
+pub(crate) fn parse_manga_details(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -202,7 +202,7 @@ pub fn parse_manga_details(
     })
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     encoded_path: &str,
     site: &Site,
@@ -229,7 +229,7 @@ pub fn parse_chapters(
     }])
 }
 
-pub fn parse_page_list_json(
+pub(crate) fn parse_page_list_json(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -266,7 +266,7 @@ pub fn parse_page_list_json(
     Ok(Some(pages))
 }
 
-pub fn parse_page_list_hentaiclap(
+pub(crate) fn parse_page_list_hentaiclap(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -318,7 +318,7 @@ pub fn parse_page_list_hentaiclap(
         .collect())
 }
 
-pub fn parse_page_list_hentairox(
+pub(crate) fn parse_page_list_hentairox(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -355,7 +355,7 @@ pub fn parse_page_list_hentairox(
         .collect())
 }
 
-pub fn parse_page_list_cover_sibling_webp(
+pub(crate) fn parse_page_list_cover_sibling_webp(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -377,7 +377,7 @@ pub fn parse_page_list_cover_sibling_webp(
         .collect())
 }
 
-pub fn parse_page_list_page_by_page(
+pub(crate) fn parse_page_list_page_by_page(
     doc: &Html,
     base_url: &str,
     site: &Site,
@@ -398,7 +398,7 @@ pub fn parse_page_list_page_by_page(
         .collect())
 }
 
-pub fn parse_thumb_urls(
+pub(crate) fn parse_thumb_urls(
     doc: &Html,
     base: &Url,
     selector: &str,
@@ -414,7 +414,7 @@ pub fn parse_thumb_urls(
     Ok(urls)
 }
 
-pub fn parse_page_list_dummy(
+pub(crate) fn parse_page_list_dummy(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -443,7 +443,7 @@ pub fn parse_page_list_dummy(
     Ok(thumb_urls_to_pages(&thumb_urls))
 }
 
-pub fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
+pub(crate) fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
     thumb_urls
         .iter()
         .enumerate()
@@ -456,7 +456,7 @@ pub fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
         .collect()
 }
 
-pub fn parse_image_url(doc: &Html, base: &Url) -> Result<String, SourceError> {
+pub(crate) fn parse_image_url(doc: &Html, base: &Url) -> Result<String, SourceError> {
     let sel = parse_selector("img#gimg, img#fimg, img#readerImg")?;
     Ok(doc
         .select(&sel)
@@ -464,7 +464,7 @@ pub fn parse_image_url(doc: &Html, base: &Url) -> Result<String, SourceError> {
         .map_or_default(|img| img_attr(base, img)))
 }
 
-pub fn input_id_value(doc: &Html, id: &str) -> Result<String, SourceError> {
+pub(crate) fn input_id_value(doc: &Html, id: &str) -> Result<String, SourceError> {
     let sel = parse_selector(&format!("input[id=\"{id}\"]"))?;
     Ok(doc
         .select(&sel)
@@ -473,7 +473,7 @@ pub fn input_id_value(doc: &Html, id: &str) -> Result<String, SourceError> {
         .to_owned())
 }
 
-pub fn total_pages(doc: &Html, site: &Site) -> Result<String, SourceError> {
+pub(crate) fn total_pages(doc: &Html, site: &Site) -> Result<String, SourceError> {
     if site.has_quirk(Quirk::DataAttrGalleryMeta) {
         let sel = parse_selector("[data-total-pages]")?;
         return Ok(doc
@@ -507,7 +507,7 @@ pub fn total_pages(doc: &Html, site: &Site) -> Result<String, SourceError> {
     input_id_value(doc, &site.total_pages_selector)
 }
 
-pub fn gallery_id(doc: &Html, site: &Site) -> Result<String, SourceError> {
+pub(crate) fn gallery_id(doc: &Html, site: &Site) -> Result<String, SourceError> {
     if site.has_quirk(Quirk::DataAttrGalleryMeta) {
         let sel = parse_selector("[data-gallery-id]")?;
         return Ok(doc
@@ -705,7 +705,7 @@ fn extract_hentaifox_lang(el: ElementRef<'_>, manga_lang: &str) -> String {
     {
         return manga_lang.to_owned();
     }
-    if parts.len() > 1 || (parts.len() == 1 && !parts[0].trim().is_empty()) {
+    if parts.len() > 1 || (matches!(parts.as_slice(), [part] if !part.trim().is_empty())) {
         "other".to_owned()
     } else {
         manga_lang.to_owned()
@@ -993,15 +993,15 @@ mod tests {
             parse_page_list_hentaiclap(&doc, &base, "https://hentaiclap.com", &cfg).unwrap();
         assert_eq!(pages.len(), 3);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://m2.hentaiclap.com/001/99/1.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://m2.hentaiclap.com/001/99/2.png")
         );
         assert_eq!(
-            pages[2].image_url.as_deref(),
+            pages.get(2).unwrap().image_url.as_deref(),
             Some("https://m2.hentaiclap.com/001/99/3.webp")
         );
     }
@@ -1020,9 +1020,9 @@ mod tests {
         let pages =
             parse_page_list_hentairox(&doc, &base, "https://hentairox.com", &cfg, "42").unwrap();
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].url, "https://hentairox.com/g/42/1/");
+        assert_eq!(pages.first().unwrap().url, "https://hentairox.com/g/42/1/");
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://i1.hentairox.com/002/42/2.png")
         );
     }
@@ -1041,7 +1041,7 @@ mod tests {
         let pages = parse_page_list_cover_sibling_webp(&doc, &base, &cfg).unwrap();
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://cdn.hentai.name/galleries/10/2.webp")
         );
     }
@@ -1065,7 +1065,7 @@ mod tests {
             .unwrap();
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://i3.nhentai.xxx/007/55/2.gif")
         );
     }

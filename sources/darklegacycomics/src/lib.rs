@@ -199,7 +199,7 @@ impl Source for DarkLegacyComics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -231,8 +231,8 @@ mod tests {
     #[test]
     fn the_archive_is_the_ongoing_series() {
         let mangas = DarkLegacyComics::manga();
-        assert_eq!(mangas[0].url, "/archive");
-        assert_eq!(mangas[0].status, 1);
-        assert_eq!(mangas[1].status, 2);
+        assert_eq!(mangas.first().unwrap().url, "/archive");
+        assert_eq!(mangas.first().unwrap().status, 1);
+        assert_eq!(mangas.get(1).unwrap().status, 2);
     }
 }

@@ -12,7 +12,7 @@ static MARKDOWN_BLOCK_START: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let text = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
@@ -36,7 +36,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -61,6 +65,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before the cast"
@@ -84,7 +89,7 @@ fn format_rating_number(value: f64) -> String {
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -127,7 +132,7 @@ impl Description {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
@@ -137,17 +142,17 @@ impl Description {
             format_rating_number(value)
         );
         if let Some(votes) = votes {
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.add(Some(text));
         self.last_is_rating = true;
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -155,7 +160,7 @@ impl Description {
         self.add_inline(formatted);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let items: Vec<String> = titles
             .iter()
             .map(|title| title.trim())
@@ -165,7 +170,7 @@ impl Description {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

@@ -1,4 +1,4 @@
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     escape_markdown_backticks(&escape_markdown_syntax(text))
 }
 
@@ -22,34 +22,36 @@ fn escape_markdown_syntax(text: &str) -> String {
 }
 
 fn escape_markdown_block_line(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && bytes
-                .get(hashes)
-                .is_none_or(|_| line[hashes..].starts_with(char::is_whitespace))
+            && bytes.get(hashes).is_none_or(|_| {
+                line.get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+            })
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && bytes
-            .get(1)
-            .is_none_or(|_| line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && bytes.get(1).is_none_or(|_| {
+            line.get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+        })
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && bytes
             .iter()
             .all(|&byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
@@ -86,14 +88,14 @@ fn escape_markdown_backticks(text: &str) -> String {
     out
 }
 
-pub struct Sections {
+pub(crate) struct Sections {
     parts: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
 }
 
 impl Sections {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             parts: Vec::new(),
             last_is_inline: false,
@@ -101,7 +103,7 @@ impl Sections {
         }
     }
 
-    pub fn add(&mut self, section: Option<&str>) {
+    pub(crate) fn add(&mut self, section: Option<&str>) {
         let Some(section) = section.filter(|section| !section.trim().is_empty()) else {
             return;
         };
@@ -110,7 +112,7 @@ impl Sections {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, text: &str) {
+    pub(crate) fn rating(&mut self, text: &str) {
         if text.trim().is_empty() {
             return;
         }
@@ -140,7 +142,7 @@ impl Sections {
         self.last_is_rating = false;
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -151,7 +153,7 @@ impl Sections {
         self.add_inline(&joined);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut distinct: Vec<&str> = Vec::new();
         for title in titles {
             let trimmed = title.trim();
@@ -173,7 +175,7 @@ impl Sections {
         )));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let joined = self.parts.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }

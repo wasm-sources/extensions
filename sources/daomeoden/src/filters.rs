@@ -2,24 +2,25 @@ use ext_common::api::{Filter, FilterChange};
 
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("All", ""),
     ("Đang ra", "ongoing"),
     ("Hoàn thành", "completed"),
 ];
 
-pub const ADULTS: &[(&str, &str)] = &[("All", ""), ("Bỏ qua 18+", "safe"), ("Chỉ 18+", "only18")];
+pub(crate) const ADULTS: &[(&str, &str)] =
+    &[("All", ""), ("Bỏ qua 18+", "safe"), ("Chỉ 18+", "only18")];
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str); 4] = &[
     ("Mới cập nhật", "latest"),
     ("Lượt xem nhiều", "views"),
     ("Đánh giá cao", "rating"),
     ("Tên truyện (A → Z)", "az"),
 ];
 
-pub const STATUS_POSITION: usize = 0;
-pub const ADULT_POSITION: usize = 1;
-pub const SORT_POSITION: usize = 2;
+pub(crate) const STATUS_POSITION: usize = 0;
+pub(crate) const ADULT_POSITION: usize = 1;
+pub(crate) const SORT_POSITION: usize = 2;
 
 fn select(name: &str, table: &[(&str, &str)]) -> Filter {
     Filter::Select {
@@ -30,7 +31,7 @@ fn select(name: &str, table: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Status", STATUSES),
         select("Explicit", ADULTS),
@@ -45,7 +46,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected<'a>(
+pub(crate) fn selected<'a>(
     changes: &[FilterChange],
     position: usize,
     table: &'a [(&str, &'a str)],
@@ -99,7 +100,7 @@ mod tests {
     fn the_filter_list_without_data_only_has_three_selects() {
         let list = filters();
         assert_eq!(list.len(), 5);
-        assert!(matches!(&list[0], Filter::Select { name, .. } if name == "Status"));
-        assert!(matches!(&list[4], Filter::Header { name } if name == FILTER_HINT));
+        assert!(matches!(list.first().unwrap(), Filter::Select { name, .. } if name == "Status"));
+        assert!(matches!(list.get(4).unwrap(), Filter::Header { name } if name == FILTER_HINT));
     }
 }

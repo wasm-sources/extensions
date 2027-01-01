@@ -6,7 +6,7 @@ use regex::Regex;
 static RELATIVE_NUM_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]*[^0-9]*([0-9]+)").ok());
 
-pub fn parse_date(raw: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>, now_ms: i64) -> i64 {
     let Some(date) = raw else {
         return 0;
     };

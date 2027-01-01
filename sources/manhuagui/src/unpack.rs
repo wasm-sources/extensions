@@ -40,21 +40,23 @@ impl<'a> Extractor<'a> {
 fn parse_radix62(text: &str) -> usize {
     let mut result: usize = 0;
     for ch in text.chars() {
-        let code = ch as usize;
-        let digit = if code <= '9' as usize {
-            code - '0' as usize
-        } else if code >= 'a' as usize {
-            code - ('a' as usize) + 10
+        let code = u32::from(ch);
+        let digit = if code <= u32::from('9') {
+            code - u32::from('0')
+        } else if code >= u32::from('a') {
+            code - (u32::from('a')) + 10
         } else {
-            code - ('A' as usize) + 36
+            code - (u32::from('A')) + 36
         };
-        result = result.saturating_mul(62).saturating_add(digit);
+        result = result
+            .saturating_mul(62)
+            .saturating_add(usize::try_from(digit).unwrap_or(usize::MAX));
     }
     result
 }
 
 #[must_use]
-pub fn unpack(script: &str) -> String {
+pub(crate) fn unpack(script: &str) -> String {
     let mut whole = Extractor::new(script);
     let packed = whole
         .substring_between("}('", ".split('|'),0,{}))")

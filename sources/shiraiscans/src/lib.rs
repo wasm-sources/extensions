@@ -272,7 +272,7 @@ pub fn encode_query_component(value: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -426,7 +426,7 @@ impl Source for ShiraiScans {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

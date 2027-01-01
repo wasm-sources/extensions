@@ -4,7 +4,7 @@ const SITE_OFFSET_SECONDS: i32 = 7 * 3600;
 const CHAPTER_FORMAT: &str = "%d.%m.%Y - %H:%M";
 
 #[must_use]
-pub fn parse_chapter_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_chapter_date(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };
@@ -16,7 +16,7 @@ pub fn parse_chapter_date(raw: Option<&str>) -> i64 {
     };
     match zone.from_local_datetime(&naive) {
         chrono::LocalResult::Single(value) => value.timestamp_millis(),
-        _ => 0,
+        chrono::LocalResult::Ambiguous(..) | chrono::LocalResult::None => 0,
     }
 }
 

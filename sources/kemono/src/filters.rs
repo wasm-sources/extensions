@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str); 6] = &[
     ("Popularity", "pop"),
     ("Date Indexed", "new"),
     ("Date Updated", "lat"),
@@ -14,7 +14,7 @@ pub const SORTS: &[(&str, &str)] = &[
 const SEARCH_MODES: &[&str] = &["Creators", "Posts"];
 
 #[must_use]
-pub fn default_filter_list(types: &[String]) -> Vec<Filter> {
+pub(crate) fn default_filter_list(types: &[String]) -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Search Mode".to_owned(),
@@ -50,7 +50,7 @@ pub fn default_filter_list(types: &[String]) -> Vec<Filter> {
 }
 
 #[derive(Clone, Debug)]
-pub struct ParsedFilters {
+pub(crate) struct ParsedFilters {
     pub is_posts_mode: bool,
     pub sort_key: &'static str,
     pub sort_asc: bool,
@@ -61,7 +61,11 @@ pub struct ParsedFilters {
 
 impl ParsedFilters {
     #[must_use]
-    pub fn from_changes(types: &[String], changes: &[FilterChange], default_sort: usize) -> Self {
+    pub(crate) fn from_changes(
+        types: &[String],
+        changes: &[FilterChange],
+        default_sort: usize,
+    ) -> Self {
         let mut is_posts_mode = false;
         let mut sort_index = default_sort;
         let mut sort_asc = false;
@@ -128,7 +132,7 @@ impl ParsedFilters {
 
         Self {
             is_posts_mode,
-            sort_key: SORTS[sort_index].1,
+            sort_key: SORTS.get(sort_index).unwrap_or(&SORTS[0]).1,
             sort_asc,
             type_included,
             type_excluded,

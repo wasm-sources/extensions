@@ -348,7 +348,7 @@ impl Source for Komiko {
             }
             return Ok(list);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![
             sort_filter(),
             Filter::Separator {
@@ -409,7 +409,7 @@ impl Source for Komiko {
                     .as_str()
                     .ok_or_else(|| SourceError::Other("invalid page URL in memo".to_owned()))?;
                 let index = i32::try_from(index)
-                    .map_err(|_| SourceError::Other("page index overflow".to_owned()))?;
+                    .map_err(|_error| SourceError::Other("page index overflow".to_owned()))?;
                 Ok(Page {
                     index,
                     url: String::new(),
@@ -437,7 +437,7 @@ impl Source for Komiko {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -475,8 +475,16 @@ mod tests {
     fn catalogue_urls_match_site_config() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let komiko = Komiko::new(sites::site("komiko").unwrap(), net.clone(), clock.clone());
-        let hotmanga = Komiko::new(sites::site("hotmanga").unwrap(), net, clock);
+        let komiko = Komiko::new(
+            sites::site("komiko").map_err(SourceError::Other)?,
+            net.clone(),
+            Arc::clone(&clock),
+        );
+        let hotmanga = Komiko::new(
+            sites::site("hotmanga").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
 
         assert_eq!(
             komiko

@@ -60,7 +60,7 @@ const BLOCK_ELEMENTS: &[&str] = &[
     "video",
 ];
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_children(element, base, &mut raw);
     let lines: Vec<String> = raw
@@ -84,7 +84,11 @@ fn append_children(parent: ElementRef<'_>, base: &Url, out: &mut String) {
                     append_element(element, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -147,7 +151,12 @@ fn append_emphasis(element: ElementRef<'_>, base: &Url, out: &mut String, marker
         .collect();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(out.chars().last().is_some_and(char::is_alphanumeric)
         && text.chars().next().is_some_and(is_punctuation));
@@ -376,30 +385,36 @@ fn escape_markdown_syntax(text: &str) -> String {
 }
 
 fn escape_block_start(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && (hashes == bytes.len() || line[hashes..].starts_with(char::is_whitespace))
+            && (hashes == bytes.len()
+                || line
+                    .get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && (bytes.len() == 1 || line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && (bytes.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && line
             .bytes()
             .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))

@@ -75,7 +75,7 @@ impl Yiimanga {
             lang: config.lang.clone(),
             supports_latest: config
                 .supports_latest
-                .unwrap_or(config.popular_path.is_some()),
+                .unwrap_or_else(|| config.popular_path.is_some()),
             is_configurable: false,
             display_name: format!("{} ({})", config.name, config.lang.to_uppercase()),
             base_url: Some(config.base_url.clone()),
@@ -247,7 +247,7 @@ impl Yiimanga {
             return Vec::new();
         }
         if self.cached_genres().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             return vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }];
@@ -385,7 +385,7 @@ impl Source for Yiimanga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -420,7 +420,11 @@ mod tests {
     fn list_urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Yiimanga::new(sites::site("manhwagalaxy").unwrap(), net, clock);
+        let source = Yiimanga::new(
+            sites::site("manhwagalaxy").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             source.list_url(&[], 2)?.as_str(),
             "https://manhwagalaxy.com/page/2/"
@@ -441,11 +445,15 @@ mod tests {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
         let spanish = Yiimanga::new(
-            sites::site("tmomanhwa").unwrap(),
+            sites::site("tmomanhwa").map_err(SourceError::Other)?,
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
-        let toon = Yiimanga::new(sites::site("toongodcc").unwrap(), net, clock);
+        let toon = Yiimanga::new(
+            sites::site("toongodcc").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             spanish.genre_url("accion", 3)?.as_str(),
             "https://tmomanhwa.com/genero/accion/page/3/"

@@ -7,13 +7,13 @@ use ext_common::api::{Page, SChapter, SourceError};
 use regex::Regex;
 use serde_json::{Map, Value};
 
-pub const BASE_URL: &str = "https://lanortrad.com";
+pub(crate) const BASE_URL: &str = "https://lanortrad.com";
 
 static DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$").ok());
 
 #[must_use]
-pub fn status_code(status: &str) -> i32 {
+pub(crate) fn status_code(status: &str) -> i32 {
     match status.to_lowercase().as_str() {
         "en cours" => 1,
         "terminé" => 2,
@@ -23,12 +23,12 @@ pub fn status_code(status: &str) -> i32 {
 }
 
 #[must_use]
-pub fn strip_prefix_slash(value: &str) -> &str {
+pub(crate) fn strip_prefix_slash(value: &str) -> &str {
     value.strip_prefix('/').unwrap_or(value)
 }
 
 #[must_use]
-pub fn slugify(text: &str) -> String {
+pub(crate) fn slugify(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for ch in text.chars() {
         if ch.is_ascii_alphanumeric() {
@@ -75,22 +75,22 @@ fn ascii_base(ch: char) -> Option<char> {
 }
 
 #[must_use]
-pub fn object_of(value: Option<&Value>) -> Option<&Map<String, Value>> {
+pub(crate) fn object_of(value: Option<&Value>) -> Option<&Map<String, Value>> {
     value.and_then(Value::as_object)
 }
 
 #[must_use]
-pub fn array_of(value: Option<&Value>) -> Option<&Vec<Value>> {
+pub(crate) fn array_of(value: Option<&Value>) -> Option<&Vec<Value>> {
     value.and_then(Value::as_array)
 }
 
 #[must_use]
-pub fn string_of(value: Option<&Value>) -> Option<String> {
+pub(crate) fn string_of(value: Option<&Value>) -> Option<String> {
     value.and_then(|value| match value {
         Value::String(text) => Some(text.clone()),
         Value::Number(number) => Some(number.to_string()),
         Value::Bool(flag) => Some(flag.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     })
 }
 
@@ -99,7 +99,7 @@ fn string_field(map: &Map<String, Value>, key: &str) -> String {
 }
 
 #[must_use]
-pub fn parse_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>) -> i64 {
     let Some(expression) = DATE_RE.as_ref() else {
         return 0;
     };
@@ -143,7 +143,7 @@ fn chapter_from_entry(series_id: &str, entry: &Value) -> Option<SChapter> {
     })
 }
 
-pub fn build_chapters(
+pub(crate) fn build_chapters(
     series_id: &str,
     index: &Map<String, Value>,
     series_type: Option<&str>,
@@ -224,14 +224,14 @@ fn encode_path_segment(segment: &str) -> String {
         {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
 }
 
 #[must_use]
-pub fn build_image_url(series_id: &str, folder: &str, file: &str) -> String {
+pub(crate) fn build_image_url(series_id: &str, folder: &str, file: &str) -> String {
     let mut segments = vec!["Manga".to_owned(), series_id.to_owned()];
     segments.extend(folder.split('/').map(str::to_owned));
     segments.push(file.to_owned());
@@ -243,7 +243,7 @@ pub fn build_image_url(series_id: &str, folder: &str, file: &str) -> String {
     format!("{BASE_URL}/{encoded}")
 }
 
-pub fn page_list(
+pub(crate) fn page_list(
     chapter_url: &str,
     index: &Map<String, Value>,
     page_files: &HashMap<String, String>,
@@ -291,7 +291,7 @@ pub fn page_list(
         .collect()
 }
 
-pub fn parse_page_file(body: &str) -> Result<Value, SourceError> {
+pub(crate) fn parse_page_file(body: &str) -> Result<Value, SourceError> {
     crate::js::page_file_json(body)
 }
 
@@ -341,12 +341,12 @@ mod tests {
             .map(|chapter| chapter.url.as_str())
             .collect();
         assert_eq!(urls, ["Series/2", "Series/1"]);
-        assert_eq!(chapters[0].name, "Chapitre 2");
-        assert_eq!(chapters[1].chapter_number, 1.0);
+        assert_eq!(chapters.first().unwrap().name, "Chapitre 2");
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
         let oneshot = build_chapters("Series", map, Some("OneShot"));
         assert_eq!(oneshot.len(), 1);
-        assert_eq!(oneshot[0].name, "Oneshot");
-        assert_eq!(oneshot[0].url, "Series/2");
+        assert_eq!(oneshot.first().unwrap().name, "Oneshot");
+        assert_eq!(oneshot.first().unwrap().url, "Series/2");
     }
 
     #[test]

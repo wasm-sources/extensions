@@ -4,7 +4,7 @@ use cbc::cipher::{BlockModeDecrypt, KeyIvInit, block_padding::Pkcs7};
 use ext_common::api::SourceError;
 use sha2::{Digest, Sha512};
 
-pub fn decode_hex(hex: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decode_hex(hex: &str) -> Result<Vec<u8>, SourceError> {
     let bytes = hex.as_bytes();
     if !bytes.len().is_multiple_of(2) {
         return Err(SourceError::Other(format!("odd-length hex string: {hex}")));
@@ -30,7 +30,7 @@ fn hex_nibble(byte: u8) -> Result<u8, SourceError> {
     }
 }
 
-pub fn decode_base64(input: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decode_base64(input: &str) -> Result<Vec<u8>, SourceError> {
     let cleaned: String = input
         .chars()
         .filter(|ch| !ch.is_ascii_whitespace())
@@ -47,7 +47,9 @@ fn hmac_sha512(key: &[u8], data: &[u8]) -> [u8; 64] {
         let digest = Sha512::digest(key);
         padded_key[..64].copy_from_slice(&digest);
     } else {
-        padded_key[..key.len()].copy_from_slice(key);
+        for (dest, &byte) in padded_key.iter_mut().zip(key) {
+            *dest = byte;
+        }
     }
 
     let mut inner = Sha512::new();
@@ -69,7 +71,7 @@ fn hmac_sha512(key: &[u8], data: &[u8]) -> [u8; 64] {
     outer.finalize().into()
 }
 
-pub fn pbkdf2_hmac_sha512(
+pub(crate) fn pbkdf2_hmac_sha512(
     password: &[u8],
     salt: &[u8],
     iterations: u32,
@@ -91,19 +93,26 @@ pub fn pbkdf2_hmac_sha512(
             }
         }
         let take = (key_len - output.len()).min(t.len());
-        output.extend_from_slice(&t[..take]);
+        output.extend(t.iter().take(take));
         block_index = block_index.wrapping_add(1);
     }
     output
 }
 
-pub fn passphrase_key(decryption_key_b64: &str, salt_hex: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn passphrase_key(
+    decryption_key_b64: &str,
+    salt_hex: &str,
+) -> Result<Vec<u8>, SourceError> {
     let passphrase = decode_base64(decryption_key_b64)?;
     let salt = decode_hex(salt_hex)?;
     Ok(pbkdf2_hmac_sha512(&passphrase, &salt, 999, 32))
 }
 
-pub fn aes_cbc_decrypt(key: &[u8], iv: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn aes_cbc_decrypt(
+    key: &[u8],
+    iv: &[u8],
+    ciphertext: &[u8],
+) -> Result<Vec<u8>, SourceError> {
     let mut buf = ciphertext.to_vec();
     let decrypted = match key.len() {
         16 => cbc::Decryptor::<Aes128>::new_from_slices(key, iv)

@@ -148,7 +148,7 @@ fn query_encode(value: &str) -> String {
         if ch.is_ascii_alphanumeric() || matches!(ch, '-' | '.' | '_' | '*' | '+') {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -354,7 +354,7 @@ impl Source for WebtoonHentai {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

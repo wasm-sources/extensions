@@ -9,7 +9,7 @@ const SECONDS_PER_MINUTE: i64 = 60;
 const SECONDS_PER_HOUR: i64 = 3_600;
 const SECONDS_PER_DAY: i64 = 86_400;
 
-pub fn parse_chapter_date(text: Option<&str>, now: i64) -> i64 {
+pub(crate) fn parse_chapter_date(text: Option<&str>, now: i64) -> i64 {
     let Some(text) = text.filter(|text| !text.trim().is_empty()) else {
         return 0;
     };

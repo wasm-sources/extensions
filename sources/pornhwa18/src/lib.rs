@@ -46,7 +46,7 @@ fn resolve(reference: &Value, objects: &[Value], depth: usize) -> Result<Value, 
         Value::String(s) if s.starts_with(|c: char| c < ' ') => {
             Ok(Value::String(s.chars().skip(1).collect()))
         }
-        _ => Ok(value.clone()),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Ok(value.clone()),
     }
 }
 fn string(v: &Value, key: &str) -> String {
@@ -153,11 +153,19 @@ impl Pornhwa18 {
     async fn load(&self, url: &str) -> Result<Value, SourceError> {
         let r = self.net.send(Request::get(url)).await?.success()?;
         let root: Value = serde_json::from_str(&r.text()).map_err(|e| error(&e.to_string()))?;
-        let objs = root["_objs"]
+        let objs = root
+            .pointer("/_objs")
+            .unwrap_or(&serde_json::Value::Null)
             .as_array()
             .ok_or_else(|| error("Missing Qwik objects"))?;
-        let value = resolve(&root["_entry"], objs, 0)?;
-        value["loaders"]
+        let value = resolve(
+            root.pointer("/_entry").unwrap_or(&serde_json::Value::Null),
+            objs,
+            0,
+        )?;
+        value
+            .pointer("/loaders")
+            .unwrap_or(&serde_json::Value::Null)
             .as_object()
             .and_then(|m| m.values().find(|v| !v.is_null()))
             .cloned()
@@ -223,11 +231,14 @@ impl Source for Pornhwa18 {
                 .collect();
             let mangas = if url.host_str() == Some("pornhwa18.com")
                 && parts.len() >= 2
-                && parts[0] == "comic"
+                && *parts.first().ok_or(SourceError::NotFound)? == "comic"
             {
                 vec![manga(
                     &self
-                        .load(&format!("{BASE}/comic/{}/q-data.json", parts[1]))
+                        .load(&format!(
+                            "{BASE}/comic/{}/q-data.json",
+                            *parts.get(1).ok_or(SourceError::NotFound)?
+                        ))
                         .await?,
                     true,
                 )]
@@ -273,7 +284,9 @@ impl Source for Pornhwa18 {
                 string(&memo, "chapter")
             ))
             .await?;
-        let images = data["data"]["chapters"][0]["images"]
+        let images = data
+            .pointer("/data/chapters/0/images")
+            .unwrap_or(&serde_json::Value::Null)
             .as_object()
             .ok_or_else(|| error("Missing images"))?;
         let mut images: Vec<_> = images.iter().collect();
@@ -338,7 +351,7 @@ impl Source for Pornhwa18 {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }

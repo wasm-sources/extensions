@@ -5,7 +5,7 @@ use serde_json::Map;
 use crate::ordered::OrderedMap;
 
 #[derive(Clone, Deserialize)]
-pub struct Serie {
+pub(crate) struct Serie {
     pub slug: String,
     pub title: String,
     description: String,
@@ -22,7 +22,7 @@ pub struct Serie {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     title: String,
     volume: String,
     #[serde(rename = "last_updated")]
@@ -31,7 +31,7 @@ pub struct Chapter {
 }
 
 impl Serie {
-    pub fn to_smanga(&self, initialized: bool) -> SManga {
+    pub(crate) fn to_smanga(&self, initialized: bool) -> SManga {
         SManga {
             url: format!("/{}", self.slug),
             title: Some(if self.konami {
@@ -52,7 +52,7 @@ impl Serie {
         }
     }
 
-    pub fn chapter_list(&self) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn chapter_list(&self) -> Result<Vec<SChapter>, SourceError> {
         let mut chapters: Vec<SChapter> = self
             .chapters
             .entries()
@@ -105,7 +105,7 @@ impl Serie {
         })
     }
 
-    pub fn chapter(&self, key: &str) -> Result<&Chapter, SourceError> {
+    pub(crate) fn chapter(&self, key: &str) -> Result<&Chapter, SourceError> {
         self.chapters
             .get(key)
             .ok_or_else(|| SourceError::Other(format!("no chapter {key}")))
@@ -113,7 +113,7 @@ impl Serie {
 }
 
 impl Chapter {
-    pub fn proxy(&self) -> Result<&str, SourceError> {
+    pub(crate) fn proxy(&self) -> Result<&str, SourceError> {
         self.groups
             .first()
             .map(|(_, value)| value.as_str())
@@ -145,11 +145,14 @@ mod tests {
         );
         let chapters = one_shot.chapter_list().expect("chapters");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "One Shot – Among Us");
-        assert_eq!(chapters[0].url, "/among-us/0");
-        assert_eq!(chapters[0].chapter_number, 0.0);
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("ScanR"));
-        assert_eq!(chapters[0].date_upload, 1_647_990_000_000);
+        assert_eq!(chapters.first().unwrap().name, "One Shot – Among Us");
+        assert_eq!(chapters.first().unwrap().url, "/among-us/0");
+        assert_eq!(chapters.first().unwrap().chapter_number, 0.0);
+        assert_eq!(
+            chapters.first().unwrap().scanlator.as_deref(),
+            Some("ScanR")
+        );
+        assert_eq!(chapters.first().unwrap().date_upload, 1_647_990_000_000);
 
         let series = serie(
             r#"{
@@ -166,10 +169,10 @@ mod tests {
             }"#,
         );
         let chapters = series.chapter_list().expect("chapters");
-        assert_eq!(chapters[0].name, "Vol. 2 Ch. 1.5");
-        assert_eq!(chapters[0].url, "/s/1-5");
-        assert_eq!(chapters[0].chapter_number, 1.5);
-        assert_eq!(chapters[1].name, "Ch. 1 – Start");
+        assert_eq!(chapters.first().unwrap().name, "Vol. 2 Ch. 1.5");
+        assert_eq!(chapters.first().unwrap().url, "/s/1-5");
+        assert_eq!(chapters.first().unwrap().chapter_number, 1.5);
+        assert_eq!(chapters.get(1).unwrap().name, "Ch. 1 – Start");
     }
 
     #[test]

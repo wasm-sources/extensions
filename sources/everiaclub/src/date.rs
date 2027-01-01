@@ -9,7 +9,7 @@ const DATE_FORMAT: &str = "%Y/%m/%d";
 static DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]{4}/[0-9]{2}/[0-9]{2}").ok());
 
-pub fn date_from_url(url: &str) -> i64 {
+pub(crate) fn date_from_url(url: &str) -> i64 {
     let Some(raw) = DATE_RE
         .as_ref()
         .and_then(|regex| regex.find(url))

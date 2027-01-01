@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(default)]
     slug: String,
     title: RenderedDto,
@@ -11,17 +11,17 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn slug(&self) -> String {
+    pub(crate) fn slug(&self) -> String {
         self.slug.clone()
     }
 
     #[must_use]
-    pub fn rendered_title(&self) -> String {
+    pub(crate) fn rendered_title(&self) -> String {
         self.title.rendered.clone()
     }
 
     #[must_use]
-    pub fn thumbnail(&self) -> Option<String> {
+    pub(crate) fn thumbnail(&self) -> Option<String> {
         self.embedded
             .as_ref()
             .and_then(|embedded| embedded.featured_media.as_ref())
@@ -31,24 +31,24 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct RenderedDto {
+pub(crate) struct RenderedDto {
     #[serde(default)]
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct EmbeddedDto {
+pub(crate) struct EmbeddedDto {
     #[serde(rename = "wp:featuredmedia", default)]
     pub featured_media: Option<Vec<MediaDto>>,
 }
 
 #[derive(Deserialize)]
-pub struct MediaDto {
+pub(crate) struct MediaDto {
     #[serde(rename = "source_url", default)]
     pub source_url: Option<String>,
 }
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     let fragment =
         scraper::Html::parse_fragment(&format!("<textarea>_{}", text.replace('<', "&lt;")));
     let joined = fragment.root_element().text().collect::<String>();
@@ -74,8 +74,14 @@ mod tests {
         ]"#;
         let items: Vec<MangaDto> = serde_json::from_str(raw).unwrap_or_default();
         assert_eq!(items.len(), 2);
-        assert_eq!(items[0].thumbnail().as_deref(), Some("https://a/b.png"));
-        assert_eq!(unescape_entities(&items[0].rendered_title()), "One & Two");
-        assert_eq!(items[1].thumbnail(), None);
+        assert_eq!(
+            items.first().unwrap().thumbnail().as_deref(),
+            Some("https://a/b.png")
+        );
+        assert_eq!(
+            unescape_entities(&items.first().unwrap().rendered_title()),
+            "One & Two"
+        );
+        assert_eq!(items.get(1).unwrap().thumbnail(), None);
     }
 }

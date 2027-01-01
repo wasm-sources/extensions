@@ -2,24 +2,24 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn doc_base_url(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn normalise_whitespace(text: &str) -> String {
+pub(crate) fn normalise_whitespace(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut last_was_whitespace = false;
     for character in text.chars() {
@@ -37,14 +37,14 @@ pub fn normalise_whitespace(text: &str) -> String {
     out
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     normalise_whitespace(&raw)
         .trim_matches(|character: char| character <= ' ')
         .to_owned()
 }
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     if !text.contains('&') {
         return text.to_owned();
     }

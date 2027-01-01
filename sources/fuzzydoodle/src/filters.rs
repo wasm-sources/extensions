@@ -3,16 +3,16 @@ use scraper::{ElementRef, Html};
 
 use crate::html::{own_text, parse_selector};
 
-pub type Options = Vec<(String, String)>;
+pub(crate) type Options = Vec<(String, String)>;
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     pub types: Options,
     pub statuses: Options,
     pub genres: Options,
 }
 
-pub fn parse_filter_data(doc: &Html) -> Result<FilterData, SourceError> {
+pub(crate) fn parse_filter_data(doc: &Html) -> Result<FilterData, SourceError> {
     let grid_sel = parse_selector("div.grid > div.flex")?;
     let mut genres = Vec::new();
     for block in doc.select(&grid_sel) {
@@ -55,7 +55,7 @@ fn options(doc: &Html, css: &str) -> Result<Options, SourceError> {
         .collect())
 }
 
-pub fn filters(data: &FilterData) -> Vec<Filter> {
+pub(crate) fn filters(data: &FilterData) -> Vec<Filter> {
     let mut filters = Vec::new();
     if !data.types.is_empty() {
         filters.push(select("Type", &data.types));
@@ -87,7 +87,10 @@ fn select(name: &str, options: &Options) -> Filter {
     }
 }
 
-pub fn url_params(data: &FilterData, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
+pub(crate) fn url_params(
+    data: &FilterData,
+    changes: &[FilterChange],
+) -> Vec<(&'static str, String)> {
     let mut params = Vec::new();
     let mut position = 0;
     for (key, options, present) in [

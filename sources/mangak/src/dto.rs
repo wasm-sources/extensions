@@ -6,18 +6,18 @@ use serde_json::{Map, Value};
 use crate::description::Description;
 
 #[derive(Deserialize)]
-pub struct DataDto<T> {
+pub(crate) struct DataDto<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct SearchData {
+pub(crate) struct SearchData {
     pub items: Vec<MangaItem>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct MangaItem {
+pub(crate) struct MangaItem {
     pub id: String,
     pub name: String,
     pub cover: Option<String>,
@@ -25,59 +25,59 @@ pub struct MangaItem {
 }
 
 #[derive(Deserialize)]
-pub struct Pagination {
+pub(crate) struct Pagination {
     pub has_next: bool,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     pub chapters: Vec<ChapterItem>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     pub slug: String,
     pub name: String,
     pub updated_at: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreData {
+pub(crate) struct GenreData {
     pub items: Vec<GenreItem>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreItem {
+pub(crate) struct GenreItem {
     pub name: String,
     pub slug: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaPage {
+pub(crate) struct MangaPage {
     pub page_props: MangaPageProps,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaPageProps {
+pub(crate) struct MangaPageProps {
     pub initial_manga: Option<InitialManga>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterPage {
+pub(crate) struct ChapterPage {
     pub page_props: ChapterPageProps,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterPageProps {
+pub(crate) struct ChapterPageProps {
     pub initial_chapter: Option<InitialChapter>,
 }
 
 #[derive(Deserialize)]
-pub struct InitialChapter {
+pub(crate) struct InitialChapter {
     #[serde(default)]
     pub images: Vec<String>,
     #[serde(default)]
@@ -85,7 +85,7 @@ pub struct InitialChapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageItem {
+pub(crate) struct ChapterPageItem {
     pub url: String,
 }
 
@@ -127,7 +127,7 @@ pub struct Tracker {
 
 impl MangaItem {
     #[must_use]
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         SManga {
             url: format!("/{}", self.slug),
             title: Some(self.name.clone()),
@@ -140,7 +140,7 @@ impl MangaItem {
 
 impl ChapterItem {
     #[must_use]
-    pub fn to_chapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_chapter(&self, manga_slug: &str) -> SChapter {
         SChapter {
             url: format!("/{manga_slug}/{}", self.slug),
             name: self.name.clone(),
@@ -223,13 +223,13 @@ impl InitialManga {
     }
 }
 
-pub fn memo(id: &str) -> Map<String, Value> {
+pub(crate) fn memo(id: &str) -> Map<String, Value> {
     let mut memo = Map::new();
     memo.insert("id".to_owned(), Value::String(id.to_owned()));
     memo
 }
 
-pub fn manga_id(manga: &SManga) -> Option<String> {
+pub(crate) fn manga_id(manga: &SManga) -> Option<String> {
     manga
         .memo
         .get("id")

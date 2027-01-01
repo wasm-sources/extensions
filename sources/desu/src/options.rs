@@ -1,4 +1,4 @@
-pub const GENRES: &[(&str, i64, &str)] = &[
+pub(crate) const GENRES: &[(&str, i64, &str)] = &[
     ("Безумие", 90, "Dementia"),
     ("Боевые искусства", 66, "Martial Arts"),
     ("В цвете", 70, "Color"),
@@ -46,7 +46,7 @@ pub const GENRES: &[(&str, i64, &str)] = &[
     ("Этти", 51, "Ecchi"),
 ];
 
-pub const TAGS: &[(&str, i64, &str)] = &[
+pub(crate) const TAGS: &[(&str, i64, &str)] = &[
     ("Азартные игры", 142, "Gambling"),
     ("Алхимия", 143, "Alchemy"),
     ("Ангелы", 145, "Angels"),

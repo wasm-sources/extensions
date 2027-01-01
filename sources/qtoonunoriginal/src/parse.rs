@@ -9,7 +9,7 @@ use crate::html::{
 };
 use crate::markdown::MarkdownBuilder;
 
-pub const PAGE_SIZE: usize = 48;
+pub(crate) const PAGE_SIZE: usize = 48;
 
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
@@ -24,7 +24,7 @@ fn nullable(el: Option<ElementRef<'_>>) -> Result<ElementRef<'_>, SourceError> {
 }
 
 #[must_use]
-pub fn without_domain(raw: &str) -> String {
+pub(crate) fn without_domain(raw: &str) -> String {
     let Ok(url) = Url::parse(raw) else {
         return raw.to_owned();
     };
@@ -40,17 +40,19 @@ fn decode_percent(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_value(bytes[index + 1]), hex_value(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_value),
+                bytes.get(index + 2).copied().and_then(hex_value),
+            )
         {
             out.push(high * 16 + low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -80,7 +82,7 @@ fn series_card(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> 
     })
 }
 
-pub fn parse_listing(
+pub(crate) fn parse_listing(
     doc: &Html,
     base: &Url,
     flag: &str,
@@ -100,7 +102,7 @@ pub fn parse_listing(
     Ok((mangas, has_next_page))
 }
 
-pub fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = nullable(doc.select(&parse_selector("h1.title")?).next())?;
     let authors: Vec<String> = doc
         .select(&parse_selector("a.detail-author-link")?)
@@ -153,7 +155,7 @@ pub fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapters(doc: &Html, lang: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, lang: &str) -> Result<Vec<SChapter>, SourceError> {
     let rows: Selector = parse_selector("#episode-list > li[data-ep-num]")?;
     let name = parse_selector("h3.name")?;
     let time = parse_selector("p.time")?;
@@ -179,7 +181,7 @@ pub fn parse_chapters(doc: &Html, lang: &str) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(doc
         .select(&parse_selector("#rdr-panels img[data-src]")?)
         .enumerate()
@@ -192,12 +194,12 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
         .collect())
 }
 
-pub fn canonical_url(doc: &Html, base: &Url) -> Result<Url, SourceError> {
+pub(crate) fn canonical_url(doc: &Html, base: &Url) -> Result<Url, SourceError> {
     let canonical = nullable(doc.select(&parse_selector("link[rel=canonical]")?).next())?;
     base_url_of(&abs_url(base, canonical, "href"))
 }
 
-pub fn page(mangas: Vec<SManga>, has_next_page: bool) -> MangasPage {
+pub(crate) fn page(mangas: Vec<SManga>, has_next_page: bool) -> MangasPage {
     MangasPage {
         mangas,
         has_next_page,
@@ -260,10 +262,10 @@ mod tests {
         );
         let chapters = parse_chapters(&doc, "fr").unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/read/2");
-        assert_eq!(chapters[0].name, "Episode 12.5");
-        assert_eq!(chapters[0].chapter_number, 12.5);
-        assert!(chapters[0].date_upload > 0);
+        assert_eq!(chapters.first().unwrap().url, "/read/2");
+        assert_eq!(chapters.first().unwrap().name, "Episode 12.5");
+        assert_eq!(chapters.first().unwrap().chapter_number, 12.5);
+        assert!(chapters.first().unwrap().date_upload > 0);
     }
 
     #[test]
@@ -277,7 +279,7 @@ mod tests {
              </ul>",
         );
         let chapters = parse_chapters(&doc, "en").unwrap();
-        assert_eq!(chapters[0].chapter_number, -1.0);
-        assert_eq!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().chapter_number, -1.0);
+        assert_eq!(chapters.first().unwrap().date_upload, 0);
     }
 }

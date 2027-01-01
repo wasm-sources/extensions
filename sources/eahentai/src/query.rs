@@ -4,9 +4,9 @@ use url::Url;
 
 use crate::API_URL;
 
-pub const PAGE_SIZE: usize = 42;
-pub const SORT_LATEST: &str = "date_desc";
-pub const SORT_ALL_TIME: &str = "views_alltime";
+pub(crate) const PAGE_SIZE: usize = 42;
+pub(crate) const SORT_LATEST: &str = "date_desc";
+pub(crate) const SORT_ALL_TIME: &str = "views_alltime";
 
 const SORTS: [(&str, &str); 5] = [
     ("Latest", SORT_LATEST),
@@ -28,7 +28,7 @@ const QUERY_COMPONENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'_')
     .remove(b'*');
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Sort by", &SORTS, 4),
         Filter::Header {
@@ -71,15 +71,15 @@ fn selected<'a>(
         )))
 }
 
-pub fn sort(changes: &[FilterChange]) -> Result<&'static str, SourceError> {
+pub(crate) fn sort(changes: &[FilterChange]) -> Result<&'static str, SourceError> {
     selected(changes, 0, &SORTS, SORT_ALL_TIME)
 }
 
-pub fn search_type(changes: &[FilterChange]) -> Result<&'static str, SourceError> {
+pub(crate) fn search_type(changes: &[FilterChange]) -> Result<&'static str, SourceError> {
     selected(changes, 2, &SEARCH_TYPES, "gallery")
 }
 
-pub fn browse_url(endpoint: &str, page: i32, sort: Option<&str>) -> String {
+pub(crate) fn browse_url(endpoint: &str, page: i32, sort: Option<&str>) -> String {
     let page = page.wrapping_sub(1);
     let url = format!("{API_URL}/{endpoint}/?page={page}&take={PAGE_SIZE}");
     match sort {
@@ -88,7 +88,7 @@ pub fn browse_url(endpoint: &str, page: i32, sort: Option<&str>) -> String {
     }
 }
 
-pub fn search_url(page: i32, query: &str, sort: &str, kind: &str) -> String {
+pub(crate) fn search_url(page: i32, query: &str, sort: &str, kind: &str) -> String {
     let page = page.wrapping_sub(1);
     let query = utf8_percent_encode(query, QUERY_COMPONENT);
     format!(
@@ -96,7 +96,7 @@ pub fn search_url(page: i32, query: &str, sort: &str, kind: &str) -> String {
     )
 }
 
-pub fn album_id(url: &Url) -> Option<i32> {
+pub(crate) fn album_id(url: &Url) -> Option<i32> {
     if url.host_str() != Some("eahentai.com") {
         return None;
     }

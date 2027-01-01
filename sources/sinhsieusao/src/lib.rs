@@ -205,7 +205,7 @@ fn memo_int(memo: &serde_json::Map<String, Value>, key: &str) -> Option<i32> {
     memo.get(key).and_then(|value| match value {
         Value::String(text) => text.parse::<i32>().ok(),
         Value::Number(number) => number.as_i64().and_then(|n| i32::try_from(n).ok()),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     })
 }
 
@@ -213,7 +213,7 @@ fn memo_string(memo: &serde_json::Map<String, Value>, key: &str) -> Option<Strin
     match memo.get(key)? {
         Value::String(text) => Some(text.clone()),
         Value::Number(number) => Some(number.to_string()),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -385,7 +385,7 @@ impl Source for SinhSieuSao {
         };
         let fetched = self.fetch(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

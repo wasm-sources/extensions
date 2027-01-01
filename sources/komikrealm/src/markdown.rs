@@ -33,7 +33,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -42,7 +46,7 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
@@ -77,11 +81,11 @@ impl MarkdownDescription {
         self.last_is_inline = true;
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(str::trim).map(escape_markdown));
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|s| !s.is_empty())
@@ -89,7 +93,7 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

@@ -11,26 +11,26 @@ const IMAGE_FORMATS: &[&str] = &["JPEG", "PNG", "Animated GIF"];
 const LENDING_ONLY: &str = "This item is lending-only on the Internet Archive";
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub response: SearchResponseDto,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponseDto {
+pub(crate) struct SearchResponseDto {
     #[serde(rename = "numFound")]
     pub num_found: i32,
     pub docs: Vec<SearchDocDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchDocDto {
+pub(crate) struct SearchDocDto {
     identifier: String,
     title: Option<String>,
 }
 
 impl SearchDocDto {
     #[must_use]
-    pub fn to_manga(&self, base_url: &str) -> Option<SManga> {
+    pub(crate) fn to_manga(&self, base_url: &str) -> Option<SManga> {
         let title = self.title.as_ref()?;
         Some(SManga {
             url: self.identifier.clone(),
@@ -43,7 +43,7 @@ impl SearchDocDto {
 }
 
 #[derive(Deserialize)]
-pub struct ItemDto {
+pub(crate) struct ItemDto {
     pub server: Option<String>,
     pub dir: Option<String>,
     #[serde(default)]
@@ -55,7 +55,7 @@ pub struct ItemDto {
 
 impl ItemDto {
     #[must_use]
-    pub fn to_manga(&self, mut manga: SManga, base_url: &str) -> SManga {
+    pub(crate) fn to_manga(&self, mut manga: SManga, base_url: &str) -> SManga {
         let Some(metadata) = self.metadata.as_ref() else {
             return manga;
         };
@@ -91,33 +91,25 @@ impl ItemDto {
         manga
     }
 
-    pub fn to_chapters(&self) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn to_chapters(&self) -> Result<Vec<SChapter>, SourceError> {
         let Some(metadata) = self.metadata.as_ref() else {
             return Err(SourceError::Other("missing metadata".to_owned()));
         };
         if metadata.access_restricted.as_deref() == Some("true") {
             return Err(SourceError::Other(LENDING_ONLY.to_owned()));
         }
-        let entries = self.chapter_entries(metadata);
-        let mut order: Vec<usize> = (0..entries.len()).collect();
-        let keys: Vec<String> = entries
-            .iter()
-            .map(|entry| natural_key(&entry.path))
-            .collect();
-        order.sort_by(|left, right| keys[*right].cmp(&keys[*left]));
-        Ok(order
+        let mut entries = self.chapter_entries(metadata);
+        entries.sort_by_cached_key(|entry| std::cmp::Reverse(natural_key(&entry.path)));
+        Ok(entries
             .into_iter()
-            .map(|index| {
-                let entry = &entries[index];
-                SChapter {
-                    url: entry.url.clone(),
-                    name: entry.name.clone(),
-                    chapter_number: -1.0,
-                    scanlator: scanlator_of(&entry.path),
-                    date_upload: entry.date,
-                    memo: Map::new(),
-                    ..Default::default()
-                }
+            .map(|entry| SChapter {
+                url: entry.url.clone(),
+                name: entry.name.clone(),
+                chapter_number: -1.0,
+                scanlator: scanlator_of(&entry.path),
+                date_upload: entry.date,
+                memo: Map::new(),
+                ..Default::default()
             })
             .collect())
     }
@@ -203,7 +195,7 @@ impl ItemDto {
     }
 }
 
-pub struct ChapterEntry {
+pub(crate) struct ChapterEntry {
     pub path: String,
     pub name: String,
     pub url: String,
@@ -219,7 +211,11 @@ fn scanlator_of(path: &str) -> Option<String> {
 }
 
 fn usize_to_f64(value: usize) -> f64 {
-    #[expect(clippy::cast_precision_loss, reason = "vote counts are small")]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_precision_loss,
+        reason = "vote counts are small"
+    )]
     {
         value as f64
     }
@@ -249,7 +245,7 @@ fn strings(values: &[Value]) -> Vec<String> {
         match value {
             Value::String(text) => out.push(text.clone()),
             Value::Array(items) => out.extend(strings(items)),
-            _ => {}
+            Value::Null | Value::Bool(_) | Value::Number(_) | Value::Object(_) => {}
         }
     }
     out
@@ -259,7 +255,9 @@ fn as_list(value: Value) -> Vec<Value> {
     match value {
         Value::Array(items) => items,
         Value::Null => Vec::new(),
-        other => vec![other],
+        other @ (Value::Bool(_) | Value::Number(_) | Value::String(_) | Value::Object(_)) => {
+            vec![other]
+        }
     }
 }
 
@@ -271,7 +269,7 @@ where
 }
 
 #[derive(Deserialize)]
-pub struct FileDto {
+pub(crate) struct FileDto {
     pub name: String,
     pub source: Option<String>,
     #[serde(default)]
@@ -283,7 +281,7 @@ pub struct FileDto {
 
 impl FileDto {
     #[must_use]
-    pub fn date(&self) -> i64 {
+    pub(crate) fn date(&self) -> i64 {
         self.mtime
             .as_deref()
             .and_then(|mtime| mtime.trim().parse::<i64>().ok())
@@ -291,18 +289,18 @@ impl FileDto {
     }
 
     #[must_use]
-    pub fn is_image(&self) -> bool {
+    pub(crate) fn is_image(&self) -> bool {
         self.source.as_deref() == Some("original") && IMAGE_FORMATS.contains(&self.format.as_str())
     }
 
     #[must_use]
-    pub fn folder(&self) -> &str {
+    pub(crate) fn folder(&self) -> &str {
         before_last(&self.name, '/')
     }
 }
 
 #[derive(Deserialize)]
-pub struct MetadataDto {
+pub(crate) struct MetadataDto {
     pub identifier: String,
     pub title: String,
     #[serde(default, deserialize_with = "string_list")]
@@ -326,28 +324,28 @@ pub struct MetadataDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReviewDto {
+pub(crate) struct ReviewDto {
     stars: String,
 }
 
 #[derive(Deserialize)]
-pub struct BookReaderDto {
+pub(crate) struct BookReaderDto {
     pub data: BookReaderDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct BookReaderDataDto {
+pub(crate) struct BookReaderDataDto {
     #[serde(rename = "brOptions")]
     pub br_options: BookReaderOptionsDto,
 }
 
 #[derive(Deserialize)]
-pub struct BookReaderOptionsDto {
+pub(crate) struct BookReaderOptionsDto {
     pub data: Vec<Vec<BookReaderPageDto>>,
 }
 
 #[derive(Deserialize)]
-pub struct BookReaderPageDto {
+pub(crate) struct BookReaderPageDto {
     pub uri: String,
 }
 

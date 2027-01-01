@@ -92,11 +92,11 @@ async fn reader_and_challenge_close_before_returning_pages() {
         .unwrap();
     assert_eq!(pages.len(), 2);
     assert_eq!(
-        pages[0].image_url.as_deref(),
+        pages.first().unwrap().image_url.as_deref(),
         Some("https://coffeemanga.net/1")
     );
     assert_eq!(
-        pages[1].image_url.as_deref(),
+        pages.get(1).unwrap().image_url.as_deref(),
         Some("https://cdn.coffeemanga.net/2")
     );
 }
@@ -134,7 +134,12 @@ fn all_manifest_variants_check_chapter_and_decode() {
         };
         assert!(decode(&opened, 8, body.clone()).is_err());
         assert_eq!(
-            decode(&opened, 7, body).unwrap()[&2].src.as_deref(),
+            decode(&opened, 7, body)
+                .unwrap()
+                .get(&2)
+                .unwrap()
+                .src
+                .as_deref(),
             Some("image")
         );
     }

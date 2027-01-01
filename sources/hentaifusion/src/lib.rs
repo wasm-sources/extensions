@@ -420,7 +420,7 @@ impl Source for HentaiFusion {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -489,9 +489,12 @@ mod tests {
         let base = Url::parse("https://hentaifusion.me/").unwrap();
         let page = parse_listing(&html, &base).unwrap();
         assert_eq!(page.mangas.len(), 2);
-        assert_eq!(page.mangas[0].title.as_deref(), Some("One"));
-        assert_eq!(page.mangas[0].url, "https://hentaifusion.me/one/");
-        assert_eq!(page.mangas[1].title.as_deref(), Some("Two"));
+        assert_eq!(page.mangas.first().unwrap().title.as_deref(), Some("One"));
+        assert_eq!(
+            page.mangas.first().unwrap().url,
+            "https://hentaifusion.me/one/"
+        );
+        assert_eq!(page.mangas.get(1).unwrap().title.as_deref(), Some("Two"));
         assert!(page.has_next_page);
     }
 
@@ -522,8 +525,8 @@ mod tests {
         );
         assert_eq!(manga.genre.as_deref(), Some("Doujin, Hentai"));
         let chapters = parse_chapters(&html, &location).unwrap();
-        assert_eq!(chapters[0].date_upload, 1_796_474_088_000);
-        assert_eq!(chapters[0].name, "Oneshot");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_796_474_088_000);
+        assert_eq!(chapters.first().unwrap().name, "Oneshot");
     }
 
     #[test]

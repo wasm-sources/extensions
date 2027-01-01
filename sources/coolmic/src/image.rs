@@ -10,7 +10,7 @@ type Aes256CbcDecryptor = cbc::Decryptor<Aes256>;
 const KEY_SIZE: usize = 32;
 const BLOCK_SIZE: usize = 16;
 
-pub fn decrypt_page(
+pub(crate) fn decrypt_page(
     password: &str,
     salt_base64: &str,
     iv_base64: &str,
@@ -20,14 +20,14 @@ pub fn decrypt_page(
     let salt = decode(salt_base64)?;
     let iv: [u8; BLOCK_SIZE] = decode(iv_base64)?
         .try_into()
-        .map_err(|_| SourceError::Other("bad image IV".to_owned()))?;
+        .map_err(|_error| SourceError::Other("bad image IV".to_owned()))?;
     let ciphertext = decode(encrypted_base64)?;
     let mut key = [0_u8; KEY_SIZE];
     pbkdf2::pbkdf2_hmac::<Sha256>(password.as_bytes(), &salt, iterations, &mut key);
     let mut buffer = ciphertext;
     let plain = Aes256CbcDecryptor::new(&key.into(), &iv.into())
         .decrypt_padded_mut::<Pkcs7>(&mut buffer)
-        .map_err(|_| SourceError::Other("could not decrypt the image".to_owned()))?;
+        .map_err(|_error| SourceError::Other("could not decrypt the image".to_owned()))?;
     Ok(plain.to_vec())
 }
 
@@ -49,7 +49,7 @@ mod tests {
         let mut key = [0_u8; KEY_SIZE];
         pbkdf2::pbkdf2_hmac::<Sha256>(b"password", b"salt", 1, &mut key);
         let hex = key.iter().fold(String::new(), |mut out, byte| {
-            let _ = write!(out, "{byte:02x}");
+            let _formatted = write!(out, "{byte:02x}");
             out
         });
         assert_eq!(

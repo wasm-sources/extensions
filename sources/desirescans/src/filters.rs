@@ -53,7 +53,7 @@ const GENRES: &[(&str, &str)] = &[
     ("Yaoi", "yaoi"),
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort by".to_owned(),
@@ -89,7 +89,7 @@ fn check_group(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[derive(Default)]
-pub struct FilterState {
+pub(crate) struct FilterState {
     sort: usize,
     genres: Vec<TriState>,
     types: Vec<bool>,
@@ -97,7 +97,7 @@ pub struct FilterState {
 }
 
 impl FilterState {
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self {
             sort: 0,
             genres: vec![TriState::Ignore; GENRES.len()],
@@ -135,7 +135,7 @@ impl FilterState {
         state
     }
 
-    pub fn query_pairs(&self) -> Vec<(&'static str, String)> {
+    pub(crate) fn query_pairs(&self) -> Vec<(&'static str, String)> {
         let mut pairs = Vec::new();
         if let Some((_, sort)) = SORTS.get(self.sort) {
             pairs.push(("sort", (*sort).to_owned()));

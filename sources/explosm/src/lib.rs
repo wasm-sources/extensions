@@ -183,7 +183,8 @@ impl Source for Explosm {
                     name: comic.slug.clone(),
                     date_upload: parse_publish_date(&comic.publish_at),
                     scanlator: comic.author_name.clone(),
-                    chapter_number: u16::try_from(count).map_or(f32::from(u16::MAX), f32::from),
+                    chapter_number: u16::try_from(count)
+                        .map_or_else(|_| f32::from(u16::MAX), f32::from),
                     ..SChapter::default()
                 });
             }
@@ -237,7 +238,7 @@ impl Source for Explosm {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

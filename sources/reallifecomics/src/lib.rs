@@ -161,6 +161,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     }
     for (index, chapter) in chapters.iter_mut().enumerate() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -296,7 +297,7 @@ impl Source for RealLifeComics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -340,9 +341,18 @@ mod tests {
         let source =
             RealLifeComics::new("en", Net::Tape("unused".into()), Arc::new(|| RECORDED_AT));
         let mangas = source.manga_list();
-        assert_eq!(mangas[0].status, 1);
-        assert!(mangas[1..].iter().all(|manga| manga.status == 2));
-        assert_eq!(mangas[0].title.as_deref(), Some("Real Life Comics (2026)"));
+        assert_eq!(mangas.first().unwrap().status, 1);
+        assert!(
+            mangas
+                .get(1..)
+                .unwrap()
+                .iter()
+                .all(|manga| manga.status == 2)
+        );
+        assert_eq!(
+            mangas.first().unwrap().title.as_deref(),
+            Some("Real Life Comics (2026)")
+        );
     }
 
     #[test]

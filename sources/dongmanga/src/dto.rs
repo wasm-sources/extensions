@@ -3,7 +3,7 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     f: i64,
     #[serde(rename = "n")]
     pub name: String,
@@ -28,16 +28,16 @@ pub struct Series {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub img: Vec<String>,
 }
 
 impl Series {
-    pub fn is_ended(&self) -> bool {
+    pub(crate) fn is_ended(&self) -> bool {
         self.e != 0
     }
 
-    pub fn search_text(&self) -> String {
+    pub(crate) fn search_text(&self) -> String {
         format!(
             "{} {} {} {}",
             self.name,
@@ -48,7 +48,7 @@ impl Series {
         .to_lowercase()
     }
 
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         SManga {
             url: self.f.to_string(),
             title: Some(self.name.clone()),
@@ -66,7 +66,7 @@ impl Series {
     }
 }
 
-pub fn string(value: Option<&Value>) -> String {
+pub(crate) fn string(value: Option<&Value>) -> String {
     match value {
         Some(Value::String(text)) => text.clone(),
         Some(other) => other.to_string(),
@@ -74,7 +74,7 @@ pub fn string(value: Option<&Value>) -> String {
     }
 }
 
-pub fn int(value: Option<&Value>) -> i64 {
+pub(crate) fn int(value: Option<&Value>) -> i64 {
     match value {
         Some(Value::Number(number)) => number.as_i64().unwrap_or_default(),
         Some(Value::String(text)) => text.parse().unwrap_or_default(),
@@ -82,7 +82,7 @@ pub fn int(value: Option<&Value>) -> i64 {
     }
 }
 
-pub fn long(value: Option<&Value>) -> i64 {
+pub(crate) fn long(value: Option<&Value>) -> i64 {
     int(value)
 }
 

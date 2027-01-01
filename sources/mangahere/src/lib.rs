@@ -17,7 +17,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://www.mangahere.cc";
 
-const TYPES: &[(&str, i32)] = &[
+const TYPES: &[(&str, i32); 8] = &[
     ("American Manga", 5),
     ("Any", 0),
     ("Chinese Manhua", 3),
@@ -155,7 +155,7 @@ impl Mangahere {
             }
         }
         let parts = vec![
-            format!("type={}", TYPES[type_state].1),
+            format!("type={}", TYPES.get(type_state).unwrap_or(&TYPES[0]).1),
             String::from("artist_method=cw"),
             format!("artist={}", text_state(filters, 1)),
             String::from("author_method=cw"),
@@ -336,16 +336,40 @@ impl Mangahere {
             }
         }
         let mut numbers = Vec::new();
-        for page in &pages[len - 2..] {
+        for page in pages
+            .get(len - 2..)
+            .ok_or_else(|| SourceError::Other("invalid pages index".to_owned()))?
+        {
             let Some(number) = page.image_url.as_deref().and_then(last_number) else {
-                return Ok(pages[..len - 1].to_vec());
+                return Ok(pages
+                    .get(..len - 1)
+                    .ok_or_else(|| SourceError::Other("invalid pages index".to_owned()))?
+                    .to_vec());
             };
             numbers.push(number);
         }
-        if numbers[1] - numbers[0] == 1 || (numbers[0] == 0 && numbers[1] == 99) {
+        if *numbers
+            .get(1)
+            .ok_or_else(|| SourceError::Other("invalid numbers index".to_owned()))?
+            - *numbers
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid numbers index".to_owned()))?
+            == 1
+            || (*numbers
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid numbers index".to_owned()))?
+                == 0
+                && *numbers
+                    .get(1)
+                    .ok_or_else(|| SourceError::Other("invalid numbers index".to_owned()))?
+                    == 99)
+        {
             Ok(pages)
         } else {
-            Ok(pages[..len - 1].to_vec())
+            Ok(pages
+                .get(..len - 1)
+                .ok_or_else(|| SourceError::Other("invalid pages index".to_owned()))?
+                .to_vec())
         }
     }
 }
@@ -491,7 +515,9 @@ fn pages_number(doc: &Html) -> Result<i32, SourceError> {
         .len()
         .checked_sub(2)
         .ok_or_else(|| SourceError::Other("Invalid page list".to_owned()))?;
-    links[index]
+    links
+        .get(index)
+        .ok_or_else(|| SourceError::Other("invalid links index".to_owned()))?
         .attr("data-page")
         .and_then(|value| value.parse().ok())
         .ok_or_else(|| SourceError::Other("Invalid page number".to_owned()))
@@ -825,7 +851,7 @@ impl Source for Mangahere {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

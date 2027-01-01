@@ -1,4 +1,4 @@
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Best match", "best_match"),
     ("Latest update", "latest"),
     ("Recently added", "recent"),
@@ -13,7 +13,7 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Most viewed - all time", "views_all"),
     ("Most bookmarked", "bookmarks"),
 ];
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Action", "action"),
     ("Adult", "adult"),
     ("Adventure", "adventure"),
@@ -52,19 +52,19 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Tragedy", "tragedy"),
     ("Yaoi", "yaoi"),
 ];
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("OnGoing", "on-going"),
     ("Completed", "end"),
     ("Canceled", "canceled"),
     ("On Hold", "on-hold"),
 ];
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
     ("Other", "other"),
 ];
-pub const MTL_SORTS: &[(&str, &str)] = &[
+pub(crate) const MTL_SORTS: &[(&str, &str)] = &[
     ("Most relevant", "relevance"),
     ("Recently updated", "latest"),
     ("Least recently updated", "latest_asc"),
@@ -82,7 +82,7 @@ pub const MTL_SORTS: &[(&str, &str)] = &[
     ("Most chapters", "chapters"),
     ("Fewest chapters", "chapters_asc"),
 ];
-pub const MTL_GENRES: &[(&str, &str)] = &[
+pub(crate) const MTL_GENRES: &[(&str, &str)] = &[
     ("Action", "action"),
     ("Adult", "adult"),
     ("Adventure", "adventure"),
@@ -120,7 +120,7 @@ pub const MTL_GENRES: &[(&str, &str)] = &[
     ("Yaoi", "yaoi"),
     ("Yuri", "yuri"),
 ];
-pub const MTL_STATUSES: &[(&str, &str)] = &[
+pub(crate) const MTL_STATUSES: &[(&str, &str)] = &[
     ("OnGoing", "on-going"),
     ("Completed", "end"),
     ("Canceled", "canceled"),

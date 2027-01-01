@@ -5,7 +5,7 @@ use serde_json::Map;
 use url::Url;
 
 #[derive(Deserialize)]
-pub struct BloggerFeedResponse {
+pub(crate) struct BloggerFeedResponse {
     feed: BloggerFeed,
 }
 
@@ -40,7 +40,7 @@ struct TextField {
 }
 
 impl BloggerFeedResponse {
-    pub fn into_chapters(self) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn into_chapters(self) -> Result<Vec<SChapter>, SourceError> {
         self.feed
             .entry
             .into_iter()
@@ -93,10 +93,13 @@ mod tests {
         }"#;
         let feed: BloggerFeedResponse = serde_json::from_str(json).unwrap();
         let chapters = feed.into_chapters().unwrap();
-        assert_eq!(chapters[0].url, "/2020/01/02.html");
-        assert_eq!(chapters[0].name, "Chapter 1\u{200F}");
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("Someone"));
-        assert_eq!(chapters[0].date_upload, 1_577_923_445_006);
+        assert_eq!(chapters.first().unwrap().url, "/2020/01/02.html");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1\u{200F}");
+        assert_eq!(
+            chapters.first().unwrap().scanlator.as_deref(),
+            Some("Someone")
+        );
+        assert_eq!(chapters.first().unwrap().date_upload, 1_577_923_445_006);
     }
 
     #[test]

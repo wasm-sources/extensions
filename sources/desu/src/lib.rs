@@ -513,6 +513,7 @@ fn first_non_empty(first: String, second: String) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before cast"
@@ -535,7 +536,7 @@ fn form_encode(value: &str) -> String {
             ch if (0x20..0x7f).contains(&byte) && !FORM_ENCODE_SET.contains(&ch) => out.push(ch),
             _ => {
                 out.push('%');
-                let _ = write!(out, "{byte:02X}");
+                let _formatted = write!(out, "{byte:02X}");
             }
         }
     }
@@ -742,7 +743,7 @@ impl Source for Desu {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -784,7 +785,7 @@ mod tests {
     #[test]
     fn catalog_urls_put_the_page_first() {
         let mut state = SearchState::default();
-        state.statuses[0] = true;
+        *state.statuses.first_mut().unwrap() = true;
         let mut url = String::from("https://desu.uno/manga/");
         let mut first = true;
         append_param(&mut url, &mut first, "page", "2");

@@ -5,22 +5,22 @@ use url::Url;
 const UNRESERVED_EXTRA: &str = "-._~!$'()*,;:@/?";
 
 #[must_use]
-pub fn encode_component(value: &str) -> String {
+pub(crate) fn encode_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || UNRESERVED_EXTRA.contains(character) {
             out.push(character);
         } else {
             out.push('%');
-            let _ = write!(out, "{byte:02X}");
+            let _formatted = write!(out, "{byte:02X}");
         }
     }
     out
 }
 
 #[must_use]
-pub fn http_url(value: &str) -> Option<Url> {
+pub(crate) fn http_url(value: &str) -> Option<Url> {
     let url = Url::parse(value.trim()).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
 }

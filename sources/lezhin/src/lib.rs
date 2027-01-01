@@ -23,7 +23,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const PAGE_SIZE: i32 = 30;
 const PREF_SHOW_PAID: &str = "show_paid";
-const SORTS: &[&str] = &["POPULAR", "LATEST"];
+const SORTS: &[&str; 2] = &["POPULAR", "LATEST"];
 
 const SOURCE_ID_ES: i64 = 8_262_325_273_690_516_375;
 const SOURCE_ID_FR: i64 = 4_022_871_548_881_758_868;
@@ -221,12 +221,12 @@ impl Lezhin {
             .checked_mul(PAGE_SIZE)
             .ok_or_else(|| SourceError::Other("page out of range".to_owned()))?;
         let offset = usize::try_from(offset)
-            .map_err(|_| SourceError::Other("page out of range".to_owned()))?;
+            .map_err(|_error| SourceError::Other("page out of range".to_owned()))?;
         let page_ids: Vec<i64> = ids
             .iter()
             .copied()
             .skip(offset)
-            .take(PAGE_SIZE as usize)
+            .take(usize::try_from(PAGE_SIZE).unwrap_or(usize::MAX))
             .collect();
         if page_ids.is_empty() {
             return Ok(MangasPage {
@@ -600,7 +600,7 @@ impl Source for Lezhin {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

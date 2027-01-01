@@ -128,6 +128,7 @@ fn next_page(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
 
 fn chapter_number(number: usize) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -309,7 +310,7 @@ impl Source for IThinkILikeYou {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

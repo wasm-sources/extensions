@@ -26,7 +26,11 @@ fn seed(nonce: &str) -> u32 {
     state
 }
 
-pub fn decode_map(encrypted: &str, nonce: &str, count: usize) -> Result<Vec<u32>, SourceError> {
+pub(crate) fn decode_map(
+    encrypted: &str,
+    nonce: &str,
+    count: usize,
+) -> Result<Vec<u32>, SourceError> {
     let raw = STANDARD
         .decode(encrypted.trim())
         .map_err(|error| SourceError::Other(format!("invalid scramble map: {error}")))?;
@@ -39,7 +43,7 @@ pub fn decode_map(encrypted: &str, nonce: &str, count: usize) -> Result<Vec<u32>
         state = state
             .wrapping_mul(LCG_MULTIPLIER)
             .wrapping_add(LCG_INCREMENT);
-        decoded.push(byte ^ (((state >> 16) & 0xff) as u8));
+        decoded.push(byte ^ state.to_le_bytes()[2]);
     }
     (0..count)
         .map(|index| {
@@ -51,7 +55,12 @@ pub fn decode_map(encrypted: &str, nonce: &str, count: usize) -> Result<Vec<u32>
         .ok_or_else(|| SourceError::Other("scramble map is shorter than its tile count".to_owned()))
 }
 
-pub fn unscramble(bytes: &[u8], rows: u32, cols: u32, map: &[u32]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn unscramble(
+    bytes: &[u8],
+    rows: u32,
+    cols: u32,
+    map: &[u32],
+) -> Result<Vec<u8>, SourceError> {
     let image = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("guess image format: {error}")))?
@@ -116,7 +125,7 @@ mod tests {
             state = state
                 .wrapping_mul(LCG_MULTIPLIER)
                 .wrapping_add(LCG_INCREMENT);
-            out.push(byte ^ (((state >> 16) & 0xff) as u8));
+            out.push(byte ^ state.to_le_bytes()[2]);
         }
         STANDARD.encode(&out)
     }

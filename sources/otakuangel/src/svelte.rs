@@ -24,7 +24,7 @@ fn invalid_data() -> SourceError {
     SourceError::Other("Invalid Svelte route data".to_owned())
 }
 
-pub fn route_data(body: &str) -> Result<Option<Value>, SourceError> {
+pub(crate) fn route_data(body: &str) -> Result<Option<Value>, SourceError> {
     let mut lines = body
         .lines()
         .filter(|line| !line.trim().is_empty())
@@ -104,7 +104,9 @@ fn resolve(
             .map(|(key, value)| resolve_ref(value).map(|resolved| (key.clone(), resolved)))
             .collect::<Result<_, _>>()
             .map(Value::Object),
-        primitive => Ok(primitive.clone()),
+        primitive @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+            Ok(primitive.clone())
+        }
     }
 }
 

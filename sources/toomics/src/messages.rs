@@ -1,10 +1,10 @@
-pub struct Messages {
+pub(crate) struct Messages {
     pub title: &'static str,
     pub summary: &'static str,
     pub locked: &'static str,
     pub age: &'static str,
 }
-pub fn localized(lang: &str) -> Messages {
+pub(crate) fn localized(lang: &str) -> Messages {
     match lang {
         "de" => Messages {
             title: "Gesperrte Kapitel anzeigen",
@@ -68,7 +68,7 @@ pub fn localized(lang: &str) -> Messages {
         },
     }
 }
-pub fn filter_hint(lang: &str) -> &'static str {
+pub(crate) fn filter_hint(lang: &str) -> &'static str {
     match lang {
         "de" => "Tippe auf „Zurücksetzen“, um die Filter zu laden",
         "es" | "es-419" => "Pulse 'Restablecer' para cargar los filtros",

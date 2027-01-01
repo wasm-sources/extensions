@@ -3,7 +3,7 @@ use ext_common::api::{Filter, FilterChange};
 
 use crate::sites::{Quirk, Site};
 
-pub const DEFAULT_SORT_VALUES: &[(&str, &str)] = &[
+pub(crate) const DEFAULT_SORT_VALUES: &[(&str, &str)] = &[
     ("Default", "default"),
     ("Latest Updated", "latest-updated"),
     ("Score", "score"),
@@ -12,7 +12,7 @@ pub const DEFAULT_SORT_VALUES: &[(&str, &str)] = &[
     ("Most Viewed", "most-viewed"),
 ];
 
-pub const RAWOTAKU_SORT_VALUES: &[(&str, &str)] = &[
+pub(crate) const RAWOTAKU_SORT_VALUES: &[(&str, &str)] = &[
     ("デフォルト", "default"),
     ("最新の更新", "latest-updated"),
     ("最も見られました", "most-viewed"),
@@ -178,7 +178,7 @@ fn checkbox_group(name: &str, opts: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn build_filters(site: &Site, now_ms: i64) -> Vec<Filter> {
+pub(crate) fn build_filters(site: &Site, now_ms: i64) -> Vec<Filter> {
     if site.has_quirk(Quirk::MangaNowFilters) {
         let years = years_list(now_ms);
         return vec![
@@ -250,7 +250,7 @@ fn checked_values<'a>(
     out
 }
 
-pub fn apply_filters(
+pub(crate) fn apply_filters(
     qp: &mut url::form_urlencoded::Serializer<'_, url::UrlQuery<'_>>,
     site: &Site,
     now_ms: i64,

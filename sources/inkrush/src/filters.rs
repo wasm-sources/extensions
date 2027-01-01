@@ -66,7 +66,7 @@ fn select(name: &str, items: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn list() -> Vec<Filter> {
+pub(crate) fn list() -> Vec<Filter> {
     vec![
         select("Type", TYPES),
         Filter::Group {
@@ -92,7 +92,7 @@ pub fn list() -> Vec<Filter> {
     ]
 }
 
-pub fn input(changes: &[FilterChange], position: i32) -> Option<&str> {
+pub(crate) fn input(changes: &[FilterChange], position: i32) -> Option<&str> {
     changes
         .iter()
         .rev()
@@ -101,7 +101,7 @@ pub fn input(changes: &[FilterChange], position: i32) -> Option<&str> {
         .as_deref()
 }
 
-pub fn params(query: &str, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
+pub(crate) fn params(query: &str, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
     let selected = |pos, values: &[(&str, &'static str)]| {
         changes
             .iter()
@@ -110,8 +110,8 @@ pub fn params(query: &str, changes: &[FilterChange]) -> Vec<(&'static str, Strin
             .and_then(|f| f.select_state)
             .and_then(|n| usize::try_from(n).ok())
             .and_then(|i| values.get(i))
-            .unwrap_or(&values[0])
-            .1
+            .or_else(|| values.first())
+            .map_or("", |pair| pair.1)
     };
     let mut result = vec![];
     if !query.is_empty() {

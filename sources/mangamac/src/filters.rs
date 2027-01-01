@@ -1,6 +1,6 @@
-pub const TYPES: &[&str] = &["Tümü", "Manga", "Webtoon"];
+pub(crate) const TYPES: &[&str] = &["Tümü", "Manga", "Webtoon"];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Tümü", ""),
     ("+18", "22"),
     ("Aksiyon", "1"),
@@ -41,14 +41,14 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Western", "33"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Tümü", ""),
     ("Devam Ediyor", "ongoing"),
     ("Tamamlandı", "completed"),
     ("Ara Verildi", "hiatus"),
 ];
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("En Yeni", "latest"),
     ("En Popüler", "popular"),
     ("En Yüksek Puan", "rating"),
@@ -60,7 +60,7 @@ const MANGA_CATALOG: &str = "mangalar";
 const WEBTOON_CATALOG: &str = "browse-webtoons";
 
 #[must_use]
-pub fn catalogs(state: usize) -> Vec<&'static str> {
+pub(crate) fn catalogs(state: usize) -> Vec<&'static str> {
     match state {
         1 => vec![MANGA_CATALOG],
         2 => vec![WEBTOON_CATALOG],
@@ -69,17 +69,17 @@ pub fn catalogs(state: usize) -> Vec<&'static str> {
 }
 
 #[must_use]
-pub fn genre_part(state: usize) -> &'static str {
+pub(crate) fn genre_part(state: usize) -> &'static str {
     GENRES.get(state).map_or("", |(_, part)| *part)
 }
 
 #[must_use]
-pub fn status_part(state: usize) -> &'static str {
+pub(crate) fn status_part(state: usize) -> &'static str {
     STATUSES.get(state).map_or("", |(_, part)| *part)
 }
 
 #[must_use]
-pub fn sort_part(state: usize) -> &'static str {
+pub(crate) fn sort_part(state: usize) -> &'static str {
     SORTS.get(state).map_or("popular", |(_, part)| *part)
 }
 

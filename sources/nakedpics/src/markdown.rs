@@ -110,7 +110,7 @@ fn link_item(text: &str, url: &str) -> String {
     format!("[{}]({})", escape_markdown(text), escape_markdown_url(url))
 }
 
-pub fn build_description(
+pub(crate) fn build_description(
     photos: usize,
     models: &[(String, String)],
     channel: Option<&(String, String)>,

@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const CATEGORY_POSITION: i32 = 1;
-pub const TAG_POSITION: i32 = 2;
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const CATEGORY_POSITION: i32 = 1;
+pub(crate) const TAG_POSITION: i32 = 2;
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
 const CATEGORIES: &[(&str, &str)] = &[
     ("All", ""),
@@ -16,12 +16,12 @@ const CATEGORIES: &[(&str, &str)] = &[
 ];
 
 #[derive(Clone)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: String,
     pub slug: String,
 }
 
-pub fn build(tags: Option<&[Tag]>) -> Vec<Filter> {
+pub(crate) fn build(tags: Option<&[Tag]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Header {
             name: "Ignored when searching by text".to_owned(),
@@ -62,13 +62,13 @@ fn selected_state(changes: &[FilterChange], position: i32) -> Option<usize> {
         .and_then(|state| usize::try_from(state).ok())
 }
 
-pub fn selected_category(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn selected_category(changes: &[FilterChange]) -> &'static str {
     selected_state(changes, CATEGORY_POSITION)
         .and_then(|state| CATEGORIES.get(state))
         .map_or("", |(_, path)| *path)
 }
 
-pub fn selected_tag(changes: &[FilterChange], tags: &[Tag]) -> Option<String> {
+pub(crate) fn selected_tag(changes: &[FilterChange], tags: &[Tag]) -> Option<String> {
     let state = selected_state(changes, TAG_POSITION)?;
     tags.get(state.checked_sub(1)?).map(|tag| tag.slug.clone())
 }

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::html::jsoup_fragment_text;
 
 #[derive(Serialize)]
-pub struct LoginRequestDto {
+pub(crate) struct LoginRequestDto {
     pub login: String,
     pub senha: String,
     #[serde(rename = "tipo_usuario")]
@@ -13,7 +13,7 @@ pub struct LoginRequestDto {
 }
 
 #[derive(Deserialize)]
-pub struct LoginResponseDto {
+pub(crate) struct LoginResponseDto {
     #[serde(alias = "access_token", alias = "token")]
     pub access_token: String,
     #[serde(rename = "expires_in", default = "default_expires_in")]
@@ -25,7 +25,7 @@ const fn default_expires_in() -> i64 {
 }
 
 #[derive(Deserialize)]
-pub struct ListDto<T> {
+pub(crate) struct ListDto<T> {
     pub obras: T,
     #[serde(
         default,
@@ -45,31 +45,31 @@ pub struct ListDto<T> {
 
 impl<T> ListDto<T> {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.total_pages > self.current_page.unwrap_or(0)
     }
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     #[serde(rename = "tag_nome", default)]
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct GenreTagDto {
+pub(crate) struct GenreTagDto {
     #[serde(rename = "gen_nome", default)]
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct StatusDto {
+pub(crate) struct StatusDto {
     #[serde(rename = "stt_nome")]
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterSimpleDto {
+pub(crate) struct ChapterSimpleDto {
     #[serde(rename = "cap_id")]
     pub id: i64,
     #[serde(rename = "cap_nome")]
@@ -88,7 +88,7 @@ const fn default_released() -> bool {
 
 impl ChapterSimpleDto {
     #[must_use]
-    pub fn to_s_chapter(&self) -> SChapter {
+    pub(crate) fn to_s_chapter(&self) -> SChapter {
         let name = if self.released {
             self.name.clone()
         } else {
@@ -107,7 +107,7 @@ impl ChapterSimpleDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(rename = "obr_id")]
     pub id: i64,
     #[serde(rename = "obr_nome")]
@@ -130,7 +130,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_s_manga(&self, cdn_api_url: &str, is_details: bool) -> SManga {
+    pub(crate) fn to_s_manga(&self, cdn_api_url: &str, is_details: bool) -> SManga {
         let path = format!("/scans/{}/obras/{}/", self.scan_id, self.id);
         let thumbnail_url = build_image_url(
             &path,
@@ -188,7 +188,7 @@ struct PageSrcObj {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailDto {
+pub(crate) struct ChapterDetailDto {
     #[serde(rename = "cap_numero", default)]
     pub number: Option<f32>,
     #[serde(rename = "cap_paginas", default)]
@@ -199,7 +199,7 @@ pub struct ChapterDetailDto {
 
 impl ChapterDetailDto {
     #[must_use]
-    pub fn to_page_list(&self, cdn_url: &str) -> Vec<Page> {
+    pub(crate) fn to_page_list(&self, cdn_url: &str) -> Vec<Page> {
         let obra_id = self.manga.as_ref().map_or(0, |m| m.id);
         let scan_id = self.manga.as_ref().map_or(0, |m| m.scan_id);
         let chapter_number = format_chapter_number(self.number);
@@ -225,12 +225,12 @@ impl ChapterDetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct ErrorDto {
+pub(crate) struct ErrorDto {
     pub message: String,
 }
 
 #[derive(Deserialize)]
-pub struct FiltersDto {
+pub(crate) struct FiltersDto {
     #[serde(default)]
     generos: Vec<GenreFilterDto>,
     #[serde(default)]
@@ -239,7 +239,7 @@ pub struct FiltersDto {
 
 impl FiltersDto {
     #[must_use]
-    pub fn genres_list(&self) -> Vec<(String, String)> {
+    pub(crate) fn genres_list(&self) -> Vec<(String, String)> {
         self.generos
             .iter()
             .map(|g| (g.name.clone(), g.id.to_string()))
@@ -247,7 +247,7 @@ impl FiltersDto {
     }
 
     #[must_use]
-    pub fn tags_list(&self) -> Vec<(String, String)> {
+    pub(crate) fn tags_list(&self) -> Vec<(String, String)> {
         self.tags
             .iter()
             .map(|t| (t.name.clone(), t.id.to_string()))
@@ -272,13 +272,13 @@ struct TagFilterDto {
 }
 
 #[must_use]
-pub fn parse_iso_instant(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_iso_instant(raw: Option<&str>) -> i64 {
     raw.and_then(|s| DateTime::parse_from_rfc3339(s).ok())
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
 #[must_use]
-pub fn format_chapter_number(number: Option<f32>) -> String {
+pub(crate) fn format_chapter_number(number: Option<f32>) -> String {
     number.map_or_else(
         || "0".to_owned(),
         |n| {
@@ -290,10 +290,11 @@ pub fn format_chapter_number(number: Option<f32>) -> String {
 
 fn is_md5_path(src: &str) -> bool {
     let bytes = src.as_bytes();
-    bytes.len() >= 34
-        && bytes[0] == b'/'
-        && bytes[33] == b'/'
-        && bytes[1..33].iter().all(u8::is_ascii_hexdigit)
+    bytes.first() == Some(&b'/')
+        && bytes.get(33) == Some(&b'/')
+        && bytes
+            .get(1..33)
+            .is_some_and(|hash| hash.iter().all(u8::is_ascii_hexdigit))
 }
 
 fn is_wp_like_path(src: &str) -> bool {
@@ -305,18 +306,18 @@ fn is_wp_like_path(src: &str) -> bool {
 }
 
 #[must_use]
-pub fn normalize_slashes(url: &str) -> String {
+pub(crate) fn normalize_slashes(url: &str) -> String {
     let bytes = url.as_bytes();
     let mut out = String::with_capacity(url.len());
     let mut i = 0;
     while i < bytes.len() {
-        if bytes[i] == b'/' {
-            let preceded_by_colon = i > 0 && bytes[i - 1] == b':';
+        if bytes.get(i) == Some(&b'/') {
+            let preceded_by_colon = i.checked_sub(1).and_then(|j| bytes.get(j)) == Some(&b':');
             if preceded_by_colon {
                 out.push('/');
                 i += 1;
             } else {
-                while i < bytes.len() && bytes[i] == b'/' {
+                while bytes.get(i) == Some(&b'/') {
                     i += 1;
                 }
                 out.push('/');
@@ -331,7 +332,7 @@ pub fn normalize_slashes(url: &str) -> String {
 }
 
 #[must_use]
-pub fn build_image_url(
+pub(crate) fn build_image_url(
     path: &str,
     src: &str,
     width: Option<i32>,
@@ -465,13 +466,16 @@ mod tests {
         let dto: ChapterDetailDto = serde_json::from_str(json).unwrap();
         let pages = dto.to_page_list("https://cdn.x");
         assert_eq!(pages.len(), 3);
-        assert_eq!(pages[0].image_url.as_deref(), Some("https://cdn.x/p0.jpg"));
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
+            Some("https://cdn.x/p0.jpg")
+        );
+        assert_eq!(
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://cdn.x/scans/2/obras/10/capitulos/1_5/p1.jpg")
         );
         assert_eq!(
-            pages[2].image_url.as_deref(),
+            pages.get(2).unwrap().image_url.as_deref(),
             Some("https://cdn.x/wp-content/uploads/WP-manga/data/custom/p2.jpg")
         );
     }

@@ -104,7 +104,7 @@ fn encode_component(input: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -116,21 +116,21 @@ fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> String {
     let mut url = format!("{BASE_URL}/tim-kiem?");
     let mut separator = "";
     if !query.is_empty() {
-        let _ = write!(url, "{separator}q={}", encode_component(query));
+        let _formatted = write!(url, "{separator}q={}", encode_component(query));
         separator = "&";
     }
-    let _ = write!(url, "{separator}sort={}", sort_value(state.sort));
+    let _formatted = write!(url, "{separator}sort={}", sort_value(state.sort));
     separator = "&";
     if state.status != 0 {
-        let _ = write!(url, "{separator}status={}", state.status);
+        let _formatted = write!(url, "{separator}status={}", state.status);
         separator = "&";
     }
     let accepted = state.accepted_genres();
     if !accepted.is_empty() {
-        let _ = write!(url, "{separator}accept_genres={accepted}");
+        let _formatted = write!(url, "{separator}accept_genres={accepted}");
         separator = "&";
     }
-    let _ = write!(url, "{separator}page={page}");
+    let _formatted = write!(url, "{separator}page={page}");
     url
 }
 
@@ -356,7 +356,7 @@ impl Source for Manhwa18 {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -472,8 +472,11 @@ mod tests {
         let base = Url::parse("https://manhwa18.com/manga/x").expect("base url");
         let chapters = parse_chapters(&doc, &base).expect("chapters");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/manga/x/chapter-1");
-        assert_eq!(chapters[0].name, "Chapter 1");
-        assert_eq!(chapters[0].date_upload, parse_date("26/11/2026"));
+        assert_eq!(chapters.first().unwrap().url, "/manga/x/chapter-1");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1");
+        assert_eq!(
+            chapters.first().unwrap().date_upload,
+            parse_date("26/11/2026")
+        );
     }
 }

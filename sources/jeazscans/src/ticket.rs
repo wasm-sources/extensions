@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 #[derive(Deserialize)]
-pub struct ReaderTicket {
+pub(crate) struct ReaderTicket {
     pub chapter: i64,
     pub nonce: String,
     pub bits: u32,
@@ -10,26 +10,26 @@ pub struct ReaderTicket {
 }
 
 #[derive(Serialize)]
-pub struct TicketRequest {
+pub(crate) struct TicketRequest {
     pub chapter: i64,
     pub nonce: String,
     pub counter: String,
 }
 
 #[derive(Deserialize)]
-pub struct TicketResponse {
+pub(crate) struct TicketResponse {
     pub pages: Vec<TicketPage>,
 }
 
 #[derive(Deserialize)]
-pub struct TicketPage {
+pub(crate) struct TicketPage {
     pub index: i64,
     pub url: String,
 }
 
 const TICKET_MARKER: &str = "readerTicket:";
 
-pub fn reader_ticket_json(script: &str) -> Option<&str> {
+pub(crate) fn reader_ticket_json(script: &str) -> Option<&str> {
     script
         .match_indices(TICKET_MARKER)
         .find_map(|(start, marker)| {
@@ -42,7 +42,7 @@ pub fn reader_ticket_json(script: &str) -> Option<&str> {
         })
 }
 
-pub fn solve(nonce: &str, bits: u32) -> Option<String> {
+pub(crate) fn solve(nonce: &str, bits: u32) -> Option<String> {
     let mut counter: u64 = 0;
     loop {
         let digest = Sha256::digest(format!("{nonce}:{counter}").as_bytes());

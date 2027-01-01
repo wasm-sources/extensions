@@ -349,7 +349,7 @@ fn encode(part: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -398,13 +398,19 @@ impl Source for Multporn {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let sort_by = SORT_BY[POPULAR_DEFAULT_SORT_BY_STATE].2;
+        let sort_by = SORT_BY
+            .get(POPULAR_DEFAULT_SORT_BY_STATE)
+            .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
+            .2;
         let url = popular_url(page - 1, sort_by, "DESC", "1");
         self.fetch_manga_list(url).await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let sort_by = SORT_BY[LATEST_DEFAULT_SORT_BY_STATE].2;
+        let sort_by = SORT_BY
+            .get(LATEST_DEFAULT_SORT_BY_STATE)
+            .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
+            .2;
         let url = latest_url(page - 1, sort_by, "DESC", "1");
         self.fetch_manga_list(url).await
     }
@@ -417,7 +423,10 @@ impl Source for Multporn {
     ) -> Result<MangasPage, SourceError> {
         let list_page = page - 1;
         let sort_state = sort_by_state(changes);
-        let request_type = SORT_BY[sort_state].0;
+        let request_type = SORT_BY
+            .get(sort_state)
+            .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
+            .0;
         let searches = text_searches(changes);
         if !searches.is_empty() {
             return self.fetch_text_search(list_page, &searches).await;
@@ -427,7 +436,10 @@ impl Source for Multporn {
                 .fetch_manga_list(search_url(
                     list_page - 1,
                     query,
-                    SORT_BY[sort_state].2,
+                    SORT_BY
+                        .get(sort_state)
+                        .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
+                        .2,
                     search_type(changes),
                 ))
                 .await;
@@ -436,7 +448,10 @@ impl Source for Multporn {
             return self
                 .fetch_manga_list(latest_url(
                     list_page,
-                    SORT_BY[sort_state].2,
+                    SORT_BY
+                        .get(sort_state)
+                        .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
+                        .2,
                     sort_order(changes),
                     latest_type(changes),
                 ))
@@ -444,7 +459,10 @@ impl Source for Multporn {
         }
         self.fetch_manga_list(popular_url(
             list_page,
-            SORT_BY[sort_state].2,
+            SORT_BY
+                .get(sort_state)
+                .ok_or_else(|| SourceError::Other("invalid SORT_BY index".to_owned()))?
+                .2,
             sort_order(changes),
             popular_type(changes),
         ))
@@ -534,7 +552,7 @@ impl Source for Multporn {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

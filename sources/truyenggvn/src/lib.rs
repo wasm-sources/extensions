@@ -83,7 +83,12 @@ fn whole_text(element: ElementRef<'_>) -> String {
             scraper::node::Node::Element(el) if el.name().eq_ignore_ascii_case("br") => {
                 out.push('\n');
             }
-            _ => {}
+            scraper::node::Node::Document
+            | scraper::node::Node::Fragment
+            | scraper::node::Node::Doctype(_)
+            | scraper::node::Node::Comment(_)
+            | scraper::node::Node::Element(_)
+            | scraper::node::Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
@@ -370,10 +375,16 @@ impl TruyenGGVN {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|segs| segs.filter(|s| !s.is_empty()).collect());
-        if segments.len() != 2 || segments[0] != "truyen-tranh" {
+        if segments.len() != 2 || *segments.first().ok_or(SourceError::NotFound)? != "truyen-tranh"
+        {
             return Ok(None);
         }
-        let manga_slug = segments[1].split("-chap-").next().unwrap_or(segments[1]);
+        let manga_slug = segments
+            .get(1)
+            .ok_or(SourceError::NotFound)?
+            .split("-chap-")
+            .next()
+            .unwrap_or(*segments.get(1).ok_or(SourceError::NotFound)?);
         let manga_path = format!("/truyen-tranh/{manga_slug}");
         let (doc, doc_base) = self.get_doc(&format!("{base_url}{manga_path}")).await?;
         let mut manga = parse_manga_details(&doc, &doc_base)?;
@@ -656,7 +667,7 @@ impl Source for TruyenGGVN {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

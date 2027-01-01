@@ -9,7 +9,7 @@ const LOCK_MARK: &str = "🔒";
 const TRIAL_SCANLATOR: &str = "試し読み";
 const DEFAULT_VOLUME_NAME: &str = "1巻";
 
-pub fn summary_to_smanga(summary: &ComicSummary) -> SManga {
+pub(crate) fn summary_to_smanga(summary: &ComicSummary) -> SManga {
     SManga {
         url: summary.url.clone(),
         title: Some(summary.title.clone()),
@@ -20,7 +20,7 @@ pub fn summary_to_smanga(summary: &ComicSummary) -> SManga {
     }
 }
 
-pub fn apply_details(comic: &Comic, manga: &mut SManga) {
+pub(crate) fn apply_details(comic: &Comic, manga: &mut SManga) {
     manga.title = Some(comic.name.clone());
     manga.thumbnail_url.clone_from(&comic.cover_image_url);
     manga.author = author_names(comic);
@@ -64,7 +64,7 @@ fn description(comic: &Comic) -> Option<String> {
     builder.build()
 }
 
-pub fn episode_to_schapter(episode: &Episode, title_id: &str) -> SChapter {
+pub(crate) fn episode_to_schapter(episode: &Episode, title_id: &str) -> SChapter {
     let name = if episode.is_locked() {
         format!("{LOCK_MARK} {}", episode.name)
     } else {
@@ -77,7 +77,11 @@ pub fn episode_to_schapter(episode: &Episode, title_id: &str) -> SChapter {
     }
 }
 
-pub fn volume_to_schapter(volume: &Volume, title_id: &str, title_name: Option<&str>) -> SChapter {
+pub(crate) fn volume_to_schapter(
+    volume: &Volume,
+    title_id: &str,
+    title_name: Option<&str>,
+) -> SChapter {
     let volume_name = if title_name == Some(volume.name.as_str()) {
         DEFAULT_VOLUME_NAME
     } else {

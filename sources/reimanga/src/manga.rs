@@ -6,7 +6,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 #[derive(Deserialize)]
-pub struct Entry {
+pub(crate) struct Entry {
     id: i64,
     name_url: String,
     title: String,
@@ -14,7 +14,7 @@ pub struct Entry {
 }
 
 impl Entry {
-    pub fn summary(self) -> SManga {
+    pub(crate) fn summary(self) -> SManga {
         SManga {
             url: format!("{}-{}", self.name_url, self.id),
             title: Some(self.title),
@@ -209,7 +209,7 @@ impl ReiManga {
             id
         } else {
             let suffix = manga.url.rsplit('-').next().unwrap_or_default();
-            suffix.parse().map_err(|_| {
+            suffix.parse().map_err(|_error| {
                 error(format!(
                     "java.lang.NumberFormatException: For input string: \"{suffix}\""
                 ))
@@ -222,7 +222,10 @@ impl ReiManga {
         if fetch_chapters {
             chapters = self
                 .rsc::<ChapterList>(&details.chapter_url(), |v| {
-                    v["chapters"].is_array() && v["manga"]["name_url"].is_string()
+                    v["chapters"].is_array()
+                        && v.pointer("/manga/name_url")
+                            .unwrap_or(&serde_json::Value::Null)
+                            .is_string()
                 })
                 .await?
                 .map_or_default(ChapterList::chapters);

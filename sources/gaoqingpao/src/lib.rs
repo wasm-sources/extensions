@@ -215,7 +215,12 @@ impl Gaoqingpao {
         let mut segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, |segments| {
             segments.filter(|segment| !segment.is_empty()).collect()
         });
-        if segments.len() > 2 && segments[segments.len() - 2] == "page" {
+        if segments.len() > 2
+            && *segments
+                .get(segments.len() - 2)
+                .ok_or(SourceError::NotFound)?
+                == "page"
+        {
             segments.truncate(segments.len() - 2);
         }
         match segments.as_slice() {
@@ -285,7 +290,7 @@ impl Source for Gaoqingpao {
         if let Some(terms) = self.cached_categories() {
             return Ok(vec![Self::category_filter(&terms)]);
         }
-        let _ = self.fetch_categories().await;
+        let _preload = self.fetch_categories().await;
         Ok(vec![Filter::Header {
             name: FILTER_HINT.to_owned(),
         }])
@@ -396,7 +401,7 @@ impl Source for Gaoqingpao {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -479,7 +484,7 @@ fn encode_query_value(value: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

@@ -1,12 +1,12 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const METHODS: &[(&str, &str)] = &[
+pub(crate) const METHODS: &[(&str, &str)] = &[
     ("Contains", "cw"),
     ("Begins with", "bw"),
     ("Ends with", "ew"),
 ];
 
-pub const DEMOGRAPHICS: &[(&str, &str)] = &[
+pub(crate) const DEMOGRAPHICS: &[(&str, &str)] = &[
     ("Show All", ""),
     ("Shounen", "SHOUNEN"),
     ("Seinen", "SEINEN"),
@@ -18,7 +18,7 @@ pub const DEMOGRAPHICS: &[(&str, &str)] = &[
     ("Yuri", "YURI"),
 ];
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str; 34] = &[
     "4 Koma",
     "Action",
     "Adventure",
@@ -55,11 +55,13 @@ pub const GENRES: &[&str] = &[
     "Youkai",
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[("Show All", ""), ("Completed", "1"), ("Ongoing", "0")];
+pub(crate) const STATUSES: &[(&str, &str)] =
+    &[("Show All", ""), ("Completed", "1"), ("Ongoing", "0")];
 
-pub const RELEASED_METHODS: &[(&str, &str)] = &[("On", "eq"), ("Before", "lt"), ("After", "gt")];
+pub(crate) const RELEASED_METHODS: &[(&str, &str)] =
+    &[("On", "eq"), ("Before", "lt"), ("After", "gt")];
 
-pub const RATINGS: &[(&str, &str)] = &[
+pub(crate) const RATINGS: &[(&str, &str)] = &[
     ("Any star", ""),
     ("1 star", "1"),
     ("2 stars", "2"),
@@ -68,21 +70,21 @@ pub const RATINGS: &[(&str, &str)] = &[
     ("5 stars", "5"),
 ];
 
-pub const RATING_METHODS: &[(&str, &str)] =
+pub(crate) const RATING_METHODS: &[(&str, &str)] =
     &[("Is", "eq"), ("Less than", "lt"), ("More than", "gt")];
 
-pub const TITLE_METHOD_POSITION: i32 = 0;
-pub const AUTHOR_POSITION: i32 = 1;
-pub const AUTHOR_METHOD_POSITION: i32 = 2;
-pub const ARTIST_POSITION: i32 = 3;
-pub const ARTIST_METHOD_POSITION: i32 = 4;
-pub const DEMOGRAPHIC_POSITION: i32 = 5;
-pub const GENRE_POSITION: i32 = 6;
-pub const STATUS_POSITION: i32 = 7;
-pub const RELEASED_POSITION: i32 = 8;
-pub const RELEASED_METHOD_POSITION: i32 = 9;
-pub const RATING_POSITION: i32 = 10;
-pub const RATING_METHOD_POSITION: i32 = 11;
+pub(crate) const TITLE_METHOD_POSITION: i32 = 0;
+pub(crate) const AUTHOR_POSITION: i32 = 1;
+pub(crate) const AUTHOR_METHOD_POSITION: i32 = 2;
+pub(crate) const ARTIST_POSITION: i32 = 3;
+pub(crate) const ARTIST_METHOD_POSITION: i32 = 4;
+pub(crate) const DEMOGRAPHIC_POSITION: i32 = 5;
+pub(crate) const GENRE_POSITION: i32 = 6;
+pub(crate) const STATUS_POSITION: i32 = 7;
+pub(crate) const RELEASED_POSITION: i32 = 8;
+pub(crate) const RELEASED_METHOD_POSITION: i32 = 9;
+pub(crate) const RATING_POSITION: i32 = 10;
+pub(crate) const RATING_METHOD_POSITION: i32 = 11;
 
 fn select(name: &str, values: &[(&str, &str)], default: i32) -> Filter {
     Filter::Select {
@@ -96,7 +98,7 @@ fn select(name: &str, values: &[(&str, &str)], default: i32) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Title Method", METHODS, 0),
         Filter::Text {
@@ -155,7 +157,7 @@ fn state_of(changes: &[FilterChange], position: i32) -> i32 {
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub title_method: String,
     pub author: String,
     pub author_method: String,
@@ -172,7 +174,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn new(changes: &[FilterChange]) -> Self {
+    pub(crate) fn new(changes: &[FilterChange]) -> Self {
         let mut genres = [TriState::Ignore; GENRES.len()];
         for change in changes {
             if change.position == GENRE_POSITION
@@ -188,8 +190,8 @@ impl SearchState {
             .iter()
             .enumerate()
             .filter_map(|(index, tristate)| match tristate {
-                TriState::Include => Some((GENRES[index], "1")),
-                TriState::Exclude => Some((GENRES[index], "2")),
+                TriState::Include => Some(((*GENRES.get(index).unwrap_or(&GENRES[0])), "1")),
+                TriState::Exclude => Some(((*GENRES.get(index).unwrap_or(&GENRES[0])), "2")),
                 TriState::Ignore => None,
             })
             .collect();
@@ -223,9 +225,9 @@ mod tests {
     fn keeps_the_recorded_filter_layout() {
         let filters = filter_list();
         assert_eq!(filters.len(), 12);
-        assert!(matches!(filters[0], Filter::Select { .. }));
-        assert!(matches!(filters[6], Filter::Group { .. }));
-        assert!(matches!(filters[11], Filter::Select { .. }));
+        assert!(matches!(*filters.first().unwrap(), Filter::Select { .. }));
+        assert!(matches!(*filters.get(6).unwrap(), Filter::Group { .. }));
+        assert!(matches!(*filters.get(11).unwrap(), Filter::Select { .. }));
     }
 
     #[test]

@@ -18,14 +18,14 @@ struct MangaDto {
     lang: String,
 }
 
-pub fn extract_csrf(doc: &Html) -> Option<String> {
+pub(crate) fn extract_csrf(doc: &Html) -> Option<String> {
     let sel = parse_selector("[name=csrf-token]").ok()?;
     doc.select(&sel)
         .find_map(|el| el.attr("content"))
         .map(str::to_owned)
 }
 
-pub fn parse_popular_or_latest(
+pub(crate) fn parse_popular_or_latest(
     doc: &Html,
     base: &Url,
     short_title: bool,
@@ -48,7 +48,7 @@ pub fn parse_popular_or_latest(
     })
 }
 
-pub fn parse_sidebar(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_sidebar(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.item")?;
     let img_sel = parse_selector("img")?;
     let a_sel = parse_selector("a")?;
@@ -73,7 +73,7 @@ pub fn parse_sidebar(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> 
     })
 }
 
-pub fn parse_search(
+pub(crate) fn parse_search(
     doc: &Html,
     base: &Url,
     manga_lang: &str,
@@ -125,7 +125,7 @@ pub fn parse_search(
     })
 }
 
-pub fn parse_random_entry(
+pub(crate) fn parse_random_entry(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -143,7 +143,7 @@ pub fn parse_random_entry(
     })
 }
 
-pub fn parse_manga_details(
+pub(crate) fn parse_manga_details(
     doc: &Html,
     base: &Url,
     short_title: bool,
@@ -179,7 +179,7 @@ pub fn parse_manga_details(
     })
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     encoded_path: &str,
     now_ms: i64,
@@ -201,7 +201,7 @@ pub fn parse_chapters(
     }])
 }
 
-pub fn parse_page_list_json(
+pub(crate) fn parse_page_list_json(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -243,7 +243,7 @@ pub fn parse_page_list_json(
     Ok(Some(pages))
 }
 
-pub fn parse_thumb_urls(
+pub(crate) fn parse_thumb_urls(
     doc: &Html,
     base: &Url,
     selector: &str,
@@ -259,7 +259,7 @@ pub fn parse_thumb_urls(
     Ok(urls)
 }
 
-pub fn parse_page_list_dummy(
+pub(crate) fn parse_page_list_dummy(
     doc: &Html,
     base: &Url,
     base_url: &str,
@@ -287,7 +287,7 @@ pub fn parse_page_list_dummy(
     Ok(thumb_urls_to_pages(&thumb_urls))
 }
 
-pub fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
+pub(crate) fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
     thumb_urls
         .iter()
         .enumerate()
@@ -300,7 +300,7 @@ pub fn thumb_urls_to_pages(thumb_urls: &[String]) -> Vec<Page> {
         .collect()
 }
 
-pub fn parse_image_url(doc: &Html, base: &Url) -> Result<String, SourceError> {
+pub(crate) fn parse_image_url(doc: &Html, base: &Url) -> Result<String, SourceError> {
     let sel = parse_selector("img#gimg, img#fimg, img#readerImg")?;
     Ok(doc
         .select(&sel)
@@ -308,7 +308,7 @@ pub fn parse_image_url(doc: &Html, base: &Url) -> Result<String, SourceError> {
         .map_or_default(|img| img_attr(base, img)))
 }
 
-pub fn input_id_value(doc: &Html, id: &str) -> Result<String, SourceError> {
+pub(crate) fn input_id_value(doc: &Html, id: &str) -> Result<String, SourceError> {
     let sel = parse_selector(&format!("input[id=\"{id}\"]"))?;
     Ok(doc
         .select(&sel)
@@ -362,7 +362,7 @@ fn element_manga_lang(el: ElementRef<'_>, manga_lang: &str, lang_code: Option<&s
     {
         return manga_lang.to_owned();
     }
-    if parts.len() > 1 || (parts.len() == 1 && !parts[0].trim().is_empty()) {
+    if parts.len() > 1 || (matches!(parts.as_slice(), [part] if !part.trim().is_empty())) {
         "other".to_owned()
     } else {
         manga_lang.to_owned()

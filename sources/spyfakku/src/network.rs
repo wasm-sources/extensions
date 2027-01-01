@@ -12,7 +12,7 @@ const UA: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, lik
 const TIMEOUT: u32 = 20_000;
 
 fn challenged(body: &[u8]) -> bool {
-    let peek = &body[..body.len().min(5 * 1024 * 1024)];
+    let peek = body.get(..5 * 1024 * 1024).unwrap_or(body);
     let marker = b"anubis_challenge";
     peek.windows(marker.len()).any(|part| part == marker)
         && Selector::parse("script#anubis_challenge").is_ok_and(|s| {

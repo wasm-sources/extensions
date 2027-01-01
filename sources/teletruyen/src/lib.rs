@@ -365,7 +365,7 @@ impl Source for TeleTruyen {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -407,9 +407,9 @@ mod tests {
         );
         let chapters = parse_chapters(&doc, &base()).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "Chap 3");
-        assert_eq!(chapters[0].url, "/x/chuong-3");
-        assert_eq!(chapters[0].date_upload, 1_790_096_400_000);
+        assert_eq!(chapters.first().unwrap().name, "Chap 3");
+        assert_eq!(chapters.first().unwrap().url, "/x/chuong-3");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_790_096_400_000);
     }
 
     #[test]

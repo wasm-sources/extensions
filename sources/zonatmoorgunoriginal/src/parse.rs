@@ -21,7 +21,7 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
-pub fn base() -> Result<Url, SourceError> {
+pub(crate) fn base() -> Result<Url, SourceError> {
     Url::parse(BASE_URL).map_err(|error| SourceError::Other(error.to_string()))
 }
 
@@ -54,7 +54,7 @@ fn abs_attr(el: ElementRef<'_>, attr: &str) -> Option<String> {
         .and_then(absolute)
 }
 
-pub fn identity_url(title: &str, kind: Option<&str>) -> String {
+pub(crate) fn identity_url(title: &str, kind: Option<&str>) -> String {
     let title = title.to_lowercase();
     match kind {
         Some(kind) => format!("/biblioteca?title={title}&type={kind}"),
@@ -62,7 +62,7 @@ pub fn identity_url(title: &str, kind: Option<&str>) -> String {
     }
 }
 
-pub fn canonical_path(raw: &str) -> Result<String, SourceError> {
+pub(crate) fn canonical_path(raw: &str) -> Result<String, SourceError> {
     let url = base()?
         .join(raw)
         .map_err(|error| SourceError::Other(error.to_string()))?;
@@ -74,11 +74,11 @@ pub fn canonical_path(raw: &str) -> Result<String, SourceError> {
     }
 }
 
-pub fn manga_type(canonical: &str) -> Option<&str> {
+pub(crate) fn manga_type(canonical: &str) -> Option<&str> {
     canonical.split('/').filter(|part| !part.is_empty()).nth(1)
 }
 
-pub fn without_domain(raw: &str) -> String {
+pub(crate) fn without_domain(raw: &str) -> String {
     let Ok(url) = Url::parse(raw) else {
         return raw.to_owned();
     };
@@ -140,7 +140,7 @@ fn library_manga(element: ElementRef<'_>) -> Result<Option<SManga>, SourceError>
     )))
 }
 
-pub fn library_page(doc: &Html) -> Result<MangasPage, SourceError> {
+pub(crate) fn library_page(doc: &Html) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let element_sel = sel("#library-grid .element")?;
     let mut mangas = Vec::new();
@@ -156,7 +156,7 @@ pub fn library_page(doc: &Html) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn latest_page(doc: &Html) -> Result<MangasPage, SourceError> {
+pub(crate) fn latest_page(doc: &Html) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let row_sel = sel(".upload-file-row")?;
     let mut seen = HashSet::new();
@@ -245,7 +245,7 @@ fn alt_titles(root: ElementRef<'_>, title: &str) -> Result<Vec<String>, SourceEr
     Ok(distinct)
 }
 
-pub fn details(doc: &Html) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title = first(root, "h1.zt-hd__title")?
         .map(text_of)
@@ -292,7 +292,7 @@ fn parse_date(raw: Option<&str>) -> i64 {
         .map_or(0, |start| start.timestamp_millis())
 }
 
-pub fn chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let root = doc.root_element();
     let row_sel = sel("li.upload-link")?;
     let link_sel = sel(r#".chapter-detail a[href*="/view_uploads/"]"#)?;
@@ -330,7 +330,7 @@ pub fn chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
-pub fn pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let img_sel = sel("#reader-wrap img.reader-image")?;
     Ok(doc
         .root_element()
@@ -345,7 +345,7 @@ pub fn pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn genres(doc: &Html) -> Result<Vec<Genre>, SourceError> {
+pub(crate) fn genres(doc: &Html) -> Result<Vec<Genre>, SourceError> {
     let label_sel = sel(r#"label[for^="gender_"]"#)?;
     Ok(doc
         .root_element()

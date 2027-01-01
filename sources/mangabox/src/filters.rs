@@ -1,12 +1,12 @@
 use ext_common::api::Filter;
 
-pub const SORT_LEGACY: &[(&str, &str)] = &[
+pub(crate) const SORT_LEGACY: &[(&str, &str)] = &[
     ("latest", "Latest"),
     ("newest", "Newest"),
     ("topview", "Top read"),
 ];
 
-pub const SORT_MODERN: &[(&str, &str)] = &[
+pub(crate) const SORT_MODERN: &[(&str, &str)] = &[
     ("latest", "Latest"),
     ("newest", "Newest"),
     ("views", "Top read"),
@@ -16,13 +16,13 @@ pub const SORT_MODERN: &[(&str, &str)] = &[
     ("rating", "Top rated"),
 ];
 
-pub const STATUS_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("all", "ALL"),
     ("completed", "Completed"),
     ("ongoing", "Ongoing"),
 ];
 
-pub const GENRE_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const GENRE_OPTIONS: &[(&str, &str)] = &[
     ("all", "ALL"),
     ("4-koma", "4-Koma"),
     ("action", "Action"),
@@ -191,7 +191,7 @@ pub const GENRE_OPTIONS: &[(&str, &str)] = &[
     ("zombies", "Zombies"),
 ];
 
-pub fn legacy_filter_id(sort: &str, status: &str) -> Option<&'static str> {
+pub(crate) fn legacy_filter_id(sort: &str, status: &str) -> Option<&'static str> {
     match (sort, status) {
         ("newest", "all") => Some("1"),
         ("newest", "completed") => Some("2"),
@@ -206,7 +206,7 @@ pub fn legacy_filter_id(sort: &str, status: &str) -> Option<&'static str> {
     }
 }
 
-pub fn build_filters(use_legacy: bool) -> Vec<Filter> {
+pub(crate) fn build_filters(use_legacy: bool) -> Vec<Filter> {
     let sorts = if use_legacy { SORT_LEGACY } else { SORT_MODERN };
     vec![
         Filter::Header {

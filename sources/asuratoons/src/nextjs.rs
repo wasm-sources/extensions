@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 type Models = HashMap<String, Value>;
 type Chunks = HashMap<String, String>;
 
-pub fn extract<T, F>(content_type: &str, body: &[u8], predicate: F) -> Result<T, SourceError>
+pub(crate) fn extract<T, F>(content_type: &str, body: &[u8], predicate: F) -> Result<T, SourceError>
 where
     T: DeserializeOwned,
     F: Fn(&Map<String, Value>) -> bool + Copy,
@@ -61,7 +61,7 @@ where
         Value::Array(items) => items
             .iter()
             .find_map(|child| find_matching(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -113,7 +113,10 @@ fn parse_chunks(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
     let mut results = Vec::new();
     let mut position = 0;
     while position < bytes.len() {
-        let Some(offset) = bytes[position..].iter().position(|byte| *byte == b':') else {
+        let Some(offset) = bytes
+            .get(position..)
+            .and_then(|rest| rest.iter().position(|byte| *byte == b':'))
+        else {
             break;
         };
         let colon = position + offset;
@@ -126,9 +129,12 @@ fn parse_chunks(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
         if position >= bytes.len() {
             break;
         }
-        if bytes[position] == b'T' {
+        if bytes.get(position) == Some(&b'T') {
             position += 1;
-            let Some(offset) = bytes[position..].iter().position(|byte| *byte == b',') else {
+            let Some(offset) = bytes
+                .get(position..)
+                .and_then(|rest| rest.iter().position(|byte| *byte == b','))
+            else {
                 break;
             };
             let comma = position + offset;
@@ -164,8 +170,7 @@ fn parse_json_at(body: &str, start: usize) -> (Option<Value>, usize) {
     let mut in_string = false;
     let mut escape = false;
     let mut index = start;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         index += 1;
         if escape {
             escape = false;
@@ -217,7 +222,7 @@ fn resolve(value: &Value, chunks: &Chunks, models: &Models, resolving: &HashSet<
         Value::String(text) => {
             resolve_string(text, chunks, models, resolving).unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => value.clone(),
     }
 }
 
@@ -298,7 +303,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
                     .and_then(|index| items.get(index).cloned())
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 

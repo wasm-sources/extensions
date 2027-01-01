@@ -63,7 +63,7 @@ fn largest_srcset(value: &str) -> Option<String> {
             let (url, descriptor) = item
                 .trim()
                 .split_once(char::is_whitespace)
-                .unwrap_or((item.trim(), ""));
+                .unwrap_or_else(|| (item.trim(), ""));
             if !url.starts_with("http://") && !url.starts_with("https://") {
                 return None;
             }
@@ -301,7 +301,7 @@ fn archive_entry(
         id.filter(|id| !id.is_empty())
     };
     let mut manga = SManga {
-        url: id.unwrap_or(path.path()).to_owned(),
+        url: id.unwrap_or_else(|| path.path()).to_owned(),
         title: Some(title),
         thumbnail_url: thumb_el.and_then(|el| {
             if site.has(Quirk::CoverFromNoscriptSrcset)
@@ -717,8 +717,11 @@ pub(crate) fn chapters(
     if site.has(Quirk::MonthDayDates) {
         crate::site_parse::place_dates_in_years(&mut list);
     }
-    if site.quirks.contains(&Quirk::SpanishOneshotAndVideoNotice) && list.len() == 1 {
-        "Capítulo".clone_into(&mut list[0].name);
+    if site.quirks.contains(&Quirk::SpanishOneshotAndVideoNotice)
+        && list.len() == 1
+        && let Some(first) = list.first_mut()
+    {
+        "Capítulo".clone_into(&mut first.name);
     }
     list
 }

@@ -16,26 +16,26 @@ const DAY_MS: i64 = 24 * HOUR_MS;
 const WEEK_MS: i64 = 7 * DAY_MS;
 
 #[derive(Deserialize)]
-pub struct ChaptersResponse {
+pub(crate) struct ChaptersResponse {
     pub chapters: Vec<ChapterItem>,
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     pub number: String,
     pub title: String,
     pub published_at: Option<String>,
     pub is_locked: bool,
 }
 
-pub struct Directory {
+pub(crate) struct Directory {
     pub mangas: Vec<SManga>,
     pub has_next_page: bool,
     pub genres: Vec<String>,
 }
 
-pub struct ReaderPage {
+pub(crate) struct ReaderPage {
     pub images: Vec<String>,
     pub ticket: Option<ReaderTicket>,
 }
@@ -57,7 +57,7 @@ fn smanga(url: String) -> SManga {
     }
 }
 
-pub fn directory(document: &Html, base: &Url) -> Result<Directory, SourceError> {
+pub(crate) fn directory(document: &Html, base: &Url) -> Result<Directory, SourceError> {
     let cards = selector("a.directory-card")?;
     let kind = selector(".directory-type")?;
     let title = selector("h3")?;
@@ -107,7 +107,7 @@ fn manga_card(
     })
 }
 
-pub fn details(url: &str, document: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn details(url: &str, document: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = first_text(document.root_element(), "h1.blood-title")?
         .ok_or_else(|| SourceError::Other("manga page has no title".to_owned()))?;
     let thumbnail = document
@@ -142,7 +142,7 @@ pub fn details(url: &str, document: &Html, base: &Url) -> Result<SManga, SourceE
     })
 }
 
-pub fn manga_id(document: &Html) -> Result<String, SourceError> {
+pub(crate) fn manga_id(document: &Html) -> Result<String, SourceError> {
     document
         .select(&selector("[data-manga-id]")?)
         .next()
@@ -154,7 +154,7 @@ fn attr<'a>(element: ElementRef<'a>, key: &str) -> &'a str {
     element.value().attr(key).unwrap_or_default()
 }
 
-pub fn chapter(slug: &str, item: &ChapterItem, now: i64) -> SChapter {
+pub(crate) fn chapter(slug: &str, item: &ChapterItem, now: i64) -> SChapter {
     let number = two_decimals(&item.number);
     let name = if item.title.is_empty() {
         format!("Capítulo {}", item.number)
@@ -177,7 +177,7 @@ fn two_decimals(number: &str) -> String {
     format!("{whole}.{fraction:0<2}")
 }
 
-pub fn reader(body: &str, base: &Url) -> Result<ReaderPage, SourceError> {
+pub(crate) fn reader(body: &str, base: &Url) -> Result<ReaderPage, SourceError> {
     let document = Html::parse_document(body);
     let images = document
         .select(&selector("img.reader-page-image")?)
@@ -240,7 +240,7 @@ fn first_number(lower: &str) -> i64 {
     digits.parse().unwrap_or(1)
 }
 
-pub fn relative_date(text: Option<&str>, now: i64) -> i64 {
+pub(crate) fn relative_date(text: Option<&str>, now: i64) -> i64 {
     let Some(lower) = text.map(str::to_lowercase) else {
         return 0;
     };

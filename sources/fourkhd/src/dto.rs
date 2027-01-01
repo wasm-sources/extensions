@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize, Default)]
-pub struct Post {
+pub(crate) struct Post {
     #[serde(default)]
     pub id: i64,
     #[serde(default)]
@@ -19,13 +19,13 @@ pub struct Post {
 }
 
 #[derive(Deserialize, Default)]
-pub struct Rendered {
+pub(crate) struct Rendered {
     #[serde(default)]
     pub rendered: String,
 }
 
 #[derive(Deserialize, Default)]
-pub struct Embedded {
+pub(crate) struct Embedded {
     #[serde(default, rename = "wp:featuredmedia")]
     pub featured_media: Option<Vec<FeaturedMedia>>,
     #[serde(default, rename = "wp:term")]
@@ -33,13 +33,13 @@ pub struct Embedded {
 }
 
 #[derive(Deserialize, Default)]
-pub struct FeaturedMedia {
+pub(crate) struct FeaturedMedia {
     #[serde(default, rename = "source_url")]
     pub source_url: String,
 }
 
 #[derive(Deserialize, Default)]
-pub struct Term {
+pub(crate) struct Term {
     #[serde(default)]
     pub name: String,
 }

@@ -87,7 +87,7 @@ impl MangaTuk {
             if index > 0 {
                 url.push('&');
             }
-            let _ = write!(url, "{key}={}", encode_query_component(value));
+            let _formatted = write!(url, "{key}={}", encode_query_component(value));
         }
         url
     }
@@ -113,7 +113,7 @@ fn encode_query_component(input: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
         out
     })
@@ -432,7 +432,7 @@ impl Source for MangaTuk {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -155,7 +155,8 @@ fn status_code(status: &str) -> i32 {
 
 fn number_text(number: f32) -> String {
     let text = number.to_string();
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 fn status_for_selection(selection: Option<i32>) -> &'static str {
@@ -282,7 +283,7 @@ impl Source for StoryAboutUs {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

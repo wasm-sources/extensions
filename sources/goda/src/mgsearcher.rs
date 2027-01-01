@@ -64,7 +64,7 @@ struct ImageDto {
     order: i32,
 }
 
-pub fn parse_chapters_api(body: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters_api(body: &str) -> Result<Vec<SChapter>, SourceError> {
     let response: ResponseDto<ChapterListDto> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid chapter list json: {error}")))?;
     let manga_id = response.data.id;
@@ -86,7 +86,7 @@ pub fn parse_chapters_api(body: &str) -> Result<Vec<SChapter>, SourceError> {
         .collect())
 }
 
-pub fn parse_pages_api(body: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages_api(body: &str) -> Result<Vec<Page>, SourceError> {
     let response: ResponseDto<PageListDto> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid page list json: {error}")))?;
     let decoded = decode_chapter_images(&response.data.info.images.images)?;
@@ -103,11 +103,11 @@ pub fn parse_pages_api(body: &str) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn parse_iso_instant(raw: &str) -> i64 {
+pub(crate) fn parse_iso_instant(raw: &str) -> i64 {
     DateTime::parse_from_rfc3339(raw).map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn decode_chapter_images(input: &str) -> Result<String, SourceError> {
+pub(crate) fn decode_chapter_images(input: &str) -> Result<String, SourceError> {
     let body = input
         .strip_prefix(PREFIX)
         .and_then(|rest| rest.strip_suffix(SUFFIX))
@@ -128,11 +128,25 @@ pub fn decode_chapter_images(input: &str) -> Result<String, SourceError> {
     let m2_start = part2_start + c_len;
     let part3_start = m2_start + MARKER2.len();
 
-    let part1 = &chars[..m1_start];
-    let marker1: String = chars[m1_start..part2_start].iter().collect();
-    let part2 = &chars[part2_start..m2_start];
-    let marker2: String = chars[m2_start..part3_start].iter().collect();
-    let part3 = &chars[part3_start..];
+    let part1 = chars
+        .get(..m1_start)
+        .ok_or_else(|| SourceError::Other("invalid chars index".to_owned()))?;
+    let marker1: String = chars
+        .get(m1_start..part2_start)
+        .ok_or_else(|| SourceError::Other("invalid chars index".to_owned()))?
+        .iter()
+        .collect();
+    let part2 = chars
+        .get(part2_start..m2_start)
+        .ok_or_else(|| SourceError::Other("invalid chars index".to_owned()))?;
+    let marker2: String = chars
+        .get(m2_start..part3_start)
+        .ok_or_else(|| SourceError::Other("invalid chars index".to_owned()))?
+        .iter()
+        .collect();
+    let part3 = chars
+        .get(part3_start..)
+        .ok_or_else(|| SourceError::Other("invalid chars index".to_owned()))?;
 
     if marker1 != MARKER1 || marker2 != MARKER2 || part3.len() != a_len {
         return Err(SourceError::Other(FORMAT_ERROR.to_owned()));
@@ -169,7 +183,9 @@ fn unzigzag(input: &[char]) -> Vec<char> {
 fn map_alphabet(input: &[char]) -> Result<Vec<u8>, SourceError> {
     let mut table = [0u8; 128];
     for (&custom, &std_ch) in CUSTOM_ALPHABET.iter().zip(STD_ALPHABET.iter()) {
-        table[usize::from(custom)] = std_ch;
+        *table
+            .get_mut(usize::from(custom))
+            .ok_or(SourceError::NotFound)? = std_ch;
     }
     let mut out = Vec::with_capacity(input.len());
     for &ch in input {
@@ -194,19 +210,23 @@ mod tests {
         let std_b64 = URL_SAFE_NO_PAD.encode(json.as_bytes());
         let mut encode_table = [0u8; 128];
         for (&std_ch, &custom) in STD_ALPHABET.iter().zip(CUSTOM_ALPHABET.iter()) {
-            encode_table[usize::from(std_ch)] = custom;
+            *encode_table.get_mut(usize::from(std_ch)).unwrap() = custom;
         }
         let mapped: Vec<char> = std_b64
             .bytes()
-            .map(|b| char::from(encode_table[usize::from(b)]))
+            .map(|b| char::from(*encode_table.get(usize::from(b)).unwrap()))
             .collect();
         let zigzagged = unzigzag(&mapped);
         let payload_len = zigzagged.len();
         let a_len = payload_len / 3;
         let b_len = (payload_len - a_len) / 2;
-        let part3: String = zigzagged[..a_len].iter().collect();
-        let part1: String = zigzagged[a_len..a_len + b_len].iter().collect();
-        let part2: String = zigzagged[a_len + b_len..].iter().collect();
+        let part3: String = zigzagged.get(..a_len).unwrap().iter().collect();
+        let part1: String = zigzagged
+            .get(a_len..a_len + b_len)
+            .unwrap()
+            .iter()
+            .collect();
+        let part2: String = zigzagged.get(a_len + b_len..).unwrap().iter().collect();
         format!("{PREFIX}{part1}{MARKER1}{part2}{MARKER2}{part3}{SUFFIX}")
     }
 
@@ -240,11 +260,32 @@ mod tests {
         }"#;
         let chapters = parse_chapters_api(chapters_json)?;
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "demo/c2#7/11");
-        assert_eq!(chapters[0].name, "Ch 2");
-        assert_eq!(chapters[0].date_upload, 0);
-        assert_eq!(chapters[1].url, "demo/c1#7/10");
-        assert_eq!(chapters[1].date_upload, 1_704_164_645_000);
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").url,
+            "demo/c2#7/11"
+        );
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").name,
+            "Ch 2"
+        );
+        assert_eq!(
+            chapters
+                .first()
+                .expect("expected test fixture entry")
+                .date_upload,
+            0
+        );
+        assert_eq!(
+            chapters.get(1).expect("expected test fixture entry").url,
+            "demo/c1#7/10"
+        );
+        assert_eq!(
+            chapters
+                .get(1)
+                .expect("expected test fixture entry")
+                .date_upload,
+            1_704_164_645_000
+        );
 
         let inner = r#"[{"url":"/p/1.jpg","order":0},{"url":"/p/2.jpg","order":1}]"#;
         let pages_json = format!(
@@ -254,10 +295,14 @@ mod tests {
         let pages = parse_pages_api(&pages_json)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://c-nd2-1.6wm.top/p/1.jpg")
         );
-        assert_eq!(pages[1].index, 1);
+        assert_eq!(pages.get(1).expect("expected test fixture entry").index, 1);
         Ok(())
     }
 }

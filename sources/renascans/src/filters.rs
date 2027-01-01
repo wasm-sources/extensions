@@ -2,14 +2,14 @@ use ext_common::api::{Filter, FilterChange, TriState};
 
 const FILTER_FETCH_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const SORT_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[(&str, &str); 4] = &[
     ("Latest update", "newest"),
     ("Popular", "popular"),
     ("A - Z", "title"),
     ("Most chapters", "chapters"),
 ];
 
-pub const DEFAULT_SORT_INDEX: usize = 1;
+pub(crate) const DEFAULT_SORT_INDEX: usize = 1;
 
 const AVAILABILITY_OPTIONS: &[(&str, Option<&str>)] = &[
     ("Any", None),
@@ -24,7 +24,7 @@ const TEXT_QUERY_FILTERS: &[(&str, &str)] = &[
     ("Added before (YYYY-MM-DD)", "created_before"),
 ];
 
-pub struct SearchParams {
+pub(crate) struct SearchParams {
     pub sort: &'static str,
     pub included_genres: Vec<String>,
     pub excluded_genres: Vec<String>,
@@ -34,7 +34,7 @@ pub struct SearchParams {
 
 impl SearchParams {
     #[must_use]
-    pub fn with_sort(sort: &'static str) -> Self {
+    pub(crate) fn with_sort(sort: &'static str) -> Self {
         Self {
             sort,
             included_genres: Vec::new(),
@@ -46,7 +46,7 @@ impl SearchParams {
 }
 
 #[must_use]
-pub fn build_filter_list(genres: Option<&[String]>) -> Vec<Filter> {
+pub(crate) fn build_filter_list(genres: Option<&[String]>) -> Vec<Filter> {
     let mut list = vec![Filter::Select {
         name: "Sort by".to_owned(),
         values: SORT_OPTIONS
@@ -93,7 +93,10 @@ pub fn build_filter_list(genres: Option<&[String]>) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn parse_filter_changes(changes: &[FilterChange], genres: Option<&[String]>) -> SearchParams {
+pub(crate) fn parse_filter_changes(
+    changes: &[FilterChange],
+    genres: Option<&[String]>,
+) -> SearchParams {
     let mut sort = SORT_OPTIONS[DEFAULT_SORT_INDEX].1;
     let mut availability = None;
     let mut genre_states = genres.map(|g| vec![TriState::Ignore; g.len()]);
@@ -168,8 +171,10 @@ mod tests {
     fn uncached_filter_list_includes_hint() {
         let filters = build_filter_list(None);
         assert_eq!(filters.len(), 8);
-        assert!(matches!(filters[6], Filter::Separator { .. }));
-        assert!(matches!(&filters[7], Filter::Header { name } if name == FILTER_FETCH_HINT));
+        assert!(matches!(*filters.get(6).unwrap(), Filter::Separator { .. }));
+        assert!(
+            matches!(filters.get(7).unwrap(), Filter::Header { name } if name == FILTER_FETCH_HINT)
+        );
     }
 
     #[test]

@@ -3,9 +3,9 @@ use percent_encoding::percent_decode_str;
 use scraper::{ElementRef, Html, Selector};
 use url::{Position, Url};
 
-pub const BASE_URL: &str = "https://mundohentaioficial.com";
+pub(crate) const BASE_URL: &str = "https://mundohentaioficial.com";
 
-pub const TAGS: [(&str, &str); 28] = [
+pub(crate) const TAGS: [(&str, &str); 28] = [
     ("-- Selecione --", ""),
     ("Ahegao", "ahegao"),
     ("Anal", "anal"),
@@ -36,7 +36,7 @@ pub const TAGS: [(&str, &str); 28] = [
     ("Yaoi", "yaoi"),
 ];
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Os filtros são ignorados na busca!".to_owned(),
@@ -54,7 +54,7 @@ fn selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid URL: {error}")))?;
     let base = doc
@@ -64,7 +64,7 @@ pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError>
     Ok(base.unwrap_or(url))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -79,7 +79,7 @@ fn contains_text(element: ElementRef<'_>, needle: &str) -> bool {
         .contains(&needle.to_lowercase())
 }
 
-pub fn without_domain(url: &str) -> String {
+pub(crate) fn without_domain(url: &str) -> String {
     Url::parse(url).map_or_else(
         |_| url.to_owned(),
         |url| {
@@ -90,7 +90,7 @@ pub fn without_domain(url: &str) -> String {
     )
 }
 
-pub fn generic_manga(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn generic_manga(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let title = element
         .select(&selector("span.thumb-titulo")?)
         .next()
@@ -113,7 +113,7 @@ pub fn generic_manga(element: ElementRef<'_>, base: &Url) -> Result<SManga, Sour
     })
 }
 
-pub fn parse_list(
+pub(crate) fn parse_list(
     doc: &Html,
     base: &Url,
     search: bool,
@@ -171,7 +171,7 @@ fn item_links(doc: &Html, needle: &str) -> Result<Vec<String>, SourceError> {
         .collect())
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     doc: &Html,
     base: &Url,
     manga: &SManga,
@@ -247,11 +247,11 @@ fn chapter_from_element(element: ElementRef<'_>, base: &Url) -> Result<SChapter,
     })
 }
 
-pub fn chapter_url(document_url: &str) -> Option<&str> {
+pub(crate) fn chapter_url(document_url: &str) -> Option<&str> {
     document_url.rsplit_once('#').map(|(_, id)| id)
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     response_url: &str,
 ) -> Result<Vec<ext_common::api::Page>, SourceError> {
@@ -313,8 +313,8 @@ mod tests {
         ));
         let (mangas, has_next) = parse_list(&doc, &base(), false).unwrap();
         assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].title.as_deref(), Some("One"));
-        assert_eq!(mangas[0].url, "/one/");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("One"));
+        assert_eq!(mangas.first().unwrap().url, "/one/");
         assert!(!has_next);
     }
 
@@ -337,8 +337,8 @@ mod tests {
             details.update_strategy,
             ext_common::api::UpdateStrategy::AlwaysUpdate
         );
-        assert_eq!(chapters[0].name, "Capítulo x");
-        assert_eq!(chapters[0].chapter_number, -1.0);
-        assert_eq!(chapters[1].url, "/m/#2");
+        assert_eq!(chapters.first().unwrap().name, "Capítulo x");
+        assert_eq!(chapters.first().unwrap().chapter_number, -1.0);
+        assert_eq!(chapters.get(1).unwrap().url, "/m/#2");
     }
 }

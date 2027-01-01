@@ -89,7 +89,9 @@ impl Cmanhua {
         let cached = guard
             .as_ref()
             .filter(|listing| listing.key == key && listing.page <= page)?;
-        Some((cached.page, cached.body.clone(), cached.url.clone()))
+        let result = Some((cached.page, cached.body.clone(), cached.url.clone()));
+        drop(guard);
+        result
     }
 
     async fn fetch_listing(&self, key: String, page: i32) -> Result<MangasPage, SourceError> {
@@ -122,7 +124,7 @@ impl Cmanhua {
                 key,
                 page: current,
                 body: document.body.clone(),
-                url: document.url.clone(),
+                url: document.url,
             });
         }
         Ok(MangasPage {
@@ -288,7 +290,7 @@ impl Source for Cmanhua {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

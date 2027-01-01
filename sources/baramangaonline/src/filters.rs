@@ -1,6 +1,6 @@
 use ext_common::api::Filter;
 
-pub const LANGUAGES: &[(&str, i32)] = &[
+pub(crate) const LANGUAGES: &[(&str, i32)] = &[
     ("Chinese", 36),
     ("English", 3),
     ("Filipino", 716),
@@ -18,7 +18,7 @@ pub const LANGUAGES: &[(&str, i32)] = &[
     ("Vietnamese", 127),
 ];
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Language".to_owned(),

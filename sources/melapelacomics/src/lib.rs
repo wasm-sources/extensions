@@ -246,7 +246,7 @@ impl Source for MelapelaComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -371,7 +371,7 @@ fn list_url(path: Option<&str>, page: i32) -> Result<Url, SourceError> {
         url.push('/');
     }
     if page > 1 {
-        let _ = write!(url, "page/{page}/");
+        let _formatted = write!(url, "page/{page}/");
     }
     Url::parse(&url).map_err(|error| SourceError::Other(error.to_string()))
 }

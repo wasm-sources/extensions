@@ -93,8 +93,10 @@ impl ChaosTrad {
                     Self::collection_series(&sub_doc, &base, &mut manga_list, &mut added_urls)?;
                 } else {
                     let parts: Vec<&str> = final_path.split('/').collect();
-                    let series_path = if parts.len() >= 4 && parts[1] == "comics" {
-                        format!("/comics/{}", parts[2])
+                    let series_path = if parts.len() >= 4
+                        && *parts.get(1).ok_or(SourceError::NotFound)? == "comics"
+                    {
+                        format!("/comics/{}", *parts.get(2).ok_or(SourceError::NotFound)?)
                     } else {
                         final_path
                     };
@@ -241,6 +243,7 @@ fn normalize_series_title(raw_title: &str) -> String {
 fn format_chapter_name(chapter_number: f32) -> String {
     let number = if chapter_number >= 0.0 && chapter_number.fract() == 0.0 {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "whole f32 chapter numbers are cast to i32 like the original"
         )]
@@ -458,7 +461,7 @@ impl Source for ChaosTrad {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

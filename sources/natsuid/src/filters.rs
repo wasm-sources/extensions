@@ -26,15 +26,15 @@ const STATUSES: [(&str, &str); 5] = [
 const MODES: [&str; 2] = ["OR", "AND"];
 const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub const POSITION_TYPE: i32 = 1;
-pub const POSITION_STATUS: i32 = 2;
-pub const POSITION_PROJECT: i32 = 3;
-pub const POSITION_GENRE: i32 = 4;
-pub const POSITION_INCLUSION: i32 = 5;
-pub const POSITION_EXCLUSION: i32 = 6;
+pub(crate) const POSITION_TYPE: i32 = 1;
+pub(crate) const POSITION_STATUS: i32 = 2;
+pub(crate) const POSITION_PROJECT: i32 = 3;
+pub(crate) const POSITION_GENRE: i32 = 4;
+pub(crate) const POSITION_INCLUSION: i32 = 5;
+pub(crate) const POSITION_EXCLUSION: i32 = 6;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Query {
+pub(crate) struct Query {
     pub sort: &'static str,
     pub ascending: bool,
     pub types: Vec<String>,
@@ -66,7 +66,7 @@ impl Default for Query {
 
 impl Query {
     #[must_use]
-    pub fn with_sort(index: usize) -> Self {
+    pub(crate) fn with_sort(index: usize) -> Self {
         Self {
             sort: SORTS.get(index).map_or(SORTS[0].1, |(_, key)| *key),
             ..Self::default()
@@ -74,7 +74,7 @@ impl Query {
     }
 
     #[must_use]
-    pub fn from_changes(changes: &[FilterChange], terms: &[Term]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange], terms: &[Term]) -> Self {
         let mut query = Self::default();
         if let Some(sort) = changes
             .iter()
@@ -99,7 +99,7 @@ impl Query {
         query
     }
 
-    pub fn form_parts(&self, nonce: &str, page: i32) -> Vec<(&'static str, String)> {
+    pub(crate) fn form_parts(&self, nonce: &str, page: i32) -> Vec<(&'static str, String)> {
         vec![
             ("nonce", nonce.to_owned()),
             ("inclusion", self.inclusion.to_owned()),
@@ -189,7 +189,7 @@ fn genre_states(changes: &[FilterChange], terms: &[Term]) -> (Vec<String>, Vec<S
     (included, excluded)
 }
 
-pub fn static_filters() -> Vec<Filter> {
+pub(crate) fn static_filters() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Sort".to_owned(),
@@ -221,7 +221,7 @@ fn checkbox_group(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn filter_list(genres: Option<&[Term]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[Term]>) -> Vec<Filter> {
     let mut filters = static_filters();
     match genres {
         None => {
@@ -258,16 +258,16 @@ fn mode_select(name: &str) -> Filter {
     }
 }
 
-pub fn multipart(parts: &[(&str, String)]) -> (String, Vec<u8>) {
+pub(crate) fn multipart(parts: &[(&str, String)]) -> (String, Vec<u8>) {
     const BOUNDARY: &str = "----kiryuuFormBoundary7MA4YWxkTrZu0gW";
     let mut body = String::new();
     for (name, value) in parts {
-        let _ = write!(
+        let _formatted = write!(
             body,
             "--{BOUNDARY}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n"
         );
     }
-    let _ = write!(body, "--{BOUNDARY}--\r\n");
+    let _formatted = write!(body, "--{BOUNDARY}--\r\n");
     (
         format!("multipart/form-data; boundary={BOUNDARY}"),
         body.into_bytes(),

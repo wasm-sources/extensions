@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Pool {
+pub(crate) struct Pool {
     pub id: i64,
     pub name: String,
     pub description: Option<String>,
@@ -16,7 +16,7 @@ pub struct Pool {
 }
 
 #[derive(Deserialize)]
-pub struct Post {
+pub(crate) struct Post {
     pub id: i64,
     pub flags: Flags,
     pub files: Files,
@@ -31,22 +31,22 @@ pub struct Post {
 }
 
 #[derive(Deserialize)]
-pub struct Stats {
+pub(crate) struct Stats {
     pub score: Score,
 }
 
 #[derive(Deserialize)]
-pub struct Score {
+pub(crate) struct Score {
     pub total: i64,
 }
 
 #[derive(Deserialize)]
-pub struct Flags {
+pub(crate) struct Flags {
     pub deleted: bool,
 }
 
 #[derive(Deserialize)]
-pub struct Files {
+pub(crate) struct Files {
     pub meta: FileMeta,
     pub original: OriginalFile,
     pub preview: ScaledFile,
@@ -54,22 +54,22 @@ pub struct Files {
 }
 
 #[derive(Deserialize)]
-pub struct FileMeta {
+pub(crate) struct FileMeta {
     pub ext: String,
 }
 
 #[derive(Deserialize)]
-pub struct OriginalFile {
+pub(crate) struct OriginalFile {
     pub url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ScaledFile {
+pub(crate) struct ScaledFile {
     pub webp: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct UserMeResponse {
+pub(crate) struct UserMeResponse {
     #[serde(rename = "blacklisted_tags")]
     blacklisted_tags: Option<String>,
     user: Option<UserMeData>,
@@ -77,7 +77,7 @@ pub struct UserMeResponse {
 
 impl UserMeResponse {
     #[must_use]
-    pub fn blocked_tags(&self) -> Option<&str> {
+    pub(crate) fn blocked_tags(&self) -> Option<&str> {
         self.blacklisted_tags.as_deref().or_else(|| {
             self.user
                 .as_ref()
@@ -87,7 +87,7 @@ impl UserMeResponse {
 }
 
 #[derive(Deserialize)]
-pub struct UserMeData {
+pub(crate) struct UserMeData {
     #[serde(rename = "blacklisted_tags")]
     blocked_tags: Option<String>,
 }

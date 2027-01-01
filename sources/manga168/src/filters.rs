@@ -1,9 +1,9 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_VALUES: &[&str] = &["Latest updates", "Most popular"];
-pub const STATUS_VALUES: &[&str] = &["All", "Ongoing", "Completed", "On hiatus"];
+pub(crate) const SORT_VALUES: &[&str] = &["Latest updates", "Most popular"];
+pub(crate) const STATUS_VALUES: &[&str] = &["All", "Ongoing", "Completed", "On hiatus"];
 
-pub const GENRE_VALUES: &[&str] = &[
+pub(crate) const GENRE_VALUES: &[&str] = &[
     "All",
     "Action ต่อสู้",
     "Adult ผู้ใหญ่",
@@ -51,7 +51,7 @@ fn select(name: &str, values: &[&str]) -> Filter {
     }
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Sort by", SORT_VALUES),
         select("Status", STATUS_VALUES),
@@ -59,7 +59,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub fn select_index(changes: &[FilterChange], position: i32) -> usize {
+pub(crate) fn select_index(changes: &[FilterChange], position: i32) -> usize {
     changes
         .iter()
         .find(|change| change.position == position)
@@ -68,7 +68,7 @@ pub fn select_index(changes: &[FilterChange], position: i32) -> usize {
         .unwrap_or(0)
 }
 
-pub fn genre_value(changes: &[FilterChange]) -> Option<String> {
+pub(crate) fn genre_value(changes: &[FilterChange]) -> Option<String> {
     let index = select_index(changes, 2);
     if index == 0 {
         return None;

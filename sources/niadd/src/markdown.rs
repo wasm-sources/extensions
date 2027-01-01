@@ -19,24 +19,23 @@ static INNER_SPACES: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\S)(?:[ \t]{2,})").ok());
 static TRAILING_SPACES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)[ \t]+$").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let indented = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
         |regex| regex.replace_all(input, "").into_owned(),
     );
-    let inline = MARKDOWN_INLINE.as_ref().map_or(indented.clone(), |regex| {
-        regex.replace_all(&indented, r"\$0").into_owned()
-    });
-    let blocked = MARKDOWN_BLOCK_START
-        .as_ref()
-        .map_or(inline.clone(), |regex| {
-            regex.replace_all(&inline, r"\$0").into_owned()
-        });
-    let ordered = MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(blocked.clone(), |regex| {
-            regex.replace_all(&blocked, r"$1\$2$3").into_owned()
-        });
+    let inline = MARKDOWN_INLINE.as_ref().map_or_else(
+        || indented.clone(),
+        |regex| regex.replace_all(&indented, r"\$0").into_owned(),
+    );
+    let blocked = MARKDOWN_BLOCK_START.as_ref().map_or_else(
+        || inline.clone(),
+        |regex| regex.replace_all(&inline, r"\$0").into_owned(),
+    );
+    let ordered = MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || blocked.clone(),
+        |regex| regex.replace_all(&blocked, r"$1\$2$3").into_owned(),
+    );
     escape_backticks(&ordered)
 }
 
@@ -44,7 +43,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, character) in input.char_indices() {
-        if character == '`' && bytes[index + 1..].contains(&b'`') {
+        if character == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(character);
@@ -201,7 +204,12 @@ fn append_emphasis(
     let punctuation = |character: char| !character.is_alphanumeric() && !character.is_whitespace();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(node) => node.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(before.is_some_and(char::is_alphanumeric) && text.starts_with(punctuation));
     let closes = !(after.is_some_and(char::is_alphanumeric) && text.ends_with(punctuation));
@@ -333,13 +341,14 @@ fn is_block(tag: &str) -> bool {
     )
 }
 
-pub fn to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let raw = children(element, base, false);
     let trimmed = text_cleanup(&raw);
     escape_backticks(trimmed.trim()).trim().to_owned()
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before cast"
@@ -366,7 +375,7 @@ fn format_rating_number(value: f64) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -409,7 +418,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: i32, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: i32, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
@@ -427,7 +436,7 @@ impl MarkdownDescription {
         self.last_is_rating = true;
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|s| !s.is_empty())
@@ -435,11 +444,11 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
+    pub(crate) fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|element| to_markdown(element, base)));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -451,7 +460,7 @@ impl MarkdownDescription {
         self.add(markdown_list("Alternative Names", &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

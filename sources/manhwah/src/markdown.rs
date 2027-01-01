@@ -12,20 +12,23 @@ static MARKDOWN_BLOCK_START: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let text = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
     );
-    let text = MARKDOWN_INLINE.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"\$0").into_owned()
-    });
-    let text = MARKDOWN_BLOCK_START.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"\$0").into_owned()
-    });
-    let text = MARKDOWN_ORDERED_LIST.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"$1\$2$3").into_owned()
-    });
+    let text = MARKDOWN_INLINE.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"\$0").into_owned(),
+    );
+    let text = MARKDOWN_BLOCK_START.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"\$0").into_owned(),
+    );
+    let text = MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"$1\$2$3").into_owned(),
+    );
     escape_backticks(&text)
 }
 
@@ -33,7 +36,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -54,10 +61,11 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
     Some(out)
 }
 
-pub fn rating_stars(rating: f64, max: f64) -> String {
+pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
     let halves = (rating * 10.0 / max - 0.5).ceil();
     let halves = if halves.is_finite() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "the value is clamped to 0..=10 right after"
         )]
@@ -84,7 +92,7 @@ fn format_rating(value: f64) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -127,19 +135,19 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, max: f64, votes: Option<i32>) {
+    pub(crate) fn rating(&mut self, rating: Option<f64>, max: f64, votes: Option<i32>) {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return;
         };
         let mut text = format!("{} {}", rating_stars(value, max), format_rating(value));
         if let Some(votes) = votes {
-            let _ = std::fmt::Write::write_fmt(&mut text, format_args!(" ({votes})"));
+            let _formatted = std::fmt::Write::write_fmt(&mut text, format_args!(" ({votes})"));
         }
         self.add(Some(text));
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<&str>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -151,11 +159,11 @@ impl MarkdownDescription {
         self.add_inline(Some(joined));
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|s| escape_markdown(s.trim())));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -167,7 +175,7 @@ impl MarkdownDescription {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

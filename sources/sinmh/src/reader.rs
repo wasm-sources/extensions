@@ -3,17 +3,17 @@ use scraper::Html;
 
 use crate::html::css;
 
-pub struct ProgressiveParser<'a> {
+pub(crate) struct ProgressiveParser<'a> {
     text: &'a str,
     start: usize,
 }
 
 impl<'a> ProgressiveParser<'a> {
-    pub fn new(text: &'a str) -> Self {
+    pub(crate) fn new(text: &'a str) -> Self {
         Self { text, start: 0 }
     }
 
-    pub fn between(&mut self, left: &str, right: &str) -> &'a str {
+    pub(crate) fn between(&mut self, left: &str, right: &str) -> &'a str {
         let rest = self.text.get(self.start..).unwrap_or_default();
         let Some(open) = rest.find(left) else {
             return "";
@@ -28,7 +28,7 @@ impl<'a> ProgressiveParser<'a> {
     }
 }
 
-pub fn pages(document: &Html, image_host: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(document: &Html, image_host: &str) -> Result<Vec<Page>, SourceError> {
     let Some(script) = document.select(&css("body > script")?).next() else {
         return Ok(Vec::new());
     };
@@ -74,7 +74,7 @@ fn resolve(host: &str, path: &str, image: &str) -> String {
     }
 }
 
-pub fn image_host_from_config(script: &str) -> String {
+pub(crate) fn image_host_from_config(script: &str) -> String {
     let marker = "resHost:";
     script
         .match_indices(marker)

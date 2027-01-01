@@ -14,11 +14,11 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
-pub fn is_known_path(segment: &str, manga_path: &str, legacy_paths: &[String]) -> bool {
+pub(crate) fn is_known_path(segment: &str, manga_path: &str, legacy_paths: &[String]) -> bool {
     segment == manga_path || legacy_paths.iter().any(|legacy| legacy == segment)
 }
 
-pub fn path_segments(raw: &str, manga_path: &str, legacy_paths: &[String]) -> Vec<String> {
+pub(crate) fn path_segments(raw: &str, manga_path: &str, legacy_paths: &[String]) -> Vec<String> {
     let owned_path;
     let path = if raw.starts_with("http") {
         if let Ok(parsed) = Url::parse(raw) {
@@ -41,14 +41,14 @@ pub fn path_segments(raw: &str, manga_path: &str, legacy_paths: &[String]) -> Ve
         .collect()
 }
 
-pub fn to_manga_slug(raw: &str, manga_path: &str, legacy_paths: &[String]) -> String {
+pub(crate) fn to_manga_slug(raw: &str, manga_path: &str, legacy_paths: &[String]) -> String {
     path_segments(raw, manga_path, legacy_paths)
         .into_iter()
         .next()
         .unwrap_or_else(|| raw.to_owned())
 }
 
-pub fn to_chapter_slug(raw: &str, manga_path: &str, legacy_paths: &[String]) -> String {
+pub(crate) fn to_chapter_slug(raw: &str, manga_path: &str, legacy_paths: &[String]) -> String {
     path_segments(raw, manga_path, legacy_paths)
         .into_iter()
         .take(2)
@@ -56,7 +56,7 @@ pub fn to_chapter_slug(raw: &str, manga_path: &str, legacy_paths: &[String]) -> 
         .join("/")
 }
 
-pub fn parse_catalogue(
+pub(crate) fn parse_catalogue(
     html: &str,
     base: &Url,
     manga_path: &str,
@@ -94,7 +94,7 @@ fn each_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> Vec<String> 
         .collect()
 }
 
-pub fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
     let dt_sel = parse_selector("div.ori-sr-infos dt")?;
     let title_sel = parse_selector("h1.ori-sr-title")?;
     let cover_sel = parse_selector("div.ori-sr-cover img")?;
@@ -129,13 +129,13 @@ pub fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), S
 
     let mut description = String::new();
     for paragraph in each_text(doc.select(&syn_sel)) {
-        let _ = writeln!(description, "{paragraph}");
+        let _formatted = writeln!(description, "{paragraph}");
     }
     if let Some(alt) = infos.get("nom alternatif")
         && !alt.trim().is_empty()
     {
         description.push('\n');
-        let _ = write!(description, "Nom alternatif: {alt}");
+        let _formatted = write!(description, "Nom alternatif: {alt}");
     }
     manga.description = Some(description.trim().to_owned());
 
@@ -158,7 +158,7 @@ pub fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), S
     Ok(())
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     manga_path: &str,
     legacy_paths: &[String],
@@ -191,7 +191,7 @@ pub fn parse_chapters(
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("div.reading-content img.wp-manga-chapter-img")?;
     let mut pages = Vec::new();
     for (index, img) in doc.select(&img_sel).enumerate() {
@@ -249,11 +249,19 @@ mod tests {
         let pages = parse_pages(&doc, &base)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://hentai-origines.com/a.webp")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://hentai-origines.com/b.webp")
         );
         Ok(())

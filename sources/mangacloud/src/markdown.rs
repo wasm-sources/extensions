@@ -100,7 +100,11 @@ fn escape_backticks(text: &str) -> String {
     let characters: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     for (index, character) in characters.iter().enumerate() {
-        if *character == '`' && characters[index + 1..].contains(&'`') {
+        if *character == '`'
+            && characters
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*character);
@@ -108,7 +112,7 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub fn build(
+pub(crate) fn build(
     description: Option<&str>,
     title: Option<&str>,
     alternative_titles: &[String],

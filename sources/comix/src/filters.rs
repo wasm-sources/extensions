@@ -4,7 +4,7 @@ use ext_common::api::{Filter, FilterChange, SortSelection, SourceError, TriState
 
 const OLDEST_YEAR: i32 = 1928;
 
-pub const CONTENT_RATING_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const CONTENT_RATING_OPTIONS: &[(&str, &str)] = &[
     ("Show all", ""),
     ("Safe only", "safe"),
     ("Up to Suggestive", "suggestive"),
@@ -12,7 +12,7 @@ pub const CONTENT_RATING_OPTIONS: &[(&str, &str)] = &[
     ("Up to Pornographic", "pornographic"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Action", "6"),
     ("Adult", "87264"),
     ("Adventure", "7"),
@@ -114,13 +114,13 @@ fn years_options(current_year: i32, for_from: bool) -> Vec<(String, String)> {
     }
 }
 
-pub fn content_ratings_up_to(max_rating: &str) -> Vec<&'static str> {
+pub(crate) fn content_ratings_up_to(max_rating: &str) -> Vec<&'static str> {
     if max_rating.is_empty() {
         return Vec::new();
     }
     let ratings = ["safe", "suggestive", "erotica", "pornographic"];
     match ratings.iter().position(|&r| r == max_rating) {
-        Some(idx) => ratings[..=idx].to_vec(),
+        Some(idx) => ratings.iter().take(idx + 1).copied().collect(),
         None => Vec::new(),
     }
 }
@@ -166,7 +166,7 @@ fn select_filter(name: &str, options: &[(&str, &str)], default: usize) -> Filter
     }
 }
 
-pub fn build_filter_list(
+pub(crate) fn build_filter_list(
     content_rating: &str,
     blocked_genres: &HashSet<String>,
     current_year: i32,
@@ -256,7 +256,7 @@ pub fn build_filter_list(
     ]
 }
 
-pub struct SearchFilterState {
+pub(crate) struct SearchFilterState {
     pub sort: Option<SortSelection>,
     pub content_rating: usize,
     pub types: Vec<bool>,
@@ -275,7 +275,7 @@ pub struct SearchFilterState {
 }
 
 impl SearchFilterState {
-    pub fn from_changes(
+    pub(crate) fn from_changes(
         content_rating: &str,
         blocked_genres: &HashSet<String>,
         current_year: i32,
@@ -404,12 +404,12 @@ impl SearchFilterState {
         }
     }
 
-    pub fn has_term_selection(&self) -> bool {
+    pub(crate) fn has_term_selection(&self) -> bool {
         self.genres.iter().any(|&v| v != TriState::Ignore)
             || self.formats.iter().any(|&v| v != TriState::Ignore)
     }
 
-    pub fn to_query_pairs(
+    pub(crate) fn to_query_pairs(
         &self,
         query: &str,
         current_year: i32,
@@ -572,7 +572,7 @@ fn push_chapter_length(
     Ok(())
 }
 
-pub fn preference_query_pairs(
+pub(crate) fn preference_query_pairs(
     content_rating: &str,
     blocked_genres: &HashSet<String>,
 ) -> Vec<(String, String)> {

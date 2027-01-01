@@ -282,7 +282,7 @@ impl Mangaball {
         }) else {
             return;
         };
-        let _ = self
+        let _response = self
             .net
             .send(Self::post(VIEWS_PATH, body.into_bytes()))
             .await;
@@ -482,7 +482,7 @@ impl Source for Mangaball {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -519,7 +519,7 @@ fn encode_query(value: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

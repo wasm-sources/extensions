@@ -336,7 +336,7 @@ impl Source for Nekopost {
         _fetch_details: bool,
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let project_id = manga.url.parse::<i32>().map_err(|_| {
+        let project_id = manga.url.parse::<i32>().map_err(|_error| {
             SourceError::Other(format!(
                 "java.lang.NumberFormatException: For input string: \"{}\"",
                 manga.url
@@ -427,7 +427,7 @@ impl Source for Nekopost {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

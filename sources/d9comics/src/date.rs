@@ -1,7 +1,7 @@
 use chrono::{NaiveDate, NaiveTime};
 
 #[must_use]
-pub fn parse_iso_date(value: &str) -> i64 {
+pub(crate) fn parse_iso_date(value: &str) -> i64 {
     let trimmed = value.trim();
     if !is_iso_local_date(trimmed) {
         return 0;
@@ -12,13 +12,11 @@ pub fn parse_iso_date(value: &str) -> i64 {
 }
 
 fn is_iso_local_date(value: &str) -> bool {
-    let bytes = value.as_bytes();
-    bytes.len() == 10
-        && bytes[4] == b'-'
-        && bytes[7] == b'-'
-        && bytes[..4].iter().all(u8::is_ascii_digit)
-        && bytes[5..7].iter().all(u8::is_ascii_digit)
-        && bytes[8..].iter().all(u8::is_ascii_digit)
+    value.len() == 10
+        && value.bytes().enumerate().all(|(index, byte)| match index {
+            4 | 7 => byte == b'-',
+            _ => byte.is_ascii_digit(),
+        })
 }
 
 #[cfg(test)]

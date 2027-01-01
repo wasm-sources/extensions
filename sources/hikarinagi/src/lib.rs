@@ -21,7 +21,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://www.hikarinagi.org";
 const IMAGE_BASE_URL: &str = "https://imagesp.yurari.moe";
-const SORT_VALUES: &[&str] = &[
+const SORT_VALUES: &[&str; 5] = &[
     "latest_chapter_at",
     "heat",
     "created_at",
@@ -341,8 +341,11 @@ fn decrypt_page(
     let cid = *segments.get(6).unwrap_or(&"");
     let pid = *segments.get(8).unwrap_or(&"");
     let associated = format!("manga:page:{mid}:{cid}:{pid}");
-    let key: Vec<u8> = (0..token.len() / 2)
-        .map(|index| token[index] ^ token[index + token.len() / 2])
+    let key: Vec<u8> = token
+        .iter()
+        .take(token.len() / 2)
+        .zip(token.iter().skip(token.len() / 2))
+        .map(|(left, right)| left ^ right)
         .collect();
     let body = &response.body;
     if body.len() < 12 {
@@ -359,7 +362,7 @@ fn decrypt_page(
                 aad: associated.as_bytes(),
             },
         )
-        .map_err(|_| SourceError::Other("failed to decrypt the image".to_owned()))
+        .map_err(|_error| SourceError::Other("failed to decrypt the image".to_owned()))
 }
 
 fn cover_url(covers: &[Value]) -> Option<String> {
@@ -637,7 +640,7 @@ impl Source for Hikarinagi {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_encrypted(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

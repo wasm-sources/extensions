@@ -1,25 +1,25 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     pub total: i64,
     pub results: Vec<SeriesResult>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResult {
+pub(crate) struct SeriesResult {
     pub title_id: i64,
     pub title_name: String,
 }
 
 #[derive(Deserialize)]
-pub struct DetailsResponse {
+pub(crate) struct DetailsResponse {
     pub title: Title,
     pub episodes: Vec<Episode>,
 }
 
 #[derive(Deserialize)]
-pub struct Title {
+pub(crate) struct Title {
     pub name: String,
     pub summary: Option<String>,
     pub vertical_thumbnail_url: Option<String>,
@@ -33,12 +33,12 @@ pub struct Title {
 }
 
 #[derive(Deserialize)]
-pub struct NamedEntity {
+pub(crate) struct NamedEntity {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Episode {
+pub(crate) struct Episode {
     pub id: i64,
     pub number: String,
     pub start_at: Option<String>,
@@ -48,23 +48,23 @@ pub struct Episode {
 }
 
 impl Episode {
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.is_free == Some(false) && self.was_purchased == Some(false)
     }
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     pub image_data: Option<Vec<ImageData>>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageData {
+pub(crate) struct ImageData {
     pub path: String,
 }
 
 #[derive(Deserialize)]
-pub struct PageResponse {
+pub(crate) struct PageResponse {
     pub encrypted_image: String,
     pub iv: String,
     pub salt: String,
@@ -74,12 +74,12 @@ pub struct PageResponse {
 }
 
 #[derive(Deserialize)]
-pub struct KeyResponse {
+pub(crate) struct KeyResponse {
     pub decrypted_key: String,
 }
 
 impl Title {
-    pub fn genres(&self) -> Vec<String> {
+    pub(crate) fn genres(&self) -> Vec<String> {
         let mut names: Vec<String> = Vec::new();
         let groups = [&self.genres, &self.sub_genres, &self.tags];
         for group in groups {

@@ -6,10 +6,10 @@ use serde_json::Map;
 
 use crate::date::parse_instant;
 
-pub type LocalizedStrings = HashMap<String, String>;
+pub(crate) type LocalizedStrings = HashMap<String, String>;
 
 #[derive(Deserialize)]
-pub struct MangaListResponse {
+pub(crate) struct MangaListResponse {
     pub data: Vec<MangaDto>,
     pub total: i32,
     pub offset: i32,
@@ -17,19 +17,19 @@ pub struct MangaListResponse {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailResponse {
+pub(crate) struct MangaDetailResponse {
     pub data: MangaDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: String,
     pub attributes: MangaAttributes,
     #[serde(default)]
     pub relationships: Vec<RelationshipDto>,
 }
 
-pub fn preferred(values: &LocalizedStrings) -> String {
+pub(crate) fn preferred(values: &LocalizedStrings) -> String {
     values
         .get("vi")
         .or_else(|| values.get("en"))
@@ -40,7 +40,7 @@ pub fn preferred(values: &LocalizedStrings) -> String {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self, api_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, api_url: &str) -> SManga {
         SManga {
             url: format!("/manga/{}", self.id),
             title: Some(preferred(&self.attributes.title)),
@@ -54,7 +54,7 @@ impl MangaDto {
     }
 
     #[must_use]
-    pub fn to_detailed_smanga(&self, api_url: &str, existing_url: &str) -> SManga {
+    pub(crate) fn to_detailed_smanga(&self, api_url: &str, existing_url: &str) -> SManga {
         let mut description = String::new();
         let mut alt_titles: Vec<String> = self
             .attributes
@@ -149,7 +149,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaAttributes {
+pub(crate) struct MangaAttributes {
     pub title: LocalizedStrings,
     #[serde(rename = "altTitles", default)]
     pub alt_titles: Vec<LocalizedStrings>,
@@ -160,12 +160,12 @@ pub struct MangaAttributes {
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub attributes: TagAttributes,
 }
 
 #[derive(Deserialize)]
-pub struct TagAttributes {
+pub(crate) struct TagAttributes {
     pub name: LocalizedStrings,
     #[expect(
         dead_code,
@@ -175,7 +175,7 @@ pub struct TagAttributes {
 }
 
 #[derive(Deserialize)]
-pub struct RelationshipDto {
+pub(crate) struct RelationshipDto {
     #[expect(dead_code, reason = "the original resolves deeplinks with it")]
     pub id: Option<String>,
     #[serde(rename = "type")]
@@ -184,7 +184,7 @@ pub struct RelationshipDto {
 }
 
 #[derive(Deserialize)]
-pub struct RelationshipAttributes {
+pub(crate) struct RelationshipAttributes {
     #[serde(rename = "fileName")]
     pub file_name: Option<String>,
     pub name: Option<String>,
@@ -192,12 +192,12 @@ pub struct RelationshipAttributes {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     pub data: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub attributes: ChapterAttributes,
     #[serde(default)]
@@ -206,7 +206,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let number = self
             .attributes
             .chapter
@@ -259,7 +259,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterAttributes {
+pub(crate) struct ChapterAttributes {
     pub chapter: Option<String>,
     pub title: Option<String>,
     #[serde(rename = "publishAt")]
@@ -269,14 +269,14 @@ pub struct ChapterAttributes {
 }
 
 #[derive(Deserialize)]
-pub struct AtHomeResponse {
+pub(crate) struct AtHomeResponse {
     #[serde(rename = "baseUrl")]
     pub base_url: Option<String>,
     pub chapter: AtHomeChapter,
 }
 
 #[derive(Deserialize)]
-pub struct AtHomeChapter {
+pub(crate) struct AtHomeChapter {
     pub hash: String,
     pub data: Vec<String>,
 }

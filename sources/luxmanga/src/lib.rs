@@ -247,7 +247,7 @@ impl Source for Luxmanga {
                 },
             ]);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![Filter::Header {
             name: "Tap 'Reset' to load filters".to_owned(),
         }])
@@ -388,7 +388,7 @@ impl Source for Luxmanga {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_thumbnail(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

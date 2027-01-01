@@ -11,7 +11,7 @@ use crate::markdown::MarkdownDescription;
 static SHORTCODE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\[\w+[^\]]*]").ok());
 
 #[derive(Deserialize)]
-pub struct Category {
+pub(crate) struct Category {
     pub id: i64,
     count: i64,
     description: String,
@@ -30,7 +30,7 @@ struct Parent {
 }
 
 impl Category {
-    pub fn to_smanga(&self, manga: &SManga) -> Result<SManga, SourceError> {
+    pub(crate) fn to_smanga(&self, manga: &SManga) -> Result<SManga, SourceError> {
         let parent = self.embedded.up.first().ok_or_else(empty_list)?;
         let genre = parent.name.trim_end_matches(" Hentai").to_owned();
         let fragment = Html::parse_fragment(&strip_shortcodes(&self.description));
@@ -54,7 +54,7 @@ impl Category {
     }
 }
 
-pub fn empty_list() -> SourceError {
+pub(crate) fn empty_list() -> SourceError {
     SourceError::Other("java.util.NoSuchElementException: List is empty.".to_owned())
 }
 
@@ -66,7 +66,7 @@ fn strip_shortcodes(description: &str) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct Post {
+pub(crate) struct Post {
     #[serde(rename = "date_gmt")]
     pub date_gmt: String,
     #[serde(rename = "featured_media")]
@@ -74,7 +74,7 @@ pub struct Post {
 }
 
 #[derive(Deserialize)]
-pub struct Media {
+pub(crate) struct Media {
     #[serde(rename = "source_url")]
     pub source_url: String,
 }

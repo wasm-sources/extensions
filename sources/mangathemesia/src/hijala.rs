@@ -2,7 +2,7 @@ use std::io::Cursor;
 
 use ext_common::api::{Fetched, Page, Request, SourceError};
 use image::codecs::jpeg::JpegEncoder;
-use image::{DynamicImage, GenericImage, ImageReader, RgbaImage};
+use image::{DynamicImage, ImageReader, RgbaImage};
 use scraper::Html;
 use url::Url;
 
@@ -12,7 +12,7 @@ use crate::{MangaThemesia, query_component};
 const SCRAMBLED_HOST: &str = "127.0.0.1";
 const JPEG_QUALITY: u8 = 90;
 
-pub fn paired_pages(
+pub(crate) fn paired_pages(
     doc: &Html,
     location: &Url,
     pages: Vec<Page>,
@@ -26,7 +26,7 @@ pub fn paired_pages(
         .filter(|chunk| chunk.len() == 2)
         .enumerate()
         .map(|(index, chunk)| {
-            let (Some(left), Some(right)) = (&chunk[0], &chunk[1]) else {
+            let [Some(left), Some(right)] = chunk else {
                 return Err(error("chapter page is missing its image"));
             };
             Ok(Page {
@@ -43,7 +43,7 @@ pub fn paired_pages(
         .collect()
 }
 
-pub fn pieces(url: &str) -> Result<Option<(String, String)>, SourceError> {
+pub(crate) fn pieces(url: &str) -> Result<Option<(String, String)>, SourceError> {
     let parsed = Url::parse(url).map_err(|err| error(err.to_string()))?;
     if parsed.host_str() != Some(SCRAMBLED_HOST) {
         return Ok(None);
@@ -59,7 +59,7 @@ pub fn pieces(url: &str) -> Result<Option<(String, String)>, SourceError> {
     Ok(Some((left, right)))
 }
 
-pub async fn compose(
+pub(crate) async fn compose(
     source: &MangaThemesia,
     left: &str,
     right: &str,
@@ -70,8 +70,8 @@ pub async fn compose(
         left.width() + right.width(),
         left.height().max(right.height()),
     );
-    let _ = canvas.copy_from(&left, 0, 0);
-    let _ = canvas.copy_from(&right, left.width(), 0);
+    image::imageops::replace(&mut canvas, &left, 0, 0);
+    image::imageops::replace(&mut canvas, &right, i64::from(left.width()), 0);
     let mut body = Vec::new();
     JpegEncoder::new_with_quality(&mut body, JPEG_QUALITY)
         .encode_image(&DynamicImage::ImageRgb8(

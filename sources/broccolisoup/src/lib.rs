@@ -169,6 +169,7 @@ fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
 
 fn chapter_number_f32(number: i32) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -185,7 +186,7 @@ fn android_uri_encode(value: &str) -> String {
         if ch.is_ascii_alphanumeric() || "-_.!~*'()".contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -381,7 +382,7 @@ impl Source for BroccoliSoup {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -433,6 +434,6 @@ mod tests {
                 "Characters"
             ]
         );
-        assert_eq!(chapters[0].chapter_number, 3.0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 3.0);
     }
 }

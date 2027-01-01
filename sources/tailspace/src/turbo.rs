@@ -19,7 +19,9 @@ fn key_text(value: &Value) -> Result<String, SourceError> {
         Value::String(text) => Ok(text.clone()),
         Value::Number(number) => Ok(number.to_string()),
         Value::Bool(flag) => Ok(flag.to_string()),
-        _ => Err(error("turbo-stream: key is not a primitive")),
+        Value::Null | Value::Array(_) | Value::Object(_) => {
+            Err(error("turbo-stream: key is not a primitive"))
+        }
     }
 }
 
@@ -27,7 +29,7 @@ fn resolve(index: i64, flat: &[Value], promises: &HashMap<i64, i64>) -> Result<V
     if index < 0 {
         return Ok(Value::Null);
     }
-    let slot = usize::try_from(index).map_err(|_| error("turbo-stream: index overflow"))?;
+    let slot = usize::try_from(index).map_err(|_error| error("turbo-stream: index overflow"))?;
     let value = flat
         .get(slot)
         .ok_or_else(|| error("turbo-stream: index out of range"))?;
@@ -67,9 +69,9 @@ fn resolve(index: i64, flat: &[Value], promises: &HashMap<i64, i64>) -> Result<V
                 let parsed: i64 = key
                     .trim_start_matches('_')
                     .parse()
-                    .map_err(|_| error("turbo-stream: bad key"))?;
-                let name_slot =
-                    usize::try_from(parsed).map_err(|_| error("turbo-stream: bad key index"))?;
+                    .map_err(|_error| error("turbo-stream: bad key"))?;
+                let name_slot = usize::try_from(parsed)
+                    .map_err(|_error| error("turbo-stream: bad key index"))?;
                 let name = key_text(
                     flat.get(name_slot)
                         .ok_or_else(|| error("turbo-stream: key out of range"))?,
@@ -78,11 +80,13 @@ fn resolve(index: i64, flat: &[Value], promises: &HashMap<i64, i64>) -> Result<V
             }
             Ok(Value::Object(out))
         }
-        primitive => Ok(primitive.clone()),
+        primitive @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+            Ok(primitive.clone())
+        }
     }
 }
 
-pub fn decode(body: &[u8]) -> Result<Value, SourceError> {
+pub(crate) fn decode(body: &[u8]) -> Result<Value, SourceError> {
     let text = std::str::from_utf8(body).map_err(|error| SourceError::Other(error.to_string()))?;
     let mut lines = text.lines();
     let first = lines
@@ -103,21 +107,21 @@ pub fn decode(body: &[u8]) -> Result<Value, SourceError> {
         let value_index = if let Value::Array(items) = value {
             let start = flat.len();
             flat.extend(items);
-            i64::try_from(start).map_err(|_| error("turbo-stream: body too large"))?
+            i64::try_from(start).map_err(|_error| error("turbo-stream: body too large"))?
         } else {
             int(&value)?
         };
         if let Some(slot) = head.strip_prefix('P') {
             let promise: i64 = slot
                 .parse()
-                .map_err(|_| error("turbo-stream: bad promise slot"))?;
+                .map_err(|_error| error("turbo-stream: bad promise slot"))?;
             promises.insert(promise, value_index);
         }
     }
     resolve(0, &flat, &promises)
 }
 
-pub fn parse_route<T: DeserializeOwned>(body: &[u8], route: &str) -> Result<T, SourceError> {
+pub(crate) fn parse_route<T: DeserializeOwned>(body: &[u8], route: &str) -> Result<T, SourceError> {
     let decoded = decode(body)?;
     let data = decoded
         .get(route)
@@ -135,23 +139,32 @@ mod tests {
     fn resolves_indirect_keys_and_values() {
         let body = br#"[{"_1":2},"route",{"_3":4},"data",{"_5":7},"field",7,"value"]"#;
         let value = decode(body).unwrap();
-        assert_eq!(value["route"]["data"]["field"], "value");
+        assert_eq!(
+            *value
+                .get("route")
+                .unwrap()
+                .get("data")
+                .unwrap()
+                .get("field")
+                .unwrap(),
+            "value"
+        );
     }
 
     #[test]
     fn dates_become_numbers_and_missing_promises_become_null() {
         let body = br#"[{"_1":2,"_3":4,"_5":6},"a",["D",1546128000000],"b",["P",9],"c",["Z",2]]"#;
         let value = decode(body).unwrap();
-        assert_eq!(value["a"], 1_546_128_000_000_i64);
-        assert_eq!(value["b"], Value::Null);
-        assert_eq!(value["c"], 1_546_128_000_000_i64);
+        assert_eq!(*value.get("a").unwrap(), 1_546_128_000_000_i64);
+        assert_eq!(*value.get("b").unwrap(), Value::Null);
+        assert_eq!(*value.get("c").unwrap(), 1_546_128_000_000_i64);
     }
 
     #[test]
     fn appends_deferred_arrays_before_resolving_promises() {
         let body = b"[{\"_1\":2},\"route\",{\"_3\":4},\"data\",[\"P\",5]]\nP5:[42]";
         let value = decode(body).unwrap();
-        assert_eq!(value["route"]["data"], 42);
+        assert_eq!(*value.get("route").unwrap().get("data").unwrap(), 42);
     }
 
     #[test]

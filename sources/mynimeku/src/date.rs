@@ -4,7 +4,7 @@ const MONTHS: [&str; 12] = [
     "jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "sep", "okt", "nov", "des",
 ];
 
-pub fn parse_date(value: Option<&str>) -> i64 {
+pub(crate) fn parse_date(value: Option<&str>) -> i64 {
     let Some(text) = value else {
         return 0;
     };

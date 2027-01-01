@@ -34,20 +34,20 @@ const LANGUAGE_NAMES: &[(&str, &str)] = &[
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     pub series: SeriesPageDto,
     pub page: i32,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPageDto {
+pub(crate) struct SeriesPageDto {
     pub items: Vec<SeriesDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub title: String,
     pub slug: String,
     #[serde(default)]
@@ -63,19 +63,19 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     pub series: SeriesDto,
     pub mangas: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub title: String,
     pub slug: String,
     pub language: String,
@@ -86,25 +86,25 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaPagesDto {
+pub(crate) struct MangaPagesDto {
     pub manga: PagesDto,
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub page_number: i32,
     pub image_url: String,
 }
 
 impl SeriesDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut markdown = MarkdownDescription::default();
         if let Some(description) = &self.description {
             markdown.description_text(description);
@@ -133,12 +133,12 @@ impl SeriesDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn number(&self) -> f32 {
+    pub(crate) fn number(&self) -> f32 {
         self.chapter_number.unwrap_or(0.0)
     }
 
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: format!("/mangas/{}", self.slug),
             name: self.title.clone(),

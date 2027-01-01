@@ -2,27 +2,27 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkListDto {
+pub(crate) struct WorkListDto {
     pub items: Vec<WorkDto>,
     page: i32,
     page_count: i32,
 }
 
 impl WorkListDto {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.page < self.page_count
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkDto {
+pub(crate) struct WorkDto {
     slug: String,
     title: String,
     cover: Option<String>,
@@ -37,7 +37,7 @@ pub struct WorkDto {
 }
 
 impl WorkDto {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
@@ -56,7 +56,7 @@ impl WorkDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     number: f32,
     title: Option<String>,
@@ -64,7 +64,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_s_chapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_s_chapter(&self, manga_slug: &str) -> SChapter {
         let number = short_number(self.number);
         let mut name = format!("Capítulo {number}");
         if let Some(title) = self
@@ -86,7 +86,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub pages: Vec<String>,
 }
 
@@ -100,7 +100,7 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn short_number(value: f32) -> String {
+pub(crate) fn short_number(value: f32) -> String {
     let rendered = format!("{value}");
     rendered.strip_suffix(".0").unwrap_or(&rendered).to_owned()
 }

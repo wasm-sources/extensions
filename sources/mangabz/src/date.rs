@@ -18,7 +18,7 @@ fn midnight(date: NaiveDate) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_date(source: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(source: &str, now_ms: i64) -> i64 {
     let Some(now) = Utc
         .timestamp_millis_opt(now_ms)
         .single()

@@ -544,7 +544,11 @@ impl Source for ManhwaRead {
         let data = data.trim_end_matches(';');
         let obj: serde_json::Value =
             serde_json::from_str(data).map_err(|e| SourceError::Other(e.to_string()))?;
-        let encoded = obj["data"].as_str().unwrap_or_default();
+        let encoded = obj
+            .pointer("/data")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+            .unwrap_or_default();
         let bytes = STANDARD
             .decode(encoded)
             .map_err(|e| SourceError::Other(e.to_string()))?;
@@ -558,7 +562,10 @@ impl Source for ManhwaRead {
                 url: String::new(),
                 image_url: Some(format!(
                     "{}/{}",
-                    obj["base"].as_str().unwrap_or_default(),
+                    obj.pointer("/base")
+                        .unwrap_or(&serde_json::Value::Null)
+                        .as_str()
+                        .unwrap_or_default(),
                     p["src"].as_str().unwrap_or_default()
                 )),
                 music_key: None,
@@ -588,7 +595,7 @@ impl Source for ManhwaRead {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

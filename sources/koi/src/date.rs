@@ -24,7 +24,7 @@ fn parse_with_format(input: &str, fmt: &str) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_chapter_date(date: Option<&str>) -> i64 {
+pub(crate) fn parse_chapter_date(date: Option<&str>) -> i64 {
     let Some(raw) = date.map(str::trim) else {
         return 0;
     };
@@ -39,7 +39,7 @@ pub fn parse_chapter_date(date: Option<&str>) -> i64 {
     parse_with_format(raw, "%d/%m/%y")
 }
 
-pub fn parse_medam_chapter_date(chapter_meta: &str) -> i64 {
+pub(crate) fn parse_medam_chapter_date(chapter_meta: &str) -> i64 {
     let Some(re) = MEDAM_DATE_RE.as_ref() else {
         return 0;
     };

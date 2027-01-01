@@ -6,11 +6,11 @@ use crate::date::parse_upload;
 use crate::filters::Category;
 use crate::html::{abs_attr, css, normalize, path_and_query, text};
 
-pub fn missing() -> SourceError {
+pub(crate) fn missing() -> SourceError {
     SourceError::Other("java.lang.NullPointerException: null".into())
 }
 
-pub fn list(document: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(document: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let items = document
         .select(&css("#contList > li, li.list-comic")?)
         .collect::<Vec<_>>();
@@ -45,7 +45,7 @@ fn thumbnail(base: &Url, item: ElementRef<'_>, image: &Selector) -> Option<Strin
     })
 }
 
-pub fn details(document: &Html, base: &Url) -> Result<(SManga, Vec<SChapter>), SourceError> {
+pub(crate) fn details(document: &Html, base: &Url) -> Result<(SManga, Vec<SChapter>), SourceError> {
     let title = document
         .select(&css(".view-sub h1.title")?)
         .next()
@@ -93,7 +93,7 @@ pub fn details(document: &Html, base: &Url) -> Result<(SManga, Vec<SChapter>), S
                 .to_owned()
         });
     let manga = SManga {
-        title: Some(title.clone()),
+        title: Some(title),
         thumbnail_url,
         author,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
@@ -187,14 +187,14 @@ fn last_text_node(element: ElementRef<'_>) -> String {
     normalize(&raw)
 }
 
-pub fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let count: usize = document
         .select(&css("#k_total")?)
         .next()
         .map(text)
         .ok_or_else(missing)?
         .parse()
-        .map_err(|_| missing())?;
+        .map_err(|_error| missing())?;
     let chapter_url = base.clone();
     let id = chapter_url
         .path_segments()
@@ -228,7 +228,7 @@ pub fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect()
 }
 
-pub fn page_image(document: &Html, base: &Url) -> Result<String, SourceError> {
+pub(crate) fn page_image(document: &Html, base: &Url) -> Result<String, SourceError> {
     document
         .select(&css("#chapter-image img")?)
         .next()
@@ -236,7 +236,7 @@ pub fn page_image(document: &Html, base: &Url) -> Result<String, SourceError> {
         .ok_or_else(missing)
 }
 
-pub fn categories(document: &Html) -> Result<Vec<Category>, SourceError> {
+pub(crate) fn categories(document: &Html) -> Result<Vec<Category>, SourceError> {
     let Some(nav) = document.select(&css(".filter-nav")?).next() else {
         return Ok(Vec::new());
     };

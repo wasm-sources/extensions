@@ -8,13 +8,13 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesList {
+pub(crate) struct SeriesList {
     pub series: Vec<Series>,
     pub page: i32,
     pub total_pages: i32,
@@ -35,7 +35,7 @@ impl From<Series> for SManga {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetails {
+pub(crate) struct SeriesDetails {
     pub series: Details,
 }
 
@@ -95,7 +95,7 @@ struct Genre {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Latest {
+pub(crate) struct Latest {
     pub items: Vec<LatestChapter>,
     pub next_cursor: Option<String>,
     pub is_end: bool,
@@ -117,13 +117,13 @@ impl From<LatestChapter> for SManga {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: String,
     #[serde(rename = "chapterNumber")]
     number: f32,
@@ -133,7 +133,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn into_chapter(self, slug: &str) -> SChapter {
+    pub(crate) fn into_chapter(self, slug: &str) -> SChapter {
         let number = self.number.to_string();
         let prefix = if self.can_read { "" } else { "🔒 " };
         let mut name = format!("{prefix}Bölüm {number}");
@@ -162,7 +162,7 @@ impl Chapter {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Reader {
+pub(crate) struct Reader {
     pub image_urls: Vec<String>,
 }
 
@@ -198,7 +198,12 @@ fn description(html: Option<&str>, alternative_titles: &[String]) -> Option<Stri
                     }
                 }
                 Node::Element(element) if element.name() == "br" => text.push('\n'),
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::Element(_)
+                | Node::ProcessingInstruction(_) => {}
             }
         }
         if let Some(gap) = PARAGRAPH_GAP.as_ref() {

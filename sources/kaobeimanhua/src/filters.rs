@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange, SortSelection};
 
-pub const SORTS: &[(&str, &str)] = &[("更新時間", "datetime_updated"), ("熱度", "popular")];
+pub(crate) const SORTS: &[(&str, &str)] = &[("更新時間", "datetime_updated"), ("熱度", "popular")];
 
-pub const THEMES: &[(&str, Option<&str>)] = &[
+pub(crate) const THEMES: &[(&str, Option<&str>)] = &[
     ("全部", None),
     ("愛情", Some("aiqing")),
     ("歡樂向", Some("huanlexiang")),
@@ -26,7 +26,7 @@ pub const THEMES: &[(&str, Option<&str>)] = &[
     ("节操", Some("jiecao")),
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "輸入關鍵字搜尋時，篩選不會生效".to_owned(),
@@ -50,7 +50,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub fn ordering(changes: &[FilterChange]) -> String {
+pub(crate) fn ordering(changes: &[FilterChange]) -> String {
     let selection = changes
         .iter()
         .find(|change| change.position == 1)
@@ -70,7 +70,7 @@ pub fn ordering(changes: &[FilterChange]) -> String {
     }
 }
 
-pub fn theme(changes: &[FilterChange]) -> Option<String> {
+pub(crate) fn theme(changes: &[FilterChange]) -> Option<String> {
     let index = changes
         .iter()
         .find(|change| change.position == 2)

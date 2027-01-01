@@ -11,7 +11,11 @@ async fn recorded_cases() {
     let view = Arc::new(TapeWebView::new(WebViewTape::default()));
     let tape = dir.join("tape");
     let failures = run_cases(&dir, |recorded_at| {
-        MangarawBest::new(Net::Tape(tape.clone()), view.clone(), move || recorded_at)
+        MangarawBest::new(
+            Net::Tape(tape.clone()),
+            Arc::<TapeWebView>::clone(&view),
+            move || recorded_at,
+        )
     })
     .await
     .unwrap();

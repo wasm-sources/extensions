@@ -6,18 +6,18 @@ use serde::{Deserialize, Deserializer};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicsResponse {
+pub(crate) struct ComicsResponse {
     pub page_props: PageProps,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageProps {
+pub(crate) struct PageProps {
     pub comic_archive_data: OrderedMap<OrderedMap<Vec<ComicDto>>>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub slug: String,
     pub file: Option<String>,
     #[serde(rename = "file_static")]
@@ -29,7 +29,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn image_url(&self) -> String {
+    pub(crate) fn image_url(&self) -> String {
         if let Some(url) = &self.file_static {
             return url.clone();
         }
@@ -42,14 +42,14 @@ impl ComicDto {
 }
 
 #[derive(Default)]
-pub struct OrderedMap<T>(Vec<(String, T)>);
+pub(crate) struct OrderedMap<T>(Vec<(String, T)>);
 
 impl<T> OrderedMap<T> {
-    pub fn iter(&self) -> std::slice::Iter<'_, (String, T)> {
+    pub(crate) fn iter(&self) -> std::slice::Iter<'_, (String, T)> {
         self.0.iter()
     }
 
-    pub fn get(&self, key: &str) -> Option<&T> {
+    pub(crate) fn get(&self, key: &str) -> Option<&T> {
         self.0
             .iter()
             .find(|(name, _)| name == key)
@@ -98,7 +98,12 @@ mod tests {
             .map(|(year, _)| year.as_str())
             .collect();
         assert_eq!(years, ["2026", "2005"]);
-        let months: Vec<&str> = response.page_props.comic_archive_data.0[0]
+        let months: Vec<&str> = response
+            .page_props
+            .comic_archive_data
+            .0
+            .first()
+            .unwrap()
             .1
             .iter()
             .map(|(month, _)| month.as_str())

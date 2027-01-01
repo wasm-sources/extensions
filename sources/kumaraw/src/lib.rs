@@ -89,7 +89,12 @@ fn parse_date_tokyo(text: &str) -> i64 {
 
 fn rating_stars(rating: f64, max: usize) -> String {
     let clamped = rating.clamp(0.0, f64::from(u16::try_from(max).unwrap_or(5)));
-    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Preserve the upstream numeric rounding and conversion rules"
+    )]
     let halves = (clamped * 2.0).round() as usize;
     let full = (halves / 2).min(max);
     let half = usize::from(halves % 2 == 1 && full < max);
@@ -114,7 +119,7 @@ fn rating_string(rate: &str, rate_count: i32) -> String {
     }
     let mut out = format!("{} {rate}", rating_stars(rating_value, 5));
     if rate_count > 0 {
-        let _ = write!(out, " ({rate_count})");
+        let _formatted = write!(out, " ({rate_count})");
     }
     out
 }
@@ -549,7 +554,7 @@ impl Source for Kumaraw {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

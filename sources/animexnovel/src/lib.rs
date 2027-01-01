@@ -340,7 +340,7 @@ impl AnimeXNovel {
                 continue;
             }
             for card in sibling.select(&cards) {
-                if !seen.insert(std::ptr::from_ref(card.value()) as usize) {
+                if !seen.insert(std::ptr::from_ref(card.value()).addr()) {
                     continue;
                 }
                 mangas.push(manga_from_element(&doc, card, &base)?);
@@ -500,7 +500,7 @@ impl Source for AnimeXNovel {
         if let Some(groups) = self.cached_filter_groups() {
             return Ok(Self::build_filters(Some(&groups)));
         }
-        let _ = self.load_filter_groups().await;
+        let _preload = self.load_filter_groups().await;
         Ok(Self::build_filters(None))
     }
 
@@ -602,7 +602,7 @@ impl Source for AnimeXNovel {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

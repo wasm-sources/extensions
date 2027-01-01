@@ -159,7 +159,7 @@ fn encode_query(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -171,10 +171,13 @@ fn search_url(page: i32, query: &str, filters: &[FilterChange]) -> String {
         params.push(("keyword", query.to_owned()));
     }
     let sort = select_state(filters, filters::SORT_POSITION, &SORTS);
-    params.push(("sortBy", SORTS[sort].1.to_owned()));
+    params.push(("sortBy", SORTS.get(sort).unwrap_or(&SORTS[0]).1.to_owned()));
     let status = select_state(filters, filters::STATUS_POSITION, &STATUSES);
-    if !STATUSES[status].1.is_empty() {
-        params.push(("status", STATUSES[status].1.to_owned()));
+    if !STATUSES.get(status).unwrap_or(&STATUSES[0]).1.is_empty() {
+        params.push((
+            "status",
+            STATUSES.get(status).unwrap_or(&STATUSES[0]).1.to_owned(),
+        ));
     }
     let genres = checked_genres(filters);
     if !genres.is_empty() {
@@ -408,7 +411,7 @@ impl Source for ManhwaZone {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

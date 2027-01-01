@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("آخر تحديث", "latest_chapter"),
     ("أحدث إضافة", "latest_webtoon"),
     ("الأكثر مشاهدة", "most_viewed"),
@@ -11,8 +11,8 @@ pub const SORTS: &[(&str, &str)] = &[
 ];
 
 const CONTENT: &[(&str, &str)] = &[("الكل", ""), ("آمن", "safe"), ("للكبار +18", "adult")];
-const TYPES: &[&str] = &["comic", "manga", "manha", "manhwa"];
-const STATUSES: &[&str] = &["completed", "ongoing", "stopped"];
+const TYPES: &[&str; 4] = &["comic", "manga", "manha", "manhwa"];
+const STATUSES: &[&str; 3] = &["completed", "ongoing", "stopped"];
 
 fn checkbox_group(name: &str, values: &[&str]) -> Filter {
     Filter::Group {
@@ -28,7 +28,7 @@ fn checkbox_group(name: &str, values: &[&str]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "الترتيب".to_owned(),
@@ -67,7 +67,7 @@ fn apply_group(target: &mut [bool], change: &FilterChange) {
 }
 
 #[must_use]
-pub fn search_pairs(query: &str, changes: &[FilterChange]) -> Vec<(String, String)> {
+pub(crate) fn search_pairs(query: &str, changes: &[FilterChange]) -> Vec<(String, String)> {
     let mut sort = "most_viewed";
     let mut content = "";
     let mut types = vec![false; TYPES.len()];
@@ -105,12 +105,18 @@ pub fn search_pairs(query: &str, changes: &[FilterChange]) -> Vec<(String, Strin
     }
     for (index, checked) in types.iter().enumerate() {
         if *checked {
-            pairs.push(("type[]".to_owned(), TYPES[index].to_owned()));
+            pairs.push((
+                "type[]".to_owned(),
+                (*TYPES.get(index).unwrap_or(&TYPES[0])).to_owned(),
+            ));
         }
     }
     for (index, checked) in statuses.iter().enumerate() {
         if *checked {
-            pairs.push(("status[]".to_owned(), STATUSES[index].to_owned()));
+            pairs.push((
+                "status[]".to_owned(),
+                (*STATUSES.get(index).unwrap_or(&STATUSES[0])).to_owned(),
+            ));
         }
     }
     if !content.is_empty() {
@@ -177,10 +183,15 @@ mod tests {
     #[test]
     fn filter_list_matches_the_recorded_shape() {
         let list = filter_list();
-        assert!(matches!(&list[0], Filter::Select { default: 2, .. }));
+        assert!(matches!(
+            list.first().unwrap(),
+            Filter::Select { default: 2, .. }
+        ));
         assert!(
-            matches!(&list[2], Filter::Group { name, filters } if name == "النوع" && filters.len() == 4)
+            matches!(list.get(2).unwrap(), Filter::Group { name, filters } if name == "النوع" && filters.len() == 4)
         );
-        assert!(matches!(&list[5], Filter::Header { name } if name.contains("إعادة تعيين")));
+        assert!(
+            matches!(list.get(5).unwrap(), Filter::Header { name } if name.contains("إعادة تعيين"))
+        );
     }
 }

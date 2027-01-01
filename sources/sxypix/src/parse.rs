@@ -14,19 +14,19 @@ static DATE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"\((\d{2}\.\d{2}\.\d{4})\) - [^-]+$").ok());
 
 #[derive(Deserialize)]
-pub struct GalleryDto {
+pub(crate) struct GalleryDto {
     r: Vec<String>,
 }
 
 #[derive(Clone)]
-pub struct Picture {
+pub(crate) struct Picture {
     pub id: String,
     pub original_url: String,
     pub medium_url: String,
 }
 
 impl Picture {
-    pub fn is_expired(&self, now_ms: i64) -> bool {
+    pub(crate) fn is_expired(&self, now_ms: i64) -> bool {
         Url::parse(&self.original_url)
             .ok()
             .and_then(|url| {
@@ -39,7 +39,7 @@ impl Picture {
 }
 
 impl GalleryDto {
-    pub fn pictures(&self, base: &Url) -> Result<Vec<Picture>, SourceError> {
+    pub(crate) fn pictures(&self, base: &Url) -> Result<Vec<Picture>, SourceError> {
         let block_selector = parse_selector(".gall_pix_el")?;
         let image_selector = parse_selector("img")?;
         self.r
@@ -70,7 +70,7 @@ fn src_of(base: &Url, element: ElementRef<'_>) -> Result<String, SourceError> {
         .ok_or_else(|| SourceError::Other("missing picture source".to_owned()))
 }
 
-pub struct Gallery {
+pub(crate) struct Gallery {
     pub title: String,
     pub models: Vec<(String, String)>,
     pub hashtags: Vec<(String, String)>,
@@ -81,7 +81,7 @@ pub struct Gallery {
     pub date_upload: i64,
 }
 
-pub fn parse_gallery(body: &str, response_url: &str) -> Result<Gallery, SourceError> {
+pub(crate) fn parse_gallery(body: &str, response_url: &str) -> Result<Gallery, SourceError> {
     let document = Html::parse_document(body);
     let base = doc_base_url(&document, response_url)?;
     if let Some(notice) = document.select(&parse_selector(".gnf")?).next() {
@@ -196,7 +196,11 @@ fn parse_date(date: &str) -> i64 {
         .map_or(0, |datetime| datetime.timestamp_millis())
 }
 
-pub fn parse_listing(body: &str, response_url: &str, page: i32) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_listing(
+    body: &str,
+    response_url: &str,
+    page: i32,
+) -> Result<MangasPage, SourceError> {
     let document = Html::parse_document(body);
     let base = doc_base_url(&document, response_url)?;
     let link_selector = parse_selector("a")?;

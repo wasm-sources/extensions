@@ -22,7 +22,7 @@ const FALLBACK_IMAGE_HOST: &str = "www.pl4050.com";
 const PAGE_SIZE: i32 = 102;
 const SEARCH_PAGE_SIZE: i32 = 30;
 const CHAPTER_PAGE_SIZE: i32 = 2000;
-const SORT_OPTIONS: &[(&str, &str)] =
+const SORT_OPTIONS: &[(&str, &str); 2] =
     &[("인기", "/api/popular/list"), ("최신", "/api/lastest/list")];
 
 pub struct Cookmana {
@@ -448,7 +448,7 @@ impl Source for Cookmana {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let first = self.loaded_genres().is_none();
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         let mut out = vec![Filter::Header {
             name: "검색어 입력 시 필터는 무시됩니다".into(),
         }];
@@ -515,7 +515,7 @@ impl Source for Cookmana {
             return self.search_text(page, query).await;
         }
         if !filters.is_empty() && self.loaded_genres().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
         }
         let genres_loaded = self.loaded_genres().is_some();
         let genre = if genres_loaded {
@@ -649,7 +649,7 @@ impl Source for Cookmana {
             }
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -675,7 +675,7 @@ mod tests {
         assert!(matches!(first.last(), Some(Filter::Header { .. })));
         let reset = source.filters().await.unwrap();
         assert!(
-            matches!(&reset[1], Filter::Select { name, values, .. } if name == "장르" && !values.is_empty())
+            matches!(reset.get(1).unwrap(), Filter::Select { name, values, .. } if name == "장르" && !values.is_empty())
         );
     }
 }

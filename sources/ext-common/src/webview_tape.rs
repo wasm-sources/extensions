@@ -86,7 +86,11 @@ fn lock<T>(state: &Mutex<T>) -> MutexGuard<'_, T> {
 fn message(error: &SourceError) -> String {
     match error {
         SourceError::Other(text) if decode_error(text) == *error => text.clone(),
-        _ => encode_error(error),
+        SourceError::Http { .. }
+        | SourceError::Io { .. }
+        | SourceError::Unsupported
+        | SourceError::NotFound
+        | SourceError::Other(_) => encode_error(error),
     }
 }
 
@@ -104,7 +108,7 @@ fn sanitize(value: &mut Value) {
             if let Some((end, _)) = text.char_indices().nth(120) {
                 let length = text.chars().count();
                 text.truncate(end);
-                let _ = write!(text, "… ({length} chars)");
+                let _formatted = write!(text, "… ({length} chars)");
             }
         }
         Value::Array(items) => {
@@ -117,7 +121,7 @@ fn sanitize(value: &mut Value) {
             }
         }
         Value::Object(fields) => fields.values_mut().for_each(sanitize),
-        _ => {}
+        Value::Null | Value::Bool(_) | Value::Number(_) => {}
     }
 }
 
@@ -190,6 +194,7 @@ impl TapeWebView {
                 )));
             }
         }
+        drop(state);
         Ok(())
     }
 
@@ -199,8 +204,15 @@ impl TapeWebView {
         call: &WebViewCall,
     ) -> Result<T, SourceError> {
         let mut state = lock(&self.0);
-        let position = state.positions[index];
-        let Some(step) = state.tape.sessions[index].steps.get(position) else {
+        let Some(&position) = state.positions.get(index) else {
+            return Err(state.mismatch(format!("WebView session {index} never opened")));
+        };
+        let Some(step) = state
+            .tape
+            .sessions
+            .get(index)
+            .and_then(|session| session.steps.get(position))
+        else {
             return Err(state.mismatch(format!(
                 "WebView session {index} unexpected step {position}: {}",
                 diagnostic(call)
@@ -213,19 +225,18 @@ impl TapeWebView {
             )));
         }
         let result = match &step.outcome {
-            Ok(value) => T::deserialize(value).map_err(|_| {
+            Ok(value) => Ok(T::deserialize(value).map_err(|_error| {
                 state.mismatch(format!(
                     "WebView session {index} step {position}: invalid outcome"
                 ))
-            })?,
-            Err(error) => {
-                let error = decode_error(error);
-                state.positions[index] += 1;
-                return Err(error);
-            }
+            })?),
+            Err(error) => Err(decode_error(error)),
         };
-        state.positions[index] += 1;
-        Ok(result)
+        if let Some(cursor) = state.positions.get_mut(index) {
+            *cursor += 1;
+        }
+        drop(state);
+        result
     }
 }
 
@@ -246,6 +257,7 @@ impl WebView for TapeWebView {
         }
         let error = transcript.open_error.as_deref().map(decode_error);
         state.positions.push(0);
+        drop(state);
         if let Some(error) = error {
             return Err(error);
         }
@@ -290,10 +302,14 @@ impl<W: WebView> WebView for RecordingWebView<W> {
             index
         };
         let result = self.inner.open(options).await;
-        lock(&self.tape).sessions[index].open_error = result.as_ref().err().map(message);
+        lock(&self.tape)
+            .sessions
+            .get_mut(index)
+            .ok_or_else(|| SourceError::Other(format!("Missing WebView session {index}")))?
+            .open_error = result.as_ref().err().map(message);
         Ok(Box::new(Session::Record {
             inner: result?,
-            tape: self.tape.clone(),
+            tape: Arc::clone(&self.tape),
             index,
         }))
     }
@@ -326,19 +342,36 @@ impl Session {
             Self::Record { inner, tape, index } => {
                 let position = {
                     let mut tape = lock(tape);
-                    let steps = &mut tape.sessions[*index].steps;
+                    let steps = &mut tape
+                        .sessions
+                        .get_mut(*index)
+                        .ok_or_else(|| {
+                            SourceError::Other(format!("Missing WebView session {index}"))
+                        })?
+                        .steps;
                     let position = steps.len();
                     steps.push(WebViewStep {
                         call,
                         outcome: Err("call incomplete".into()),
                     });
+                    drop(tape);
                     position
                 };
                 let result = invoke(inner.as_ref()).await;
-                lock(tape).sessions[*index].steps[position].outcome = match &result {
+                let outcome = match &result {
                     Ok(value) => serde_json::to_value(value).map_err(|error| error.to_string()),
                     Err(error) => Err(message(error)),
                 };
+                lock(tape)
+                    .sessions
+                    .get_mut(*index)
+                    .and_then(|session| session.steps.get_mut(position))
+                    .ok_or_else(|| {
+                        SourceError::Other(format!(
+                            "Missing WebView session {index} step {position}"
+                        ))
+                    })?
+                    .outcome = outcome;
                 result
             }
         }

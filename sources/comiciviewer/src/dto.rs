@@ -5,7 +5,7 @@ use serde_json::{Map, Value};
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
-pub fn parse_ranking(value: &Value) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_ranking(value: &Value) -> Result<Vec<SManga>, SourceError> {
     let children = value
         .get("children")
         .and_then(Value::as_array)
@@ -48,7 +48,7 @@ fn find_img(value: &Value) -> Option<&Map<String, Value>> {
             map.values().find_map(find_img)
         }
         Value::Array(items) => items.iter().find_map(find_img),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -63,32 +63,32 @@ fn ranking_thumbnail(src: Option<&str>, src_set: Option<&str>) -> Option<String>
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchApiResponse {
+pub(crate) struct SearchApiResponse {
     pub search_result: SearchResult,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchResult {
+pub(crate) struct SearchResult {
     pub series: SeriesResult,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesResult {
+pub(crate) struct SeriesResult {
     pub total: i32,
     pub series: Vec<SeriesSummary>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ApiResponse {
+pub(crate) struct ApiResponse {
     pub series: SeriesData,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesData {
+pub(crate) struct SeriesData {
     pub summary: SeriesSummary,
     #[serde(default)]
     pub episodes: Vec<Episode>,
@@ -96,7 +96,7 @@ pub struct SeriesData {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesSummary {
+pub(crate) struct SeriesSummary {
     id: String,
     name: String,
     description: Option<String>,
@@ -107,7 +107,7 @@ pub struct SeriesSummary {
 }
 
 impl SeriesSummary {
-    pub fn into_smanga(self) -> Result<SManga, SourceError> {
+    pub(crate) fn into_smanga(self) -> Result<SManga, SourceError> {
         let author = self.author.map(|authors| {
             authors
                 .iter()
@@ -187,7 +187,7 @@ struct DescriptionNode {
 struct DescriptionChild {
     text: Option<String>,
     url: Option<String>,
-    children: Option<Vec<DescriptionChild>>,
+    children: Option<Vec<Self>>,
 }
 
 impl DescriptionChild {
@@ -211,7 +211,7 @@ impl DescriptionChild {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Episode {
+pub(crate) struct Episode {
     pub id: String,
     title: String,
     date_published: Option<i64>,
@@ -219,7 +219,7 @@ pub struct Episode {
 
 impl Episode {
     #[must_use]
-    pub fn to_schapter(&self, access: Option<&EpisodeAccess>) -> SChapter {
+    pub(crate) fn to_schapter(&self, access: Option<&EpisodeAccess>) -> SChapter {
         let needs_login = access.is_some_and(EpisodeAccess::needs_login);
         let is_locked = access.is_some_and(EpisodeAccess::is_locked);
         let lock = if needs_login {
@@ -245,19 +245,19 @@ impl Episode {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AccessApiResponse {
+pub(crate) struct AccessApiResponse {
     pub series_access: SeriesAccess,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesAccess {
+pub(crate) struct SeriesAccess {
     pub episode_accesses: Vec<EpisodeAccess>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeAccess {
+pub(crate) struct EpisodeAccess {
     pub episode_id: String,
     has_access: bool,
     access_type: String,
@@ -265,32 +265,32 @@ pub struct EpisodeAccess {
 
 impl EpisodeAccess {
     #[must_use]
-    pub const fn is_locked(&self) -> bool {
+    pub(crate) const fn is_locked(&self) -> bool {
         !self.has_access
     }
 
     #[must_use]
-    pub fn needs_login(&self) -> bool {
+    pub(crate) fn needs_login(&self) -> bool {
         self.is_locked() && self.access_type == "memberOnlyFree"
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeDetailsApiResponse {
+pub(crate) struct EpisodeDetailsApiResponse {
     pub episode: EpisodeDetails,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeDetails {
+pub(crate) struct EpisodeDetails {
     pub content: Vec<EpisodeContent>,
     pub content_id: i32,
 }
 
 impl EpisodeDetails {
     #[must_use]
-    pub fn viewer_id(&self) -> Option<&str> {
+    pub(crate) fn viewer_id(&self) -> Option<&str> {
         self.content
             .iter()
             .find(|item| item.r#type == "viewer")
@@ -300,7 +300,7 @@ impl EpisodeDetails {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeContent {
+pub(crate) struct EpisodeContent {
     pub r#type: String,
     pub viewer_id: Option<String>,
     pub url: Option<String>,
@@ -308,14 +308,14 @@ pub struct EpisodeContent {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     pub result: Vec<PageDto>,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub image_url: String,
     pub scramble: String,
     pub sort: i32,
@@ -323,13 +323,13 @@ pub struct PageDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UserInfoApiResponse {
+pub(crate) struct UserInfoApiResponse {
     pub user: Option<UserData>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UserData {
+pub(crate) struct UserData {
     pub id: String,
 }
 
@@ -350,12 +350,15 @@ mod tests {
         });
         let mangas = parse_ranking(&value).unwrap();
         assert_eq!(mangas.len(), 2);
-        assert_eq!(mangas[0].url, "hash-a");
-        assert_eq!(mangas[0].title.as_deref(), Some("Manga A"));
-        assert_eq!(mangas[0].thumbnail_url.as_deref(), Some("https://a/2x.jpg"));
-        assert_eq!(mangas[1].url, "hash-b");
+        assert_eq!(mangas.first().unwrap().url, "hash-a");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("Manga A"));
         assert_eq!(
-            mangas[1].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
+            Some("https://a/2x.jpg")
+        );
+        assert_eq!(mangas.get(1).unwrap().url, "hash-b");
+        assert_eq!(
+            mangas.get(1).unwrap().thumbnail_url.as_deref(),
             Some("https://b/only.jpg")
         );
     }

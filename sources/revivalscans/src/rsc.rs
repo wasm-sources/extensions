@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 use serde_json::{Map, Value};
 
-pub fn find_json(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn find_json(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
     let mut chunks = HashMap::new();
     let mut models = HashMap::new();
     let payloads = parse_payloads(body, &mut chunks, &mut models);
@@ -20,7 +20,11 @@ fn parse_payloads(
     let mut results = Vec::new();
     let mut pos = 0;
     while pos < body.len() {
-        let Some(colon) = body.as_bytes()[pos..].iter().position(|byte| *byte == b':') else {
+        let Some(colon) = body
+            .as_bytes()
+            .get(pos..)
+            .and_then(|rest| rest.iter().position(|byte| *byte == b':'))
+        else {
             break;
         };
         let colon = pos + colon;
@@ -33,9 +37,13 @@ fn parse_payloads(
         if pos >= body.len() {
             break;
         }
-        if body.as_bytes()[pos] == b'T' {
+        if body.as_bytes().get(pos) == Some(&b'T') {
             pos += 1;
-            let Some(comma) = body.as_bytes()[pos..].iter().position(|byte| *byte == b',') else {
+            let Some(comma) = body
+                .as_bytes()
+                .get(pos..)
+                .and_then(|rest| rest.iter().position(|byte| *byte == b','))
+            else {
                 break;
             };
             let comma = pos + comma;
@@ -83,8 +91,7 @@ fn parse_json_at(body: &str, start: usize) -> (Option<Value>, usize) {
     let mut in_string = false;
     let mut escape = false;
     let mut index = start;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         index += 1;
         if escape {
             escape = false;
@@ -137,7 +144,7 @@ fn resolve(
                 .collect(),
         ),
         Value::String(text) => resolve_string(text, chunks, models, resolving),
-        other => other.clone(),
+        other @ (Value::Null | Value::Bool(_) | Value::Number(_)) => other.clone(),
     }
 }
 
@@ -222,7 +229,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
                     .and_then(|index| items.get(index).cloned())
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -284,7 +291,7 @@ fn find_value(payload: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Val
     match payload {
         Value::Object(map) => map.values().find_map(|value| find_value(value, predicate)),
         Value::Array(items) => items.iter().find_map(|item| find_value(item, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -301,24 +308,40 @@ mod tests {
         let body =
             "1:\"$Sreact.fragment\"\n8:[\"$\",\"$L14\",null,{\"series\":[{\"id\":\"a\"}]}]\n";
         let found = find_json(body, &has_key("series")).unwrap();
-        assert_eq!(found["series"][0]["id"], "a");
+        assert_eq!(
+            *found
+                .get("series")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("id")
+                .unwrap(),
+            "a"
+        );
     }
 
     #[test]
     fn resolves_undefined_and_references() {
         let body = "8:{\"manhwa\":{\"id\":\"a\",\"banner\":\"$undefined\",\"name\":\"$L9\"}}\n9:\"seen\"\n";
         let found = find_json(body, &has_key("manhwa")).unwrap();
-        assert!(found["manhwa"]["banner"].is_null());
-        assert_eq!(found["manhwa"]["name"], "seen");
+        assert!(
+            found
+                .get("manhwa")
+                .unwrap()
+                .get("banner")
+                .unwrap()
+                .is_null()
+        );
+        assert_eq!(*found.get("manhwa").unwrap().get("name").unwrap(), "seen");
     }
 
     #[test]
     fn escapes_dollar_and_strips_date_and_bigint_markers() {
         let body = "1:{\"a\":\"$$x\",\"b\":\"$D2026-01-01T00:00:00Z\",\"c\":\"$n12\"}";
         let found = find_json(body, &has_key("a")).unwrap();
-        assert_eq!(found["a"], "$x");
-        assert_eq!(found["b"], "2026-01-01T00:00:00Z");
-        assert_eq!(found["c"], "12");
+        assert_eq!(*found.get("a").unwrap(), "$x");
+        assert_eq!(*found.get("b").unwrap(), "2026-01-01T00:00:00Z");
+        assert_eq!(*found.get("c").unwrap(), "12");
     }
 
     #[test]

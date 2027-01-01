@@ -345,10 +345,15 @@ impl GreenShit {
 
     async fn get_manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.len() < 2 || !matches!(segments[0], "obra" | "obras") {
+        if segments.len() < 2
+            || !matches!(
+                *segments.first().ok_or(SourceError::NotFound)?,
+                "obra" | "obras"
+            )
+        {
             return Ok(None);
         }
-        let Ok(id) = segments[1].parse::<i32>() else {
+        let Ok(id) = segments.get(1).ok_or(SourceError::NotFound)?.parse::<i32>() else {
             return Ok(None);
         };
         let dto = self.fetch_manga(&id.to_string()).await?;
@@ -508,7 +513,7 @@ impl Source for GreenShit {
         if let Some(cached) = self.cached_filters() {
             return Ok(self.build_filter_list(Some(&cached)));
         }
-        let _ = self.load_filters().await;
+        let _preload = self.load_filters().await;
         let mut out = self.build_filter_list(None);
         if !out.is_empty() {
             out.push(Filter::Separator {
@@ -621,7 +626,7 @@ impl Source for GreenShit {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -647,7 +652,7 @@ mod tests {
         let vegitoons = GreenShit::new(
             sites::site("vegitoons").unwrap(),
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         assert_eq!(
             vegitoons.manga_url(&manga),

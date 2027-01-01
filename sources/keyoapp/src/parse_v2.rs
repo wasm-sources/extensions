@@ -18,24 +18,24 @@ static STATUS_OWN_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
 });
 
 #[derive(Deserialize)]
-pub struct AjaxSearchResponse {
+pub(crate) struct AjaxSearchResponse {
     pub html: String,
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersResponse {
+pub(crate) struct ChaptersResponse {
     pub rows_html: String,
 }
 
 #[derive(Clone, Debug)]
-pub struct V2FilterGroup {
+pub(crate) struct V2FilterGroup {
     pub name: String,
     pub param: String,
     pub options: Vec<(String, String)>,
 }
 
-pub fn parse_latest_v2(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_latest_v2(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector("article.ru-card")?;
     let link_sel = parse_selector("h2.ru-title > a")?;
     let img_sel = parse_selector("img.ru-cover-img")?;
@@ -68,7 +68,7 @@ pub fn parse_latest_v2(doc: &Html, base: &Url) -> Result<MangasPage, SourceError
     })
 }
 
-pub fn parse_ajax_search_v2(
+pub(crate) fn parse_ajax_search_v2(
     resp: &AjaxSearchResponse,
     base: &Url,
 ) -> Result<MangasPage, SourceError> {
@@ -103,7 +103,11 @@ pub fn parse_ajax_search_v2(
     })
 }
 
-pub fn parse_details_v2(doc: &Html, base: &Url, series_path: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details_v2(
+    doc: &Html,
+    base: &Url,
+    series_path: &str,
+) -> Result<SManga, SourceError> {
     let h1_sel = parse_selector("h1")?;
     let desc_sel = parse_selector("#series-desc")?;
     let og_sel = parse_selector(r#"meta[property="og:image"]"#)?;
@@ -191,7 +195,7 @@ fn find_status_element(doc: &Html) -> Option<ElementRef<'_>> {
         .find(|el| re.is_match(&own_text(*el)))
 }
 
-pub fn parse_chapters_v2(
+pub(crate) fn parse_chapters_v2(
     resp: &ChaptersResponse,
     base: &Url,
     show_paid: bool,
@@ -239,7 +243,7 @@ pub fn parse_chapters_v2(
     Ok(chapters)
 }
 
-pub fn parse_pages_v2(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages_v2(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let sel = parse_selector("#strip-reader img.reader-page")?;
     Ok(doc
         .select(&sel)
@@ -253,7 +257,10 @@ pub fn parse_pages_v2(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> 
         .collect())
 }
 
-pub fn parse_filter_groups_v2(doc: &Html, base: &Url) -> Result<Vec<V2FilterGroup>, SourceError> {
+pub(crate) fn parse_filter_groups_v2(
+    doc: &Html,
+    base: &Url,
+) -> Result<Vec<V2FilterGroup>, SourceError> {
     let group_sel = parse_selector("[id^=fsel-]")?;
     let opt_sel = parse_selector("a[role=option][href]")?;
     let mut groups = Vec::new();
@@ -339,7 +346,8 @@ Line 2</div>
             </html>
             "#,
         );
-        let base = Url::parse("https://example.com/my-series").unwrap();
+        let base = Url::parse("https://example.com/my-series")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
         let manga = parse_details_v2(&html, &base, "/my-series")?;
         assert_eq!(manga.title.as_deref(), Some("My Series"));
         assert_eq!(manga.author.as_deref(), Some("Alice"));
@@ -363,15 +371,28 @@ Line 2</div>
             "#
             .to_owned(),
         };
-        let base = Url::parse("https://example.com/").unwrap();
+        let base = Url::parse("https://example.com/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
         let free_only = parse_chapters_v2(&resp, &base, false, 1_796_495_881_296)?;
         assert_eq!(free_only.len(), 1);
-        assert_eq!(free_only[0].name, "Ch 1");
-        assert_eq!(free_only[0].date_upload, 1_796_409_480_000);
+        assert_eq!(
+            free_only.first().expect("expected test fixture entry").name,
+            "Ch 1"
+        );
+        assert_eq!(
+            free_only
+                .first()
+                .expect("expected test fixture entry")
+                .date_upload,
+            1_796_409_480_000
+        );
 
         let with_paid = parse_chapters_v2(&resp, &base, true, 1_796_495_881_296)?;
         assert_eq!(with_paid.len(), 2);
-        assert_eq!(with_paid[0].name, "🔒 Ch 2");
+        assert_eq!(
+            with_paid.first().expect("expected test fixture entry").name,
+            "🔒 Ch 2"
+        );
         Ok(())
     }
 
@@ -387,13 +408,20 @@ Line 2</div>
             </div>
             "#,
         );
-        let base = Url::parse("https://example.com/").unwrap();
+        let base = Url::parse("https://example.com/")
+            .map_err(|error| SourceError::Other(error.to_string()))?;
         let groups = parse_filter_groups_v2(&html, &base)?;
         assert_eq!(groups.len(), 1);
-        assert_eq!(groups[0].name, "Type");
-        assert_eq!(groups[0].param, "type");
         assert_eq!(
-            groups[0].options,
+            groups.first().expect("expected test fixture entry").name,
+            "Type"
+        );
+        assert_eq!(
+            groups.first().expect("expected test fixture entry").param,
+            "type"
+        );
+        assert_eq!(
+            groups.first().expect("expected test fixture entry").options,
             vec![
                 ("All".to_owned(), "all".to_owned()),
                 ("Manhwa".to_owned(), "manhwa".to_owned()),

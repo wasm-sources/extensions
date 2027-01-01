@@ -66,7 +66,7 @@ const STATUS_OPTIONS: Options = &[
     ("Henüz Yayınlanmadı", Some("not-yet-published")),
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Sırala", SORT_OPTIONS, DEFAULT_SORT),
         select("Tür", GENRE_OPTIONS, 0),
@@ -86,7 +86,7 @@ fn select(name: &str, options: Options, default: usize) -> Filter {
     }
 }
 
-pub fn query_params(filters: &[FilterChange]) -> Vec<(&'static str, &'static str)> {
+pub(crate) fn query_params(filters: &[FilterChange]) -> Vec<(&'static str, &'static str)> {
     let mut params = Vec::new();
     push(
         &mut params,

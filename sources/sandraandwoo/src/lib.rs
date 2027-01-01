@@ -334,7 +334,7 @@ impl Source for SandraAndWoo {
         let url = page.image_url.clone().ok_or(SourceError::Unsupported)?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -405,10 +405,13 @@ mod tests {
         );
         let chapters = parse_chapters(&doc).unwrap();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].name, "[1338] Best Ending");
-        assert_eq!(chapters[0].chapter_number, 1338.0);
-        assert_eq!(chapters[1].name, "[Artwork] In The Forest");
-        assert_eq!(chapters[1].chapter_number, 0.5);
-        assert_eq!(chapters[0].url, "/2022/07/08/1338-best-ending/");
+        assert_eq!(chapters.first().unwrap().name, "[1338] Best Ending");
+        assert_eq!(chapters.first().unwrap().chapter_number, 1338.0);
+        assert_eq!(chapters.get(1).unwrap().name, "[Artwork] In The Forest");
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 0.5);
+        assert_eq!(
+            chapters.first().unwrap().url,
+            "/2022/07/08/1338-best-ending/"
+        );
     }
 }

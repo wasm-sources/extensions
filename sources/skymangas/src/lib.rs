@@ -99,8 +99,20 @@ impl SkyMangas {
             if !query.trim().is_empty() {
                 pairs.append_pair("q", query.trim());
             }
-            pairs.append_pair("sort", SORTS[state.sort].1);
-            pairs.append_pair("availability", AVAILABILITY[state.availability].1);
+            pairs.append_pair(
+                "sort",
+                SORTS
+                    .get(state.sort)
+                    .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+                    .1,
+            );
+            pairs.append_pair(
+                "availability",
+                AVAILABILITY
+                    .get(state.availability)
+                    .ok_or_else(|| SourceError::Other("invalid AVAILABILITY index".to_owned()))?
+                    .1,
+            );
             for (param, value) in [
                 ("yearFrom", state.year_from),
                 ("yearTo", state.year_to),
@@ -568,7 +580,7 @@ impl Source for SkyMangas {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -31,7 +31,11 @@ struct LivewirePageDto {
     path: String,
 }
 
-pub fn parse_popular_v1(doc: &Html, base: &Url, site: &Site) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular_v1(
+    doc: &Html,
+    base: &Url,
+    site: &Site,
+) -> Result<MangasPage, SourceError> {
     let elements = if site.has_quirk(Quirk::SplidePopularSelector) {
         let sel = parse_selector(".series-splide .splide__slide:not(.splide__slide--clone)")?;
         doc.select(&sel).collect()
@@ -85,7 +89,11 @@ fn select_heading_sibling_cards<'a>(
     Ok(cards)
 }
 
-pub fn parse_latest(doc: &Html, base: &Url, is_livewire: bool) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_latest(
+    doc: &Html,
+    base: &Url,
+    is_livewire: bool,
+) -> Result<MangasPage, SourceError> {
     let sel = parse_selector("div.grid > div.group")?;
     let mut mangas = Vec::new();
     for el in doc.select(&sel) {
@@ -105,7 +113,11 @@ pub fn parse_latest(doc: &Html, base: &Url, is_livewire: bool) -> Result<MangasP
     })
 }
 
-pub fn parse_search_v1(doc: &Html, base: &Url, url: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search_v1(
+    doc: &Html,
+    base: &Url,
+    url: &Url,
+) -> Result<MangasPage, SourceError> {
     let sel = parse_selector("#searched_series_page > button")?;
     let query: Option<String> = url
         .query_pairs()
@@ -146,7 +158,7 @@ pub fn parse_search_v1(doc: &Html, base: &Url, url: &Url) -> Result<MangasPage, 
     })
 }
 
-pub fn parse_search_livewire(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search_livewire(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let main_sel = parse_selector("main#main-content")?;
     let mut entries = Vec::new();
     if let Some(main) = doc.select(&main_sel).next() {
@@ -226,7 +238,11 @@ fn element_image_url(
     }
 }
 
-pub fn parse_details(doc: &Html, base: &Url, is_livewire: bool) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &Url,
+    is_livewire: bool,
+) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("div.grid > h1")?;
     let title = doc
         .select(&title_sel)
@@ -392,7 +408,7 @@ fn collect_alt_titles(doc: &Html, is_livewire: bool) -> Result<Vec<String>, Sour
     Ok(titles)
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &Url,
     is_livewire: bool,
@@ -466,7 +482,7 @@ fn is_paid_chapter(row: ElementRef<'_>, img_sel: &Selector, is_livewire: bool) -
     })
 }
 
-pub fn parse_pages_v1(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages_v1(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("#pages > img")?;
     let cdn_url = extract_cdn_url(doc)?;
     let uids: Vec<String> = doc
@@ -525,7 +541,7 @@ fn extract_cdn_url(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-pub fn parse_pages_livewire(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages_livewire(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let sel = parse_selector("[x-data^=immersiveReader]")?;
     let pages_js = doc
         .select(&sel)
@@ -555,7 +571,7 @@ pub fn parse_pages_livewire(doc: &Html) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn parse_genres_v1(doc: &Html) -> Result<BTreeMap<String, String>, SourceError> {
+pub(crate) fn parse_genres_v1(doc: &Html) -> Result<BTreeMap<String, String>, SourceError> {
     let script_sel = parse_selector("script")?;
     let script = doc
         .select(&script_sel)
@@ -625,7 +641,7 @@ fn unescape_js_string(raw: &str) -> String {
     out
 }
 
-pub fn parse_genres_livewire(doc: &Html) -> Result<BTreeMap<String, String>, SourceError> {
+pub(crate) fn parse_genres_livewire(doc: &Html) -> Result<BTreeMap<String, String>, SourceError> {
     let option_sel = parse_selector("option")?;
     let mut map = BTreeMap::new();
     for el in doc
@@ -675,7 +691,11 @@ mod tests {
         let pages = parse_pages_livewire(&html)?;
         assert_eq!(pages.len(), 1);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.example.com/1.jpg")
         );
         Ok(())

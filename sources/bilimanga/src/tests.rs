@@ -30,9 +30,9 @@ async fn reader_order() {
     let pages = reader::reader_order(&with_view(&tape), LINK, HTML, "ptest").await;
     tape.verify().unwrap();
     let pages = pages.unwrap();
-    assert_eq!(pages[0].image_url.as_deref(), Some("b"));
-    assert_eq!(pages[1].image_url.as_deref(), Some("a"));
-    assert_eq!(pages[1].index, 1);
+    assert_eq!(pages.first().unwrap().image_url.as_deref(), Some("b"));
+    assert_eq!(pages.get(1).unwrap().image_url.as_deref(), Some("a"));
+    assert_eq!(pages.get(1).unwrap().index, 1);
 }
 
 #[tokio::test]
@@ -128,7 +128,11 @@ fn bitmap() -> image::ImageResult<Vec<u8>> {
     for (i, digit) in (0_u8..).zip([1, 7, 0, 9]) {
         for delta in [1, 0] {
             let colour = image::Rgb([i * 40, delta * 100, 30]);
-            for (y, row) in (4..).zip(captcha::DIGITS[digit]) {
+            for (y, row) in (4..).zip(
+                captcha::DIGITS
+                    .get(digit)
+                    .ok_or_else(|| std::io::Error::other("missing test digit"))?,
+            ) {
                 for (x, b) in (2 + u32::from(i) * 12..).zip(row.bytes()) {
                     if b == b'#' {
                         image.put_pixel(x + u32::from(delta), y + u32::from(delta), colour);
@@ -162,7 +166,10 @@ async fn submits_captcha_and_hidden_fields() {
         .await
         .unwrap();
     let result = source.search(1, "love", &[]).await.unwrap();
-    assert_eq!(result.mangas[0].title.as_deref(), Some("Book"));
+    assert_eq!(
+        result.mangas.first().unwrap().title.as_deref(),
+        Some("Book")
+    );
 }
 
 #[tokio::test]

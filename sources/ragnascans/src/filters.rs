@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Acción", "Acción"),
     ("Artes marciales", "Artes marciales"),
     ("Aventura", "Aventura"),
@@ -18,7 +18,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Vida escolar", "Vida escolar"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("En emisión", "emision"),
     ("Finalizado", "finalizado"),
     ("Hiatus", "hiatus"),
@@ -26,14 +26,14 @@ pub const STATUSES: &[(&str, &str)] = &[
     ("Cancelado", "cancelado"),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Manhwa", "manhwa"),
     ("Manga", "manga"),
     ("Manhua", "manhua"),
     ("Novela", "novela"),
 ];
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Más recientes", "actualizado"),
     ("Más populares", "vistas"),
     ("Mejor valorados", "votos"),
@@ -42,10 +42,10 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Recién agregados", "nuevo"),
 ];
 
-pub const GENRE_GROUP: usize = 0;
-pub const STATUS_GROUP: usize = 1;
-pub const TYPE_GROUP: usize = 2;
-pub const SORT_FILTER: usize = 4;
+pub(crate) const GENRE_GROUP: usize = 0;
+pub(crate) const STATUS_GROUP: usize = 1;
+pub(crate) const TYPE_GROUP: usize = 2;
+pub(crate) const SORT_FILTER: usize = 4;
 
 fn checkbox_group(name: &str, values: &[(&str, &str)]) -> Filter {
     Filter::Group {
@@ -60,7 +60,7 @@ fn checkbox_group(name: &str, values: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         checkbox_group("Géneros", GENRES),
         checkbox_group("Estado", STATUSES),
@@ -76,7 +76,7 @@ pub fn build_filters() -> Vec<Filter> {
     ]
 }
 
-pub fn selected_values(
+pub(crate) fn selected_values(
     changes: &[FilterChange],
     group: usize,
     values: &[(&str, &str)],
@@ -101,7 +101,7 @@ pub fn selected_values(
     selected
 }
 
-pub fn sort_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> &'static str {
     let state = changes
         .iter()
         .find(|change| usize::try_from(change.position) == Ok(SORT_FILTER))

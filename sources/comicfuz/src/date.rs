@@ -3,7 +3,7 @@ use chrono::{Datelike, FixedOffset, NaiveDate, TimeZone, Weekday};
 const HOST_OFFSET_SECONDS: i32 = 7 * 3600;
 
 #[must_use]
-pub fn parse_date(raw: &str) -> i64 {
+pub(crate) fn parse_date(raw: &str) -> i64 {
     let mut parts = raw.trim().split('/');
     let (Some(year), Some(month), Some(day)) = (parts.next(), parts.next(), parts.next()) else {
         return 0;
@@ -29,7 +29,7 @@ pub fn parse_date(raw: &str) -> i64 {
 }
 
 #[must_use]
-pub fn day_of_week(now_ms: i64) -> i64 {
+pub(crate) fn day_of_week(now_ms: i64) -> i64 {
     let Some(zone) = FixedOffset::east_opt(HOST_OFFSET_SECONDS) else {
         return 0;
     };

@@ -2,12 +2,12 @@ use ext_common::api::{Page, SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ResultDto<T> {
+pub(crate) struct ResultDto<T> {
     pub result: T,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     slug: String,
     name: String,
     thumbnail_url: String,
@@ -22,7 +22,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
 impl MangaDto {
-    pub fn into_smanga(self) -> SManga {
+    pub(crate) fn into_smanga(self) -> SManga {
         let lower = self.status.to_lowercase();
         let status = if lower.contains("ongoing") {
             STATUS_ONGOING
@@ -45,7 +45,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     title: String,
     number: f32,
@@ -54,7 +54,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn into_schapter(self) -> SChapter {
+    pub(crate) fn into_schapter(self) -> SChapter {
         SChapter {
             url: self.id,
             name: self.title,
@@ -67,12 +67,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     url: String,
 }
 
 impl PageDto {
-    pub fn into_page(self, index: i32) -> Page {
+    pub(crate) fn into_page(self, index: i32) -> Page {
         Page {
             index,
             url: String::new(),

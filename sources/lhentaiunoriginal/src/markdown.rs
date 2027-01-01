@@ -1,11 +1,11 @@
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl Builder {
     #[must_use]
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -27,7 +27,7 @@ impl Builder {
         self.last_is_inline = true;
     }
 
-    pub fn info(&mut self, fact: Option<&str>) -> &mut Self {
+    pub(crate) fn info(&mut self, fact: Option<&str>) -> &mut Self {
         let text = fact
             .map(str::trim)
             .filter(|fact| !fact.is_empty())
@@ -36,7 +36,7 @@ impl Builder {
         self
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         let text = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -46,7 +46,7 @@ impl Builder {
     }
 
     #[must_use]
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }

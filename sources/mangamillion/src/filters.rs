@@ -2,15 +2,15 @@ use ext_common::api::{Filter, FilterChange};
 
 use crate::dto::{SearchParameter, Tag};
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
-pub struct Group<'a> {
+pub(crate) struct Group<'a> {
     pub name: &'static str,
     pub rating: bool,
     pub tags: &'a [Tag],
 }
 
-pub fn groups(parameters: &SearchParameter) -> Vec<Group<'_>> {
+pub(crate) fn groups(parameters: &SearchParameter) -> Vec<Group<'_>> {
     [
         ("Genre", false, parameters.genres.as_slice()),
         ("Theme", false, parameters.themes.as_slice()),
@@ -23,7 +23,7 @@ pub fn groups(parameters: &SearchParameter) -> Vec<Group<'_>> {
     .collect()
 }
 
-pub fn build(parameters: &SearchParameter) -> Vec<Filter> {
+pub(crate) fn build(parameters: &SearchParameter) -> Vec<Filter> {
     groups(parameters)
         .into_iter()
         .map(|group| Filter::Group {
@@ -40,7 +40,7 @@ pub fn build(parameters: &SearchParameter) -> Vec<Filter> {
         .collect()
 }
 
-pub fn checked_ids(groups: &[Group<'_>], changes: &[FilterChange]) -> (Vec<i32>, Vec<i32>) {
+pub(crate) fn checked_ids(groups: &[Group<'_>], changes: &[FilterChange]) -> (Vec<i32>, Vec<i32>) {
     let mut tag_ids = Vec::new();
     let mut rating_ids = Vec::new();
     for (position, group) in groups.iter().enumerate() {

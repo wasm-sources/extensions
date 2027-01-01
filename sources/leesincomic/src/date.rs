@@ -6,7 +6,7 @@ fn site_zone() -> Option<FixedOffset> {
     FixedOffset::east_opt(SITE_OFFSET_SECONDS)
 }
 
-pub fn parse_api_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_api_date(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };

@@ -456,7 +456,7 @@ fn decrypt_images(blob: &str) -> Result<Vec<String>, SourceError> {
     let key = decode64_bytes(&blob.k)?;
     let iv: [u8; 12] = decode64_bytes(&blob.iv)?
         .try_into()
-        .map_err(|_| error("invalid reader nonce length"))?;
+        .map_err(|_error| error("invalid reader nonce length"))?;
     let nonce = Nonce::from(iv);
     let cipher = decode64_bytes(&blob.c)?;
     let plaintext = match key.len() {
@@ -508,7 +508,7 @@ mod tests {
         let doc = Html::parse_fragment(
             r#"<span><i style="order: 2">7</i><i style="order:1">Chapter&nbsp;</i></span>"#,
         );
-        let span = select(doc.root_element(), "span").unwrap()[0];
+        let span = *select(doc.root_element(), "span").unwrap().first().unwrap();
         assert_eq!(ordered_text(span).unwrap(), "Chapter 7");
     }
 

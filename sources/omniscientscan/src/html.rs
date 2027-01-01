@@ -16,12 +16,12 @@ static MARKDOWN_BLOCK_START: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     let mut out = String::with_capacity(raw.len());
     let mut last_was_space = false;
@@ -39,19 +39,24 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
     out.trim_ascii().to_owned()
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_ascii_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -65,14 +70,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(v) if !v.is_empty() => base.join(v).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let text = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
@@ -91,7 +96,7 @@ pub fn escape_markdown(input: &str) -> String {
     )
 }
 
-pub fn normalized(text: &str) -> String {
+pub(crate) fn normalized(text: &str) -> String {
     text.nfd()
         .filter(|ch| !is_combining_mark(*ch))
         .collect::<String>()
@@ -100,7 +105,7 @@ pub fn normalized(text: &str) -> String {
         .to_owned()
 }
 
-pub fn collation_key(text: &str) -> Vec<(u8, u32)> {
+pub(crate) fn collation_key(text: &str) -> Vec<(u8, u32)> {
     text.nfd()
         .filter(|ch| !is_combining_mark(*ch))
         .flat_map(char::to_lowercase)

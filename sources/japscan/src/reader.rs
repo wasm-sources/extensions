@@ -37,7 +37,7 @@ fn restricted(html: &str) -> String {
         "challenges.cloudflare.com",
     ] {
         use std::fmt::Write;
-        let _ = write!(policy, " {host} *.{host}");
+        let _formatted = write!(policy, " {host} *.{host}");
     }
     let meta = format!(r#"<meta http-equiv="Content-Security-Policy" content="{policy}">"#);
     if let Some(at) = html.to_ascii_lowercase().find("<head>") {
@@ -66,7 +66,7 @@ impl Japscan {
             return Ok(());
         }
         if let Ok(home) = self.get(BASE, Fetch::Document).await {
-            let _ = with_session(
+            let _preload = with_session(
                 self.webview.as_ref(),
                 OpenOptions::default().timeout_ms(8000),
                 |session| async move {
@@ -93,7 +93,7 @@ impl Japscan {
             },
         )
         .await
-        .map_err(|_| SourceError::Other(SOLVE.into()))?;
+        .map_err(|_error| SourceError::Other(SOLVE.into()))?;
         if self.challenged(url).await? {
             return Err(SourceError::Other(SOLVE.into()));
         }
@@ -128,13 +128,13 @@ impl Japscan {
                 }
                 let timeout = if elapsed < 180_000 { 180_000 } else { 60_000 };
                 let raw = session.wait_for_js(POLL, timeout).await?;
-                let data: Captured = serde_json::from_str(&raw).map_err(|_| error())?;
+                let data: Captured = serde_json::from_str(&raw).map_err(|_error| error())?;
                 match data.image.as_str() {
                     "mismatch" => return Ok(None),
                     "done" => return Ok(Some(pages)),
                     s if s.starts_with("data:image/") && s.contains(";base64,") => {
                         pages.push(Page {
-                            index: i32::try_from(pages.len()).map_err(|_| error())?,
+                            index: i32::try_from(pages.len()).map_err(|_error| error())?,
                             url: String::new(),
                             image_url: Some(data.image),
                             music_key: None,

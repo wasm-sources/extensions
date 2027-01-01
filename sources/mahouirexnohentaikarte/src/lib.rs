@@ -115,7 +115,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -361,7 +366,7 @@ impl Source for Mahouirexnohentaikarte {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -414,8 +419,8 @@ mod tests {
         );
         let chapters = parse_chapters(&doc, &base).expect("chapters");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "Chapter 1: Slime");
-        assert_eq!(chapters[0].url, "/manga/x/chapter-1");
-        assert_eq!(chapters[0].chapter_number, -1.0);
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1: Slime");
+        assert_eq!(chapters.first().unwrap().url, "/manga/x/chapter-1");
+        assert_eq!(chapters.first().unwrap().chapter_number, -1.0);
     }
 }

@@ -7,7 +7,7 @@ static RELATIVE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"il y a ([0-9]+) ([A-Za-z0-9_]+)").ok());
 static ABSOLUTE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"le (.*)").ok());
 
-pub fn parse(date: &str, now: i64) -> i64 {
+pub(crate) fn parse(date: &str, now: i64) -> i64 {
     let lower = date.to_lowercase();
     if lower.starts_with("il y a") {
         return relative(&lower, now).unwrap_or_default();

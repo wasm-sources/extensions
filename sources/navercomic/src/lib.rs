@@ -184,6 +184,7 @@ impl Manga {
 impl MangaChapter {
     fn to_chapter(&self, subtype: &str, title_id: i64, now_ms: i64) -> SChapter {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -489,7 +490,7 @@ impl Source for NaverComic {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

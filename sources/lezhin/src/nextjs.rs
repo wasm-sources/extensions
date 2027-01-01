@@ -4,7 +4,7 @@ use serde_json::Value;
 
 const NEXT_DATA_SELECTOR: &str = "script#__NEXT_DATA__";
 
-pub fn extract_next_data<T: DeserializeOwned>(html: &str, key: &str) -> Option<T> {
+pub(crate) fn extract_next_data<T: DeserializeOwned>(html: &str, key: &str) -> Option<T> {
     let document = Html::parse_document(html);
     let selector = Selector::parse(NEXT_DATA_SELECTOR).ok()?;
     let data: String = document.select(&selector).next()?.text().collect();
@@ -22,7 +22,7 @@ fn find_object_with<'a>(value: &'a Value, key: &str) -> Option<&'a Value> {
             .get(key)
             .or_else(|| map.values().find_map(|child| find_object_with(child, key))),
         Value::Array(items) => items.iter().find_map(|child| find_object_with(child, key)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -34,14 +34,25 @@ mod tests {
     fn finds_a_key_under_page_props() {
         let html = r#"<html><body><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"ssrDetail":{"episodes":[{"alias":"n1"}]}}}}</script></body></html>"#;
         let found: Option<serde_json::Value> = extract_next_data(html, "ssrDetail");
-        assert_eq!(found.unwrap()["episodes"][0]["alias"].as_str(), Some("n1"));
+        assert_eq!(
+            found
+                .unwrap()
+                .get("episodes")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("alias")
+                .unwrap()
+                .as_str(),
+            Some("n1")
+        );
     }
 
     #[test]
     fn finds_a_key_nested_in_arrays() {
         let html = r#"<html><body><script id="__NEXT_DATA__">{"props":{"pageProps":{"rows":[[{"episodeData":{"result":null}}]]}}}</script></body></html>"#;
         let found: Option<serde_json::Value> = extract_next_data(html, "episodeData");
-        assert!(found.unwrap()["result"].is_null());
+        assert!(found.unwrap().get("result").unwrap().is_null());
     }
 
     #[test]

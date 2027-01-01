@@ -9,7 +9,7 @@ use url::Url;
 use crate::markdown::MarkdownDescription;
 use crate::seroval::SerovalValue;
 
-pub const FORMATS: &[(&str, &str)] = &[
+pub(crate) const FORMATS: &[(&str, &str)] = &[
     ("FOURTH_KOMA", "Ёнкома"),
     ("DOUJINSHI", "Додзинси"),
     ("COMPILATION", "Сборник"),
@@ -21,7 +21,7 @@ pub const FORMATS: &[(&str, &str)] = &[
     ("LIGHT", "Печать"),
 ];
 
-pub const COUNTRIES: &[(&str, &str)] = &[
+pub(crate) const COUNTRIES: &[(&str, &str)] = &[
     ("JAPAN", "Япония"),
     ("CHINA", "Китай"),
     ("KOREA", "Корея"),
@@ -39,7 +39,7 @@ const TRACKERS: &[(&str, &str)] = &[
 ];
 
 #[derive(Default)]
-pub struct CatalogueInput {
+pub(crate) struct CatalogueInput {
     pub size: i64,
     pub page: i64,
     pub sort: Option<String>,
@@ -63,7 +63,7 @@ pub struct CatalogueInput {
 }
 
 impl CatalogueInput {
-    pub fn to_seroval(&self) -> SerovalValue {
+    pub(crate) fn to_seroval(&self) -> SerovalValue {
         let mut fields = vec![
             ("size".to_owned(), SerovalValue::Int(self.size)),
             ("page".to_owned(), SerovalValue::Int(self.page)),
@@ -123,14 +123,14 @@ fn push_str_list(fields: &mut Vec<(String, SerovalValue)>, key: &str, value: Opt
 }
 
 #[derive(Deserialize)]
-pub struct CatalogueDto {
+pub(crate) struct CatalogueDto {
     pub total: i64,
     pub books: Vec<BookDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BookDto {
+pub(crate) struct BookDto {
     pub id: String,
     pub slug: String,
     pub poster: Option<String>,
@@ -156,7 +156,7 @@ pub struct BookDto {
 }
 
 impl BookDto {
-    pub fn to_smanga(&self, title_language: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, title_language: &str) -> SManga {
         let mut memo = Map::new();
         memo.insert("id".to_owned(), Value::String(self.id.clone()));
         SManga {
@@ -168,7 +168,7 @@ impl BookDto {
         }
     }
 
-    pub fn to_smanga_details(&self, title_language: &str) -> SManga {
+    pub(crate) fn to_smanga_details(&self, title_language: &str) -> SManga {
         let mut manga = self.to_smanga(title_language);
         manga.author = publishers(&self.relations, "AUTHOR");
         manga.artist = publishers(&self.relations, "ARTIST");
@@ -274,10 +274,11 @@ fn lookup<'a>(table: &'a [(&str, &str)], key: &str) -> Option<&'a str> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "counts fit comfortably in f64 mantissa"
 )]
-pub fn compact(count: i64) -> String {
+pub(crate) fn compact(count: i64) -> String {
     let (value, suffix) = if count >= 999_500 {
         (count as f64 / 1_000_000.0, 'M')
     } else if count >= 1_000 {
@@ -300,14 +301,14 @@ pub fn compact(count: i64) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub ru: Option<String>,
     pub en: Option<String>,
     pub original: Option<String>,
 }
 
 impl NameDto {
-    pub fn all(&self) -> Vec<&str> {
+    pub(crate) fn all(&self) -> Vec<&str> {
         [
             self.ru.as_deref(),
             self.en.as_deref(),
@@ -318,7 +319,7 @@ impl NameDto {
         .collect()
     }
 
-    pub fn title(&self, language: &str) -> &str {
+    pub(crate) fn title(&self, language: &str) -> &str {
         let preferred = match language {
             "en" => self.en.as_deref(),
             "original" => self.original.as_deref(),
@@ -331,41 +332,41 @@ impl NameDto {
 }
 
 #[derive(Deserialize)]
-pub struct AltNameDto {
+pub(crate) struct AltNameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct LabelDto {
+pub(crate) struct LabelDto {
     pub kind: String,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct RelationDto {
+pub(crate) struct RelationDto {
     pub r#type: String,
     pub publisher: PublisherDto,
 }
 
 #[derive(Deserialize)]
-pub struct PublisherDto {
+pub(crate) struct PublisherDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub branches: Vec<BranchDto>,
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct BranchDto {
+pub(crate) struct BranchDto {
     pub id: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub title: String,
     pub number: f64,
@@ -376,7 +377,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn groups(&self) -> Vec<String> {
+    pub(crate) fn groups(&self) -> Vec<String> {
         self.publisher_names
             .as_deref()
             .unwrap_or_default()
@@ -385,16 +386,17 @@ impl ChapterDto {
             .collect()
     }
 
-    pub fn key(&self) -> (Option<u64>, u64) {
+    pub(crate) fn key(&self) -> (Option<u64>, u64) {
         let vol = self.volume.map(canonical_f64_bits);
         (vol, canonical_f64_bits(self.number))
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32"
     )]
-    pub fn to_schapter(&self, slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, slug: &str) -> SChapter {
         let name = match self.volume {
             Some(vol) => format!("Том {} {}", format_volume(vol), self.title),
             None => self.title.clone(),
@@ -429,18 +431,18 @@ fn format_volume(vol: f64) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub index: i64,
     pub image: String,
 }
 
 #[derive(Deserialize)]
-pub struct LabelListItemDto {
+pub(crate) struct LabelListItemDto {
     pub id: String,
     pub kind: String,
     pub name: String,

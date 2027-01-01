@@ -574,7 +574,7 @@ impl Source for Liliana {
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let cached = self.filter_data.lock().ok().and_then(|g| g.clone());
         let Some(data) = cached else {
-            let _ = self.ensure_filter_data().await;
+            let _preload = self.ensure_filter_data().await;
             return Ok(vec![Filter::Header {
                 name: "Tap 'Reset' to load filters".to_owned(),
             }]);
@@ -727,7 +727,7 @@ impl Source for Liliana {
             .header("Host", host);
         let fetched = self.net.send(req).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

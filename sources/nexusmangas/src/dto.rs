@@ -4,10 +4,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::{io, markdown::escape_markdown, other, query};
 
-pub const READ_PATH: &str = "/read/";
+pub(crate) const READ_PATH: &str = "/read/";
 
 #[derive(Deserialize)]
-pub struct Work {
+pub(crate) struct Work {
     slug: String,
     title: String,
     description: Option<String>,
@@ -35,12 +35,12 @@ struct WorkGenre {
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
 }
 
 impl Work {
-    pub fn manga(self) -> SManga {
+    pub(crate) fn manga(self) -> SManga {
         let mut genres = Vec::new();
         for genre in self
             .kind
@@ -91,7 +91,7 @@ impl Work {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: String,
     number: Option<f32>,
     #[serde(rename = "chapter_label")]
@@ -101,7 +101,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn chapter(self, slug: &str) -> Result<SChapter, SourceError> {
+    pub(crate) fn chapter(self, slug: &str) -> Result<SChapter, SourceError> {
         let (url, mut name) = if let Some(number) = self.number {
             let number = chapter_number(number);
             (
@@ -148,18 +148,18 @@ fn chapter_number(number: f32) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterId {
+pub(crate) struct ChapterId {
     pub id: String,
 }
 
 #[derive(Serialize)]
-pub struct ReadRequest<'a> {
+pub(crate) struct ReadRequest<'a> {
     #[serde(rename = "chapterId")]
     pub chapter_id: &'a str,
 }
 
 #[derive(Deserialize)]
-pub struct Reader {
+pub(crate) struct Reader {
     access: Access,
     chapter: Option<ReadChapter>,
 }
@@ -176,7 +176,7 @@ struct ReadChapter {
 }
 
 impl Reader {
-    pub fn pages(self, chapter_id: &str) -> Result<Vec<Page>, SourceError> {
+    pub(crate) fn pages(self, chapter_id: &str) -> Result<Vec<Page>, SourceError> {
         if !self.access.allowed {
             return Ok(Vec::new());
         }
@@ -196,8 +196,8 @@ impl Reader {
             .collect()
     }
 
-    pub fn page_url(self, index: i32) -> Result<String, SourceError> {
-        let index = usize::try_from(index).map_err(|_| io())?;
+    pub(crate) fn page_url(self, index: i32) -> Result<String, SourceError> {
+        let index = usize::try_from(index).map_err(|_error| io())?;
         self.chapter
             .and_then(|chapter| chapter.pages.into_iter().nth(index))
             .ok_or_else(io)

@@ -5,11 +5,11 @@ use serde_json::{Map, Value};
 
 use crate::dto::{ChapterGroupDto, ChapterListDto, VariantDto};
 
-pub const MEMO_SOURCE: &str = "source";
+pub(crate) const MEMO_SOURCE: &str = "source";
 
 type Language<'a> = (&'a ChapterGroupDto, Vec<&'a VariantDto>);
 
-pub fn to_chapters(
+pub(crate) fn to_chapters(
     list: &ChapterListDto,
     lang: &str,
     dedupe: bool,
@@ -61,8 +61,12 @@ fn group_buckets<'a>(entries: &[&'a Language<'a>]) -> Vec<Vec<&'a Language<'a>>>
     let mut buckets: Vec<Vec<&Language<'a>>> = Vec::new();
     for entry in entries {
         let key = bucket_key(entry.0);
-        if let Some(index) = keys.iter().position(|known| *known == key) {
-            buckets[index].push(entry);
+        if let Some(bucket) = keys
+            .iter()
+            .position(|known| *known == key)
+            .and_then(|index| buckets.get_mut(index))
+        {
+            bucket.push(entry);
         } else {
             keys.push(key);
             buckets.push(vec![entry]);

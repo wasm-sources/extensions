@@ -35,7 +35,11 @@ fn encode(payload: &Payload<'_>) -> Result<Vec<u8>, SourceError> {
     serde_json::to_vec(payload).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn search_body(token: &str, snapshot: &str, query: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn search_body(
+    token: &str,
+    snapshot: &str,
+    query: &str,
+) -> Result<Vec<u8>, SourceError> {
     encode(&Payload {
         token,
         components: [Component {
@@ -52,7 +56,11 @@ pub fn search_body(token: &str, snapshot: &str, query: &str) -> Result<Vec<u8>, 
     })
 }
 
-pub fn genre_body(token: &str, snapshot: &str, genres: &[i32]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn genre_body(
+    token: &str,
+    snapshot: &str,
+    genres: &[i32],
+) -> Result<Vec<u8>, SourceError> {
     encode(&Payload {
         token,
         components: [Component {
@@ -70,7 +78,7 @@ pub fn genre_body(token: &str, snapshot: &str, genres: &[i32]) -> Result<Vec<u8>
     })
 }
 
-pub fn page_body(token: &str, snapshot: &str, page: i32) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn page_body(token: &str, snapshot: &str, page: i32) -> Result<Vec<u8>, SourceError> {
     encode(&Payload {
         token,
         components: [Component {
@@ -85,7 +93,7 @@ pub fn page_body(token: &str, snapshot: &str, page: i32) -> Result<Vec<u8>, Sour
     })
 }
 
-pub fn response_html(body: &str) -> Result<String, SourceError> {
+pub(crate) fn response_html(body: &str) -> Result<String, SourceError> {
     let parsed: LivewireResponse = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("livewire response: {error}")))?;
     Ok(parsed

@@ -3,12 +3,12 @@ use percent_encoding::percent_decode_str;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn select_all<'a>(
+pub(crate) fn select_all<'a>(
     scope: ElementRef<'a>,
     css: &str,
 ) -> Result<Vec<ElementRef<'a>>, SourceError> {
@@ -16,19 +16,19 @@ pub fn select_all<'a>(
     Ok(scope.select(&selector).collect())
 }
 
-pub fn select_first<'a>(
+pub(crate) fn select_first<'a>(
     scope: ElementRef<'a>,
     css: &str,
 ) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(select_all(scope, css)?.into_iter().next())
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     let base_href = select_first(doc.root_element(), "base[href]")?
@@ -40,7 +40,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
         .unwrap_or(parsed))
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.value().attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base
             .join(value)
@@ -49,7 +49,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn url_without_domain(raw: &str) -> String {
+pub(crate) fn url_without_domain(raw: &str) -> String {
     let spaced = raw.replace(' ', "%20");
     let Ok(parsed) = Url::parse(&spaced) else {
         return raw.to_owned();
@@ -68,10 +68,10 @@ pub fn url_without_domain(raw: &str) -> String {
     out
 }
 
-pub fn raw_text(el: ElementRef<'_>) -> String {
+pub(crate) fn raw_text(el: ElementRef<'_>) -> String {
     el.text().collect()
 }
 
-pub fn request_url(raw: &str) -> String {
+pub(crate) fn request_url(raw: &str) -> String {
     Url::parse(raw).map_or_else(|_| raw.to_owned(), String::from)
 }

@@ -134,6 +134,7 @@ struct ComicChapter {
 
 impl ComicChapter {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -159,11 +160,11 @@ fn parse_json<T: serde::de::DeserializeOwned>(body: &str) -> Result<T, SourceErr
 fn encode(value: &str, extra: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || extra.contains(character) {
             out.push(character);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -172,7 +173,11 @@ fn encode(value: &str, extra: &str) -> String {
 fn thumbnail(value: &Value) -> Option<String> {
     let value = match value {
         Value::Array(items) => items.first()?,
-        other => other,
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::String(_)
+        | Value::Object(_)) => other,
     };
     value.as_str().map(str::to_owned)
 }
@@ -346,7 +351,7 @@ impl Source for ArknightsComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

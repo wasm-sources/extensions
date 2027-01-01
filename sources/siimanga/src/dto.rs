@@ -2,14 +2,14 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     pub items: Vec<ComicDto>,
     pub next_cursor: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub slug: String,
     pub title: String,
     pub cover: Option<CoverDto>,
@@ -27,24 +27,24 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn cover_url(&self) -> Option<&str> {
+    pub(crate) fn cover_url(&self) -> Option<&str> {
         self.cover.as_ref().map(|cover| cover.url.as_str())
     }
 }
 
 #[derive(Deserialize)]
-pub struct CoverDto {
+pub(crate) struct CoverDto {
     pub url: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub items: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub slug: String,
     pub name: String,
     pub title: Option<String>,
@@ -58,16 +58,16 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub url: String,
 }
 
 #[derive(Deserialize)]
-pub struct ErrorDto {
+pub(crate) struct ErrorDto {
     pub code: Option<String>,
 }

@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_POSITION: usize = 0;
+pub(crate) const SORT_POSITION: usize = 0;
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Más seguidos", "follows"),
     ("Relevancia", "relevance"),
     ("Mejor valorados", "rating"),
@@ -100,9 +100,9 @@ const FORMATS: &[(&str, &str)] = &[
     ("Adaptación de novela", "81"),
 ];
 
-pub type Facet = (usize, &'static str, &'static [(&'static str, &'static str)]);
+pub(crate) type Facet = (usize, &'static str, &'static [(&'static str, &'static str)]);
 
-pub const FACETS: &[Facet] = &[
+pub(crate) const FACETS: &[Facet] = &[
     (2, "origins", ORIGINS),
     (3, "demo", DEMOGRAPHICS),
     (4, "status", STATUSES),
@@ -125,7 +125,7 @@ fn check_group(name: &str, table: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Ordenar por".to_owned(),
@@ -145,7 +145,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn sort_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> &'static str {
     let index = changes
         .iter()
         .find(|change| usize::try_from(change.position).ok() == Some(SORT_POSITION))
@@ -156,7 +156,7 @@ pub fn sort_value(changes: &[FilterChange]) -> &'static str {
 }
 
 #[must_use]
-pub fn checked_values(
+pub(crate) fn checked_values(
     changes: &[FilterChange],
     position: usize,
     table: &'static [(&'static str, &'static str)],
@@ -229,9 +229,11 @@ mod tests {
     fn the_filter_list_lists_every_facet() {
         let list = filters();
         assert_eq!(list.len(), 2 + FACETS.len());
-        assert!(matches!(&list[0], Filter::Select { values, .. } if values.len() == SORTS.len()));
         assert!(
-            matches!(&list[2], Filter::Group { name, filters } if name == "Origen" && filters.len() == ORIGINS.len())
+            matches!(list.first().unwrap(), Filter::Select { values, .. } if values.len() == SORTS.len())
+        );
+        assert!(
+            matches!(list.get(2).unwrap(), Filter::Group { name, filters } if name == "Origen" && filters.len() == ORIGINS.len())
         );
     }
 }

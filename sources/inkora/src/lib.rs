@@ -127,7 +127,7 @@ struct ChapterDto {
     #[serde(rename = "scanGroup")]
     scan_group: Option<ScanGroupDto>,
     #[serde(default)]
-    versions: Vec<ChapterDto>,
+    versions: Vec<Self>,
 }
 
 #[derive(Clone, Deserialize)]
@@ -284,6 +284,7 @@ fn uppercase_first(text: &str) -> String {
 fn rating_stars(rating: f64) -> String {
     let halves = (rating - 0.5_f64).ceil().clamp(0.0, 10.0);
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "the value is clamped to 0..=10 before the cast"
@@ -543,7 +544,7 @@ impl Source for Inkora {
             });
             return Ok(filters);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         filters.push(Filter::Separator {
             name: String::new(),
         });
@@ -658,7 +659,7 @@ impl Source for Inkora {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -775,8 +776,8 @@ mod tests {
         };
         let chapters = info.to_schapters();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "al-105778/a");
-        assert_eq!(chapters[1].url, "al-105778/b");
+        assert_eq!(chapters.first().unwrap().url, "al-105778/a");
+        assert_eq!(chapters.get(1).unwrap().url, "al-105778/b");
     }
 
     #[test]

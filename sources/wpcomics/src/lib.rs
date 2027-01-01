@@ -317,7 +317,7 @@ impl Source for WpComics {
         } else {
             let mut u = format!("{}/{}", self.effective_base_url(), self.config.popular_path);
             if page > 1 {
-                let _ = write!(u, "?page={page}");
+                let _formatted = write!(u, "?page={page}");
             }
             u
         };
@@ -433,7 +433,7 @@ impl Source for WpComics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -472,7 +472,11 @@ impl Source for WpComics {
                         *guard = val;
                     }
                 }
-                _ => {}
+                Preference::SwitchPreference { .. }
+                | Preference::CheckBoxPreference { .. }
+                | Preference::EditTextPreference { .. }
+                | Preference::ListPreference { .. }
+                | Preference::MultiSelectListPreference { .. } => {}
             }
         }
         Ok(self.build_preferences())

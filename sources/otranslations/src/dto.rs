@@ -10,7 +10,7 @@ static WORD_SEPARATOR: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[^\p{L}\p{N}]+").ok());
 
 #[derive(Deserialize)]
-pub struct SeriesEntry {
+pub(crate) struct SeriesEntry {
     pub title: String,
     pub slug: String,
     subtitle: Option<String>,
@@ -24,7 +24,7 @@ pub struct SeriesEntry {
 
 impl SeriesEntry {
     #[must_use]
-    pub fn score(&self, word: &str) -> i32 {
+    pub(crate) fn score(&self, word: &str) -> i32 {
         let title = self.title.to_lowercase();
         let matches_any = |values: Vec<&String>| {
             values
@@ -68,7 +68,7 @@ impl SeriesEntry {
     }
 
     #[must_use]
-    pub fn to_smanga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &Url) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -83,7 +83,7 @@ impl SeriesEntry {
 }
 
 #[must_use]
-pub fn search_words(text: &str) -> Vec<String> {
+pub(crate) fn search_words(text: &str) -> Vec<String> {
     let lowered = text.to_lowercase();
     match WORD_SEPARATOR.as_ref() {
         Some(regex) => regex
@@ -96,22 +96,22 @@ pub fn search_words(text: &str) -> Vec<String> {
 }
 
 #[derive(Deserialize)]
-pub struct Trending {
+pub(crate) struct Trending {
     pub series: Vec<TrendingEntry>,
 }
 
 #[derive(Deserialize)]
-pub struct TrendingEntry {
+pub(crate) struct TrendingEntry {
     pub series: String,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderProps {
+pub(crate) struct ReaderProps {
     pub chapter: ReaderChapter,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapter {
+pub(crate) struct ReaderChapter {
     pub pages: Vec<String>,
 }
 
@@ -120,7 +120,7 @@ fn is_int(value: &Value) -> bool {
 }
 
 #[must_use]
-pub fn unwrap_astro(value: &Value) -> Value {
+pub(crate) fn unwrap_astro(value: &Value) -> Value {
     match value {
         Value::Array(items) => match items.as_slice() {
             [first, second] if is_int(first) => unwrap_astro(second),
@@ -132,7 +132,9 @@ pub fn unwrap_astro(value: &Value) -> Value {
                 .map(|(key, value)| (key.clone(), unwrap_astro(value)))
                 .collect(),
         ),
-        other => other.clone(),
+        other @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+            other.clone()
+        }
     }
 }
 

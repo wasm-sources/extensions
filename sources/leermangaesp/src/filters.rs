@@ -1,13 +1,13 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const TYPES: [(&str, &str); 4] = [
+pub(crate) const TYPES: [(&str, &str); 4] = [
     ("Todos", ""),
     ("Manga", "Manga"),
     ("Manhwa", "Manhwa"),
     ("Manhua", "Manhua"),
 ];
 
-pub const CHAPTERS: [(&str, &str); 5] = [
+pub(crate) const CHAPTERS: [(&str, &str); 5] = [
     ("Todos", ""),
     ("10+ caps", "10"),
     ("30+ caps", "30"),
@@ -15,11 +15,11 @@ pub const CHAPTERS: [(&str, &str); 5] = [
     ("100+ caps", "100"),
 ];
 
-pub const TYPE_POSITION: i32 = 0;
-pub const CHAPTERS_POSITION: i32 = 1;
+pub(crate) const TYPE_POSITION: i32 = 0;
+pub(crate) const CHAPTERS_POSITION: i32 = 1;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Tipo".to_owned(),
@@ -44,7 +44,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .rev()
@@ -55,7 +55,7 @@ pub fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
 }
 
 #[must_use]
-pub fn selected_chapters(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_chapters(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .rev()
@@ -66,6 +66,6 @@ pub fn selected_chapters(changes: &[FilterChange]) -> Option<&'static str> {
 }
 
 #[must_use]
-pub fn selected_genres(_changes: &[FilterChange]) -> Vec<&'static str> {
+pub(crate) fn selected_genres(_changes: &[FilterChange]) -> Vec<&'static str> {
     Vec::new()
 }

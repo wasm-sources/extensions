@@ -40,7 +40,7 @@ use crate::site_keys::SiteKeys;
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const SOURCE_ID: i64 = 7_537_715_367_149_829_912;
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 2] = &[
     ("comix.to", "https://comix.to"),
     ("comix.ws", "https://comix.ws"),
 ];
@@ -293,7 +293,7 @@ impl Comix {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             preference_query_pairs(&prefs.content_rating, &prefs.blocked_genres)
         };
         {
@@ -412,7 +412,7 @@ impl Comix {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (prefs.deduplicate_chapters, prefs.blocked_groups())
         };
         let mut sorted_groups: Vec<&str> = blocked_groups.iter().map(String::as_str).collect();
@@ -501,7 +501,7 @@ impl Source for Comix {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (prefs.content_rating.clone(), prefs.blocked_genres.clone())
         };
         Ok(build_filter_list(
@@ -515,7 +515,7 @@ impl Source for Comix {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
         let blocked_vec: Vec<String> = prefs.blocked_genres.iter().cloned().collect();
         Ok(vec![
             Preference::ListPreference {
@@ -604,7 +604,7 @@ impl Source for Comix {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             match (position, value) {
                 (0, PrefValue::Text(val)) => {
                     prefs.mirror_index = val.parse::<usize>().unwrap_or(0).min(MIRRORS.len() - 1);
@@ -639,7 +639,7 @@ impl Source for Comix {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (prefs.content_rating.clone(), prefs.blocked_genres.clone())
         };
         let current_year = self.current_year();
@@ -794,7 +794,7 @@ impl Source for Comix {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

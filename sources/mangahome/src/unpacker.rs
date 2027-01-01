@@ -4,7 +4,7 @@ use regex::Regex;
 
 static WORD: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\w+").ok());
 
-pub fn unpack(script: &str) -> String {
+pub(crate) fn unpack(script: &str) -> String {
     let Some((_, rest)) = script.split_once("}('") else {
         return String::new();
     };

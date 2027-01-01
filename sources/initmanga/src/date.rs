@@ -1,6 +1,6 @@
 use chrono::{FixedOffset, NaiveDateTime};
 
-pub fn parse_chapter_date(raw: &str, tz_offset_hours: i32) -> i64 {
+pub(crate) fn parse_chapter_date(raw: &str, tz_offset_hours: i32) -> i64 {
     let Some(offset) = FixedOffset::east_opt(tz_offset_hours * 3600) else {
         return 0;
     };

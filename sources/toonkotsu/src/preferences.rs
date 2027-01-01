@@ -2,10 +2,10 @@ use std::sync::Mutex;
 
 use ext_common::api::{PrefValue, Preference};
 
-pub const DEFAULT_PREFERRED_GROUPS: &str = "Official";
-pub const ONE_PER_GROUP: &str = "group";
-pub const ONE_PER_CHAPTER: &str = "chapter";
-pub const ALL_UPLOADS: &str = "all";
+pub(crate) const DEFAULT_PREFERRED_GROUPS: &str = "Official";
+pub(crate) const ONE_PER_GROUP: &str = "group";
+pub(crate) const ONE_PER_CHAPTER: &str = "chapter";
+pub(crate) const ALL_UPLOADS: &str = "all";
 
 #[derive(Clone)]
 struct State {
@@ -32,7 +32,7 @@ impl Default for State {
     }
 }
 
-pub struct Settings {
+pub(crate) struct Settings {
     state: Mutex<State>,
 }
 
@@ -49,35 +49,35 @@ impl Settings {
         self.state.lock().map_or_default(|guard| guard.clone())
     }
 
-    pub fn show_adult(&self) -> bool {
+    pub(crate) fn show_adult(&self) -> bool {
         self.snapshot().show_adult
     }
 
-    pub fn english_covers(&self) -> bool {
+    pub(crate) fn english_covers(&self) -> bool {
         self.snapshot().english_covers
     }
 
-    pub fn spoiler_tags(&self) -> bool {
+    pub(crate) fn spoiler_tags(&self) -> bool {
         self.snapshot().spoiler_tags
     }
 
-    pub fn chapter_list(&self) -> String {
+    pub(crate) fn chapter_list(&self) -> String {
         self.snapshot().chapter_list
     }
 
-    pub fn blocked_tags(&self) -> Vec<String> {
+    pub(crate) fn blocked_tags(&self) -> Vec<String> {
         comma_list(&self.snapshot().blocked_tags)
     }
 
-    pub fn preferred_groups(&self) -> Vec<String> {
+    pub(crate) fn preferred_groups(&self) -> Vec<String> {
         comma_list(&self.snapshot().preferred_groups)
     }
 
-    pub fn hidden_groups(&self) -> Vec<String> {
+    pub(crate) fn hidden_groups(&self) -> Vec<String> {
         comma_list(&self.snapshot().hidden_groups)
     }
 
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let state = self.snapshot();
         vec![
             Preference::SwitchPreference {
@@ -167,7 +167,7 @@ impl Settings {
         ]
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let Ok(mut state) = self.state.lock() else {
             return;
         };

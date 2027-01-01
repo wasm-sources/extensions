@@ -218,7 +218,9 @@ fn resolve_devalue(data: &[Value], element: &Value) -> Result<Value, SourceError
             }
             Ok(Value::Object(out))
         }
-        other => Ok(other.clone()),
+        other @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+            Ok(other.clone())
+        }
     }
 }
 
@@ -230,7 +232,7 @@ fn deref_devalue(data: &[Value], reference: &Value) -> Result<Value, SourceError
         return Ok(Value::Null);
     }
     let pos = usize::try_from(idx)
-        .map_err(|_| SourceError::Other("sveltekit devalue index overflow".to_owned()))?;
+        .map_err(|_error| SourceError::Other("sveltekit devalue index overflow".to_owned()))?;
     let target = data.get(pos).ok_or_else(|| {
         SourceError::Other(format!("sveltekit devalue index {pos} out of bounds"))
     })?;
@@ -623,7 +625,7 @@ impl Source for MangoLibreria {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, SortSelection};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Оцінками", "rating"),
     ("Популярністю", "popularity"),
     ("Алфавітом", "alphabet"),
@@ -8,7 +8,7 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Нові тайтли", "newest"),
 ];
 
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("Всі категорї", ""),
     ("Манґа", "Manga"),
     ("Манхва", "Manhwa"),
@@ -21,14 +21,14 @@ pub const CATEGORIES: &[(&str, &str)] = &[
     ("Мальопис", "Malyopys"),
 ];
 
-pub const TRANSLATION_STATUSES: &[(&str, &str)] = &[
+pub(crate) const TRANSLATION_STATUSES: &[(&str, &str)] = &[
     ("Будь-який статус", ""),
     ("Покинуто", "Inactive"),
     ("Перекладено", "Translated"),
     ("Перекладається", "Active"),
 ];
 
-pub const PUBLICATION_STATUSES: &[(&str, &str)] = &[
+pub(crate) const PUBLICATION_STATUSES: &[(&str, &str)] = &[
     ("Будь-який статус", ""),
     ("Триває", "Ongoing"),
     ("Призупинено", "Paused"),
@@ -36,7 +36,7 @@ pub const PUBLICATION_STATUSES: &[(&str, &str)] = &[
     ("Гіатус", "Hiatus"),
 ];
 
-pub const AGE_STATUSES: &[(&str, &str)] = &[
+pub(crate) const AGE_STATUSES: &[(&str, &str)] = &[
     ("Будь-якa категорія", ""),
     ("Для всіх", "FitForAll"),
     ("13+", "ThirteenPlus"),
@@ -72,7 +72,7 @@ fn range(name: &str) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Сортувати за".to_owned(),
@@ -101,6 +101,6 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
+pub(crate) fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
     values.get(index).map_or("", |(_, value)| *value)
 }

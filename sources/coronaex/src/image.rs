@@ -7,7 +7,7 @@ use std::io::Cursor;
 const JPEG_QUALITY: u8 = 90;
 
 #[must_use]
-pub fn drm_hash(url: &str) -> Option<String> {
+pub(crate) fn drm_hash(url: &str) -> Option<String> {
     let query = url.split_once('?')?.1.split('#').next()?;
     query.split('&').find_map(|pair| {
         let (key, value) = pair.split_once('=')?;
@@ -19,8 +19,8 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -29,7 +29,7 @@ fn percent_decode(input: &str) -> String {
             out.push(high << 4 | low);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
@@ -45,7 +45,7 @@ fn hex_value(byte: u8) -> Option<u8> {
     }
 }
 
-pub fn descramble(data: &[u8], hash: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble(data: &[u8], hash: &str) -> Result<Vec<u8>, SourceError> {
     let cleaned: String = hash
         .chars()
         .filter(|character| !character.is_whitespace())
@@ -56,8 +56,16 @@ pub fn descramble(data: &[u8], hash: &str) -> Result<Vec<u8>, SourceError> {
     if scramble.len() < 2 {
         return Err(SourceError::Other("drm hash is too short".to_owned()));
     }
-    let cols = usize::from(scramble[0]);
-    let rows = usize::from(scramble[1]);
+    let cols = usize::from(
+        *scramble
+            .first()
+            .ok_or_else(|| SourceError::Other("invalid scramble index".to_owned()))?,
+    );
+    let rows = usize::from(
+        *scramble
+            .get(1)
+            .ok_or_else(|| SourceError::Other("invalid scramble index".to_owned()))?,
+    );
     let total = cols * rows;
     if total == 0 || scramble.len() < total + 2 {
         return Err(SourceError::Other("drm hash has no block order".to_owned()));
@@ -69,7 +77,14 @@ pub fn descramble(data: &[u8], hash: &str) -> Result<Vec<u8>, SourceError> {
         .decode()
         .map_err(|error| SourceError::Other(format!("decode image: {error}")))?
         .to_rgba8();
-    let unscrambled = unscramble(&source, &scramble[2..], cols, rows)?;
+    let unscrambled = unscramble(
+        &source,
+        scramble
+            .get(2..)
+            .ok_or_else(|| SourceError::Other("invalid scramble index".to_owned()))?,
+        cols,
+        rows,
+    )?;
 
     let mut out = Vec::new();
     JpegEncoder::new_with_quality(&mut out, JPEG_QUALITY)

@@ -10,7 +10,7 @@ const PUSH_PREFIX: &str = "self.__next_f.push(";
 type Chunks = HashMap<String, String>;
 type Models = HashMap<String, Value>;
 
-pub fn extract(document: &Html, predicate: fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn extract(document: &Html, predicate: fn(&Value) -> bool) -> Option<Value> {
     let mut chunks = Chunks::new();
     let mut models = Models::new();
     let mut payloads = app_router_payloads(document, &mut chunks, &mut models);
@@ -105,7 +105,7 @@ fn rsc_payloads(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
         if pos >= body.len() {
             break;
         }
-        if body.as_bytes()[pos] == b'T' {
+        if body.as_bytes().get(pos) == Some(&b'T') {
             pos += 1;
             let Some(comma_offset) = body[pos..].find(',') else {
                 break;
@@ -147,8 +147,7 @@ fn parse_json_at(body: &str, start: usize) -> (Option<Value>, usize) {
     let mut in_string = false;
     let mut escape = false;
     let mut index = start;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         index += 1;
         if escape {
             escape = false;
@@ -205,7 +204,7 @@ fn resolve(
                 .collect(),
         ),
         Value::String(text) => resolve_string(text, element, chunks, models, resolving),
-        other => other.clone(),
+        other @ (Value::Null | Value::Bool(_) | Value::Number(_)) => other.clone(),
     }
 }
 
@@ -217,7 +216,7 @@ fn resolve_string(
     resolving: &HashSet<String>,
 ) -> Value {
     let bytes = text.as_bytes();
-    if bytes.len() < 2 || bytes[0] != b'$' {
+    if bytes.len() < 2 || bytes.first() != Some(&b'$') {
         return original.clone();
     }
     match text {
@@ -228,7 +227,7 @@ fn resolve_string(
         _ => {}
     }
     let tail = &text[2..];
-    match bytes[1] {
+    match bytes.get(1).copied().unwrap_or_default() {
         b'$' => Value::String(text[1..].to_owned()),
         b'D' | b'n' => Value::String(tail.to_owned()),
         b'Q' => {
@@ -264,7 +263,7 @@ fn resolve_model_ref(
     let mut guard: HashSet<String> = resolving.clone();
     guard.insert((*id).to_owned());
     let mut value = models.get(*id)?.clone();
-    for segment in &segments[1..] {
+    for segment in segments.iter().skip(1) {
         if let Value::String(text) = &value
             && text.starts_with('$')
         {
@@ -299,7 +298,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
                     .and_then(|index| items.get(index).cloned())
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -330,11 +329,15 @@ fn resolve_map_ref(
         if pair.len() != 2 {
             continue;
         }
-        let key = match &pair[0] {
+        let key = match pair.first()? {
             Value::String(text) => text.clone(),
-            other => other.to_string(),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::Array(_)
+            | Value::Object(_)) => other.to_string(),
         };
-        out.insert(key, pair[1].clone());
+        out.insert(key, pair.get(1)?.clone());
     }
     Some(Value::Object(out))
 }
@@ -367,7 +370,7 @@ fn find_matching(payload: &Value, predicate: fn(&Value) -> bool) -> Option<Value
     let children: Vec<&Value> = match payload {
         Value::Object(map) => map.values().collect(),
         Value::Array(items) => items.iter().collect(),
-        _ => Vec::new(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Vec::new(),
     };
     for child in children {
         if let Some(found) = find_matching(child, predicate) {
@@ -439,10 +442,10 @@ mod tests {
             &HashSet::new(),
         );
         assert_eq!(
-            resolved["slug"],
+            *resolved.get("slug").unwrap(),
             Value::String("coat-check-night".to_owned())
         );
-        assert_eq!(resolved["total"], serde_json::json!(6));
+        assert_eq!(*resolved.get("total").unwrap(), serde_json::json!(6));
     }
 
     #[test]
@@ -474,8 +477,8 @@ mod tests {
         let body = "1:{\"a\":1}\nb:[\"x\"]\n";
         let rows = rsc_payloads(body, &mut chunks, &mut models);
         assert_eq!(rows.len(), 2);
-        assert_eq!(rows[0], serde_json::json!({"a": 1}));
-        assert_eq!(models["b"], serde_json::json!(["x"]));
+        assert_eq!(*rows.first().unwrap(), serde_json::json!({"a": 1}));
+        assert_eq!(*models.get("b").unwrap(), serde_json::json!(["x"]));
     }
 
     #[test]

@@ -326,7 +326,11 @@ fn append_text(element: ElementRef<'_>, out: &mut String) {
                 }
                 out.push(' ');
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -422,7 +426,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             .map_or(0, |span| parse_date(&jsoup_text(span)));
         let parsed = Url::parse(&chapter_url).ok();
         chapters.push(SChapter {
-            url: parsed.map_or(chapter_url.clone(), |url| url.path().to_owned()),
+            url: parsed.map_or(chapter_url, |url| url.path().to_owned()),
             name: if locked { format!("🔒 {name}") } else { name },
             chapter_number: -1.0,
             scanlator: None,
@@ -442,12 +446,14 @@ fn chapter_name(raw: &str) -> String {
     else {
         return raw.to_owned();
     };
-    let replaced = CHAPTER_WORD_RE.as_ref().map_or(found.clone(), |regex| {
-        regex.replace_all(&found, "Chap").into_owned()
-    });
-    MULTI_SPACE_RE.as_ref().map_or(replaced.clone(), |regex| {
-        regex.replace_all(&replaced, " ").into_owned()
-    })
+    let replaced = CHAPTER_WORD_RE.as_ref().map_or_else(
+        || found.clone(),
+        |regex| regex.replace_all(&found, "Chap").into_owned(),
+    );
+    MULTI_SPACE_RE.as_ref().map_or_else(
+        || replaced.clone(),
+        |regex| regex.replace_all(&replaced, " ").into_owned(),
+    )
 }
 
 fn parse_date(date: &str) -> i64 {
@@ -480,7 +486,7 @@ impl Source for MeoSua {
         if let Some(genres) = self.cached_genres() {
             return Ok(genre_filters(&genres));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![Filter::Header {
             name: FILTER_HINT.to_owned(),
         }])
@@ -616,7 +622,7 @@ impl Source for MeoSua {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

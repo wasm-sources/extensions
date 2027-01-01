@@ -70,7 +70,7 @@ impl MangaYi {
             let mut size = self
                 .page_size
                 .lock()
-                .map_err(|_| SourceError::Other("page size lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("page size lock poisoned".to_owned()))?;
             *size = (*size).max(result_count);
             *size
         };
@@ -353,7 +353,7 @@ impl Source for MangaYi {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

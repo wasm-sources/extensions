@@ -5,7 +5,7 @@ use serde_json::Map;
 use crate::html::url_without_domain;
 
 #[derive(Serialize)]
-pub struct BrowsePayload<'a> {
+pub(crate) struct BrowsePayload<'a> {
     #[serde(rename = "appId")]
     pub app_id: &'a str,
     #[serde(rename = "keyword", skip_serializing_if = "Option::is_none")]
@@ -20,20 +20,20 @@ pub struct BrowsePayload<'a> {
 }
 
 #[derive(Deserialize)]
-pub struct BrowseResponse {
+pub(crate) struct BrowseResponse {
     #[serde(default)]
     pub list: Option<Vec<MangaItem>>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaItem {
+pub(crate) struct MangaItem {
     pub url: String,
     pub name: String,
     pub cover: String,
 }
 
 impl MangaItem {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         SManga {
             url: url_without_domain(&self.url),
             title: Some(self.name),

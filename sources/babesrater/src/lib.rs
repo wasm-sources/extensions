@@ -63,7 +63,7 @@ impl BabesRater {
                 let mut dispatches = self
                     .dispatches
                     .lock()
-                    .map_err(|_| error("rate limiter unavailable"))?;
+                    .map_err(|_error| error("rate limiter unavailable"))?;
                 let now = Instant::now();
                 while dispatches
                     .front()
@@ -192,9 +192,13 @@ impl BabesRater {
         if url.host_str() != Some("babesrater.com") || segments.len() != 3 {
             return Ok(None);
         }
-        let path = match segments[0] {
+        let path = match *segments.first().ok_or(SourceError::NotFound)? {
             "person" => url.path().to_owned(),
-            "infinite-scroll" => format!("/person/{}/{}", segments[1], segments[2]),
+            "infinite-scroll" => format!(
+                "/person/{}/{}",
+                *segments.get(1).ok_or(SourceError::NotFound)?,
+                *segments.get(2).ok_or(SourceError::NotFound)?
+            ),
             "gallery" | "picture" => {
                 let (doc, base) = self.document(url.as_str()).await?;
                 let Some(link) = first(doc.root_element(), ".allLink a[href^='/person/']") else {
@@ -385,6 +389,7 @@ fn parse_chapters(
             }),
     );
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers use the upstream f32 representation"
     )]
@@ -432,7 +437,7 @@ impl Source for BabesRater {
                 1 => return self.hottest("girlpictures").await,
                 2..=27 => {
                     let offset =
-                        u8::try_from(selection - 2).map_err(|_| error("invalid letter"))?;
+                        u8::try_from(selection - 2).map_err(|_error| error("invalid letter"))?;
                     let letter = char::from(b'a' + offset);
                     parse_url(&format!("{BASE}/list-all-babes/{letter}/{page}"))?
                 }
@@ -562,7 +567,7 @@ impl Source for BabesRater {
     ) -> Result<Fetched, SourceError> {
         let result = self.download(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(result)
     }

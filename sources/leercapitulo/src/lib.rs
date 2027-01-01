@@ -252,7 +252,7 @@ fn search_url(query: &str, states: &[usize; 5], page: i32) -> String {
         params.push(("q", query.to_owned()));
     }
     for (index, (param, _, table)) in FILTER_SPECS.iter().enumerate() {
-        let value = filter_value(states[index], table);
+        let value = filter_value(states.get(index).copied().unwrap_or_default(), table);
         if !value.is_empty() {
             params.push((*param, value));
         }
@@ -308,7 +308,7 @@ fn encode_query_component(raw: &str) -> String {
         if keep {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -575,7 +575,7 @@ impl Source for LeerCapitulo {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -10,7 +10,11 @@ use crate::html::{
 };
 use crate::sites::{Quirk, Site};
 
-pub fn parse_manga_list(doc: &Html, base: &Url, shiro: bool) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(
+    doc: &Html,
+    base: &Url,
+    shiro: bool,
+) -> Result<MangasPage, SourceError> {
     let (item, link, title, image) = if shiro {
         (
             "div.flexbox4-item",
@@ -51,7 +55,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url, shiro: bool) -> Result<MangasPag
     })
 }
 
-pub fn parse_ranker_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_ranker_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let link_sel = parse_selector("div.popular div.flexbox-item > a")?;
     let title_sel = parse_selector(".flexbox-title")?;
     let img_sel = parse_selector("img")?;
@@ -77,7 +81,7 @@ pub fn parse_ranker_popular(doc: &Html, base: &Url) -> Result<MangasPage, Source
     })
 }
 
-pub fn parse_ranker_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_ranker_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.flexbox4-item")?;
     let link_sel = parse_selector(".flexbox4-side .title a")?;
     let img_sel = parse_selector(".flexbox4-thumb img")?;
@@ -104,7 +108,7 @@ pub fn parse_ranker_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceE
     })
 }
 
-pub fn parse_ranker_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_ranker_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.flexbox2-item")?;
     let link_sel = parse_selector("div.flexbox2-content a")?;
     let title_sel = parse_selector("div.flexbox2-title > span")?;
@@ -136,7 +140,7 @@ pub fn parse_ranker_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceE
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let thumb_sel = parse_selector("div.series-thumb img")?;
     let thumb_url = elements_attr(doc.select(&thumb_sel), "data-lazy-src")
         .filter(|value| !value.trim().is_empty())
@@ -211,7 +215,7 @@ fn info_list_spans(doc: &Html, needle_lower: &str) -> Result<String, SourceError
     Ok(parts.join(" "))
 }
 
-pub fn shiro_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn shiro_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let first = |selector: &str| -> Result<Option<String>, SourceError> {
         Ok(doc
             .select(&parse_selector(selector)?)
@@ -272,7 +276,7 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &Url,
     config: &Site,
@@ -312,7 +316,7 @@ pub fn parse_chapters(
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url, config: &Site) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url, config: &Site) -> Result<Vec<Page>, SourceError> {
     if config.has_quirk(Quirk::DataSrcPages) {
         let sel = parse_selector("div.reader-area img[data-src]")?;
         return Ok(doc
@@ -375,7 +379,7 @@ fn has_noscript_ancestor(el: ElementRef<'_>) -> bool {
         .any(|ancestor| ancestor.value().name() == "noscript")
 }
 
-pub fn parse_genres(doc: &Html, shiro: bool) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html, shiro: bool) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector(if shiro {
         ".advanced-genre-options input[name='genre[]']"
     } else {
@@ -405,7 +409,7 @@ pub fn parse_genres(doc: &Html, shiro: bool) -> Result<Vec<(String, String)>, So
     Ok(genres)
 }
 
-pub fn ranker_cover(base: &Url, img: ElementRef<'_>) -> Option<String> {
+pub(crate) fn ranker_cover(base: &Url, img: ElementRef<'_>) -> Option<String> {
     let src = abs_url(base, img, "src");
     if src.ends_with("/no-image.jpg") {
         return None;
@@ -448,15 +452,23 @@ mod tests {
         );
         let base = Url::parse("https://www.maid.my.id/ch-1/")
             .map_err(|error| SourceError::Other(error.to_string()))?;
-        let site = sites::site("maidmanga").unwrap();
+        let site = sites::site("maidmanga").map_err(SourceError::Other)?;
         let pages = parse_pages(&doc, &base, &site)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.example/1.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://www.maid.my.id/img/2.jpg")
         );
         Ok(())
@@ -469,14 +481,26 @@ mod tests {
         let ore_doc = Html::parse_document(
             r#"<div class="reader-area-main"><img src="/a.jpg"><canvas data-url="/b.jpg"></canvas></div>"#,
         );
-        let ore_pages = parse_pages(&ore_doc, &base, &sites::site("oremanga").unwrap())?;
+        let ore_pages = parse_pages(
+            &ore_doc,
+            &base,
+            &sites::site("oremanga").map_err(SourceError::Other)?,
+        )?;
         assert_eq!(ore_pages.len(), 2);
         assert_eq!(
-            ore_pages[0].image_url.as_deref(),
+            ore_pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://www.oremanga.net/a.jpg")
         );
         assert_eq!(
-            ore_pages[1].image_url.as_deref(),
+            ore_pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://www.oremanga.net/b.jpg")
         );
 
@@ -485,10 +509,18 @@ mod tests {
         );
         let poi_base = Url::parse("https://mangapoi.io/ch-1/")
             .map_err(|error| SourceError::Other(error.to_string()))?;
-        let poi_pages = parse_pages(&poi_doc, &poi_base, &sites::site("mangapoi").unwrap())?;
+        let poi_pages = parse_pages(
+            &poi_doc,
+            &poi_base,
+            &sites::site("mangapoi").map_err(SourceError::Other)?,
+        )?;
         assert_eq!(poi_pages.len(), 1);
         assert_eq!(
-            poi_pages[0].image_url.as_deref(),
+            poi_pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://mangapoi.io/c.jpg")
         );
         Ok(())

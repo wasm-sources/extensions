@@ -332,7 +332,7 @@ impl Source for HentaiComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -376,13 +376,13 @@ mod tests {
                <div class="post"><a href="/c/d/" title="   "></a></div>"#,
         );
         let posts: Vec<_> = doc.select(POSTS.as_ref().expect("selector")).collect();
-        let manga = post_to_manga(posts[0], &base).expect("manga");
+        let manga = post_to_manga(*posts.first().unwrap(), &base).expect("manga");
         assert_eq!(manga.title.as_deref(), Some("Fallback Title"));
         assert_eq!(
             manga.thumbnail_url.as_deref(),
             Some("https://hentaicomics.biz/t.jpg")
         );
-        assert!(post_to_manga(posts[1], &base).is_err());
+        assert!(post_to_manga(*posts.get(1).unwrap(), &base).is_err());
     }
 
     #[test]

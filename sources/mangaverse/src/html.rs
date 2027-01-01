@@ -2,15 +2,15 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Selector};
 use url::Url;
 
-pub fn css(selector: &str) -> Result<Selector, SourceError> {
+pub(crate) fn css(selector: &str) -> Result<Selector, SourceError> {
     Selector::parse(selector).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     normalize(&element.text().collect::<String>())
 }
 
-pub fn normalize(raw: &str) -> String {
+pub(crate) fn normalize(raw: &str) -> String {
     raw.chars()
         .filter(|c| !matches!(c, '\u{200B}' | '\u{AD}'))
         .collect::<String>()
@@ -19,7 +19,7 @@ pub fn normalize(raw: &str) -> String {
         .join(" ")
 }
 
-pub fn abs_attr(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_attr(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     element
         .value()
         .attr(attr)
@@ -29,7 +29,7 @@ pub fn abs_attr(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
         .map_or_else(String::new, |url| decode_non_ascii(url.as_str()))
 }
 
-pub fn path_and_query(absolute: &str) -> String {
+pub(crate) fn path_and_query(absolute: &str) -> String {
     Url::parse(absolute).map_or_else(
         |_| String::new(),
         |url| {
@@ -42,7 +42,7 @@ pub fn path_and_query(absolute: &str) -> String {
     )
 }
 
-pub fn encode(url: &str) -> Result<String, SourceError> {
+pub(crate) fn encode(url: &str) -> Result<String, SourceError> {
     Url::parse(url)
         .map(String::from)
         .map_err(|error| SourceError::Other(error.to_string()))
@@ -52,15 +52,15 @@ fn decode_non_ascii(raw: &str) -> String {
     let bytes = raw.as_bytes();
     let mut decoded = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        let escaped = (bytes[index] == b'%')
+    while let Some(&byte) = bytes.get(index) {
+        let escaped = (byte == b'%')
             .then(|| {
                 let high = bytes
                     .get(index + 1)
-                    .and_then(|byte| (*byte as char).to_digit(16))?;
+                    .and_then(|byte| (char::from(*byte)).to_digit(16))?;
                 let low = bytes
                     .get(index + 2)
-                    .and_then(|byte| (*byte as char).to_digit(16))?;
+                    .and_then(|byte| (char::from(*byte)).to_digit(16))?;
                 u8::try_from(high * 16 + low).ok()
             })
             .flatten()
@@ -69,7 +69,7 @@ fn decode_non_ascii(raw: &str) -> String {
             decoded.push(byte);
             index += 3;
         } else {
-            decoded.push(bytes[index]);
+            decoded.push(byte);
             index += 1;
         }
     }

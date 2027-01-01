@@ -24,22 +24,29 @@ fn escape_markdown_syntax(input: &str) -> String {
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
     );
-    let text = MARKDOWN_INLINE.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"\$0").into_owned()
-    });
-    let text = MARKDOWN_BLOCK_START.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"\$0").into_owned()
-    });
-    MARKDOWN_ORDERED_LIST.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"$1\$2$3").into_owned()
-    })
+    let text = MARKDOWN_INLINE.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"\$0").into_owned(),
+    );
+    let text = MARKDOWN_BLOCK_START.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"\$0").into_owned(),
+    );
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -48,7 +55,7 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -82,7 +89,7 @@ fn split_lines(text: &str) -> Vec<&str> {
     let mut start = 0;
     let mut index = 0;
     while index < bytes.len() {
-        if bytes[index] == b'\r' {
+        if bytes.get(index) == Some(&b'\r') {
             out.push(&text[start..index]);
             index += if bytes.get(index + 1) == Some(&b'\n') {
                 2
@@ -90,7 +97,7 @@ fn split_lines(text: &str) -> Vec<&str> {
                 1
             };
             start = index;
-        } else if bytes[index] == b'\n' {
+        } else if bytes.get(index) == Some(&b'\n') {
             out.push(&text[start..index]);
             index += 1;
             start = index;
@@ -112,12 +119,14 @@ impl Converter<'_> {
         let mut raw = String::new();
         self.children(&mut raw, element, false);
         let cleaned = normalize_markdown_lines(&raw);
-        let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or(cleaned.clone(), |re| {
-            re.replace_all(&cleaned, "$1 ").into_owned()
-        });
-        let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or(cleaned.clone(), |re| {
-            re.replace_all(&cleaned, "\n\n").into_owned()
-        });
+        let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or_else(
+            || cleaned.clone(),
+            |re| re.replace_all(&cleaned, "$1 ").into_owned(),
+        );
+        let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+            || cleaned.clone(),
+            |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+        );
         escape_backticks(cleaned.trim())
     }
 
@@ -130,7 +139,11 @@ impl Converter<'_> {
                         self.node(out, element, bold);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
         }
     }
@@ -189,7 +202,12 @@ impl Converter<'_> {
             .next_sibling()
             .and_then(|sibling| match sibling.value() {
                 Node::Text(text) => normalise_whitespace(&text.text).chars().next(),
-                _ => None,
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::Element(_)
+                | Node::ProcessingInstruction(_) => None,
             });
         let previous = out.chars().last();
         let first = text.chars().next();
@@ -254,7 +272,11 @@ impl Converter<'_> {
                         self.node(out, element, bold);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }
@@ -346,7 +368,7 @@ fn has_empty_path(href: &str) -> bool {
         return false;
     };
     rest.find(['/', '?', '#'])
-        .is_none_or(|end| rest.as_bytes()[end] != b'/')
+        .is_none_or(|end| rest.as_bytes().get(end) != Some(&b'/'))
 }
 
 fn jsoup_abs_url(base: &Url, href: &str) -> Option<String> {
@@ -443,7 +465,7 @@ fn is_block_tag(tag: &str) -> bool {
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
 }
 
@@ -455,7 +477,7 @@ impl Description {
         self.sections.push(section);
     }
 
-    pub fn description_html(
+    pub(crate) fn description_html(
         &mut self,
         element: Option<ElementRef<'_>>,
         base: &Url,
@@ -468,7 +490,7 @@ impl Description {
         self.add(element.map(|element| converter.element(element)));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -490,7 +512,7 @@ impl Description {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

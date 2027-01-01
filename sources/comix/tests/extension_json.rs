@@ -7,11 +7,13 @@ use ext_common::api::Source;
 fn extension_json_lists_the_built_sources() {
     let file: serde_json::Value = serde_json::from_str(include_str!("../extension.json")).unwrap();
     let net = Net::Tape("unused".into());
-    let listed: Vec<i64> = file["sources"]
+    let listed: Vec<i64> = file
+        .get("sources")
+        .unwrap()
         .as_array()
         .unwrap()
         .iter()
-        .map(|source| source["id"].as_i64().unwrap())
+        .map(|source| source.get("id").unwrap().as_i64().unwrap())
         .collect();
     let built: Vec<i64> = vec![comix::Comix::new(net, Arc::new(|| 0)).info().id];
     assert_eq!(listed, built);

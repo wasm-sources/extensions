@@ -288,7 +288,7 @@ impl Source for VerComics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -314,8 +314,16 @@ mod tests {
     fn urls_match_site_configuration() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let vcp = VerComics::new(sites::site("vcpvmp").unwrap(), net.clone(), clock.clone());
-        let chochox = VerComics::new(sites::site("chochox").unwrap(), net, clock);
+        let vcp = VerComics::new(
+            sites::site("vcpvmp").map_err(SourceError::Other)?,
+            net.clone(),
+            Arc::clone(&clock),
+        );
+        let chochox = VerComics::new(
+            sites::site("chochox").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
 
         assert_eq!(
             vcp.popular_url(1),

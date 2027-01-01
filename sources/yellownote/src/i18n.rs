@@ -3,14 +3,14 @@ use std::collections::HashMap;
 const BASE_LANGUAGE: &str = "en";
 const AVAILABLE: [&str; 5] = ["en", "es", "ko", "zh-Hans", "zh-Hant"];
 
-pub struct Intl {
+pub(crate) struct Intl {
     messages: HashMap<String, String>,
     base: HashMap<String, String>,
 }
 
 impl Intl {
     #[must_use]
-    pub fn new(lang: &str) -> Self {
+    pub(crate) fn new(lang: &str) -> Self {
         let chosen = if AVAILABLE.contains(&lang) {
             lang
         } else {
@@ -23,7 +23,7 @@ impl Intl {
     }
 
     #[must_use]
-    pub fn get(&self, key: &str) -> String {
+    pub(crate) fn get(&self, key: &str) -> String {
         if let Some(message) = self.messages.get(key) {
             return message.clone();
         }

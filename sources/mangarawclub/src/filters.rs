@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("New", "recently_added"),
     ("Updated", "latest"),
     ("Popular (Daily)", "popular_daily"),
@@ -12,11 +12,11 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Title (Z-A)", "za"),
 ];
 
-pub const STATUSES: &[&str] = &["Any", "Ongoing", "Completed", "Hiatus"];
+pub(crate) const STATUSES: &[&str] = &["Any", "Ongoing", "Completed", "Hiatus"];
 
-pub const TYPES: &[&str] = &["Any", "Manga", "Manhwa", "Manhua", "Webtoon"];
+pub(crate) const TYPES: &[&str] = &["Any", "Manga", "Manhwa", "Manhua", "Webtoon"];
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str; 34] = &[
     "Action",
     "Adventure",
     "Comedy",
@@ -53,25 +53,25 @@ pub const GENRES: &[&str] = &[
     "Ladies",
 ];
 
-pub const EXTRAS: &[(&str, &str)] = &[
+pub(crate) const EXTRAS: &[(&str, &str); 3] = &[
     ("Only completed series", "only_completed"),
     ("At least 50+ chapters translated", "only_translated"),
     ("Hide long hiatus (> 6 months)", "hide_on_break"),
 ];
 
-pub const SORT_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
-pub const TYPE_POSITION: i32 = 2;
-pub const GENRE_POSITION: i32 = 3;
-pub const TAGS_POSITION: i32 = 6;
-pub const MIN_CHAPTERS_POSITION: i32 = 8;
-pub const MAX_CHAPTERS_POSITION: i32 = 9;
-pub const RATING_POSITION: i32 = 12;
-pub const EXTRAS_POSITION: i32 = 14;
-pub const SORT_DEFAULT: i32 = 1;
+pub(crate) const SORT_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
+pub(crate) const TYPE_POSITION: i32 = 2;
+pub(crate) const GENRE_POSITION: i32 = 3;
+pub(crate) const TAGS_POSITION: i32 = 6;
+pub(crate) const MIN_CHAPTERS_POSITION: i32 = 8;
+pub(crate) const MAX_CHAPTERS_POSITION: i32 = 9;
+pub(crate) const RATING_POSITION: i32 = 12;
+pub(crate) const EXTRAS_POSITION: i32 = 14;
+pub(crate) const SORT_DEFAULT: i32 = 1;
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     let genre_filters = GENRES
         .iter()
         .map(|genre| Filter::TriState {
@@ -148,7 +148,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub sort: String,
     pub status: String,
     pub work_type: String,
@@ -163,7 +163,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn new(changes: &[FilterChange]) -> Self {
+    pub(crate) fn new(changes: &[FilterChange]) -> Self {
         let mut state = Self {
             sort: selected(SORTS, SORT_DEFAULT).to_owned(),
             status: selected_status(STATUSES, 0),
@@ -215,14 +215,18 @@ impl SearchState {
         }
         for (index, tristate) in genre_states.iter().enumerate() {
             match tristate {
-                TriState::Include => state.genres_in.push(GENRES[index].to_owned()),
-                TriState::Exclude => state.genres_ex.push(GENRES[index].to_owned()),
+                TriState::Include => state
+                    .genres_in
+                    .push((*GENRES.get(index).unwrap_or(&GENRES[0])).to_owned()),
+                TriState::Exclude => state
+                    .genres_ex
+                    .push((*GENRES.get(index).unwrap_or(&GENRES[0])).to_owned()),
                 TriState::Ignore => {}
             }
         }
         for (index, checked) in extra_states.iter().enumerate() {
             if *checked {
-                state.extras.push(EXTRAS[index].1);
+                state.extras.push(EXTRAS.get(index).unwrap_or(&EXTRAS[0]).1);
             }
         }
         state
@@ -230,7 +234,7 @@ impl SearchState {
 }
 
 #[must_use]
-pub fn changes_are_default(changes: &[FilterChange]) -> bool {
+pub(crate) fn changes_are_default(changes: &[FilterChange]) -> bool {
     changes.iter().all(|change| match change.position {
         SORT_POSITION => change.select_state.unwrap_or(SORT_DEFAULT) == SORT_DEFAULT,
         STATUS_POSITION | TYPE_POSITION => change.select_state.unwrap_or(0) == 0,
@@ -283,6 +287,7 @@ fn min_rating(raw: Option<&str>) -> Option<String> {
     }
     let value = text.trim().parse::<f64>().unwrap_or(0.0);
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the original truncates the scaled rating to an integer"
     )]

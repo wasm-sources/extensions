@@ -133,11 +133,11 @@ const OPTIONS: &[(&str, &[&str])] = &[
         &["不限", "三日內", "七日內", "半月內", "一月內"],
     ),
 ];
-const YEAR: &[&str] = &[
+const YEAR: &[&str; 22] = &[
     "0", "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016",
     "2015", "2014", "2013", "2012", "2011", "2010", "2000", "1990", "1980", "1970",
 ];
-const SORT: &[&str] = &[
+const SORT: &[&str; 10] = &[
     "lastupdate",
     "monthvisit",
     "weekvisit",
@@ -149,7 +149,7 @@ const SORT: &[&str] = &[
     "goodnum",
     "postdate",
 ];
-const AWARD: &[&str] = &[
+const AWARD: &[&str; 23] = &[
     "0", "2027", "2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017",
     "2016", "2015", "2014", "2013", "2012", "2011", "2010", "2009", "2008", "2007", "2006",
 ];
@@ -158,7 +158,7 @@ fn strings(values: &[&str]) -> Vec<String> {
     values.iter().map(|s| (*s).into()).collect()
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     let mut list = vec![Filter::Header {
         name: "篩選條件（搜尋關鍵字時無效）".into(),
     }];
@@ -170,7 +170,7 @@ pub fn filters() -> Vec<Filter> {
     list
 }
 
-pub fn path(page: i32, changes: &[FilterChange]) -> String {
+pub(crate) fn path(page: i32, changes: &[FilterChange]) -> String {
     let state = |pos: i32| {
         changes
             .iter()
@@ -178,15 +178,15 @@ pub fn path(page: i32, changes: &[FilterChange]) -> String {
             .and_then(|c| c.select_state)
             .and_then(|n| usize::try_from(n).ok())
             .filter(|i| {
-                *i < OPTIONS[usize::try_from(pos - 1).unwrap_or_default()]
-                    .1
-                    .len()
+                OPTIONS
+                    .get(usize::try_from(pos - 1).unwrap_or_default())
+                    .is_some_and(|options| *i < options.1.len())
             })
             .unwrap_or_default()
     };
     format!(
         "/filter/{}_{}_{}_{}_{}_{}_{}_{}_{page}_0_{}_{}.html",
-        SORT[state(5)],
+        (*SORT.get(state(5)).unwrap_or(&SORT[0])),
         state(1),
         state(9),
         state(6),
@@ -194,8 +194,8 @@ pub fn path(page: i32, changes: &[FilterChange]) -> String {
         state(2),
         state(10),
         state(7),
-        YEAR[state(4)],
-        AWARD[state(8)]
+        (*YEAR.get(state(4)).unwrap_or(&YEAR[0])),
+        (*AWARD.get(state(8)).unwrap_or(&AWARD[0]))
     )
 }
 
@@ -203,7 +203,7 @@ const DEFAULT: &str = "/top/weekvisit/%d.html";
 const SECTIONS: &[&str] = &["A", "B", "C"];
 
 #[derive(Clone)]
-pub struct Settings {
+pub(crate) struct Settings {
     pub popular: String,
     pub sections: Vec<String>,
     pub solve: bool,
@@ -220,7 +220,7 @@ impl Default for Settings {
 }
 
 impl Settings {
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         vec![
             Preference::ListPreference {
                 key: Some("POPULAR_MANGA_DISPLAY".into()),

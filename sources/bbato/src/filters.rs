@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Manga", "manga"),
     ("One Shot", "one-shot"),
     ("Doujinshi", "doujinshi"),
@@ -9,7 +9,7 @@ pub const TYPES: &[(&str, &str)] = &[
     ("Manhua", "manhua"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Action", "action"),
     ("Adventure", "adventure"),
     ("Avant Garde", "avant-garde"),
@@ -53,7 +53,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Vampire", "vampire"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Completed", "completed"),
     ("Releasing", "releasing"),
     ("On Hiatus", "on_hiatus"),
@@ -72,7 +72,7 @@ const DECADES: &[(&str, &str)] = &[
     ("1930s", "1930s"),
 ];
 
-pub const MIN_CHAPTER_NAMES: &[&str] = &[
+pub(crate) const MIN_CHAPTER_NAMES: &[&str] = &[
     "Any",
     ">= 1 chapters",
     ">= 3 chapters",
@@ -82,15 +82,15 @@ pub const MIN_CHAPTER_NAMES: &[&str] = &[
     ">= 30 chapters",
     ">= 50 chapters",
 ];
-pub const MIN_CHAPTER_VALUES: &[&str] = &["", "1", "3", "5", "10", "20", "30", "50"];
+pub(crate) const MIN_CHAPTER_VALUES: &[&str] = &["", "1", "3", "5", "10", "20", "30", "50"];
 
-pub const SORT_NAMES: &[&str] = &[
+pub(crate) const SORT_NAMES: &[&str] = &[
     "Recently updated",
     "Recently added",
     "Release date",
     "Name A-Z",
 ];
-pub const SORT_VALUES: &[&str] = &[
+pub(crate) const SORT_VALUES: &[&str; 4] = &[
     "recently_updated",
     "recently_added",
     "release_date",
@@ -118,7 +118,7 @@ fn select(name: &str, values: &[&str]) -> Filter {
     }
 }
 
-pub fn filter_list(current_year: i32) -> Vec<Filter> {
+pub(crate) fn filter_list(current_year: i32) -> Vec<Filter> {
     let years = year_values(current_year);
     let years: Vec<(&str, &str)> = years
         .iter()
@@ -144,21 +144,21 @@ fn selected_index(changes: &[FilterChange], position: i32, fallback: usize) -> u
         .unwrap_or(fallback)
 }
 
-pub fn length_value(changes: &[FilterChange]) -> String {
+pub(crate) fn length_value(changes: &[FilterChange]) -> String {
     let index = selected_index(changes, 4, 0);
     MIN_CHAPTER_VALUES
         .get(index)
         .map_or_else(String::new, |value| (*value).to_owned())
 }
 
-pub fn sort_value(changes: &[FilterChange]) -> String {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> String {
     let index = selected_index(changes, 5, 0);
     SORT_VALUES
         .get(index)
         .map_or_else(|| SORT_VALUES[0].to_owned(), |value| (*value).to_owned())
 }
 
-pub fn checked_values(
+pub(crate) fn checked_values(
     changes: &[FilterChange],
     position: i32,
     values: &[(&str, &str)],
@@ -180,7 +180,7 @@ pub fn checked_values(
         .collect()
 }
 
-pub fn year_values(current_year: i32) -> Vec<(String, String)> {
+pub(crate) fn year_values(current_year: i32) -> Vec<(String, String)> {
     let mut years: Vec<(String, String)> = Vec::new();
     let mut year = current_year;
     while year >= 2005 {
@@ -203,8 +203,8 @@ mod tests {
     fn builds_the_year_list_from_the_current_year_down() {
         let years = year_values(2020);
         assert_eq!(years.first().map(|(label, _)| label.as_str()), Some("2020"));
-        assert_eq!(years[15].0, "2005");
-        assert_eq!(years[16].0, "2000s");
+        assert_eq!(years.get(15).unwrap().0, "2005");
+        assert_eq!(years.get(16).unwrap().0, "2000s");
         assert_eq!(years.last().map(|(label, _)| label.as_str()), Some("1930s"));
         assert_eq!(years.len(), 16 + 8);
     }

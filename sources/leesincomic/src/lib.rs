@@ -82,7 +82,9 @@ impl LeesinComic {
         let now = (self.now)();
         let guard = self.catalog.lock().ok()?;
         let (stamp, comics) = guard.as_ref()?;
-        (now - stamp < CATALOG_TTL_MS).then(|| Arc::clone(comics))
+        let result = (now - stamp < CATALOG_TTL_MS).then(|| Arc::clone(comics));
+        drop(guard);
+        result
     }
 
     async fn fetch_catalog(&self) -> Result<Arc<Vec<CatalogComic>>, SourceError> {
@@ -238,7 +240,7 @@ fn format_chapter_number(number: Option<f64>) -> String {
 
 fn to_chapter(chapter: &Chapter, comic_slug: &str) -> SChapter {
     let number = format_chapter_number(chapter.number());
-    let date_source = chapter.created().or(chapter.updated());
+    let date_source = chapter.created().or_else(|| chapter.updated());
     SChapter {
         url: format!("/truyen/{comic_slug}/chap-{number}"),
         name: chapter
@@ -254,6 +256,7 @@ fn to_chapter(chapter: &Chapter, comic_slug: &str) -> SChapter {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -467,7 +470,7 @@ impl Source for LeesinComic {
             .map(|segment| segment.strip_prefix("chap-").unwrap_or(segment))
             .ok_or_else(|| SourceError::Other(format!("Invalid chapter url: {}", chapter.url)))?;
         let mut url = format!("{}/api.php?action=get_chapter", self.base_url());
-        let _ = write!(
+        let _formatted = write!(
             url,
             "&comicSlug={}&chapterNumber={}",
             encode_component(slug),
@@ -507,7 +510,7 @@ impl Source for LeesinComic {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -524,7 +527,7 @@ fn encode_component(raw: &str) -> String {
         if keep {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

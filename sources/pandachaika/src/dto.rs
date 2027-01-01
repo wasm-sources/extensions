@@ -5,21 +5,21 @@ use ext_common::api::{SManga, SourceError, UpdateStrategy};
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
-pub struct Archive {
+pub(crate) struct Archive {
     pub download: String,
     pub posted: i64,
     pub title: String,
 }
 
 #[derive(Deserialize)]
-pub struct ArchiveResponse {
+pub(crate) struct ArchiveResponse {
     pub archives: Vec<LongArchive>,
     #[serde(rename = "has_next")]
     pub has_next: bool,
 }
 
 #[derive(Deserialize)]
-pub struct LongArchive {
+pub(crate) struct LongArchive {
     thumbnail: String,
     title: String,
     pub id: i32,
@@ -36,7 +36,7 @@ pub struct LongArchive {
 
 impl LongArchive {
     #[must_use]
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         let groups = filter_tags("group", &[], &self.tags);
         let artists = filter_tags("artist", &[], &self.tags);
         let publishers = filter_tags("publisher", &[], &self.tags);
@@ -52,7 +52,7 @@ impl LongArchive {
         let mut appended = false;
 
         let mut description = String::new();
-        let _ = writeln!(
+        let _formatted = writeln!(
             description,
             "Uploader: {}",
             self.uploader
@@ -61,16 +61,16 @@ impl LongArchive {
                 .unwrap_or("Anonymous")
         );
         if let Some(publishers) = publishers.as_deref() {
-            let _ = writeln!(description, "Publishers: {publishers}");
+            let _formatted = writeln!(description, "Publishers: {publishers}");
         }
         description.push('\n');
 
         if let Some(parodies) = parodies.as_deref() {
-            let _ = writeln!(description, "Parodies: {parodies}");
+            let _formatted = writeln!(description, "Parodies: {parodies}");
             appended = true;
         }
         if let Some(characters) = characters.as_deref() {
-            let _ = writeln!(description, "Characters: {characters}");
+            let _formatted = writeln!(description, "Characters: {characters}");
             appended = true;
         }
         if appended {
@@ -82,26 +82,26 @@ impl LongArchive {
             ("Other tags: ", others.as_deref()),
         ] {
             if let Some(value) = value {
-                let _ = writeln!(description, "{label}{value}\n");
+                let _formatted = writeln!(description, "{label}{value}\n");
             }
         }
         if let Some(title) = self.title_jpn.as_deref().filter(|title| !title.is_empty()) {
-            let _ = writeln!(description, "Japanese Title: {title}");
+            let _formatted = writeln!(description, "Japanese Title: {title}");
         }
-        let _ = writeln!(description, "Pages: {}", self.filecount);
-        let _ = writeln!(description, "File Size: {}", readable_size(self.filesize));
+        let _formatted = writeln!(description, "Pages: {}", self.filecount);
+        let _formatted = writeln!(description, "File Size: {}", readable_size(self.filesize));
         if let Some(date) = self.public_date.and_then(format_date) {
-            let _ = writeln!(description, "Public Date: {date}");
+            let _formatted = writeln!(description, "Public Date: {date}");
         }
         if let Some(date) = self.posted.and_then(format_date) {
-            let _ = writeln!(description, "Posted: {date}");
+            let _formatted = writeln!(description, "Posted: {date}");
         }
 
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
             thumbnail_url: Some(self.thumbnail.clone()),
-            author: groups.or(artists.clone()),
+            author: groups.or_else(|| artists.clone()),
             artist: artists,
             genre: Some(join_not_null([male, female, others])),
             description: Some(description),
@@ -114,7 +114,7 @@ impl LongArchive {
 }
 
 #[derive(Deserialize, Serialize)]
-pub struct ImageRequest {
+pub(crate) struct ImageRequest {
     pub url: String,
     pub name: String,
     pub offset: u64,
@@ -124,12 +124,12 @@ pub struct ImageRequest {
 }
 
 impl ImageRequest {
-    pub fn to_json(&self) -> Result<String, SourceError> {
+    pub(crate) fn to_json(&self) -> Result<String, SourceError> {
         serde_json::to_string(self).map_err(|error| SourceError::Other(error.to_string()))
     }
 }
 
-pub fn filter_tags(include: &str, exclude: &[&str], tags: &[String]) -> Option<String> {
+pub(crate) fn filter_tags(include: &str, exclude: &[&str], tags: &[String]) -> Option<String> {
     let included: Vec<String> = tags
         .iter()
         .filter(|tag| {

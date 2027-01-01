@@ -2,17 +2,17 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -26,14 +26,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -51,7 +51,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn select_jsoup<'a>(
+pub(crate) fn select_jsoup<'a>(
     root: ElementRef<'a>,
     selector: &str,
 ) -> Result<Vec<ElementRef<'a>>, SourceError> {
@@ -240,7 +240,12 @@ mod tests {
             "a.c-tile:has(img):not(:has(.members-only))",
         )?;
         assert_eq!(hits.len(), 1);
-        assert_eq!(hits[0].attr("href"), Some("/a"));
+        assert_eq!(
+            hits.first()
+                .expect("expected test fixture entry")
+                .attr("href"),
+            Some("/a")
+        );
         Ok(())
     }
 
@@ -253,7 +258,12 @@ mod tests {
         )?;
         assert_eq!(hits.len(), 1);
         assert_eq!(
-            abs_url(&Url::parse("https://example.com/").unwrap(), hits[0], "src"),
+            abs_url(
+                &Url::parse("https://example.com/")
+                    .map_err(|error| SourceError::Other(error.to_string()))?,
+                *hits.first().expect("expected test fixture entry"),
+                "src"
+            ),
             "https://example.com/x.jpg"
         );
         Ok(())
@@ -268,7 +278,10 @@ mod tests {
             "div.top-menu-breadcrumb li:nth-child(2)",
         )?;
         assert_eq!(hits.len(), 1);
-        assert_eq!(jsoup_text(hits[0]), "Author");
+        assert_eq!(
+            jsoup_text(*hits.first().expect("expected test fixture entry")),
+            "Author"
+        );
         Ok(())
     }
 }

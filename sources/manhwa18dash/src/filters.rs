@@ -1,20 +1,20 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Latest Release", "latest"),
     ("Top Manhwa", "popular"),
     ("New Manhwa", "newest"),
 ];
 
-pub const STATUSES: &[&str] = &["All", "Ongoing", "Completed"];
-pub const GENRE_HINT: &str = "Series with all of the selected genres";
-pub const GENRE_GROUP: usize = 4;
+pub(crate) const STATUSES: &[&str] = &["All", "Ongoing", "Completed"];
+pub(crate) const GENRE_HINT: &str = "Series with all of the selected genres";
+pub(crate) const GENRE_GROUP: usize = 4;
 
-pub fn genre_key(name: &str) -> String {
+pub(crate) fn genre_key(name: &str) -> String {
     name.trim().to_lowercase().replace(' ', "-")
 }
 
-pub fn sort_filter() -> Filter {
+pub(crate) fn sort_filter() -> Filter {
     Filter::Select {
         name: "Sort by".to_owned(),
         values: SORTS.iter().map(|(label, _)| (*label).to_owned()).collect(),
@@ -22,7 +22,7 @@ pub fn sort_filter() -> Filter {
     }
 }
 
-pub fn status_filter() -> Filter {
+pub(crate) fn status_filter() -> Filter {
     Filter::Select {
         name: "Status".to_owned(),
         values: STATUSES.iter().map(|value| (*value).to_owned()).collect(),
@@ -30,7 +30,7 @@ pub fn status_filter() -> Filter {
     }
 }
 
-pub fn genre_filter(genres: &[String]) -> Filter {
+pub(crate) fn genre_filter(genres: &[String]) -> Filter {
     Filter::Group {
         name: "Genres".to_owned(),
         filters: genres
@@ -43,7 +43,7 @@ pub fn genre_filter(genres: &[String]) -> Filter {
     }
 }
 
-pub fn sort_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> &'static str {
     let state = changes
         .iter()
         .find(|change| change.position == 0)
@@ -53,7 +53,7 @@ pub fn sort_value(changes: &[FilterChange]) -> &'static str {
     SORTS.get(state).map_or("popular", |(_, value)| *value)
 }
 
-pub fn status_value(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn status_value(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .find(|change| change.position == 1)

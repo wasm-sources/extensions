@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Антиутопія", "Антиутопія"),
     ("Антологія", "Антологія"),
     ("Апокаліпсис", "Апокаліпсис"),
@@ -60,7 +60,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Яой", "Яой"),
 ];
 
-pub const TAGS: &[(&str, &str)] = &[
+pub(crate) const TAGS: &[(&str, &str)] = &[
     ("Адаптація", "Адаптація"),
     ("Академія", "Академія"),
     ("Ангст", "Ангст"),
@@ -153,7 +153,7 @@ pub const TAGS: &[(&str, &str)] = &[
     ("Яндере", "Яндере"),
 ];
 
-const ORDER: &[(&str, &str)] = &[
+const ORDER: &[(&str, &str); 4] = &[
     ("Популярністю", "popular"),
     ("Оновленням", "updated"),
     ("Алфавітом", "alphabetical"),
@@ -211,7 +211,7 @@ fn group(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Сортувати за", ORDER, 3),
         group("Жанри", GENRES),
@@ -227,7 +227,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     order: usize,
     genres: Vec<bool>,
     tags: Vec<bool>,
@@ -239,7 +239,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             order: 3,
             genres: vec![false; GENRES.len()],
@@ -248,7 +248,7 @@ impl SearchState {
         }
     }
 
-    pub fn apply(&mut self, change: &FilterChange) {
+    pub(crate) fn apply(&mut self, change: &FilterChange) {
         match usize::try_from(change.position).ok() {
             Some(0) => self.order = select_index(change, ORDER.len(), self.order),
             Some(1) => apply_group(&mut self.genres, change),
@@ -264,8 +264,11 @@ impl SearchState {
     }
 
     #[must_use]
-    pub fn params(&self) -> Vec<(&'static str, String)> {
-        let mut params = vec![("sort", ORDER[self.order].1.to_owned())];
+    pub(crate) fn params(&self) -> Vec<(&'static str, String)> {
+        let mut params = vec![(
+            "sort",
+            ORDER.get(self.order).unwrap_or(&ORDER[0]).1.to_owned(),
+        )];
         push_group(&mut params, "genres", GENRES, &self.genres);
         push_group(&mut params, "tags", TAGS, &self.tags);
         push_select(&mut params, "type", KINDS, self.kind);
@@ -324,7 +327,7 @@ fn push_select(
     options: &[(&str, &str)],
     index: usize,
 ) {
-    let value = options[index].1;
+    let value = options.get(index).map_or("", |pair| pair.1);
     if !value.is_empty() {
         params.push((key, value.to_owned()));
     }
@@ -339,9 +342,9 @@ mod tests {
         let list = filter_list();
         assert_eq!(list.len(), 8);
         assert!(
-            matches!(&list[0], Filter::Select { name, default, .. } if name == "Сортувати за" && *default == 3)
+            matches!(list.first().unwrap(), Filter::Select { name, default, .. } if name == "Сортувати за" && *default == 3)
         );
-        assert!(matches!(&list[2], Filter::Separator { .. }));
+        assert!(matches!(list.get(2).unwrap(), Filter::Separator { .. }));
     }
 
     #[test]

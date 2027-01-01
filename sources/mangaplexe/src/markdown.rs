@@ -9,7 +9,7 @@ use crate::html::abs_url;
 static MARKDOWN_INDENT: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
 static MARKDOWN_LINE_BREAKS: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n+").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -118,7 +118,7 @@ fn normalize_text_node(raw: &str) -> String {
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -161,7 +161,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -169,11 +169,11 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn description_html(&mut self, element: ElementRef<'_>, base: Option<&Url>) {
+    pub(crate) fn description_html(&mut self, element: ElementRef<'_>, base: Option<&Url>) {
         self.add(Some(element_to_markdown(element, base)));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
         for section in self.sections {
             if section != SEPARATOR || (kept.last().is_some_and(|last| last != SEPARATOR)) {
@@ -227,7 +227,7 @@ fn is_block_tag(tag: &str) -> bool {
     )
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: Option<&Url>) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: Option<&Url>) -> String {
     let mut raw = String::new();
     append_children(element, false, base, &mut raw);
     let cleaned = clean_lines(&raw);
@@ -293,7 +293,11 @@ fn append_children(parent: ElementRef<'_>, bold: bool, base: Option<&Url>, out: 
                     append_element(element, bold, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -370,7 +374,12 @@ fn append_emphasis(
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalize_text_node(text.text.as_ref()).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let first_is_punctuation = text.chars().next().is_some_and(is_punctuation);
     let last_is_punctuation = text.chars().last().is_some_and(is_punctuation);
@@ -443,7 +452,11 @@ fn append_list(
                     append_element(child_element, bold, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }

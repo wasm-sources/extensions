@@ -418,7 +418,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(inner) if inner.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_ws(&raw)
@@ -757,7 +762,7 @@ impl Source for ZetTruyen {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -841,8 +846,11 @@ mod tests {
             current_page: 1,
         };
         let chapters = parse_chapter_list(&data, "slug");
-        assert_eq!(chapters[0].url, "/truyen-tranh/slug/chuong-322");
-        assert_eq!(chapters[0].date_upload, 1_780_553_829_000);
+        assert_eq!(
+            chapters.first().unwrap().url,
+            "/truyen-tranh/slug/chuong-322"
+        );
+        assert_eq!(chapters.first().unwrap().date_upload, 1_780_553_829_000);
     }
 
     #[test]

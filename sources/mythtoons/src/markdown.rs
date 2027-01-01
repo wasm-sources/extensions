@@ -33,7 +33,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, character) in input.char_indices() {
-        if character == '`' && bytes[idx + 1..].contains(&b'`') {
+        if character == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(character);
@@ -57,7 +61,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
     Some(out)
 }
 
-pub fn description(text: Option<&str>, alternative_titles: &[&str]) -> Option<String> {
+pub(crate) fn description(text: Option<&str>, alternative_titles: &[&str]) -> Option<String> {
     let mut sections: Vec<String> = Vec::new();
     if let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) {
         sections.push(escape_markdown(text));

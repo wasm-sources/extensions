@@ -89,7 +89,12 @@ impl Komiic {
     fn base_url(&self) -> String {
         self.settings.lock().map_or_else(
             |_| MIRRORS[0].to_owned(),
-            |settings| MIRRORS[settings.mirror.min(MIRRORS.len() - 1)].to_owned(),
+            |settings| {
+                (*MIRRORS
+                    .get(settings.mirror.min(MIRRORS.len() - 1))
+                    .unwrap_or(&MIRRORS[0]))
+                .to_owned()
+            },
         )
     }
 
@@ -458,7 +463,7 @@ impl Source for Komiic {
         }
         let fetched = response.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -514,14 +519,17 @@ mod tests {
             let source = Komiic::new("zh", Net::Tape(std::path::PathBuf::new()), Arc::new(|| 0));
             source.build_preferences()
         };
-        match &preferences[0] {
+        match preferences.first().unwrap() {
             Preference::ListPreference { entries, .. } => {
                 assert_eq!(
                     entries,
                     &vec!["komiic.com".to_owned(), "komiic.cc".to_owned()]
                 );
             }
-            _ => panic!("unexpected preference"),
+            Preference::SwitchPreference { .. }
+            | Preference::CheckBoxPreference { .. }
+            | Preference::EditTextPreference { .. }
+            | Preference::MultiSelectListPreference { .. } => panic!("unexpected preference"),
         }
     }
 }

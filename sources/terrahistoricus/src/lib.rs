@@ -19,7 +19,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://comic.hypergryph.com";
 const SOURCE_ID: i64 = 4_585_134_706_567_717_130;
-const TOPIC_KEYS: &[&str] = &["terra-historicus", "talos-ii-historicus"];
+const TOPIC_KEYS: &[&str; 2] = &["terra-historicus", "talos-ii-historicus"];
 const TOPIC_KEY: &str = "topicKey";
 const EPISODE_TYPES: &[&str] = &["", "正篇", "番外", "贺图", "公告"];
 
@@ -243,7 +243,7 @@ fn encode_fragment(fragment: &str) -> String {
             ' ' | '"' | '#' | '<' | '>' => {
                 let mut buffer = [0_u8; 4];
                 for byte in ch.encode_utf8(&mut buffer).as_bytes() {
-                    let _ = write!(out, "%{byte:02X}");
+                    let _formatted = write!(out, "%{byte:02X}");
                 }
             }
             _ => out.push(ch),
@@ -409,7 +409,7 @@ impl Source for TerraHistoricus {
         }
         let fetched = response.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -487,14 +487,19 @@ mod tests {
         )
         .unwrap();
         let chapters = comic.to_chapters("topic").unwrap();
-        assert_eq!(chapters[0].name, "番外 title");
-        assert_eq!(chapters[1].name, "plain");
-        assert_eq!(chapters[2].name, "07 named");
-        assert_eq!(chapters[0].url, "/api/comic/1/episode/9");
-        assert_eq!(chapters[0].date_upload, 2000);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().name, "番外 title");
+        assert_eq!(chapters.get(1).unwrap().name, "plain");
+        assert_eq!(chapters.get(2).unwrap().name, "07 named");
+        assert_eq!(chapters.first().unwrap().url, "/api/comic/1/episode/9");
+        assert_eq!(chapters.first().unwrap().date_upload, 2000);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
         assert_eq!(
-            chapters[0].memo.get("topicKey").and_then(Value::as_str),
+            chapters
+                .first()
+                .unwrap()
+                .memo
+                .get("topicKey")
+                .and_then(Value::as_str),
             Some("topic")
         );
     }

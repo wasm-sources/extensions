@@ -212,7 +212,7 @@ impl Pixivcomic {
         let request =
             Self::api_request(bare.to_string()).header(GRID_KEY_HEADER, shuffle.key.clone());
         let response = self.net.send(request).await?.success()?;
-        let image = image::load_from_memory(&response.body).map_err(|_| {
+        let image = image::load_from_memory(&response.body).map_err(|_error| {
             SourceError::Other("画像を読み込めませんでした。再試行してください。".to_owned())
         })?;
         let unshuffled = grid::unshuffle(&image.to_rgba8(), shuffle);
@@ -272,7 +272,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
         }
     }
     out
@@ -286,7 +286,7 @@ fn time_and_hash(salt: &str, now: i64) -> (String, String) {
     let digest = Sha256::digest(format!("{time}{salt}").as_bytes());
     let mut hash = String::with_capacity(digest.len() * 2);
     for byte in digest {
-        let _ = std::fmt::Write::write_fmt(&mut hash, format_args!("{byte:02x}"));
+        let _formatted = std::fmt::Write::write_fmt(&mut hash, format_args!("{byte:02x}"));
     }
     (time, hash)
 }
@@ -307,7 +307,10 @@ fn find_key(value: &serde_json::Value, key: &str) -> Option<String> {
             .map(str::to_owned)
             .or_else(|| map.values().find_map(|value| find_key(value, key))),
         serde_json::Value::Array(items) => items.iter().find_map(|item| find_key(item, key)),
-        _ => None,
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Number(_)
+        | serde_json::Value::String(_) => None,
     }
 }
 
@@ -338,7 +341,7 @@ impl Source for Pixivcomic {
         if let Some(categories) = self.cached_categories() {
             return Ok(filter_list(&categories));
         }
-        let _ = self.load_categories().await;
+        let _preload = self.load_categories().await;
         let mut filters = base_filters();
         filters.push(Filter::Separator {
             name: String::new(),
@@ -461,7 +464,7 @@ impl Source for Pixivcomic {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         if manga.memo.get("store").and_then(serde_json::Value::as_str) == Some("1") {
-            let product = self.fetch_product(&manga.url).await.map_err(|_| {
+            let product = self.fetch_product(&manga.url).await.map_err(|_error| {
                 SourceError::Other(
                     "Log in via WebView and enable R-18 content at https://www.pixiv.net/settings/viewing"
                         .to_owned(),
@@ -612,7 +615,7 @@ impl Source for Pixivcomic {
             None => self.fetch_file(&url).await?,
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

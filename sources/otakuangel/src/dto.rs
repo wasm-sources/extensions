@@ -12,25 +12,25 @@ use serde_json::{Map, Value};
 use crate::CDN;
 
 #[derive(Deserialize)]
-pub struct Popular {
+pub(crate) struct Popular {
     mangas: Vec<Manga>,
     pagination: Pagination,
 }
 
 impl Popular {
-    pub fn into_page(self) -> MangasPage {
+    pub(crate) fn into_page(self) -> MangasPage {
         manga_page(self.mangas, self.pagination.has_next)
     }
 }
 
 #[derive(Deserialize)]
-pub struct Explore {
+pub(crate) struct Explore {
     chapters: Vec<Manga>,
     pagination: Pagination,
 }
 
 impl Explore {
-    pub fn into_page(self) -> MangasPage {
+    pub(crate) fn into_page(self) -> MangasPage {
         manga_page(self.chapters, self.pagination.has_next)
     }
 }
@@ -42,13 +42,13 @@ struct Pagination {
 }
 
 #[derive(Deserialize)]
-pub struct Home {
+pub(crate) struct Home {
     chapters: Vec<LatestChapter>,
     pagination: HomePagination,
 }
 
 impl Home {
-    pub fn into_page(self) -> MangasPage {
+    pub(crate) fn into_page(self) -> MangasPage {
         manga_page(
             self.chapters.into_iter().map(|chapter| chapter.manga),
             self.pagination.has_more_chapters,
@@ -81,13 +81,13 @@ fn manga_page(mangas: impl IntoIterator<Item = Manga>, has_next_page: bool) -> M
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     pub manga: Manga,
     lazy: Lazy,
 }
 
 impl Series {
-    pub fn into_update(self, manga_id: &str) -> Result<MangaUpdate, SourceError> {
+    pub(crate) fn into_update(self, manga_id: &str) -> Result<MangaUpdate, SourceError> {
         let mut chapters = Vec::new();
         for chapter in self.lazy.chapters {
             chapters.extend(chapter.into_chapters(manga_id)?);
@@ -127,7 +127,7 @@ impl Primitive {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Manga {
+pub(crate) struct Manga {
     title: String,
     upload_id: Primitive,
     cover_url: Option<String>,
@@ -149,7 +149,7 @@ fn alt_names<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<String>, 
         Value::Array(_) => return serde_json::from_value(value).map_err(serde::de::Error::custom),
         Value::Object(_) => "JsonObject",
         Value::Null => "JsonNull",
-        _ => "JsonLiteral",
+        Value::Bool(_) | Value::Number(_) | Value::String(_) => "JsonLiteral",
     };
     Err(serde::de::Error::custom(format!(
         "{ALT_NAMES_ERROR} Expected JsonArray, but had {kind} as the serialized body of kotlin.collections.ArrayList at path: $.altNames\nJSON input: {value}"
@@ -157,7 +157,7 @@ fn alt_names<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<String>, 
 }
 
 impl Manga {
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.categories
             .iter()
             .any(|category| category == "Light Novel")
@@ -180,7 +180,7 @@ impl Manga {
         }
     }
 
-    pub fn into_details(mut self) -> SManga {
+    pub(crate) fn into_details(mut self) -> SManga {
         let description = description(
             self.description.as_deref(),
             self.release_year,
@@ -316,14 +316,14 @@ struct User {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Reader {
+pub(crate) struct Reader {
     chapter: ReaderChapter,
     requires_auth: bool,
     is_authenticated: bool,
 }
 
 impl Reader {
-    pub fn into_pages(self, version: Option<&str>) -> Result<Vec<Page>, SourceError> {
+    pub(crate) fn into_pages(self, version: Option<&str>) -> Result<Vec<Page>, SourceError> {
         if self.requires_auth && !self.is_authenticated {
             return Ok(Vec::new());
         }

@@ -143,7 +143,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -157,7 +162,12 @@ fn whole_own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some("\n"),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.lines().map(str::trim).collect::<Vec<_>>().join("\n")
@@ -231,7 +241,8 @@ fn select_state(changes: &[FilterChange], position: usize) -> usize {
 fn selected<'a>(changes: &[FilterChange], position: usize, options: &[(&str, &'a str)]) -> &'a str {
     options
         .get(select_state(changes, position))
-        .map_or_else(|| options[0].1, |(_, value)| *value)
+        .or_else(|| options.first())
+        .map_or("", |(_, value)| *value)
 }
 
 fn text_state(changes: &[FilterChange], position: usize) -> &str {
@@ -904,7 +915,7 @@ impl Source for MangaHome {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -922,9 +933,9 @@ mod tests {
     fn builds_the_cold_filter_list_without_genres() {
         let filters = build_filters(None);
         assert_eq!(filters.len(), 12);
-        assert!(matches!(&filters[0], Filter::Header { .. }));
-        assert!(matches!(&filters[3], Filter::Separator { .. }));
-        assert!(matches!(&filters[2], Filter::Select { name, .. } if name == "Sort"));
+        assert!(matches!(filters.first().unwrap(), Filter::Header { .. }));
+        assert!(matches!(filters.get(3).unwrap(), Filter::Separator { .. }));
+        assert!(matches!(filters.get(2).unwrap(), Filter::Select { name, .. } if name == "Sort"));
         let layout = Layout::new(false);
         assert_eq!((layout.list, layout.sort, layout.completed), (1, 2, 11));
     }
@@ -937,7 +948,7 @@ mod tests {
         }];
         let filters = build_filters(Some(&genres));
         assert_eq!(filters.len(), 13);
-        assert!(matches!(&filters[7], Filter::Group { name, .. } if name == "Genres"));
+        assert!(matches!(filters.get(7).unwrap(), Filter::Group { name, .. } if name == "Genres"));
         let layout = Layout::new(true);
         assert_eq!((layout.genre, layout.released_method), (Some(7), 8));
         assert_eq!(layout.completed, 12);
@@ -997,8 +1008,8 @@ mod tests {
                 "advopts"
             ]
         );
-        assert_eq!(params[2].1, "love");
-        assert_eq!(params[13].1, "1");
+        assert_eq!(params.get(2).unwrap().1, "love");
+        assert_eq!(params.get(13).unwrap().1, "1");
     }
 
     #[test]

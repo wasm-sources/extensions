@@ -559,7 +559,7 @@ impl Source for NakedPics {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -611,10 +611,13 @@ mod tests {
         let base = Url::parse(BASE_URL).unwrap();
         let page = parse_cards(&doc, &base).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/gals/a-1/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Some title"));
+        assert_eq!(page.mangas.first().unwrap().url, "/gals/a-1/");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("Some title")
+        );
+        assert_eq!(
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://cdn/x.jpg")
         );
         assert!(!page.has_next_page);

@@ -2,7 +2,7 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -65,7 +65,7 @@ const BLOCK_TAGS: &[&str] = &[
     "ul",
     "video",
 ];
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     append_text(el, &mut raw);
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -85,31 +85,40 @@ fn append_text(el: ElementRef<'_>, out: &mut String) {
                     append_text(element, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     for child in el.children() {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(element) if element.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => resolve(base, value),
         _ => String::new(),
     }
 }
 
-pub fn resolve(base: &Url, value: &str) -> String {
+pub(crate) fn resolve(base: &Url, value: &str) -> String {
     if value.contains("://") {
         value.to_owned()
     } else {
@@ -117,7 +126,7 @@ pub fn resolve(base: &Url, value: &str) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     let Some((_, rest)) = raw_url.split_once("://") else {
         return raw_url.to_owned();
     };
@@ -131,23 +140,23 @@ fn percent_decode(raw: &str) -> String {
     let bytes = raw.as_bytes();
     let mut out: Vec<u8> = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && bytes[index + 1].is_ascii_hexdigit()
-            && bytes[index + 2].is_ascii_hexdigit()
+            && bytes.get(index + 1).is_some_and(u8::is_ascii_hexdigit)
+            && bytes.get(index + 2).is_some_and(u8::is_ascii_hexdigit)
             && let Ok(byte) = u8::from_str_radix(&raw[index + 1..index + 3], 16)
         {
             out.push(byte);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
     String::from_utf8_lossy(&out).into_owned()
 }
-pub fn normalize_thumbnail(raw: &str) -> String {
+pub(crate) fn normalize_thumbnail(raw: &str) -> String {
     let start = 8.min(raw.len());
     match raw.get(start..).and_then(|rest| rest.find("https://")) {
         Some(offset) => raw[start + offset..].to_owned(),
@@ -156,34 +165,25 @@ pub fn normalize_thumbnail(raw: &str) -> String {
 }
 
 const QUERY_SAFE: &[u8] = b"-._~*";
-const HEX: [&str; 16] = [
-    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F",
-];
 
-pub fn encode_query(raw: &str) -> String {
+pub(crate) fn encode_query(raw: &str) -> String {
     let bytes = raw.as_bytes();
     let mut out = String::with_capacity(raw.len());
-    let mut index = 0;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    for (index, &byte) in bytes.iter().enumerate() {
         if byte.is_ascii_alphanumeric() || QUERY_SAFE.contains(&byte) {
             out.push(char::from(byte));
-            index += 1;
-        } else if byte == b'%' && is_escape(&bytes[index + 1..]) {
+        } else if byte == b'%' && bytes.get(index + 1..).is_some_and(is_escape) {
             out.push('%');
-            index += 1;
         } else {
             out.push('%');
-            out.push_str(HEX[usize::from(byte >> 4)]);
-            out.push_str(HEX[usize::from(byte & 0x0f)]);
-            index += 1;
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out
 }
 
 fn is_escape(rest: &[u8]) -> bool {
-    rest.len() >= 2 && rest[0].is_ascii_hexdigit() && rest[1].is_ascii_hexdigit()
+    matches!(rest, [hi, lo, ..] if hi.is_ascii_hexdigit() && lo.is_ascii_hexdigit())
 }
 
 #[cfg(test)]

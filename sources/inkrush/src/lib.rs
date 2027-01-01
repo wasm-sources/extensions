@@ -63,7 +63,7 @@ fn payload<'a>(node: &'a Value, keys: [&str; 2]) -> Option<&'a Value> {
         Value::Object(map) if keys.iter().all(|key| map.contains_key(*key)) => Some(node),
         Value::Object(map) => map.values().find_map(|v| payload(v, keys)),
         Value::Array(list) => list.iter().find_map(|v| payload(v, keys)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -169,7 +169,7 @@ impl Inkwell {
                 let a = card.select(&link).next().ok_or_else(missing)?;
                 let href = base
                     .join(a.attr("href").ok_or_else(missing)?)
-                    .map_err(|_| missing())?;
+                    .map_err(|_error| missing())?;
                 Ok(SManga {
                     url: href
                         .path_segments()
@@ -284,7 +284,7 @@ impl Inkwell {
                     title: Some(item.title),
                     thumbnail_url: item
                         .cover
-                        .map(|path| base.join(&path).map(Into::into).map_err(|_| missing()))
+                        .map(|path| base.join(&path).map(Into::into).map_err(|_error| missing()))
                         .transpose()?,
                     ..SManga::default()
                 })
@@ -325,7 +325,7 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
             .map(|s| &**s)
             .collect::<String>();
         if own.contains('●') {
-            status.get_or_insert(
+            status.get_or_insert_with(|| {
                 match own
                     .trim()
                     .split_once("● ")
@@ -337,8 +337,8 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
                     Some("on hiatus") => 6,
                     Some("cancelled") => 5,
                     _ => 0,
-                },
-            );
+                }
+            });
         } else {
             badges.push(text(span));
         }
@@ -453,7 +453,7 @@ impl Source for Inkwell {
                 Ok(Page {
                     index,
                     url: String::new(),
-                    image_url: Some(base.join(&path).map_err(|_| missing())?.into()),
+                    image_url: Some(base.join(&path).map_err(|_error| missing())?.into()),
                     music_key: None,
                 })
             })
@@ -483,7 +483,7 @@ impl Source for Inkwell {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -12,7 +12,7 @@ static MARKDOWN_BLOCK_START: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let indented = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
         |regex| regex.replace_all(input, "").into_owned(),
@@ -36,7 +36,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -45,6 +49,7 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before cast"
@@ -84,7 +89,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -129,7 +134,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
@@ -143,7 +148,7 @@ impl MarkdownDescription {
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<&str>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -154,7 +159,7 @@ impl MarkdownDescription {
         self.add_inline(Some(joined));
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -162,7 +167,7 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn field_values(&mut self, label: &str, values: &[String]) {
+    pub(crate) fn field_values(&mut self, label: &str, values: &[String]) {
         let joined = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -172,7 +177,7 @@ impl MarkdownDescription {
         self.field(label, Some(&joined));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -185,7 +190,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

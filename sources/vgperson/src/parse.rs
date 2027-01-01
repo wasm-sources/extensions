@@ -5,7 +5,7 @@ use url::Url;
 
 use crate::html::{abs_url, jsoup_text, parse_selector, text_node_text};
 
-pub fn get_cover(title: &str) -> Option<String> {
+pub(crate) fn get_cover(title: &str) -> Option<String> {
     let file = match title {
         "The Festive Monster's Cheerful Failure" => "kEK10GL.png",
         "Azure and Claude" => "buXnlmh.jpg",
@@ -32,7 +32,7 @@ fn make_manga(title: String, url: String) -> SManga {
     }
 }
 
-pub fn parse_manga_list(doc: &Html) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html) -> Result<MangasPage, SourceError> {
     let link_sel = parse_selector(r#"a[href^="?m"]"#)?;
     let mut mangas = Vec::new();
     for element in doc.select(&link_sel) {
@@ -46,7 +46,7 @@ pub fn parse_manga_list(doc: &Html) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
     let title_sel = parse_selector(".title")?;
     let title = doc
         .select(&title_sel)
@@ -101,13 +101,17 @@ fn parse_description(content: ElementRef<'_>) -> String {
                     description.push_str(&jsoup_text(element));
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     description
 }
 
-pub fn parse_chapters(doc: &Html, home_url: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, home_url: &str) -> Result<Vec<SChapter>, SourceError> {
     let row_sel = parse_selector(".chaptertable tbody tr")?;
     let link_sel = parse_selector("td > a")?;
     let note_sel = parse_selector("td:last-child:not(:first-child)")?;
@@ -159,7 +163,7 @@ pub fn parse_chapters(doc: &Html, home_url: &str) -> Result<Vec<SChapter>, Sourc
     Ok(chapters)
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("img")?;
     Ok(doc
         .select(&img_sel)
@@ -173,10 +177,10 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
         .collect())
 }
 
-pub fn manga_url(home_url: &str, manga: &SManga) -> String {
+pub(crate) fn manga_url(home_url: &str, manga: &SManga) -> String {
     format!("{home_url}{}", manga.url)
 }
 
-pub fn chapter_url(home_url: &str, chapter: &SChapter) -> String {
+pub(crate) fn chapter_url(home_url: &str, chapter: &SChapter) -> String {
     format!("{home_url}{}", chapter.url)
 }

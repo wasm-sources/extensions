@@ -2,7 +2,7 @@ use ext_common::api::SourceError;
 use scraper::{Html, Selector};
 use serde_json::Value;
 
-pub fn extract_next_js(
+pub(crate) fn extract_next_js(
     html: &str,
     predicate: &dyn Fn(&Value) -> bool,
 ) -> Result<Option<Value>, SourceError> {
@@ -38,11 +38,11 @@ fn find_value(payload: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Val
     match payload {
         Value::Object(map) => map.values().find_map(|child| find_value(child, predicate)),
         Value::Array(items) => items.iter().find_map(|child| find_value(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
-pub fn has_fields(keys: &'static [&'static str]) -> impl Fn(&Value) -> bool {
+pub(crate) fn has_fields(keys: &'static [&'static str]) -> impl Fn(&Value) -> bool {
     move |payload: &Value| {
         payload
             .as_object()
@@ -60,7 +60,7 @@ mod tests {
         let found = extract_next_js(html, &has_fields(&["item", "komikList"]))
             .unwrap()
             .unwrap();
-        assert_eq!(found["item"]["slug"], "a");
+        assert_eq!(*found.get("item").unwrap().get("slug").unwrap(), "a");
     }
 
     #[test]

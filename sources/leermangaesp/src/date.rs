@@ -3,7 +3,7 @@ use chrono::{FixedOffset, NaiveDate, TimeZone};
 const SITE_OFFSET_SECS: i32 = 7 * 3600;
 
 #[must_use]
-pub fn parse_chapter_date(text: &str) -> i64 {
+pub(crate) fn parse_chapter_date(text: &str) -> i64 {
     let Ok(date) = NaiveDate::parse_from_str(text.trim(), "%B %d, %Y") else {
         return 0;
     };

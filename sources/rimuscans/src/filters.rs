@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: [(&str, &str); 5] = [
+pub(crate) const SORTS: [(&str, &str); 5] = [
     ("Populaires", "popular"),
     ("Récemment mis à jour", "updated"),
     ("Récemment ajoutés", "new"),
@@ -8,15 +8,16 @@ pub const SORTS: [(&str, &str); 5] = [
     ("Meilleures notes", "rating"),
 ];
 
-pub const TYPES: [(&str, &str); 3] = [("Tous", ""), ("Manhwa", "webtoon"), ("Manga", "manga")];
+pub(crate) const TYPES: [(&str, &str); 3] =
+    [("Tous", ""), ("Manhwa", "webtoon"), ("Manga", "manga")];
 
-pub const STATUS_OPTIONS: [(&str, &str); 3] = [
+pub(crate) const STATUS_OPTIONS: [(&str, &str); 3] = [
     ("En cours", "ongoing"),
     ("Terminé", "completed"),
     ("En pause", "hiatus"),
 ];
 
-pub const MIN_CHAPTERS: [(&str, &str); 7] = [
+pub(crate) const MIN_CHAPTERS: [(&str, &str); 7] = [
     ("Tous", ""),
     ("10+", "10"),
     ("50+", "50"),
@@ -26,14 +27,14 @@ pub const MIN_CHAPTERS: [(&str, &str); 7] = [
     ("500+", "500"),
 ];
 
-pub const SORT_POSITION: i32 = 1;
-pub const TYPE_POSITION: i32 = 2;
-pub const STATUS_POSITION: i32 = 3;
-pub const MIN_CHAPTERS_POSITION: i32 = 4;
-pub const PREMIUM_POSITION: i32 = 5;
+pub(crate) const SORT_POSITION: i32 = 1;
+pub(crate) const TYPE_POSITION: i32 = 2;
+pub(crate) const STATUS_POSITION: i32 = 3;
+pub(crate) const MIN_CHAPTERS_POSITION: i32 = 4;
+pub(crate) const PREMIUM_POSITION: i32 = 5;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Les filtres sont ignorés par la recherche texte".to_owned(),
@@ -76,7 +77,11 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn selected(changes: &[FilterChange], position: i32, options: &[(&str, &str)]) -> String {
+pub(crate) fn selected(
+    changes: &[FilterChange],
+    position: i32,
+    options: &[(&str, &str)],
+) -> String {
     let state = changes
         .iter()
         .rev()
@@ -91,7 +96,7 @@ pub fn selected(changes: &[FilterChange], position: i32, options: &[(&str, &str)
 }
 
 #[must_use]
-pub fn selected_status(changes: &[FilterChange]) -> String {
+pub(crate) fn selected_status(changes: &[FilterChange]) -> String {
     let mut states = [false; STATUS_OPTIONS.len()];
     for change in changes
         .iter()
@@ -114,7 +119,7 @@ pub fn selected_status(changes: &[FilterChange]) -> String {
 }
 
 #[must_use]
-pub fn premium_only(changes: &[FilterChange]) -> bool {
+pub(crate) fn premium_only(changes: &[FilterChange]) -> bool {
     changes
         .iter()
         .rev()

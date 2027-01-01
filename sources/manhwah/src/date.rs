@@ -1,4 +1,4 @@
-pub fn parse_local_date_time(text: &str) -> i64 {
+pub(crate) fn parse_local_date_time(text: &str) -> i64 {
     chrono::NaiveDateTime::parse_from_str(text, "%Y-%m-%dT%H:%M:%S%.f")
         .map_or(0, |date| date.and_utc().timestamp_millis())
 }

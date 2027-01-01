@@ -216,7 +216,9 @@ impl SpnManga {
                     .find(|change| change.position == position)
                     .and_then(|change| change.select_state)
                     .and_then(|state| usize::try_from(state).ok())
-                    .unwrap_or(FILTER_DEFAULTS[index]);
+                    .unwrap_or(*FILTER_DEFAULTS.get(index).ok_or_else(|| {
+                        SourceError::Other("invalid FILTER_DEFAULTS index".to_owned())
+                    })?);
                 let value = options.get(state).map(|(_, value)| *value);
                 if let Some(value) = value.filter(|value| !value.is_empty()) {
                     pairs.append_pair(param, value);
@@ -366,10 +368,14 @@ impl SpnManga {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|segments| segments.filter(|segment| !segment.is_empty()).collect());
-        if segments.len() < 3 || segments[0] != "leer" {
+        if segments.len() < 3 || *segments.first().ok_or(SourceError::NotFound)? != "leer" {
             return Ok(None);
         }
-        let path = format!("/leer/{}/{}/", segments[1], segments[2]);
+        let path = format!(
+            "/leer/{}/{}/",
+            *segments.get(1).ok_or(SourceError::NotFound)?,
+            *segments.get(2).ok_or(SourceError::NotFound)?
+        );
         let (doc, base) = self.get_doc(&format!("{BASE_URL}{path}")).await?;
         let mut manga = Self::parse_details(&doc, &base)?;
         manga.url = path;
@@ -457,7 +463,12 @@ fn append_text(element: ElementRef<'_>, output: &mut String) {
                     output.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -603,7 +614,11 @@ fn escape_backticks(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let characters: Vec<char> = text.chars().collect();
     for (index, character) in characters.iter().enumerate() {
-        if *character == '`' && characters[index + 1..].contains(&'`') {
+        if *character == '`'
+            && characters
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*character);
@@ -764,7 +779,7 @@ impl Source for SpnManga {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

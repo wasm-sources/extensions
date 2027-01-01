@@ -8,13 +8,13 @@ type Chunks = HashMap<String, String>;
 
 const PUSH_MARKER: &str = "self.__next_f.push(";
 
-pub struct Flight {
+pub(crate) struct Flight {
     rows: Vec<Value>,
 }
 
 impl Flight {
     #[must_use]
-    pub fn from_document(doc: &Html) -> Self {
+    pub(crate) fn from_document(doc: &Html) -> Self {
         let mut chunks = Chunks::new();
         let mut models = Models::new();
         let payloads = parse_chunks(&app_router_stream(doc), &mut chunks, &mut models);
@@ -26,12 +26,12 @@ impl Flight {
     }
 
     #[must_use]
-    pub fn find_array_of(&self, keys: &[&str]) -> Option<&Vec<Value>> {
+    pub(crate) fn find_array_of(&self, keys: &[&str]) -> Option<&Vec<Value>> {
         self.rows.iter().find_map(|row| find_array(row, keys))
     }
 
     #[must_use]
-    pub fn find_objects(&self, keys: &[&str]) -> Vec<Map<String, Value>> {
+    pub(crate) fn find_objects(&self, keys: &[&str]) -> Vec<Map<String, Value>> {
         let mut found = Vec::new();
         for row in &self.rows {
             collect_objects(row, keys, &mut found);
@@ -86,7 +86,10 @@ fn parse_chunks(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
     let mut results = Vec::new();
     let mut position = 0;
     while position < bytes.len() {
-        let Some(offset) = bytes[position..].iter().position(|byte| *byte == b':') else {
+        let Some(offset) = bytes
+            .get(position..)
+            .and_then(|rest| rest.iter().position(|byte| *byte == b':'))
+        else {
             break;
         };
         let colon = position + offset;
@@ -99,9 +102,12 @@ fn parse_chunks(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
         if position >= bytes.len() {
             break;
         }
-        if bytes[position] == b'T' {
+        if bytes.get(position) == Some(&b'T') {
             position += 1;
-            let Some(offset) = bytes[position..].iter().position(|byte| *byte == b',') else {
+            let Some(offset) = bytes
+                .get(position..)
+                .and_then(|rest| rest.iter().position(|byte| *byte == b','))
+            else {
                 break;
             };
             let comma = position + offset;
@@ -137,8 +143,7 @@ fn parse_json_at(body: &str, start: usize) -> (Option<Value>, usize) {
     let mut in_string = false;
     let mut escape = false;
     let mut index = start;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         index += 1;
         if escape {
             escape = false;
@@ -190,7 +195,7 @@ fn resolve(value: &Value, chunks: &Chunks, models: &Models, resolving: &HashSet<
         Value::String(text) => {
             resolve_string(text, chunks, models, resolving).unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => value.clone(),
     }
 }
 
@@ -271,7 +276,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
                     .and_then(|index| items.get(index).cloned())
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -337,7 +342,7 @@ fn find_array<'a>(value: &'a Value, keys: &[&str]) -> Option<&'a Vec<Value>> {
             items.iter().find_map(|child| find_array(child, keys))
         }
         Value::Object(map) => map.values().find_map(|child| find_array(child, keys)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -356,7 +361,7 @@ fn collect_objects(value: &Value, keys: &[&str], found: &mut Vec<Map<String, Val
                 collect_objects(child, keys, found);
             }
         }
-        _ => {}
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => {}
     }
 }
 
@@ -392,9 +397,16 @@ mod tests {
         );
         let objects = stream.find_objects(&["number", "type"]);
         assert_eq!(objects.len(), 2);
-        assert_eq!(objects[0].get("number").and_then(Value::as_i64), Some(2));
         assert_eq!(
-            objects[1].get("type").and_then(Value::as_str),
+            objects
+                .first()
+                .unwrap()
+                .get("number")
+                .and_then(Value::as_i64),
+            Some(2)
+        );
+        assert_eq!(
+            objects.get(1).unwrap().get("type").and_then(Value::as_str),
             Some("PREMIUM")
         );
     }

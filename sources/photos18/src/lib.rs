@@ -20,7 +20,7 @@ const SOURCE_ID: i64 = 225_835_804_698_740_720;
 const SOURCE_NAME: &str = "Photos18";
 const PREF_ZH_HANT: &str = "ZH_HANT";
 const FILTER_FETCH_HINT: &str = "Tap 'Reset' to load filters";
-const SORT_VALUES: &[&str] = &["created", "hits", "views", "score", "likes"];
+const SORT_VALUES: &[&str; 5] = &["created", "hits", "views", "score", "likes"];
 const SORT_LABELS: &[&str] = &["Latest", "Popular", "Trend", "Recommended", "Best"];
 const DEFAULT_SORT: usize = 2;
 
@@ -169,7 +169,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(element) if element.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     normalise_whitespace(&raw)
@@ -403,7 +408,7 @@ impl Source for Photos18 {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -449,13 +454,13 @@ mod tests {
         );
         let page = parse_manga_list(&doc).unwrap();
         assert!(!page.has_next_page || page.mangas.len() == 1);
-        assert_eq!(page.mangas[0].url, "/v/GQXZ3");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Title"));
+        assert_eq!(page.mangas.first().unwrap().url, "/v/GQXZ3");
+        assert_eq!(page.mangas.first().unwrap().title.as_deref(), Some("Title"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://www.photos18.com/images/node/0/97.avif?1")
         );
-        assert_eq!(page.mangas[0].genre.as_deref(), Some("Genre"));
+        assert_eq!(page.mangas.first().unwrap().genre.as_deref(), Some("Genre"));
     }
 
     #[test]

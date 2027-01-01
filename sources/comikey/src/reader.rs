@@ -4,8 +4,8 @@ use ext_common::webview::with_session;
 use serde::Deserialize;
 use url::Url;
 
-pub const POLL: &str = "window.__comikeyPayload || null";
-pub fn script(base: &str) -> String {
+pub(crate) const POLL: &str = "window.__comikeyPayload || null";
+pub(crate) fn script(base: &str) -> String {
     r##"(() => {
     if (location.origin !== "ORIGIN" || window !== window.top) return;
     const finish = result => { window.__comikeyPayload ??= result; };
@@ -52,7 +52,7 @@ pub fn script(base: &str) -> String {
 })()"##.replace("ORIGIN",base)
 }
 
-pub fn requested_with(mut seed: u64) -> String {
+pub(crate) fn requested_with(mut seed: u64) -> String {
     (0..16)
         .map(|_| {
             seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
@@ -61,7 +61,7 @@ pub fn requested_with(mut seed: u64) -> String {
         .collect()
 }
 
-pub async fn pages(
+pub(crate) async fn pages(
     view: &dyn WebView,
     base: &str,
     path: &str,
@@ -126,10 +126,10 @@ struct Image {
     height: i32,
     width: i32,
     #[serde(default)]
-    alternate: Vec<Image>,
+    alternate: Vec<Self>,
 }
 
-pub fn parse(raw: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse(raw: &str) -> Result<Vec<Page>, SourceError> {
     let payload: Payload = serde_json::from_str(raw).map_err(|e| error(e.to_string()))?;
     if let Some(message) = payload.error {
         return Err(error(message));

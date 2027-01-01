@@ -7,12 +7,12 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_UNKNOWN: i32 = 0;
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub props: PropsDto,
 }
 
 #[derive(Deserialize)]
-pub struct PropsDto {
+pub(crate) struct PropsDto {
     #[serde(default)]
     pub paginate: Option<PaginateDto>,
     #[serde(default, rename = "popularManga")]
@@ -30,14 +30,14 @@ pub struct PropsDto {
 }
 
 #[derive(Deserialize)]
-pub struct PaginateDto {
+pub(crate) struct PaginateDto {
     pub data: Vec<MangaDto>,
     #[serde(default)]
     pub next_page_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub name: String,
     pub slug: String,
     #[serde(default)]
@@ -57,7 +57,7 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub name: String,
     pub slug: String,
     #[serde(default)]
@@ -65,18 +65,18 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ArtistDto {
+pub(crate) struct ArtistDto {
     pub name: String,
 }
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let artist = self.artists.as_ref().map(|artists| {
             artists
                 .iter()
@@ -117,7 +117,7 @@ impl MangaDto {
     }
 
     #[must_use]
-    pub fn to_list_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_list_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.name.clone()),
@@ -131,7 +131,7 @@ impl MangaDto {
 }
 
 #[must_use]
-pub fn fix_image_url(base_url: &str, url: Option<&str>) -> Option<String> {
+pub(crate) fn fix_image_url(base_url: &str, url: Option<&str>) -> Option<String> {
     let url = url.map(str::trim).filter(|url| !url.is_empty())?;
     if url.starts_with("http") {
         Some(url.to_owned())
@@ -143,7 +143,7 @@ pub fn fix_image_url(base_url: &str, url: Option<&str>) -> Option<String> {
 }
 
 #[must_use]
-pub fn html_text(html: &str) -> String {
+pub(crate) fn html_text(html: &str) -> String {
     let raw: String = Html::parse_document(html).root_element().text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }

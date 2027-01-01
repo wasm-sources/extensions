@@ -177,7 +177,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -268,7 +273,7 @@ fn to_smanga(
     let artist = tags.and_then(|tags| tags.select(&selector("h4 a").ok()?).next().map(jsoup_text));
     let artist = artist.map(|text| {
         text.strip_suffix(" porn pics")
-            .map_or(text.clone(), str::to_owned)
+            .map_or_else(|| text.clone(), str::to_owned)
     });
     let genre = match tags {
         Some(tags) => tag_list(tags, "h6 a")?,
@@ -285,7 +290,7 @@ fn to_smanga(
         title: Some(
             title
                 .strip_suffix(" yes porn pics xxx")
-                .map_or(title.clone(), str::to_owned),
+                .map_or_else(|| title.clone(), str::to_owned),
         ),
         thumbnail_url,
         author,
@@ -419,7 +424,7 @@ impl Source for YesPornPics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -461,7 +466,10 @@ mod tests {
         );
         let base = Url::parse("https://yespornpics.com/").expect("base");
         let page = to_mangas_page(&document, &base).expect("page");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Some Girl"));
-        assert_eq!(page.mangas[0].url, "/sex/x");
+        assert_eq!(
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("Some Girl")
+        );
+        assert_eq!(page.mangas.first().unwrap().url, "/sex/x");
     }
 }

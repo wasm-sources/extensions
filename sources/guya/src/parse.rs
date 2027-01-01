@@ -4,7 +4,7 @@ use scraper::{ElementRef, Html, Node};
 
 use crate::dto::{ChapterDto, SeriesDetailsDto, SeriesDto};
 
-pub fn clean_description(raw: &str) -> String {
+pub(crate) fn clean_description(raw: &str) -> String {
     if !raw.contains('<') {
         return raw.to_owned();
     }
@@ -41,7 +41,11 @@ fn collect_text_without_links(element: ElementRef<'_>, out: &mut String) {
                     push_space(out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -95,7 +99,7 @@ fn append_normalized_whitespace(out: &mut String, text: &str) {
 }
 
 #[must_use]
-pub fn to_cover_url(base_url: &str, cover: &str) -> Option<String> {
+pub(crate) fn to_cover_url(base_url: &str, cover: &str) -> Option<String> {
     if cover.starts_with("http") {
         Some(cover.to_owned())
     } else if cover.starts_with('/') {
@@ -108,7 +112,7 @@ pub fn to_cover_url(base_url: &str, cover: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn series_to_manga(base_url: &str, title: String, series: &SeriesDto) -> SManga {
+pub(crate) fn series_to_manga(base_url: &str, title: String, series: &SeriesDto) -> SManga {
     SManga {
         url: series.slug.clone(),
         title: Some(title),
@@ -124,7 +128,7 @@ pub fn series_to_manga(base_url: &str, title: String, series: &SeriesDto) -> SMa
 }
 
 #[must_use]
-pub fn details_to_manga(base_url: &str, series: &SeriesDetailsDto) -> SManga {
+pub(crate) fn details_to_manga(base_url: &str, series: &SeriesDetailsDto) -> SManga {
     SManga {
         url: series.slug.clone(),
         title: Some(series.title.clone()),
@@ -139,7 +143,7 @@ pub fn details_to_manga(base_url: &str, series: &SeriesDetailsDto) -> SManga {
     }
 }
 
-pub fn parse_chapter_list(
+pub(crate) fn parse_chapter_list(
     series: &SeriesDetailsDto,
     manga_url: &str,
     preferred: Option<&str>,
@@ -243,7 +247,7 @@ fn get_best_scanlator<'a>(
         .ok_or_else(|| SourceError::Other("chapter has no groups".to_owned()))
 }
 
-pub fn build_page_list(
+pub(crate) fn build_page_list(
     base_url: &str,
     series: &SeriesDetailsDto,
     chapter: &SChapter,
@@ -287,7 +291,10 @@ pub fn build_page_list(
         .collect()
 }
 
-pub fn filter_by_lang_suffix(lang: &str, page: MangasPage) -> Result<MangasPage, SourceError> {
+pub(crate) fn filter_by_lang_suffix(
+    lang: &str,
+    page: MangasPage,
+) -> Result<MangasPage, SourceError> {
     let mangas = match lang {
         "en" => page
             .mangas

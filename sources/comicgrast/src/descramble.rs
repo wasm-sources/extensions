@@ -17,10 +17,15 @@ struct Slice {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "image dimensions are far below f32's exact integer range"
 )]
-pub fn unscramble(image: &[u8], slice_count: f32, seed: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn unscramble(
+    image: &[u8],
+    slice_count: f32,
+    seed: &str,
+) -> Result<Vec<u8>, SourceError> {
     let source = ImageReader::new(Cursor::new(image))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(error.to_string()))?
@@ -46,8 +51,11 @@ fn unscramble_image(source: &RgbaImage, slice_size: f32, seed: &str) -> RgbaImag
         let mut rng = SeedRandom::new(seed);
         let shuffled = rng.shuffle(group.len());
         let cols = cols_in_group(&group);
-        let group_x = group[0].x;
-        let group_y = group[0].y;
+        let Some(first) = group.first() else {
+            continue;
+        };
+        let group_x = first.x;
+        let group_y = first.y;
         for (dest, source_index) in group.iter().zip(shuffled) {
             let row = i64::try_from(source_index / cols).unwrap_or(0);
             let col = i64::try_from(source_index % cols).unwrap_or(0);
@@ -97,7 +105,10 @@ fn cols_in_group(group: &[Slice]) -> usize {
     if group.len() == 1 {
         return 1;
     }
-    let first_y = group[0].y;
+    let Some(first) = group.first() else {
+        return 0;
+    };
+    let first_y = first.y;
     group
         .iter()
         .position(|slice| slice.y != first_y)
@@ -105,6 +116,7 @@ fn cols_in_group(group: &[Slice]) -> usize {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_precision_loss,
     reason = "slice geometry follows the Kotlin Float and Int arithmetic of the original"
@@ -138,8 +150,12 @@ fn slices(width: i64, height: i64, slice_size: f32) -> Vec<Vec<Slice>> {
             width: w,
             height: h,
         };
-        if let Some(position) = keys.iter().position(|existing| *existing == key) {
-            groups[position].push(slice);
+        if let Some(group) = keys
+            .iter()
+            .position(|existing| *existing == key)
+            .and_then(|position| groups.get_mut(position))
+        {
+            group.push(slice);
         } else {
             keys.push(key);
             groups.push(vec![slice]);

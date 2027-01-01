@@ -12,7 +12,7 @@ static DESCRIPTION_PREFIX_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::
 
 const NEXT_PAGE: &str = "ul.ne-pe li.next:not(.disabled)";
 
-pub fn parse_manga_list(document: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(document: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let preview = parse_selector("div.preview")?;
     let name = parse_selector("div.name")?;
     let anchor = parse_selector("a")?;
@@ -43,7 +43,7 @@ pub fn parse_manga_list(document: &Html, base: &Url) -> Result<MangasPage, Sourc
     })
 }
 
-pub fn parse_manga_update(
+pub(crate) fn parse_manga_update(
     document: &Html,
     base: &Url,
     response_url: &str,
@@ -70,7 +70,7 @@ pub fn parse_manga_update(
     Ok((manga, chapter))
 }
 
-pub fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let image = parse_selector("div.grid div.image img")?;
     Ok(document
         .select(&image)

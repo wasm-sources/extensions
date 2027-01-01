@@ -28,7 +28,7 @@ const BASE_URL: &str = "https://qtoon.org";
 const BASE_HOST: &str = "qtoon.org";
 const SOURCE_NAME: &str = "Qtoon (unoriginal)";
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 4] = &[
     ("Latest", "latest"),
     ("Most popular", "popular"),
     ("Top rated", "rating"),
@@ -39,7 +39,7 @@ const SERIES_PATHS: &[&str] = &["manga", "manhwa", "manhua", "novel", "comic", "
 
 const FLAGS: &[(&str, &str)] = &[("en", "us"), ("es", "es"), ("fr", "fr"), ("pt-BR", "br")];
 
-const LANGS: &[(&str, i64)] = &[
+const LANGS: &[(&str, i64); 4] = &[
     ("en", 7_737_368_858_056_367_259),
     ("es", 2_899_806_380_745_042_388),
     ("fr", 632_251_902_725_479_642),
@@ -338,7 +338,7 @@ impl Source for QtoonUnoriginal {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

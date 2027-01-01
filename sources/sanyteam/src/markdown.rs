@@ -16,7 +16,7 @@ static MARKDOWN_ORDERED_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^(\d{1,9})([.)])([ \t\r\n]|$)").ok());
 static MARKDOWN_BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -27,20 +27,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -48,7 +53,7 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-pub fn encode_markdown_url(url: &str) -> String {
+pub(crate) fn encode_markdown_url(url: &str) -> String {
     url.replace(' ', "%20")
         .replace('(', "%28")
         .replace(')', "%29")
@@ -129,7 +134,7 @@ fn is_block(name: &str) -> bool {
     BLOCK_TAGS.contains(&name)
 }
 
-pub fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     let mut out = String::new();
     append_children(&mut out, el, false, base);
     post_process(&out)
@@ -139,11 +144,10 @@ fn post_process(raw: &str) -> String {
     let without_trailing = strip_line_end_space(raw);
     let without_indent = strip_line_start_space(&without_trailing);
     let collapsed = collapse_inner_space(&without_indent);
-    let blank_lines = MARKDOWN_BLANK_LINES
-        .as_ref()
-        .map_or(collapsed.clone(), |re| {
-            re.replace_all(&collapsed, "\n\n").into_owned()
-        });
+    let blank_lines = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+        || collapsed.clone(),
+        |re| re.replace_all(&collapsed, "\n\n").into_owned(),
+    );
     escape_backticks(trim_space(&blank_lines))
 }
 
@@ -229,7 +233,11 @@ fn append_children(out: &mut String, el: ElementRef<'_>, bold: bool, base: &Url)
                     append_element(out, child_el, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -292,7 +300,12 @@ fn append_emphasis(out: &mut String, el: ElementRef<'_>, marker: &str, bold: boo
     out.push_str(leading_whitespace(&content));
     let next_char = el.next_sibling().and_then(|sibling| match sibling.value() {
         Node::Text(node) => normalise_whitespace(node.text.as_ref()).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(out.chars().next_back().is_some_and(char::is_alphanumeric)
         && text.chars().next().is_some_and(is_punctuation));
@@ -354,7 +367,11 @@ fn append_list(out: &mut String, el: ElementRef<'_>, ordered: bool, bold: bool, 
                     append_element(out, child_el, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }
@@ -387,13 +404,13 @@ fn append_list(out: &mut String, el: ElementRef<'_>, ordered: bool, bold: bool, 
     out.push('\n');
 }
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -409,11 +426,11 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
+    pub(crate) fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|el| element_to_markdown(el, base)));
     }
 
-    pub fn alt_titles(&mut self, titles: &[&str]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[&str]) {
         let mut seen: Vec<&str> = Vec::new();
         let mut items: Vec<String> = Vec::new();
         for title in titles {
@@ -428,7 +445,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

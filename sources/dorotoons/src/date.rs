@@ -6,7 +6,7 @@ use regex::Regex;
 static RELATIVE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^(\d+)(mo|m|h|d|w|y) ago$").ok());
 
-pub fn parse_relative(text: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative(text: Option<&str>, now_ms: i64) -> i64 {
     let Some(text) = text.map(str::trim) else {
         return 0;
     };

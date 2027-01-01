@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
-pub struct SeriesCard {
+pub(crate) struct SeriesCard {
     pub slug: String,
     pub title: String,
     pub cover: Option<String>,
@@ -11,7 +11,7 @@ pub struct SeriesCard {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Series {
+pub(crate) struct Series {
     pub slug: String,
     pub title: String,
     pub alt_titles: Vec<String>,
@@ -28,7 +28,7 @@ pub struct Series {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub slug: String,
     pub number: f32,
     pub released_at: Option<String>,
@@ -37,12 +37,12 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapter {
+pub(crate) struct ReaderChapter {
     pub pages: Vec<ReaderPage>,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderPage {
+pub(crate) struct ReaderPage {
     pub url: String,
     pub width: f64,
     pub height: f64,
@@ -50,7 +50,7 @@ pub struct ReaderPage {
 }
 
 #[derive(Serialize)]
-pub struct PageOverlay {
+pub(crate) struct PageOverlay {
     pub width: f64,
     pub height: f64,
     pub svg: String,

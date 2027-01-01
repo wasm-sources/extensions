@@ -43,17 +43,17 @@ const FLAG_UTF8: u16 = 0x0800;
 const METHOD_STORED: i32 = 0;
 const METHOD_DEFLATE: i32 = 8;
 
-pub const MAX_EOCD_SEARCH: i64 = 22 + 0xFFFF + 1;
+pub(crate) const MAX_EOCD_SEARCH: i64 = 22 + 0xFFFF + 1;
 
 #[derive(Debug)]
-pub struct Entry {
+pub(crate) struct Entry {
     pub name: String,
     pub method: i32,
     pub compressed_size: i64,
     pub local_header_offset: i64,
 }
 
-pub struct Location {
+pub(crate) struct Location {
     pub bytes: Option<Vec<u8>>,
     pub range_start: i64,
     pub range_end: i64,
@@ -73,18 +73,30 @@ fn error(message: &str) -> SourceError {
 
 fn read_u16(data: &[u8], at: usize) -> Option<u16> {
     let bytes = data.get(at..at + 2)?;
-    Some(u16::from_le_bytes([bytes[0], bytes[1]]))
+    Some(u16::from_le_bytes([*bytes.first()?, *bytes.get(1)?]))
 }
 
 fn read_u32(data: &[u8], at: usize) -> Option<u32> {
     let bytes = data.get(at..at + 4)?;
-    Some(u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]))
+    Some(u32::from_le_bytes([
+        *bytes.first()?,
+        *bytes.get(1)?,
+        *bytes.get(2)?,
+        *bytes.get(3)?,
+    ]))
 }
 
 fn read_u64(data: &[u8], at: usize) -> Option<u64> {
     let bytes = data.get(at..at + 8)?;
     Some(u64::from_le_bytes([
-        bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
+        *bytes.first()?,
+        *bytes.get(1)?,
+        *bytes.get(2)?,
+        *bytes.get(3)?,
+        *bytes.get(4)?,
+        *bytes.get(5)?,
+        *bytes.get(6)?,
+        *bytes.get(7)?,
     ]))
 }
 
@@ -140,7 +152,7 @@ fn find_zip64_record(tail: &[u8], end: usize) -> Option<usize> {
     })
 }
 
-pub fn locate(tail: &[u8], total: i64) -> Result<Location, SourceError> {
+pub(crate) fn locate(tail: &[u8], total: i64) -> Result<Location, SourceError> {
     let tail_start = total - i64::try_from(tail.len()).unwrap_or(0);
     let eocd = find_eocd(tail)?;
     let zip_start = tail_start + eocd.record_offset - eocd.cd_size - eocd.cd_offset;
@@ -169,7 +181,7 @@ pub fn locate(tail: &[u8], total: i64) -> Result<Location, SourceError> {
     })
 }
 
-pub fn parse_directory(cd: &[u8], zip_start: i64) -> Result<Vec<Entry>, SourceError> {
+pub(crate) fn parse_directory(cd: &[u8], zip_start: i64) -> Result<Vec<Entry>, SourceError> {
     let mut entries = Vec::new();
     let mut position = 0;
     while position + CDH_MIN_LEN <= cd.len() && read_u32(cd, position) == Some(CDH_SIG) {
@@ -182,8 +194,12 @@ pub fn parse_directory(cd: &[u8], zip_start: i64) -> Result<Vec<Entry>, SourceEr
         if header_end > cd.len() {
             return Err(error("Truncated central directory"));
         }
-        let stored_name = &cd[name_start..name_start + name_len];
-        let extra = &cd[name_start + name_len..name_start + name_len + extra_len];
+        let stored_name = cd
+            .get(name_start..name_start + name_len)
+            .ok_or_else(|| SourceError::Other("invalid cd index".to_owned()))?;
+        let extra = cd
+            .get(name_start + name_len..name_start + name_len + extra_len)
+            .ok_or_else(|| SourceError::Other("invalid cd index".to_owned()))?;
 
         let mut compressed = i64::from(
             read_u32(cd, position + CDH_COMPRESSED_SIZE_OFFSET).unwrap_or(ZIP64_SENTINEL),
@@ -244,7 +260,7 @@ fn extra_field(extra: &[u8], id: u16) -> Option<&[u8]> {
             return None;
         }
         if read_u16(extra, position)? == id {
-            return Some(&extra[start..end]);
+            return extra.get(start..end);
         }
         position = end;
     }
@@ -252,16 +268,20 @@ fn extra_field(extra: &[u8], id: u16) -> Option<&[u8]> {
 }
 
 fn unicode_path(field: &[u8], stored_name: &[u8]) -> Option<String> {
-    if field.len() < UNICODE_PATH_NAME_OFFSET || field[0] != UNICODE_PATH_VERSION {
+    if field.len() < UNICODE_PATH_NAME_OFFSET || *field.first()? != UNICODE_PATH_VERSION {
         return None;
     }
     let crc = read_u32(field, 1)?;
     if crc != crc32(stored_name) {
         return None;
     }
-    Some(String::from_utf8_lossy(&field[UNICODE_PATH_NAME_OFFSET..]).into_owned())
+    Some(String::from_utf8_lossy(field.get(UNICODE_PATH_NAME_OFFSET..)?).into_owned())
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The low byte selects one of 256 entries in the CRC table"
+)]
 fn crc32(data: &[u8]) -> u32 {
     let mut table = [0_u32; 256];
     for (index, slot) in table.iter_mut().enumerate() {
@@ -277,12 +297,16 @@ fn crc32(data: &[u8]) -> u32 {
     }
     let mut crc = 0xFFFF_FFFF_u32;
     for byte in data {
-        crc = table[((crc ^ u32::from(*byte)) & 0xFF) as usize] ^ (crc >> 8);
+        crc = table[usize::from((crc ^ u32::from(*byte)).to_le_bytes()[0])] ^ (crc >> 8);
     }
     crc ^ 0xFFFF_FFFF
 }
 
-pub fn read_entry(data: &[u8], compressed_size: i64, method: i32) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn read_entry(
+    data: &[u8],
+    compressed_size: i64,
+    method: i32,
+) -> Result<Vec<u8>, SourceError> {
     if method != METHOD_STORED && method != METHOD_DEFLATE {
         return Err(error("Unsupported ZIP method"));
     }
@@ -296,13 +320,13 @@ pub fn read_entry(data: &[u8], compressed_size: i64, method: i32) -> Result<Vec<
     let name_len = usize::from(read_u16(data, LFH_NAME_LEN_OFFSET).unwrap_or(0));
     let extra_len = usize::from(read_u16(data, LFH_EXTRA_LEN_OFFSET).unwrap_or(0));
     let start = LFH_MIN_LEN + name_len + extra_len;
-    let size = usize::try_from(compressed_size).map_err(|_| error("Invalid entry size"))?;
+    let size = usize::try_from(compressed_size).map_err(|_error| error("Invalid entry size"))?;
     let payload = data
         .get(start..start + size)
         .ok_or_else(|| error("Entry data is truncated"))?;
     if method == METHOD_DEFLATE {
         return miniz_oxide::inflate::decompress_to_vec(payload)
-            .map_err(|_| error("Failed to inflate the entry"));
+            .map_err(|_error| error("Failed to inflate the entry"));
     }
     Ok(payload.to_vec())
 }
@@ -324,9 +348,12 @@ mod tests {
     #[test]
     fn stored_entries_pass_through() {
         let mut header = vec![0_u8; 30];
-        header[0..4].copy_from_slice(&LFH_SIG.to_le_bytes());
-        header[26] = 3;
-        header[28] = 0;
+        header
+            .get_mut(0..4)
+            .unwrap()
+            .copy_from_slice(&LFH_SIG.to_le_bytes());
+        *header.get_mut(26).unwrap() = 3;
+        *header.get_mut(28).unwrap() = 0;
         let mut data = header;
         data.extend_from_slice(b"abc");
         data.extend_from_slice(b"hello");

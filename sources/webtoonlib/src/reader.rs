@@ -57,8 +57,8 @@ impl ManifestPage {
     }
 }
 
-pub const HTML: &str = r#"<!doctype html><link rel="icon" href="data:,"><canvas></canvas>"#;
-pub fn script(image: &Fetched, bubbles: &[Value]) -> String {
+pub(crate) const HTML: &str = r#"<!doctype html><link rel="icon" href="data:,"><canvas></canvas>"#;
+pub(crate) fn script(image: &Fetched, bubbles: &[Value]) -> String {
     let mime = if image.content_type.starts_with("image/") {
         &image.content_type
     } else {

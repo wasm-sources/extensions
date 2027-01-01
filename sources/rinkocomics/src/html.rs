@@ -2,36 +2,41 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(String::from),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -50,7 +55,7 @@ pub fn strip_domain(raw_url: &str) -> String {
 }
 
 #[must_use]
-pub fn largest_image(el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn largest_image(el: ElementRef<'_>) -> Option<String> {
     let srcset = el.attr("srcset")?;
     srcset
         .split(", ")
@@ -66,16 +71,16 @@ pub fn largest_image(el: ElementRef<'_>) -> Option<String> {
 }
 
 #[must_use]
-pub fn http_url(value: &str) -> Option<Url> {
+pub(crate) fn http_url(value: &str) -> Option<Url> {
     let url = Url::parse(value.trim()).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
 }
 
-pub fn next_element_sibling(el: ElementRef<'_>) -> Option<ElementRef<'_>> {
+pub(crate) fn next_element_sibling(el: ElementRef<'_>) -> Option<ElementRef<'_>> {
     el.next_siblings().find_map(ElementRef::wrap)
 }
 
-pub fn document_info(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn document_info(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     let terms = parse_selector("main dt")?;
     for term in doc.select(&terms) {
         if !own_text(term)

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Tüm Türler", "all"),
     ("Aksiyon", "68845665ba4508edd90b6803"),
     ("Bilim Kurgu", "68853016cca6c27536e02435"),
@@ -31,7 +31,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Çıplaklık", "68844e4aba4508edd90b6750"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Tüm Durumlar", "all"),
     ("Devam Ediyor", "ongoing"),
     ("Tamamlandı", "completed"),
@@ -39,13 +39,13 @@ pub const STATUSES: &[(&str, &str)] = &[
     ("Ara Verildi", "hiatus"),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Tüm Tipler", "all"),
     ("Manga", "manga"),
     ("Webtoon", "webtoon"),
 ];
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("En Yeni", "newest"),
     ("En Eski", "oldest"),
     ("A-Z", "name_asc"),
@@ -54,7 +54,7 @@ pub const SORTS: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn build() -> Vec<Filter> {
+pub(crate) fn build() -> Vec<Filter> {
     vec![
         select("Tür", GENRES, 0),
         select("Durum", STATUSES, 0),
@@ -72,7 +72,7 @@ fn select(name: &str, pairs: &[(&str, &str)], default: i32) -> Filter {
 }
 
 #[must_use]
-pub fn selected(pairs: &[(&str, &str)], changes: &[FilterChange], at: usize) -> String {
+pub(crate) fn selected(pairs: &[(&str, &str)], changes: &[FilterChange], at: usize) -> String {
     let state = changes
         .iter()
         .rev()
@@ -82,7 +82,7 @@ pub fn selected(pairs: &[(&str, &str)], changes: &[FilterChange], at: usize) -> 
         .and_then(|state| usize::try_from(state).ok())
         .filter(|index| *index < pairs.len())
         .unwrap_or_default();
-    pairs[index].1.to_owned()
+    pairs.get(index).map_or("", |pair| pair.1).to_owned()
 }
 
 #[cfg(test)]

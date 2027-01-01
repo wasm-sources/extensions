@@ -362,7 +362,12 @@ fn details_description(document: &Html) -> Result<String, SourceError> {
                         .attr("href")
                         .is_some_and(|href| href.contains("/tag"))
             }
-            _ => false,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Text(_)
+            | scraper::Node::ProcessingInstruction(_) => false,
         });
         if tagged {
             continue;
@@ -550,7 +555,7 @@ impl Source for HentaiLoop {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

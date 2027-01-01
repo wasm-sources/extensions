@@ -1,13 +1,13 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const LATEST_DEFAULT_SORT_BY_STATE: usize = 3;
-pub const POPULAR_DEFAULT_SORT_BY_STATE: usize = 0;
+pub(crate) const LATEST_DEFAULT_SORT_BY_STATE: usize = 3;
+pub(crate) const POPULAR_DEFAULT_SORT_BY_STATE: usize = 0;
 
-pub const LATEST_REQUEST_TYPE: &str = "Latest";
-pub const POPULAR_REQUEST_TYPE: &str = "Popular";
-pub const SEARCH_REQUEST_TYPE: &str = "Search";
+pub(crate) const LATEST_REQUEST_TYPE: &str = "Latest";
+pub(crate) const POPULAR_REQUEST_TYPE: &str = "Popular";
+pub(crate) const SEARCH_REQUEST_TYPE: &str = "Search";
 
-pub const SORT_BY: &[(&str, &str, &str)] = &[
+pub(crate) const SORT_BY: &[(&str, &str, &str)] = &[
     (POPULAR_REQUEST_TYPE, "Total Views", "totalcount_1"),
     (POPULAR_REQUEST_TYPE, "Views Today", "daycount"),
     (POPULAR_REQUEST_TYPE, "Last Viewed", "timestamp"),
@@ -17,9 +17,9 @@ pub const SORT_BY: &[(&str, &str, &str)] = &[
     (SEARCH_REQUEST_TYPE, "Author", "author"),
 ];
 
-pub const SORT_ORDERS: &[(&str, &str)] = &[("Descending", "DESC"), ("Ascending", "ASC")];
+pub(crate) const SORT_ORDERS: &[(&str, &str); 2] = &[("Descending", "DESC"), ("Ascending", "ASC")];
 
-pub const POPULAR_TYPES: &[(&str, &str)] = &[
+pub(crate) const POPULAR_TYPES: &[(&str, &str); 6] = &[
     ("Comics", "1"),
     ("Hentai Manga", "2"),
     ("Cartoon Pictures", "3"),
@@ -28,7 +28,7 @@ pub const POPULAR_TYPES: &[(&str, &str)] = &[
     ("Author Albums", "11"),
 ];
 
-pub const LATEST_TYPES: &[(&str, &str)] = &[
+pub(crate) const LATEST_TYPES: &[(&str, &str); 5] = &[
     ("Comics", "1"),
     ("Hentai Manga", "2"),
     ("Cartoon Pictures", "3"),
@@ -36,7 +36,7 @@ pub const LATEST_TYPES: &[(&str, &str)] = &[
     ("Author Albums", "10"),
 ];
 
-pub const SEARCH_TYPES: &[(&str, &str)] = &[
+pub(crate) const SEARCH_TYPES: &[(&str, &str); 7] = &[
     ("Comics", "1"),
     ("Hentai Manga", "2"),
     ("Gay Comics", "3"),
@@ -46,7 +46,7 @@ pub const SEARCH_TYPES: &[(&str, &str)] = &[
     ("Humor", "13"),
 ];
 
-pub const TEXT_FILTERS: &[(&str, &str)] = &[
+pub(crate) const TEXT_FILTERS: &[(&str, &str)] = &[
     ("Comic Tags", "category"),
     ("Comic Characters", "characters"),
     ("Comic Authors", "authors_comics"),
@@ -72,7 +72,7 @@ fn labels(options: &[(&str, &str)]) -> Vec<String> {
 }
 
 #[must_use]
-pub fn filter_list(sort_by_state: usize) -> Vec<Filter> {
+pub(crate) fn filter_list(sort_by_state: usize) -> Vec<Filter> {
     let sort_values = SORT_BY
         .iter()
         .map(|(request_type, label, _)| format!("[{request_type}] {label}"))
@@ -143,32 +143,44 @@ fn state_at(changes: &[FilterChange], position: i32, count: usize) -> usize {
 }
 
 #[must_use]
-pub fn sort_by_state(changes: &[FilterChange]) -> usize {
+pub(crate) fn sort_by_state(changes: &[FilterChange]) -> usize {
     state_at(changes, 1, SORT_BY.len())
 }
 
 #[must_use]
-pub fn sort_order(changes: &[FilterChange]) -> &'static str {
-    SORT_ORDERS[state_at(changes, 3, SORT_ORDERS.len())].1
+pub(crate) fn sort_order(changes: &[FilterChange]) -> &'static str {
+    SORT_ORDERS
+        .get(state_at(changes, 3, SORT_ORDERS.len()))
+        .unwrap_or(&SORT_ORDERS[0])
+        .1
 }
 
 #[must_use]
-pub fn popular_type(changes: &[FilterChange]) -> &'static str {
-    POPULAR_TYPES[state_at(changes, 5, POPULAR_TYPES.len())].1
+pub(crate) fn popular_type(changes: &[FilterChange]) -> &'static str {
+    POPULAR_TYPES
+        .get(state_at(changes, 5, POPULAR_TYPES.len()))
+        .unwrap_or(&POPULAR_TYPES[0])
+        .1
 }
 
 #[must_use]
-pub fn latest_type(changes: &[FilterChange]) -> &'static str {
-    LATEST_TYPES[state_at(changes, 6, LATEST_TYPES.len())].1
+pub(crate) fn latest_type(changes: &[FilterChange]) -> &'static str {
+    LATEST_TYPES
+        .get(state_at(changes, 6, LATEST_TYPES.len()))
+        .unwrap_or(&LATEST_TYPES[0])
+        .1
 }
 
 #[must_use]
-pub fn search_type(changes: &[FilterChange]) -> &'static str {
-    SEARCH_TYPES[state_at(changes, 7, SEARCH_TYPES.len())].1
+pub(crate) fn search_type(changes: &[FilterChange]) -> &'static str {
+    SEARCH_TYPES
+        .get(state_at(changes, 7, SEARCH_TYPES.len()))
+        .unwrap_or(&SEARCH_TYPES[0])
+        .1
 }
 
 #[must_use]
-pub fn text_searches(changes: &[FilterChange]) -> Vec<(&'static str, Vec<String>)> {
+pub(crate) fn text_searches(changes: &[FilterChange]) -> Vec<(&'static str, Vec<String>)> {
     let mut out = Vec::new();
     for (index, (_, uri)) in TEXT_FILTERS.iter().enumerate() {
         let Ok(offset) = i32::try_from(index) else {
@@ -190,7 +202,7 @@ pub fn text_searches(changes: &[FilterChange]) -> Vec<(&'static str, Vec<String>
 }
 
 #[must_use]
-pub fn state_uris(text: &str) -> Vec<String> {
+pub(crate) fn state_uris(text: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for part in text.split(',').filter(|part| !part.is_empty()) {
         let cleaned: String = part
@@ -214,30 +226,54 @@ mod tests {
     fn filter_list_matches_the_original_order() {
         let filters = filter_list(POPULAR_DEFAULT_SORT_BY_STATE);
         assert_eq!(filters.len(), 25);
-        match &filters[1] {
+        match filters.get(1).unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Sort By");
-                assert_eq!(values[0], "[Popular] Total Views");
-                assert_eq!(values[6], "[Search] Author");
+                assert_eq!(*values.first().unwrap(), "[Popular] Total Views");
+                assert_eq!(*values.get(6).unwrap(), "[Search] Author");
             }
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match &filters[3] {
+        match filters.get(3).unwrap() {
             Filter::Select { name, .. } => assert_eq!(name, "Order By"),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match &filters[12] {
+        match filters.get(12).unwrap() {
             Filter::Text { name, .. } => assert_eq!(name, "Comic Tags"),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 
     #[test]
     fn sort_by_defaults_follow_the_state() {
         let latest = filter_list(LATEST_DEFAULT_SORT_BY_STATE);
-        match &latest[1] {
+        match latest.get(1).unwrap() {
             Filter::Select { default, .. } => assert_eq!(*default, 3),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 
@@ -255,7 +291,13 @@ mod tests {
             select_state: Some(4),
             ..FilterChange::default()
         }];
-        assert_eq!(SORT_BY[sort_by_state(&changes)].0, LATEST_REQUEST_TYPE);
-        assert_eq!(SORT_BY[sort_by_state(&[])].0, POPULAR_REQUEST_TYPE);
+        assert_eq!(
+            SORT_BY.get(sort_by_state(&changes)).unwrap().0,
+            LATEST_REQUEST_TYPE
+        );
+        assert_eq!(
+            SORT_BY.get(sort_by_state(&[])).unwrap().0,
+            POPULAR_REQUEST_TYPE
+        );
     }
 }

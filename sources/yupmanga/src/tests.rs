@@ -105,9 +105,11 @@ async fn challenge_interstitial_and_reader() -> Result<(), SourceError> {
         })
         .await?;
     assert_eq!(pages.len(), 2);
-    assert_eq!(pages[1].index, 1);
+    assert_eq!(pages.get(1).expect("expected test fixture entry").index, 1);
     assert_eq!(
-        source.image_url(&pages[1]).await?,
+        source
+            .image_url(pages.get(1).expect("expected test fixture entry"))
+            .await?,
         format!("{BASE}/image-proxy-v2.php?chapter=42&page=2&token=t%2B%2F&context=reader")
     );
     view.verify()
@@ -172,7 +174,13 @@ fn chapter_parser_keeps_stable_numbers() -> Result<(), SourceError> {
         "book",
     )?;
     assert_eq!(chapters.len(), 1);
-    assert_eq!(chapters[0].url, "01.50#book");
-    assert_eq!(chapters[0].name, "A & B");
+    assert_eq!(
+        chapters.first().expect("expected test fixture entry").url,
+        "01.50#book"
+    );
+    assert_eq!(
+        chapters.first().expect("expected test fixture entry").name,
+        "A & B"
+    );
     Ok(())
 }

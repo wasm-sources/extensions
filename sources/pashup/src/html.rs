@@ -55,7 +55,7 @@ const BLOCKS: &[&str] = &[
     "br",
 ];
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let mut out = String::new();
     walk(element, &mut out);
     while out.ends_with(' ') {
@@ -64,7 +64,7 @@ pub fn jsoup_text(element: ElementRef<'_>) -> String {
     out
 }
 
-pub fn fragment_text(fragment: &str) -> String {
+pub(crate) fn fragment_text(fragment: &str) -> String {
     let doc = Html::parse_fragment(fragment);
     let body = scraper::Selector::parse("body").ok();
     match body.and_then(|selector| doc.select(&selector).next()) {
@@ -89,7 +89,11 @@ fn walk(element: ElementRef<'_>, out: &mut String) {
                     push_space(out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

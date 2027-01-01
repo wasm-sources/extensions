@@ -188,6 +188,7 @@ impl Source for Webfandom {
             }
         } else {
             out.extend(cache.iter().map(Group::filter));
+            drop(cache);
         }
         Ok(out)
     }
@@ -206,7 +207,7 @@ impl Source for Webfandom {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

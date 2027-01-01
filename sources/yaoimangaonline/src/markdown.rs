@@ -17,7 +17,7 @@ static ORDERED: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?m)^([0-9]{1,9})([.)])(\s|$)").ok());
 static BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub fn render(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn render(element: ElementRef<'_>, base: &Url) -> String {
     let raw = children(element, false, base);
     let cleaned = raw.lines().map(clean_line).collect::<Vec<_>>().join("\n");
     let cleaned = replace(BLANK_LINES.as_ref(), &cleaned, "\n\n");
@@ -94,7 +94,11 @@ fn children(element: ElementRef<'_>, bold: bool, base: &Url) -> String {
                     append_element(&mut output, child, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     output
@@ -141,7 +145,12 @@ fn emphasis(output: &mut String, element: ElementRef<'_>, marker: &str, bold: bo
     let content = children(element, bold, base);
     let next = element.next_sibling().and_then(|next| match next.value() {
         Node::Text(text) => text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     around_text(output, &content, |output, text| {
         let blocks_opening = output
@@ -179,7 +188,7 @@ fn link(output: &mut String, element: ElementRef<'_>, bold: bool, base: &Url) {
             .replace('(', "%28")
             .replace(')', "%29")
             .replace('\x60', "%60");
-        let _ = write!(output, "[{text}]({url})");
+        let _formatted = write!(output, "[{text}]({url})");
     });
 }
 
@@ -193,7 +202,12 @@ fn list(output: &mut String, element: ElementRef<'_>, bold: bool, base: &Url) {
                     append_element(output, child, bold, base);
                 }
             }
-            _ => continue,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => continue,
         }
         output.push_str("\n\n");
     }
@@ -216,7 +230,7 @@ fn list(output: &mut String, element: ElementRef<'_>, bold: bool, base: &Url) {
                 .filter(|line| !line.is_empty())
                 .collect::<Vec<_>>()
                 .join(&continuation);
-            let _ = writeln!(output, "{marker}{text}");
+            let _formatted = writeln!(output, "{marker}{text}");
         }
     }
     output.push('\n');

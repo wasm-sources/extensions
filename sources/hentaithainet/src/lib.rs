@@ -201,7 +201,7 @@ impl Source for HentaiThaiNet {
                 filters.push(tag_filter(&tags));
             }
         } else {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -352,7 +352,7 @@ impl Source for HentaiThaiNet {
         let url = self.image_url(page).await?;
         let fetched = fetch_layered_image(&self.net, &url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

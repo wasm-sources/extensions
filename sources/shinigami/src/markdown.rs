@@ -3,7 +3,7 @@ use std::fmt::Write as _;
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -11,11 +11,11 @@ pub struct MarkdownDescription {
 
 impl MarkdownDescription {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self::default()
     }
 
-    pub fn add(&mut self, section: Option<&str>) -> &mut Self {
+    pub(crate) fn add(&mut self, section: Option<&str>) -> &mut Self {
         let Some(section) = section.filter(|text| !text.trim().is_empty()) else {
             return self;
         };
@@ -47,7 +47,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         let escaped = text.map(|text| escape_markdown(text.trim()));
         match escaped {
             Some(escaped) if !escaped.trim().is_empty() => {
@@ -60,13 +60,18 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, max: u32, votes: Option<i64>) -> &mut Self {
+    pub(crate) fn rating(
+        &mut self,
+        rating: Option<f64>,
+        max: u32,
+        votes: Option<i64>,
+    ) -> &mut Self {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return self;
         };
         let mut text = format!("{} {}", rating_stars(value, max), decimal_text(value));
         if let Some(count) = votes {
-            let _ = write!(text, " ({count})");
+            let _formatted = write!(text, " ({count})");
         }
         self.add(Some(&text));
         self.last_is_inline = false;
@@ -74,7 +79,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         let text = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -82,7 +87,7 @@ impl MarkdownDescription {
         self.add_inline(text)
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
         let joined = facts
             .iter()
             .flatten()
@@ -96,7 +101,7 @@ impl MarkdownDescription {
         self.add_inline(Some(joined))
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
         let mut seen = std::collections::HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -121,7 +126,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&String> = Vec::new();
         for section in &self.sections {
             if section == SEPARATOR
@@ -144,11 +149,12 @@ impl MarkdownDescription {
 }
 
 #[must_use]
-pub fn rating_stars(rating: f64, max: u32) -> String {
+pub(crate) fn rating_stars(rating: f64, max: u32) -> String {
     let halves = f64::from(max);
     let raw = (rating * 10.0 / halves - 0.5).ceil();
     let halves = if raw.is_finite() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             clippy::cast_sign_loss,
             reason = "the value is clamped to 0..=10 before casting"
@@ -184,7 +190,7 @@ fn decimal_text(value: f64) -> String {
 }
 
 #[must_use]
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let stripped: Vec<String> = text
         .lines()
         .map(|line| line.trim_start_matches([' ', '\t']).to_owned())
@@ -262,7 +268,11 @@ fn escape_backticks(text: &str) -> String {
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     for (index, ch) in chars.iter().enumerate() {
-        if *ch == '`' && chars[index + 1..].contains(&'`') {
+        if *ch == '`'
+            && chars
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*ch);

@@ -1,13 +1,13 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct MpcResponse {
+pub(crate) struct MpcResponse {
     pub status: String,
     pub titles: Option<Vec<MpcTitle>>,
 }
 
 #[derive(Deserialize)]
-pub struct MpcTitle {
+pub(crate) struct MpcTitle {
     pub title: String,
     pub thumbnail: String,
     pub author: MpcAuthor,
@@ -16,23 +16,23 @@ pub struct MpcTitle {
 }
 
 #[derive(Deserialize)]
-pub struct MpcAuthor {
+pub(crate) struct MpcAuthor {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MpcLatestEpisode {
+pub(crate) struct MpcLatestEpisode {
     #[serde(rename = "title_connect_id")]
     pub title_connect_id: String,
 }
 
 #[derive(Deserialize)]
-pub struct MpcReaderDataPages {
+pub(crate) struct MpcReaderDataPages {
     pub pc: Vec<MpcReaderPage>,
 }
 
 #[derive(Deserialize)]
-pub struct MpcReaderPage {
+pub(crate) struct MpcReaderPage {
     #[serde(rename = "page_no")]
     pub page_no: i32,
     #[serde(rename = "image_url")]
@@ -40,7 +40,7 @@ pub struct MpcReaderPage {
 }
 
 #[derive(Deserialize)]
-pub struct MpcReaderDataTitle {
+pub(crate) struct MpcReaderDataTitle {
     pub title: String,
     pub thumbnail: String,
     #[serde(rename = "contents_id")]

@@ -6,13 +6,13 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::DigimonWeb;
 
-const LANGS: &[&str] = &["en", "ja", "zh"];
+const LANGS: &[&str; 3] = &["en", "ja", "zh"];
 
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(DigimonWeb::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(DigimonWeb::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

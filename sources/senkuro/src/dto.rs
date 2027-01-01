@@ -13,18 +13,18 @@ const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiSearchResponseDto {
+pub(crate) struct TachiyomiSearchResponseDto {
     pub manga_tachiyomi_search: TachiyomiSearchesDto,
 }
 
 #[derive(Deserialize)]
-pub struct TachiyomiSearchesDto {
+pub(crate) struct TachiyomiSearchesDto {
     pub mangas: Vec<TachiyomiSearchMangaDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiSearchMangaDto {
+pub(crate) struct TachiyomiSearchMangaDto {
     pub id: String,
     pub slug: String,
     pub titles: Option<Vec<TitleDto>>,
@@ -33,7 +33,7 @@ pub struct TachiyomiSearchMangaDto {
 
 impl TachiyomiSearchMangaDto {
     #[must_use]
-    pub fn into_smanga(self) -> SManga {
+    pub(crate) fn into_smanga(self) -> SManga {
         SManga {
             url: format!("{},,{}", self.id, self.slug),
             title: Some(pick_title(self.titles.as_deref())),
@@ -44,30 +44,30 @@ impl TachiyomiSearchMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct CoverDto {
+pub(crate) struct CoverDto {
     pub original: Option<ImageSizeDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageSizeDto {
+pub(crate) struct ImageSizeDto {
     pub url: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     pub lang: String,
     pub content: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiMangaInfoResponseDto {
+pub(crate) struct TachiyomiMangaInfoResponseDto {
     pub manga_tachiyomi_info: Option<TachiyomiMangaDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiMangaDto {
+pub(crate) struct TachiyomiMangaDto {
     pub id: String,
     pub slug: String,
     pub titles: Option<Vec<TitleDto>>,
@@ -85,7 +85,7 @@ pub struct TachiyomiMangaDto {
 
 impl TachiyomiMangaDto {
     #[must_use]
-    pub fn into_smanga(self) -> SManga {
+    pub(crate) fn into_smanga(self) -> SManga {
         let author = self.main_staff.as_ref().map(|staff| {
             staff
                 .iter()
@@ -123,7 +123,7 @@ impl TachiyomiMangaDto {
                 .collect::<Vec<_>>()
                 .join(" / ");
             if !joined.is_empty() {
-                let _ = write!(description, "Альтернативные названия:\n{joined}\n\n");
+                let _formatted = write!(description, "Альтернативные названия:\n{joined}\n\n");
             }
         }
         if let Some(desc) = self
@@ -158,38 +158,38 @@ impl TachiyomiMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct LocalizationDto {
+pub(crate) struct LocalizationDto {
     pub lang: String,
     pub description: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LabelDto {
+pub(crate) struct LabelDto {
     pub root_id: Option<String>,
     pub slug: String,
     pub titles: Vec<TitleDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MainStaffDto {
+pub(crate) struct MainStaffDto {
     pub roles: Vec<String>,
     pub person: PersonDto,
 }
 
 #[derive(Deserialize)]
-pub struct PersonDto {
+pub(crate) struct PersonDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiChaptersResponseDto {
+pub(crate) struct TachiyomiChaptersResponseDto {
     pub manga_tachiyomi_chapters: TachiyomiChaptersDto,
 }
 
 #[derive(Deserialize)]
-pub struct TachiyomiChaptersDto {
+pub(crate) struct TachiyomiChaptersDto {
     #[serde(default)]
     pub chapters: Vec<TachiyomiChapterDto>,
     #[serde(default)]
@@ -198,7 +198,7 @@ pub struct TachiyomiChaptersDto {
 
 impl TachiyomiChaptersDto {
     #[must_use]
-    pub fn into_chapters(self, manga_url: &str) -> Vec<SChapter> {
+    pub(crate) fn into_chapters(self, manga_url: &str) -> Vec<SChapter> {
         let teams_map: HashMap<&str, &str> = self
             .teams
             .iter()
@@ -238,7 +238,7 @@ impl TachiyomiChaptersDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiChapterDto {
+pub(crate) struct TachiyomiChapterDto {
     pub id: String,
     pub team_ids: Vec<String>,
     pub slug: String,
@@ -250,35 +250,35 @@ pub struct TachiyomiChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct TachiyomiTeamDto {
+pub(crate) struct TachiyomiTeamDto {
     pub id: String,
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiChapterPagesResponseDto {
+pub(crate) struct TachiyomiChapterPagesResponseDto {
     pub manga_tachiyomi_chapter_pages: TachiyomiChapterPagesDto,
 }
 
 #[derive(Deserialize)]
-pub struct TachiyomiChapterPagesDto {
+pub(crate) struct TachiyomiChapterPagesDto {
     pub pages: Vec<TachiyomiChapterPageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct TachiyomiChapterPageDto {
+pub(crate) struct TachiyomiChapterPageDto {
     pub url: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TachiyomiSearchFiltersResponseDto {
+pub(crate) struct TachiyomiSearchFiltersResponseDto {
     pub manga_tachiyomi_search_filters: TachiyomiSearchFiltersDto,
 }
 
 #[derive(Deserialize)]
-pub struct TachiyomiSearchFiltersDto {
+pub(crate) struct TachiyomiSearchFiltersDto {
     pub labels: Vec<LabelDto>,
 }
 
@@ -295,7 +295,7 @@ fn pick_title(titles: Option<&[TitleDto]>) -> String {
 }
 
 #[must_use]
-pub fn capitalize_first(text: &str) -> String {
+pub(crate) fn capitalize_first(text: &str) -> String {
     let mut chars = text.chars();
     let Some(first) = chars.next() else {
         return String::new();
@@ -362,7 +362,7 @@ fn build_genre_string(
 }
 
 #[must_use]
-pub fn parse_status(status: Option<&str>) -> i32 {
+pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     match status {
         Some("FINISHED") => STATUS_COMPLETED,
         Some("ONGOING" | "ANNOUNCE") => STATUS_ONGOING,
@@ -409,7 +409,7 @@ fn format_name(slug: &str) -> Option<&'static str> {
 }
 
 #[must_use]
-pub fn parse_iso_datetime(input: Option<&str>) -> i64 {
+pub(crate) fn parse_iso_datetime(input: Option<&str>) -> i64 {
     let Some(raw) = input else {
         return 0;
     };
@@ -544,14 +544,17 @@ mod tests {
 
         let chapters = dto.into_chapters("m1,,test-slug");
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].name, "1. Глава 1.5 Начало");
-        assert_eq!(chapters[0].url, "m1,,test-slug,,ch1,,c-1");
-        assert!((chapters[0].chapter_number - 1.5).abs() < f32::EPSILON);
-        assert_eq!(chapters[0].date_upload, 1_736_944_245_000);
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("Team One, Team Two"));
+        assert_eq!(chapters.first().unwrap().name, "1. Глава 1.5 Начало");
+        assert_eq!(chapters.first().unwrap().url, "m1,,test-slug,,ch1,,c-1");
+        assert!((chapters.first().unwrap().chapter_number - 1.5).abs() < f32::EPSILON);
+        assert_eq!(chapters.first().unwrap().date_upload, 1_736_944_245_000);
+        assert_eq!(
+            chapters.first().unwrap().scanlator.as_deref(),
+            Some("Team One, Team Two")
+        );
 
-        assert_eq!(chapters[1].name, "2. Глава extra ");
-        assert!((chapters[1].chapter_number - (-2.0)).abs() < f32::EPSILON);
-        assert_eq!(chapters[1].scanlator, None);
+        assert_eq!(chapters.get(1).unwrap().name, "2. Глава extra ");
+        assert!((chapters.get(1).unwrap().chapter_number - (-2.0)).abs() < f32::EPSILON);
+        assert_eq!(chapters.get(1).unwrap().scanlator, None);
     }
 }

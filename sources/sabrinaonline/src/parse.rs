@@ -3,28 +3,28 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::Map;
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_attr(base: &Url, value: Option<&str>) -> String {
+pub(crate) fn abs_attr(base: &Url, value: Option<&str>) -> String {
     match value.map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     abs_attr(base, el.attr(attr))
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -42,7 +42,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let row_sel = parse_selector("center table tr")?;
     let cell_sel = parse_selector("td")?;
     let link_sel = parse_selector("a")?;
@@ -50,18 +50,52 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     let mut chapters = Vec::new();
     for pair in rows.chunks(2) {
         if pair.len() < 2 {
-            chapters.extend(row_chapters(pair[0], &[], base, &cell_sel, &link_sel));
+            chapters.extend(row_chapters(
+                *pair
+                    .first()
+                    .ok_or_else(|| SourceError::Other("invalid pair index".to_owned()))?,
+                &[],
+                base,
+                &cell_sel,
+                &link_sel,
+            ));
             continue;
         }
-        let sections: Vec<String> = pair[0]
+        let sections: Vec<String> = pair
+            .first()
+            .ok_or_else(|| SourceError::Other("invalid pair index".to_owned()))?
             .select(&cell_sel)
             .map(|cell| jsoup_text(cell).trim().to_owned())
             .collect();
         if sections.is_empty() {
-            chapters.extend(row_chapters(pair[1], &[], base, &cell_sel, &link_sel));
-            chapters.extend(row_chapters(pair[0], &[], base, &cell_sel, &link_sel));
+            chapters.extend(row_chapters(
+                *pair
+                    .get(1)
+                    .ok_or_else(|| SourceError::Other("invalid pair index".to_owned()))?,
+                &[],
+                base,
+                &cell_sel,
+                &link_sel,
+            ));
+            chapters.extend(row_chapters(
+                *pair
+                    .first()
+                    .ok_or_else(|| SourceError::Other("invalid pair index".to_owned()))?,
+                &[],
+                base,
+                &cell_sel,
+                &link_sel,
+            ));
         } else {
-            chapters.extend(row_chapters(pair[1], &sections, base, &cell_sel, &link_sel));
+            chapters.extend(row_chapters(
+                *pair
+                    .get(1)
+                    .ok_or_else(|| SourceError::Other("invalid pair index".to_owned()))?,
+                &sections,
+                base,
+                &cell_sel,
+                &link_sel,
+            ));
         }
     }
     chapters.reverse();
@@ -87,7 +121,7 @@ fn row_chapters(
                 .filter(|text| !text.is_empty() && text.starts_with(|c: char| c.is_numeric()));
             chapters.push(SChapter {
                 url: strip_domain(&abs_url(base, link, "href")),
-                name: section.map_or(name.clone(), |prefix| format!("{prefix} {name}")),
+                name: section.map_or_else(|| name.clone(), |prefix| format!("{prefix} {name}")),
                 chapter_number: -1.0,
                 date_upload: 0,
                 scanlator: None,
@@ -99,7 +133,7 @@ fn row_chapters(
     chapters
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("center img")?;
     let mut pages = Vec::new();
     for img in doc.select(&img_sel) {
@@ -159,8 +193,8 @@ mod tests {
         let chapters = parse_chapters(&doc, &base()).unwrap();
         let names: Vec<&str> = chapters.iter().map(|c| c.name.as_str()).collect();
         assert_eq!(names, ["1997 1st quarter", "1996 All"]);
-        assert_eq!(chapters[0].url, "/1997-01.html");
-        assert_eq!(chapters[1].url, "/1996-01.html");
+        assert_eq!(chapters.first().unwrap().url, "/1997-01.html");
+        assert_eq!(chapters.get(1).unwrap().url, "/1996-01.html");
     }
 
     #[test]
@@ -176,11 +210,11 @@ mod tests {
         let pages = parse_page_list(&doc, &base()).unwrap();
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://example.com/pages/SO-FNB-01.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://example.com/full/SO-FNB-02.jpg")
         );
     }

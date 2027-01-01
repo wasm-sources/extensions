@@ -6,13 +6,13 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::D9Comics;
 
-const LANGS: &[&str] = &["en", "es", "pt-BR"];
+const LANGS: &[&str; 3] = &["en", "es", "pt-BR"];
 
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(D9Comics::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(D9Comics::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

@@ -13,21 +13,21 @@ const UNKNOWN: i32 = 0;
 static COVER_SIZE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\.\d+x\d+\.\w+$").ok());
 
 #[derive(serde::Deserialize)]
-pub struct ResponseDto<T> {
+pub(crate) struct ResponseDto<T> {
     pub code: i32,
     pub message: String,
     pub results: T,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     list: Vec<ComicDto>,
     total: i64,
     offset: i64,
 }
 
 impl ComicListDto {
-    pub fn into_mangas_page(self) -> MangasPage {
+    pub(crate) fn into_mangas_page(self) -> MangasPage {
         let count = i64::try_from(self.list.len()).unwrap_or(i64::MAX);
         let has_next_page = self.offset + count < self.total;
         MangasPage {
@@ -38,12 +38,12 @@ impl ComicListDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ComicDetailsDto {
+pub(crate) struct ComicDetailsDto {
     pub comic: ComicDto,
     pub groups: Groups,
 }
 
-pub struct Groups(pub Vec<(String, GroupDto)>);
+pub(crate) struct Groups(pub Vec<(String, GroupDto)>);
 
 impl<'de> serde::Deserialize<'de> for Groups {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -73,7 +73,7 @@ impl<'de> serde::Deserialize<'de> for Groups {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     name: String,
     path_word: String,
     #[serde(default)]
@@ -99,7 +99,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.path_word.clone(),
             title: Some(self.name.clone()),
@@ -108,7 +108,7 @@ impl ComicDto {
         }
     }
 
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         let join = |names: &mut dyn Iterator<Item = &str>| {
             let joined = names.collect::<Vec<_>>().join(", ");
             if joined.is_empty() {
@@ -166,31 +166,31 @@ fn strip_cover_size(cover: &str) -> String {
 }
 
 #[derive(serde::Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub name: String,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ValueDto {
+pub(crate) struct ValueDto {
     value: i32,
     display: String,
 }
 
 #[derive(serde::Deserialize)]
-pub struct GroupDto {
+pub(crate) struct GroupDto {
     #[serde(rename = "path_word")]
     pub path_word: String,
     pub name: String,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub list: Vec<ChapterDto>,
     pub total: i64,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     uuid: String,
     name: String,
     comic_path_word: String,
@@ -199,7 +199,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, group: &GroupDto) -> SChapter {
+    pub(crate) fn to_schapter(&self, group: &GroupDto) -> SChapter {
         let name = if group.path_word == "default" {
             self.name.clone()
         } else {
@@ -218,11 +218,11 @@ impl ChapterDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub url: String,
 }
 
-pub fn parse_json<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
+pub(crate) fn parse_json<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
     serde_json::from_str(text).map_err(|error| SourceError::Other(error.to_string()))
 }
 

@@ -106,6 +106,7 @@ fn previous_element_sibling(element: ElementRef<'_>) -> Option<ElementRef<'_>> {
 fn chapter_name(title: &str, number: f32, raw: &str) -> String {
     let label = if number >= 0.0 {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "toInt() truncates the same way for page numbers"
         )]
@@ -273,7 +274,7 @@ impl Source for GunnerkriggCourt {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -304,8 +305,11 @@ mod tests {
         </div>"#;
         let entries = chapter_entries(&Html::parse_document(html)).expect("entries");
         assert_eq!(entries.len(), 1);
-        assert_eq!(entries[0].0, "/?p=1");
-        assert_eq!(entries[0].1, "Chapter 1: The Shadow and the Robot (1)");
-        assert_eq!(entries[0].2, 1.0);
+        assert_eq!(entries.first().unwrap().0, "/?p=1");
+        assert_eq!(
+            entries.first().unwrap().1,
+            "Chapter 1: The Shadow and the Robot (1)"
+        );
+        assert_eq!(entries.first().unwrap().2, 1.0);
     }
 }

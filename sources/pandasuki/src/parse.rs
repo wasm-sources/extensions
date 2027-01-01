@@ -11,11 +11,11 @@ use crate::dto::{MangaDto, unescape_entities};
 use crate::html::{abs_url, each_text, first, image_url, jsoup_text, parse_selector, text_of};
 use crate::markdown::MarkdownBuilder;
 
-pub const BASE_URL: &str = "https://pandasuki.net";
-pub const API_PATH: &str = "/wp-json/wp/v2";
-pub const FILTER_FETCH_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
+pub(crate) const BASE_URL: &str = "https://pandasuki.net";
+pub(crate) const API_PATH: &str = "/wp-json/wp/v2";
+pub(crate) const FILTER_FETCH_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str); 3] = &[
     ("Mais vistos", "post_views"),
     ("Mais recentes", "date"),
     ("Título", "title"),
@@ -31,7 +31,7 @@ fn encode(raw: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -41,7 +41,7 @@ fn selector(css: &str) -> Result<Selector, SourceError> {
     parse_selector(css)
 }
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Ordenar por".to_owned(),
@@ -58,18 +58,18 @@ pub fn build_filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn sort_options(index: Option<i32>) -> (&'static str, &'static str) {
+pub(crate) fn sort_options(index: Option<i32>) -> (&'static str, &'static str) {
     let index = index
         .and_then(|value| usize::try_from(value).ok())
         .filter(|index| *index < SORTS.len())
         .unwrap_or(0);
-    let (_, order_by) = SORTS[index];
+    let (_, order_by) = *SORTS.get(index).unwrap_or(&SORTS[0]);
     let order = if order_by == "title" { "asc" } else { "desc" };
     (order_by, order)
 }
 
 #[must_use]
-pub fn manhwa_api_url(
+pub(crate) fn manhwa_api_url(
     page: i32,
     search: Option<&str>,
     order_by: &str,
@@ -82,16 +82,16 @@ pub fn manhwa_api_url(
         encode("slug,title,_links.wp:featuredmedia,_embedded")
     );
     if let Some(query) = search {
-        let _ = write!(url, "&search={}", encode(query));
+        let _formatted = write!(url, "&search={}", encode(query));
     }
-    let _ = write!(url, "&orderby={}", encode(order_by));
+    let _formatted = write!(url, "&orderby={}", encode(order_by));
     if let Some(order) = order {
-        let _ = write!(url, "&order={}", encode(order));
+        let _formatted = write!(url, "&order={}", encode(order));
     }
     url
 }
 
-pub fn parse_manhwa_list(body: &[u8]) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_manhwa_list(body: &[u8]) -> Result<Vec<SManga>, SourceError> {
     let items: Vec<MangaDto> =
         serde_json::from_slice(body).map_err(|error| SourceError::Other(error.to_string()))?;
     Ok(items
@@ -115,7 +115,7 @@ fn path_segment(url: &Url, index: usize) -> Result<String, SourceError> {
         .ok_or_else(|| SourceError::Other(format!("java.lang.IndexOutOfBoundsException: {index}")))
 }
 
-pub fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = selector(".elementor-widget-loop-grid .e-loop-item")?;
     let link_sel = selector("a[href*=\"/manhwa/\"]")?;
     let title_sel = selector(".elementor-heading-title")?;
@@ -170,7 +170,11 @@ fn status_code(text: Option<String>) -> i32 {
     }
 }
 
-pub fn parse_details(doc: &Html, base: &Url, response_url: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &Url,
+    response_url: &Url,
+) -> Result<SManga, SourceError> {
     let post_sel = selector("[data-elementor-type=single-post]")?;
     let info_sel = selector(".elementor-post-info__item--type-custom")?;
     let title_sel = selector(".elementor-widget-theme-post-title h1")?;
@@ -236,7 +240,7 @@ pub fn parse_details(doc: &Html, base: &Url, response_url: &Url) -> Result<SMang
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = selector(".lista-capitulos-container a.capitulo-item")?;
     let title_sel = selector(".capitulo-titulo")?;
     let date_sel = selector(".capitulo-data")?;
@@ -258,7 +262,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let image_sel = selector("#paginas img")?;
     Ok(doc
         .select(&image_sel)
@@ -273,7 +277,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
 }
 
 #[must_use]
-pub fn parse_page_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_page_date(raw: Option<&str>) -> i64 {
     let Some(re) = PAGE_DATE_RE.as_ref() else {
         return 0;
     };
@@ -302,12 +306,12 @@ pub fn parse_page_date(raw: Option<&str>) -> i64 {
 }
 
 #[must_use]
-pub fn manga_page_url(manga_url: &str) -> String {
+pub(crate) fn manga_page_url(manga_url: &str) -> String {
     format!("{BASE_URL}/manhwa/{manga_url}/")
 }
 
 #[must_use]
-pub fn chapter_page_url(chapter_url: &str) -> String {
+pub(crate) fn chapter_page_url(chapter_url: &str) -> String {
     format!("{BASE_URL}/capitulo/{chapter_url}/")
 }
 

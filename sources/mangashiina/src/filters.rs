@@ -4,22 +4,22 @@ use unicode_normalization::char::is_combining_mark;
 
 use crate::dto::{FilterData, MangaDto};
 
-pub const SORTS: &[&str] = &["Más vistos", "Actualizados", "Nuevos", "A-Z"];
-pub const SORT_FILTER: usize = 0;
-pub const TYPE_FILTER: usize = 1;
-pub const GENRE_FILTER: usize = 2;
-pub const VIEWS: usize = 0;
-pub const UPDATED: usize = 1;
-pub const NEWEST: usize = 2;
+pub(crate) const SORTS: &[&str] = &["Más vistos", "Actualizados", "Nuevos", "A-Z"];
+pub(crate) const SORT_FILTER: usize = 0;
+pub(crate) const TYPE_FILTER: usize = 1;
+pub(crate) const GENRE_FILTER: usize = 2;
+pub(crate) const VIEWS: usize = 0;
+pub(crate) const UPDATED: usize = 1;
+pub(crate) const NEWEST: usize = 2;
 
-pub fn normalized(text: &str) -> String {
+pub(crate) fn normalized(text: &str) -> String {
     text.nfd()
         .filter(|ch| !is_combining_mark(*ch))
         .collect::<String>()
         .to_lowercase()
 }
 
-pub fn sort_filter(state: usize) -> Filter {
+pub(crate) fn sort_filter(state: usize) -> Filter {
     Filter::Select {
         name: "Ordenar por".to_owned(),
         values: SORTS.iter().map(|value| (*value).to_owned()).collect(),
@@ -27,7 +27,7 @@ pub fn sort_filter(state: usize) -> Filter {
     }
 }
 
-pub fn type_filter(types: &[String]) -> Filter {
+pub(crate) fn type_filter(types: &[String]) -> Filter {
     let mut values = vec!["Todos".to_owned()];
     values.extend(types.iter().cloned());
     Filter::Select {
@@ -37,7 +37,7 @@ pub fn type_filter(types: &[String]) -> Filter {
     }
 }
 
-pub fn genre_filter(genres: &[String]) -> Filter {
+pub(crate) fn genre_filter(genres: &[String]) -> Filter {
     Filter::Group {
         name: "Géneros".to_owned(),
         filters: genres
@@ -50,7 +50,7 @@ pub fn genre_filter(genres: &[String]) -> Filter {
     }
 }
 
-pub fn selected_type(changes: &[FilterChange], types: &[String]) -> Option<String> {
+pub(crate) fn selected_type(changes: &[FilterChange], types: &[String]) -> Option<String> {
     let state = changes
         .iter()
         .find(|change| usize::try_from(change.position) == Ok(TYPE_FILTER))
@@ -60,7 +60,11 @@ pub fn selected_type(changes: &[FilterChange], types: &[String]) -> Option<Strin
     types.get(index).cloned()
 }
 
-pub fn genre_matches(changes: &[FilterChange], genres: &[String], manga_genres: &[String]) -> bool {
+pub(crate) fn genre_matches(
+    changes: &[FilterChange],
+    genres: &[String],
+    manga_genres: &[String],
+) -> bool {
     let mut result = true;
     for change in changes {
         let Some(group) = change.group_change.as_deref() else {
@@ -88,7 +92,7 @@ pub fn genre_matches(changes: &[FilterChange], genres: &[String], manga_genres: 
     result
 }
 
-pub fn sort_state(changes: &[FilterChange]) -> usize {
+pub(crate) fn sort_state(changes: &[FilterChange]) -> usize {
     changes
         .iter()
         .find(|change| usize::try_from(change.position) == Ok(SORT_FILTER))
@@ -97,7 +101,7 @@ pub fn sort_state(changes: &[FilterChange]) -> usize {
         .unwrap_or(VIEWS)
 }
 
-pub fn sort_mangas(mut mangas: Vec<MangaDto>, state: usize) -> Vec<MangaDto> {
+pub(crate) fn sort_mangas(mut mangas: Vec<MangaDto>, state: usize) -> Vec<MangaDto> {
     match state {
         VIEWS => mangas.sort_by_cached_key(|manga| std::cmp::Reverse(manga.total_views)),
         UPDATED => mangas.sort_by(|left, right| right.latest_update_at.cmp(&left.latest_update_at)),
@@ -107,7 +111,7 @@ pub fn sort_mangas(mut mangas: Vec<MangaDto>, state: usize) -> Vec<MangaDto> {
     mangas
 }
 
-pub fn filter_data(mangas: &[MangaDto]) -> FilterData {
+pub(crate) fn filter_data(mangas: &[MangaDto]) -> FilterData {
     let mut types: Vec<String> = Vec::new();
     let mut genres: Vec<String> = Vec::new();
     for manga in mangas {

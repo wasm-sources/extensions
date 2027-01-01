@@ -449,7 +449,7 @@ impl Source for Pashup {
         let image_url = url.split('#').next().unwrap_or(&url).to_owned();
         let fetched = self.fetch_to_file(&image_url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -575,7 +575,7 @@ fn query_value(value: &str) -> String {
             out.push(char::from(byte));
         } else {
             use std::fmt::Write as _;
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

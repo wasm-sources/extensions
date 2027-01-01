@@ -47,15 +47,15 @@ use scraper::Html;
 use std::collections::{HashMap, HashSet};
 use url::Url;
 
-pub const UNSOLVED: &str = "無法自動識別搜尋驗證碼，請在 WebView 中搜尋一次並輸入驗證碼";
+pub(crate) const UNSOLVED: &str = "無法自動識別搜尋驗證碼，請在 WebView 中搜尋一次並輸入驗證碼";
 
-pub struct Challenge {
+pub(crate) struct Challenge {
     pub image: Url,
     pub action: Url,
     pub fields: Vec<(String, String)>,
 }
 
-pub fn challenge(html: &str, base: &Url) -> Result<Option<Challenge>, SourceError> {
+pub(crate) fn challenge(html: &str, base: &Url) -> Result<Option<Challenge>, SourceError> {
     let doc = Html::parse_document(html);
     let Some(form) = doc
         .select(&css("form:has(img[src*='checkcode.php'])")?)
@@ -117,22 +117,22 @@ fn match_digit(points: &Points) -> (f32, i64, char) {
     best
 }
 
-pub fn solve(bytes: &[u8]) -> Result<String, SourceError> {
+pub(crate) fn solve(bytes: &[u8]) -> Result<String, SourceError> {
     let bitmap = image::load_from_memory(bytes)
-        .map_err(|_| other(UNSOLVED))?
+        .map_err(|_error| other(UNSOLVED))?
         .into_rgba8();
     let mut groups = HashMap::<_, Points>::new();
     for x in 0..bitmap.width() {
         let mut counts = HashMap::new();
         for y in 0..bitmap.height() {
-            *counts.entry(bitmap[(x, y)]).or_insert(0_u32) += 1;
+            *counts.entry(*bitmap.get_pixel(x, y)).or_insert(0_u32) += 1;
         }
         let background = (0..bitmap.height())
             .rev()
-            .map(|y| bitmap[(x, y)])
-            .max_by_key(|p| counts[p]);
+            .map(|y| *bitmap.get_pixel(x, y))
+            .max_by_key(|p| counts.get(p).copied().unwrap_or(0));
         for y in 0..bitmap.height() {
-            let colour = bitmap[(x, y)];
+            let colour = *bitmap.get_pixel(x, y);
             if Some(colour) != background {
                 groups
                     .entry(colour)

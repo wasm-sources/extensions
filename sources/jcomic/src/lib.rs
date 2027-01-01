@@ -25,7 +25,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://jcomic.net";
 const COOKIE: &str = "jcomic_access=verified_user";
-const CATEGORIES: &[&str] = &[
+const CATEGORIES: &[&str; 35] = &[
     "全彩",
     "長篇",
     "單行本",
@@ -454,7 +454,7 @@ impl Source for JComic {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

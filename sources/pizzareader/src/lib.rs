@@ -255,7 +255,7 @@ impl Source for PizzaReader {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -274,7 +274,11 @@ mod tests {
     fn force_https_upgrades_http_urls_only_when_enabled() {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let ddt = PizzaReader::new(sites::site("ddtteam").unwrap(), net.clone(), clock.clone());
+        let ddt = PizzaReader::new(
+            sites::site("ddtteam").unwrap(),
+            net.clone(),
+            Arc::clone(&clock),
+        );
         let fmteam = PizzaReader::new(sites::site("fmteam").unwrap(), net, clock);
         assert_eq!(
             ddt.normalize_url("http://ddt.hastateam.com/api/comics"),

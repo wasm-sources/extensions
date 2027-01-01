@@ -1,13 +1,13 @@
 use ext_common::api::{SChapter, SourceError};
 
 #[derive(serde::Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     #[serde(default)]
     data: Vec<ChapterDto>,
 }
 
 impl ChapterListResponse {
-    pub fn into_schapters(self, manga_slug: &str) -> Vec<SChapter> {
+    pub(crate) fn into_schapters(self, manga_slug: &str) -> Vec<SChapter> {
         self.data
             .into_iter()
             .map(|chapter| chapter.into_schapter(manga_slug))
@@ -16,7 +16,7 @@ impl ChapterListResponse {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     chapter_name: String,
     chapter_slug: String,
     #[serde(default)]
@@ -37,7 +37,7 @@ impl ChapterDto {
     }
 }
 
-pub fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
+pub(crate) fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
     serde_json::from_str(text).map_err(|error| SourceError::Other(error.to_string()))
 }
 
@@ -51,9 +51,9 @@ mod tests {
         let response: ChapterListResponse = parse(json).unwrap();
         let chapters = response.into_schapters("19-dayss");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/read/19-dayss/chapter-1");
-        assert_eq!(chapters[0].name, "Chapter 1");
-        assert_eq!(chapters[0].date_upload, 1_794_952_090_000);
+        assert_eq!(chapters.first().unwrap().url, "/read/19-dayss/chapter-1");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_794_952_090_000);
     }
 
     #[test]

@@ -151,7 +151,7 @@ impl Source for ArabToons {
     }
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let result = filters::list(self.genres.get().map(Vec::as_slice));
-        let _ = self.genres().await;
+        let _preload = self.genres().await;
         Ok(result)
     }
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -280,7 +280,7 @@ impl Source for ArabToons {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }

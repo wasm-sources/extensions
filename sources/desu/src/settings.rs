@@ -3,11 +3,11 @@ use std::sync::Mutex;
 use ext_common::api::{PrefValue, Preference};
 use url::Url;
 
-pub const PREF_BASE_URL: &str = "overrideBaseUrl";
-pub const PREF_LANGUAGE: &str = "DesuTitleLanguage";
-pub const DEFAULT_LANGUAGE: &str = "eng";
+pub(crate) const PREF_BASE_URL: &str = "overrideBaseUrl";
+pub(crate) const PREF_LANGUAGE: &str = "DesuTitleLanguage";
+pub(crate) const DEFAULT_LANGUAGE: &str = "eng";
 
-pub struct Settings {
+pub(crate) struct Settings {
     default_base_url: String,
     base_url: Mutex<String>,
     language: Mutex<String>,
@@ -15,7 +15,7 @@ pub struct Settings {
 
 impl Settings {
     #[must_use]
-    pub fn new(default_base_url: &str) -> Self {
+    pub(crate) fn new(default_base_url: &str) -> Self {
         Self {
             default_base_url: default_base_url.to_owned(),
             base_url: Mutex::new(default_base_url.to_owned()),
@@ -24,20 +24,20 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         self.base_url
             .lock()
             .map_or_else(|_| self.default_base_url.clone(), |url| url.clone())
     }
 
     #[must_use]
-    pub fn language(&self) -> String {
+    pub(crate) fn language(&self) -> String {
         self.language
             .lock()
             .map_or_else(|_| DEFAULT_LANGUAGE.to_owned(), |value| value.clone())
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let PrefValue::Text(text) = value else {
             return;
         };
@@ -64,7 +64,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let current = self.base_url();
         vec![
             Preference::EditTextPreference {

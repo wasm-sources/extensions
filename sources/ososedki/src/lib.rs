@@ -128,14 +128,14 @@ impl Ososedki {
     fn fallback_image_url(raw_url: &str) -> Option<String> {
         let mut url = Url::parse(raw_url).ok()?;
         let segments = html::segments(&url);
-        if segments.len() < 3 || segments[0] != "images" || segments[1] != "a" {
+        if segments.len() < 3 || *segments.first()? != "images" || *segments.get(1)? != "a" {
             return None;
         }
-        if segments[2] != IMAGE_WIDTH {
+        if *segments.get(2)? != IMAGE_WIDTH {
             return None;
         }
         let mut path: Vec<String> = segments;
-        path[2] = String::from(IMAGE_FALLBACK_WIDTH);
+        *path.get_mut(2)? = String::from(IMAGE_FALLBACK_WIDTH);
         url.set_path(&format!("/{}", path.join("/")));
         Some(url.into())
     }
@@ -273,7 +273,7 @@ impl Source for Ososedki {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

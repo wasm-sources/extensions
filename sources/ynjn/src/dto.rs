@@ -3,27 +3,27 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 
 #[derive(Deserialize)]
-pub struct Envelope<T> {
+pub(crate) struct Envelope<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct RankingData {
+pub(crate) struct RankingData {
     pub ranking: Ranking,
 }
 
 #[derive(Deserialize)]
-pub struct Ranking {
+pub(crate) struct Ranking {
     pub titles: Vec<RankedTitle>,
 }
 
 #[derive(Deserialize)]
-pub struct RankedTitle {
+pub(crate) struct RankedTitle {
     pub title: Title,
 }
 
 #[derive(Deserialize)]
-pub struct Listing {
+pub(crate) struct Listing {
     pub has_next: Option<bool>,
     pub titles: Vec<Title>,
     pub total_count: i32,
@@ -31,7 +31,7 @@ pub struct Listing {
 }
 
 impl Listing {
-    pub fn into_page(self, has_next_page: bool) -> MangasPage {
+    pub(crate) fn into_page(self, has_next_page: bool) -> MangasPage {
         MangasPage {
             mangas: self.titles.into_iter().map(Title::into_manga).collect(),
             has_next_page,
@@ -40,19 +40,19 @@ impl Listing {
 }
 
 #[derive(Deserialize)]
-pub struct Feature {
+pub(crate) struct Feature {
     pub id: i32,
 }
 
 #[derive(Deserialize)]
-pub struct Title {
+pub(crate) struct Title {
     id: i32,
     image_url: String,
     name: String,
 }
 
 impl Title {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         manga(self.id, self.name, Some(self.image_url))
     }
 }
@@ -75,23 +75,23 @@ fn manga(id: i32, name: String, thumbnail_url: Option<String>) -> SManga {
 }
 
 #[derive(Deserialize)]
-pub struct LabelData {
+pub(crate) struct LabelData {
     pub labels: Vec<Label>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Label {
+pub(crate) struct Label {
     pub id: i32,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct BookData {
+pub(crate) struct BookData {
     pub book: Option<Book>,
 }
 
 #[derive(Deserialize)]
-pub struct Book {
+pub(crate) struct Book {
     author: Option<Vec<String>>,
     image_url: Option<String>,
     name: String,
@@ -101,7 +101,7 @@ pub struct Book {
 }
 
 impl Book {
-    pub fn into_details(self) -> SManga {
+    pub(crate) fn into_details(self) -> SManga {
         SManga {
             author: self.author.map(|authors| authors.join(", ")),
             description: self.summary,
@@ -123,23 +123,23 @@ struct Tag {
 }
 
 #[derive(Deserialize)]
-pub struct EpisodeData {
+pub(crate) struct EpisodeData {
     pub episodes: Vec<Episode>,
 }
 
 #[derive(Deserialize)]
-pub struct Episode {
+pub(crate) struct Episode {
     id: i32,
     name: String,
     reading_condition: String,
 }
 
 impl Episode {
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.reading_condition != "EPISODE_READ_CONDITION_FREE"
     }
 
-    pub fn into_chapter(self, title_id: &str) -> SChapter {
+    pub(crate) fn into_chapter(self, title_id: &str) -> SChapter {
         let name = if self.is_locked() {
             format!("🔒 {}", self.name)
         } else {
@@ -158,12 +158,12 @@ impl Episode {
 }
 
 #[derive(Deserialize)]
-pub struct ViewerData {
+pub(crate) struct ViewerData {
     pages: Vec<ViewerPage>,
 }
 
 impl ViewerData {
-    pub fn into_pages(self) -> Vec<Page> {
+    pub(crate) fn into_pages(self) -> Vec<Page> {
         self.pages
             .into_iter()
             .filter_map(|page| page.manga_page)

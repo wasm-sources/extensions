@@ -9,28 +9,29 @@ use url::Url;
 
 use crate::html::{abs_url, encoded_path, jsoup_text, own_text, parse_selector};
 
-pub const MIRRORS: &[(&str, &str)] = &[
+pub(crate) const MIRRORS: &[(&str, &str); 3] = &[
     ("ikanmh.xyz", "https://ikanmh.xyz"),
     ("ikanmh.cc", "https://ikanmh.cc"),
     ("www.jjmhw12.top", "https://www.jjmhw12.top"),
 ];
-pub const MIRROR_TITLE: &str = "镜像站点";
-pub const PREFERRED_MIRROR: &str = "preferred_mirror";
+pub(crate) const MIRROR_TITLE: &str = "镜像站点";
+pub(crate) const PREFERRED_MIRROR: &str = "preferred_mirror";
 
-pub const TAGS: &[&str] = &[
+pub(crate) const TAGS: &[&str; 23] = &[
     "全部", "青春", "性感", "长腿", "多人", "御姐", "巨乳", "新婚", "媳妇", "暧昧", "清纯", "调教",
     "少妇", "风骚", "同居", "淫乱", "好友", "女神", "诱惑", "偷情", "出轨", "正妹", "家教",
 ];
 
-pub const AREAS: &[(&str, &str)] = &[("全部", "-1"), ("韩国", "1"), ("日本", "2"), ("台湾", "3")];
+pub(crate) const AREAS: &[(&str, &str); 4] =
+    &[("全部", "-1"), ("韩国", "1"), ("日本", "2"), ("台湾", "3")];
 
-pub const ENDS: &[(&str, &str)] = &[("全部", "-1"), ("连载中", "0"), ("已完结", "1")];
+pub(crate) const ENDS: &[(&str, &str); 3] = &[("全部", "-1"), ("连载中", "0"), ("已完结", "1")];
 
 static CHAPTER_NUMBER: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"第([0-9]+)").ok());
 static DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^([0-9]{4})-([0-9]{2})-([0-9]{2})$").ok());
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "分类".to_owned(),
@@ -51,47 +52,47 @@ pub fn build_filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn tag_value(state: Option<i32>) -> &'static str {
+pub(crate) fn tag_value(state: Option<i32>) -> &'static str {
     let index = state
         .and_then(|value| usize::try_from(value).ok())
         .filter(|index| *index < TAGS.len())
         .unwrap_or(0);
-    TAGS[index]
+    TAGS.get(index).unwrap_or(&TAGS[0])
 }
 
 #[must_use]
-pub fn area_value(state: Option<i32>) -> &'static str {
+pub(crate) fn area_value(state: Option<i32>) -> &'static str {
     let index = state
         .and_then(|value| usize::try_from(value).ok())
         .filter(|index| *index < AREAS.len())
         .unwrap_or(0);
-    AREAS[index].1
+    AREAS.get(index).unwrap_or(&AREAS[0]).1
 }
 
 #[must_use]
-pub fn end_value(state: Option<i32>) -> &'static str {
+pub(crate) fn end_value(state: Option<i32>) -> &'static str {
     let index = state
         .and_then(|value| usize::try_from(value).ok())
         .filter(|index| *index < ENDS.len())
         .unwrap_or(0);
-    ENDS[index].1
+    ENDS.get(index).unwrap_or(&ENDS[0]).1
 }
 
 #[must_use]
-pub fn encode_query(raw: &str) -> String {
+pub(crate) fn encode_query(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     for byte in raw.bytes() {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
 }
 
 #[must_use]
-pub fn booklist_url(base: &str, page: i32, tag: &str, area: &str, end: &str) -> String {
+pub(crate) fn booklist_url(base: &str, page: i32, tag: &str, area: &str, end: &str) -> String {
     let mut url = format!(
         "{base}/booklist/?tag={}&area={}&end={}",
         encode_query(tag),
@@ -99,13 +100,13 @@ pub fn booklist_url(base: &str, page: i32, tag: &str, area: &str, end: &str) -> 
         encode_query(end)
     );
     if page > 1 {
-        let _ = write!(url, "&page={page}");
+        let _formatted = write!(url, "&page={page}");
     }
     url
 }
 
 #[must_use]
-pub fn update_url(base: &str, page: i32) -> String {
+pub(crate) fn update_url(base: &str, page: i32) -> String {
     if page > 1 {
         format!("{base}/update?page={page}")
     } else {
@@ -114,7 +115,7 @@ pub fn update_url(base: &str, page: i32) -> String {
 }
 
 #[must_use]
-pub fn search_url(base: &str, query: &str) -> String {
+pub(crate) fn search_url(base: &str, query: &str) -> String {
     format!("{base}/search?keyword={}", encode_query(query))
 }
 
@@ -132,7 +133,7 @@ fn attr_non_empty(element: Option<scraper::ElementRef<'_>>, attr: &str) -> Optio
         .map(str::to_owned)
 }
 
-pub fn parse_list_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_list_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let item_sel = parse_selector("ul.manga-list-2 > li")?;
     let link_sel = parse_selector(".manga-list-2-title a[href]")?;
     let any_link_sel = parse_selector("a[href]")?;
@@ -167,7 +168,7 @@ pub fn parse_list_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceErr
     Ok(mangas)
 }
 
-pub fn parse_search_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_search_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let item_sel = parse_selector("ul.book-list > li")?;
     let link_sel = parse_selector("a[href]")?;
     let title_sel = parse_selector("p.book-list-info-title")?;
@@ -194,20 +195,20 @@ pub fn parse_search_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceE
     Ok(mangas)
 }
 
-pub fn has_next_page(doc: &Html) -> bool {
+pub(crate) fn has_next_page(doc: &Html) -> bool {
     parse_selector("div.pagination a.paginate-btn[title=\"下一页\"]")
         .is_ok_and(|selector| doc.select(&selector).next().is_some())
 }
 
 #[must_use]
-pub fn list_page(mangas: Vec<SManga>, has_next: bool) -> MangasPage {
+pub(crate) fn list_page(mangas: Vec<SManga>, has_next: bool) -> MangasPage {
     MangasPage {
         mangas,
         has_next_page: has_next,
     }
 }
 
-pub fn parse_details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("p.detail-main-info-title")?;
     let cover_sel = parse_selector(".detail-main-cover img")?;
     let description_sel = parse_selector("p.detail-desc")?;
@@ -241,7 +242,7 @@ pub fn parse_details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> 
     Ok(result)
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let date_sel = parse_selector("span.detail-list-title-3")?;
     let chapter_sel = parse_selector("ul#detail-list-select a.chapteritem")?;
     let updated_date = doc
@@ -250,7 +251,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
         .map(jsoup_text)
         .map(|text| {
             text.strip_suffix("更新")
-                .map_or(text.clone(), str::to_owned)
+                .map_or_else(|| text.clone(), str::to_owned)
         })
         .map_or(0, |text| parse_date(&text));
 
@@ -278,7 +279,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_page_list(doc: &Html) -> Result<Vec<ext_common::api::Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html) -> Result<Vec<ext_common::api::Page>, SourceError> {
     let image_sel = parse_selector("#cp_img img[data-original]")?;
     Ok(doc
         .select(&image_sel)
@@ -293,7 +294,7 @@ pub fn parse_page_list(doc: &Html) -> Result<Vec<ext_common::api::Page>, SourceE
 }
 
 #[must_use]
-pub fn parse_date(raw: &str) -> i64 {
+pub(crate) fn parse_date(raw: &str) -> i64 {
     let Some(regex) = DATE_RE.as_ref() else {
         return 0;
     };
@@ -376,10 +377,13 @@ mod tests {
         let base = Url::parse("https://ikanmh.xyz/booklist/").expect("url");
         let mangas = parse_list_cards(&doc, &base).unwrap_or_default();
         assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].url, "/book/1272");
-        assert_eq!(mangas[0].title.as_deref(), Some("女友的美魔女媽媽"));
+        assert_eq!(mangas.first().unwrap().url, "/book/1272");
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().title.as_deref(),
+            Some("女友的美魔女媽媽")
+        );
+        assert_eq!(
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://cdn/cover.jpg")
         );
     }
@@ -395,9 +399,9 @@ mod tests {
         let base = Url::parse("https://ikanmh.xyz/book/1272").expect("url");
         let chapters = parse_chapters(&doc, &base).unwrap_or_default();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/chapter/59788");
-        assert_eq!(chapters[0].chapter_number, 2.0);
-        assert_eq!(chapters[0].date_upload, 1_796_403_600_000);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/chapter/59788");
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.first().unwrap().date_upload, 1_796_403_600_000);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 }

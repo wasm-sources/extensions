@@ -38,10 +38,10 @@ const CHAPTER_COUNTS: &[(&str, &str)] = &[
     (">=250", "250"),
 ];
 
-pub const LATEST: usize = 0;
-pub const POPULAR: usize = 2;
+pub(crate) const LATEST: usize = 0;
+pub(crate) const POPULAR: usize = 2;
 
-pub struct FilterState {
+pub(crate) struct FilterState {
     sort: Option<usize>,
     status: usize,
     comic_type: usize,
@@ -50,7 +50,7 @@ pub struct FilterState {
 }
 
 impl FilterState {
-    pub fn sort_only(sort: usize) -> Self {
+    pub(crate) fn sort_only(sort: usize) -> Self {
         Self {
             sort: Some(sort),
             status: 0,
@@ -60,7 +60,7 @@ impl FilterState {
         }
     }
 
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self {
             sort: Some(LATEST),
             status: 0,
@@ -108,7 +108,7 @@ impl FilterState {
         }
     }
 
-    pub fn query_pairs(&self) -> Vec<(&'static str, String)> {
+    pub(crate) fn query_pairs(&self) -> Vec<(&'static str, String)> {
         let mut pairs = Vec::new();
         if let Some((_, value)) = self.sort.and_then(|index| SORTS.get(index)) {
             pairs.push(("sort", (*value).to_owned()));
@@ -138,7 +138,7 @@ impl FilterState {
     }
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Sort by", SORTS.iter().map(|(label, _)| *label)),
         select("Status", STATUSES.iter().map(|(label, _)| *label)),
@@ -173,8 +173,8 @@ mod tests {
             .map(ToOwned::to_owned)
             .collect();
         assert_eq!(years.len(), 9);
-        assert_eq!(years[1], "2026");
-        assert_eq!(years[8], "2019");
+        assert_eq!(*years.get(1).unwrap(), "2026");
+        assert_eq!(*years.get(8).unwrap(), "2019");
     }
 
     #[test]

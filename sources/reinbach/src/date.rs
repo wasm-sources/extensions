@@ -4,15 +4,15 @@ use chrono::{Datelike, LocalResult, NaiveDateTime, TimeZone, Timelike, Utc};
 
 const WP_DATE: &str = "%Y-%m-%dT%H:%M:%S";
 
-pub fn parse_wp_date(raw: &str) -> i64 {
+pub(crate) fn parse_wp_date(raw: &str) -> i64 {
     NaiveDateTime::parse_from_str(raw, WP_DATE).map_or(0, |moment| {
         match Utc.from_local_datetime(&moment) {
             LocalResult::Single(instant) => instant.timestamp_millis(),
-            _ => 0,
+            LocalResult::Ambiguous(..) | LocalResult::None => 0,
         }
     })
 }
-pub fn format_wp_date(epoch_millis: i64) -> String {
+pub(crate) fn format_wp_date(epoch_millis: i64) -> String {
     let Some(moment) = Utc.timestamp_millis_opt(epoch_millis).single() else {
         return String::new();
     };
@@ -25,7 +25,7 @@ pub fn format_wp_date(epoch_millis: i64) -> String {
         moment.minute()
     );
     if moment.second() != 0 {
-        let _ = write!(out, ":{:02}", moment.second());
+        let _formatted = write!(out, ":{:02}", moment.second());
     }
     out
 }

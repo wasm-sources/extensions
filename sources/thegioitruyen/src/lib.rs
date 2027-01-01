@@ -251,10 +251,13 @@ impl TheGioiTruyen {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|iter| iter.filter(|seg| !seg.is_empty()).collect());
-        if segments.len() < 2 || segments[0] != "truyen" {
+        if segments.len() < 2 || *segments.first().ok_or(SourceError::NotFound)? != "truyen" {
             return Ok(None);
         }
-        let manga_path = format!("/truyen/{}/", segments[1]);
+        let manga_path = format!(
+            "/truyen/{}/",
+            *segments.get(1).ok_or(SourceError::NotFound)?
+        );
         let manga_url = format!("{BASE_URL}{manga_path}");
         let (doc, base) = self.get_doc(&manga_url).await?;
         let stub = SManga {
@@ -424,7 +427,7 @@ impl Source for TheGioiTruyen {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

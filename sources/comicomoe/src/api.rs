@@ -39,11 +39,11 @@ impl Query {
     }
 }
 
-pub fn base_url() -> Result<Url, SourceError> {
+pub(crate) fn base_url() -> Result<Url, SourceError> {
     Url::parse(BASE_URL).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn site_path(segments: &[&str]) -> Result<String, SourceError> {
+pub(crate) fn site_path(segments: &[&str]) -> Result<String, SourceError> {
     let mut url = base_url()?;
     url.path_segments_mut()
         .map_err(|()| SourceError::Other("base url cannot be a base".to_owned()))?

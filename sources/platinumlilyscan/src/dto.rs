@@ -8,7 +8,7 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub title: String,
     pub slug: String,
     #[serde(default)]
@@ -38,24 +38,24 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesGenreDto {
+pub(crate) struct SeriesGenreDto {
     #[serde(default)]
     pub genre: Option<GenreDto>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct CountDto {
+pub(crate) struct CountDto {
     #[serde(default)]
     pub bookmarks: i32,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(default)]
     pub id: String,
     #[serde(default = "default_number")]
@@ -69,7 +69,7 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "imageUrl")]
     pub image_url: String,
 }
@@ -79,15 +79,15 @@ fn default_number() -> f32 {
 }
 
 impl SeriesDto {
-    pub fn bookmark_count(&self) -> i32 {
+    pub(crate) fn bookmark_count(&self) -> i32 {
         self.count.as_ref().map_or(0, |count| count.bookmarks)
     }
 
-    pub fn updated_at_millis(&self) -> i64 {
+    pub(crate) fn updated_at_millis(&self) -> i64 {
         self.updated_at.as_deref().map_or(0, parse_instant)
     }
 
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.trim().to_owned()),
@@ -113,7 +113,7 @@ impl SeriesDto {
         }
     }
 
-    pub fn has_genre(&self, genre_name: &str) -> bool {
+    pub(crate) fn has_genre(&self, genre_name: &str) -> bool {
         self.genres.as_ref().is_some_and(|genres| {
             genres.iter().any(|genre| {
                 genre
@@ -124,7 +124,7 @@ impl SeriesDto {
         })
     }
 
-    pub fn matches_query(&self, query: &str) -> bool {
+    pub(crate) fn matches_query(&self, query: &str) -> bool {
         let lowered = query.to_lowercase();
         self.title.to_lowercase().contains(&lowered)
             || self
@@ -133,7 +133,7 @@ impl SeriesDto {
                 .is_some_and(|titles| titles.to_lowercase().contains(&lowered))
     }
 
-    pub fn matches(
+    pub(crate) fn matches(
         &self,
         kind: Option<&str>,
         status: Option<&str>,
@@ -150,7 +150,7 @@ impl SeriesDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, series_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, series_slug: &str) -> SChapter {
         let number = self.number.to_string();
         let number = number.strip_suffix(".0").unwrap_or(&number);
         let mut name = format!("Capítulo {number}");

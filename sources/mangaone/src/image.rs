@@ -3,11 +3,15 @@ use cbc::cipher::block_padding::Pkcs7;
 use cbc::cipher::{BlockDecryptMut, KeyIvInit};
 use ext_common::api::SourceError;
 
-pub fn decrypt(hex_key: &str, hex_iv: &str, ciphertext: &[u8]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decrypt(
+    hex_key: &str,
+    hex_iv: &str,
+    ciphertext: &[u8],
+) -> Result<Vec<u8>, SourceError> {
     let key = decode_hex(hex_key)?;
     let iv: [u8; 16] = decode_hex(hex_iv)?
         .try_into()
-        .map_err(|_| SourceError::Other("bad image IV".to_owned()))?;
+        .map_err(|_error| SourceError::Other("bad image IV".to_owned()))?;
     let mut buffer = ciphertext.to_vec();
     match key.len() {
         16 => run::<cbc::Decryptor<Aes128>>(&key, &iv, &mut buffer),
@@ -21,11 +25,11 @@ fn run<C>(key: &[u8], iv: &[u8; 16], buffer: &mut [u8]) -> Result<Vec<u8>, Sourc
 where
     C: BlockDecryptMut + KeyIvInit,
 {
-    let decryptor =
-        C::new_from_slices(key, iv).map_err(|_| SourceError::Other("bad cipher key".to_owned()))?;
+    let decryptor = C::new_from_slices(key, iv)
+        .map_err(|_error| SourceError::Other("bad cipher key".to_owned()))?;
     let plain = decryptor
         .decrypt_padded_mut::<Pkcs7>(buffer)
-        .map_err(|_| SourceError::Other("could not decrypt the image".to_owned()))?;
+        .map_err(|_error| SourceError::Other("could not decrypt the image".to_owned()))?;
     Ok(plain.to_vec())
 }
 
@@ -40,7 +44,7 @@ fn decode_hex(value: &str) -> Result<Vec<u8>, SourceError> {
             let text =
                 std::str::from_utf8(pair).map_err(|error| SourceError::Other(error.to_string()))?;
             u8::from_str_radix(text, 16)
-                .map_err(|_| SourceError::Other("bad hex string".to_owned()))
+                .map_err(|_error| SourceError::Other("bad hex string".to_owned()))
         })
         .collect()
 }

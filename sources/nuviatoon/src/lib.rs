@@ -523,7 +523,7 @@ impl Source for Nuviatoon {
         let cached = self.cached_genres();
         let mut filters = build_filters(cached.as_deref().unwrap_or_default());
         if cached.is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -664,7 +664,7 @@ impl Source for Nuviatoon {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

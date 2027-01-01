@@ -5,13 +5,13 @@ use url::Url;
 
 use crate::i18n::Intl;
 
-pub const BASE_URL_KEY: &str = "overrideBaseUrl";
-pub const QUALITY_KEY: &str = "XChina::IMAGE_QUALITY";
-pub const QUALITY_DEFAULT: &str = "original";
-pub const QUALITY_ENTRIES: [&str; 2] = ["原图(JPG)", "高清(WebP)"];
-pub const QUALITY_VALUES: [&str; 2] = ["original", "webp_hd"];
+pub(crate) const BASE_URL_KEY: &str = "overrideBaseUrl";
+pub(crate) const QUALITY_KEY: &str = "XChina::IMAGE_QUALITY";
+pub(crate) const QUALITY_DEFAULT: &str = "original";
+pub(crate) const QUALITY_ENTRIES: [&str; 2] = ["原图(JPG)", "高清(WebP)"];
+pub(crate) const QUALITY_VALUES: [&str; 2] = ["original", "webp_hd"];
 
-pub struct Settings {
+pub(crate) struct Settings {
     default_base_url: String,
     custom_base_url: Mutex<String>,
     quality: Mutex<String>,
@@ -20,7 +20,10 @@ pub struct Settings {
 
 impl Settings {
     #[must_use]
-    pub fn new(default_base_url: &str, custom_url_strings: (&'static str, &'static str)) -> Self {
+    pub(crate) fn new(
+        default_base_url: &str,
+        custom_url_strings: (&'static str, &'static str),
+    ) -> Self {
         Self {
             default_base_url: default_base_url.to_owned(),
             custom_base_url: Mutex::new(default_base_url.to_owned()),
@@ -30,20 +33,20 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         self.custom_base_url
             .lock()
             .map_or_else(|_| self.default_base_url.clone(), |url| url.clone())
     }
 
     #[must_use]
-    pub fn quality(&self) -> String {
+    pub(crate) fn quality(&self) -> String {
         self.quality
             .lock()
             .map_or_else(|_| QUALITY_DEFAULT.to_owned(), |quality| quality.clone())
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         match (position, value) {
             (0, PrefValue::Text(text)) => {
                 let sanitized = if text.trim().is_empty() {
@@ -69,7 +72,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self, intl: &Intl) -> Vec<Preference> {
+    pub(crate) fn preferences(&self, intl: &Intl) -> Vec<Preference> {
         let base_url = self.base_url();
         vec![
             Preference::EditTextPreference {

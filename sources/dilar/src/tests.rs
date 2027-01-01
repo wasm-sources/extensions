@@ -31,11 +31,14 @@ fn envelope(data: &Value) -> Value {
     let material = B64
         .decode("1GS2OXggVxluZkhEQfe2EtJED2KVx5Vhz3PQaYFdS68cmTncKbzJ3Q7r6K28d3ZqLbCxsV-Jlfc")
         .unwrap();
-    let cipher = XSalsa20Poly1305::new_from_slice(&material[..32]).unwrap();
+    let cipher = XSalsa20Poly1305::new_from_slice(material.get(..32).unwrap()).unwrap();
     let sealed = cipher
-        .encrypt((&material[32..]).into(), data.to_string().as_bytes())
+        .encrypt(
+            (material.get(32..).unwrap()).into(),
+            data.to_string().as_bytes(),
+        )
         .unwrap();
-    json!({"v":17,"e":42,"epk":key(2).public_key(),"iv":B64.encode("fixture"),"ct":B64.encode(&sealed[16..]),"tag":B64.encode(&sealed[..16])})
+    json!({"v":17,"e":42,"epk":key(2).public_key(),"iv":B64.encode("fixture"),"ct":B64.encode(sealed.get(16..).unwrap()),"tag":B64.encode(sealed.get(..16).unwrap())})
 }
 
 fn encrypted(data: &Value) -> Value {
@@ -55,7 +58,7 @@ fn encrypted(data: &Value) -> Value {
 fn response_crypto() {
     let client = key(1);
     let raw = B64.decode(client.public_key()).unwrap();
-    assert_eq!((raw.len(), raw[0]), (65, 4));
+    assert_eq!((raw.len(), *raw.first().unwrap()), (65, 4));
     let data = json!({"pages":[],"storage_key":"demo"});
     let media = encrypted(&data);
     let env = serde_json::from_value(envelope(&media)).unwrap();
@@ -108,7 +111,10 @@ impl Http for Mock {
             if !self.link {
                 assets = json!({"assets_enc":encrypted(&assets)});
             }
-            assets["media_token"] = json!("m+1");
+            assets
+                .as_object_mut()
+                .unwrap()
+                .insert("media_token".to_owned(), json!("m+1"));
             (200, envelope(&assets))
         } else {
             assert_eq!(request.method, "POST");
@@ -141,7 +147,7 @@ async fn pages(link: bool, steps: &[&str]) {
         link,
         steps: Mutex::default(),
     });
-    let mut source = Dilar::new(Net::Host(mock.clone()));
+    let mut source = Dilar::new(Net::Host(Arc::<Mock>::clone(&mock)));
     source.hop = Duration::ZERO;
     source.crypto = key(1);
     let pages = source
@@ -189,9 +195,9 @@ async fn manga_by_url() {
             .search(1, &format!("{BASE}/{path}"), &[])
             .await
             .unwrap();
-        assert!(result.mangas[0].initialized);
+        assert!(result.mangas.first().unwrap().initialized);
         assert_eq!(
-            result.mangas[0].url,
+            result.mangas.first().unwrap().url,
             "2463/How to Get My Husband on My Side"
         );
     }
@@ -209,7 +215,9 @@ async fn dynamic_filters() {
     let source = taped();
     source.filters().await.unwrap();
     let filters = source.filters().await.unwrap();
-    assert!(matches!(&filters[5],ext_common::api::Filter::Group{name,..} if name=="أسلوب"));
+    assert!(
+        matches!(filters.get(5).unwrap(),ext_common::api::Filter::Group{name,..} if name=="أسلوب")
+    );
     let changes = serde_json::from_value::<Vec<_>>(json!([
     {"position":5,"groupChange":{"position":0,"triState":"INCLUDE"}},
     {"position":0,"groupChange":{"position":1,"triState":"EXCLUDE"}},
@@ -218,7 +226,20 @@ async fn dynamic_filters() {
     .unwrap();
     let body: Value =
         serde_json::from_slice(&source.search_body(1, "", &changes).await.unwrap()).unwrap();
-    assert_eq!(body["categories"]["include"], json!([7]));
-    assert_eq!(body["seriesType"]["exclude"], json!(["1", "99"]));
-    assert_eq!(body["translationStatus"]["include"], json!(["licensed"]));
+    assert_eq!(
+        *body.get("categories").unwrap().get("include").unwrap(),
+        json!([7])
+    );
+    assert_eq!(
+        *body.get("seriesType").unwrap().get("exclude").unwrap(),
+        json!(["1", "99"])
+    );
+    assert_eq!(
+        *body
+            .get("translationStatus")
+            .unwrap()
+            .get("include")
+            .unwrap(),
+        json!(["licensed"])
+    );
 }

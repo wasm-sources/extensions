@@ -1,26 +1,26 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const TYPE_OPTIONS: [(&str, &str); 4] = [
+pub(crate) const TYPE_OPTIONS: [(&str, &str); 4] = [
     ("Semua", ""),
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
 ];
 
-pub const STATUS_OPTIONS: [(&str, &str); 3] = [
+pub(crate) const STATUS_OPTIONS: [(&str, &str); 3] = [
     ("Semua", ""),
     ("Ongoing (Berjalan)", "ongoing"),
     ("Completed (Tamat)", "end"),
 ];
 
-pub const ORDER_OPTIONS: [(&str, &str); 4] = [
+pub(crate) const ORDER_OPTIONS: [(&str, &str); 4] = [
     ("Default", ""),
     ("Chapter Terbaru", "modified"),
     ("Komik Terbaru", "date"),
     ("Acak", "rand"),
 ];
 
-pub const LETTER_OPTIONS: [(&str, &str); 28] = [
+pub(crate) const LETTER_OPTIONS: [(&str, &str); 28] = [
     ("Semua", ""),
     ("#", "%23"),
     ("A", "A"),
@@ -51,7 +51,7 @@ pub const LETTER_OPTIONS: [(&str, &str); 28] = [
     ("Z", "Z"),
 ];
 
-pub const GENRE_OPTIONS: [(&str, &str); 39] = [
+pub(crate) const GENRE_OPTIONS: [(&str, &str); 39] = [
     ("Semua", ""),
     ("Action", "action"),
     ("Adventure", "adventure"),
@@ -93,14 +93,14 @@ pub const GENRE_OPTIONS: [(&str, &str); 39] = [
     ("Yuri", "yuri"),
 ];
 
-pub const TYPE_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
-pub const ORDER_POSITION: i32 = 2;
-pub const LETTER_POSITION: i32 = 3;
-pub const GENRE_POSITION: i32 = 5;
+pub(crate) const TYPE_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
+pub(crate) const ORDER_POSITION: i32 = 2;
+pub(crate) const LETTER_POSITION: i32 = 3;
+pub(crate) const GENRE_POSITION: i32 = 5;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Tipe Komik", &TYPE_OPTIONS),
         select("Status", &STATUS_OPTIONS),
@@ -125,7 +125,11 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn selected(changes: &[FilterChange], position: i32, options: &[(&str, &str)]) -> String {
+pub(crate) fn selected(
+    changes: &[FilterChange],
+    position: i32,
+    options: &[(&str, &str)],
+) -> String {
     let state = changes
         .iter()
         .rev()
@@ -158,7 +162,12 @@ mod tests {
             .iter()
             .filter_map(|filter| match filter {
                 Filter::Select { name, .. } | Filter::Separator { name } => Some(name.clone()),
-                _ => None,
+                Filter::Header { .. }
+                | Filter::Text { .. }
+                | Filter::CheckBox { .. }
+                | Filter::TriState { .. }
+                | Filter::Sort { .. }
+                | Filter::Group { .. } => None,
             })
             .collect();
         assert_eq!(

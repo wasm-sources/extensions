@@ -21,7 +21,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://www.dede.city";
 const SOURCE_ID: i64 = 9_145_562_989_892_633_100;
 
-const CATEGORIES: &[(&str, &str)] = &[
+const CATEGORIES: &[(&str, &str); 5] = &[
     ("Hàn Quốc", "/category/truyen-tranh-han-quoc"),
     ("Doujinshi", "/category/doujinshi"),
     ("Nhật Bản", "/category/nhat-ban"),
@@ -29,7 +29,7 @@ const CATEGORIES: &[(&str, &str)] = &[
     ("AI", "/category/ai"),
 ];
 
-const SORTS: &[(&str, &str)] = &[("Mới nhất", "latest"), ("Xem nhiều", "trending")];
+const SORTS: &[(&str, &str); 2] = &[("Mới nhất", "latest"), ("Xem nhiều", "trending")];
 
 #[derive(Deserialize)]
 struct SearchResponse {

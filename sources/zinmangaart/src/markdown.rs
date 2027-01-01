@@ -74,9 +74,9 @@ fn rating_text(rating: f64, votes: Option<i32>) -> String {
         "☆".repeat(5 - halves.div_ceil(2))
     );
     let decimal = rating.to_string();
-    let rounded = decimal
-        .split_once('.')
-        .map_or(decimal.clone(), |(whole, fraction)| {
+    let rounded = decimal.split_once('.').map_or_else(
+        || decimal.clone(),
+        |(whole, fraction)| {
             let mut digits = fraction.bytes().chain(std::iter::repeat(b'0'));
             let cents =
                 (digits.next().unwrap_or(b'0') - b'0') * 10 + digits.next().unwrap_or(b'0') - b'0';
@@ -95,14 +95,15 @@ fn rating_text(rating: f64, votes: Option<i32>) -> String {
             format!("{whole}.{cents:02}")
                 .trim_end_matches('0')
                 .to_owned()
-        });
+        },
+    );
     votes.map_or_else(
         || format!("{stars} {rounded}"),
         |votes| format!("{stars} {rounded} ({votes})"),
     )
 }
 
-pub fn description(
+pub(crate) fn description(
     plot: Option<ElementRef<'_>>,
     base: &Url,
     rating: Option<f64>,
@@ -244,7 +245,12 @@ fn append_inline(out: &mut String, element: ElementRef<'_>, base: &Url, bold: bo
     let punctuation = |ch: char| !ch.is_alphanumeric() && !ch.is_whitespace();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(before.is_some_and(char::is_alphanumeric) && text.starts_with(punctuation));
     let closes = !(after.is_some_and(char::is_alphanumeric) && text.ends_with(punctuation));
@@ -257,7 +263,7 @@ fn append_inline(out: &mut String, element: ElementRef<'_>, base: &Url, bold: bo
             .replace('(', "%28")
             .replace(')', "%29")
             .replace('`', "%60");
-        let _ = write!(out, "[{text}]({url})");
+        let _formatted = write!(out, "[{text}]({url})");
     } else if !text.contains('\n') && opens && closes {
         out.push_str(marker);
         out.push_str(text);

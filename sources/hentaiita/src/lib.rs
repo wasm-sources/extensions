@@ -304,9 +304,10 @@ fn synopsis(text: &str) -> Option<String> {
         })
         .collect::<Vec<_>>()
         .join("\n");
-    let description = BLANK_LINES.as_ref().map_or(description.clone(), |re| {
-        re.replace_all(&description, "\n\n").into_owned()
-    });
+    let description = BLANK_LINES.as_ref().map_or_else(
+        || description.clone(),
+        |re| re.replace_all(&description, "\n\n").into_owned(),
+    );
     let description = description.trim().to_owned();
     (description.chars().count() >= MIN_DESCRIPTION).then_some(description)
 }
@@ -364,7 +365,7 @@ fn content_images(doc: &Html, base: &Url) -> Vec<String> {
             }
             let url = SIZE_SUFFIX
                 .as_ref()
-                .map_or(url.clone(), |re| re.replace(&url, "$1").into_owned());
+                .map_or_else(|| url.clone(), |re| re.replace(&url, "$1").into_owned());
             if !images.contains(&url) {
                 images.push(url);
             }
@@ -399,7 +400,7 @@ fn selected_section(changes: &[FilterChange]) -> Option<i32> {
         .and_then(|state| usize::try_from(state).ok())
         .filter(|state| *state < SECTIONS.len())
         .unwrap_or(0);
-    SECTIONS[state].1
+    SECTIONS.get(state)?.1
 }
 
 fn selected_sort(changes: &[FilterChange]) -> SortSelection {
@@ -592,7 +593,7 @@ impl Source for HentaiIta {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

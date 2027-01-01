@@ -10,7 +10,7 @@ fn css(s: &str) -> Result<Selector, SourceError> {
     Selector::parse(s).map_err(error)
 }
 
-pub fn list(response: &Response, popular: Option<i32>) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(response: &Response, popular: Option<i32>) -> Result<MangasPage, SourceError> {
     let doc = Html::parse_document(&response.text());
     let base = Url::parse(&response.url).map_err(error)?;
     let (links, title) = if popular.is_some() {
@@ -65,7 +65,7 @@ struct SearchItem {
     portada: Option<String>,
 }
 
-pub fn search(body: &[u8]) -> Result<MangasPage, SourceError> {
+pub(crate) fn search(body: &[u8]) -> Result<MangasPage, SourceError> {
     let found: Search = serde_json::from_slice(body).map_err(error)?;
     Ok(MangasPage {
         mangas: found
@@ -120,7 +120,7 @@ fn find<T: DeserializeOwned>(value: &Value, key: &str) -> Option<T> {
         }
         Value::Object(map) => map.values().find_map(|v| find(v, key)),
         Value::Array(items) => items.iter().find_map(|v| find(v, key)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -133,7 +133,7 @@ fn extract<T: DeserializeOwned>(body: &str, key: &str) -> Option<T> {
         })
 }
 
-pub fn related(body: &str) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn related(body: &str) -> Result<Vec<SManga>, SourceError> {
     extract::<Vec<Related>>(body, "href")
         .unwrap_or_default()
         .into_iter()
@@ -158,8 +158,8 @@ fn names(items: Vec<Name>) -> Option<String> {
 }
 
 fn cover(path: &str) -> Result<String, SourceError> {
-    let (sub, path) = path.strip_prefix("r2://data/").map_or(
-        ("cdn", path.strip_prefix("/uploads/").unwrap_or(path)),
+    let (sub, path) = path.strip_prefix("r2://data/").map_or_else(
+        || ("cdn", path.strip_prefix("/uploads/").unwrap_or(path)),
         |p| ("data", p),
     );
     let mut url = Url::parse(&format!("https://{sub}.codearctraducciones.com")).map_err(error)?;
@@ -183,7 +183,7 @@ fn synopsis<'a>(body: &'a str, value: &'a str) -> &'a str {
     value.strip_prefix("$$").map_or(value, |_| &value[1..])
 }
 
-pub fn details(body: &str, url: String) -> Result<Option<MangaUpdate>, SourceError> {
+pub(crate) fn details(body: &str, url: String) -> Result<Option<MangaUpdate>, SourceError> {
     let Some(data) = extract::<Details>(body, "mangaSlugValue") else {
         return Ok(None);
     };

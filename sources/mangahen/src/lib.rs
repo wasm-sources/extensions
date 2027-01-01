@@ -69,7 +69,7 @@ fn okhttp_encode(input: &str) -> String {
         if ch.is_ascii_graphic() && !EXCLUDED.contains(&ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -478,8 +478,20 @@ impl Source for Mangahen {
             }
         }
         let mut query_pairs = vec![
-            format!("sort={}", SORTS[terms.sort].1),
-            format!("type={}", TYPES[terms.kind].1),
+            format!(
+                "sort={}",
+                SORTS
+                    .get(terms.sort)
+                    .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+                    .1
+            ),
+            format!(
+                "type={}",
+                TYPES
+                    .get(terms.kind)
+                    .ok_or_else(|| SourceError::Other("invalid TYPES index".to_owned()))?
+                    .1
+            ),
             format!("name={}", okhttp_encode(query)),
             "search=1".to_owned(),
         ];
@@ -600,7 +612,7 @@ impl Source for Mangahen {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -635,8 +647,8 @@ mod tests {
             ..FilterChange::default()
         }];
         let terms = search_terms(&changes);
-        assert_eq!(SORTS[terms.sort].1, "0");
-        assert_eq!(TYPES[terms.kind].1, "0");
+        assert_eq!(SORTS.get(terms.sort).unwrap().1, "0");
+        assert_eq!(TYPES.get(terms.kind).unwrap().1, "0");
         assert_eq!(terms.tags, "");
     }
 }

@@ -5,18 +5,18 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct StoriesDto {
+pub(crate) struct StoriesDto {
     pub result: String,
 }
 
 #[derive(Deserialize)]
-pub struct PageFilesDto {
+pub(crate) struct PageFilesDto {
     #[serde(rename = "result")]
     pub result: Value,
 }
 
 impl PageFilesDto {
-    pub fn files(&self) -> Result<Vec<(i32, String)>, SourceError> {
+    pub(crate) fn files(&self) -> Result<Vec<(i32, String)>, SourceError> {
         let mut files: Vec<(i32, String)> = match &self.result {
             Value::Array(items) => {
                 let mut out = Vec::with_capacity(items.len());
@@ -35,7 +35,7 @@ impl PageFilesDto {
                 }
                 out
             }
-            _ => Vec::new(),
+            Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Vec::new(),
         };
         files.sort_by_key(|(index, _)| *index);
         Ok(files)

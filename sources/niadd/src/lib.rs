@@ -49,7 +49,7 @@ const COMPLETED_STATUSES: &[&str] = &[
     "завершенный",
 ];
 
-const LANGS: &[(&str, &str, i64, &str)] = &[
+const LANGS: &[(&str, &str, i64, &str); 7] = &[
     (
         "de",
         "https://de.niadd.com",
@@ -215,8 +215,15 @@ impl Niadd {
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
         if host != base_host
             || segments.len() != 2
-            || !matches!(segments[0], "manga" | "original")
-            || segments[1].strip_suffix(".html").is_none()
+            || !matches!(
+                *segments.first().ok_or(SourceError::NotFound)?,
+                "manga" | "original"
+            )
+            || segments
+                .get(1)
+                .ok_or(SourceError::NotFound)?
+                .strip_suffix(".html")
+                .is_none()
         {
             return Ok(None);
         }
@@ -600,7 +607,7 @@ impl Source for Niadd {
         }
         let fetched = response.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -631,7 +638,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(child) if child.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -953,7 +965,7 @@ mod tests {
         }];
         assert_eq!(selected_state(&changes, 6), 2);
         assert_eq!(selected_state(&changes, 0), 0);
-        assert_eq!(COMPLETED[2], "NO");
+        assert_eq!(*COMPLETED.get(2).unwrap(), "NO");
     }
 
     #[test]

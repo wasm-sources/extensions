@@ -294,7 +294,9 @@ impl Kemono {
         }
         let end = (start + PAGE_CREATORS_LIMIT).min(filtered.len());
         let icon_url = self.icon_url();
-        let mangas = filtered[start..end]
+        let mangas = filtered
+            .get(start..end)
+            .ok_or_else(|| SourceError::Other("invalid filtered index".to_owned()))?
             .iter()
             .map(|creator| creator.to_smanga(&icon_url))
             .collect();
@@ -332,7 +334,9 @@ impl Kemono {
                 return Ok(MangasPage::default());
             }
             let end = (offset + PAGE_POST_LIMIT).min(favorites.len());
-            let mangas = favorites[offset..end]
+            let mangas = favorites
+                .get(offset..end)
+                .ok_or_else(|| SourceError::Other("invalid favorites index".to_owned()))?
                 .iter()
                 .map(|post| {
                     post.to_smanga(
@@ -376,7 +380,11 @@ impl Kemono {
         let raw: Value = self.get_json(url.to_string()).await?;
         let posts_val = match raw {
             Value::Object(mut obj) => obj.remove("posts").unwrap_or(Value::Object(obj)),
-            other => other,
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Array(_)) => other,
         };
         let posts: Vec<KemonoPostDto> = serde_json::from_value(posts_val)
             .map_err(|error| SourceError::Other(format!("invalid posts json: {error}")))?;
@@ -411,17 +419,26 @@ impl Kemono {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|segs| segs.filter(|s| !s.is_empty()).collect());
-        if segments.len() < 3 || segments[0] == DISCORD || segments[1] != "user" {
+        if segments.len() < 3
+            || *segments.first().ok_or(SourceError::NotFound)? == DISCORD
+            || *segments.get(1).ok_or(SourceError::NotFound)? != "user"
+        {
             return Ok(None);
         }
-        let (service, user) = (segments[0], segments[2]);
+        let (service, user) = (
+            *segments.first().ok_or(SourceError::NotFound)?,
+            *segments.get(2).ok_or(SourceError::NotFound)?,
+        );
         let icon_url = self.icon_url();
         if segments.len() == 3 {
             let creator = self.fetch_creator_or_null(service, user).await?;
             return Ok(creator.map(|c| c.to_smanga(&icon_url)));
         }
-        if segments.len() == 5 && segments[3] == "post" {
-            let post_path = format!("/{service}/user/{user}/post/{}", segments[4]);
+        if segments.len() == 5 && *segments.get(3).ok_or(SourceError::NotFound)? == "post" {
+            let post_path = format!(
+                "/{service}/user/{user}/post/{}",
+                *segments.get(4).ok_or(SourceError::NotFound)?
+            );
             let creator = self.fetch_creator_or_null(service, user).await?;
             let Some(post) = self.fetch_post_or_null(&post_path).await? else {
                 return Ok(None);
@@ -533,9 +550,8 @@ impl Kemono {
             has_next_page = page_len == PAGE_POST_LIMIT;
         }
 
-        let mut final_chapters = if hit_known {
+        if hit_known {
             new_posts.extend(post_chapters);
-            new_posts
         } else {
             let loaded: HashSet<String> = new_posts.iter().map(|ch| ch.url.clone()).collect();
             new_posts.extend(
@@ -543,8 +559,8 @@ impl Kemono {
                     .into_iter()
                     .filter(|ch| !loaded.contains(&ch.url)),
             );
-            new_posts
-        };
+        }
+        let mut final_chapters = new_posts;
 
         if show_fancards && let Some(fancards_chapter) = self.fetch_fancards_chapter(user).await {
             final_chapters.push(fancards_chapter);
@@ -552,6 +568,7 @@ impl Kemono {
 
         let total = final_chapters.len();
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "chapter_number is f32 in SChapter"
         )]
@@ -798,8 +815,9 @@ async fn sleep_secs(secs: u64) {
 }
 
 #[cfg(target_arch = "wasm32")]
-async fn sleep_secs(secs: u64) {
+fn sleep_secs(secs: u64) -> std::future::Ready<()> {
     std::thread::sleep(Duration::from_secs(secs));
+    std::future::ready(())
 }
 
 #[async_trait]
@@ -881,10 +899,13 @@ impl Source for Kemono {
         if segments.len() < 3 {
             return Err(SourceError::Other("invalid manga path".to_owned()));
         }
-        let (service, user) = (segments[0], segments[2]);
+        let (service, user) = (
+            *segments.first().ok_or(SourceError::NotFound)?,
+            *segments.get(2).ok_or(SourceError::NotFound)?,
+        );
         let prefs = self.prefs();
 
-        if segments.len() == 5 && segments[3] == "post" {
+        if segments.len() == 5 && *segments.get(3).ok_or(SourceError::NotFound)? == "post" {
             let creator = if fetch_details {
                 self.fetch_creator_or_null(service, user).await?
             } else {
@@ -1085,7 +1106,7 @@ impl Source for Kemono {
         };
 
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -1127,7 +1148,11 @@ mod tests {
     fn fancards_preference_only_appears_for_fanbox_sites() {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let coomer = Kemono::new(sites::site("coomer").unwrap(), net.clone(), clock.clone());
+        let coomer = Kemono::new(
+            sites::site("coomer").unwrap(),
+            net.clone(),
+            Arc::clone(&clock),
+        );
         let pawchive = Kemono::new(sites::site("pawchive").unwrap(), net, clock);
         assert_eq!(coomer.build_preferences().len(), 5);
         assert_eq!(pawchive.build_preferences().len(), 6);

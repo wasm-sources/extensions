@@ -241,6 +241,7 @@ fn chapter_memo(id: &str) -> Map<String, Value> {
 
 impl ChapterDto {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -414,7 +415,7 @@ impl Source for DespairManga {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

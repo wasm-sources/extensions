@@ -303,7 +303,7 @@ impl Source for Taddyink {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -329,6 +329,7 @@ fn filter_text(filters: &[FilterChange], position: i32) -> Option<&str> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -364,7 +365,7 @@ fn encode_query_value(value: &str) -> String {
             }
             _ => {
                 out.push('%');
-                let _ = write!(out, "{byte:02X}");
+                let _formatted = write!(out, "{byte:02X}");
             }
         }
     }

@@ -22,7 +22,7 @@ static RELATIVE_DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"([0-9]+)\s*([a-z]+)").ok());
 
 #[derive(Debug, Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i64,
     pub url: String,
     pub chapter: String,
@@ -31,13 +31,13 @@ pub struct ChapterDto {
     pub date: Option<i64>,
 }
 
-pub struct ChapterScript {
+pub(crate) struct ChapterScript {
     pub initial: Vec<ChapterDto>,
     pub total: usize,
     pub series_id: Option<String>,
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector("a.bm-card")?;
     let title_sel = parse_selector(".bm-card__title")?;
     let img_sel = parse_selector("img")?;
@@ -67,7 +67,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.bm-series__title")?;
     let cover_sel = parse_selector(".bm-series__cover img")?;
     let type_sel = parse_selector(".bm-series__badges .bm-badge:not(.bm-badge--status)")?;
@@ -168,7 +168,7 @@ fn dl_value(doc: &Html, div_css: &str, label: &str) -> Result<Option<String>, So
     Ok(None)
 }
 
-pub fn parse_chapter_script(doc: &Html) -> Result<ChapterScript, SourceError> {
+pub(crate) fn parse_chapter_script(doc: &Html) -> Result<ChapterScript, SourceError> {
     let script_sel = parse_selector("script")?;
     let script = doc
         .select(&script_sel)
@@ -205,7 +205,7 @@ pub fn parse_chapter_script(doc: &Html) -> Result<ChapterScript, SourceError> {
     })
 }
 
-pub fn build_chapters(
+pub(crate) fn build_chapters(
     chapters: Vec<ChapterDto>,
     dates: &HashMap<i64, Option<i64>>,
     now_ms: i64,
@@ -230,7 +230,7 @@ pub fn build_chapters(
         .collect()
 }
 
-pub fn parse_relative_date(time: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(time: &str, now_ms: i64) -> i64 {
     let lower = time.to_lowercase();
     let Some(caps) = RELATIVE_DATE_RE.as_ref().and_then(|re| re.captures(&lower)) else {
         return 0;
@@ -269,7 +269,7 @@ pub fn parse_relative_date(time: &str, now_ms: i64) -> i64 {
     date.map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector(".reader-area img")?;
     let mut seen = HashSet::new();
     let mut pages = Vec::new();
@@ -289,7 +289,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(pages)
 }
 
-pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let input_sel = parse_selector(r#"#bm-filter-panel input[name="genre[]"]"#)?;
     let mut genres = Vec::new();
     for input in doc.select(&input_sel) {
@@ -305,7 +305,10 @@ pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     Ok(genres)
 }
 
-pub fn parse_reader_series_slug(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
+pub(crate) fn parse_reader_series_slug(
+    doc: &Html,
+    base: &Url,
+) -> Result<Option<String>, SourceError> {
     let sel = parse_selector("a.agc-reader-cover")?;
     let Some(el) = doc.select(&sel).next() else {
         return Ok(None);
@@ -322,7 +325,7 @@ pub fn parse_reader_series_slug(doc: &Html, base: &Url) -> Result<Option<String>
     Ok(slug)
 }
 
-pub fn parse_portal_short_link(doc: &Html, base: &Url) -> Result<Option<Url>, SourceError> {
+pub(crate) fn parse_portal_short_link(doc: &Html, base: &Url) -> Result<Option<Url>, SourceError> {
     let sel = parse_selector("a.btn.main")?;
     let Some(el) = doc.select(&sel).next() else {
         return Ok(None);

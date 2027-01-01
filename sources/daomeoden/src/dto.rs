@@ -8,7 +8,7 @@ const ON_HIATUS: i32 = 6;
 const CANCELLED: i32 = 5;
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     #[serde(default)]
     data: Vec<Book>,
     #[serde(default)]
@@ -17,7 +17,7 @@ pub struct SearchResponse {
 
 impl SearchResponse {
     #[must_use]
-    pub fn into_page(self) -> (Vec<ext_common::api::SManga>, bool) {
+    pub(crate) fn into_page(self) -> (Vec<ext_common::api::SManga>, bool) {
         let mangas = self.data.iter().map(Book::to_smanga).collect();
         (mangas, self.pagination.has_next)
     }
@@ -30,19 +30,19 @@ struct Pagination {
 }
 
 #[derive(Default, Deserialize)]
-pub struct Images {
+pub(crate) struct Images {
     #[serde(default)]
     cover_url: Option<String>,
 }
 
 #[derive(Default, Deserialize)]
-pub struct Named {
+pub(crate) struct Named {
     #[serde(default)]
     name: String,
 }
 
 #[derive(Default, Deserialize)]
-pub struct Book {
+pub(crate) struct Book {
     #[serde(default)]
     name: String,
     #[serde(default)]
@@ -57,7 +57,7 @@ pub struct Book {
 
 impl Book {
     #[must_use]
-    pub fn to_smanga(&self) -> ext_common::api::SManga {
+    pub(crate) fn to_smanga(&self) -> ext_common::api::SManga {
         ext_common::api::SManga {
             url: self.url.clone(),
             title: Some(pick(&self.name, &self.title)),
@@ -77,20 +77,20 @@ fn pick(name: &str, title: &str) -> String {
 }
 
 #[derive(Default, Deserialize)]
-pub struct DetailResponse {
+pub(crate) struct DetailResponse {
     #[serde(default)]
     data: Detail,
 }
 
 impl DetailResponse {
     #[must_use]
-    pub fn into_detail(self) -> Detail {
+    pub(crate) fn into_detail(self) -> Detail {
         self.data
     }
 }
 
 #[derive(Default, Deserialize)]
-pub struct Detail {
+pub(crate) struct Detail {
     #[serde(default)]
     name: String,
     #[serde(default)]
@@ -111,7 +111,7 @@ pub struct Detail {
 
 impl Detail {
     #[must_use]
-    pub fn into_smanga(self, manga_url: &str) -> ext_common::api::SManga {
+    pub(crate) fn into_smanga(self, manga_url: &str) -> ext_common::api::SManga {
         let mut genres: Vec<String> = Vec::new();
         for named in self.categories.iter().chain(self.tags.iter()) {
             if !genres.contains(&named.name) {
@@ -135,14 +135,14 @@ impl Detail {
 }
 
 #[derive(Default, Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     #[serde(default)]
     data: Vec<Chapter>,
 }
 
 impl ChapterList {
     #[must_use]
-    pub fn into_chapters(self) -> Vec<SChapter> {
+    pub(crate) fn into_chapters(self) -> Vec<SChapter> {
         let mut chapters: Vec<SChapter> = self.data.iter().map(Chapter::to_schapter).collect();
         chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
         chapters
@@ -150,7 +150,7 @@ impl ChapterList {
 }
 
 #[derive(Default, Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(default)]
     number: f32,
     #[serde(default)]
@@ -178,14 +178,14 @@ impl Chapter {
 }
 
 #[derive(Default, Deserialize)]
-pub struct ChapterDetailResponse {
+pub(crate) struct ChapterDetailResponse {
     #[serde(default)]
     data: ChapterDetail,
 }
 
 impl ChapterDetailResponse {
     #[must_use]
-    pub fn into_images(self) -> Vec<String> {
+    pub(crate) fn into_images(self) -> Vec<String> {
         self.data.images
     }
 }
@@ -201,7 +201,7 @@ fn parse_chapter_date(raw: Option<&str>) -> i64 {
 }
 
 #[must_use]
-pub fn html_text(fragment: &str) -> String {
+pub(crate) fn html_text(fragment: &str) -> String {
     let doc = Html::parse_fragment(fragment);
     let mut words: Vec<&str> = Vec::new();
     for text in doc.root_element().text() {
@@ -211,7 +211,7 @@ pub fn html_text(fragment: &str) -> String {
 }
 
 #[must_use]
-pub fn parse_status(status: Option<&str>) -> i32 {
+pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     match status.map(|status| status.trim().to_lowercase()) {
         Some(status) => match status.as_str() {
             "ongoing" | "đang ra" => ONGOING,
@@ -279,9 +279,9 @@ mod tests {
         )
         .unwrap();
         let chapters = list.into_chapters();
-        assert_eq!(chapters[0].name, "Chapter 32");
-        assert!((chapters[1].chapter_number - 31.2).abs() < f32::EPSILON);
-        assert_eq!(chapters[2].name, "b");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 32");
+        assert!((chapters.get(1).unwrap().chapter_number - 31.2).abs() < f32::EPSILON);
+        assert_eq!(chapters.get(2).unwrap().name, "b");
     }
 
     #[test]

@@ -3,12 +3,12 @@ use url::Url;
 use crate::filters::genre_key;
 
 #[derive(serde::Deserialize)]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     pub series: Vec<SeriesDto>,
 }
 
 #[derive(Clone, serde::Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub title: String,
     #[serde(rename = "alt_titles")]
     pub alt_titles: String,
@@ -20,34 +20,34 @@ pub struct SeriesDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct SeriesDataDto {
+pub(crate) struct SeriesDataDto {
     pub chapters: Vec<String>,
     pub stats: StatsDto,
 }
 
 impl SeriesDataDto {
-    pub fn views(&self) -> i64 {
+    pub(crate) fn views(&self) -> i64 {
         self.stats.views
     }
 
-    pub fn last_update(&self) -> &str {
+    pub(crate) fn last_update(&self) -> &str {
         self.stats.last_update.as_deref().unwrap_or_default()
     }
 
-    pub fn chapter_count(&self) -> usize {
+    pub(crate) fn chapter_count(&self) -> usize {
         self.chapters.len()
     }
 }
 
 #[derive(serde::Deserialize)]
-pub struct StatsDto {
+pub(crate) struct StatsDto {
     pub views: i64,
     #[serde(rename = "last_update")]
     pub last_update: Option<String>,
 }
 
 impl SeriesDto {
-    pub fn matches(&self, term: &str, status: Option<&str>, genres: &[String]) -> bool {
+    pub(crate) fn matches(&self, term: &str, status: Option<&str>, genres: &[String]) -> bool {
         let keys: Vec<String> = self.genres.iter().map(|genre| genre_key(genre)).collect();
         [&self.title, &self.author, &self.alt_titles]
             .iter()
@@ -56,11 +56,11 @@ impl SeriesDto {
             && genres.iter().all(|genre| keys.contains(genre))
     }
 
-    pub fn thumbnail(&self, cdn: &Url) -> Option<String> {
+    pub(crate) fn thumbnail(&self, cdn: &Url) -> Option<String> {
         cdn.join(&self.cover).ok().map(Into::into)
     }
 
-    pub fn url(&self) -> String {
+    pub(crate) fn url(&self) -> String {
         format!("/manga/{}", self.slug)
     }
 }

@@ -1,12 +1,12 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct TitlesDto {
+pub(crate) struct TitlesDto {
     pub data: TitleListDto,
 }
 
 #[derive(Deserialize)]
-pub struct TitleListDto {
+pub(crate) struct TitleListDto {
     pub items: Vec<TitleItemDto>,
     pub page: i32,
     #[serde(rename = "totalPages")]
@@ -14,7 +14,7 @@ pub struct TitleListDto {
 }
 
 #[derive(Deserialize)]
-pub struct TitleItemDto {
+pub(crate) struct TitleItemDto {
     pub href: String,
     pub title: String,
     #[serde(default)]
@@ -22,7 +22,7 @@ pub struct TitleItemDto {
 }
 
 #[derive(Deserialize)]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     pub url: String,
     pub title: String,
     #[serde(rename = "altTitles", default)]
@@ -45,12 +45,12 @@ pub struct TitleDto {
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub title: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: f64,
     #[serde(default)]
@@ -60,7 +60,7 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     #[serde(rename = "initialPages")]
     pub initial_pages: Vec<String>,
 }

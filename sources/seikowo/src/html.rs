@@ -64,7 +64,7 @@ fn is_white(ch: char) -> bool {
     matches!(ch, ' ' | '\t' | '\n' | '\u{c}' | '\r' | '\u{1c}'..='\u{1f}')
 }
 
-pub fn html_text(value: &str) -> String {
+pub(crate) fn html_text(value: &str) -> String {
     let document = Html::parse_document(value);
     let mut out = String::new();
     push_text(document.root_element(), &mut out);
@@ -86,7 +86,11 @@ fn push_text(element: ElementRef<'_>, out: &mut String) {
                     push_text(child_element, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

@@ -157,8 +157,8 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let Some(hex) = bytes.get(index + 1..index + 3)
             && let Ok(text) = std::str::from_utf8(hex)
             && let Ok(byte) = u8::from_str_radix(text, 16)
@@ -167,7 +167,7 @@ fn percent_decode(value: &str) -> String {
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -327,7 +327,7 @@ impl Source for Nortverse {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

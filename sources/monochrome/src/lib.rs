@@ -97,7 +97,10 @@ impl MonochromeCms {
         }
         let api_url = self.current_api_url();
         let manga: Manga = self
-            .get_json(format!("{api_url}/manga/{}", segments[1]))
+            .get_json(format!(
+                "{api_url}/manga/{}",
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            ))
             .await?;
         Ok(Some(manga.into_smanga(&api_url)))
     }
@@ -321,7 +324,7 @@ impl Source for MonochromeCms {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -389,7 +392,7 @@ mod tests {
         let scans = MonochromeCms::new(
             sites::site("monochromescans").unwrap(),
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         assert_eq!(scans.current_api_url(), "https://api.manga.d34d.one");
 

@@ -120,7 +120,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -164,7 +164,7 @@ impl MangaCloud {
     fn document_url(path: &str, mask: &[&str]) -> String {
         let mut url = format!("{}/{path}?key={API_KEY}", Self::documents_root());
         for field in mask {
-            let _ = write!(url, "&mask.fieldPaths={}", query_encode(field));
+            let _formatted = write!(url, "&mask.fieldPaths={}", query_encode(field));
         }
         url
     }
@@ -177,12 +177,12 @@ impl MangaCloud {
         mask: &[&str],
     ) -> String {
         let mut url = Self::document_url(path, mask);
-        let _ = write!(url, "&pageSize={page_size}");
+        let _formatted = write!(url, "&pageSize={page_size}");
         if let Some(token) = page_token {
-            let _ = write!(url, "&pageToken={}", query_encode(token));
+            let _formatted = write!(url, "&pageToken={}", query_encode(token));
         }
         if let Some(order) = order_by {
-            let _ = write!(url, "&orderBy={}", query_encode(order));
+            let _formatted = write!(url, "&orderBy={}", query_encode(order));
         }
         url
     }
@@ -461,8 +461,12 @@ impl Source for MangaCloud {
                 _ => {}
             }
         }
-        let order = SORT_ORDERS[sort];
-        let status = STATUS_VALUES[status];
+        let order = *SORT_ORDERS
+            .get(sort)
+            .ok_or_else(|| SourceError::Other("invalid SORT_ORDERS index".to_owned()))?;
+        let status = *STATUS_VALUES
+            .get(status)
+            .ok_or_else(|| SourceError::Other("invalid STATUS_VALUES index".to_owned()))?;
         let documents = self
             .list_all_documents(COLLECTION, SEARCH_PAGE_SIZE, order, &[])
             .await?;
@@ -565,7 +569,7 @@ impl Source for MangaCloud {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

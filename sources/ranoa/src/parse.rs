@@ -13,7 +13,7 @@ struct CatalogDto {
 }
 
 #[derive(Deserialize)]
-pub struct WorkDto {
+pub(crate) struct WorkDto {
     key: String,
     titulo: String,
     imagen: Option<String>,
@@ -45,7 +45,7 @@ fn invalid(message: &str, error: &serde_json::Error) -> SourceError {
     SourceError::Other(format!("{message}: {error}"))
 }
 
-pub fn parse_catalog(payloads: &Payloads) -> Result<Vec<WorkDto>, SourceError> {
+pub(crate) fn parse_catalog(payloads: &Payloads) -> Result<Vec<WorkDto>, SourceError> {
     let found = payloads
         .find(&|map| map.contains_key("obras"))
         .ok_or_else(|| SourceError::Other("missing catalog payload".to_owned()))?;
@@ -54,7 +54,7 @@ pub fn parse_catalog(payloads: &Payloads) -> Result<Vec<WorkDto>, SourceError> {
     Ok(catalog.obras)
 }
 
-pub fn parse_reader_pages(payloads: &Payloads) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_reader_pages(payloads: &Payloads) -> Result<Vec<Page>, SourceError> {
     let found = payloads
         .find(&|map| map.contains_key("chapterId") && map.contains_key("pages"))
         .ok_or_else(|| SourceError::Other("missing reader payload".to_owned()))?;
@@ -74,16 +74,16 @@ pub fn parse_reader_pages(payloads: &Payloads) -> Result<Vec<Page>, SourceError>
 }
 
 impl WorkDto {
-    pub fn key(&self) -> &str {
+    pub(crate) fn key(&self) -> &str {
         &self.key
     }
 
-    pub fn titulo(&self) -> &str {
+    pub(crate) fn titulo(&self) -> &str {
         &self.titulo
     }
 }
 
-pub fn work_to_manga(work: &WorkDto) -> SManga {
+pub(crate) fn work_to_manga(work: &WorkDto) -> SManga {
     SManga {
         url: work.key.clone(),
         title: Some(work.titulo.clone()),
@@ -100,7 +100,7 @@ pub fn work_to_manga(work: &WorkDto) -> SManga {
     }
 }
 
-pub fn parse_details(work: &WorkDto, doc: &Html) -> SManga {
+pub(crate) fn parse_details(work: &WorkDto, doc: &Html) -> SManga {
     let mut manga = work_to_manga(work);
     manga.description = meta_content(doc, "meta[name=description]");
     manga.status = match find_key(&work.contenido, "data-publication-status")
@@ -114,7 +114,7 @@ pub fn parse_details(work: &WorkDto, doc: &Html) -> SManga {
     manga
 }
 
-pub fn parse_chapters(work: &WorkDto) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(work: &WorkDto) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for volume in volumes(&work.contenido) {
         let Some(volume_path) = find_key(volume, "href").and_then(content_of) else {
@@ -145,6 +145,7 @@ fn chapter_to_schapter(chapter: &ChapterDto, volume_path: &str) -> SChapter {
         format!("Capítulo {number_text}: {}", chapter.title)
     };
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -182,7 +183,7 @@ fn volumes(value: &Value) -> Vec<&Value> {
             }
         }
         Value::Array(items) => items.iter().flat_map(volumes).collect(),
-        _ => Vec::new(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Vec::new(),
     }
 }
 
@@ -192,7 +193,7 @@ fn find_key<'a>(value: &'a Value, key: &str) -> Option<&'a Value> {
             .get(key)
             .or_else(|| map.values().find_map(|item| find_key(item, key))),
         Value::Array(items) => items.iter().find_map(|item| find_key(item, key)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -201,7 +202,7 @@ fn content_of(value: &Value) -> Option<String> {
         Value::String(text) => Some(text.clone()),
         Value::Number(number) => Some(number.to_string()),
         Value::Bool(flag) => Some(flag.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     }
 }
 

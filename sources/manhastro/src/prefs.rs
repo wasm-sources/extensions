@@ -6,24 +6,24 @@ const KEY: &str = "englishTitlePref";
 const TITLE: &str = "Títulos em inglês";
 const SUMMARY: &str = "Use títulos em inglês como principal quando disponível. (Requer ativar \"Atualizar os títulos dos mangás da biblioteca para corresponder à fonte\" em \"Avançado\")";
 
-pub struct Settings {
+pub(crate) struct Settings {
     english_title: Mutex<bool>,
 }
 
 impl Settings {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             english_title: Mutex::new(false),
         }
     }
 
     #[must_use]
-    pub fn english_title(&self) -> bool {
+    pub(crate) fn english_title(&self) -> bool {
         self.english_title.lock().is_ok_and(|enabled| *enabled)
     }
 
-    pub fn set(&self, position: usize, value: &PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: &PrefValue) {
         if position == 0
             && let PrefValue::Bool(enabled) = value
             && let Ok(mut guard) = self.english_title.lock()
@@ -33,7 +33,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         vec![Preference::SwitchPreference {
             key: Some(KEY.to_owned()),
             title: Some(TITLE.to_owned()),
@@ -70,12 +70,13 @@ mod tests {
     fn the_preference_mirrors_the_stored_value() {
         let settings = Settings::new();
         settings.set(0, &PrefValue::Bool(true));
+        let preferences = settings.preferences();
         let Preference::SwitchPreference {
             key,
             current_value,
             default,
             ..
-        } = &settings.preferences()[0]
+        } = preferences.first().unwrap()
         else {
             panic!("expected SwitchPreference")
         };

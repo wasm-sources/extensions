@@ -15,7 +15,10 @@ fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|err| error(err.to_string()))
 }
 
-pub fn first<'a>(root: ElementRef<'a>, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn first<'a>(
+    root: ElementRef<'a>,
+    css: &str,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(root.select(&selector(css)?).next())
 }
 
@@ -37,7 +40,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|node| match node.value() {
             Node::Text(value) => Some(value.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalized(&raw)
@@ -64,7 +72,7 @@ fn cover(el: ElementRef<'_>, base: &Url) -> String {
         .map_or_default(Into::into)
 }
 
-pub fn listing(root: ElementRef<'_>, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(root: ElementRef<'_>, base: &Url) -> Result<MangasPage, SourceError> {
     let mut mangas = Vec::new();
     for card in root.select(&selector(".manga-item")?) {
         let link = required(card, "a.manga-item__link")?;
@@ -124,7 +132,7 @@ fn description(root: ElementRef<'_>) -> Result<String, SourceError> {
     ] {
         let value = terms(root, term)?;
         if !value.is_empty() {
-            let _ = writeln!(description, "{label}: {}\n", title_case(&value));
+            let _formatted = writeln!(description, "{label}: {}\n", title_case(&value));
         }
     }
     if let Some(titles) = first(root, ".manga-titles h2")?
@@ -133,7 +141,7 @@ fn description(root: ElementRef<'_>) -> Result<String, SourceError> {
     {
         description.push_str("Alternative Titles: \n");
         for title in titles.split('|') {
-            let _ = writeln!(description, "- {}", title.trim());
+            let _formatted = writeln!(description, "- {}", title.trim());
         }
         description.push('\n');
     }
@@ -150,7 +158,7 @@ fn description(root: ElementRef<'_>) -> Result<String, SourceError> {
         .map(text)
         .filter(|s| !s.is_empty())
     {
-        let _ = writeln!(description, "Uploaded: {uploaded}\n");
+        let _formatted = writeln!(description, "Uploaded: {uploaded}\n");
     }
     let pages = root
         .select(&selector(".items-center")?)
@@ -158,11 +166,11 @@ fn description(root: ElementRef<'_>) -> Result<String, SourceError> {
         .filter(|s| s.to_lowercase().contains("pages:"))
         .collect::<Vec<_>>()
         .join(" ");
-    let _ = writeln!(description, "{pages}");
+    let _formatted = writeln!(description, "{pages}");
     Ok(description)
 }
 
-pub fn details(root: ElementRef<'_>, url: String) -> Result<SManga, SourceError> {
+pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, SourceError> {
     let circles = terms(root, "circle")?;
     let artists = terms(root, "artist")?;
     Ok(SManga {
@@ -215,7 +223,7 @@ fn chapter(details: &SManga, url: String, title: &str, number: f32, show: bool) 
     }
 }
 
-pub fn chapters(
+pub(crate) fn chapters(
     root: ElementRef<'_>,
     base: &Url,
     details: &SManga,
@@ -282,7 +290,7 @@ struct ReaderImage {
     src: String,
 }
 
-pub fn pages(root: ElementRef<'_>) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(root: ElementRef<'_>) -> Result<Vec<Page>, SourceError> {
     let extra = first(root, "#single-chapter-js-extra")?.map(|el| el.text().collect::<String>());
     let base = extra
         .as_deref()

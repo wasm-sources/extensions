@@ -16,7 +16,7 @@ static TITLE_SUFFIX: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(&format!(r"(?i)\(({})\)", SUPPORTED_TYPES.join("|"))).ok());
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub name: Value,
     #[serde(rename = "alternateName")]
     pub alternate_name: Value,
@@ -29,25 +29,37 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub title: String,
     pub id: i64,
     pub link: String,
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let title = match &self.name {
             Value::Array(items) => items.first().map_or_else(|| "null".to_owned(), json_string),
-            other => json_string(other),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Object(_)) => json_string(other),
         };
         let alternate = match &self.alternate_name {
             Value::Array(items) => items.iter().map(json_string).collect::<Vec<_>>().join(", "),
-            other => json_string(other),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Object(_)) => json_string(other),
         };
         let genre = match &self.genre {
             Value::Array(items) => items.iter().map(json_string).collect::<Vec<_>>().join(", "),
-            other => json_string(other),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Object(_)) => json_string(other),
         };
         let description = format!(
             "{}\n\n\nNomes Alternativos: {}\n",
@@ -72,7 +84,7 @@ impl MangaDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let name = self
             .title
             .split_once('–')
@@ -116,7 +128,7 @@ fn status_code(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn title_clean_up(title: &str) -> String {
+pub(crate) fn title_clean_up(title: &str) -> String {
     TITLE_SUFFIX
         .as_ref()
         .map_or_else(

@@ -44,7 +44,7 @@ fn path(base: &Url, node: ElementRef<'_>) -> Result<String, SourceError> {
     Ok(decode(&link[Position::BeforePath..]))
 }
 
-pub fn catalogue(response: &Response, page: i32) -> Result<MangasPage, SourceError> {
+pub(crate) fn catalogue(response: &Response, page: i32) -> Result<MangasPage, SourceError> {
     let doc = Html::parse_document(&response.text());
     let base = parse_url(&response.url)?;
     let mut mangas = Vec::new();
@@ -176,7 +176,7 @@ fn paris_midnight(meta: &str) -> Option<i64> {
     )
 }
 
-pub fn update(response: &Response, url: String) -> Result<MangaUpdate, SourceError> {
+pub(crate) fn update(response: &Response, url: String) -> Result<MangaUpdate, SourceError> {
     let doc = Html::parse_document(&response.text());
     let base = parse_url(&response.url)?;
     let manga = details(&doc, &base, url)?;
@@ -219,7 +219,7 @@ pub fn update(response: &Response, url: String) -> Result<MangaUpdate, SourceErr
     })
 }
 
-pub fn by_url(response: &Response, url: String) -> Result<Option<SManga>, SourceError> {
+pub(crate) fn by_url(response: &Response, url: String) -> Result<Option<SManga>, SourceError> {
     let doc = Html::parse_document(&response.text());
     if doc.select(&css("a[data-chapter-slug]")?).next().is_none() {
         return Ok(None);
@@ -227,12 +227,12 @@ pub fn by_url(response: &Response, url: String) -> Result<Option<SManga>, Source
     details(&doc, &parse_url(&response.url)?, url).map(Some)
 }
 
-pub enum Reader {
+pub(crate) enum Reader {
     Challenge(String),
     Image(String, Option<String>),
 }
 
-pub fn reader(response: &Response) -> Result<Reader, SourceError> {
+pub(crate) fn reader(response: &Response) -> Result<Reader, SourceError> {
     let doc = Html::parse_document(&response.text());
     if let Some(node) = doc.select(&css(".cf-turnstile")?).next() {
         return Ok(Reader::Challenge(

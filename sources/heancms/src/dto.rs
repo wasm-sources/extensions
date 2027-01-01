@@ -8,7 +8,7 @@ use scraper::{ElementRef, Html, Node, Selector};
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
-pub const FORMAT_MEMO: &str = "format";
+pub(crate) const FORMAT_MEMO: &str = "format";
 
 const DAY_MS: i64 = 86_400_000;
 
@@ -16,14 +16,14 @@ static P_SELECTOR: LazyLock<Option<Selector>> = LazyLock::new(|| Selector::parse
 
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenPayloadDto {
+pub(crate) struct TokenPayloadDto {
     pub token: Option<String>,
     pub expires_at: Option<String>,
 }
 
 impl TokenPayloadDto {
     #[must_use]
-    pub fn is_expired(&self, now_ms: i64) -> bool {
+    pub(crate) fn is_expired(&self, now_ms: i64) -> bool {
         let expired_time = self
             .expires_at
             .as_deref()
@@ -34,38 +34,38 @@ impl TokenPayloadDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ErrorsDto {
+pub(crate) struct ErrorsDto {
     #[serde(default)]
     pub errors: Option<Vec<ErrorMessageDto>>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ErrorMessageDto {
+pub(crate) struct ErrorMessageDto {
     pub message: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct QuerySearchDto {
+pub(crate) struct QuerySearchDto {
     #[serde(default)]
     pub data: Vec<SeriesDto>,
     pub meta: Option<PageMetaDto>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct PageMetaDto {
+pub(crate) struct PageMetaDto {
     pub current_page: i32,
     pub last_page: i32,
 }
 
 impl PageMetaDto {
     #[must_use]
-    pub const fn has_next_page(&self) -> bool {
+    pub(crate) const fn has_next_page(&self) -> bool {
         self.current_page < self.last_page
     }
 }
 
 #[derive(Debug, Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: i32,
     #[serde(rename = "series_slug")]
     pub slug: String,
@@ -88,7 +88,7 @@ pub struct SeriesDto {
 
 impl SeriesDto {
     #[must_use]
-    pub fn format(&self) -> &'static str {
+    pub(crate) fn format(&self) -> &'static str {
         let badge = self
             .badge
             .as_deref()
@@ -103,7 +103,7 @@ impl SeriesDto {
     }
 
     #[must_use]
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         cdn_url: &str,
         cover_path: &str,
@@ -174,7 +174,7 @@ impl SeriesDto {
                     if index > 0 {
                         out.push('\n');
                     }
-                    let _ = write!(out, "- {name}");
+                    let _formatted = write!(out, "- {name}");
                 }
             }
         }
@@ -187,7 +187,7 @@ impl SeriesDto {
         if let Some(rating) = self.rating {
             let mut line = format!("Rating: {rating:.2}");
             if let Some(count) = self.ratings_count {
-                let _ = write!(line, " ({count} ratings)");
+                let _formatted = write!(line, " ({count} ratings)");
             }
             info.push(line);
         }
@@ -215,18 +215,18 @@ impl SeriesDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub name: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ChapterPayloadDto {
+pub(crate) struct ChapterPayloadDto {
     pub data: Vec<ChapterDto>,
     pub meta: PageMetaDto,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i32,
     #[serde(rename = "chapter_name")]
     pub name: String,
@@ -241,7 +241,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(
+    pub(crate) fn to_schapter(
         &self,
         series_slug: &str,
         manga_sub_directory: &str,
@@ -250,7 +250,7 @@ impl ChapterDto {
     ) -> SChapter {
         let mut name = self.name.trim().to_owned();
         if let Some(title) = &self.title {
-            let _ = write!(name, " - {}", title.trim());
+            let _formatted = write!(name, " - {}", title.trim());
         }
         if self.price != Some(0) {
             name.push_str(" \u{1F512}");
@@ -285,31 +285,31 @@ impl ChapterDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct PagePayloadDto {
+pub(crate) struct PagePayloadDto {
     pub chapter: PageDto,
     #[serde(default)]
     pub paywall: bool,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub chapter_data: Option<PageDataDto>,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct PageDataDto {
+pub(crate) struct PageDataDto {
     #[serde(default)]
     pub images: Option<Vec<String>>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub id: i32,
     pub name: String,
 }
 
 #[must_use]
-pub fn to_absolute_url(path: &str, cdn_url: &str, cover_path: &str) -> String {
+pub(crate) fn to_absolute_url(path: &str, cdn_url: &str, cover_path: &str) -> String {
     if path.starts_with("https://") || path.starts_with("http://") {
         path.to_owned()
     } else {
@@ -318,7 +318,7 @@ pub fn to_absolute_url(path: &str, cdn_url: &str, cover_path: &str) -> String {
 }
 
 #[must_use]
-pub fn parse_iso_millis(input: &str) -> Option<i64> {
+pub(crate) fn parse_iso_millis(input: &str) -> Option<i64> {
     DateTime::parse_from_rfc3339(input)
         .ok()
         .map(|dt| dt.timestamp_millis())
@@ -358,7 +358,12 @@ fn jsoup_text(el: ElementRef<'_>) -> String {
         match node.value() {
             Node::Text(text) => raw.push_str(text),
             Node::Element(element) if is_block_or_br(element.name()) => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -384,7 +389,7 @@ fn is_block_or_br(tag: &str) -> bool {
 }
 
 #[must_use]
-pub fn parse_html_description(raw: &str) -> String {
+pub(crate) fn parse_html_description(raw: &str) -> String {
     let doc = Html::parse_fragment(raw);
     if let Some(sel) = P_SELECTOR.as_ref() {
         let paragraphs: Vec<String> = doc.select(sel).map(jsoup_text).collect();

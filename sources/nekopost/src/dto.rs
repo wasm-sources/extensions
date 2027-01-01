@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
-pub struct PagingInfo {
+pub(crate) struct PagingInfo {
     #[serde(rename = "pageNo")]
     pub page_no: i32,
     #[serde(rename = "pageSize")]
@@ -9,26 +9,26 @@ pub struct PagingInfo {
 }
 
 #[derive(Serialize)]
-pub struct UpdatesRequest<'a> {
+pub(crate) struct UpdatesRequest<'a> {
     #[serde(rename = "type")]
     pub kind: &'a str,
     pub paging: PagingInfo,
 }
 
 #[derive(Serialize)]
-pub struct SearchRequest<'a> {
+pub(crate) struct SearchRequest<'a> {
     pub keyword: &'a str,
     pub status: i32,
     pub paging: PagingInfo,
 }
 
 #[derive(Serialize)]
-pub struct ProjectRequest {
+pub(crate) struct ProjectRequest {
     pub pid: i32,
 }
 
 #[derive(Serialize)]
-pub struct ChapterInfoRequest {
+pub(crate) struct ChapterInfoRequest {
     #[serde(rename = "p")]
     pub project_id: i32,
     #[serde(rename = "c")]
@@ -36,13 +36,13 @@ pub struct ChapterInfoRequest {
 }
 
 #[derive(Deserialize)]
-pub struct RawLatestChapterList {
+pub(crate) struct RawLatestChapterList {
     #[serde(rename = "listChapter")]
     pub list_chapter: Option<Vec<RawLatestChapter>>,
 }
 
 #[derive(Deserialize)]
-pub struct RawLatestChapter {
+pub(crate) struct RawLatestChapter {
     pub pid: i32,
     #[serde(rename = "projectName")]
     pub project_name: String,
@@ -52,13 +52,13 @@ pub struct RawLatestChapter {
 }
 
 #[derive(Deserialize)]
-pub struct RawProjectSearchSummaryList {
+pub(crate) struct RawProjectSearchSummaryList {
     #[serde(rename = "listProject")]
     pub list_project: Option<Vec<RawProjectSearchSummary>>,
 }
 
 #[derive(Deserialize)]
-pub struct RawProjectSearchSummary {
+pub(crate) struct RawProjectSearchSummary {
     pub pid: i32,
     #[serde(rename = "projectName")]
     pub project_name: String,
@@ -70,13 +70,13 @@ pub struct RawProjectSearchSummary {
 }
 
 #[derive(Deserialize)]
-pub struct RawProjectInfo {
+pub(crate) struct RawProjectInfo {
     #[serde(rename = "projectInfo")]
     pub info: Option<RawProjectInfoData>,
 }
 
 #[derive(Deserialize)]
-pub struct RawProjectInfoData {
+pub(crate) struct RawProjectInfoData {
     #[serde(rename = "Project")]
     pub project: RawProject,
     #[serde(rename = "ListCate")]
@@ -87,7 +87,7 @@ pub struct RawProjectInfoData {
 
 #[derive(Deserialize)]
 #[expect(dead_code, reason = "the original DTO parses it without using it")]
-pub struct RawProject {
+pub(crate) struct RawProject {
     #[serde(rename = "pid")]
     pub project_id: i32,
     #[serde(rename = "projectName")]
@@ -108,13 +108,13 @@ pub struct RawProject {
 }
 
 #[derive(Deserialize)]
-pub struct RawProjectCategory {
+pub(crate) struct RawProjectCategory {
     #[serde(rename = "CateName")]
     pub category_name: String,
 }
 
 #[derive(Deserialize)]
-pub struct RawProjectChapter {
+pub(crate) struct RawProjectChapter {
     #[serde(rename = "ChapterID")]
     pub chapter_id: i32,
     #[serde(rename = "ChapterNo")]
@@ -128,19 +128,19 @@ pub struct RawProjectChapter {
 }
 
 #[derive(Deserialize)]
-pub struct RawValidString {
+pub(crate) struct RawValidString {
     #[serde(rename = "String")]
     pub value: String,
 }
 
 #[derive(Deserialize)]
-pub struct RawChapterInfo {
+pub(crate) struct RawChapterInfo {
     #[serde(rename = "pageItem")]
     pub page_item: Vec<RawPageItem>,
 }
 
 #[derive(Deserialize)]
-pub struct RawPageItem {
+pub(crate) struct RawPageItem {
     #[serde(rename = "pageName")]
     pub page_name: String,
     #[serde(rename = "pageNo", deserialize_with = "lenient_i32")]
@@ -159,6 +159,9 @@ fn lenient_i32<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<i32,
             .and_then(|number| i32::try_from(number).ok())
             .unwrap_or(0),
         serde_json::Value::String(text) => text.trim().parse().unwrap_or(0),
-        _ => 0,
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Array(_)
+        | serde_json::Value::Object(_) => 0,
     })
 }

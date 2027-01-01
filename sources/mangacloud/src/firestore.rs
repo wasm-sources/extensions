@@ -1,22 +1,22 @@
 use serde_json::{Map, Number, Value};
 
-pub struct Document {
+pub(crate) struct Document {
     pub name: String,
     pub fields: Map<String, Value>,
 }
 
 impl Document {
-    pub fn id(&self) -> &str {
+    pub(crate) fn id(&self) -> &str {
         self.name.rsplit('/').next().unwrap_or_default()
     }
 }
 
-pub struct Page {
+pub(crate) struct Page {
     pub documents: Vec<Document>,
     pub next_page_token: Option<String>,
 }
 
-pub fn to_document(value: &Value) -> Option<Document> {
+pub(crate) fn to_document(value: &Value) -> Option<Document> {
     let name = value.get("name")?.as_str()?.to_owned();
     let fields = value
         .get("fields")

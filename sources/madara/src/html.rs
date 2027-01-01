@@ -253,7 +253,12 @@ fn append_text(el: ElementRef<'_>, recursive: bool, output: &mut String) {
                     output.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

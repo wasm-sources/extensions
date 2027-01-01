@@ -169,10 +169,13 @@ impl OriYami {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().into_iter().flatten().collect();
-        if segments.len() < 2 || !TYPE_PATHS.contains(&segments[0]) || segments[1].is_empty() {
+        if !matches!(segments.as_slice(), [kind,slug,..] if TYPE_PATHS.contains(kind) && !slug.is_empty())
+        {
             return Ok(None);
         }
-        let details = self.fetch_details(segments[1]).await?;
+        let details = self
+            .fetch_details(segments.get(1).ok_or(SourceError::NotFound)?)
+            .await?;
         let mut manga = details_manga(&details);
         manga.initialized = true;
         Ok(Some(manga))
@@ -287,7 +290,7 @@ fn description(details: &MangaDetails) -> Option<String> {
     if !details.sources.is_empty() {
         out.push_str("**Links:**\n");
         for source in &details.sources {
-            let _ = writeln!(out, "- [{}]({})", source.label, source.url);
+            let _formatted = writeln!(out, "- [{}]({})", source.label, source.url);
         }
     }
     let out = out.trim().to_owned();
@@ -461,10 +464,8 @@ fn path_segment(value: &str) -> String {
 }
 
 fn push_encoded(out: &mut String, byte: u8) {
-    const HEX: &[u8; 16] = b"0123456789ABCDEF";
     out.push('%');
-    out.push(char::from(HEX[usize::from(byte >> 4)]));
-    out.push(char::from(HEX[usize::from(byte & 0x0f)]));
+    let _formatted = std::fmt::Write::write_fmt(out, format_args!("{byte:02X}"));
 }
 
 #[async_trait]
@@ -629,7 +630,7 @@ impl Source for OriYami {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

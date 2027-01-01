@@ -15,13 +15,13 @@ const STATUS: i32 = 1;
 const RATING: i32 = 2;
 const GENRE: i32 = 3;
 
-pub fn unsupported_header() -> Filter {
+pub(crate) fn unsupported_header() -> Filter {
     Filter::Header {
         name: "Not supported when using App API".to_owned(),
     }
 }
 
-pub fn filters(genres: Option<&[(String, String)]>) -> Vec<Filter> {
+pub(crate) fn filters(genres: Option<&[(String, String)]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Text {
             name: "Author".to_owned(),
@@ -57,7 +57,7 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[derive(Debug, Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub author: String,
     pub status: String,
     pub rating: String,
@@ -67,7 +67,7 @@ pub struct SearchState {
 }
 
 impl SearchState {
-    pub fn from_changes(changes: &[FilterChange], genres: &[(String, String)]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange], genres: &[(String, String)]) -> Self {
         let mut author = String::new();
         let mut status = 0;
         let mut rating = 0;

@@ -10,24 +10,24 @@ use url::Url;
 
 use crate::html::{abs_url, jsoup_text, own_text, parse_selector, whole_text};
 
-pub const DEFAULT_BASE_URL: &str = "https://newxtoon5.com";
-pub const PREF_OVERRIDE_BASE_URL: &str = "overrideBaseUrl";
-pub const PREF_TITLE: &str = "Custom Base URL";
-pub const PREF_DIALOG_MESSAGE: &str = "Leave blank to use the default URL.";
+pub(crate) const DEFAULT_BASE_URL: &str = "https://newxtoon5.com";
+pub(crate) const PREF_OVERRIDE_BASE_URL: &str = "overrideBaseUrl";
+pub(crate) const PREF_TITLE: &str = "Custom Base URL";
+pub(crate) const PREF_DIALOG_MESSAGE: &str = "Leave blank to use the default URL.";
 
-pub struct UriPartFilter {
+pub(crate) struct UriPartFilter {
     pub name: &'static str,
     pub param: &'static str,
     pub options: &'static [(&'static str, Option<&'static str>)],
 }
 
-pub const SORTS: UriPartFilter = UriPartFilter {
+pub(crate) const SORTS: UriPartFilter = UriPartFilter {
     name: "정렬",
     param: "sort",
     options: &[("인기순", Some("popular")), ("최신순", Some("latest"))],
 };
 
-pub const CATEGORIES: UriPartFilter = UriPartFilter {
+pub(crate) const CATEGORIES: UriPartFilter = UriPartFilter {
     name: "분류",
     param: "category",
     options: &[
@@ -38,7 +38,7 @@ pub const CATEGORIES: UriPartFilter = UriPartFilter {
     ],
 };
 
-pub const GENRES: UriPartFilter = UriPartFilter {
+pub(crate) const GENRES: UriPartFilter = UriPartFilter {
     name: "장르",
     param: "genre",
     options: &[
@@ -66,7 +66,7 @@ pub const GENRES: UriPartFilter = UriPartFilter {
     ],
 };
 
-pub const PLATFORMS: UriPartFilter = UriPartFilter {
+pub(crate) const PLATFORMS: UriPartFilter = UriPartFilter {
     name: "플랫폼",
     param: "platform",
     options: &[
@@ -84,7 +84,7 @@ pub const PLATFORMS: UriPartFilter = UriPartFilter {
     ],
 };
 
-pub const STATUSES: UriPartFilter = UriPartFilter {
+pub(crate) const STATUSES: UriPartFilter = UriPartFilter {
     name: "상태",
     param: "status",
     options: &[
@@ -94,7 +94,7 @@ pub const STATUSES: UriPartFilter = UriPartFilter {
     ],
 };
 
-pub const WEEKDAYS: UriPartFilter = UriPartFilter {
+pub(crate) const WEEKDAYS: UriPartFilter = UriPartFilter {
     name: "요일",
     param: "weekday",
     options: &[
@@ -109,7 +109,7 @@ pub const WEEKDAYS: UriPartFilter = UriPartFilter {
     ],
 };
 
-pub const FILTERS: &[&UriPartFilter] = &[
+pub(crate) const FILTERS: &[&UriPartFilter] = &[
     &SORTS,
     &CATEGORIES,
     &GENRES,
@@ -121,7 +121,7 @@ pub const FILTERS: &[&UriPartFilter] = &[
 static DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^([0-9]{4})\.([0-9]{2})\.([0-9]{2})$").ok());
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     let mut filters = vec![Filter::Header {
         name: "검색어 입력 시 필터는 무시됩니다".to_owned(),
     }];
@@ -140,38 +140,38 @@ pub fn build_filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn filter_value(filter: &UriPartFilter, state: Option<i32>) -> Option<&'static str> {
+pub(crate) fn filter_value(filter: &UriPartFilter, state: Option<i32>) -> Option<&'static str> {
     let index = state
         .and_then(|value| usize::try_from(value).ok())
         .filter(|index| *index < filter.options.len())
         .unwrap_or(0);
-    filter.options[index].1
+    filter.options.get(index)?.1
 }
 
 #[must_use]
-pub fn encode_query(raw: &str) -> String {
+pub(crate) fn encode_query(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     for byte in raw.bytes() {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
 }
 
 #[must_use]
-pub fn comics_url(base: &str, sort: &str, page: i32) -> String {
+pub(crate) fn comics_url(base: &str, sort: &str, page: i32) -> String {
     format!("{base}/comics?sort={}&page={page}", encode_query(sort))
 }
 
 #[must_use]
-pub fn filtered_comics_url(base: &str, pairs: &[(&str, &str)], page: i32) -> String {
+pub(crate) fn filtered_comics_url(base: &str, pairs: &[(&str, &str)], page: i32) -> String {
     let mut url = format!("{base}/comics");
     let mut separator = '?';
     for (key, value) in pairs {
-        let _ = write!(
+        let _formatted = write!(
             url,
             "{separator}{}={}",
             encode_query(key),
@@ -179,22 +179,22 @@ pub fn filtered_comics_url(base: &str, pairs: &[(&str, &str)], page: i32) -> Str
         );
         separator = '&';
     }
-    let _ = write!(url, "{separator}page={page}");
+    let _formatted = write!(url, "{separator}page={page}");
     url
 }
 
 #[must_use]
-pub fn search_url(base: &str, query: &str, page: i32) -> String {
+pub(crate) fn search_url(base: &str, query: &str, page: i32) -> String {
     format!("{base}/search?q={}&page={page}", encode_query(query))
 }
 
 #[must_use]
-pub fn chapter_list_url(base: &str, manga_url: &str, page: i32) -> String {
+pub(crate) fn chapter_list_url(base: &str, manga_url: &str, page: i32) -> String {
     format!("{base}/comics/{manga_url}/chapters?sort=latest&page={page}")
 }
 
 #[must_use]
-pub fn manga_url(base: &str, manga_url: &str) -> String {
+pub(crate) fn manga_url(base: &str, manga_url: &str) -> String {
     format!("{base}/comics/{manga_url}")
 }
 
@@ -214,7 +214,7 @@ fn second_path_segment(
         .ok_or_else(|| SourceError::Other("missing comic id".to_owned()))
 }
 
-pub fn parse_comic_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_comic_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let link_sel = selector("a.comic-link[href*=\"/comics/\"]:not([data-cover-ad])")?;
     let title_sel = selector("h3")?;
     let image_sel = selector("img.cover-image")?;
@@ -248,7 +248,11 @@ fn strong_with_own_text(doc: &Html, needle: &str) -> bool {
     })
 }
 
-pub fn parse_manga_details(doc: &Html, manga: &SManga, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(
+    doc: &Html,
+    manga: &SManga,
+    base: &Url,
+) -> Result<SManga, SourceError> {
     let info_sel = selector("section[aria-labelledby=\"comic-title\"]")?;
     let title_sel = selector("#comic-title")?;
     let cover_sel = selector("img[alt$=\"표지\"]")?;
@@ -302,7 +306,10 @@ pub fn parse_manga_details(doc: &Html, manga: &SManga, base: &Url) -> Result<SMa
     })
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<ext_common::api::Page>, SourceError> {
+pub(crate) fn parse_page_list(
+    doc: &Html,
+    base: &Url,
+) -> Result<Vec<ext_common::api::Page>, SourceError> {
     let image_sel = selector("[data-reader-canvas] [data-reader-page] img[data-reader-image]")?;
     Ok(doc
         .select(&image_sel)
@@ -317,7 +324,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<ext_common::api::Pa
 }
 
 #[must_use]
-pub fn parse_chapter_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_chapter_date(raw: Option<&str>) -> i64 {
     let Some(expression) = DATE_RE.as_ref() else {
         return 0;
     };
@@ -345,7 +352,7 @@ pub fn parse_chapter_date(raw: Option<&str>) -> i64 {
 }
 
 #[must_use]
-pub fn to_schapter(manga_id: &str, id: i64, title: &str, date: Option<&str>) -> SChapter {
+pub(crate) fn to_schapter(manga_id: &str, id: i64, title: &str, date: Option<&str>) -> SChapter {
     SChapter {
         url: format!("/comics/{manga_id}/chapters/{id}"),
         name: title.to_owned(),
@@ -355,7 +362,7 @@ pub fn to_schapter(manga_id: &str, id: i64, title: &str, date: Option<&str>) -> 
 }
 
 #[must_use]
-pub fn sanitize_base_url(input: &str, default: &str) -> String {
+pub(crate) fn sanitize_base_url(input: &str, default: &str) -> String {
     if input.trim().is_empty() {
         return default.to_owned();
     }
@@ -444,7 +451,7 @@ mod tests {
         let base = Url::parse("https://newxtoon5.com/comics?sort=popular&page=1").expect("url");
         let page = parse_comic_list(&doc, &base).unwrap_or_default();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "8067");
+        assert_eq!(page.mangas.first().unwrap().url, "8067");
         assert!(page.has_next_page);
     }
 }

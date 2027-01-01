@@ -618,7 +618,11 @@ impl Source for Xipimanhua {
         let data: ChapterPagesDto = self.get_json(url.to_string()).await?;
         let mut images = match &data.images {
             Value::String(encoded) => decode_images(encoded)?,
-            other => serde_json::from_value(other.clone())
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::Array(_)
+            | Value::Object(_)) => serde_json::from_value(other.clone())
                 .map_err(|error| SourceError::Other(error.to_string()))?,
         };
         if !images.is_empty()
@@ -655,7 +659,7 @@ impl Source for Xipimanhua {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

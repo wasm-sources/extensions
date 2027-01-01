@@ -6,7 +6,7 @@ const IBYTE_LP_MARKER: &str = "-lp-";
 const IBYTE_THUMBNAIL_SUFFIX: &str = "~tplv-375lmtcpo0-resize:200:200.webp";
 
 #[must_use]
-pub fn resolve_thumbnail_url(url: Option<&str>, base_url: &str) -> Option<String> {
+pub(crate) fn resolve_thumbnail_url(url: Option<&str>, base_url: &str) -> Option<String> {
     let raw = url.map(str::trim).filter(|url| !url.is_empty())?;
     let normalized = if let Some(rest) = raw.strip_prefix("//") {
         format!("https://{rest}")
@@ -26,32 +26,35 @@ pub fn resolve_thumbnail_url(url: Option<&str>, base_url: &str) -> Option<String
         return Some(normalized);
     }
     let host = host.replace(IBYTE_AD_MARKER, IBYTE_LP_MARKER);
-    let object_path = parsed.path().strip_prefix("/obj/").unwrap_or(parsed.path());
+    let object_path = parsed
+        .path()
+        .strip_prefix("/obj/")
+        .unwrap_or_else(|| parsed.path());
     Some(format!(
         "https://{host}/{object_path}{IBYTE_THUMBNAIL_SUFFIX}"
     ))
 }
 
 #[derive(Deserialize)]
-pub struct BooksResponse {
+pub(crate) struct BooksResponse {
     meta: ResponseMeta,
     data: BooksData,
 }
 
 #[derive(Deserialize)]
-pub struct ResponseMeta {
+pub(crate) struct ResponseMeta {
     #[serde(rename = "pageCount")]
     page_count: i32,
 }
 
 #[derive(Deserialize)]
-pub struct BooksData {
+pub(crate) struct BooksData {
     books: Vec<Book>,
 }
 
 impl BooksResponse {
     #[must_use]
-    pub fn to_mangas(&self, base_url: &str) -> Vec<SManga> {
+    pub(crate) fn to_mangas(&self, base_url: &str) -> Vec<SManga> {
         self.data
             .books
             .iter()
@@ -60,13 +63,13 @@ impl BooksResponse {
     }
 
     #[must_use]
-    pub fn has_next_page(&self, page: i32) -> bool {
+    pub(crate) fn has_next_page(&self, page: i32) -> bool {
         page < self.meta.page_count
     }
 }
 
 #[derive(Deserialize)]
-pub struct Book {
+pub(crate) struct Book {
     #[serde(rename = "bookId")]
     id: i32,
     info: BookInfo,
@@ -76,7 +79,7 @@ pub struct Book {
 
 impl Book {
     #[must_use]
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: format!("/books/{}", self.id),
             title: Some(self.info.title.trim().to_owned()),
@@ -90,28 +93,28 @@ impl Book {
 }
 
 #[derive(Deserialize)]
-pub struct BookInfo {
+pub(crate) struct BookInfo {
     title: String,
 }
 
 #[derive(Deserialize)]
-pub struct Cover {
+pub(crate) struct Cover {
     #[serde(rename = "imageUrl")]
     image_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct BookDetailResponse {
+pub(crate) struct BookDetailResponse {
     data: BookDetailData,
 }
 
 #[derive(Deserialize)]
-pub struct BookDetailData {
+pub(crate) struct BookDetailData {
     book: BookDetail,
 }
 
 #[derive(Deserialize)]
-pub struct BookDetail {
+pub(crate) struct BookDetail {
     #[serde(rename = "bookId")]
     id: i32,
     info: BookInfo,
@@ -127,7 +130,7 @@ pub struct BookDetail {
 
 impl BookDetailResponse {
     #[must_use]
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let book = &self.data.book;
         SManga {
             url: format!("/books/{}", book.id),
@@ -158,24 +161,24 @@ impl BookDetailResponse {
 }
 
 #[derive(Deserialize)]
-pub struct Author {
+pub(crate) struct Author {
     #[serde(default)]
     author: Option<AuthorInfo>,
 }
 
 #[derive(Deserialize)]
-pub struct AuthorInfo {
+pub(crate) struct AuthorInfo {
     #[serde(default)]
     name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(default)]
     title: Option<String>,
     #[serde(rename = "chapterId")]
@@ -188,7 +191,7 @@ pub struct Chapter {
 
 impl Chapter {
     #[must_use]
-    pub fn to_schapter(&self, book_id: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, book_id: &str) -> SChapter {
         let name = self
             .title
             .clone()
@@ -205,18 +208,18 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersResponse {
+pub(crate) struct ChaptersResponse {
     data: ChaptersData,
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersData {
+pub(crate) struct ChaptersData {
     chapters: Vec<Chapter>,
 }
 
 impl ChaptersResponse {
     #[must_use]
-    pub fn to_chapters(&self, book_id: &str) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self, book_id: &str) -> Vec<SChapter> {
         self.data
             .chapters
             .iter()
@@ -226,37 +229,37 @@ impl ChaptersResponse {
 }
 
 #[derive(Deserialize)]
-pub struct TagsResponse {
+pub(crate) struct TagsResponse {
     pub data: TagsData,
 }
 
 #[derive(Deserialize)]
-pub struct TagsData {
+pub(crate) struct TagsData {
     pub tags: Vec<TagOption>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct TagOption {
+pub(crate) struct TagOption {
     pub name: String,
     #[serde(rename = "tagId")]
     pub tag_id: i32,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapter {
+pub(crate) struct ReaderChapter {
     #[serde(rename = "chapterId")]
     pub chapter_id: i32,
     pub images: Vec<ReaderImage>,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderImage {
+pub(crate) struct ReaderImage {
     pub order: i32,
     pub servers: Vec<ReaderPage>,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderPage {
+pub(crate) struct ReaderPage {
     #[serde(rename = "imageUrl")]
     pub image_url: String,
     #[serde(default, rename = "drmData")]

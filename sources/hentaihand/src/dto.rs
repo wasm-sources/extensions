@@ -4,41 +4,41 @@ use serde::{Deserialize, Serialize};
 use serde_json::Map;
 
 #[derive(Deserialize)]
-pub struct ResponseDto<T> {
+pub(crate) struct ResponseDto<T> {
     pub data: T,
     pub next_page_url: Option<String>,
 }
 
 #[derive(Serialize)]
-pub struct LoginRequestDto<'a> {
+pub(crate) struct LoginRequestDto<'a> {
     pub username: &'a str,
     pub password: &'a str,
     pub remember_me: bool,
 }
 
 #[derive(Deserialize)]
-pub struct LoginResponseDto {
+pub(crate) struct LoginResponseDto {
     pub auth: AuthDto,
 }
 
 #[derive(Deserialize)]
-pub struct AuthDto {
+pub(crate) struct AuthDto {
     pub access_token: String,
 }
 
 #[derive(Deserialize)]
-pub struct PageListResponseDto {
+pub(crate) struct PageListResponseDto {
     pub images: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub page: i32,
     pub source_url: String,
 }
 
 impl PageListResponseDto {
-    pub fn into_page_list(self) -> Vec<Page> {
+    pub(crate) fn into_page_list(self) -> Vec<Page> {
         self.images
             .into_iter()
             .map(|p| Page {
@@ -52,7 +52,7 @@ impl PageListResponseDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub slug: String,
     pub name: Option<String>,
     pub added_at: Option<String>,
@@ -60,7 +60,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter_with_slug(&self, manga_slug: &str, now_ms: i64) -> SChapter {
+    pub(crate) fn to_schapter_with_slug(&self, manga_slug: &str, now_ms: i64) -> SChapter {
         SChapter {
             url: format!("{manga_slug}/{}", self.slug),
             name: self.name.clone().unwrap_or_else(|| "Chapter".to_owned()),
@@ -72,7 +72,7 @@ impl ChapterDto {
         }
     }
 
-    pub fn to_single_schapter(&self, now_ms: i64) -> SChapter {
+    pub(crate) fn to_single_schapter(&self, now_ms: i64) -> SChapter {
         SChapter {
             url: self.slug.clone(),
             name: "Chapter".to_owned(),
@@ -86,7 +86,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub slug: String,
     pub title: String,
     pub image_url: Option<String>,
@@ -106,12 +106,12 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct IdDto {
+pub(crate) struct IdDto {
     pub id: i32,
     pub name: String,
 }
@@ -131,7 +131,7 @@ fn join_names(items: Option<&[NameDto]>) -> Option<String> {
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/en/comic/{}", self.slug),
             title: Some(self.title.clone()),
@@ -148,7 +148,7 @@ impl MangaDto {
         }
     }
 
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         let mut manga = self.to_smanga();
         manga.initialized = true;
         manga.artist = join_names(self.artists.as_deref());

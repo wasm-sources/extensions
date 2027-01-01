@@ -197,7 +197,7 @@ impl Source for QuadrinhosDeSexo {
                     .collect(),
             }]);
         }
-        let _ = self.load_categories().await;
+        let _preload = self.load_categories().await;
         Ok(vec![Filter::Header {
             name: FILTER_HINT.to_owned(),
         }])
@@ -288,7 +288,7 @@ impl Source for QuadrinhosDeSexo {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -419,14 +419,14 @@ fn largest_image_url(image: ElementRef<'_>, base: &Url) -> String {
     let mut best: Option<(i32, &str)> = None;
     for entry in srcset.split(',') {
         let parts = entry.trim().split(' ').collect::<Vec<_>>();
-        if parts.len() != 2 {
+        let [url, size] = parts.as_slice() else {
             continue;
-        }
-        let Some(width) = parts[1].trim_end_matches('w').parse::<i32>().ok() else {
+        };
+        let Some(width) = size.trim_end_matches('w').parse::<i32>().ok() else {
             continue;
         };
         if best.is_none_or(|(current, _)| width > current) {
-            best = Some((width, parts[0]));
+            best = Some((width, *url));
         }
     }
     match best {
@@ -482,10 +482,10 @@ fn encode_query(value: &str) -> String {
     for byte in value.as_bytes() {
         match byte {
             b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => {
-                out.push(*byte as char);
+                out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

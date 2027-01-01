@@ -39,7 +39,7 @@ fn tile_size_v2(length: u32) -> u32 {
     (length / 32) * 8
 }
 
-pub fn descramble(bytes: &[u8], seed: i64, version: i32) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble(bytes: &[u8], seed: i64, version: i32) -> Result<Vec<u8>, SourceError> {
     let reader = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("guess image format: {error}")))?;
@@ -88,7 +88,7 @@ pub fn descramble(bytes: &[u8], seed: i64, version: i32) -> Result<Vec<u8>, Sour
     Ok(encoded)
 }
 
-pub fn split_fragment(raw: &str) -> (String, Option<i64>, Option<i32>) {
+pub(crate) fn split_fragment(raw: &str) -> (String, Option<i64>, Option<i32>) {
     let Some((url, fragment)) = raw.split_once('#') else {
         return (raw.to_owned(), None, None);
     };

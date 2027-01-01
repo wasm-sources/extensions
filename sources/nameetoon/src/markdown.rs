@@ -25,20 +25,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -46,7 +51,7 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -57,16 +62,18 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_markdown_children(&mut raw, element, false, base);
     let cleaned = normalize_markdown_lines(&raw);
-    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "$1 ").into_owned()
-    });
-    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "$1 ").into_owned(),
+    );
+    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     escape_backticks(cleaned.trim())
 }
 
@@ -131,7 +138,11 @@ fn append_markdown_children(out: &mut String, parent: ElementRef<'_>, bold: bool
                     append_markdown_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -199,7 +210,12 @@ fn append_markdown_emphasis(
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalise_whitespace(&text.text).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let prev = out.chars().last();
     let first = text.chars().next();
@@ -221,7 +237,7 @@ fn has_empty_path(href: &str) -> bool {
         return false;
     };
     rest.find(['/', '?', '#'])
-        .is_none_or(|end| rest.as_bytes()[end] != b'/')
+        .is_none_or(|end| rest.as_bytes().get(end) != Some(&b'/'))
 }
 
 fn jsoup_abs_url(base: &Url, href: &str) -> Option<String> {
@@ -292,7 +308,11 @@ fn append_markdown_list(
                         append_markdown_element(out, element, bold, base);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }
@@ -399,7 +419,7 @@ fn is_block_tag(tag: &str) -> bool {
 }
 
 #[derive(Default)]
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
     last_is_inline: bool,
 }
@@ -434,7 +454,7 @@ impl Builder {
         self.last_is_inline = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<&str>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -446,11 +466,11 @@ impl Builder {
         self.add_inline(Some(joined));
     }
 
-    pub fn markdown(&mut self, text: Option<String>) {
+    pub(crate) fn markdown(&mut self, text: Option<String>) {
         self.add(text.map(|text| text.trim().to_owned()));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

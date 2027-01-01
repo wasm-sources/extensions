@@ -3,12 +3,12 @@ use std::collections::HashSet;
 use ext_common::api::{SChapter, SManga};
 
 #[derive(serde::Deserialize)]
-pub struct RankingResponse {
+pub(crate) struct RankingResponse {
     titles: Option<Vec<RankingTitle>>,
 }
 
 impl RankingResponse {
-    pub fn into_mangas(self) -> Vec<SManga> {
+    pub(crate) fn into_mangas(self) -> Vec<SManga> {
         self.titles
             .unwrap_or_default()
             .into_iter()
@@ -38,14 +38,14 @@ impl RankingTitle {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     packages: Vec<ChapterPackage>,
     user_packages: Option<Vec<UserPackage>>,
     user_status: Option<String>,
 }
 
 impl ChapterListResponse {
-    pub fn into_chapters(self, hide_locked: bool) -> Vec<SChapter> {
+    pub(crate) fn into_chapters(self, hide_locked: bool) -> Vec<SChapter> {
         let logged_in = self
             .user_status
             .as_deref()
@@ -156,9 +156,9 @@ mod tests {
         );
         let chapters = response.into_chapters(false);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "5/download");
-        assert_eq!(chapters[0].name, "🔒 1巻");
-        assert!((chapters[0].chapter_number - 1.0).abs() < f32::EPSILON);
+        assert_eq!(chapters.first().unwrap().url, "5/download");
+        assert_eq!(chapters.first().unwrap().name, "🔒 1巻");
+        assert!((chapters.first().unwrap().chapter_number - 1.0).abs() < f32::EPSILON);
     }
 
     #[test]
@@ -170,8 +170,8 @@ mod tests {
         );
         let chapters = response.into_chapters(true);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "3巻");
-        assert_eq!(chapters[0].url, "6/free_download");
+        assert_eq!(chapters.first().unwrap().name, "3巻");
+        assert_eq!(chapters.first().unwrap().url, "6/free_download");
     }
 
     #[test]
@@ -181,8 +181,8 @@ mod tests {
                 "userPackages":[{"id":5}],"userStatus":"member"}"#,
         );
         let chapters = response.into_chapters(true);
-        assert_eq!(chapters[0].url, "5/download");
-        assert_eq!(chapters[0].name, "A");
+        assert_eq!(chapters.first().unwrap().url, "5/download");
+        assert_eq!(chapters.first().unwrap().name, "A");
     }
 
     #[test]
@@ -194,8 +194,8 @@ mod tests {
                 "userPackages":[],"userStatus":null}"#,
         );
         let chapters = response.into_chapters(false);
-        assert_eq!(chapters[0].url, "1/free_download");
-        assert_eq!(chapters[0].name, "1巻");
-        assert_eq!(chapters[1].url, "2/trial_download");
+        assert_eq!(chapters.first().unwrap().url, "1/free_download");
+        assert_eq!(chapters.first().unwrap().name, "1巻");
+        assert_eq!(chapters.get(1).unwrap().url, "2/trial_download");
     }
 }

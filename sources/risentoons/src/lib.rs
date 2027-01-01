@@ -29,7 +29,7 @@ const COMPLETED: i32 = 2;
 const CANCELLED: i32 = 5;
 const ON_HIATUS: i32 = 6;
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 5] = &[
     ("Atualizados", ""),
     ("Populares", "views"),
     ("Avaliação", "rating"),
@@ -139,7 +139,7 @@ fn okhttp_encode(input: &str) -> String {
         if ch.is_ascii_graphic() && !EXCLUDED.contains(&ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -485,7 +485,7 @@ impl Source for Risentoons {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

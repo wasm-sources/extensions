@@ -721,7 +721,7 @@ fn encode_component(value: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -733,7 +733,7 @@ fn parse_document(response: &Response) -> Html {
 }
 
 fn decode_html(body: &[u8]) -> String {
-    let head = &body[..body.len().min(4096)];
+    let head = body.get(..4096).unwrap_or(body);
     if let Some(pattern) = &*META_CHARSET
         && let Some(captures) = pattern.captures(&String::from_utf8_lossy(head))
         && let Some(charset) = captures.get(1)
@@ -779,7 +779,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_whitespace(&raw)
@@ -1034,7 +1039,7 @@ impl Source for Hentai3 {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

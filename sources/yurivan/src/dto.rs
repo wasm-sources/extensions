@@ -4,23 +4,23 @@ use serde_json::{Map, Value};
 
 use crate::markdown::MarkdownDescription;
 
-pub const MEMO_STORY_ID: &str = "storyId";
-pub const MEMO_CHAPTER_INDEX: &str = "chapterIndex";
+pub(crate) const MEMO_STORY_ID: &str = "storyId";
+pub(crate) const MEMO_CHAPTER_INDEX: &str = "chapterIndex";
 
 #[derive(Deserialize)]
-pub struct FeedResponse {
+pub(crate) struct FeedResponse {
     pub data: FeedData,
 }
 
 #[derive(Deserialize)]
-pub struct FeedData {
+pub(crate) struct FeedData {
     pub items: Vec<FeedItem>,
     #[serde(rename = "has_more")]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct FeedItem {
+pub(crate) struct FeedItem {
     id: String,
     title: String,
     #[serde(rename = "thumb_url", default)]
@@ -29,7 +29,7 @@ pub struct FeedItem {
 
 impl FeedItem {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -40,12 +40,12 @@ impl FeedItem {
 }
 
 #[derive(Deserialize)]
-pub struct LdJsonScript {
+pub(crate) struct LdJsonScript {
     pub children: String,
 }
 
 #[derive(Deserialize)]
-pub struct ComicSeriesDto {
+pub(crate) struct ComicSeriesDto {
     name: String,
     #[serde(default)]
     description: Option<String>,
@@ -63,7 +63,7 @@ pub struct ComicSeriesDto {
 
 impl ComicSeriesDto {
     #[must_use]
-    pub fn to_smanga(&self, id: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, id: &str) -> SManga {
         let status = match self.creative_work_status.as_deref().map(str::to_lowercase) {
             Some(ref value) if value == "ongoing" => 1,
             Some(ref value) if value == "completed" => 2,
@@ -89,12 +89,12 @@ impl ComicSeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct PersonDto {
+pub(crate) struct PersonDto {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct RatingDto {
+pub(crate) struct RatingDto {
     #[serde(rename = "ratingValue")]
     rating_value: f64,
     #[serde(rename = "ratingCount")]
@@ -102,7 +102,7 @@ pub struct RatingDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     #[serde(rename = "storyId")]
     story_id: String,
     chapters: Vec<ChapterDto>,
@@ -110,7 +110,7 @@ pub struct ChapterListDto {
 
 impl ChapterListDto {
     #[must_use]
-    pub fn to_schapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_schapters(&self) -> Vec<SChapter> {
         let mut chapters: Vec<&ChapterDto> = self.chapters.iter().collect();
         chapters.sort_by_key(|chapter| -chapter.chapter_index);
         chapters
@@ -121,7 +121,7 @@ impl ChapterListDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     #[serde(rename = "chapter_index")]
     chapter_index: i64,
@@ -158,13 +158,13 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapterResponse {
+pub(crate) struct ReaderChapterResponse {
     chapter: ReaderChapterDto,
 }
 
 impl ReaderChapterResponse {
     #[must_use]
-    pub fn to_pages(&self) -> Vec<ext_common::api::Page> {
+    pub(crate) fn to_pages(&self) -> Vec<ext_common::api::Page> {
         self.chapter
             .pages
             .iter()
@@ -180,12 +180,12 @@ impl ReaderChapterResponse {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderChapterDto {
+pub(crate) struct ReaderChapterDto {
     pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     url: String,
 }
 
@@ -206,7 +206,10 @@ mod tests {
         let built = chapters.to_schapters();
         let names: Vec<&str> = built.iter().map(|chapter| chapter.name.as_str()).collect();
         assert_eq!(names, ["Chapter 8", "Chapter 4", "Chapter 09"]);
-        assert_eq!(built[2].memo[MEMO_CHAPTER_INDEX], 1);
-        assert_eq!(built[2].date_upload, 1_779_627_972_516);
+        assert_eq!(
+            *built.get(2).unwrap().memo.get(MEMO_CHAPTER_INDEX).unwrap(),
+            1
+        );
+        assert_eq!(built.get(2).unwrap().date_upload, 1_779_627_972_516);
     }
 }

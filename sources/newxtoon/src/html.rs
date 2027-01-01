@@ -41,13 +41,13 @@ const BLOCK_TAGS: &[&str] = &[
 
 const DATA_TAGS: &[&str] = &["script", "style"];
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
 #[must_use]
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     let mut last_was_white = false;
     let mut reached_non_white = false;
@@ -82,37 +82,52 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
             {
                 out.push(' ');
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
 }
 
 #[must_use]
-pub fn whole_text(el: ElementRef<'_>) -> String {
+pub(crate) fn whole_text(el: ElementRef<'_>) -> String {
     el.descendants()
         .filter_map(|node| match node.value() {
             Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect()
 }
 
 #[must_use]
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -126,7 +141,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     base.join(value).map_or_else(|_| String::new(), Into::into)
 }
 
-pub fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }

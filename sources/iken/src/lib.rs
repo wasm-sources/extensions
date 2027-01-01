@@ -132,7 +132,7 @@ impl Iken {
     async fn send_with_shield(&self, build: impl Fn() -> Request) -> Result<Response, SourceError> {
         let response = self.net.send(build()).await?;
         if response.code == 403 && !self.shield_fetched.swap(true, Ordering::Relaxed) {
-            let _ = self
+            let _response = self
                 .net
                 .send(Request::get(self.config.base_url.clone()))
                 .await;
@@ -175,7 +175,7 @@ impl Iken {
         };
         let req = Request::post(format!("{}/api/analytics/updateViews", self.api_url), body)
             .header("Content-Type", "application/json; charset=utf-8");
-        let _ = self.net.send(req).await;
+        let _response = self.net.send(req).await;
     }
 
     async fn novel_ids(&self) -> Result<HashSet<i32>, SourceError> {
@@ -206,6 +206,7 @@ impl Iken {
         }
         cache.ids = Some(ids.clone());
         cache.fetched_at = (self.now)();
+        drop(cache);
         Ok(ids)
     }
 
@@ -458,7 +459,7 @@ impl Source for Iken {
         if let Some(genres) = self.cached_genres() {
             return Ok(build_filters(&self.config.lang, Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(build_filters(&self.config.lang, None))
     }
 
@@ -588,7 +589,7 @@ impl Source for Iken {
             .fetch_to_file(&url, self.config.has_quirk(Quirk::ImageNoCache))
             .await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

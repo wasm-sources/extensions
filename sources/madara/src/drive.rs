@@ -127,7 +127,7 @@ fn unwrap_xssi<T: serde::de::DeserializeOwned>(response: &Response) -> Result<T,
     let body = response.text();
     let json = body
         .split_once('\n')
-        .map_or(body.as_ref(), |(_, json)| json);
+        .map_or_else(|| body.as_ref(), |(_, json)| json);
     serde_json::from_str(json).map_err(|err| error(err.to_string()))
 }
 

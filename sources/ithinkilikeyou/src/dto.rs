@@ -6,7 +6,7 @@ use crate::html::unescape_entities;
 use crate::markdown;
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     title: Rendered,
     #[serde(default)]
@@ -38,16 +38,16 @@ struct Term {
     name: String,
 }
 
-pub fn parse_series(body: &[u8]) -> Result<Vec<SeriesDto>, SourceError> {
+pub(crate) fn parse_series(body: &[u8]) -> Result<Vec<SeriesDto>, SourceError> {
     serde_json::from_slice(body).map_err(|error| SourceError::Other(error.to_string()))
 }
 
 impl SeriesDto {
-    pub fn name(&self) -> String {
+    pub(crate) fn name(&self) -> String {
         unescape_entities(&self.title.rendered)
     }
 
-    pub fn to_manga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_manga(&self, base: &Url) -> SManga {
         let thumbnail_url = self
             .embedded
             .as_ref()
@@ -107,7 +107,7 @@ mod tests {
         let series = parse_series(body).unwrap();
         assert_eq!(series.len(), 1);
         let base = Url::parse("https://example.test").unwrap();
-        let manga = series[0].to_manga(&base);
+        let manga = series.first().unwrap().to_manga(&base);
         assert_eq!(manga.url, "/series/one/");
         assert_eq!(manga.title.as_deref(), Some("One & Two"));
         assert_eq!(manga.genre.as_deref(), Some("specials"));
@@ -124,6 +124,6 @@ mod tests {
             "content": {"rendered": "<div class=\"patron_only_banner\">x</div>"}}]"#;
         let series = parse_series(body).unwrap();
         let base = Url::parse("https://example.test").unwrap();
-        assert_eq!(series[0].to_manga(&base).description, None);
+        assert_eq!(series.first().unwrap().to_manga(&base).description, None);
     }
 }

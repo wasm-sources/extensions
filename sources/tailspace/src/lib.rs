@@ -288,7 +288,11 @@ fn series_title(name: &str) -> String {
     }
 }
 
-#[expect(clippy::cast_precision_loss, reason = "chapter positions are small")]
+#[expect(
+    clippy::as_conversions,
+    clippy::cast_precision_loss,
+    reason = "chapter positions are small"
+)]
 fn chapter_number(index: usize) -> f32 {
     (index + 1) as f32
 }
@@ -641,7 +645,7 @@ impl Source for Tailspace {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

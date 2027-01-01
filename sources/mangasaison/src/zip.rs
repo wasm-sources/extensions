@@ -8,10 +8,10 @@ const CDH_MIN_LEN: usize = 46;
 const LFH_MIN_LEN: usize = 30;
 const FLAG_ENCRYPTED: u16 = 0x0001;
 
-pub const MAX_EOCD_SEARCH: u64 = 65_558;
+pub(crate) const MAX_EOCD_SEARCH: u64 = 65_558;
 const MAX_LOCAL_FILE_HEADER: u64 = 512;
 
-pub const METHOD_DEFLATE: u16 = 8;
+pub(crate) const METHOD_DEFLATE: u16 = 8;
 
 fn zip_error(_reason: &str) -> SourceError {
     SourceError::Io {
@@ -19,7 +19,7 @@ fn zip_error(_reason: &str) -> SourceError {
     }
 }
 
-pub struct Entry {
+pub(crate) struct Entry {
     pub name: String,
     pub method: u16,
     pub compressed_size: u64,
@@ -27,7 +27,7 @@ pub struct Entry {
     pub header_allowance: u64,
 }
 
-pub struct Located {
+pub(crate) struct Located {
     pub in_tail: Option<Vec<u8>>,
     pub range: std::ops::Range<u64>,
     pub zip_start: u64,
@@ -41,12 +41,17 @@ struct Eocd {
 
 fn read_u16(bytes: &[u8], at: usize) -> Option<u16> {
     let slice = bytes.get(at..at + 2)?;
-    Some(u16::from_le_bytes([slice[0], slice[1]]))
+    Some(u16::from_le_bytes([*slice.first()?, *slice.get(1)?]))
 }
 
 fn read_u32(bytes: &[u8], at: usize) -> Option<u32> {
     let slice = bytes.get(at..at + 4)?;
-    Some(u32::from_le_bytes([slice[0], slice[1], slice[2], slice[3]]))
+    Some(u32::from_le_bytes([
+        *slice.first()?,
+        *slice.get(1)?,
+        *slice.get(2)?,
+        *slice.get(3)?,
+    ]))
 }
 
 fn find_eocd(tail: &[u8]) -> Result<Eocd, SourceError> {
@@ -72,15 +77,20 @@ fn find_eocd(tail: &[u8]) -> Result<Eocd, SourceError> {
     Err(zip_error("no end of central directory record"))
 }
 
-pub fn locate(tail: &[u8], total_size: u64) -> Result<Located, SourceError> {
+pub(crate) fn locate(tail: &[u8], total_size: u64) -> Result<Located, SourceError> {
     let eocd = find_eocd(tail)?;
-    let tail_start = total_size.saturating_sub(tail.len() as u64);
+    let tail_start = total_size.saturating_sub(
+        u64::try_from(tail.len()).map_err(|_error| zip_error("ZIP offset exceeds u64"))?,
+    );
     let record_offset = eocd
         .record_offset
         .checked_sub(usize::try_from(eocd.cd_size).unwrap_or(usize::MAX))
         .ok_or_else(|| zip_error("central directory outside the tail"))?;
-    let zip_start = tail_start + (record_offset as u64).saturating_sub(eocd.cd_offset);
-    let cd_size = usize::try_from(eocd.cd_size).map_err(|_| zip_error("directory too large"))?;
+    let zip_start = tail_start
+        + (u64::try_from(record_offset).map_err(|_error| zip_error("ZIP offset exceeds u64"))?)
+            .saturating_sub(eocd.cd_offset);
+    let cd_size =
+        usize::try_from(eocd.cd_size).map_err(|_error| zip_error("directory too large"))?;
     let in_tail = record_offset
         .checked_add(cd_size)
         .and_then(|end| tail.get(record_offset..end))
@@ -93,7 +103,7 @@ pub fn locate(tail: &[u8], total_size: u64) -> Result<Located, SourceError> {
     })
 }
 
-pub fn parse_entries(cd: &[u8], zip_start: u64) -> Result<Vec<Entry>, SourceError> {
+pub(crate) fn parse_entries(cd: &[u8], zip_start: u64) -> Result<Vec<Entry>, SourceError> {
     let mut entries = Vec::new();
     let mut position = 0;
     while position + CDH_MIN_LEN <= cd.len() && read_u32(cd, position) == Some(CDH_SIG) {
@@ -116,9 +126,10 @@ pub fn parse_entries(cd: &[u8], zip_start: u64) -> Result<Vec<Entry>, SourceErro
             compressed_size: u64::from(read_u32(cd, position + 20).unwrap_or(0)),
             header_offset: zip_start
                 .saturating_add(u64::from(read_u32(cd, position + 42).unwrap_or(0))),
-            header_allowance: LFH_MIN_LEN as u64
-                + name_len as u64
-                + extra_len as u64
+            header_allowance: u64::try_from(LFH_MIN_LEN)
+                .map_err(|_error| zip_error("ZIP offset exceeds u64"))?
+                + u64::try_from(name_len).map_err(|_error| zip_error("ZIP offset exceeds u64"))?
+                + u64::try_from(extra_len).map_err(|_error| zip_error("ZIP offset exceeds u64"))?
                 + MAX_LOCAL_FILE_HEADER,
         });
         position = header_end;
@@ -127,7 +138,7 @@ pub fn parse_entries(cd: &[u8], zip_start: u64) -> Result<Vec<Entry>, SourceErro
 }
 
 #[must_use]
-pub fn entry_range(entry: &Entry) -> std::ops::RangeInclusive<u64> {
+pub(crate) fn entry_range(entry: &Entry) -> std::ops::RangeInclusive<u64> {
     entry.header_offset
         ..=entry
             .header_offset
@@ -135,7 +146,7 @@ pub fn entry_range(entry: &Entry) -> std::ops::RangeInclusive<u64> {
             .saturating_add(entry.compressed_size)
 }
 
-pub fn entry_payload(bytes: &[u8], entry: &Entry) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn entry_payload(bytes: &[u8], entry: &Entry) -> Result<Vec<u8>, SourceError> {
     let header = bytes
         .get(..LFH_MIN_LEN)
         .ok_or_else(|| zip_error("short header"))?;
@@ -148,12 +159,14 @@ pub fn entry_payload(bytes: &[u8], entry: &Entry) -> Result<Vec<u8>, SourceError
     let name_len = usize::from(read_u16(header, 26).unwrap_or(0));
     let extra_len = usize::from(read_u16(header, 28).unwrap_or(0));
     let data_start = LFH_MIN_LEN + name_len + extra_len;
-    let size = usize::try_from(entry.compressed_size).map_err(|_| zip_error("entry too large"))?;
+    let size =
+        usize::try_from(entry.compressed_size).map_err(|_error| zip_error("entry too large"))?;
     let data = bytes
         .get(data_start..data_start + size)
         .ok_or_else(|| zip_error("truncated entry"))?;
     if entry.method == METHOD_DEFLATE {
-        miniz_oxide::inflate::decompress_to_vec(data).map_err(|_| zip_error("invalid deflate data"))
+        miniz_oxide::inflate::decompress_to_vec(data)
+            .map_err(|_error| zip_error("invalid deflate data"))
     } else {
         Ok(data.to_vec())
     }
@@ -171,9 +184,15 @@ mod tests {
     #[test]
     fn reads_the_end_record_of_a_comment_free_archive() {
         let mut tail = vec![0u8; 22];
-        tail[0..4].copy_from_slice(&EOCD_SIG.to_le_bytes());
-        tail[12..16].copy_from_slice(&46u32.to_le_bytes());
-        tail[16..20].copy_from_slice(&0u32.to_le_bytes());
+        tail.get_mut(0..4)
+            .unwrap()
+            .copy_from_slice(&EOCD_SIG.to_le_bytes());
+        tail.get_mut(12..16)
+            .unwrap()
+            .copy_from_slice(&46u32.to_le_bytes());
+        tail.get_mut(16..20)
+            .unwrap()
+            .copy_from_slice(&0u32.to_le_bytes());
         let eocd = find_eocd(&tail).expect("end record");
         assert_eq!(eocd.cd_size, 46);
         assert_eq!(eocd.cd_offset, 0);

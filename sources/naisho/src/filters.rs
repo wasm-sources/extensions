@@ -1,10 +1,10 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const CATEGORY_POSITION: i32 = 0;
-pub const LANGUAGE_POSITION: i32 = 1;
-pub const TAGS_POSITION: i32 = 4;
+pub(crate) const CATEGORY_POSITION: i32 = 0;
+pub(crate) const LANGUAGE_POSITION: i32 = 1;
+pub(crate) const TAGS_POSITION: i32 = 4;
 
-pub const CATEGORIES: [&str; 10] = [
+pub(crate) const CATEGORIES: [&str; 10] = [
     "Doujinshi",
     "Manga",
     "Artist CG",
@@ -17,7 +17,7 @@ pub const CATEGORIES: [&str; 10] = [
     "Asian Porn",
 ];
 
-pub const LANGUAGES: [(&str, &str); 47] = [
+pub(crate) const LANGUAGES: [(&str, &str); 47] = [
     ("Japanese", "jp"),
     ("English", "gb"),
     ("Korean", "kr"),
@@ -67,7 +67,7 @@ pub const LANGUAGES: [(&str, &str); 47] = [
     ("Slovenian", "si"),
 ];
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     let mut languages = Vec::with_capacity(LANGUAGES.len() + 1);
     languages.push("All".to_owned());
     languages.extend(LANGUAGES.iter().map(|(name, _)| (*name).to_owned()));
@@ -100,7 +100,7 @@ pub fn build_filters() -> Vec<Filter> {
     ]
 }
 
-pub fn selected_categories(changes: &[FilterChange]) -> Vec<i32> {
+pub(crate) fn selected_categories(changes: &[FilterChange]) -> Vec<i32> {
     let mut selected = vec![false; CATEGORIES.len()];
     for change in changes
         .iter()
@@ -122,7 +122,7 @@ pub fn selected_categories(changes: &[FilterChange]) -> Vec<i32> {
         .collect()
 }
 
-pub fn selected_language(changes: &[FilterChange]) -> Option<String> {
+pub(crate) fn selected_language(changes: &[FilterChange]) -> Option<String> {
     let state = changes
         .iter()
         .find(|change| change.position == LANGUAGE_POSITION)
@@ -135,7 +135,7 @@ pub fn selected_language(changes: &[FilterChange]) -> Option<String> {
         .map(|(_, code)| (*code).to_owned())
 }
 
-pub fn typed_tags(changes: &[FilterChange]) -> Vec<String> {
+pub(crate) fn typed_tags(changes: &[FilterChange]) -> Vec<String> {
     changes
         .iter()
         .find(|change| change.position == TAGS_POSITION)
@@ -155,13 +155,13 @@ mod tests {
     #[test]
     fn the_language_list_starts_with_all() {
         let filters = build_filters();
-        let Filter::Select { name, values, .. } = &filters[1] else {
+        let Filter::Select { name, values, .. } = filters.get(1).unwrap() else {
             panic!("language filter missing");
         };
         assert_eq!(name, "Language");
         assert_eq!(values.len(), 48);
-        assert_eq!(values[0], "All");
-        assert_eq!(values[47], "Slovenian");
+        assert_eq!(*values.first().unwrap(), "All");
+        assert_eq!(*values.get(47).unwrap(), "Slovenian");
     }
 
     #[test]

@@ -10,10 +10,10 @@ use crate::text::{is_arabic, to_original_size};
 const SERIES_SUFFIX: &str = "- القصة";
 const GENRES_HEADING: &str = "التصنيف:";
 const STORY_HEADING: &str = "القصة:";
-pub const SERIES_SENTENCE: &str = "جميع الفصول";
+pub(crate) const SERIES_SENTENCE: &str = "جميع الفصول";
 
 #[derive(Clone, Deserialize)]
-pub struct FeedResponse {
+pub(crate) struct FeedResponse {
     feed: Feed,
 }
 
@@ -32,11 +32,11 @@ struct Text {
 }
 
 impl FeedResponse {
-    pub fn entries(&self) -> &[Entry] {
+    pub(crate) fn entries(&self) -> &[Entry] {
         self.feed.entry.as_deref().unwrap_or_default()
     }
 
-    pub fn total(&self) -> Result<i32, SourceError> {
+    pub(crate) fn total(&self) -> Result<i32, SourceError> {
         let total =
             self.feed.total_results.as_ref().ok_or_else(|| {
                 SourceError::Other("java.lang.NullPointerException: null".to_owned())
@@ -50,7 +50,7 @@ impl FeedResponse {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Entry {
+pub(crate) struct Entry {
     title: Text,
     published: Text,
     link: Vec<Link>,
@@ -77,7 +77,7 @@ struct Thumbnail {
 }
 
 impl Entry {
-    pub fn path(&self) -> Result<String, SourceError> {
+    pub(crate) fn path(&self) -> Result<String, SourceError> {
         let alternate = self
             .link
             .iter()
@@ -90,15 +90,15 @@ impl Entry {
         Ok(url.path().to_owned())
     }
 
-    pub fn html(&self) -> Option<&str> {
+    pub(crate) fn html(&self) -> Option<&str> {
         self.content.as_ref().map(|content| content.t.as_str())
     }
 
-    pub fn is_series(&self) -> bool {
+    pub(crate) fn is_series(&self) -> bool {
         self.title.t.trim().ends_with(SERIES_SUFFIX)
     }
 
-    pub fn series_label(&self) -> Option<&str> {
+    pub(crate) fn series_label(&self) -> Option<&str> {
         self.labels().into_iter().find(|label| !is_arabic(label))
     }
 
@@ -110,7 +110,7 @@ impl Entry {
             .collect()
     }
 
-    pub fn to_smanga(&self) -> Result<SManga, SourceError> {
+    pub(crate) fn to_smanga(&self) -> Result<SManga, SourceError> {
         let title = self
             .title
             .t
@@ -148,7 +148,7 @@ impl Entry {
         })
     }
 
-    pub fn to_detailed_smanga(&self) -> Result<SManga, SourceError> {
+    pub(crate) fn to_detailed_smanga(&self) -> Result<SManga, SourceError> {
         let mut manga = self.to_smanga()?;
         let html = self
             .html()
@@ -203,7 +203,7 @@ impl Entry {
         Ok(manga)
     }
 
-    pub fn to_schapter(&self) -> Result<SChapter, SourceError> {
+    pub(crate) fn to_schapter(&self) -> Result<SChapter, SourceError> {
         Ok(SChapter {
             url: self.path()?,
             name: self.title.t.trim().to_owned(),

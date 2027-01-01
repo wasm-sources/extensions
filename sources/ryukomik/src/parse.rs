@@ -10,12 +10,12 @@ const CHAPTER_NAME_SELECTORS: [&str; 3] = [
     "div > div > span",
 ];
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     let mut out = String::new();
     let mut pending_space = false;
@@ -33,14 +33,14 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
     out
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(url: &str) -> String {
+pub(crate) fn strip_domain(url: &str) -> String {
     let Ok(parsed) = Url::parse(url) else {
         return url.to_owned();
     };
@@ -52,7 +52,7 @@ pub fn strip_domain(url: &str) -> String {
     path
 }
 
-pub fn parse_cover_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_cover_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = selector("a.rk-cover-card[href^='/komik/']")?;
     let img_sel = selector("img")?;
     let p_sel = selector("p")?;
@@ -90,7 +90,7 @@ pub fn parse_cover_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceEr
     Ok(mangas)
 }
 
-pub fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let h1_sel = selector("h1")?;
     let title = doc
         .select(&h1_sel)
@@ -168,7 +168,7 @@ fn status(doc: &Html) -> Result<i32, SourceError> {
 }
 
 #[must_use]
-pub fn parse_status(raw: &str) -> i32 {
+pub(crate) fn parse_status(raw: &str) -> i32 {
     match raw.trim().to_lowercase().as_str() {
         "ongoing" | "berjalan" => 1,
         "completed" | "tamat" | "complete" => 2,
@@ -178,7 +178,11 @@ pub fn parse_status(raw: &str) -> i32 {
     }
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    now_ms: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = selector("a[href*='/chapter/']")?;
     let mut chapters = Vec::new();
     for element in doc.select(&link_sel) {
@@ -233,14 +237,14 @@ mod tests {
         let doc = Html::parse_document(html);
         let mangas = parse_cover_cards(&doc, &base()).unwrap();
         assert_eq!(mangas.len(), 2);
-        assert_eq!(mangas[0].url, "/komik/komiku/a");
-        assert_eq!(mangas[0].title.as_deref(), Some("Alpha"));
+        assert_eq!(mangas.first().unwrap().url, "/komik/komiku/a");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("Alpha"));
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://ryukomik.com/covers/a.webp")
         );
-        assert_eq!(mangas[1].title.as_deref(), Some("Beta"));
-        assert_eq!(mangas[1].thumbnail_url, None);
+        assert_eq!(mangas.get(1).unwrap().title.as_deref(), Some("Beta"));
+        assert_eq!(mangas.get(1).unwrap().thumbnail_url, None);
     }
 
     #[test]
@@ -266,8 +270,8 @@ mod tests {
         let doc = Html::parse_document(html);
         let chapters = parse_chapters(&doc, &base(), 0).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/chapter/komiku/a-chapter-6");
-        assert_eq!(chapters[0].name, "Chapter 6");
-        assert_eq!(chapters[0].date_upload, 1_755_104_400_000);
+        assert_eq!(chapters.first().unwrap().url, "/chapter/komiku/a-chapter-6");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 6");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_755_104_400_000);
     }
 }

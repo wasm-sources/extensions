@@ -28,7 +28,7 @@ const SEARCH_PATH: &str = "api/search/GeneralSearch";
 const SEARCH_SIZE: i64 = 200;
 const SOURCE_ID: i64 = 2_016_619_251_694_025_505;
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct Section {
     pub title: &'static str,
     first_collection: &'static str,
@@ -289,7 +289,7 @@ fn percent_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -453,7 +453,7 @@ impl Source for CharacterDesignReferences {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

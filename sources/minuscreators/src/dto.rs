@@ -7,18 +7,18 @@ use url::Url;
 use crate::genres::genres_of;
 use crate::markdown::MarkdownDescription;
 
-pub const COMIC_TYPES: &[(&str, &str)] = &[("comic", "Cómic"), ("manga", "Manga")];
+pub(crate) const COMIC_TYPES: &[(&str, &str)] = &[("comic", "Cómic"), ("manga", "Manga")];
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub obras: Vec<WorkDto>,
     pub total_obras: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkDto {
+pub(crate) struct WorkDto {
     id: i32,
     titulo: String,
     portada: Option<String>,
@@ -26,13 +26,13 @@ pub struct WorkDto {
 }
 
 impl WorkDto {
-    pub fn is_comic(&self) -> bool {
+    pub(crate) fn is_comic(&self) -> bool {
         COMIC_TYPES
             .iter()
             .any(|(value, _)| *value == self.tipo_entrega)
     }
 
-    pub fn to_s_manga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_s_manga(&self, base: &Url) -> SManga {
         SManga {
             url: format!("/obra/{}", self.id),
             title: Some(self.titulo.clone()),
@@ -43,13 +43,13 @@ impl WorkDto {
 }
 
 #[derive(Deserialize)]
-pub struct RecentDto {
+pub(crate) struct RecentDto {
     pub items: Vec<RecentItemDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RecentItemDto {
+pub(crate) struct RecentItemDto {
     obra_id: i32,
     titulo_obra: String,
     portada: Option<String>,
@@ -57,13 +57,13 @@ pub struct RecentItemDto {
 }
 
 impl RecentItemDto {
-    pub fn is_comic(&self) -> bool {
+    pub(crate) fn is_comic(&self) -> bool {
         COMIC_TYPES
             .iter()
             .any(|(value, _)| *value == self.tipo_entrega)
     }
 
-    pub fn to_s_manga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_s_manga(&self, base: &Url) -> SManga {
         SManga {
             url: format!("/obra/{}", self.obra_id),
             title: Some(self.titulo_obra.clone()),
@@ -74,13 +74,13 @@ impl RecentItemDto {
 }
 
 #[derive(Deserialize)]
-pub struct WorkDetailsDto {
+pub(crate) struct WorkDetailsDto {
     pub obra: WorkDetailDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct WorkDetailDto {
+pub(crate) struct WorkDetailDto {
     id: i32,
     titulo: String,
     descripcion: Option<String>,
@@ -93,7 +93,7 @@ pub struct WorkDetailDto {
 }
 
 impl WorkDetailDto {
-    pub fn to_s_manga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_s_manga(&self, base: &Url) -> SManga {
         let mut parts: Vec<String> = COMIC_TYPES
             .iter()
             .filter(|(value, _)| *value == self.tipo_entrega)
@@ -123,7 +123,7 @@ impl WorkDetailDto {
         }
     }
 
-    pub fn to_s_chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_s_chapters(&self) -> Vec<SChapter> {
         let mut chapters: Vec<&ChapterDto> = self.capitulos.iter().collect();
         chapters.sort_by_key(|chapter| std::cmp::Reverse(chapter.numero_capitulo));
         chapters
@@ -135,7 +135,7 @@ impl WorkDetailDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     numero_capitulo: i32,
     titulo: Option<String>,
     creado_en: Option<String>,
@@ -155,7 +155,7 @@ impl ChapterDto {
         {
             Some(title) => name.push_str(title),
             None => {
-                let _ = write!(name, "Capítulo {}", self.numero_capitulo);
+                let _formatted = write!(name, "Capítulo {}", self.numero_capitulo);
             }
         }
         SChapter {
@@ -169,12 +169,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     obra: ReaderWorkDto,
 }
 
 impl ReaderDto {
-    pub fn to_pages(&self, base: &Url) -> Vec<Page> {
+    pub(crate) fn to_pages(&self, base: &Url) -> Vec<Page> {
         let chapter = &self.obra.capitulo_actual;
         if chapter.bloqueado {
             return Vec::new();
@@ -207,7 +207,7 @@ impl ReaderDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderWorkDto {
+pub(crate) struct ReaderWorkDto {
     portada: Option<String>,
     #[serde(rename = "capituloActual")]
     capitulo_actual: CurrentChapterDto,
@@ -216,7 +216,7 @@ pub struct ReaderWorkDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CurrentChapterDto {
+pub(crate) struct CurrentChapterDto {
     numero_capitulo: i32,
     portada_lectura: Option<String>,
     miniatura: Option<String>,
@@ -224,11 +224,11 @@ pub struct CurrentChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     imagen: String,
 }
 
-pub fn image(base: &Url, path: Option<&str>) -> Option<String> {
+pub(crate) fn image(base: &Url, path: Option<&str>) -> Option<String> {
     let path = path?;
     base.join(path).ok().map(Into::into)
 }

@@ -11,12 +11,12 @@ const LANGS: &[&str] = &["all", "en", "es", "ja", "ko", "zh"];
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
+        .map(|(http, lang)| -> Box<dyn Source> {
             Box::new(YaoiMangaOnline::new(
                 lang,
                 Net::Host(http),
                 Arc::new(now_ms),
-            )) as Box<dyn Source>
+            ))
         })
         .collect()
 }

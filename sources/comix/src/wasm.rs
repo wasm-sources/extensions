@@ -2,12 +2,12 @@ use std::sync::Arc;
 
 use ext_common::Net;
 use ext_common::api::guest::{Sources, State, now_ms};
-use ext_common::api::{Http, Package, Source};
+use ext_common::api::{Http, Package};
 
 use crate::Comix;
 
 fn build(http: Arc<dyn Http>) -> Sources {
-    vec![Box::new(Comix::new(Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>]
+    vec![Box::new(Comix::new(Net::Host(http), Arc::new(now_ms)))]
 }
 
 #[derive(serde::Deserialize)]

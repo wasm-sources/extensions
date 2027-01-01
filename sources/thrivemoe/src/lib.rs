@@ -205,7 +205,7 @@ impl Source for ThriveMoe {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -259,7 +259,9 @@ impl ThriveMoe {
             .ok_or_else(|| error("Missing Next.js data"))?
             .inner_html();
         let mut data: Value = serde_json::from_str(&raw).map_err(|e| error(e.to_string()))?;
-        Ok(data["props"]["pageProps"].take())
+        Ok(data
+            .pointer_mut("/props/pageProps")
+            .map_or(Value::Null, Value::take))
     }
 }
 fn string(v: &Value, key: &str) -> Result<String, SourceError> {
@@ -312,11 +314,11 @@ fn listing(data: &Value, key: &str) -> Result<MangasPage, SourceError> {
 fn details(v: &Value) -> Result<SManga, SourceError> {
     let id = string(v, "id")?;
     let mut desc = MarkdownDescription::default();
-    if let Some(s) = v["desc_ID"]
-        .as_str()
-        .filter(|s| !s.is_empty())
-        .or_else(|| v["desc"]["en"].as_str())
-    {
+    if let Some(s) = v["desc_ID"].as_str().filter(|s| !s.is_empty()).or_else(|| {
+        v.pointer("/desc/en")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+    }) {
         desc.description_text(s);
     }
     let alt = v["alt_title"].as_str().unwrap_or_default();

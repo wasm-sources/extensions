@@ -101,7 +101,10 @@ async fn gated_and_direct_readers_decode_in_order() -> Result<(), SourceError> {
         assert_eq!(pages.len(), 2);
         for (index, page) in pages.iter().enumerate() {
             assert_eq!(usize::try_from(page.index).unwrap(), index);
-            assert_eq!(page.image_url.as_deref(), Some(urls[index]));
+            assert_eq!(
+                page.image_url.as_deref(),
+                Some(*urls.get(index).expect("expected test fixture entry"))
+            );
         }
     }
     Ok(())
@@ -183,20 +186,63 @@ fn entities_dates_and_thumbnail_suffixes() -> Result<(), SourceError> {
             {"id":9,"name":"next","slug":"two","date":"1970-01-01 00:00:01"}
         ]}),
     )
-    .unwrap();
+    .map_err(|error| SourceError::Other(error.to_string()))?;
     let update = details.update();
     assert_eq!(update.manga.title.as_deref(), Some("<i>’\r\n"));
-    assert_eq!(update.chapters[0].name, "A & B");
-    assert_eq!(update.chapters[0].date_upload, 0);
-    assert_eq!(update.chapters[1].date_upload, 1000);
+    assert_eq!(
+        update
+            .chapters
+            .first()
+            .expect("expected test fixture entry")
+            .name,
+        "A & B"
+    );
+    assert_eq!(
+        update
+            .chapters
+            .first()
+            .expect("expected test fixture entry")
+            .date_upload,
+        0
+    );
+    assert_eq!(
+        update
+            .chapters
+            .get(1)
+            .expect("expected test fixture entry")
+            .date_upload,
+        1000
+    );
     let list: parse::Listing = serde_json::from_value(json!({"has_more":false,"items":[
         {"id":5,"url":"/series/book///","title":"A","thumbnail":"a-1x2.webp"},
         {"id":6,"url":"/series/b","title":"B","thumbnail":"b-1x2.webp?v=1"}
     ]}))
-    .unwrap();
+    .map_err(|error| SourceError::Other(error.to_string()))?;
     let mangas = list.page()?.mangas;
-    assert_eq!(mangas[0].memo["slug"], "book");
-    assert_eq!(mangas[0].thumbnail_url.as_deref(), Some("a.webp"));
-    assert_eq!(mangas[1].thumbnail_url.as_deref(), Some("b-1x2.webp?v=1"));
+    assert_eq!(
+        *mangas
+            .first()
+            .expect("expected test fixture entry")
+            .memo
+            .get("slug")
+            .expect("expected test fixture entry"),
+        "book"
+    );
+    assert_eq!(
+        mangas
+            .first()
+            .expect("expected test fixture entry")
+            .thumbnail_url
+            .as_deref(),
+        Some("a.webp")
+    );
+    assert_eq!(
+        mangas
+            .get(1)
+            .expect("expected test fixture entry")
+            .thumbnail_url
+            .as_deref(),
+        Some("b-1x2.webp?v=1")
+    );
     Ok(())
 }

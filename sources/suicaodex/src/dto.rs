@@ -10,14 +10,14 @@ const CANCELLED: i32 = 5;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ListResponse<T> {
+pub(crate) struct ListResponse<T> {
     pub data: Vec<T>,
     pub meta: Meta,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Meta {
+pub(crate) struct Meta {
     pub page: i32,
     #[serde(default)]
     total_pages: i32,
@@ -25,19 +25,19 @@ pub struct Meta {
 
 impl Meta {
     #[must_use]
-    pub fn has_next(&self) -> bool {
+    pub(crate) fn has_next(&self) -> bool {
         self.page < self.total_pages
     }
 
     #[must_use]
-    pub fn total_pages(&self) -> i32 {
+    pub(crate) fn total_pages(&self) -> i32 {
         self.total_pages
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Tag {
+pub(crate) struct Tag {
     #[serde(default)]
     name: String,
 }
@@ -58,7 +58,7 @@ struct Cover {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Manga {
+pub(crate) struct Manga {
     id: String,
     slug: String,
     title: String,
@@ -78,7 +78,7 @@ pub struct Manga {
 
 impl Manga {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -94,7 +94,7 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn to_list_smanga(&self) -> SManga {
+    pub(crate) fn to_list_smanga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -138,7 +138,7 @@ impl Named for Tag {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: String,
     #[serde(default)]
     title: Option<String>,
@@ -161,7 +161,7 @@ struct ChapterGroup {
 
 impl Chapter {
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let mut name = String::new();
         if let Some(volume) = &self.volume {
             name.push_str("Vol. ");
@@ -218,14 +218,14 @@ struct PageRef {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDetail {
+pub(crate) struct ChapterDetail {
     #[serde(default)]
     pages: Vec<PageRef>,
 }
 
 impl ChapterDetail {
     #[must_use]
-    pub fn into_pages(mut self) -> Vec<Page> {
+    pub(crate) fn into_pages(mut self) -> Vec<Page> {
         self.pages.sort_by_key(|page| page.position);
         self.pages
             .iter()
@@ -241,13 +241,13 @@ impl ChapterDetail {
 }
 
 #[must_use]
-pub fn instant_millis(raw: Option<&str>) -> i64 {
+pub(crate) fn instant_millis(raw: Option<&str>) -> i64 {
     raw.and_then(|value| DateTime::parse_from_rfc3339(value).ok())
         .map_or(0, |date| date.timestamp_millis())
 }
 
 #[must_use]
-pub fn parse_status(status: Option<&str>) -> i32 {
+pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     match status {
         Some("ongoing") => ONGOING,
         Some("completed") => COMPLETED,
@@ -271,7 +271,7 @@ mod tests {
         assert_eq!(listed.status, 0);
         assert_eq!(listed.author, None);
         assert_eq!(listed.genre, None);
-        assert_eq!(listed.memo["slug"], Value::from("s"));
+        assert_eq!(*listed.memo.get("slug").unwrap(), Value::from("s"));
         let detailed = manga.to_smanga();
         assert_eq!(detailed.status, ONGOING);
         assert_eq!(detailed.author.as_deref(), Some("X"));
@@ -304,9 +304,9 @@ mod tests {
         )
         .unwrap();
         let pages = detail.into_pages();
-        assert_eq!(pages[0].image_url.as_deref(), Some("a"));
-        assert_eq!(pages[1].image_url.as_deref(), Some("b"));
-        assert_eq!(pages[0].index, 0);
+        assert_eq!(pages.first().unwrap().image_url.as_deref(), Some("a"));
+        assert_eq!(pages.get(1).unwrap().image_url.as_deref(), Some("b"));
+        assert_eq!(pages.first().unwrap().index, 0);
     }
 
     #[test]

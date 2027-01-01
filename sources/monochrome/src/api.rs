@@ -7,7 +7,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
 #[derive(Debug, Deserialize)]
-pub struct Results {
+pub(crate) struct Results {
     offset: i32,
     limit: i32,
     #[serde(rename = "results")]
@@ -17,14 +17,14 @@ pub struct Results {
 
 impl Results {
     #[must_use]
-    pub fn has_next(&self) -> bool {
+    pub(crate) fn has_next(&self) -> bool {
         let len = i64::try_from(self.items.len()).unwrap_or(i64::MAX);
         i64::from(self.total) > len + i64::from(self.offset) * i64::from(self.limit)
     }
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     pub title: String,
     pub description: String,
     pub author: String,
@@ -36,12 +36,12 @@ pub struct Manga {
 
 impl Manga {
     #[must_use]
-    pub fn cover(&self) -> String {
+    pub(crate) fn cover(&self) -> String {
         format!("/media/{}/cover.jpg?version={}", self.id, self.version)
     }
 
     #[must_use]
-    pub fn into_smanga(self, api_url: &str) -> SManga {
+    pub(crate) fn into_smanga(self, api_url: &str) -> SManga {
         let cover = self.cover();
         let status = match self.status.as_str() {
             "ongoing" | "hiatus" => STATUS_ONGOING,
@@ -63,7 +63,7 @@ impl Manga {
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     name: String,
     volume: Option<i32>,
     pub number: f32,
@@ -76,7 +76,7 @@ pub struct Chapter {
 
 impl Chapter {
     #[must_use]
-    pub fn title(&self) -> String {
+    pub(crate) fn title(&self) -> String {
         let mut out = String::new();
         if let Some(volume) = self.volume {
             out.push_str("Vol ");
@@ -93,17 +93,17 @@ impl Chapter {
     }
 
     #[must_use]
-    pub fn timestamp(&self) -> i64 {
+    pub(crate) fn timestamp(&self) -> i64 {
         DateTime::parse_from_rfc3339(&self.upload_time).map_or(0, |dt| dt.timestamp_millis())
     }
 
     #[must_use]
-    pub fn parts(&self) -> String {
+    pub(crate) fn parts(&self) -> String {
         format!("/{}|{}|{}", self.id, self.version, self.length)
     }
 
     #[must_use]
-    pub fn into_schapter(self, manga_url: &str) -> SChapter {
+    pub(crate) fn into_schapter(self, manga_url: &str) -> SChapter {
         let name = self.title();
         let url = format!("{manga_url}{}", self.parts());
         let date_upload = self.timestamp();
@@ -119,7 +119,7 @@ impl Chapter {
 }
 
 #[must_use]
-pub fn format_chapter_number(number: f32) -> String {
+pub(crate) fn format_chapter_number(number: f32) -> String {
     let raw = number.to_string();
     if !number.is_finite() {
         return raw;
@@ -144,10 +144,10 @@ pub fn format_chapter_number(number: f32) -> String {
     }
 
     let frac_bytes = frac_part.as_bytes();
-    let d1 = frac_bytes[0];
-    let d2 = frac_bytes[1];
-    let d3 = frac_bytes[2];
-    let rest_nonzero = frac_bytes[3..].iter().any(|&b| b != b'0');
+    let &[d1, d2, d3, ref rest @ ..] = frac_bytes else {
+        return number.to_string();
+    };
+    let rest_nonzero = rest.iter().any(|&b| b != b'0');
     let round_up = d3 > b'5' || (d3 == b'5' && (rest_nonzero || (d2 - b'0') % 2 == 1));
 
     let mut digits: Vec<u8> = int_part.bytes().chain([d1, d2]).collect();
@@ -170,8 +170,9 @@ pub fn format_chapter_number(number: f32) -> String {
     }
 
     let split = digits.len() - 2;
-    let whole = std::str::from_utf8(&digits[..split]).unwrap_or("0");
-    let frac = std::str::from_utf8(&digits[split..])
+    let (whole, frac) = digits.split_at(split);
+    let whole = std::str::from_utf8(whole).unwrap_or("0");
+    let frac = std::str::from_utf8(frac)
         .unwrap_or("")
         .trim_end_matches('0');
     if frac.is_empty() {

@@ -63,7 +63,7 @@ struct GraphQlError {
     message: String,
 }
 
-pub fn entries_body(
+pub(crate) fn entries_body(
     query: &str,
     kind: &str,
     key: Option<&str>,
@@ -88,7 +88,7 @@ pub fn entries_body(
     .to_body()
 }
 
-pub fn entry_body(query: &str, title_normalized: &str) -> Result<String, SourceError> {
+pub(crate) fn entry_body(query: &str, title_normalized: &str) -> Result<String, SourceError> {
     GraphQlRequest {
         query: query.to_owned(),
         variables: EntryVariables {
@@ -98,7 +98,7 @@ pub fn entry_body(query: &str, title_normalized: &str) -> Result<String, SourceE
     .to_body()
 }
 
-pub fn genres_body(query: &str, limit: i32) -> Result<String, SourceError> {
+pub(crate) fn genres_body(query: &str, limit: i32) -> Result<String, SourceError> {
     GraphQlRequest {
         query: query.to_owned(),
         variables: LimitVariables { limit },
@@ -106,7 +106,7 @@ pub fn genres_body(query: &str, limit: i32) -> Result<String, SourceError> {
     .to_body()
 }
 
-pub fn parse<T: for<'de> Deserialize<'de>>(body: &[u8]) -> Result<T, SourceError> {
+pub(crate) fn parse<T: for<'de> Deserialize<'de>>(body: &[u8]) -> Result<T, SourceError> {
     let envelope: Envelope<T> =
         serde_json::from_slice(body).map_err(|error| SourceError::Other(error.to_string()))?;
     if !envelope.errors.is_empty() {
@@ -148,6 +148,6 @@ mod tests {
         let error = parse::<serde_json::Value>(br#"{"errors":[{"message":"nope"}]}"#);
         assert!(error.is_err());
         let value: serde_json::Value = parse(br#"{"data":{"entry":null}}"#).unwrap();
-        assert!(value["entry"].is_null());
+        assert!(value.get("entry").unwrap().is_null());
     }
 }

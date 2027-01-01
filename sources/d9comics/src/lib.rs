@@ -25,7 +25,7 @@ pub(crate) const BASE_URL: &str = "https://d9comics.com";
 const SITE_HOST: &str = "d9comics.com";
 const SOURCE_NAME: &str = "D9 Comics";
 
-const LANGS: &[(&str, i64)] = &[
+const LANGS: &[(&str, i64); 3] = &[
     ("en", 8_402_307_151_004_919_938),
     ("es", 4_322_773_046_399_946_259),
     ("pt-BR", 4_395_279_892_960_513_096),
@@ -377,7 +377,7 @@ impl Source for D9Comics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

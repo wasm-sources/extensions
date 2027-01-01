@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const LATEST: &str = "chapter_updated_at:desc";
+pub(crate) const LATEST: &str = "chapter_updated_at:desc";
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Latest Updates", "chapter_updated_at:desc"),
     ("Trending (7 days)", "views_7d:desc"),
     ("Recently Added", "created_at:desc"),
@@ -10,20 +10,20 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Most Followed", "follows_total:desc"),
 ];
 
-pub const SUBGENRES: &[(&str, Option<&str>)] = &[
+pub(crate) const SUBGENRES: &[(&str, Option<&str>)] = &[
     ("All", None),
     ("Boys' Love", Some("boys-love")),
     ("Girls' Love", Some("girls-love")),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
     ("Other", "other"),
 ];
 
-pub const TAGS: &[&str] = &[
+pub(crate) const TAGS: &[&str] = &[
     "4-Koma",
     "Action",
     "Adaptation",
@@ -110,12 +110,12 @@ pub const TAGS: &[&str] = &[
     "Zombies",
 ];
 
-pub const SORT_POSITION: usize = 0;
-pub const SUBGENRE_POSITION: usize = 1;
-pub const TYPE_POSITION: usize = 2;
-pub const TAG_POSITION: usize = 4;
+pub(crate) const SORT_POSITION: usize = 0;
+pub(crate) const SUBGENRE_POSITION: usize = 1;
+pub(crate) const TYPE_POSITION: usize = 2;
+pub(crate) const TAG_POSITION: usize = 4;
 
-pub fn subgenre_default(preference: &str) -> i32 {
+pub(crate) fn subgenre_default(preference: &str) -> i32 {
     let index = SUBGENRES
         .iter()
         .position(|(_, value)| *value == Some(preference) && !preference.is_empty())
@@ -123,7 +123,7 @@ pub fn subgenre_default(preference: &str) -> i32 {
     i32::try_from(index).unwrap_or(0)
 }
 
-pub fn build_filters(preference: &str) -> Vec<Filter> {
+pub(crate) fn build_filters(preference: &str) -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sort".to_owned(),
@@ -172,27 +172,30 @@ fn change_at(changes: &[FilterChange], position: usize) -> Option<&FilterChange>
         .find(|change| change.position == position)
 }
 
-pub fn select_state(changes: &[FilterChange], position: usize, default: usize) -> usize {
+pub(crate) fn select_state(changes: &[FilterChange], position: usize, default: usize) -> usize {
     change_at(changes, position)
         .and_then(|change| change.select_state)
         .and_then(|state| usize::try_from(state).ok())
         .unwrap_or(default)
 }
 
-pub fn selected_sort(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn selected_sort(changes: &[FilterChange]) -> &'static str {
     SORTS
         .get(select_state(changes, SORT_POSITION, 0))
         .map_or(LATEST, |(_, value)| *value)
 }
 
-pub fn selected_subgenre(changes: &[FilterChange], preference: &str) -> Option<&'static str> {
+pub(crate) fn selected_subgenre(
+    changes: &[FilterChange],
+    preference: &str,
+) -> Option<&'static str> {
     let default = usize::try_from(subgenre_default(preference)).unwrap_or(0);
     SUBGENRES
         .get(select_state(changes, SUBGENRE_POSITION, default))
         .and_then(|(_, value)| *value)
 }
 
-pub fn selected_types(changes: &[FilterChange]) -> Vec<&'static str> {
+pub(crate) fn selected_types(changes: &[FilterChange]) -> Vec<&'static str> {
     let Some(group) =
         change_at(changes, TYPE_POSITION).and_then(|change| change.group_change.as_deref())
     else {
@@ -207,7 +210,7 @@ pub fn selected_types(changes: &[FilterChange]) -> Vec<&'static str> {
         .map_or_else(Vec::new, |(_, value)| vec![*value])
 }
 
-pub fn selected_tags(changes: &[FilterChange], state: TriState) -> Vec<&'static str> {
+pub(crate) fn selected_tags(changes: &[FilterChange], state: TriState) -> Vec<&'static str> {
     let Some(group) =
         change_at(changes, TAG_POSITION).and_then(|change| change.group_change.as_deref())
     else {
@@ -238,17 +241,25 @@ mod tests {
     fn builds_five_filters_in_the_original_order() {
         let filters = build_filters("");
         assert_eq!(filters.len(), 5);
-        assert!(matches!(&filters[0], Filter::Select { name, default: 0, .. } if name == "Sort"));
-        assert!(matches!(&filters[1], Filter::Select { default: 0, .. }));
-        assert!(matches!(&filters[2], Filter::Group { name, .. } if name == "Type"));
-        assert!(matches!(&filters[3], Filter::Header { .. }));
-        assert!(matches!(&filters[4], Filter::Group { name, .. } if name == "Tags"));
+        assert!(
+            matches!(filters.first().unwrap(), Filter::Select { name, default: 0, .. } if name == "Sort")
+        );
+        assert!(matches!(
+            filters.get(1).unwrap(),
+            Filter::Select { default: 0, .. }
+        ));
+        assert!(matches!(filters.get(2).unwrap(), Filter::Group { name, .. } if name == "Type"));
+        assert!(matches!(filters.get(3).unwrap(), Filter::Header { .. }));
+        assert!(matches!(filters.get(4).unwrap(), Filter::Group { name, .. } if name == "Tags"));
     }
 
     #[test]
     fn preselects_the_subgenre_preference() {
         let filters = build_filters("girls-love");
-        assert!(matches!(&filters[1], Filter::Select { default: 2, .. }));
+        assert!(matches!(
+            filters.get(1).unwrap(),
+            Filter::Select { default: 2, .. }
+        ));
         assert_eq!(subgenre_default(""), 0);
         assert_eq!(subgenre_default("nope"), 0);
     }

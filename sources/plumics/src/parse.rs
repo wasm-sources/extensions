@@ -17,7 +17,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
-pub fn project_to_manga(project: &Project, base_url: &str) -> SManga {
+pub(crate) fn project_to_manga(project: &Project, base_url: &str) -> SManga {
     SManga {
         url: format!("/{}/{}", project.category, project.slug),
         title: Some(project.name.clone()),
@@ -26,7 +26,7 @@ pub fn project_to_manga(project: &Project, base_url: &str) -> SManga {
     }
 }
 
-pub fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SManga {
+pub(crate) fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SManga {
     let creator = project
         .author_name
         .clone()
@@ -74,7 +74,7 @@ pub fn details_to_manga(project: &ProjectDetails, base_url: &str) -> SManga {
     }
 }
 
-pub fn single_chapter(project: &ProjectDetails) -> SChapter {
+pub(crate) fn single_chapter(project: &ProjectDetails) -> SChapter {
     SChapter {
         url: format!("/reader/p/{}", project.id),
         name: "Chapter".to_owned(),
@@ -86,7 +86,7 @@ pub fn single_chapter(project: &ProjectDetails) -> SChapter {
     }
 }
 
-pub fn chapter_to_schapter(chapter: &Chapter) -> SChapter {
+pub(crate) fn chapter_to_schapter(chapter: &Chapter) -> SChapter {
     let mut name = String::new();
     if chapter.coins > 0 {
         name.push_str("🔒 ");
@@ -149,7 +149,8 @@ fn status_code(status: Option<&str>) -> i32 {
 
 fn chapter_number_text(number: f32) -> String {
     let text = format!("{number}");
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 #[cfg(test)]

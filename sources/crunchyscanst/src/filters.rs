@@ -59,7 +59,7 @@ const STATUSES: &[(&str, &str)] = &[
     ("Abandonné", "Abandonné"),
 ];
 
-pub fn list() -> Vec<Filter> {
+pub(crate) fn list() -> Vec<Filter> {
     let select = |name: &str, options: &[(&str, &str)], default| Filter::Select {
         name: name.into(),
         values: options.iter().map(|(s, _)| (*s).into()).collect(),
@@ -83,7 +83,7 @@ pub fn list() -> Vec<Filter> {
     ]
 }
 
-pub fn catalogue(
+pub(crate) fn catalogue(
     base: &str,
     page: i32,
     query: &str,
@@ -103,8 +103,8 @@ pub fn catalogue(
             .and_then(|i| usize::try_from(i).ok());
         let value = state
             .and_then(|i| values.get(i))
-            .unwrap_or(&values[default])
-            .1;
+            .or_else(|| values.get(default))
+            .map_or("", |pair| pair.1);
         if !value.is_empty() {
             params.append_pair(key, value);
         }

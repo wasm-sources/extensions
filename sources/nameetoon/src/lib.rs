@@ -22,7 +22,7 @@ use crate::markdown::{Builder, element_to_markdown};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 3] = &[
     ("나미툰", "https://namee134.asia"),
     ("머니툰", "https://mtoon174.asia"),
     ("무료툰", "https://foc145.asia"),
@@ -142,7 +142,7 @@ impl NameeToon {
     }
 
     fn base_url(&self) -> &'static str {
-        MIRRORS[self.mirror_index()].1
+        MIRRORS.get(self.mirror_index()).unwrap_or(&MIRRORS[0]).1
     }
 
     fn select(
@@ -288,7 +288,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -571,7 +571,7 @@ impl Source for NameeToon {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -5,7 +5,7 @@ use serde::Deserialize;
 use serde_json::Map;
 
 #[must_use]
-pub fn http_url(value: &str) -> Option<url::Url> {
+pub(crate) fn http_url(value: &str) -> Option<url::Url> {
     let url = url::Url::parse(value.trim()).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
 }
@@ -17,7 +17,7 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct BrowseDto {
+pub(crate) struct BrowseDto {
     pub results: Vec<BrowseMangaDto>,
     #[serde(rename = "totalCount")]
     pub total_count: i32,
@@ -25,7 +25,7 @@ pub struct BrowseDto {
 }
 
 #[derive(Deserialize)]
-pub struct BrowseMangaDto {
+pub(crate) struct BrowseMangaDto {
     title: String,
     slug: String,
     #[serde(default, rename = "cover_image")]
@@ -33,19 +33,19 @@ pub struct BrowseMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenresDto {
+pub(crate) struct GenresDto {
     #[serde(rename = "allGenres")]
     pub all_genres: Vec<GenreDto>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub slug: String,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangaPageDto {
+pub(crate) struct MangaPageDto {
     pub manga: MangaDto,
     pub chapters: Vec<ChapterDto>,
     #[serde(default, rename = "jsonLd")]
@@ -53,13 +53,13 @@ pub struct MangaPageDto {
 }
 
 #[derive(Deserialize)]
-pub struct LdJsonDto {
+pub(crate) struct LdJsonDto {
     #[serde(rename = "@graph", default)]
     pub graph: Option<Vec<LdNodeDto>>,
 }
 
 #[derive(Deserialize)]
-pub struct LdNodeDto {
+pub(crate) struct LdNodeDto {
     #[serde(rename = "@type", default)]
     pub kind: Option<String>,
     #[serde(default)]
@@ -67,7 +67,7 @@ pub struct LdNodeDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     title: String,
     pub slug: String,
     #[serde(default)]
@@ -87,7 +87,7 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "chapter_number")]
     chapter_number: f64,
     title: String,
@@ -100,7 +100,7 @@ pub struct ChapterDto {
 }
 
 impl BrowseMangaDto {
-    pub fn to_smanga(&self, base: &url::Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &url::Url) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.trim().to_owned()),
@@ -115,7 +115,7 @@ impl BrowseMangaDto {
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self, base: &url::Url, synopsis: Option<&str>) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &url::Url, synopsis: Option<&str>) -> SManga {
         let mut genre: Vec<String> = Vec::new();
         if let Some(kind) = self.kind.as_deref() {
             genre.push(upper_first(kind));
@@ -147,7 +147,7 @@ impl MangaDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let number = self.chapter_number.to_string();
         let number = number.strip_suffix(".0").unwrap_or(&number);
         let mut url = format!("/title/{manga_slug}/chapter/{number}");
@@ -216,12 +216,12 @@ fn parse_instant(value: &str) -> i64 {
 fn encode_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || matches!(character, '-' | '.' | '_' | '~') {
             out.push(character);
         } else {
             out.push('%');
-            let _ = write!(out, "{byte:02X}");
+            let _formatted = write!(out, "{byte:02X}");
         }
     }
     out

@@ -22,7 +22,7 @@ fn manga_thumbnail(el: ElementRef<'_>, base: &Url) -> Result<Option<String>, Sou
     Ok(el.select(&sel).next().map(|img| lazy_src(base, img)))
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("#loops-wrapper article")?;
     let anchor_sel = parse_selector("h2.post-title a")?;
     let mut mangas = Vec::new();
@@ -56,7 +56,11 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &Url,
+    mut manga: SManga,
+) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.post-title, h1.entry-title")?;
     let title = doc
         .select(&title_sel)
@@ -85,7 +89,7 @@ pub fn parse_details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga
     Ok(manga)
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let item_sel = parse_selector(".pswp-gallery__item")?;
     let items: Vec<ElementRef<'_>> = doc.select(&item_sel).collect();
     if !items.is_empty() {

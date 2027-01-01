@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn select(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn select(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn text(el: ElementRef<'_>) -> String {
+pub(crate) fn text(el: ElementRef<'_>) -> String {
     el.text()
         .collect::<String>()
         .split_whitespace()
@@ -15,7 +15,7 @@ pub fn text(el: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-pub fn base_url(document: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url(document: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -76,7 +76,7 @@ fn remove_dot_segments(url: &str) -> String {
     format!("{}{}{}", &url[..end], segments.join("/"), &rest[cut..])
 }
 
-pub fn resolve(base: &str, rel: &str) -> String {
+pub(crate) fn resolve(base: &str, rel: &str) -> String {
     if scheme_end(rel).is_some() {
         return rel.to_owned();
     }
@@ -104,7 +104,7 @@ pub fn resolve(base: &str, rel: &str) -> String {
     remove_dot_segments(&format!("{}{rel}", &path[..=dir_end]))
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
     let value = el.attr(attr).map(str::trim).filter(|v| !v.is_empty())?;
     Some(resolve(base.as_str(), value))
 }

@@ -3,7 +3,7 @@ use chrono::{DateTime, FixedOffset, Months, NaiveDate, TimeDelta, TimeZone, Utc}
 const SITE_OFFSET_SECS: i32 = 7 * 3600;
 
 #[must_use]
-pub fn parse_chapter_date(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_chapter_date(raw: &str, now_ms: i64) -> i64 {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return 0;
@@ -15,13 +15,11 @@ pub fn parse_chapter_date(raw: &str, now_ms: i64) -> i64 {
 }
 
 pub(crate) fn is_absolute(text: &str) -> bool {
-    let bytes = text.as_bytes();
-    bytes.len() == 10
-        && bytes[2] == b'.'
-        && bytes[5] == b'.'
-        && bytes[0..2].iter().all(u8::is_ascii_digit)
-        && bytes[3..5].iter().all(u8::is_ascii_digit)
-        && bytes[6..10].iter().all(u8::is_ascii_digit)
+    text.len() == 10
+        && text.bytes().enumerate().all(|(i, b)| match i {
+            2 | 5 => b == b'.',
+            _ => b.is_ascii_digit(),
+        })
 }
 
 fn parse_absolute(text: &str) -> i64 {

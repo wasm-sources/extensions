@@ -1,4 +1,4 @@
-pub const ARTISTS: &[(&str, &str)] = &[
+pub(crate) const ARTISTS: &[(&str, &str)] = &[
     ("|FUYI", "2412"),
     ("★9", "1241"),
     ("0.feel", "1655"),
@@ -1955,7 +1955,7 @@ pub const ARTISTS: &[(&str, &str)] = &[
     ("zunger", "1494"),
 ];
 
-pub const AUTHORS: &[(&str, &str)] = &[
+pub(crate) const AUTHORS: &[(&str, &str)] = &[
     ("★9", "1242"),
     ("0.S", "3448"),
     ("0103", "2206"),
@@ -4332,7 +4332,7 @@ pub const AUTHORS: &[(&str, &str)] = &[
     ("ZQ", "4217"),
 ];
 
-pub const PUBLISHERS: &[(&str, &str)] = &[
+pub(crate) const PUBLISHERS: &[(&str, &str)] = &[
     ("Anytoon", "1770"),
     ("Bomtoon", "1116"),
     ("Coolmic", "2591"),
@@ -4360,7 +4360,7 @@ pub const PUBLISHERS: &[(&str, &str)] = &[
     ("TOPTOON", "589"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Action", "650"),
     ("Adventure", "645"),
     ("Comedy", "536"),
@@ -4381,7 +4381,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Thriller", "580"),
 ];
 
-pub const TAGS: &[(&str, &str)] = &[
+pub(crate) const TAGS: &[(&str, &str)] = &[
     ("4-koma", "2100"),
     ("Achronological Order", "2687"),
     ("Acrobatics", "3505"),

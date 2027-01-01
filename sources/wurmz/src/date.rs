@@ -80,7 +80,7 @@ fn month_number(text: &str) -> Option<u32> {
 }
 
 #[must_use]
-pub fn parse_day_first(raw: &str) -> Option<i64> {
+pub(crate) fn parse_day_first(raw: &str) -> Option<i64> {
     let mut parts = raw.split_whitespace();
     let day = parts.next()?.trim().parse::<u32>().ok()?;
     let month = month_number(parts.next()?)?;
@@ -93,7 +93,7 @@ pub fn parse_day_first(raw: &str) -> Option<i64> {
 }
 
 #[must_use]
-pub fn parse_date(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(raw: &str, now_ms: i64) -> i64 {
     parse_relative(&raw.to_lowercase(), now_ms)
         .or_else(|| parse_day_first(raw))
         .unwrap_or(0)

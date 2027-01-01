@@ -22,7 +22,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const API_URL: &str = "https://same.yui.pw/api/v6";
 const BASE_URL: &str = "https://cin.blue";
-const SORT_OPTIONS: &[(&str, &str)] = &[
+const SORT_OPTIONS: &[(&str, &str); 4] = &[
     ("Popular: today", "popular-today"),
     ("Popular: this week", "popular-weekly"),
     ("Popular: all time", "popular"),
@@ -293,7 +293,7 @@ impl Source for CinBlue {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

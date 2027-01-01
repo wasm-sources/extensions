@@ -35,7 +35,7 @@ static TITLE_SUFFIX_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
     .ok()
 });
 
-pub fn album_id_from_url(url: &Url) -> Option<String> {
+pub(crate) fn album_id_from_url(url: &Url) -> Option<String> {
     let segments: Vec<String> = segments(url)
         .into_iter()
         .map(|segment| segment.trim().to_owned())
@@ -48,7 +48,7 @@ pub fn album_id_from_url(url: &Url) -> Option<String> {
         .then(|| album_id.clone())
 }
 
-pub fn type_and_value(url: &Url) -> Option<(String, String)> {
+pub(crate) fn type_and_value(url: &Url) -> Option<(String, String)> {
     let segments: Vec<String> = segments(url)
         .into_iter()
         .map(|segment| segment.trim().to_owned())
@@ -56,15 +56,15 @@ pub fn type_and_value(url: &Url) -> Option<(String, String)> {
     if segments.len() < 2 {
         return None;
     }
-    let kind = segments[0].clone();
+    let kind = segments.first()?.clone();
     if !SUPPORTED_FILTER_TYPES.contains(&kind.as_str()) {
         return None;
     }
-    let value = segments[1].replace('+', " ").trim().to_owned();
+    let value = segments.get(1)?.replace('+', " ").trim().to_owned();
     (!value.is_empty()).then_some((kind, value))
 }
 
-pub fn albums(html: &str, base: &Url, has_more: bool) -> Result<MangasPage, SourceError> {
+pub(crate) fn albums(html: &str, base: &Url, has_more: bool) -> Result<MangasPage, SourceError> {
     let document = Html::parse_document(html);
     let item_css = selector(ENTRY_SELECTOR)?;
     let link_css = selector(ENTRY_LINK_SELECTOR)?;
@@ -90,7 +90,7 @@ fn entry_manga(
         SourceError::Other("Unable to parse album URL from listing element".to_owned())
     })?;
     let href = abs_url(base, link, "href");
-    let album_url = Url::parse(&href).map_err(|_| {
+    let album_url = Url::parse(&href).map_err(|_error| {
         SourceError::Other(format!(
             "Unable to parse album URL from listing element: {href}"
         ))
@@ -145,7 +145,7 @@ fn entry_manga(
     })
 }
 
-pub fn details(
+pub(crate) fn details(
     document: &Html,
     album_id: &str,
     base: &Url,
@@ -221,7 +221,7 @@ pub fn details(
     Ok((manga, chapter))
 }
 
-pub fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let css = selector(PAGE_SELECTOR)?;
     let mut urls: Vec<String> = Vec::new();
     for link in document.select(&css) {

@@ -113,7 +113,7 @@ impl Peppercarrot {
     fn prefs(&self) -> Result<MutexGuard<'_, Prefs>, SourceError> {
         self.prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))
     }
 
     fn find_lang(&self, key: &str) -> Result<LangData, SourceError> {
@@ -206,6 +206,7 @@ impl Peppercarrot {
                 translators: lang.translators,
             })
             .collect();
+        drop(prefs);
         Ok(())
     }
 
@@ -530,7 +531,12 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
             Node::Element(inner) if inner.name() == "br" || is_block(inner.name()) => {
                 push_space(&mut raw);
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.trim().to_owned()
@@ -576,7 +582,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(inner) if inner.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -634,6 +645,7 @@ fn uppercase_first(value: &str) -> String {
 
 fn chapter_number(number: usize) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are small counts"
     )]
@@ -725,6 +737,7 @@ impl Source for Peppercarrot {
                 .ok_or_else(|| SourceError::Other("null".to_owned()))?;
             mangas.push(Self::mini_entry(data));
         }
+        drop(prefs);
         mangas.extend(ARTWORKS.iter().map(|key| Self::artwork_entry(key)));
         Ok(MangasPage {
             mangas,
@@ -814,16 +827,13 @@ impl Source for Peppercarrot {
                     .filter_map(|element| element.attr("src").map(str::to_owned)),
             );
         }
-        if urls.is_empty() {
-            return Ok(Vec::new());
-        }
         let mut all = Vec::new();
-        if urls[0].to_lowercase().contains("minifantasytheater") {
-            all.extend(urls.iter().cloned());
-        } else {
-            all.push(urls[0].replace("P00.jpg", ".jpg"));
-            all.extend(urls.iter().cloned());
+        if let Some(first) = urls.first()
+            && !first.to_lowercase().contains("minifantasytheater")
+        {
+            all.push(first.replace("P00.jpg", ".jpg"));
         }
+        all.extend(urls);
         Ok(all
             .into_iter()
             .enumerate()
@@ -860,7 +870,7 @@ impl Source for Peppercarrot {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -8,7 +8,7 @@ use crate::markdown;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: String,
     title: String,
     content_kind: String,
@@ -20,7 +20,7 @@ pub struct MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ViewsDto {
+pub(crate) struct ViewsDto {
     pub id: String,
     #[serde(default)]
     pub view_count: i64,
@@ -28,13 +28,13 @@ pub struct ViewsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DetailsPageDto {
+pub(crate) struct DetailsPageDto {
     pub data_details: DetailsDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DetailsDto {
+pub(crate) struct DetailsDto {
     id: String,
     title: String,
     author: Option<String>,
@@ -51,7 +51,7 @@ pub struct DetailsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     number: f32,
     title: String,
@@ -62,24 +62,24 @@ pub struct ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderPageDto {
+pub(crate) struct ReaderPageDto {
     pub data_read: ReaderDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub pages: Vec<String>,
     #[serde(default)]
     pub is_locked: bool,
 }
 
 impl MangaDto {
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.content_kind == "novel"
     }
 
-    pub fn matches(&self, query: &str, status: Option<&str>, genre: Option<&str>) -> bool {
+    pub(crate) fn matches(&self, query: &str, status: Option<&str>, genre: Option<&str>) -> bool {
         self.title.to_lowercase().contains(&query.to_lowercase())
             && status.is_none_or(|wanted| {
                 self.status
@@ -93,7 +93,7 @@ impl MangaDto {
             })
     }
 
-    pub fn to_smanga(&self, base_url: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &Url) -> SManga {
         SManga {
             url: format!("/manga/{}", self.id),
             title: Some(self.title.trim().to_owned()),
@@ -107,7 +107,7 @@ impl MangaDto {
 }
 
 impl DetailsDto {
-    pub fn to_smanga(&self, base_url: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &Url) -> SManga {
         SManga {
             url: format!("/manga/{}", self.id),
             title: Some(self.title.trim().to_owned()),
@@ -136,7 +136,7 @@ impl DetailsDto {
         }
     }
 
-    pub fn to_schapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_schapters(&self) -> Vec<SChapter> {
         self.chapters
             .iter()
             .rev()
@@ -146,7 +146,7 @@ impl DetailsDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: format!("/read/{}", self.id),
             name: if self.is_locked {

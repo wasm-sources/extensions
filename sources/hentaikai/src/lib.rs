@@ -351,7 +351,7 @@ impl Source for HentaiKai {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_image(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -372,13 +372,16 @@ mod tests {
     #[test]
     fn type_indices_map_to_paths() {
         assert_eq!(type_index(&[]), 0);
-        assert_eq!(TYPE_PATHS[type_index(&[])], "");
+        assert_eq!(*TYPE_PATHS.get(type_index(&[])).unwrap(), "");
         let change = FilterChange {
             position: 1,
             select_state: Some(9),
             ..FilterChange::default()
         };
-        assert_eq!(TYPE_PATHS[type_index(&[change])], "cor/colorido");
+        assert_eq!(
+            *TYPE_PATHS.get(type_index(&[change])).unwrap(),
+            "cor/colorido"
+        );
     }
 
     #[test]

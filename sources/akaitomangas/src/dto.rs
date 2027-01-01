@@ -2,24 +2,24 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct RankDto {
+pub(crate) struct RankDto {
     #[serde(rename = "initialProjects")]
     pub initial_projects: Vec<ProjectDto>,
 }
 
 #[derive(Deserialize)]
-pub struct GenresDto {
+pub(crate) struct GenresDto {
     #[serde(rename = "availableGenders")]
     pub available_genders: Vec<NameDto>,
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ProjectDto {
+pub(crate) struct ProjectDto {
     id: String,
     title: String,
     #[serde(rename = "cover_image")]
@@ -29,7 +29,7 @@ pub struct ProjectDto {
 
 impl ProjectDto {
     #[must_use]
-    pub fn into_card(self) -> (String, String, Option<String>) {
+    pub(crate) fn into_card(self) -> (String, String, Option<String>) {
         let link = self
             .link
             .strip_prefix('/')
@@ -40,13 +40,13 @@ impl ProjectDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaPageDto {
+pub(crate) struct MangaPageDto {
     pub project: ProjectDetailsDto,
     pub groups: Vec<GroupDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ProjectDetailsDto {
+pub(crate) struct ProjectDetailsDto {
     title: String,
     synopsis: Option<String>,
     #[serde(rename = "cover_image")]
@@ -62,7 +62,7 @@ pub struct ProjectDetailsDto {
 
 impl ProjectDetailsDto {
     #[must_use]
-    pub fn details(self) -> Details {
+    pub(crate) fn details(self) -> Details {
         let author = join_names(&self.authors);
         let artist = join_names(&self.artists);
         let genre = join_names(&self.genders);
@@ -78,7 +78,7 @@ impl ProjectDetailsDto {
     }
 }
 
-pub struct Details {
+pub(crate) struct Details {
     pub title: String,
     pub description: Option<String>,
     pub thumbnail_url: Option<String>,
@@ -112,13 +112,13 @@ fn status_code(status: Option<&str>) -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct GroupDto {
+pub(crate) struct GroupDto {
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     title: Value,
     #[serde(rename = "created_at")]
     created_at: Option<String>,
@@ -128,20 +128,24 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn content(&self) -> String {
+    pub(crate) fn content(&self) -> String {
         match &self.title {
             Value::String(text) => text.clone(),
-            other => other.to_string(),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::Array(_)
+            | Value::Object(_)) => other.to_string(),
         }
     }
 
     #[must_use]
-    pub fn number(&self) -> f32 {
+    pub(crate) fn number(&self) -> f32 {
         self.content().parse::<f32>().unwrap_or(0.0)
     }
 
     #[must_use]
-    pub fn chapter_name(&self) -> String {
+    pub(crate) fn chapter_name(&self) -> String {
         let lock = matches!(self.access_type.as_deref(), Some("VIP_ONLY" | "COINS"));
         if lock {
             format!("🔒 Capítulo {}", self.content())
@@ -151,7 +155,7 @@ impl ChapterDto {
     }
 
     #[must_use]
-    pub fn date_upload(&self) -> i64 {
+    pub(crate) fn date_upload(&self) -> i64 {
         self.created_at
             .as_deref()
             .and_then(|text| chrono::DateTime::parse_from_rfc3339(text).ok())
@@ -160,12 +164,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "pageNumber")]
     pub page_number: i32,
     pub photo: String,

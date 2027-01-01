@@ -36,7 +36,7 @@ static BACKGROUND_IMAGE_RE: LazyLock<Option<Regex>> =
 static LIVEWIRE_TOKEN_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"livewire_token\s*=\s*'([^']+)'").ok());
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 6] = &[
     ("Mới cập nhật", "-updated_at"),
     ("Mới nhất", "-created_at"),
     ("Cũ nhất", "created_at"),
@@ -577,7 +577,7 @@ impl Source for Cuutruyenmoe {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

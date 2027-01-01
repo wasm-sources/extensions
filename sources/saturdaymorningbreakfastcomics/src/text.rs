@@ -3,7 +3,7 @@ use std::fmt::Write;
 const HOST: &str = "tachiyomi-lib-textinterceptor";
 const ALLOWED: &str = "_-!.~'()*";
 
-pub fn create_url(title: &str, text: &str) -> String {
+pub(crate) fn create_url(title: &str, text: &str) -> String {
     format!("http://{HOST}/{}/{}", encode(title), encode(text))
 }
 
@@ -15,7 +15,7 @@ fn encode(value: &str) -> String {
         } else {
             let mut buf = [0u8; 4];
             for byte in ch.encode_utf8(&mut buf).as_bytes() {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

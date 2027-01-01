@@ -5,7 +5,7 @@ use serde::Deserialize;
 use serde::de::{MapAccess, SeqAccess, Visitor};
 
 #[derive(Clone, Debug)]
-pub enum Json {
+pub(crate) enum Json {
     Null,
     #[expect(
         dead_code,
@@ -20,47 +20,63 @@ pub enum Json {
 }
 
 impl Json {
-    pub fn as_array(&self) -> Option<&[Self]> {
+    pub(crate) fn as_array(&self) -> Option<&[Self]> {
         match self {
             Self::Array(values) => Some(values),
-            _ => None,
+            Self::Null
+            | Self::Bool(_)
+            | Self::Int(_)
+            | Self::Float(_)
+            | Self::String(_)
+            | Self::Object(_) => None,
         }
     }
 
-    pub fn as_object(&self) -> Option<&[(String, Self)]> {
+    pub(crate) fn as_object(&self) -> Option<&[(String, Self)]> {
         match self {
             Self::Object(fields) => Some(fields),
-            _ => None,
+            Self::Null
+            | Self::Bool(_)
+            | Self::Int(_)
+            | Self::Float(_)
+            | Self::String(_)
+            | Self::Array(_) => None,
         }
     }
 
-    pub fn as_str(&self) -> Option<&str> {
+    pub(crate) fn as_str(&self) -> Option<&str> {
         match self {
             Self::String(text) => Some(text),
-            _ => None,
+            Self::Null
+            | Self::Bool(_)
+            | Self::Int(_)
+            | Self::Float(_)
+            | Self::Array(_)
+            | Self::Object(_) => None,
         }
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are doubles in the original"
     )]
-    pub fn as_f64(&self) -> Option<f64> {
+    pub(crate) fn as_f64(&self) -> Option<f64> {
         match self {
             Self::Int(value) => Some(*value as f64),
             Self::Float(value) => Some(*value),
-            _ => None,
+            Self::Null | Self::Bool(_) | Self::String(_) | Self::Array(_) | Self::Object(_) => None,
         }
     }
 
-    pub fn get(&self, key: &str) -> Option<&Self> {
+    pub(crate) fn get(&self, key: &str) -> Option<&Self> {
         self.as_object()?
             .iter()
             .find(|(name, _)| name == key)
             .map(|(_, value)| value)
     }
 
-    pub fn has_key(&self, key: &str) -> bool {
+    pub(crate) fn has_key(&self, key: &str) -> bool {
         self.get(key).is_some()
     }
 
@@ -124,7 +140,7 @@ impl<'de> Visitor<'de> for JsonVisitor {
     where
         D: serde::Deserializer<'de>,
     {
-        deserializer.deserialize_any(JsonVisitor)
+        deserializer.deserialize_any(Self)
     }
 
     fn visit_seq<A>(self, mut seq: A) -> Result<Json, A::Error>
@@ -151,6 +167,7 @@ impl<'de> Visitor<'de> for JsonVisitor {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "Qwik values above i64::MAX do not occur"
 )]
@@ -159,7 +176,7 @@ fn u64_json(value: u64) -> Json {
 }
 
 #[derive(Deserialize)]
-pub struct QwikData {
+pub(crate) struct QwikData {
     #[serde(rename = "_entry")]
     entry: String,
     #[serde(rename = "_objs")]
@@ -167,7 +184,7 @@ pub struct QwikData {
 }
 
 impl QwikData {
-    pub fn decode(&self) -> Result<Json, SourceError> {
+    pub(crate) fn decode(&self) -> Result<Json, SourceError> {
         self.resolve(&self.entry)
     }
 
@@ -193,12 +210,19 @@ impl QwikData {
             Json::String(text) if text.starts_with(|c: char| c < ' ') => {
                 Ok(Json::String(text[1..].to_owned()))
             }
-            other => Ok(other.clone()),
+            other @ (Json::Null
+            | Json::Bool(_)
+            | Json::Int(_)
+            | Json::Float(_)
+            | Json::String(_)) => Ok(other.clone()),
         }
     }
 }
 
-pub fn first_loader(data: &Json, predicate: impl Fn(&Json) -> bool) -> Result<&Json, SourceError> {
+pub(crate) fn first_loader(
+    data: &Json,
+    predicate: impl Fn(&Json) -> bool,
+) -> Result<&Json, SourceError> {
     data.get("loaders")
         .and_then(Json::as_object)
         .ok_or_else(|| SourceError::Other("route data without loaders".to_owned()))?
@@ -208,17 +232,17 @@ pub fn first_loader(data: &Json, predicate: impl Fn(&Json) -> bool) -> Result<&J
         .ok_or_else(|| SourceError::Other("no matching route loader".to_owned()))
 }
 
-pub fn is_series_list(value: &Json) -> bool {
+pub(crate) fn is_series_list(value: &Json) -> bool {
     value
         .as_array()
         .is_some_and(|items| items.iter().all(|item| item.has_key("slug")))
 }
 
-pub fn has_chapters(value: &Json) -> bool {
+pub(crate) fn has_chapters(value: &Json) -> bool {
     value.has_key("chapters")
 }
 
-pub fn has_data(value: &Json) -> bool {
+pub(crate) fn has_data(value: &Json) -> bool {
     value.has_key("data")
 }
 
@@ -239,20 +263,20 @@ mod tests {
             r#"{"_entry":"0","_objs":[{"a":"1","b":"3","c":"4","d":"5"},"plain","unused","\u0001","\u0006date","end"]}"#,
         );
         let object = decoded.as_object().unwrap();
-        assert_eq!(object[0].0, "a");
-        assert_eq!(object[0].1.as_str(), Some("plain"));
-        assert!(matches!(object[1].1, Json::Null));
-        assert_eq!(object[2].1.as_str(), Some("date"));
-        assert_eq!(object[3].1.as_str(), Some("end"));
+        assert_eq!(object.first().unwrap().0, "a");
+        assert_eq!(object.first().unwrap().1.as_str(), Some("plain"));
+        assert!(matches!(object.get(1).unwrap().1, Json::Null));
+        assert_eq!(object.get(2).unwrap().1.as_str(), Some("date"));
+        assert_eq!(object.get(3).unwrap().1.as_str(), Some("end"));
     }
 
     #[test]
     fn decode_keeps_numbers_and_booleans() {
         let decoded = decode(r#"{"_entry":"0","_objs":[["1","2","3"],7,true,"x"]}"#);
         let items = decoded.as_array().unwrap();
-        assert_eq!(items[0].as_f64(), Some(7.0));
-        assert!(matches!(items[1], Json::Bool(_)));
-        assert_eq!(items[2].as_str(), Some("x"));
+        assert_eq!(items.first().unwrap().as_f64(), Some(7.0));
+        assert!(matches!(*items.get(1).unwrap(), Json::Bool(_)));
+        assert_eq!(items.get(2).unwrap().as_str(), Some("x"));
     }
 
     #[test]

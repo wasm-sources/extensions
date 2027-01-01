@@ -112,7 +112,7 @@ pub(crate) fn list(label: &str, lines: impl Iterator<Item = String>) -> Option<S
     lines.peek()?;
     let mut out = format!("**{label}:**");
     for line in lines {
-        let _ = write!(out, "\n- {line}");
+        let _formatted = write!(out, "\n- {line}");
     }
     Some(out)
 }
@@ -246,7 +246,12 @@ fn inline(el: ElementRef<'_>, bold: bool, marker: Option<&str>, out: &mut String
 fn wraps_emphasis(el: ElementRef<'_>, text: &str, before: &str) -> bool {
     let after = el.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let punctuation = |ch: char| !ch.is_alphanumeric() && !ch.is_whitespace();
     let blocks_open = before

@@ -5,17 +5,17 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::{Map, Value};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_ascii_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -29,7 +29,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -40,17 +40,17 @@ fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let Some(hi) = hex_val(bytes[index + 1])
-            && let Some(lo) = hex_val(bytes[index + 2])
+            && let Some(hi) = bytes.get(index + 1).copied().and_then(hex_val)
+            && let Some(lo) = bytes.get(index + 2).copied().and_then(hex_val)
         {
             out.push((hi << 4) | lo);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -65,7 +65,7 @@ const fn hex_val(byte: u8) -> Option<u8> {
     }
 }
 
-pub fn set_series_url(
+pub(crate) fn set_series_url(
     manga: &mut SManga,
     episode_url: &str,
     thumbnail_url: Option<&str>,
@@ -87,11 +87,9 @@ pub fn set_series_url(
         })
         .and_then(|thumb| {
             let segments: Vec<&str> = thumb.path_segments()?.collect();
-            if segments.len() < 2 {
+            let [.., dir, file] = segments.as_slice() else {
                 return None;
-            }
-            let dir = segments[segments.len() - 2];
-            let file = segments[segments.len() - 1];
+            };
             dir.starts_with("series-")
                 .then(|| file.split('-').next().unwrap_or(file).to_owned())
         });
@@ -102,7 +100,7 @@ pub fn set_series_url(
     Ok(())
 }
 
-pub fn parse_series_id(doc: &Html) -> Result<String, SourceError> {
+pub(crate) fn parse_series_id(doc: &Html) -> Result<String, SourceError> {
     let selector = parse_selector("script.js-valve")?;
     let script = doc
         .select(&selector)
@@ -114,7 +112,7 @@ pub fn parse_series_id(doc: &Html) -> Result<String, SourceError> {
         .to_owned())
 }
 
-pub fn parse_episode_json(doc: &Html) -> Result<String, SourceError> {
+pub(crate) fn parse_episode_json(doc: &Html) -> Result<String, SourceError> {
     let selector = parse_selector("script#episode-json")?;
     let script = doc
         .select(&selector)
@@ -123,7 +121,10 @@ pub fn parse_episode_json(doc: &Html) -> Result<String, SourceError> {
     Ok(script.attr("data-value").unwrap_or_default().to_owned())
 }
 
-pub fn parse_comic_border_popular(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_comic_border_popular(
+    doc: &Html,
+    base: &Url,
+) -> Result<Vec<SManga>, SourceError> {
     let item_sel = parse_selector("section.top-series")?;
     let title_sel = parse_selector("h3")?;
     let thumb_sel = parse_selector(".top-key-image")?;
@@ -157,7 +158,7 @@ pub fn parse_comic_border_popular(doc: &Html, base: &Url) -> Result<Vec<SManga>,
     Ok(mangas)
 }
 
-pub fn parse_shonen_jump_plus_series(
+pub(crate) fn parse_shonen_jump_plus_series(
     doc: &Html,
     base: &Url,
     selector_css: &str,
@@ -193,7 +194,7 @@ pub fn parse_shonen_jump_plus_series(
     Ok(mangas)
 }
 
-pub fn parse_yoru_sunday(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_yoru_sunday(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let item_sel = parse_selector("ul.webry-series-list li a.webry-series-item-link")?;
     let title_sel = parse_selector("h4.series-title")?;
     let thumb_sel = parse_selector("div.thumb-wrapper img")?;

@@ -40,7 +40,7 @@ fn aes_cbc_decrypt(key: &[u8], iv: &[u8], ciphertext: &[u8]) -> Result<Vec<u8>, 
         .map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn resolve_image_key(token: &str) -> Result<String, SourceError> {
+pub(crate) fn resolve_image_key(token: &str) -> Result<String, SourceError> {
     let parts: Vec<&str> = token.split('.').collect();
     let material = decode_base64(parts.get(1).copied().unwrap_or_default())?;
     let origin = decode_base64(parts.get(2).copied().unwrap_or_default())?;
@@ -65,7 +65,7 @@ pub fn resolve_image_key(token: &str) -> Result<String, SourceError> {
         .collect();
     Ok(key.iter().fold(String::new(), |mut hex, byte| {
         use std::fmt::Write as _;
-        let _ = write!(hex, "{byte:02x}");
+        let _formatted = write!(hex, "{byte:02x}");
         hex
     }))
 }

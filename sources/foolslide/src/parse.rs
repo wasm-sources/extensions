@@ -13,7 +13,7 @@ use crate::sites::{Quirk, Site};
 static CHAPTER_NUMBER: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"/([0-9]+(?:\.[0-9]+)?)/(?:[0-9]+/)?$").ok());
 
-pub fn listing(
+pub(crate) fn listing(
     doc: &Html,
     base: &Url,
     groups: &str,
@@ -52,7 +52,7 @@ pub fn listing(
     })
 }
 
-pub fn directory_dates(doc: &Html, site: &Site, now: i64) -> Result<Vec<i64>, SourceError> {
+pub(crate) fn directory_dates(doc: &Html, site: &Site, now: i64) -> Result<Vec<i64>, SourceError> {
     let groups = selector(&site.popular_selector)?;
     let release = selector("div.element div.meta_r")?;
     Ok(doc
@@ -66,7 +66,7 @@ pub fn directory_dates(doc: &Html, site: &Site, now: i64) -> Result<Vec<i64>, So
         .collect())
 }
 
-pub fn details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
     let mut details = SManga {
         initialized: true,
         ..SManga::default()
@@ -80,7 +80,12 @@ pub fn details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
                 .next_sibling()
                 .and_then(|node| match node.value() {
                     Node::Text(value) => Some(value.trim()),
-                    _ => None,
+                    Node::Document
+                    | Node::Fragment
+                    | Node::Doctype(_)
+                    | Node::Comment(_)
+                    | Node::Element(_)
+                    | Node::ProcessingInstruction(_) => None,
                 })
                 .unwrap_or_default();
             let value = value.strip_prefix(':').unwrap_or(value).trim();
@@ -114,13 +119,13 @@ pub fn details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
     Ok(details)
 }
 
-pub enum Cover {
+pub(crate) enum Cover {
     Image(String),
     Chapter(String),
     Missing,
 }
 
-pub fn cover(doc: &Html, base: &Url, site: &Site) -> Result<Cover, SourceError> {
+pub(crate) fn cover(doc: &Html, base: &Url, site: &Site) -> Result<Cover, SourceError> {
     let image = selector("div.thumbnail img, table.thumb img")?;
     if let Some(image) = doc.select(&image).next() {
         return Ok(Cover::Image(resolve(
@@ -142,7 +147,7 @@ pub fn cover(doc: &Html, base: &Url, site: &Site) -> Result<Cover, SourceError> 
         }))
 }
 
-pub fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter>, SourceError> {
     let rows = selector(&site.chapter_list_selector)?;
     let links = selector(&site.chapter_url_selector)?;
     let dates = selector(&site.chapter_date_selector)?;
@@ -171,7 +176,7 @@ pub fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter>, Sour
         .collect()
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let document = doc.html();
     let data = document
         .split_once("var pages = ")
@@ -215,11 +220,11 @@ mod tests {
         let base = crate::html::doc_base(&doc, "https://example.invalid/chapter/").unwrap();
         let pages = pages(&doc, &base).unwrap();
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://example.invalid/a b%20c.png")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://images.invalid/a b.png")
         );
     }
@@ -240,6 +245,6 @@ mod tests {
             href="/read/story/it/1/2/">Part Two</a><div class="meta_r">today</div></div></div>"#,
         );
         let chapters = chapters(&doc, &site("juinjutsuteamreader").unwrap(), 0).unwrap();
-        assert!((chapters[0].chapter_number - 1.0).abs() < f32::EPSILON);
+        assert!((chapters.first().unwrap().chapter_number - 1.0).abs() < f32::EPSILON);
     }
 }

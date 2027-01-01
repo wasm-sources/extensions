@@ -18,18 +18,18 @@ const DRM_ENCODE_SET: &AsciiSet = &CONTROLS
     .add(b'|')
     .add(b'}');
 
-pub const COVER_DESKTOP: &str = "cover_url";
-pub const COVER_MOBILE: &str = "cover_mobile_url";
+pub(crate) const COVER_DESKTOP: &str = "cover_url";
+pub(crate) const COVER_MOBILE: &str = "cover_mobile_url";
 
 #[derive(Deserialize)]
-pub struct MangaListResponse {
+pub(crate) struct MangaListResponse {
     pub data: Vec<MangaListItem>,
     #[serde(rename = "_metadata")]
     pub metadata: PaginationMetadata,
 }
 
 #[derive(Deserialize)]
-pub struct PaginationMetadata {
+pub(crate) struct PaginationMetadata {
     #[serde(rename = "current_page")]
     pub current_page: i32,
     #[serde(rename = "total_pages")]
@@ -37,7 +37,7 @@ pub struct PaginationMetadata {
 }
 
 #[derive(Deserialize)]
-pub struct MangaListItem {
+pub(crate) struct MangaListItem {
     id: i64,
     name: String,
     #[serde(rename = "cover_url")]
@@ -47,12 +47,12 @@ pub struct MangaListItem {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailResponse {
+pub(crate) struct MangaDetailResponse {
     pub data: MangaDetailDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailDto {
+pub(crate) struct MangaDetailDto {
     id: i64,
     name: String,
     #[serde(rename = "cover_url")]
@@ -67,22 +67,22 @@ pub struct MangaDetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct AuthorDto {
+pub(crate) struct AuthorDto {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangaTagDto {
+pub(crate) struct MangaTagDto {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     pub data: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i64,
     number: String,
     #[serde(default)]
@@ -92,17 +92,17 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterReaderResponse {
+pub(crate) struct ChapterReaderResponse {
     pub data: ChapterReaderDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterReaderDto {
+pub(crate) struct ChapterReaderDto {
     pub pages: Vec<ChapterPageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub order: i32,
     #[serde(rename = "image_url")]
     image_url: String,
@@ -119,7 +119,7 @@ fn cover(desktop: &str, mobile: Option<&str>, use_mobile: bool) -> String {
     normalize_storage_url(picked)
 }
 
-pub fn normalize_storage_url(value: &str) -> String {
+pub(crate) fn normalize_storage_url(value: &str) -> String {
     let Ok(mut url) = Url::parse(value) else {
         return value.to_owned();
     };
@@ -135,7 +135,7 @@ pub fn normalize_storage_url(value: &str) -> String {
 }
 
 impl MangaListItem {
-    pub fn to_smanga(&self, use_mobile_cover: bool) -> SManga {
+    pub(crate) fn to_smanga(&self, use_mobile_cover: bool) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -150,7 +150,7 @@ impl MangaListItem {
 }
 
 impl MangaDetailDto {
-    pub fn to_smanga(&self, use_mobile_cover: bool) -> SManga {
+    pub(crate) fn to_smanga(&self, use_mobile_cover: bool) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -192,7 +192,7 @@ impl MangaDetailDto {
     }
 }
 
-pub fn to_plain_text(html: &str) -> Option<String> {
+pub(crate) fn to_plain_text(html: &str) -> Option<String> {
     let fragment = scraper::Html::parse_fragment(html);
     let mut text = String::new();
     append_whole_text(fragment.root_element(), &mut text);
@@ -204,7 +204,12 @@ fn append_whole_text(el: scraper::ElementRef<'_>, out: &mut String) {
         match child.value() {
             scraper::Node::Text(text) => out.push_str(&text.text),
             scraper::Node::Element(element) if element.name() == "br" => out.push('\n'),
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
         if let Some(child_el) = scraper::ElementRef::wrap(child) {
             append_whole_text(child_el, out);
@@ -213,7 +218,7 @@ fn append_whole_text(el: scraper::ElementRef<'_>, out: &mut String) {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, manga_id: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_id: &str) -> SChapter {
         let mut name = format!("Chương {}", self.number);
         if let Some(suffix) = self.name.as_deref().filter(|name| !name.is_empty()) {
             name.push(' ');
@@ -236,7 +241,7 @@ impl ChapterDto {
 }
 
 impl ChapterPageDto {
-    pub fn image_url_with_drm(&self) -> String {
+    pub(crate) fn image_url_with_drm(&self) -> String {
         let normalized = normalize_storage_url(&self.image_url);
         let Some(drm) = self
             .drm_data

@@ -1,4 +1,4 @@
-pub const GENRES: [&str; 187] = [
+pub(crate) const GENRES: [&str; 187] = [
     "+100 Chapter",
     "Ability",
     "Academy",

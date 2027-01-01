@@ -33,19 +33,19 @@ struct State {
     reread_for: Option<String>,
 }
 
-pub struct SiteKeys {
+pub(crate) struct SiteKeys {
     state: Mutex<State>,
 }
 
 impl SiteKeys {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             state: Mutex::new(State::default()),
         }
     }
 
-    pub async fn current<F, Fut>(
+    pub(crate) async fn current<F, Fut>(
         &self,
         base_url: &str,
         fetch_text: F,
@@ -70,14 +70,15 @@ impl SiteKeys {
         };
         let site_key = key.site_key.clone();
         state.cached = Some(key);
+        drop(state);
         Ok(site_key)
     }
 
-    pub async fn on_key_retired(&self) {
+    pub(crate) async fn on_key_retired(&self) {
         self.state.lock().await.cached = None;
     }
 
-    pub async fn note_build(&self, build_id: Option<&str>) {
+    pub(crate) async fn note_build(&self, build_id: Option<&str>) {
         let Some(build_id) = build_id else {
             return;
         };

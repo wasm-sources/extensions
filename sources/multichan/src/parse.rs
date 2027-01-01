@@ -19,7 +19,7 @@ const ALT_TITLES_LABEL: &str = "Другие названия";
 const CHAPTER_PATTERN: &str = r"(?i)(глава\s|часть\s)([0-9]+\.?[0-9]*)";
 const PAGES_MARKER: &str = "fullimg\":[";
 
-pub fn cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card_sel = parse_selector("div.content_row")?;
     let img_sel = parse_selector("img")?;
     let link_sel = parse_selector("h2 > a")?;
@@ -46,7 +46,7 @@ pub fn cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
         .collect()
 }
 
-pub fn has_link_containing(doc: &Html, labels: &[&str]) -> Result<bool, SourceError> {
+pub(crate) fn has_link_containing(doc: &Html, labels: &[&str]) -> Result<bool, SourceError> {
     let sel = parse_selector("a")?;
     Ok(doc.select(&sel).any(|anchor| {
         let text = jsoup_text(anchor);
@@ -54,7 +54,7 @@ pub fn has_link_containing(doc: &Html, labels: &[&str]) -> Result<bool, SourceEr
     }))
 }
 
-pub fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info = info_rows(doc)?;
     let title_sel = parse_selector("title")?;
     let page_title = doc
@@ -139,7 +139,7 @@ fn description_html(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(Some(fragment.root_element().html()))
 }
 
-pub fn parse_status(text: Option<&str>) -> i32 {
+pub(crate) fn parse_status(text: Option<&str>) -> i32 {
     match text {
         Some(text) if text.contains("перевод завершен") => 2,
         Some(text) if text.contains("перевод продолжается") => 1,
@@ -147,7 +147,7 @@ pub fn parse_status(text: Option<&str>) -> i32 {
     }
 }
 
-pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let row_sel = parse_selector("table.table_cha tr")?;
     doc.select(&row_sel)
         .filter(|row| sibling_index(*row) > 1)
@@ -197,7 +197,7 @@ fn parse_date(text: Option<&str>) -> i64 {
         .map_or(0, |local| local.timestamp_millis())
 }
 
-pub fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
     let begin = body
         .find(PAGES_MARKER)
         .map(|index| index + PAGES_MARKER.len())

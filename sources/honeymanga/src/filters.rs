@@ -2,13 +2,13 @@ use ext_common::api::{Filter, FilterChange, TriState};
 
 use crate::dto::SearchFilter;
 
-pub const SORTS: [(&str, &str); 3] = [
+pub(crate) const SORTS: [(&str, &str); 3] = [
     ("За оновленнями", "lastUpdated"),
     ("За кількістю вподобайок", "likes"),
     ("За кількістю переглядів", "views"),
 ];
 
-pub const DISPLAY_TYPES: [(&str, &str); 9] = [
+pub(crate) const DISPLAY_TYPES: [(&str, &str); 9] = [
     ("Всі типи", ""),
     ("Артбук", "Артбук"),
     ("Вебкомікс", "Вебкомікс"),
@@ -20,7 +20,7 @@ pub const DISPLAY_TYPES: [(&str, &str); 9] = [
     ("Новела", "Новела"),
 ];
 
-pub const HIDDEN_TYPES: [&str; 8] = [
+pub(crate) const HIDDEN_TYPES: [&str; 8] = [
     "Артбук",
     "Вебкомікс",
     "Графічний роман",
@@ -31,7 +31,7 @@ pub const HIDDEN_TYPES: [&str; 8] = [
     "Новела",
 ];
 
-pub const GENRES: [&str; 44] = [
+pub(crate) const GENRES: [&str; 44] = [
     "Апокаліпсис",
     "Ваншот",
     "Вестерн",
@@ -78,7 +78,7 @@ pub const GENRES: [&str; 44] = [
     "Яой",
 ];
 
-pub const TAGS: [&str; 52] = [
+pub(crate) const TAGS: [&str; 52] = [
     "Авторська робота",
     "Аристократія",
     "Артефакти",
@@ -133,7 +133,7 @@ pub const TAGS: [&str; 52] = [
     "Якудза",
 ];
 
-pub const STATUSES: [(&str, &str); 6] = [
+pub(crate) const STATUSES: [(&str, &str); 6] = [
     ("Будь-який статус", ""),
     ("Анонс", "Анонс"),
     ("Завершено", "Завершено"),
@@ -142,7 +142,7 @@ pub const STATUSES: [(&str, &str); 6] = [
     ("Призупинено", "Призупинено"),
 ];
 
-pub const TRANSLATIONS: [(&str, &str); 6] = [
+pub(crate) const TRANSLATIONS: [(&str, &str); 6] = [
     ("Будь-який статус", ""),
     ("Анонс", "Анонс"),
     ("Завершено", "Завершено"),
@@ -151,7 +151,7 @@ pub const TRANSLATIONS: [(&str, &str); 6] = [
     ("Призупинено", "Призупинено"),
 ];
 
-pub const CONTENT_TYPES: [(&str, &str); 3] = [
+pub(crate) const CONTENT_TYPES: [(&str, &str); 3] = [
     ("Весь контент, без обмежень", "all"),
     ("Без контенту 18+", "NOT_IN"),
     ("Лише 18+", "IN"),
@@ -181,7 +181,7 @@ fn tri_state_group(name: &str, options: &[&str]) -> Filter {
     }
 }
 
-pub fn build(blocked_genres: &[String], blocked_types: &[String]) -> Vec<Filter> {
+pub(crate) fn build(blocked_genres: &[String], blocked_types: &[String]) -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Сортувати за".to_owned(),
@@ -229,7 +229,7 @@ pub fn build(blocked_genres: &[String], blocked_types: &[String]) -> Vec<Filter>
     ]
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub sort_by: String,
     pub sort_order: String,
     pub filters: Vec<SearchFilter>,
@@ -305,7 +305,7 @@ fn filter_of(name: &str, operator: &str, values: Vec<String>) -> SearchFilter {
     }
 }
 
-pub fn search_state(
+pub(crate) fn search_state(
     changes: &[FilterChange],
     blocked_genres: &[String],
     blocked_types: &[String],
@@ -394,7 +394,7 @@ pub fn search_state(
     }
 }
 
-pub fn preference_filters(
+pub(crate) fn preference_filters(
     blocked_genres: &[String],
     blocked_types: &[String],
     content: &str,
@@ -435,9 +435,12 @@ mod tests {
         assert_eq!(state.sort_by, "likes");
         assert_eq!(state.sort_order, "DESC");
         assert_eq!(state.filters.len(), 1);
-        assert_eq!(state.filters[0].by, "type");
-        assert_eq!(state.filters[0].operator, "NOT_IN");
-        assert_eq!(state.filters[0].value, vec!["Новела".to_owned()]);
+        assert_eq!(state.filters.first().unwrap().by, "type");
+        assert_eq!(state.filters.first().unwrap().operator, "NOT_IN");
+        assert_eq!(
+            state.filters.first().unwrap().value,
+            vec!["Новела".to_owned()]
+        );
     }
 
     #[test]
@@ -462,19 +465,25 @@ mod tests {
             group_change(4, 1, TriState::Exclude),
         ];
         let state = search_state(&changes, &[], &[]);
-        assert_eq!(state.filters[0].by, "genres");
-        assert_eq!(state.filters[0].operator, "ALL");
-        assert_eq!(state.filters[0].value, vec!["Апокаліпсис".to_owned()]);
-        assert_eq!(state.filters[1].operator, "NOT_IN");
-        assert_eq!(state.filters[1].value, vec!["Ваншот".to_owned()]);
+        assert_eq!(state.filters.first().unwrap().by, "genres");
+        assert_eq!(state.filters.first().unwrap().operator, "ALL");
+        assert_eq!(
+            state.filters.first().unwrap().value,
+            vec!["Апокаліпсис".to_owned()]
+        );
+        assert_eq!(state.filters.get(1).unwrap().operator, "NOT_IN");
+        assert_eq!(
+            state.filters.get(1).unwrap().value,
+            vec!["Ваншот".to_owned()]
+        );
     }
 
     #[test]
     fn starts_blocked_genres_out_of_the_results() {
         let blocked = vec!["Драма".to_owned()];
         let state = search_state(&[], &blocked, &[]);
-        assert_eq!(state.filters[0].by, "genres");
-        assert_eq!(state.filters[0].operator, "NOT_IN");
-        assert_eq!(state.filters[0].value, blocked);
+        assert_eq!(state.filters.first().unwrap().by, "genres");
+        assert_eq!(state.filters.first().unwrap().operator, "NOT_IN");
+        assert_eq!(state.filters.first().unwrap().value, blocked);
     }
 }

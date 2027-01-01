@@ -1,4 +1,4 @@
-pub const POPULAR_QUERY: &str = r"query storeLatestWeeklySalesRankings($genreIds: [String], $limit: Int!) {
+pub(crate) const POPULAR_QUERY: &str = r"query storeLatestWeeklySalesRankings($genreIds: [String], $limit: Int!) {
   storeLatestWeeklySalesRankings(genreIds: $genreIds, limit: $limit) {
     ranking {
       titleId
@@ -10,7 +10,7 @@ pub const POPULAR_QUERY: &str = r"query storeLatestWeeklySalesRankings($genreIds
   }
 }";
 
-pub const LATEST_QUERY: &str = r"query newArrivalContents($layoutId: ID!, $limit: Int!, $offset: Int) {
+pub(crate) const LATEST_QUERY: &str = r"query newArrivalContents($layoutId: ID!, $limit: Int!, $offset: Int) {
   newArrivalContents(layoutId: $layoutId, limit: $limit, offset: $offset) {
     titleId
     contentName
@@ -18,7 +18,7 @@ pub const LATEST_QUERY: &str = r"query newArrivalContents($layoutId: ID!, $limit
   }
 }";
 
-pub const DETAILS_QUERY: &str = r"query bookTitleDetail($titleId: Int!, $limit: Int!, $sortType: String) {
+pub(crate) const DETAILS_QUERY: &str = r"query bookTitleDetail($titleId: Int!, $limit: Int!, $sortType: String) {
   bookTitle(titleId: $titleId) {
     titleName
     titleNameKana
@@ -48,7 +48,7 @@ pub const DETAILS_QUERY: &str = r"query bookTitleDetail($titleId: Int!, $limit: 
   }
 }";
 
-pub const SEARCH_ATTRIBUTES: &[&str] = &[
+pub(crate) const SEARCH_ATTRIBUTES: &[&str] = &[
     "titleName",
     "titleNameHira",
     "titleNameKana",
@@ -59,4 +59,5 @@ pub const SEARCH_ATTRIBUTES: &[&str] = &[
     "longDescription",
 ];
 
-pub const SEARCH_RETURNED: &[&str] = &["titleId", "titleName", "compressedTitleThumbnailPath"];
+pub(crate) const SEARCH_RETURNED: &[&str] =
+    &["titleId", "titleName", "compressedTitleThumbnailPath"];

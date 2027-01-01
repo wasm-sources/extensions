@@ -254,7 +254,7 @@ impl Source for EightMusesXxx {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -335,8 +335,8 @@ mod tests {
         assert_eq!(manga.genre.as_deref(), Some("sex comics, porn comics"));
         assert_eq!(manga.description.as_deref(), Some("**Pages:** 11"));
         let chapters = comic.to_chapters();
-        assert_eq!(chapters[0].url, "adopted/issue-2");
-        assert_eq!(chapters[0].name, "Issue 2");
-        assert_eq!(chapters[1].url, "adopted/issue-1");
+        assert_eq!(chapters.first().unwrap().url, "adopted/issue-2");
+        assert_eq!(chapters.first().unwrap().name, "Issue 2");
+        assert_eq!(chapters.get(1).unwrap().url, "adopted/issue-1");
     }
 }

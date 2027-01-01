@@ -11,7 +11,7 @@ const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ListDto {
+pub(crate) struct ListDto {
     #[serde(default)]
     pub series: Vec<SeriesDto>,
     #[serde(default)]
@@ -19,7 +19,7 @@ pub struct ListDto {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -28,7 +28,7 @@ pub struct SeriesDto {
 
 impl SeriesDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/obra/{}", self.slug),
             title: Some(self.title.clone()),
@@ -47,7 +47,7 @@ impl SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -68,7 +68,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/obra/{}", self.slug),
             title: Some(self.title.clone()),
@@ -86,7 +86,7 @@ impl MangaDto {
     }
 
     #[must_use]
-    pub fn chapter_list(&self) -> Vec<SChapter> {
+    pub(crate) fn chapter_list(&self) -> Vec<SChapter> {
         self.chapters
             .iter()
             .map(|chapter| chapter.to_schapter(&self.slug))
@@ -96,7 +96,7 @@ impl MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: f64,
     #[serde(default)]
@@ -109,7 +109,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let label = number_label(self.number);
         let name = non_blank(self.title.as_deref()).unwrap_or_else(|| format!("Capítulo {label}"));
         let mut memo = Map::new();
@@ -128,14 +128,14 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     #[serde(default)]
     pub pages: Vec<String>,
 }
 
 impl PagesDto {
     #[must_use]
-    pub fn to_pages(&self) -> Vec<Page> {
+    pub(crate) fn to_pages(&self) -> Vec<Page> {
         self.pages
             .iter()
             .enumerate()
@@ -174,6 +174,7 @@ fn number_label(number: f64) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "chapter numbers are stored as f32 by the host, as Kotlin's toFloat does"
 )]

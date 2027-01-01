@@ -139,7 +139,7 @@ impl Sugocomics {
                     title: Some(
                         title
                             .strip_suffix(" (無料)")
-                            .map_or(title.clone(), str::to_owned),
+                            .map_or_else(|| title.clone(), str::to_owned),
                     ),
                     thumbnail_url: item
                         .select(&cover_selector)
@@ -328,7 +328,7 @@ fn query_value(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~' | b'*') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -429,8 +429,14 @@ impl Source for Sugocomics {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let sort = SORTS[sort_index(filters)].1;
-        let category = CATEGORIES[category_index(filters)].1;
+        let sort = SORTS
+            .get(sort_index(filters))
+            .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+            .1;
+        let category = CATEGORIES
+            .get(category_index(filters))
+            .ok_or_else(|| SourceError::Other("invalid CATEGORIES index".to_owned()))?
+            .1;
         let url = Self::search_url(
             page,
             query,
@@ -548,7 +554,7 @@ impl Source for Sugocomics {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

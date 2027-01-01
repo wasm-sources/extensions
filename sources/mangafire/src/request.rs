@@ -42,7 +42,9 @@ fn sign(input: &str) -> Result<String, SourceError> {
     for (table, key, iv) in stages {
         let mut previous = *iv;
         for (byte, key_byte) in data.iter_mut().zip(key.iter().cycle()) {
-            previous = table[usize::from(*byte ^ key_byte ^ previous)];
+            previous = *table
+                .get(usize::from(*byte ^ key_byte ^ previous))
+                .ok_or_else(|| SourceError::Other("invalid table index".to_owned()))?;
             *byte = previous;
         }
     }
@@ -97,7 +99,7 @@ fn encode_component(out: &mut String, input: &str) {
         if byte.is_ascii_alphanumeric() || b"-._*".contains(&byte) {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
 }

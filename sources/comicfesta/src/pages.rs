@@ -18,13 +18,13 @@ const PAGE_FRAGMENT: &str = "csr-page";
 const HALF_LEFT: &str = "L";
 const HALF_RIGHT: &str = "R";
 
-pub struct Viewer {
+pub(crate) struct Viewer {
     cgi: Url,
     param: String,
     trial: Option<String>,
 }
 
-pub fn viewer_params(doc: &Html, viewer: &Url) -> Result<Viewer, SourceError> {
+pub(crate) fn viewer_params(doc: &Html, viewer: &Url) -> Result<Viewer, SourceError> {
     let meta = doc
         .select(&selector("div#meta")?)
         .next()
@@ -54,7 +54,7 @@ pub fn viewer_params(doc: &Html, viewer: &Url) -> Result<Viewer, SourceError> {
     })
 }
 
-pub async fn fetch_pages(net: &Net, viewer: Viewer) -> Result<Vec<Page>, SourceError> {
+pub(crate) async fn fetch_pages(net: &Net, viewer: Viewer) -> Result<Vec<Page>, SourceError> {
     fetch_comic(net, &viewer.cgi, &viewer.param, viewer.trial.as_deref()).await
 }
 

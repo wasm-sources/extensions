@@ -98,10 +98,10 @@ impl ArabManhwa {
 fn browse_url(page: i32, sort: Option<&str>) -> String {
     let mut url = format!("{BASE_URL}/manga/");
     if page > 1 {
-        let _ = write!(url, "page/{page}/");
+        let _formatted = write!(url, "page/{page}/");
     }
     if let Some(sort) = sort {
-        let _ = write!(url, "?sort={sort}");
+        let _formatted = write!(url, "?sort={sort}");
     }
     url
 }
@@ -109,7 +109,7 @@ fn browse_url(page: i32, sort: Option<&str>) -> String {
 fn search_url(page: i32, query: &str) -> String {
     let mut url = BASE_URL.to_owned();
     if page > 1 {
-        let _ = write!(url, "/page/{page}");
+        let _formatted = write!(url, "/page/{page}");
     }
     url.push('/');
     url.push('?');
@@ -342,7 +342,7 @@ impl Source for ArabManhwa {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -203,7 +203,7 @@ impl Source for VixenLogic {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -347,8 +347,8 @@ mod tests {
         let base = Url::parse("https://www.vixenlogic.com/archives/").unwrap();
         let chapters = parse_chapters(&html, &base, 0).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/comic/sample-1/");
-        assert_eq!(chapters[0].name, "0001 – A Sample Title");
-        assert_eq!(chapters[0].date_upload, 1_577_836_800_000);
+        assert_eq!(chapters.first().unwrap().url, "/comic/sample-1/");
+        assert_eq!(chapters.first().unwrap().name, "0001 – A Sample Title");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_577_836_800_000);
     }
 }

@@ -491,7 +491,7 @@ fn selected(
         .and_then(|state| usize::try_from(state).ok())
         .filter(|state| *state < pairs.len())
         .unwrap_or_default();
-    pairs[state].1
+    pairs.get(state).map_or("", |pair| pair.1)
 }
 
 const SORTS: &[(&str, &str)] = &[
@@ -690,7 +690,7 @@ impl Source for Fanon {
         }
         let fetched = response.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

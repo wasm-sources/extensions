@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let base = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid URL {response_url}: {error}")))?;
     let base_selector = selector("base[href]")?;
@@ -19,7 +19,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
         .unwrap_or(base))
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     element
         .attr(attr)
         .map(str::trim)
@@ -28,13 +28,13 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
         .map_or_default(Into::into)
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     let mut result = String::new();
     append_text(element, &mut result);
     result.trim_matches(|c: char| c <= ' ').to_owned()
 }
 
-pub fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
     elements.map(text).collect::<Vec<_>>().join(" ")
 }
 
@@ -105,7 +105,12 @@ fn append_text(element: ElementRef<'_>, result: &mut String) {
                     append_space(result);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

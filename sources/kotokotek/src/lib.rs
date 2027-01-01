@@ -510,7 +510,7 @@ impl Source for Kotokotek {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -566,7 +566,7 @@ mod tests {
         let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD
             .decode(encoded)
             .unwrap();
-        assert_eq!(&bytes[..4], &[0x1f, 0x8b, 0x08, 0x00]);
+        assert_eq!(bytes.get(..4).unwrap(), &[0x1f, 0x8b, 0x08, 0x00]);
     }
 
     #[test]
@@ -581,13 +581,15 @@ mod tests {
 
     #[test]
     fn comics_list_matches_the_menu_order() {
-        assert_eq!(COMICS[0].0, "swcensor");
+        assert_eq!(COMICS.first().unwrap().0, "swcensor");
         assert_eq!(
-            Kotokotek::to_smanga(&COMICS[4]).url,
+            Kotokotek::to_smanga(COMICS.get(4).unwrap()).url,
             "/kotokot-webcomics/items-4"
         );
         assert_eq!(
-            Kotokotek::to_smanga(&COMICS[5]).title.as_deref(),
+            Kotokotek::to_smanga(COMICS.get(5).unwrap())
+                .title
+                .as_deref(),
             Some("Surprise of Eternity")
         );
     }

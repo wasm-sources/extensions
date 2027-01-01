@@ -1,6 +1,6 @@
 use scraper::{ElementRef, Node};
 
-pub fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
@@ -85,13 +85,13 @@ fn escape_syntax(text: &str) -> String {
     out
 }
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
     #[must_use]
-    pub const fn builder() -> Self {
+    pub(crate) const fn builder() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -105,11 +105,11 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn markdown(self, markdown: Option<&str>) -> Self {
+    pub(crate) fn markdown(self, markdown: Option<&str>) -> Self {
         self.add(markdown.map(str::trim).map(str::to_owned))
     }
 
-    pub fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
+    pub(crate) fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
         let mut seen: Vec<&str> = Vec::new();
         for title in titles {
             let title = title.trim();
@@ -129,13 +129,13 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
     }
 }
 
-pub fn to_markdown(element: ElementRef<'_>, keep_newlines: bool) -> String {
+pub(crate) fn to_markdown(element: ElementRef<'_>, keep_newlines: bool) -> String {
     let mut out = String::new();
     append_children(&mut out, element, false, keep_newlines);
     normalize(&out)
@@ -237,7 +237,11 @@ fn append_children(out: &mut String, element: ElementRef<'_>, bold: bool, keep_n
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

@@ -3,12 +3,12 @@ use serde::Deserialize;
 use url::form_urlencoded::Serializer;
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     label: String,
     value: i32,
 }
 
-const SORT: &[(&str, &str)] = &[
+const SORT: &[(&str, &str); 11] = &[
     ("أفضل تطابق", "match"),
     ("آخر فصل", "last_chapter_published_at"),
     ("تاريخ الإضافة", "created_at"),
@@ -37,7 +37,7 @@ fn group(name: &str, options: &[(&str, i32)]) -> Filter {
     }
 }
 
-pub fn list(genres: Option<&[Genre]>) -> Vec<Filter> {
+pub(crate) fn list(genres: Option<&[Genre]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Sort {
             name: "الترتيب حسب".into(),
@@ -81,7 +81,7 @@ pub fn list(genres: Option<&[Genre]>) -> Vec<Filter> {
     filters
 }
 
-pub fn search(page: i32, query: &str, changes: &[FilterChange], genres: &[Genre]) -> String {
+pub(crate) fn search(page: i32, query: &str, changes: &[FilterChange], genres: &[Genre]) -> String {
     let mut params = Serializer::new(String::new());
     params.append_pair("page", &page.to_string());
     if !query.trim().is_empty() {

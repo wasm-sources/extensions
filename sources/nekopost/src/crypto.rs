@@ -9,7 +9,7 @@ const SALT_SIZE: usize = 8;
 const KEY_SIZE: usize = 32;
 const IV_SIZE: usize = 16;
 
-pub fn crypto_js_decrypt(payload: &str, passphrase: &str) -> Result<String, SourceError> {
+pub(crate) fn crypto_js_decrypt(payload: &str, passphrase: &str) -> Result<String, SourceError> {
     let encoded: String = payload
         .chars()
         .filter(|c| !c.is_ascii_whitespace())
@@ -20,9 +20,14 @@ pub fn crypto_js_decrypt(payload: &str, passphrase: &str) -> Result<String, Sour
     if data.len() < SALT_SIZE + SALTED_HEADER.len() || !data.starts_with(SALTED_HEADER) {
         return Err(SourceError::Other("Missing Salted__ header".to_owned()));
     }
-    let salt = &data[SALTED_HEADER.len()..SALT_SIZE + SALTED_HEADER.len()];
+    let salt = data
+        .get(SALTED_HEADER.len()..SALT_SIZE + SALTED_HEADER.len())
+        .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?;
     let (key, iv) = evp_bytes_to_key(passphrase.as_bytes(), salt);
-    let mut ciphertext = data[SALT_SIZE + SALTED_HEADER.len()..].to_vec();
+    let mut ciphertext = data
+        .get(SALT_SIZE + SALTED_HEADER.len()..)
+        .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?
+        .to_vec();
     let cipher = cbc::Decryptor::<Aes256>::new_from_slices(&key, &iv)
         .map_err(|error| SourceError::Other(format!("aes key/iv: {error}")))?;
     let plain = cipher
@@ -44,8 +49,9 @@ fn evp_bytes_to_key(password: &[u8], salt: &[u8]) -> ([u8; KEY_SIZE], [u8; IV_SI
     }
     let mut key = [0; KEY_SIZE];
     let mut iv = [0; IV_SIZE];
-    key.copy_from_slice(&derived[..KEY_SIZE]);
-    iv.copy_from_slice(&derived[KEY_SIZE..KEY_SIZE + IV_SIZE]);
+    for (dest, byte) in key.iter_mut().chain(&mut iv).zip(derived) {
+        *dest = byte;
+    }
     (key, iv)
 }
 
@@ -58,7 +64,10 @@ mod tests {
     fn encrypt(plain: &str, passphrase: &str, salt: [u8; SALT_SIZE]) -> String {
         let (key, iv) = evp_bytes_to_key(passphrase.as_bytes(), &salt);
         let mut buffer = vec![0_u8; plain.len() + 16];
-        buffer[..plain.len()].copy_from_slice(plain.as_bytes());
+        buffer
+            .get_mut(..plain.len())
+            .unwrap()
+            .copy_from_slice(plain.as_bytes());
         let cipher = cbc::Encryptor::<Aes256>::new_from_slices(&key, &iv).unwrap();
         let mut payload = SALTED_HEADER.to_vec();
         payload.extend_from_slice(&salt);

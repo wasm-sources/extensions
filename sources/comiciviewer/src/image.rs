@@ -7,7 +7,7 @@ use image::{GenericImage, GenericImageView, RgbImage};
 const GRID_SIZE: u32 = 4;
 const JPEG_QUALITY: u8 = 90;
 
-pub fn parse_scramble(url: &str) -> Option<Vec<u32>> {
+pub(crate) fn parse_scramble(url: &str) -> Option<Vec<u32>> {
     let fragment = url.split_once('#')?.1;
     let raw = fragment.strip_prefix("scramble=")?;
     let trimmed = raw.trim_matches(|c| c == '[' || c == ']');
@@ -17,7 +17,7 @@ pub fn parse_scramble(url: &str) -> Option<Vec<u32>> {
         .collect()
 }
 
-pub fn unscramble_jpeg(bytes: &[u8], tiles: &[u32]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn unscramble_jpeg(bytes: &[u8], tiles: &[u32]) -> Result<Vec<u8>, SourceError> {
     let image = image::load_from_memory(bytes)
         .map_err(|error| SourceError::Other(format!("failed to decode image: {error}")))?
         .to_rgb8();
@@ -30,7 +30,7 @@ pub fn unscramble_jpeg(bytes: &[u8], tiles: &[u32]) -> Result<Vec<u8>, SourceErr
     let mut result = RgbImage::new(width, height);
     for (dest_idx, &source_idx) in tiles.iter().enumerate() {
         let dest_idx = u32::try_from(dest_idx)
-            .map_err(|_| SourceError::Other("scramble tile index overflow".to_owned()))?;
+            .map_err(|_error| SourceError::Other("scramble tile index overflow".to_owned()))?;
         let dest_x = (dest_idx / GRID_SIZE) * tile_width;
         let dest_y = (dest_idx % GRID_SIZE) * tile_height;
         let source_x = (source_idx / GRID_SIZE) * tile_width;

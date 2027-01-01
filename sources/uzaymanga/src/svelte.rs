@@ -22,28 +22,28 @@ struct SvelteNode {
     data: Option<Vec<Value>>,
 }
 
-pub struct SvelteData {
+pub(crate) struct SvelteData {
     array: Vec<Value>,
 }
 
 impl SvelteData {
-    pub fn get_object(&self, index: usize) -> Option<&Map<String, Value>> {
+    pub(crate) fn get_object(&self, index: usize) -> Option<&Map<String, Value>> {
         self.array.get(index).and_then(Value::as_object)
     }
 
-    pub fn get_array(&self, index: usize) -> Option<&Vec<Value>> {
+    pub(crate) fn get_array(&self, index: usize) -> Option<&Vec<Value>> {
         self.array.get(index).and_then(Value::as_array)
     }
 
-    pub fn get_string(&self, index: usize) -> Option<String> {
+    pub(crate) fn get_string(&self, index: usize) -> Option<String> {
         self.array.get(index).and_then(primitive_content)
     }
 
-    pub fn get_int(&self, index: usize) -> Option<i32> {
+    pub(crate) fn get_int(&self, index: usize) -> Option<i32> {
         self.array.get(index).and_then(value_as_i32)
     }
 
-    pub fn resolve_object(
+    pub(crate) fn resolve_object(
         &self,
         node: &Map<String, Value>,
         key: &str,
@@ -52,22 +52,26 @@ impl SvelteData {
         self.get_object(index)
     }
 
-    pub fn resolve_array(&self, node: &Map<String, Value>, key: &str) -> Option<&Vec<Value>> {
+    pub(crate) fn resolve_array(
+        &self,
+        node: &Map<String, Value>,
+        key: &str,
+    ) -> Option<&Vec<Value>> {
         let index = node.get(key).and_then(value_as_index)?;
         self.get_array(index)
     }
 
-    pub fn resolve_string(&self, node: &Map<String, Value>, key: &str) -> Option<String> {
+    pub(crate) fn resolve_string(&self, node: &Map<String, Value>, key: &str) -> Option<String> {
         let index = node.get(key).and_then(value_as_index)?;
         self.get_string(index)
     }
 
-    pub fn resolve_int(&self, node: &Map<String, Value>, key: &str) -> Option<i32> {
+    pub(crate) fn resolve_int(&self, node: &Map<String, Value>, key: &str) -> Option<i32> {
         let index = node.get(key).and_then(value_as_index)?;
         self.get_int(index)
     }
 
-    pub fn resolve_date(&self, node: &Map<String, Value>, key: &str) -> i64 {
+    pub(crate) fn resolve_date(&self, node: &Map<String, Value>, key: &str) -> i64 {
         let Some(date_array) = self.resolve_array(node, key) else {
             return 0;
         };
@@ -79,7 +83,7 @@ impl SvelteData {
             .map_or(0, |dt| dt.timestamp_millis())
     }
 
-    pub fn to_manga(
+    pub(crate) fn to_manga(
         &self,
         series_obj: &Map<String, Value>,
         base_url: &str,
@@ -97,7 +101,7 @@ impl SvelteData {
         })
     }
 
-    pub fn to_manga_list(
+    pub(crate) fn to_manga_list(
         &self,
         indices: &[Value],
         base_url: &str,
@@ -113,7 +117,7 @@ impl SvelteData {
             .collect()
     }
 
-    pub fn parse_manga_details(
+    pub(crate) fn parse_manga_details(
         &self,
         series_obj: &Map<String, Value>,
         base_url: &str,
@@ -143,7 +147,7 @@ impl SvelteData {
         Some(manga)
     }
 
-    pub fn parse_chapter_list(&self, series_obj: &Map<String, Value>) -> Vec<SChapter> {
+    pub(crate) fn parse_chapter_list(&self, series_obj: &Map<String, Value>) -> Vec<SChapter> {
         let Some(series_slug) = self.resolve_string(series_obj, "slug") else {
             return Vec::new();
         };
@@ -189,7 +193,7 @@ impl SvelteData {
             .collect()
     }
 
-    pub fn parse_page_list(
+    pub(crate) fn parse_page_list(
         &self,
         images_array: &[Value],
         base_url: &str,
@@ -213,7 +217,7 @@ impl SvelteData {
     }
 }
 
-pub fn parse_svelte_root(body: &str) -> Result<Option<SvelteData>, SourceError> {
+pub(crate) fn parse_svelte_root(body: &str) -> Result<Option<SvelteData>, SourceError> {
     let response: SvelteResponse = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid svelte json: {error}")))?;
     let Some(data) = response.nodes.and_then(|nodes| {
@@ -232,7 +236,7 @@ pub fn parse_svelte_root(body: &str) -> Result<Option<SvelteData>, SourceError> 
     Ok(Some(svelte))
 }
 
-pub fn resolve_image_url(image_path: &str, base_url: &str, cdn_url: Option<&str>) -> String {
+pub(crate) fn resolve_image_url(image_path: &str, base_url: &str, cdn_url: Option<&str>) -> String {
     if image_path.starts_with("http") {
         return image_path.to_owned();
     }
@@ -247,7 +251,7 @@ fn primitive_content(value: &Value) -> Option<String> {
         Value::String(s) => Some(s.clone()),
         Value::Number(n) => Some(n.to_string()),
         Value::Bool(b) => Some(b.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -255,7 +259,7 @@ fn value_as_i32(value: &Value) -> Option<i32> {
     match value {
         Value::Number(n) => n.as_i64().and_then(|v| i32::try_from(v).ok()),
         Value::String(s) => s.parse().ok(),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -326,15 +330,15 @@ mod tests {
         let chapters = svelte.parse_chapter_list(series);
 
         assert_eq!(chapters.len(), 3);
-        assert_eq!(chapters[0].name, "Bölüm 10");
-        assert_eq!(chapters[0].url, "/manga/demo-slug/10-bolum");
-        assert_eq!(chapters[0].date_upload, 1_796_408_723_000);
+        assert_eq!(chapters.first().unwrap().name, "Bölüm 10");
+        assert_eq!(chapters.first().unwrap().url, "/manga/demo-slug/10-bolum");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_796_408_723_000);
 
-        assert_eq!(chapters[1].name, "Bölüm 11.5 - Final");
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.get(1).unwrap().name, "Bölüm 11.5 - Final");
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
 
-        assert_eq!(chapters[2].name, "Bölüm");
-        assert_eq!(chapters[2].url, "/manga/demo-slug/unnamed");
+        assert_eq!(chapters.get(2).unwrap().name, "Bölüm");
+        assert_eq!(chapters.get(2).unwrap().url, "/manga/demo-slug/unnamed");
     }
 
     #[test]

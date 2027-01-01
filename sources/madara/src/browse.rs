@@ -134,7 +134,7 @@ impl Madara {
 
     async fn append_filter_hint(&self, missing: bool, filters: &mut Vec<Filter>) {
         if self.site.supports_filter_fetching && missing {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             if !self.site.has(Quirk::RecommendationArchive) {
                 filters.push(Filter::Separator {
                     name: String::new(),
@@ -259,7 +259,7 @@ impl Madara {
             for (i, status) in statuses.into_iter().enumerate() {
                 form.add(
                     &format!("vars[meta_query][status][value][{i}]"),
-                    STATUS[status].1,
+                    STATUS.get(status).unwrap_or(&STATUS[0]).1,
                 );
             }
         }
@@ -290,11 +290,12 @@ impl Madara {
                 "wp-manga-genre",
             );
             form.add(&format!("vars[tax_query][{tax}][field]"), "slug");
-            for (i, genre) in selected_genres.into_iter().enumerate() {
-                form.add(
-                    &format!("vars[tax_query][{tax}][terms][{i}]"),
-                    &genres[genre].slug,
-                );
+            for (i, genre) in selected_genres
+                .into_iter()
+                .filter_map(|idx| genres.get(idx))
+                .enumerate()
+            {
+                form.add(&format!("vars[tax_query][{tax}][terms][{i}]"), &genre.slug);
             }
         }
     }
@@ -404,11 +405,9 @@ impl Madara {
             form.add("post_type", "wp-manga");
         }
         if page > 1
-            && let Some(param) = self
-                .site
-                .archive_page_parameter
-                .as_deref()
-                .or((direct_search && self.site.has(Quirk::SearchQueryPage)).then_some("page"))
+            && let Some(param) = self.site.archive_page_parameter.as_deref().or_else(|| {
+                (direct_search && self.site.has(Quirk::SearchQueryPage)).then_some("page")
+            })
         {
             form.add(param, page.to_string());
         }

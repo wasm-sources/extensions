@@ -26,7 +26,7 @@ async fn recorded_cases() {
                 ImperioManhwa::new(
                     site.clone(),
                     Net::Tape(tape_dir.clone()),
-                    view.clone(),
+                    Arc::<TapeWebView>::clone(&view),
                     Arc::new(move || recorded_at),
                 )
             })

@@ -2,24 +2,24 @@ use ext_common::api::{SChapter, SManga, UpdateStrategy};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct EntriesResponse {
+pub(crate) struct EntriesResponse {
     pub entries: EntryPage,
 }
 
 #[derive(Deserialize)]
-pub struct EntryPage {
+pub(crate) struct EntryPage {
     pub docs: Vec<Entry>,
     #[serde(rename = "totalPages")]
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct EntryResponse {
+pub(crate) struct EntryResponse {
     pub entry: Option<Entry>,
 }
 
 #[derive(Deserialize)]
-pub struct Entry {
+pub(crate) struct Entry {
     title: String,
     #[serde(rename = "title_normalized")]
     title_normalized: String,
@@ -39,24 +39,24 @@ pub struct Entry {
 }
 
 #[derive(Deserialize)]
-pub struct Name {
+pub(crate) struct Name {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Setting {
+pub(crate) struct Setting {
     premium: bool,
 }
 
 #[derive(Deserialize)]
-pub struct EntryData {
+pub(crate) struct EntryData {
     #[serde(rename = "volume_name")]
     volume_name: String,
     chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     name: String,
     index: i32,
     #[serde(default)]
@@ -64,18 +64,18 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct GenresResponse {
+pub(crate) struct GenresResponse {
     pub genres: Vec<Genre>,
 }
 
 #[derive(Deserialize, Clone)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
     pub uid: String,
 }
 
 impl Entry {
-    pub fn to_smanga(&self, cdn_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, cdn_url: &str) -> SManga {
         let author = join_names(&self.authors);
         let genre = join_names(&self.genres);
         SManga {
@@ -99,7 +99,7 @@ impl Entry {
         }
     }
 
-    pub fn to_schapter_list(&self) -> Vec<SChapter> {
+    pub(crate) fn to_schapter_list(&self) -> Vec<SChapter> {
         let Some(data) = self.data.as_ref() else {
             return Vec::new();
         };
@@ -133,7 +133,7 @@ impl Entry {
         chapters
     }
 
-    pub fn chapter_images(&self, index: i32) -> Vec<String> {
+    pub(crate) fn chapter_images(&self, index: i32) -> Vec<String> {
         self.data
             .as_ref()
             .and_then(|data| data.chapters.iter().find(|chapter| chapter.index == index))
@@ -149,7 +149,7 @@ fn join_names(names: &[Name]) -> String {
         .join(", ")
 }
 
-pub fn parse_instant(date: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(date: Option<&str>) -> i64 {
     date.and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
         .map_or(0, |parsed| parsed.timestamp_millis())
 }

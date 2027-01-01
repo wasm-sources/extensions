@@ -96,7 +96,10 @@ fn original_image(url: &str) -> Result<String, SourceError> {
         .host_str()
         .is_some_and(|host| host.ends_with(".wp.com"))
     {
-        let path = parsed.path().strip_prefix('/').unwrap_or(parsed.path());
+        let path = parsed
+            .path()
+            .strip_prefix('/')
+            .unwrap_or_else(|| parsed.path());
         Ok(format!("https://{path}"))
     } else {
         Ok(url.to_owned())
@@ -242,7 +245,9 @@ fn primitive_text(value: &Value) -> Result<String, SourceError> {
         Value::String(text) => Ok(text.clone()),
         Value::Number(number) => Ok(number.to_string()),
         Value::Bool(flag) => Ok(flag.to_string()),
-        _ => Err(failure("expected a JSON primitive")),
+        Value::Null | Value::Array(_) | Value::Object(_) => {
+            Err(failure("expected a JSON primitive"))
+        }
     }
 }
 
@@ -256,7 +261,7 @@ fn object_string(
         .ok_or_else(|| failure("missing chapter field"))?;
     let raw = primitive_text(raw)?;
     let index = i64::from_str_radix(&raw, 36).map_err(|error| failure(&error.to_string()))?;
-    let index = usize::try_from(index).map_err(|_| failure("bad chapter index"))?;
+    let index = usize::try_from(index).map_err(|_error| failure("bad chapter index"))?;
     let value = objs
         .get(index)
         .ok_or_else(|| failure("missing chapter value"))?;
@@ -365,7 +370,7 @@ impl PornhwaMe {
             .find(|change| change.position == LISTING_POSITION)
             .and_then(|change| change.select_state)
             .unwrap_or(0);
-        let index = usize::try_from(state).map_err(|_| failure("bad listing state"))?;
+        let index = usize::try_from(state).map_err(|_error| failure("bad listing state"))?;
         LISTINGS
             .get(index)
             .map(|(_, path)| *path)
@@ -490,7 +495,7 @@ impl Source for PornhwaMe {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -568,10 +573,10 @@ mod tests {
         let base = Url::parse("https://pornhwa.me/trending/").unwrap();
         let page = parse_manga_list(&doc, &base).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/read/first/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("First"));
+        assert_eq!(page.mangas.first().unwrap().url, "/read/first/");
+        assert_eq!(page.mangas.first().unwrap().title.as_deref(), Some("First"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://host/a.jpg")
         );
         assert!(page.has_next_page);

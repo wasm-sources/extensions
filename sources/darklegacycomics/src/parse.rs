@@ -3,36 +3,41 @@ use ext_common::api::{SChapter, SourceError};
 use scraper::{ElementRef, Html, Node, Selector};
 use serde_json::Map;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn abs_url(base: &url::Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &url::Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn parse_archive_date(text: &str) -> i64 {
+pub(crate) fn parse_archive_date(text: &str) -> i64 {
     if text == "Sep 20" {
         return SEP_20_WITHOUT_YEAR;
     }
@@ -46,7 +51,7 @@ pub fn parse_archive_date(text: &str) -> i64 {
 
 const SEP_20_WITHOUT_YEAR: i64 = 1_442_696_400_000;
 
-pub fn parse_specials() -> Vec<SChapter> {
+pub(crate) fn parse_specials() -> Vec<SChapter> {
     SPECIALS
         .iter()
         .rev()
@@ -65,7 +70,7 @@ pub fn parse_specials() -> Vec<SChapter> {
 const SPECIALS: &[(i32, &str)] = &[(1, "Looking For Group"), (2, "Rover"), (3, "Fan Comic")];
 const SPECIALS_DATE: i64 = 1_399_926_480_000;
 
-pub fn parse_archive(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_archive(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = parse_selector(".archive_link")?;
     let index_sel = parse_selector(".index")?;
     let date_sel = parse_selector(".date")?;
@@ -142,10 +147,13 @@ mod tests {
         let doc = Html::parse_document(html);
         let chapters = parse_archive(&doc).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/7");
-        assert_eq!(chapters[0].name, "#7: Title Seven");
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("Gigz, Keydar"));
-        assert_eq!(chapters[0].chapter_number, 7.0);
+        assert_eq!(chapters.first().unwrap().url, "/7");
+        assert_eq!(chapters.first().unwrap().name, "#7: Title Seven");
+        assert_eq!(
+            chapters.first().unwrap().scanlator.as_deref(),
+            Some("Gigz, Keydar")
+        );
+        assert_eq!(chapters.first().unwrap().chapter_number, 7.0);
     }
 
     #[test]
@@ -164,6 +172,6 @@ mod tests {
         let chapters = parse_specials();
         let names: Vec<&str> = chapters.iter().map(|c| c.name.as_str()).collect();
         assert_eq!(names, ["Fan Comic", "Rover", "Looking For Group"]);
-        assert_eq!(chapters[0].url, "/specials/3");
+        assert_eq!(chapters.first().unwrap().url, "/specials/3");
     }
 }

@@ -10,7 +10,7 @@ fn selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid URL: {error}")))?;
     let base = doc
@@ -20,7 +20,7 @@ pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError>
     Ok(base.unwrap_or(url))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -29,13 +29,18 @@ pub fn text(element: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-pub fn own_text(element: ElementRef<'_>) -> String {
+pub(crate) fn own_text(element: ElementRef<'_>) -> String {
     element
         .children()
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
             scraper::Node::Element(node) if node.name() == "br" => Some(" "),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -85,12 +90,12 @@ fn largest_image(element: ElementRef<'_>, base: &Url) -> Option<String> {
     (!src.is_empty()).then_some(src)
 }
 
-pub enum ReadPage {
+pub(crate) enum ReadPage {
     Series(String),
     Details(Box<SManga>),
 }
 
-pub fn parse_read_page(
+pub(crate) fn parse_read_page(
     body: &str,
     response_url: &str,
     path: &str,
@@ -110,7 +115,7 @@ pub fn parse_read_page(
     Ok(ReadPage::Details(Box::new(details)))
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let cards = selector("#comics-grid article.hx-card")?;
     let link_selector = selector("h3.hx-card-title a")?;
     let image_selector = selector("img")?;
@@ -137,7 +142,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceError> {
     let info = doc
         .select(&selector(".hx-detail-info")?)
         .next()
@@ -235,7 +240,7 @@ fn join_texts(element: ElementRef<'_>, css: &str) -> Result<Option<String>, Sour
     Ok((!values.is_empty()).then(|| values.join(", ")))
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let links = selector("#chapter-list a.hx-ep")?;
     let name_selector = selector(".hx-ep-name")?;
     let date_selector = selector("time.hx-ep-date")?;
@@ -260,7 +265,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
         .collect()
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let images = selector(".hx-pages img[data-page]")?;
     Ok(doc
         .select(&images)
@@ -280,7 +285,7 @@ fn parse_date(raw: Option<&str>) -> i64 {
         .map_or(0, |date| date.and_utc().timestamp_millis())
 }
 
-pub fn unescape(text: &str) -> String {
+pub(crate) fn unescape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(position) = rest.find('&') {

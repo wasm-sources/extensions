@@ -1,6 +1,6 @@
 const CHINA_OFFSET_SECONDS: i64 = 8 * 3600;
 
-pub fn parse_iso_local_date(text: &str) -> i64 {
+pub(crate) fn parse_iso_local_date(text: &str) -> i64 {
     let mut parts = text.split('-');
     let (Some(year), Some(month), Some(day)) = (parts.next(), parts.next(), parts.next()) else {
         return 0;

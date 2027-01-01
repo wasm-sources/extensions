@@ -14,14 +14,14 @@ const STATUS_UNKNOWN: i32 = 0;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Catalog {
+pub(crate) struct Catalog {
     #[serde(default)]
     pub initial_mangas: Vec<ListItem>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ListItem {
+pub(crate) struct ListItem {
     slug: String,
     title: String,
     #[serde(rename = "type")]
@@ -31,7 +31,7 @@ pub struct ListItem {
 }
 
 impl ListItem {
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: format!("{}/{}", self.kind, self.slug),
             title: Some(self.title.clone()),
@@ -43,7 +43,7 @@ impl ListItem {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Details {
+pub(crate) struct Details {
     pub manga: MangaDetails,
     #[serde(default)]
     pub same_mangas: Option<Value>,
@@ -51,7 +51,7 @@ pub struct Details {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetails {
+pub(crate) struct MangaDetails {
     slug: String,
     title: String,
     #[serde(default)]
@@ -85,11 +85,11 @@ pub struct MangaDetails {
 }
 
 impl MangaDetails {
-    pub fn manga_url(&self) -> String {
+    pub(crate) fn manga_url(&self) -> String {
         format!("{}/{}", self.kind, self.slug)
     }
 
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: self.manga_url(),
             title: Some(self.title.clone()),
@@ -192,7 +192,7 @@ fn format_count(count: i64) -> String {
     }
 }
 
-pub fn absolute_url(value: Option<&str>, base_url: &str) -> Option<String> {
+pub(crate) fn absolute_url(value: Option<&str>, base_url: &str) -> Option<String> {
     value
         .filter(|value| !value.trim().is_empty())
         .map(|value| format!("{base_url}/{}", value.trim_start_matches('/')))
@@ -212,7 +212,7 @@ fn credit_list(values: Option<&[String]>) -> Option<String> {
 }
 
 #[derive(Deserialize, serde::Serialize)]
-pub struct RelatedManga {
+pub(crate) struct RelatedManga {
     pub url: String,
     pub title: String,
     #[serde(default)]
@@ -220,7 +220,7 @@ pub struct RelatedManga {
 }
 
 impl RelatedManga {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.url.clone(),
             title: Some(self.title.clone()),
@@ -232,18 +232,18 @@ impl RelatedManga {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     position: Value,
     #[serde(default)]
     created_at: Option<String>,
 }
 
 impl Chapter {
-    pub fn position(&self) -> String {
+    pub(crate) fn position(&self) -> String {
         primitive_text(&self.position).unwrap_or_default()
     }
 
-    pub fn to_schapter(&self, manga_url: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_url: &str) -> SChapter {
         let position = self.position();
         SChapter {
             url: format!("{manga_url}/{position}"),
@@ -256,30 +256,30 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Pages {
+pub(crate) struct Pages {
     pub chapter: ChapterPages,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPages {
+pub(crate) struct ChapterPages {
     pub files: Vec<FileEntry>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FileEntry {
+pub(crate) struct FileEntry {
     disk_file: String,
     position: Value,
 }
 
 impl FileEntry {
-    pub fn order(&self) -> f64 {
+    pub(crate) fn order(&self) -> f64 {
         primitive_text(&self.position)
             .and_then(|text| text.parse::<f64>().ok())
             .unwrap_or(0.0)
     }
 
-    pub fn to_page(&self, index: i32, base_url: &str) -> Page {
+    pub(crate) fn to_page(&self, index: i32, base_url: &str) -> Page {
         Page {
             index,
             url: String::new(),
@@ -294,11 +294,11 @@ fn primitive_text(value: &Value) -> Option<String> {
         Value::String(text) => Some(text.clone()),
         Value::Number(number) => Some(number.to_string()),
         Value::Bool(flag) => Some(flag.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
-pub fn related_memo(related: &[SManga]) -> Map<String, Value> {
+pub(crate) fn related_memo(related: &[SManga]) -> Map<String, Value> {
     let mut memo = Map::new();
     let list: Vec<RelatedManga> = related
         .iter()

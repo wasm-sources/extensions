@@ -36,14 +36,14 @@ const BLOCKS: &[&str] = &[
     "ul",
 ];
 
-pub struct MarkdownBuilder {
+pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
 }
 
 impl MarkdownBuilder {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -84,12 +84,12 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn info(self, fact: Option<&str>) -> Self {
+    pub(crate) fn info(self, fact: Option<&str>) -> Self {
         self.add_inline(fact.map(|fact| escape_markdown(fact.trim())))
     }
 
     #[must_use]
-    pub fn field(self, label: &str, value: Option<&str>) -> Self {
+    pub(crate) fn field(self, label: &str, value: Option<&str>) -> Self {
         self.add_inline(value.and_then(non_empty).map(|value| {
             format!(
                 "**{}:** {}",
@@ -100,7 +100,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn links(self, links: &[(String, Option<String>)], label: &str) -> Self {
+    pub(crate) fn links(self, links: &[(String, Option<String>)], label: &str) -> Self {
         let items: Vec<String> = links
             .iter()
             .filter_map(|(text, url)| {
@@ -126,7 +126,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         if joined.is_empty() {
             None
@@ -148,7 +148,7 @@ fn is_blank(text: &str) -> bool {
     text.trim().is_empty()
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
@@ -241,7 +241,11 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-pub fn to_markdown(document: &Html, css: &str, base: &Url) -> Result<Option<String>, String> {
+pub(crate) fn to_markdown(
+    document: &Html,
+    css: &str,
+    base: &Url,
+) -> Result<Option<String>, String> {
     let selector = scraper::Selector::parse(css).map_err(|error| format!("{error:?}"))?;
     let Some(element) = document.select(&selector).next() else {
         return Ok(None);
@@ -265,7 +269,11 @@ fn append_children(element: ElementRef<'_>, base: &Url, out: &mut String) {
                     append_element(element, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

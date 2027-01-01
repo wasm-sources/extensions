@@ -75,8 +75,8 @@ impl GoDa {
             .mirror_index
             .lock()
             .map_or(0, |guard| *guard)
-            .min(self.config.mirrors.len() - 1);
-        self.config.mirrors[idx].clone()
+            .min(self.config.mirrors.len().saturating_sub(1));
+        self.config.mirrors.get(idx).cloned().unwrap_or_default()
     }
 
     fn popular_url(&self, page: i32) -> String {
@@ -187,7 +187,7 @@ impl GoDa {
             return Vec::new();
         }
         let Some(genres) = self.cached_genres() else {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             return vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }];
@@ -221,7 +221,7 @@ impl GoDa {
             .mirror_index
             .lock()
             .map_or(0, |guard| *guard)
-            .min(self.config.mirrors.len() - 1);
+            .min(self.config.mirrors.len().saturating_sub(1));
         let entries = self
             .config
             .mirrors
@@ -318,7 +318,7 @@ impl Source for GoDa {
             && let Ok(mut guard) = self.mirror_index.lock()
         {
             let parsed = raw.parse::<usize>().unwrap_or(0);
-            *guard = parsed.min(self.config.mirrors.len() - 1);
+            *guard = parsed.min(self.config.mirrors.len().saturating_sub(1));
         }
         Ok(self.build_preferences())
     }
@@ -420,7 +420,7 @@ impl Source for GoDa {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

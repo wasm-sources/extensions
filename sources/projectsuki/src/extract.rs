@@ -12,24 +12,24 @@ use crate::htmlutil::{
 };
 use crate::paths::{book_pattern, chapter_pattern, genre_pattern, thumbnail_pattern};
 
-pub const BASE_URL: &str = "https://projectsuki.com";
-pub const UNKNOWN_LANGUAGE: &str = "unknown";
+pub(crate) const BASE_URL: &str = "https://projectsuki.com";
+pub(crate) const UNKNOWN_LANGUAGE: &str = "unknown";
 
 const IMAGE_EXTENSIONS: &[&str] = &[".jpg", ".png", ".jpeg", ".webp", ".gif", ".avif", ".tiff"];
 
 #[derive(Clone)]
-pub struct Book {
+pub(crate) struct Book {
     pub thumbnail: Url,
     pub raw_title: String,
     pub url: Url,
 }
 
-pub struct Processed {
+pub(crate) struct Processed {
     pub label: String,
     pub data: String,
 }
 
-pub struct BookDetails {
+pub(crate) struct BookDetails {
     pub book: Book,
     pub details: Vec<(BookDetail, Processed)>,
     pub alerts: Vec<String>,
@@ -37,7 +37,7 @@ pub struct BookDetails {
 }
 
 #[derive(Clone)]
-pub struct BookChapter {
+pub(crate) struct BookChapter {
     pub url: Url,
     pub title: String,
     pub number: Option<ChapterNumber>,
@@ -47,7 +47,7 @@ pub struct BookChapter {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct ChapterNumber {
+pub(crate) struct ChapterNumber {
     pub main: u32,
     pub sub: u32,
 }
@@ -65,7 +65,7 @@ impl Ord for ChapterNumber {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
-pub enum BookDetail {
+pub(crate) enum BookDetail {
     AltTitle,
     Author,
     Artist,
@@ -152,7 +152,16 @@ impl BookDetail {
                     "?/5".to_owned()
                 }
             }
-            _ => jsoup_text(element),
+            Self::AltTitle
+            | Self::Author
+            | Self::Artist
+            | Self::Status
+            | Self::Origin
+            | Self::ReleaseYear
+            | Self::Views
+            | Self::Official
+            | Self::Purchase
+            | Self::Genre => jsoup_text(element),
         };
         Processed {
             label: self.label().to_owned(),
@@ -165,7 +174,7 @@ fn full_match(pattern: &str, text: &str) -> bool {
     Regex::new(&format!("(?i)^{pattern}$")).is_ok_and(|regex| regex.is_match(text))
 }
 
-pub fn image_src(base: &Url, element: ElementRef<'_>) -> Option<Url> {
+pub(crate) fn image_src(base: &Url, element: ElementRef<'_>) -> Option<Url> {
     for attribute in ["src", "data-src", "data-lazy-src"] {
         if element.value().attr(attribute).is_some() {
             return attr_abs(base, element, attribute);
@@ -189,7 +198,7 @@ pub fn image_src(base: &Url, element: ElementRef<'_>) -> Option<Url> {
     None
 }
 
-pub fn book_thumbnail_url(book_id: &str, extension: &str) -> Option<Url> {
+pub(crate) fn book_thumbnail_url(book_id: &str, extension: &str) -> Option<Url> {
     let name = if extension.is_empty() {
         "thumb".to_owned()
     } else {
@@ -198,18 +207,18 @@ pub fn book_thumbnail_url(book_id: &str, extension: &str) -> Option<Url> {
     Url::parse(&format!("{BASE_URL}/images/gallery/{book_id}/{name}")).ok()
 }
 
-pub fn book_url(book_id: &str) -> Option<Url> {
+pub(crate) fn book_url(book_id: &str) -> Option<Url> {
     Url::parse(&format!("{BASE_URL}/book/{book_id}")).ok()
 }
 
-pub struct Extractor {
+pub(crate) struct Extractor {
     document: Html,
     base: Url,
     now: i64,
 }
 
 impl Extractor {
-    pub fn new(document: Html, base: Url, now: i64) -> Self {
+    pub(crate) fn new(document: Html, base: Url, now: i64) -> Self {
         Self {
             document,
             base,
@@ -237,7 +246,7 @@ impl Extractor {
             .collect()
     }
 
-    pub fn books(&self) -> Result<Vec<Book>, SourceError> {
+    pub(crate) fn books(&self) -> Result<Vec<Book>, SourceError> {
         let mut groups: Vec<(String, Vec<ElementRef<'_>>)> = Vec::new();
         for (anchor, url) in self.ps_anchors() {
             let matched = book_pattern().matches(&url);
@@ -286,7 +295,7 @@ impl Extractor {
         Ok(books)
     }
 
-    pub fn book_details(&self) -> Result<BookDetails, SourceError> {
+    pub(crate) fn book_details(&self) -> Result<BookDetails, SourceError> {
         let matched = book_pattern().matches(&self.base);
         if !matched.does_match() {
             return Err(SourceError::Other(format!(
@@ -471,7 +480,7 @@ impl Extractor {
         format!("{}\n", texts.join("\n\n"))
     }
 
-    pub fn book_chapters(&self) -> Result<Vec<(String, Vec<BookChapter>)>, SourceError> {
+    pub(crate) fn book_chapters(&self) -> Result<Vec<(String, Vec<BookChapter>)>, SourceError> {
         let mut merged: Vec<(String, Vec<BookChapter>)> = Vec::new();
         for table in self.document.select(&selector("table")) {
             let (Some(thead), Some(tbody)) = (
@@ -494,7 +503,10 @@ impl Extractor {
                 .collect();
             let mut by_group: Vec<(String, Vec<BookChapter>)> = Vec::new();
             for columns in data_rows {
-                let group_element = columns[column_types[&ColumnType::Group]];
+                let group_element = *column_types
+                    .get(&ColumnType::Group)
+                    .and_then(|&index| columns.get(index))
+                    .ok_or_else(|| SourceError::Other("missing group column".to_owned()))?;
                 let group = jsoup_text(group_element);
                 let mut chapter = parse_row(&self.base, &column_types, &columns, self.now)?;
                 chapter.group.clone_from(&group);
@@ -560,7 +572,7 @@ fn nearest_common_parent<'a>(elements: &[ElementRef<'a>]) -> Option<ElementRef<'
     if elements.len() < 2 {
         return None;
     }
-    let first = elements[0];
+    let first = *elements.first()?;
     first
         .ancestors()
         .filter_map(ElementRef::wrap)
@@ -627,11 +639,18 @@ fn parse_row(
     columns: &[ElementRef<'_>],
     now: i64,
 ) -> Result<BookChapter, SourceError> {
-    let chapter_element = columns[column_types[&ColumnType::Chapter]];
-    let added_element = columns[column_types[&ColumnType::Added]];
+    let chapter_element = *column_types
+        .get(&ColumnType::Chapter)
+        .and_then(|&index| columns.get(index))
+        .ok_or_else(|| SourceError::Other("missing Chapter column".to_owned()))?;
+    let added_element = *column_types
+        .get(&ColumnType::Added)
+        .and_then(|&index| columns.get(index))
+        .ok_or_else(|| SourceError::Other("missing Added column".to_owned()))?;
     let language_element = column_types
         .get(&ColumnType::Language)
-        .map(|index| columns[*index]);
+        .and_then(|index| columns.get(*index))
+        .copied();
 
     let anchor = chapter_element
         .select(&selector("a[href]"))
@@ -672,7 +691,7 @@ fn chapter_number_regex() -> &'static Regex {
     &REGEX
 }
 
-pub fn analyze_chapter_number(text: &str) -> Option<ChapterNumber> {
+pub(crate) fn analyze_chapter_number(text: &str) -> Option<ChapterNumber> {
     let captures = chapter_number_regex().captures(text)?;
     let main = captures.get(1)?.as_str().parse::<u32>().ok()?;
     let sub = captures
@@ -683,9 +702,13 @@ pub fn analyze_chapter_number(text: &str) -> Option<ChapterNumber> {
     Some(ChapterNumber { main, sub })
 }
 
-pub fn chapter_number_value(number: ChapterNumber) -> f32 {
+pub(crate) fn chapter_number_value(number: ChapterNumber) -> f32 {
     if number.sub == 0 {
-        #[expect(clippy::cast_precision_loss, reason = "chapter main numbers are small")]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_precision_loss,
+            reason = "chapter main numbers are small"
+        )]
         let value = number.main as f32;
         return value;
     }
@@ -693,7 +716,11 @@ pub fn chapter_number_value(number: ChapterNumber) -> f32 {
     let digits = 1.0 + sub.log10().floor();
     let fractional = sub / 10.0_f64.powf(digits);
     let main = f64::from(number.main);
-    #[expect(clippy::cast_possible_truncation, reason = "SChapter.number is f32")]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "SChapter.number is f32"
+    )]
     let value = (main + fractional) as f32;
     value
 }
@@ -709,7 +736,7 @@ fn relative_date_regex() -> &'static Regex {
     &REGEX
 }
 
-pub fn analyze_chapter_date(text: &str, now: i64) -> i64 {
+pub(crate) fn analyze_chapter_date(text: &str, now: i64) -> i64 {
     let trimmed = text.trim();
     if let Some(captures) = relative_date_regex().captures(trimmed) {
         let count = captures
@@ -803,7 +830,12 @@ fn infer_missing(chapters: &mut [BookChapter]) -> Result<(), SourceError> {
     }
     let points = switching_points(chapters);
     if points.is_empty() {
-        return if chapters[0].number.is_none() {
+        return if chapters
+            .first()
+            .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+            .number
+            .is_none()
+        {
             Err(SourceError::Other(
                 "No chapter numbers could be inferred!".to_owned(),
             ))
@@ -849,10 +881,14 @@ fn infer_missing(chapters: &mut [BookChapter]) -> Result<(), SourceError> {
 }
 
 fn resolve_both(chapters: &mut [BookChapter], edge: Edge) -> Result<(), SourceError> {
-    let above = chapters[edge.index - 1]
+    let above = chapters
+        .get(edge.index - 1)
+        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
         .number
         .ok_or_else(|| SourceError::Other("inference failed".to_owned()))?;
-    let below = chapters[edge.index + 1]
+    let below = chapters
+        .get(edge.index + 1)
+        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
         .number
         .ok_or_else(|| SourceError::Other("inference failed".to_owned()))?;
     let decreasing = predict_below(above);
@@ -868,13 +904,19 @@ fn resolve_both(chapters: &mut [BookChapter], edge: Edge) -> Result<(), SourceEr
         ));
     }
     if decreasing == increasing {
-        chapters[edge.index].number = Some(decreasing);
+        chapters
+            .get_mut(edge.index)
+            .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+            .number = Some(decreasing);
     } else if increasing >= above || decreasing <= below {
         return Err(SourceError::Other(
             "Chapter number inference failed (case 2)!".to_owned(),
         ));
     } else if decreasing > increasing {
-        chapters[edge.index].number = Some(increasing);
+        chapters
+            .get_mut(edge.index)
+            .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+            .number = Some(increasing);
     } else {
         return Err(SourceError::Other(
             "Chapter number inference failed (case 3)!".to_owned(),
@@ -888,10 +930,15 @@ fn fill_above(
     edges: &mut VecDeque<Edge>,
     edge: Edge,
 ) -> Result<(), SourceError> {
-    let above = chapters[edge.index - 1]
+    let above = chapters
+        .get(edge.index - 1)
+        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
         .number
         .ok_or_else(|| SourceError::Other("inference failed".to_owned()))?;
-    chapters[edge.index].number = Some(predict_below(above));
+    chapters
+        .get_mut(edge.index)
+        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+        .number = Some(predict_below(above));
     if edges
         .front()
         .is_some_and(|next| next.index == edge.index + 1)
@@ -916,10 +963,15 @@ fn fill_below(
     edges: &mut VecDeque<Edge>,
     edge: Edge,
 ) -> Result<(), SourceError> {
-    let below = chapters[edge.index + 1]
+    let below = chapters
+        .get(edge.index + 1)
+        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
         .number
         .ok_or_else(|| SourceError::Other("inference failed".to_owned()))?;
-    chapters[edge.index].number = Some(predict_above(below));
+    chapters
+        .get_mut(edge.index)
+        .ok_or_else(|| SourceError::Other("invalid chapters index".to_owned()))?
+        .number = Some(predict_above(below));
     if edges
         .back()
         .is_some_and(|previous| previous.index == edge.index - 1)

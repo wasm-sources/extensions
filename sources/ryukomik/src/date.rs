@@ -3,7 +3,7 @@ use chrono::{DateTime, FixedOffset, Months, NaiveDate, TimeDelta, TimeZone, Utc}
 const SITE_OFFSET_SECS: i32 = 7 * 3600;
 
 #[must_use]
-pub fn parse_date(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(raw: &str, now_ms: i64) -> i64 {
     let clean = raw.trim().to_lowercase();
     if clean.is_empty() {
         return 0;

@@ -1,14 +1,14 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str); 5] = &[
     ("人気順", "popular"),
     ("新着順", "new"),
     ("まんがレポの多い順", "report_num"),
     ("連載時期の新しい順", "publish"),
     ("50音順", "kana"),
 ];
-const FINISHED: &[(&str, &str)] = &[("指定しない", "0"), ("完結のみ", "1"), ("未完結のみ", "2")];
-const FREE: &[(&str, &str)] = &[
+const FINISHED: &[(&str, &str); 3] = &[("指定しない", "0"), ("完結のみ", "1"), ("未完結のみ", "2")];
+const FREE: &[(&str, &str); 6] = &[
     ("指定しない", ""),
     ("じっくり試し読み", "1"),
     ("期間限定", "2"),
@@ -16,13 +16,13 @@ const FREE: &[(&str, &str)] = &[
     ("2冊以上無料", "4"),
     ("3冊以上無料", "5"),
 ];
-const MANGA_REPO: &[(&str, &str)] = &[
+const MANGA_REPO: &[(&str, &str); 4] = &[
     ("指定しない", ""),
     ("10件以上", "10"),
     ("50件以上", "50"),
     ("100件以上", "100"),
 ];
-const DISTRIBUTION: &[(&str, &str)] = &[
+const DISTRIBUTION: &[(&str, &str); 3] = &[
     ("指定しない", "0"),
     ("巻配信有り", "1"),
     ("コマ配信有り", "2"),
@@ -140,7 +140,7 @@ fn separator() -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         header("Note: Search and active filters are applied together"),
         select("並べ替え", SORTS),
@@ -168,7 +168,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     sort: usize,
     categories: Vec<bool>,
     genres: Vec<bool>,
@@ -190,7 +190,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             categories: vec![false; CATEGORIES.len()],
             genres: vec![false; GENRES.len()],
@@ -200,7 +200,7 @@ impl SearchState {
         }
     }
 
-    pub fn apply(&mut self, change: &FilterChange) {
+    pub(crate) fn apply(&mut self, change: &FilterChange) {
         let index = usize::try_from(change.position).ok();
         match index {
             Some(1) => self.sort = select_index(change, SORTS.len()),
@@ -273,12 +273,15 @@ fn push_checked(
 }
 
 #[must_use]
-pub fn search_url(page: i32, query: &str, state: &SearchState) -> String {
+pub(crate) fn search_url(page: i32, query: &str, state: &SearchState) -> String {
     let mut params: Vec<(&'static str, String)> = Vec::new();
     if !query.trim().is_empty() {
         params.push(("search_option[search_word]", query.to_owned()));
     }
-    params.push(("search_option[sort]", SORTS[state.sort].1.to_owned()));
+    params.push((
+        "search_option[sort]",
+        SORTS.get(state.sort).unwrap_or(&SORTS[0]).1.to_owned(),
+    ));
     push_checked(
         &mut params,
         "search_option[categories][]",
@@ -305,9 +308,13 @@ pub fn search_url(page: i32, query: &str, state: &SearchState) -> String {
     );
     params.push((
         "search_option[finished_flag]",
-        FINISHED[state.finished].1.to_owned(),
+        FINISHED
+            .get(state.finished)
+            .unwrap_or(&FINISHED[0])
+            .1
+            .to_owned(),
     ));
-    let free = FREE[state.free].1;
+    let free = FREE.get(state.free).unwrap_or(&FREE[0]).1;
     if !free.is_empty() {
         params.push(("search_option[free_campaign_type]", free.to_owned()));
     }
@@ -317,13 +324,17 @@ pub fn search_url(page: i32, query: &str, state: &SearchState) -> String {
     if state.without_sexy {
         params.push(("search_option[without_sexy_title][]", "1".to_owned()));
     }
-    let manga_repo = MANGA_REPO[state.manga_repo].1;
+    let manga_repo = MANGA_REPO.get(state.manga_repo).unwrap_or(&MANGA_REPO[0]).1;
     if !manga_repo.is_empty() {
         params.push(("search_option[mangarepo_num]", manga_repo.to_owned()));
     }
     params.push((
         "search_option[pvfv_flag]",
-        DISTRIBUTION[state.distribution].1.to_owned(),
+        DISTRIBUTION
+            .get(state.distribution)
+            .unwrap_or(&DISTRIBUTION[0])
+            .1
+            .to_owned(),
     ));
     for (key, value) in [
         ("search_option[point_fv_max]", &state.point_fv_max),
@@ -344,7 +355,7 @@ pub fn search_url(page: i32, query: &str, state: &SearchState) -> String {
 }
 
 #[must_use]
-pub fn latest_url(page: i32) -> String {
+pub(crate) fn latest_url(page: i32) -> String {
     let params = [
         ("search_option[category]", "0".to_owned()),
         ("search_option[new]", "0".to_owned()),

@@ -4,7 +4,7 @@ use url::Url;
 
 use crate::html::{abs_url, jsoup_text, parse_selector};
 
-pub fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.series-list-item")?;
     let link_sel = parse_selector("a.series-list-item-link")?;
     let title_sel = parse_selector("div.series-list-item-h span[data-e2e=sliTitle]")?;
@@ -43,7 +43,7 @@ pub fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceErr
     })
 }
 
-pub fn series_hash(url: &Url) -> Result<String, SourceError> {
+pub(crate) fn series_hash(url: &Url) -> Result<String, SourceError> {
     let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
     let index = segments
         .iter()
@@ -95,13 +95,16 @@ mod tests {
         let page = parse_mangas_page(&html, &base).unwrap();
         assert!(page.has_next_page);
         assert_eq!(page.mangas.len(), 2);
-        assert_eq!(page.mangas[0].url, "hash1");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Title One"));
+        assert_eq!(page.mangas.first().unwrap().url, "hash1");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("Title One")
+        );
+        assert_eq!(
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://mangalt.jp/covers/1.jpg")
         );
-        assert_eq!(page.mangas[1].url, "hash2");
-        assert_eq!(page.mangas[1].thumbnail_url, None);
+        assert_eq!(page.mangas.get(1).unwrap().url, "hash2");
+        assert_eq!(page.mangas.get(1).unwrap().thumbnail_url, None);
     }
 }

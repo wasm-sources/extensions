@@ -5,17 +5,17 @@ use url::Url;
 
 use crate::date::parse_date;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -41,7 +41,7 @@ fn meta_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let thumb_sel = parse_selector("img.manga-thumb")?;
     let thumbnail_url = doc
         .select(&thumb_sel)
@@ -71,7 +71,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let link_sel = parse_selector("div#chapter-list a.chapter-list-item")?;
     let name_sel = parse_selector("span.chapter-name")?;
     let date_sel = parse_selector("span.chapter-date")?;
@@ -149,9 +149,9 @@ mod tests {
         "#;
         let doc = Html::parse_document(html);
         let chapters = parse_chapters(&doc, &base()).unwrap();
-        assert_eq!(chapters[0].url, "/comic/chapter-12/");
-        assert_ne!(chapters[0].date_upload, 0);
-        assert_eq!(chapters[1].name, "Chapter 11");
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/comic/chapter-12/");
+        assert_ne!(chapters.first().unwrap().date_upload, 0);
+        assert_eq!(chapters.get(1).unwrap().name, "Chapter 11");
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 }

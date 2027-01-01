@@ -16,19 +16,18 @@ fn escape_markdown(input: &str) -> String {
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
     );
-    let inlined = MARKDOWN_INLINE
-        .as_ref()
-        .map_or(indented_away.clone(), |re| {
-            re.replace_all(&indented_away, r"\$0").into_owned()
-        });
-    let blocked = MARKDOWN_BLOCK_START.as_ref().map_or(inlined.clone(), |re| {
-        re.replace_all(&inlined, r"\$0").into_owned()
-    });
-    let listed = MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(blocked.clone(), |re| {
-            re.replace_all(&blocked, r"$1\$2$3").into_owned()
-        });
+    let inlined = MARKDOWN_INLINE.as_ref().map_or_else(
+        || indented_away.clone(),
+        |re| re.replace_all(&indented_away, r"\$0").into_owned(),
+    );
+    let blocked = MARKDOWN_BLOCK_START.as_ref().map_or_else(
+        || inlined.clone(),
+        |re| re.replace_all(&inlined, r"\$0").into_owned(),
+    );
+    let listed = MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || blocked.clone(),
+        |re| re.replace_all(&blocked, r"$1\$2$3").into_owned(),
+    );
     escape_backticks(&listed)
 }
 
@@ -36,7 +35,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -68,7 +71,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
@@ -103,7 +106,7 @@ impl MarkdownDescription {
         self.last_is_inline = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let parts: Vec<String> = facts
             .iter()
             .flatten()
@@ -113,7 +116,7 @@ impl MarkdownDescription {
         self.add_inline(Some(parts.join(" · ")));
     }
 
-    pub fn links(&mut self, links: &[(String, String)], label: &str) {
+    pub(crate) fn links(&mut self, links: &[(String, String)], label: &str) {
         let items: Vec<String> = links
             .iter()
             .filter(|(_, url)| !url.trim().is_empty())
@@ -122,7 +125,7 @@ impl MarkdownDescription {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

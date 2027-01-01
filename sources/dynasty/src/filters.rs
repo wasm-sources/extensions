@@ -3,14 +3,14 @@ use ext_common::api::Filter;
 const SORT_TITLE: &str = "Ordenar por";
 const GENRE_TITLE: &str = "Género (Ignorado si hay texto en la búsqueda)";
 
-pub const SORT_VALUES: &[(&str, &str)] = &[
+pub(crate) const SORT_VALUES: &[(&str, &str)] = &[
     ("Recientes", "newest"),
     ("Populares", "popular"),
     ("Valorados", "rating"),
     ("A - Z", "az"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Todos", ""),
     ("Acción", "accion"),
     ("Artes Marciales", "artes-marciales"),
@@ -45,7 +45,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Yuri", "yuri"),
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: SORT_TITLE.to_owned(),
@@ -66,11 +66,11 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub fn sort_slug(state: usize) -> &'static str {
+pub(crate) fn sort_slug(state: usize) -> &'static str {
     SORT_VALUES.get(state).map_or("popular", |(_, slug)| slug)
 }
 
-pub fn genre_slug(state: usize) -> Option<&'static str> {
+pub(crate) fn genre_slug(state: usize) -> Option<&'static str> {
     GENRES
         .get(state)
         .map(|(_, slug)| *slug)

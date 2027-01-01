@@ -5,7 +5,7 @@ use serde_json::{Map, Value};
 
 const MAX_DEPTH: usize = 512;
 
-pub fn root_data(stream: &Value) -> Result<Value, SourceError> {
+pub(crate) fn root_data(stream: &Value) -> Result<Value, SourceError> {
     let entries = stream
         .as_array()
         .ok_or_else(|| other("turbo stream is not a JSON array"))?;
@@ -34,7 +34,7 @@ impl Decoder<'_> {
         if index < 0 {
             return Ok(Value::Null);
         }
-        let position = usize::try_from(index).map_err(|_| other("negative turbo index"))?;
+        let position = usize::try_from(index).map_err(|_error| other("negative turbo index"))?;
         if let Some(value) = self.memo.get(&position) {
             return Ok(value.clone());
         }
@@ -61,7 +61,9 @@ impl Decoder<'_> {
                 }
                 Value::Object(decoded)
             }
-            primitive => primitive.clone(),
+            primitive @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+                primitive.clone()
+            }
         };
         self.memo.insert(position, value.clone());
         Ok(value)
@@ -86,7 +88,7 @@ fn index_of(value: &Value) -> Result<i64, SourceError> {
     let parsed = match value {
         Value::Number(number) => number.as_i64(),
         Value::String(text) => text.parse::<i64>().ok(),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     };
     parsed.ok_or_else(|| other(format!("turbo value {value} is not an index")))
 }

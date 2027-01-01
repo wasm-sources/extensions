@@ -63,7 +63,7 @@ fn first_char(text: &str) -> char {
 }
 
 #[must_use]
-pub fn decompress_from_base64(input: &str) -> String {
+pub(crate) fn decompress_from_base64(input: &str) -> String {
     let mut data = Context::new(input, 32);
     let mut dictionary: Vec<String> = (0..3).map(|index| index.to_string()).collect();
     let mut result = String::new();
@@ -130,7 +130,7 @@ pub fn decompress_from_base64(input: &str) -> String {
         }
         let code_index = usize::try_from(code).unwrap_or(usize::MAX);
         let entry = match code_index.cmp(&dictionary.len()) {
-            std::cmp::Ordering::Less => dictionary[code_index].clone(),
+            std::cmp::Ordering::Less => dictionary.get(code_index).cloned().unwrap_or_default(),
             std::cmp::Ordering::Equal => format!("{w}{}", first_char(&w)),
             std::cmp::Ordering::Greater => return String::new(),
         };
@@ -157,7 +157,7 @@ mod tests {
 
     #[test]
     fn does_not_panic_on_invalid_input() {
-        let _ = decompress_from_base64("");
-        let _ = decompress_from_base64("!!!");
+        let _decoded = decompress_from_base64("");
+        let _decoded = decompress_from_base64("!!!");
     }
 }

@@ -13,25 +13,25 @@ const TAG_POSITION: i32 = 4;
 const CACHE_AGE_MS: i64 = 3 * 24 * 60 * 60 * 1_000;
 
 #[derive(Clone)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: String,
     pub value: String,
 }
 
 #[derive(Default)]
-pub struct FilterCache {
+pub(crate) struct FilterCache {
     pub tags: Option<Vec<Tag>>,
     fetched_at: i64,
     failed_attempts: u8,
 }
 
 impl FilterCache {
-    pub fn needs_refresh(&self, now: i64) -> bool {
+    pub(crate) fn needs_refresh(&self, now: i64) -> bool {
         self.failed_attempts < 3
             && (self.tags.is_none() || now.saturating_sub(self.fetched_at) > CACHE_AGE_MS)
     }
 
-    pub fn record(&mut self, result: Result<Vec<Tag>, SourceError>, now: i64) {
+    pub(crate) fn record(&mut self, result: Result<Vec<Tag>, SourceError>, now: i64) {
         match result {
             Ok(tags) => {
                 self.tags = Some(tags);
@@ -43,7 +43,7 @@ impl FilterCache {
     }
 }
 
-pub fn build_filters(tags: Option<&[Tag]>) -> Vec<Filter> {
+pub(crate) fn build_filters(tags: Option<&[Tag]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Header {
             name: "Filters ignored with text search".to_owned(),
@@ -97,14 +97,14 @@ struct GridFilter<'a> {
     ord: &'a str,
 }
 
-pub fn tag_changes(filters: &[FilterChange]) -> impl Iterator<Item = &FilterChange> {
+pub(crate) fn tag_changes(filters: &[FilterChange]) -> impl Iterator<Item = &FilterChange> {
     filters
         .iter()
         .filter(|change| change.position == TAG_POSITION)
         .filter_map(|change| change.group_change.as_deref())
 }
 
-pub fn grid_content(filters: &[FilterChange], tags: &[Tag]) -> Result<String, SourceError> {
+pub(crate) fn grid_content(filters: &[FilterChange], tags: &[Tag]) -> Result<String, SourceError> {
     let mut checked = vec![false; tags.len()];
     for change in tag_changes(filters) {
         if let Some(state) = change.check_box_state

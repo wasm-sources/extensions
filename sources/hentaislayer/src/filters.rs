@@ -77,7 +77,13 @@ pub fn query_pairs(
                     pairs.push(("genre[]", checked));
                 }
             }
-            _ => {}
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. } => {}
         }
     }
     pairs

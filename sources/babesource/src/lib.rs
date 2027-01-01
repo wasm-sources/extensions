@@ -26,7 +26,7 @@ const BASE_URL: &str = "https://babesource.com";
 const SOURCE_ID: i64 = 1_392_050_123_569_941_796;
 const GATE_PATH: &str = "searchgate.php";
 const SORT_NAME: &str = "Sort (Top rated: all galleries only)";
-const SORT_OPTIONS: &[SortOption] = &[
+const SORT_OPTIONS: &[SortOption; 3] = &[
     SortOption {
         title: "Most viewed",
         global_path: "most-viewed",
@@ -298,7 +298,7 @@ impl Source for BabeSource {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

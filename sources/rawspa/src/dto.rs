@@ -8,14 +8,14 @@ use url::Url;
 use crate::markdown::build_description;
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub manga_list: Vec<MangaDto>,
     pub pagi: PagiDto,
 }
 
 impl MangaListDto {
     #[must_use]
-    pub fn into_mangas_page(self) -> MangasPage {
+    pub(crate) fn into_mangas_page(self) -> MangasPage {
         MangasPage {
             mangas: self
                 .manga_list
@@ -28,7 +28,7 @@ impl MangaListDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(rename = "manga_id")]
     pub id: i32,
     #[serde(rename = "manga_name")]
@@ -39,7 +39,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn into_s_manga(self) -> SManga {
+    pub(crate) fn into_s_manga(self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.name),
@@ -50,17 +50,17 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagiDto {
+pub(crate) struct PagiDto {
     pub button: ButtonDto,
 }
 
 #[derive(Deserialize)]
-pub struct ButtonDto {
+pub(crate) struct ButtonDto {
     pub next: i32,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailResponseDto {
+pub(crate) struct MangaDetailResponseDto {
     pub detail: MangaDetailDto,
     pub authors: Vec<AuthorDto>,
     pub tags: Vec<TagDto>,
@@ -69,12 +69,12 @@ pub struct MangaDetailResponseDto {
 
 impl MangaDetailResponseDto {
     #[must_use]
-    pub fn manga_id(&self) -> i32 {
+    pub(crate) fn manga_id(&self) -> i32 {
         self.detail.id
     }
 
     #[must_use]
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         let author = join_non_empty(self.authors.iter().map(|a| a.author_name.as_str()));
         let genre = {
             let joined = self
@@ -111,7 +111,7 @@ impl MangaDetailResponseDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailDto {
+pub(crate) struct MangaDetailDto {
     #[serde(rename = "manga_id")]
     pub id: i32,
     #[serde(rename = "manga_name")]
@@ -129,17 +129,17 @@ pub struct MangaDetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct AuthorDto {
+pub(crate) struct AuthorDto {
     pub author_name: String,
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub tag_name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "chapter_title")]
     pub title: Option<String>,
     #[serde(rename = "chapter_number")]
@@ -150,12 +150,12 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn number(&self) -> String {
+    pub(crate) fn number(&self) -> String {
         format_chapter_number(self.number)
     }
 
     #[must_use]
-    pub fn to_s_chapter(&self, chapter_url: String) -> SChapter {
+    pub(crate) fn to_s_chapter(&self, chapter_url: String) -> SChapter {
         let number = self.number();
         let name = self
             .title
@@ -178,24 +178,24 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageResponseDto {
+pub(crate) struct ChapterPageResponseDto {
     pub chapter_detail: ChapterPageDto,
 }
 
 impl ChapterPageResponseDto {
-    pub fn into_page_list(self) -> Result<Vec<Page>, SourceError> {
+    pub(crate) fn into_page_list(self) -> Result<Vec<Page>, SourceError> {
         self.chapter_detail.into_page_list()
     }
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub server: String,
     pub chapter_content: String,
 }
 
 impl ChapterPageDto {
-    pub fn into_page_list(self) -> Result<Vec<Page>, SourceError> {
+    pub(crate) fn into_page_list(self) -> Result<Vec<Page>, SourceError> {
         let selector = Selector::parse("img[data-src]")
             .map_err(|error| SourceError::Other(format!("invalid selector: {error}")))?;
         let fragment = Html::parse_fragment(&self.chapter_content);
@@ -225,7 +225,7 @@ fn join_non_empty<'a>(items: impl Iterator<Item = &'a str>) -> Option<String> {
 }
 
 #[must_use]
-pub fn format_chapter_number(number: f32) -> String {
+pub(crate) fn format_chapter_number(number: f32) -> String {
     let formatted = number.to_string();
     formatted
         .strip_suffix(".0")
@@ -234,14 +234,14 @@ pub fn format_chapter_number(number: f32) -> String {
 }
 
 #[must_use]
-pub fn parse_instant(value: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(value: Option<&str>) -> i64 {
     value
         .and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
 #[must_use]
-pub fn to_title_case(input: &str) -> String {
+pub(crate) fn to_title_case(input: &str) -> String {
     input
         .split(' ')
         .map(|word| {
@@ -301,14 +301,14 @@ mod tests {
         };
         let pages = dto.into_page_list().unwrap();
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].index, 0);
+        assert_eq!(pages.first().unwrap().index, 0);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://s3.rawuwu.net/data/000.webp")
         );
-        assert_eq!(pages[1].index, 1);
+        assert_eq!(pages.get(1).unwrap().index, 1);
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://s3.rawuwu.net/data/001.webp")
         );
     }

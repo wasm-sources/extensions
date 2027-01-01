@@ -28,7 +28,7 @@ static TITLE_PREFIX_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
     Regex::new(r"(?i)^\s*(?:(?:chapter|ch\.?)\s*[0-9.]+\s*[\p{Pd}:.]?\s*|[0-9.]+\s*:\s*)").ok()
 });
 
-const SORTS: &[(&str, &str, Option<&str>)] = &[
+const SORTS: &[(&str, &str, Option<&str>); 8] = &[
     ("Popularity", "popular", None),
     ("Top Rated", "top_rated", None),
     ("Complete & Bingeable", "bingeable", None),
@@ -243,6 +243,7 @@ fn capitalize(value: &str) -> String {
 
 fn markdown_stars(rating: f64, max: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the star count is clamped to 0..=10"
     )]
@@ -472,6 +473,7 @@ fn description(details: &SeriesDetailsDto) -> Option<String> {
 
 fn chapter_number(value: f64) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -949,7 +951,7 @@ impl Source for Chikari {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

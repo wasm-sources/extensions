@@ -34,7 +34,7 @@ fn quoted(script: &str, start: usize) -> Option<(String, usize)> {
     None
 }
 
-pub fn unpack(script: &str) -> Option<String> {
+pub(crate) fn unpack(script: &str) -> Option<String> {
     let call = script.find("}('")? + 3;
     let (data, after) = quoted(script, call)?;
     let rest = &script[after..];
@@ -63,7 +63,7 @@ pub fn unpack(script: &str) -> Option<String> {
     Some(out)
 }
 
-pub fn eval_string_expression(expression: &str) -> Option<String> {
+pub(crate) fn eval_string_expression(expression: &str) -> Option<String> {
     let mut out = String::new();
     for part in expression.split('+') {
         let part = part.trim();

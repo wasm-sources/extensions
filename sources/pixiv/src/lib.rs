@@ -99,7 +99,7 @@ pub fn encode_query_component(raw: &str) -> String {
     for byte in raw.bytes() {
         if !(0x20..0x7f).contains(&byte) || ENCODED.as_bytes().contains(&byte) {
             use std::fmt::Write as _;
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -306,7 +306,7 @@ impl Pixiv {
             url.push_str("&scd=");
             url.push_str(date);
         }
-        let _ = write!(url, "&p={page}");
+        let _formatted = write!(url, "&p={page}");
         let results: Results = self.api_json(&url).await?;
         Ok(results.illusts.filter(|illusts| !illusts.is_empty()))
     }
@@ -348,7 +348,7 @@ impl Pixiv {
     async fn user_page(&self, nick: &str, page: i32) -> Result<Option<Vec<SManga>>, SourceError> {
         let mut url = format!("{BASE_URL}/search/users?s_mode=s_usr&nick=");
         url.push_str(&encode_query_component(nick));
-        let _ = write!(url, "&i=1&comment=&p={page}");
+        let _formatted = write!(url, "&i=1&comment=&p={page}");
         let response = self
             .net
             .send(Request::get(url).header("User-Agent", DESKTOP_USER_AGENT))
@@ -395,13 +395,15 @@ impl Pixiv {
                     };
                     out.push(item);
                 }
-                if out.len() >= count || buffer.done {
+                let result = if out.len() >= count || buffer.done {
                     None
                 } else {
                     let page = buffer.page;
                     buffer.page += 1;
                     Some(page)
-                }
+                };
+                drop(sessions);
+                result
             };
             let Some(page) = next else {
                 return Ok(out);
@@ -419,6 +421,7 @@ impl Pixiv {
                     session.popular.items.extend(mangas);
                 }
             }
+            drop(sessions);
         }
     }
 
@@ -435,13 +438,15 @@ impl Pixiv {
                     };
                     out.push(item);
                 }
-                if out.len() >= count || buffer.done {
+                let result = if out.len() >= count || buffer.done {
                     None
                 } else {
                     let page = buffer.page;
                     buffer.page += 1;
                     Some(page)
-                }
+                };
+                drop(sessions);
+                result
             };
             let Some(page) = next else {
                 return Ok(out);
@@ -460,6 +465,7 @@ impl Pixiv {
                     session.latest.items.extend(mangas);
                 }
             }
+            drop(sessions);
         }
     }
 
@@ -476,13 +482,15 @@ impl Pixiv {
                     };
                     out.push(item);
                 }
-                if out.len() >= count || buffer.done {
+                let result = if out.len() >= count || buffer.done {
                     None
                 } else {
                     let page = buffer.page;
                     buffer.page += 1;
                     Some(page)
-                }
+                };
+                drop(sessions);
+                result
             };
             let Some(page) = next else {
                 return Ok(out);
@@ -499,6 +507,7 @@ impl Pixiv {
                     session.search.items.extend(filtered);
                 }
             }
+            drop(sessions);
         }
     }
 
@@ -515,13 +524,15 @@ impl Pixiv {
                     };
                     out.push(item);
                 }
-                if out.len() >= count || buffer.done {
+                let result = if out.len() >= count || buffer.done {
                     None
                 } else {
                     let page = buffer.page;
                     buffer.page += 1;
                     Some(page)
-                }
+                };
+                drop(sessions);
+                result
             };
             let Some(page) = next else {
                 return Ok(out);
@@ -533,6 +544,7 @@ impl Pixiv {
                 None => session.user.done = true,
                 Some(mangas) => session.user.items.extend(mangas),
             }
+            drop(sessions);
         }
     }
 
@@ -549,6 +561,7 @@ impl Pixiv {
             0.0
         } else {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "hit rate only steers the window"
             )]
@@ -558,7 +571,11 @@ impl Pixiv {
         let estimated = if hit_rate > 0.0 {
             #[expect(clippy::cast_precision_loss, reason = "target result count is small")]
             #[expect(clippy::cast_possible_truncation, reason = "window size stays small")]
-            #[expect(clippy::cast_sign_loss, reason = "hit rate is positive")]
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_sign_loss,
+                reason = "hit rate is positive"
+            )]
             let window = (TARGET_RESULTS as f64 / hit_rate) as usize;
             window.clamp(RESULTS_PER_PAGE, MAX_WINDOW_SIZE)
         } else {
@@ -595,6 +612,7 @@ impl Pixiv {
             } else {
                 return Err(SourceError::Other(format!("unexpected page {page}")));
             }
+            drop(sessions);
         }
         let mangas = self.take_user(TARGET_RESULTS, &nick).await?;
         Ok(MangasPage {
@@ -717,6 +735,7 @@ impl Pixiv {
                 name: illust.title.clone().unwrap_or_else(|| "(null)".to_owned()),
                 date_upload: illust.upload_timestamp.unwrap_or(0) * 1000,
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_precision_loss,
                     reason = "chapter_number is f32 (ADR-010)"
                 )]
@@ -741,7 +760,7 @@ impl Pixiv {
             }
             url.push_str("&id=");
             url.push_str(&encode_query_component(user_id));
-            let _ = write!(url, "&p={page}");
+            let _formatted = write!(url, "&p={page}");
             let results: Results = self.api_json(&url).await?;
             let batch = results.illusts.unwrap_or_default();
             if batch.is_empty() {
@@ -759,7 +778,9 @@ impl Pixiv {
             .iter()
             .position(|size| *size == quality)
             .unwrap_or(QUALITY_ORDER.len() - 1);
-        QUALITY_ORDER[start..]
+        QUALITY_ORDER
+            .get(start..)
+            .ok_or_else(|| SourceError::Other("invalid QUALITY_ORDER index".to_owned()))?
             .iter()
             .find_map(|size| match *size {
                 "thumb_mini" => urls.thumb_mini.clone(),
@@ -906,6 +927,7 @@ impl Source for Pixiv {
             };
             session.popular_seen.clear();
             session.popular_expected = 2;
+            drop(sessions);
         } else {
             let mut sessions = lock(&SESSIONS);
             let session = sessions.entry(self.lang.clone()).or_default();
@@ -913,6 +935,7 @@ impl Source for Pixiv {
                 return Err(SourceError::Other(format!("unexpected page {page}")));
             }
             session.popular_expected += 1;
+            drop(sessions);
         }
         let mangas = self.take_popular(TARGET_RESULTS).await?;
         Ok(MangasPage {
@@ -931,6 +954,7 @@ impl Source for Pixiv {
             };
             session.latest_seen.clear();
             session.latest_expected = 2;
+            drop(sessions);
         } else {
             let mut sessions = lock(&SESSIONS);
             let session = sessions.entry(self.lang.clone()).or_default();
@@ -938,6 +962,7 @@ impl Source for Pixiv {
                 return Err(SourceError::Other(format!("unexpected page {page}")));
             }
             session.latest_expected += 1;
+            drop(sessions);
         }
         let mangas = self.take_latest(TARGET_RESULTS).await?;
         Ok(MangasPage {
@@ -982,7 +1007,9 @@ impl Source for Pixiv {
             } else {
                 return Err(SourceError::Other(format!("unexpected page {page}")));
             }
-            session.search_predicates.clone()
+            let result = session.search_predicates.clone();
+            drop(sessions);
+            result
         };
         let illusts = if predicates.is_empty() {
             self.take_search(TARGET_RESULTS).await?
@@ -1087,7 +1114,7 @@ impl Source for Pixiv {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

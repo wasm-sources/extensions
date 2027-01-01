@@ -227,7 +227,10 @@ fn genres(doc: &Html) -> Result<Option<String>, SourceError> {
     let names: Vec<String> = doc
         .select(&genre_selector)
         .map(|tag| jsoup_text(tag))
-        .map(|name| name.strip_prefix('#').map_or(name.clone(), str::to_owned))
+        .map(|name| {
+            name.strip_prefix('#')
+                .map_or_else(|| name.clone(), str::to_owned)
+        })
         .collect();
     if names.is_empty() {
         return Ok(None);
@@ -426,7 +429,7 @@ impl Source for Xiaoaitoon {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -135,8 +135,8 @@ impl Chapter {
             .as_deref()
             .unwrap_or_default()
             .replace('\u{2063}', "");
-        let (text, meta) = cleaned.split_once("banchan:").map_or(
-            (cleaned.as_str(), Metadata::default()),
+        let (text, meta) = cleaned.split_once("banchan:").map_or_else(
+            || (cleaned.as_str(), Metadata::default()),
             |(text, encoded)| {
                 let encoded = encoded.replace('+', " ");
                 let decoded = percent_encoding::percent_decode_str(&encoded).decode_utf8_lossy();
@@ -533,7 +533,7 @@ impl Source for BanchanScan {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

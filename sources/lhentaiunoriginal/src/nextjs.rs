@@ -16,7 +16,7 @@ fn parse_selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn find(
+pub(crate) fn find(
     document: &Html,
     predicate: &dyn Fn(&Value) -> bool,
 ) -> Result<Option<Value>, SourceError> {
@@ -45,7 +45,7 @@ fn find_value(payload: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Val
     match payload {
         Value::Object(map) => map.values().find_map(|child| find_value(child, predicate)),
         Value::Array(items) => items.iter().find_map(|child| find_value(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -238,7 +238,7 @@ fn resolve_refs(
         ),
         Value::String(text) => resolve_string_ref(text, chunk_cache, model_cache, resolving)
             .unwrap_or_else(|| element.clone()),
-        _ => element.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => element.clone(),
     }
 }
 
@@ -290,7 +290,7 @@ fn resolve_model_ref(
     let mut guard = resolving.clone();
     guard.insert(id.to_owned());
     let mut value = model_cache.get(id)?.clone();
-    for segment in &segments[1..] {
+    for segment in segments.iter().skip(1) {
         if let Value::String(text) = &value
             && text.starts_with('$')
         {
@@ -322,7 +322,7 @@ fn walk_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                     .and_then(|index| items.get(index))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -347,12 +347,12 @@ fn resolve_map_ref(
     let mut map = Map::new();
     for pair in resolved {
         if let Value::Array(items) = pair
-            && items.len() == 2
+            && let [key_value, map_value] = items.as_slice()
         {
-            let key = items[0]
+            let key = key_value
                 .as_str()
-                .map_or_else(|| items[0].to_string(), ToOwned::to_owned);
-            map.insert(key, items[1].clone());
+                .map_or_else(|| key_value.to_string(), ToOwned::to_owned);
+            map.insert(key, map_value.clone());
         }
     }
     Some(Value::Object(map))
@@ -392,8 +392,8 @@ mod tests {
         </body></html>"#;
         let document = Html::parse_document(html);
         let found = find(&document, &is_gallery).unwrap().unwrap();
-        assert_eq!(found["pages"], 21);
-        assert!(found["coverUrl"].is_null());
+        assert_eq!(*found.get("pages").unwrap(), 21);
+        assert!(found.get("coverUrl").unwrap().is_null());
     }
 
     #[test]
@@ -401,7 +401,7 @@ mod tests {
         let html = r#"<html><body><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"manga":{"id":"1322034","sourceId":"1"}}}}</script></body></html>"#;
         let document = Html::parse_document(html);
         let found = find(&document, &is_gallery).unwrap().unwrap();
-        assert_eq!(found["sourceId"], "1");
+        assert_eq!(*found.get("sourceId").unwrap(), "1");
     }
 
     #[test]

@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 
 const SALT: &str = "salt";
 
-pub fn decrypt(payload: &str, key_string: &str) -> Result<String, SourceError> {
+pub(crate) fn decrypt(payload: &str, key_string: &str) -> Result<String, SourceError> {
     let trimmed = payload.trim();
     if trimmed.starts_with('{') || trimmed.starts_with('[') {
         return Ok(trimmed.to_owned());
@@ -66,7 +66,7 @@ mod tests {
     fn encode_hex(bytes: &[u8]) -> String {
         use std::fmt::Write;
         bytes.iter().fold(String::new(), |mut out, byte| {
-            let _ = write!(out, "{byte:02x}");
+            let _formatted = write!(out, "{byte:02x}");
             out
         })
     }
@@ -87,7 +87,7 @@ mod tests {
         let iv = [0x11_u8; 16];
         let plain = b"{\"sucesso\":true,\"dados\":[1,2,3]}";
         let mut buf = vec![0_u8; plain.len() + 16];
-        buf[..plain.len()].copy_from_slice(plain);
+        buf.get_mut(..plain.len()).unwrap().copy_from_slice(plain);
         let cipher = cbc::Encryptor::<Aes256>::new_from_slices(&key, &iv).unwrap();
         let encrypted = cipher
             .encrypt_padded::<Pkcs7>(&mut buf, plain.len())

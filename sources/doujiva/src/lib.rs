@@ -205,8 +205,8 @@ fn slug_from_url(url: &Url) -> Option<String> {
         .path_segments()?
         .filter(|seg| !seg.trim().is_empty())
         .collect();
-    if segments.len() >= 2 && segments[0] == "manga" {
-        Some(segments[1].to_owned())
+    if segments.len() >= 2 && *segments.first()? == "manga" {
+        Some((*segments.get(1)?).to_owned())
     } else {
         None
     }
@@ -453,7 +453,7 @@ impl Source for Doujiva {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

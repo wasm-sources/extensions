@@ -303,9 +303,9 @@ impl Source for MiMiHentai {
             && self.same_host(&url)
         {
             let parts: Vec<_> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
-            if parts.len() >= 2 && parts[0] == "truyen" {
+            if parts.len() >= 2 && *parts.first().ok_or(SourceError::NotFound)? == "truyen" {
                 let m = SManga {
-                    url: format!("/truyen/{}", parts[1]),
+                    url: format!("/truyen/{}", *parts.get(1).ok_or(SourceError::NotFound)?),
                     ..SManga::default()
                 };
                 let result = self.manga_update(m, vec![], true, false).await?;
@@ -485,7 +485,7 @@ impl Source for MiMiHentai {
     ) -> Result<Fetched, SourceError> {
         let result = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(result)
     }

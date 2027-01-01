@@ -15,7 +15,7 @@ const ITALIAN_MONTHS: [&str; 12] = [
     "dicembre",
 ];
 
-pub fn parse_chapter_date(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_chapter_date(raw: Option<&str>) -> i64 {
     raw.and_then(parse_fields)
         .and_then(|(year, month, day)| NaiveDate::from_ymd_opt(year, month, day))
         .and_then(|date| date.and_hms_opt(0, 0, 0))

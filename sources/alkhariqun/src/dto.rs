@@ -5,30 +5,30 @@ use crate::date::parse_date;
 use crate::markdown::description_from_html;
 
 #[derive(Deserialize)]
-pub struct InertiaPage<T> {
+pub(crate) struct InertiaPage<T> {
     pub props: T,
 }
 
 #[derive(Deserialize)]
-pub struct ComicsProps {
+pub(crate) struct ComicsProps {
     pub comics: Paginated,
 }
 
 #[derive(Deserialize)]
-pub struct Paginated {
+pub(crate) struct Paginated {
     pub data: Vec<ComicListDto>,
     pub meta: PaginationMeta,
 }
 
 impl Paginated {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.meta.current_page < self.meta.last_page
     }
 }
 
 #[derive(Deserialize)]
-pub struct PaginationMeta {
+pub(crate) struct PaginationMeta {
     #[serde(rename = "current_page")]
     current_page: i32,
     #[serde(rename = "last_page")]
@@ -36,12 +36,12 @@ pub struct PaginationMeta {
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     path: String,
 }
 
 #[derive(Deserialize)]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     pub slug: String,
     title: String,
     author: Option<String>,
@@ -52,7 +52,7 @@ pub struct ComicListDto {
 
 impl ComicListDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/comics/{}", self.slug),
             title: Some(self.title.clone()),
@@ -65,18 +65,18 @@ impl ComicListDto {
 }
 
 #[derive(Deserialize)]
-pub struct ComicProps {
+pub(crate) struct ComicProps {
     pub locale: String,
     pub comic: ComicDto,
 }
 
 #[derive(Deserialize)]
-pub struct ComicCategoryDto {
+pub(crate) struct ComicCategoryDto {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     slug: String,
     title: String,
     description: Option<String>,
@@ -89,7 +89,7 @@ pub struct ComicDto {
 
 impl ComicDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/comics/{}", self.slug),
             title: Some(self.title.clone()),
@@ -108,7 +108,7 @@ impl ComicDto {
     }
 
     #[must_use]
-    pub fn to_chapters(&self, locale: &str) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self, locale: &str) -> Vec<SChapter> {
         self.chapters
             .iter()
             .map(|chapter| chapter.to_schapter(&self.slug, locale))
@@ -117,7 +117,7 @@ impl ComicDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     slug: String,
     title: String,
     number: f32,
@@ -138,7 +138,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterProps {
+pub(crate) struct ChapterProps {
     #[serde(rename = "chapterImages")]
     pub chapter_images: Vec<String>,
 }

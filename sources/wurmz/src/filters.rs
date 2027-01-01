@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Update Terbaru", "update"),
     ("Komik Baru", "new"),
     ("Terlama", "old"),
@@ -11,14 +11,14 @@ pub const SORTS: &[(&str, &str)] = &[
     ("Populer Sepanjang Masa", "popular_all"),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Semua Tipe", ""),
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Semua Status", ""),
     ("Ongoing", "ongoing"),
     ("Tamat", "tamat"),
@@ -26,7 +26,7 @@ pub const STATUSES: &[(&str, &str)] = &[
     ("Drop", "drop"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Semua Genre", ""),
     ("18+", "18+"),
     ("4-Koma", "4-Koma"),
@@ -141,10 +141,10 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Zombies", "Zombies"),
 ];
 
-pub const SORT_POSITION: usize = 0;
-pub const TYPE_POSITION: usize = 1;
-pub const STATUS_POSITION: usize = 2;
-pub const GENRE_POSITION: usize = 3;
+pub(crate) const SORT_POSITION: usize = 0;
+pub(crate) const TYPE_POSITION: usize = 1;
+pub(crate) const STATUS_POSITION: usize = 2;
+pub(crate) const GENRE_POSITION: usize = 3;
 
 fn select(name: &str, table: &[(&str, &str)]) -> Filter {
     Filter::Select {
@@ -155,7 +155,7 @@ fn select(name: &str, table: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Urutkan", SORTS),
         select("Tipe", TYPES),
@@ -165,7 +165,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected<'a>(
+pub(crate) fn selected<'a>(
     changes: &[FilterChange],
     position: usize,
     table: &'a [(&str, &'a str)],
@@ -223,7 +223,7 @@ mod tests {
         let list = filters();
         assert_eq!(list.len(), 4);
         assert!(
-            matches!(&list[3], Filter::Select { name, values, .. } if name == "Genre" && values.len() == GENRES.len())
+            matches!(list.get(3).unwrap(), Filter::Select { name, values, .. } if name == "Genre" && values.len() == GENRES.len())
         );
     }
 }

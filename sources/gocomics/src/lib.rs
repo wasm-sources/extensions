@@ -301,6 +301,7 @@ fn chapter_number(date: NaiveDate) -> f32 {
     let epoch = NaiveDate::from_ymd_opt(1970, 1, 1);
     let days = epoch.map_or(0, |epoch| date.signed_duration_since(epoch).num_days());
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are small epoch-day based f32 values"
     )]
@@ -488,7 +489,7 @@ impl Source for GoComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

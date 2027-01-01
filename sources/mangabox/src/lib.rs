@@ -256,7 +256,10 @@ impl MangaBox {
         })
     }
 
-    #[allow(clippy::too_many_lines)]
+    #[expect(
+        clippy::too_many_lines,
+        reason = "Keep the site-specific parsing branches together"
+    )]
     fn parse_manga_details(&self, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         let legacy = self.use_legacy();
         let mut manga = SManga {
@@ -366,7 +369,7 @@ impl MangaBox {
         .map(|s| {
             ALT_PREFIX_RE
                 .as_ref()
-                .map_or(s.clone(), |re| re.replace(&s, "").into_owned())
+                .map_or_else(|| s.clone(), |re| re.replace(&s, "").into_owned())
         });
 
         let desc_sel = if legacy {
@@ -724,7 +727,10 @@ impl Source for MangaBox {
             }
 
             if !chapter_images.is_empty() && !cdns.is_empty() {
-                if let Ok(base_cdn) = Url::parse(&cdns[0]) {
+                if let Ok(base_cdn) = Url::parse(
+                    cdns.first()
+                        .ok_or_else(|| SourceError::Other("invalid cdns index".to_owned()))?,
+                ) {
                     chapter_images
                         .into_iter()
                         .map(|path| {
@@ -785,7 +791,7 @@ impl Source for MangaBox {
         {
             let fetched = resp.into_fetched();
             if let Some(tx) = progress {
-                let _ = tx.send(100).await;
+                let _progress_sent = tx.send(100).await;
             }
             return Ok(fetched);
         }
@@ -804,7 +810,7 @@ impl Source for MangaBox {
                     {
                         let fetched = resp.into_fetched();
                         if let Some(tx) = progress {
-                            let _ = tx.send(100).await;
+                            let _progress_sent = tx.send(100).await;
                         }
                         return Ok(fetched);
                     }
@@ -880,7 +886,12 @@ fn own_text(el: ElementRef<'_>) -> String {
     el.children()
         .filter_map(|c| match c.value() {
             Node::Text(t) => Some(t.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -1050,9 +1061,10 @@ pub fn normalize_search_query(query: &str) -> String {
 
 fn title_to_slug(title: &str) -> String {
     let lower = title.to_lowercase();
-    let stripped = NON_SLUG_RE
-        .as_ref()
-        .map_or(lower.clone(), |re| re.replace_all(&lower, "").into_owned());
+    let stripped = NON_SLUG_RE.as_ref().map_or_else(
+        || lower.clone(),
+        |re| re.replace_all(&lower, "").into_owned(),
+    );
     let trimmed = stripped.trim();
     let dashed = SLUG_SEP_RE.as_ref().map_or_else(
         || trimmed.to_owned(),
@@ -1082,9 +1094,10 @@ fn description_to_markdown(el: ElementRef<'_>) -> String {
             }
         }
     }
-    let collapsed = BLANK_LINES_RE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let collapsed = BLANK_LINES_RE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     collapsed.trim().to_owned()
 }
 
@@ -1114,7 +1127,11 @@ fn append_desc_children(parent: ElementRef<'_>, out: &mut String) {
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

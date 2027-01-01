@@ -235,7 +235,7 @@ impl Source for TheInterpretationOfShadows {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -259,6 +259,7 @@ fn create_manga() -> SManga {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "chapter numbers are small integers, as in the original's Int.toFloat()"
 )]

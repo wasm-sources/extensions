@@ -171,6 +171,7 @@ impl Chapter {
 
 fn chapter_number_f32(number: i32) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -185,7 +186,12 @@ fn whole_text(html: &str) -> String {
         match node.value() {
             Node::Text(part) => text.push_str(part),
             Node::Element(element) if element.name() == "br" => text.push('\n'),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     text
@@ -210,30 +216,22 @@ fn decrypt_image(key: &str, image: &mut [u8]) -> Result<(), SourceError> {
     for (index, slot) in key_set.iter_mut().enumerate() {
         let chunk: String = key.chars().skip(index * 2).take(2).collect();
         *slot = u8::from_str_radix(&chunk, 16)
-            .map_err(|_| SourceError::Other("invalid image key".to_owned()))?;
+            .map_err(|_error| SourceError::Other("invalid image key".to_owned()))?;
     }
     for (index, byte) in image.iter_mut().enumerate() {
-        *byte ^= key_set[index % 8];
+        *byte ^= *key_set
+            .get(index % 8)
+            .ok_or_else(|| SourceError::Other("invalid key_set index".to_owned()))?;
     }
     Ok(())
 }
 
 fn image_type(image: &[u8]) -> &'static str {
-    if image.len() < 4 {
-        return "webp";
-    }
-    if image[0] == 0xFF
-        && image[1] == 0xD8
-        && image[image.len() - 2] == 0xFF
-        && image[image.len() - 1] == 0xD9
-    {
-        "jpeg"
-    } else if image[0] == 0x89 && image[1] == 0x50 && image[2] == 0x4E && image[3] == 0x47 {
-        "png"
-    } else if image[0] == 0x47 && image[1] == 0x49 && image[2] == 0x46 && image[3] == 0x38 {
-        "gif"
-    } else {
-        "webp"
+    match image {
+        [0xff, 0xd8, .., 0xff, 0xd9] => "jpeg",
+        [0x89, 0x50, 0x4e, 0x47, ..] => "png",
+        [0x47, 0x49, 0x46, 0x38, ..] => "gif",
+        _ => "webp",
     }
 }
 
@@ -491,7 +489,7 @@ impl Source for NicovideoSeiga {
             None => response.into_fetched(),
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -518,8 +516,8 @@ mod tests {
     fn decrypts_with_the_key_cycles() {
         let mut image = vec![0_u8, 1, 2, 3, 4, 5, 6, 7, 8, 9];
         decrypt_image("0102030405060708", &mut image).expect("valid key");
-        assert_eq!(image[..8], [1, 3, 1, 7, 1, 3, 1, 15]);
-        assert_eq!(image[8], 9);
+        assert_eq!(*image.get(..8).unwrap(), [1, 3, 1, 7, 1, 3, 1, 15]);
+        assert_eq!(*image.get(8).unwrap(), 9);
         assert!(decrypt_image("01", &mut image).is_err());
     }
 

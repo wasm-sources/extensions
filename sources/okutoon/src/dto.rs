@@ -14,20 +14,20 @@ const STATUS_ON_HIATUS: i32 = 6;
 const DATE_FORMAT: &str = "%Y-%m-%d %H:%M:%S";
 
 #[derive(Deserialize)]
-pub struct SeriesListResponse {
+pub(crate) struct SeriesListResponse {
     pub data: Vec<SeriesDto>,
     pub meta: ListMetaDto,
 }
 
 #[derive(Deserialize)]
-pub struct ListMetaDto {
+pub(crate) struct ListMetaDto {
     pub page: i64,
     #[serde(rename = "total_pages")]
     pub total_pages: i64,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     pub title: String,
     #[serde(rename = "cover_url")]
@@ -35,12 +35,12 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     pub data: SeriesDetailsDto,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     pub slug: String,
     pub title: String,
     #[serde(rename = "cover_url")]
@@ -69,29 +69,29 @@ pub struct SeriesDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct CategoriesResponse {
+pub(crate) struct CategoriesResponse {
     pub data: Vec<CategoryDto>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct CategoryDto {
+pub(crate) struct CategoryDto {
     pub name: String,
     pub slug: String,
 }
 
 #[derive(Deserialize)]
-pub struct FormatTagDto {
+pub(crate) struct FormatTagDto {
     pub label: String,
 }
 
 #[derive(Deserialize)]
-pub struct SourceCreditDto {
+pub(crate) struct SourceCreditDto {
     pub name: String,
     pub url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub slug: String,
     pub title: String,
     #[serde(rename = "sort_number", default = "default_sort_number")]
@@ -103,17 +103,17 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub data: ChapterData,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "image_url")]
     pub image_url: String,
 }
@@ -123,7 +123,7 @@ fn default_sort_number() -> f32 {
 }
 
 impl SeriesDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/{}", self.slug),
             title: Some(self.title.clone()),
@@ -142,7 +142,7 @@ impl SeriesDto {
 }
 
 impl SeriesDetailsDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let author = self.author.clone().filter(|author| author != "Bilinmiyor");
         let mut genres: Vec<String> = Vec::new();
         if let Some(kind) = self.kind.as_deref() {
@@ -166,7 +166,7 @@ impl SeriesDetailsDto {
         }
     }
 
-    pub fn to_chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self) -> Vec<SChapter> {
         let group = self
             .source_credit
             .as_ref()
@@ -221,7 +221,12 @@ impl SeriesDetailsDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, series_slug: &str, series_ai: bool, group: Option<&str>) -> SChapter {
+    pub(crate) fn to_schapter(
+        &self,
+        series_slug: &str,
+        series_ai: bool,
+        group: Option<&str>,
+    ) -> SChapter {
         let name = if series_ai || self.is_ai_translated {
             format!("{} AI", self.title)
         } else {
@@ -270,6 +275,7 @@ fn rating_number(rating: f64) -> String {
 fn rating_stars(rating: f64, max: f64) -> String {
     let scaled = (rating * 10.0 / max - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]

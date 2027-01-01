@@ -10,7 +10,7 @@ const MINUTE: i64 = 60 * SECOND;
 const HOUR: i64 = 60 * MINUTE;
 const DAY: i64 = 24 * HOUR;
 
-pub fn parse_relative_date(text: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(text: Option<&str>, now_ms: i64) -> i64 {
     let Some(text) = text else {
         return 0;
     };

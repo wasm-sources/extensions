@@ -5,21 +5,21 @@ use ext_common::api::SManga;
 use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
-pub struct Response<T> {
+pub(crate) struct Response<T> {
     pub code: i64,
     pub message: String,
     pub results: T,
 }
 
 #[derive(Deserialize)]
-pub struct ComicList {
+pub(crate) struct ComicList {
     list: Vec<Comic>,
     total: i64,
     offset: i64,
 }
 
 impl ComicList {
-    pub fn to_mangas_page(&self) -> (Vec<SManga>, bool) {
+    pub(crate) fn to_mangas_page(&self) -> (Vec<SManga>, bool) {
         let mangas = self.list.iter().map(Comic::to_smanga).collect();
         (
             mangas,
@@ -29,7 +29,7 @@ impl ComicList {
 }
 
 #[derive(Deserialize)]
-pub struct Comic {
+pub(crate) struct Comic {
     name: String,
     #[serde(rename = "path_word")]
     path_word: String,
@@ -61,7 +61,7 @@ struct ValueTag {
 }
 
 impl Comic {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.path_word.clone(),
             title: Some(self.name.clone()),
@@ -78,7 +78,7 @@ impl Comic {
         }
     }
 
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         let mut manga = self.to_smanga();
         let author = join_names(&self.author);
         manga.author = (!author.is_empty()).then_some(author);
@@ -132,16 +132,16 @@ fn join_tags(tags: &[&Tag]) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ComicDetails {
+pub(crate) struct ComicDetails {
     pub comic: Comic,
     pub groups: OrderedGroups,
 }
 
 #[derive(Default)]
-pub struct OrderedGroups(pub Vec<(String, Group)>);
+pub(crate) struct OrderedGroups(pub Vec<(String, Group)>);
 
 impl OrderedGroups {
-    pub fn iter(&self) -> std::slice::Iter<'_, (String, Group)> {
+    pub(crate) fn iter(&self) -> std::slice::Iter<'_, (String, Group)> {
         self.0.iter()
     }
 }
@@ -177,20 +177,20 @@ impl<'de> Deserialize<'de> for OrderedGroups {
 }
 
 #[derive(Deserialize)]
-pub struct Group {
+pub(crate) struct Group {
     #[serde(rename = "path_word")]
     pub path_word: String,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     pub list: Vec<Chapter>,
     pub total: i64,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     uuid: String,
     name: String,
     #[serde(rename = "comic_path_word")]
@@ -200,7 +200,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn to_schapter(&self, group: &Group) -> ext_common::api::SChapter {
+    pub(crate) fn to_schapter(&self, group: &Group) -> ext_common::api::SChapter {
         let name = if group.path_word == "default" {
             self.name.clone()
         } else {
@@ -219,18 +219,18 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResult {
+pub(crate) struct ChapterResult {
     #[serde(rename = "is_lock")]
     pub is_lock: bool,
     pub chapter: ChapterContents,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterContents {
+pub(crate) struct ChapterContents {
     pub contents: Vec<Image>,
 }
 
 #[derive(Deserialize)]
-pub struct Image {
+pub(crate) struct Image {
     pub url: String,
 }

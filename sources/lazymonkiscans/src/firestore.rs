@@ -5,7 +5,7 @@ use serde_json::{Map, Value};
 
 const REST_URL: &str = "https://firestore.googleapis.com/v1";
 
-pub struct Document {
+pub(crate) struct Document {
     pub id: String,
     pub fields: Map<String, Value>,
 }
@@ -19,7 +19,7 @@ struct ListResponse {
 }
 
 #[must_use]
-pub fn document_url(project: &str, path: &str, key: &str, mask: &[&str]) -> String {
+pub(crate) fn document_url(project: &str, path: &str, key: &str, mask: &[&str]) -> String {
     let mut url =
         format!("{REST_URL}/projects/{project}/databases/(default)/documents/{path}?key={key}");
     for field in mask {
@@ -29,7 +29,7 @@ pub fn document_url(project: &str, path: &str, key: &str, mask: &[&str]) -> Stri
     url
 }
 
-pub async fn get_document(
+pub(crate) async fn get_document(
     net: &Net,
     project: &str,
     path: &str,
@@ -45,7 +45,7 @@ pub async fn get_document(
     decode_document(&value)
 }
 
-pub async fn list_all_documents(
+pub(crate) async fn list_all_documents(
     net: &Net,
     project: &str,
     path: &str,
@@ -193,10 +193,13 @@ mod tests {
         });
         let document = decode_document(&value).unwrap();
         assert_eq!(document.id, "d1");
-        assert_eq!(document.fields["n"], json!(42));
-        assert_eq!(document.fields["t"], json!("2026-01-02T03:04:05Z"));
-        assert_eq!(document.fields["a"], json!(["x", null]));
-        assert_eq!(document.fields["m"], json!({"k": true}));
+        assert_eq!(*document.fields.get("n").unwrap(), json!(42));
+        assert_eq!(
+            *document.fields.get("t").unwrap(),
+            json!("2026-01-02T03:04:05Z")
+        );
+        assert_eq!(*document.fields.get("a").unwrap(), json!(["x", null]));
+        assert_eq!(*document.fields.get("m").unwrap(), json!({"k": true}));
         assert!(!document.fields.contains_key("gone"));
     }
 

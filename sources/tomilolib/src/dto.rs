@@ -3,12 +3,12 @@ use serde::Deserialize;
 const CDN_URL: &str = "https://tomilolib.s3.regru.cloud";
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct TitlesData {
+pub(crate) struct TitlesData {
     #[serde(default)]
     pub titles: Vec<TitleData>,
     #[serde(default)]
@@ -16,7 +16,7 @@ pub struct TitlesData {
 }
 
 #[derive(Deserialize)]
-pub struct Pagination {
+pub(crate) struct Pagination {
     #[serde(default = "one")]
     pub page: i32,
     #[serde(default = "one")]
@@ -37,7 +37,7 @@ const fn one() -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct TitleData {
+pub(crate) struct TitleData {
     #[serde(default, rename = "_id")]
     pub id: String,
     #[serde(default)]
@@ -63,11 +63,11 @@ pub struct TitleData {
 }
 
 impl TitleData {
-    pub fn thumbnail(&self) -> String {
+    pub(crate) fn thumbnail(&self) -> String {
         resolve_image_url(self.cover_image.as_deref())
     }
 
-    pub fn description(&self) -> String {
+    pub(crate) fn description(&self) -> String {
         let mut out = String::new();
         let description = self.description.trim();
         if !description.is_empty() {
@@ -91,7 +91,7 @@ impl TitleData {
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersData {
+pub(crate) struct ChaptersData {
     #[serde(default)]
     pub chapters: Vec<ChapterData>,
     #[serde(default)]
@@ -99,7 +99,7 @@ pub struct ChaptersData {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     #[serde(default, rename = "_id")]
     pub id: String,
     #[serde(default, rename = "chapterNumber")]
@@ -119,14 +119,14 @@ pub struct ChapterData {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetail {
+pub(crate) struct ChapterDetail {
     #[serde(default)]
     pub pages: Vec<String>,
     #[serde(default, rename = "isPaid")]
     pub is_paid: bool,
 }
 
-pub fn resolve_image_url(path: Option<&str>) -> String {
+pub(crate) fn resolve_image_url(path: Option<&str>) -> String {
     let Some(path) = path.filter(|value| !value.trim().is_empty()) else {
         return String::new();
     };

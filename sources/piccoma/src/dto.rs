@@ -4,19 +4,19 @@ use serde_json::{Map, Value};
 use url::Url;
 
 #[derive(Deserialize)]
-pub struct SearchResponseDto {
+pub(crate) struct SearchResponseDto {
     pub data: SearchDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct SearchDataDto {
+pub(crate) struct SearchDataDto {
     pub products: Vec<SearchProductDto>,
     #[serde(rename = "total_page")]
     pub total_page: i32,
 }
 
 #[derive(Deserialize)]
-pub struct SearchProductDto {
+pub(crate) struct SearchProductDto {
     id: i64,
     title: String,
     img: Option<String>,
@@ -27,7 +27,7 @@ pub struct SearchProductDto {
 }
 
 #[derive(Deserialize)]
-pub struct PDataDto {
+pub(crate) struct PDataDto {
     #[serde(default)]
     img: Option<Vec<PDataImageDto>>,
     #[serde(default)]
@@ -37,11 +37,11 @@ pub struct PDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct PDataImageDto {
+pub(crate) struct PDataImageDto {
     path: String,
 }
 
-pub fn to_cover_url(value: &str) -> String {
+pub(crate) fn to_cover_url(value: &str) -> String {
     let Ok(mut url) = Url::parse(value) else {
         return value.to_owned();
     };
@@ -54,18 +54,20 @@ pub fn to_cover_url(value: &str) -> String {
     if segments.len() <= 4 {
         return value.to_owned();
     }
-    "cover_x3".clone_into(&mut segments[4]);
+    if let Some(cover) = segments.get_mut(4) {
+        "cover_x3".clone_into(cover);
+    }
     url.set_path(&format!("/{}", segments.join("/")));
     url.to_string()
 }
 
 #[must_use]
-pub fn is_playable(product: &SearchProductDto) -> bool {
+pub(crate) fn is_playable(product: &SearchProductDto) -> bool {
     product.is_audio != Some(1) && product.is_anime != Some(1)
 }
 
 impl SearchProductDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -79,7 +81,7 @@ impl SearchProductDto {
 }
 
 impl PDataDto {
-    pub fn image_urls(&self) -> Vec<String> {
+    pub(crate) fn image_urls(&self) -> Vec<String> {
         let scrambled = if self.is_scrambled == Some(true) {
             "#scrambled"
         } else {
@@ -96,7 +98,7 @@ impl PDataDto {
     }
 }
 
-pub fn chapter_slug(chapter: &SChapter) -> Result<String, String> {
+pub(crate) fn chapter_slug(chapter: &SChapter) -> Result<String, String> {
     chapter
         .memo
         .get("productId")
@@ -105,7 +107,7 @@ pub fn chapter_slug(chapter: &SChapter) -> Result<String, String> {
         .ok_or_else(|| "missing product id in chapter memo".to_owned())
 }
 
-pub fn chapter_with_memo(url: String, name: String, product_id: String) -> SChapter {
+pub(crate) fn chapter_with_memo(url: String, name: String, product_id: String) -> SChapter {
     let mut memo = Map::new();
     memo.insert("productId".to_owned(), Value::String(product_id));
     SChapter {
@@ -117,7 +119,7 @@ pub fn chapter_with_memo(url: String, name: String, product_id: String) -> SChap
 }
 
 #[must_use]
-pub fn strip_title(title: &str, manga_title: Option<&str>) -> String {
+pub(crate) fn strip_title(title: &str, manga_title: Option<&str>) -> String {
     manga_title.map_or_else(
         || title.to_owned(),
         |manga_title| title.replace(manga_title, "").trim().to_owned(),
@@ -165,7 +167,7 @@ mod tests {
                 .unwrap();
         assert_eq!(plain.image_urls(), vec!["https://cdn/b.jpg"]);
         let empty: PDataDto = serde_json::from_str(r#"{"isScrambled":false}"#).unwrap();
-        assert_eq!(empty.image_urls(), [] as [String; 0]);
+        assert_eq!(empty.image_urls(), Vec::<String>::new());
     }
 
     #[test]

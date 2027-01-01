@@ -233,13 +233,13 @@ fn related_promise_id(details: &Details) -> Option<i32> {
     if array.len() != 2 {
         return None;
     }
-    if array[0].as_str() != Some("Promise") {
+    if array.first()?.as_str() != Some("Promise") {
         return None;
     }
-    let id = match &array[1] {
+    let id = match array.get(1)? {
         Value::Number(number) => number.as_i64(),
         Value::String(text) => text.trim().parse::<i64>().ok(),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     };
     id.and_then(|id| i32::try_from(id).ok())
 }
@@ -347,7 +347,7 @@ impl Source for WaManga {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

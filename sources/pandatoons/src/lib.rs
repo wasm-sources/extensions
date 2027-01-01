@@ -92,7 +92,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|node| match node.value() {
             Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
 }
@@ -373,7 +378,11 @@ impl PandaToons {
                     .split('/')
                     .filter_map(|part| part.trim().parse::<i32>().ok())
                     .collect();
-                (nums.len() == 2).then(|| nums[0] < nums[1])
+                if let [a, b] = nums.as_slice() {
+                    Some(a < b)
+                } else {
+                    None
+                }
             })
             .unwrap_or(false);
         Ok(MangasPage {
@@ -605,7 +614,7 @@ impl Source for PandaToons {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

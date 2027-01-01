@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_LABELS: &[&str] = &[
+pub(crate) const SORT_LABELS: &[&str] = &[
     "Latest update",
     "New manhwa",
     "Most view",
@@ -8,8 +8,8 @@ pub const SORT_LABELS: &[&str] = &[
     "A - Z",
     "Z - A",
 ];
-pub const STATUS_LABELS: &[&str] = &["All", "Ongoing", "On hold", "Completed"];
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const STATUS_LABELS: &[&str] = &["All", "Ongoing", "On hold", "Completed"];
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Adult", "4"),
     ("Doujinshi", "9"),
     ("Harem", "17"),
@@ -80,7 +80,7 @@ pub const GENRES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Order".to_owned(),
@@ -112,7 +112,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub const fn sort_value(index: usize) -> &'static str {
+pub(crate) const fn sort_value(index: usize) -> &'static str {
     match index {
         1 => "new",
         2 => "top",
@@ -123,7 +123,7 @@ pub const fn sort_value(index: usize) -> &'static str {
     }
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub sort: usize,
     pub status: usize,
     pub genres: Vec<bool>,
@@ -131,7 +131,7 @@ pub struct SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn accepted_genres(&self) -> String {
+    pub(crate) fn accepted_genres(&self) -> String {
         self.genres
             .iter()
             .zip(GENRES)
@@ -143,7 +143,7 @@ impl SearchState {
 }
 
 #[must_use]
-pub fn search_state(changes: &[FilterChange]) -> SearchState {
+pub(crate) fn search_state(changes: &[FilterChange]) -> SearchState {
     let mut state = SearchState {
         sort: 0,
         status: 0,

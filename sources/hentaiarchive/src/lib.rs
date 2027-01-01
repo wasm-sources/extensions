@@ -92,14 +92,24 @@ impl HentaiArchive {
                 serde_json::from_str(&r.text()).map_err(|e| SourceError::Other(e.to_string()))?;
             let n = batch.len();
             for v in batch {
-                if !v["link"]
+                if !v
+                    .pointer("/link")
+                    .unwrap_or(&serde_json::Value::Null)
                     .as_str()
                     .unwrap_or_default()
                     .contains("/category/hentai-video/")
                 {
                     result.push((
-                        v["name"].as_str().unwrap_or_default().to_owned(),
-                        v["slug"].as_str().unwrap_or_default().to_owned(),
+                        v.pointer("/name")
+                            .unwrap_or(&serde_json::Value::Null)
+                            .as_str()
+                            .unwrap_or_default()
+                            .to_owned(),
+                        v.pointer("/slug")
+                            .unwrap_or(&serde_json::Value::Null)
+                            .as_str()
+                            .unwrap_or_default()
+                            .to_owned(),
                     ));
                 }
             }
@@ -127,7 +137,7 @@ impl Source for HentaiArchive {
                 default: 0,
             }])
         } else {
-            let _ = self
+            let _preload = self
                 .categories
                 .get_or_try_init(|| self.load_categories())
                 .await;
@@ -291,7 +301,7 @@ impl Source for HentaiArchive {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }

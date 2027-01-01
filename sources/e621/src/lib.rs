@@ -66,7 +66,7 @@ pub fn encode_query_component(raw: &str) -> String {
     for byte in raw.bytes() {
         if !(0x20..0x7f).contains(&byte) || ENCODED.as_bytes().contains(&byte) {
             use std::fmt::Write as _;
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -74,6 +74,10 @@ pub fn encode_query_component(raw: &str) -> String {
     out
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "Each nonempty chunk yields six-bit indices into the 64-character alphabet"
+)]
 fn base64(raw: &[u8]) -> String {
     const ALPHABET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::with_capacity(raw.len().div_ceil(3) * 4);
@@ -182,7 +186,7 @@ impl E621 {
         .trim()
         .to_owned();
         if !query.is_empty() {
-            let _ = write!(tags, " *{}*", query.trim().replace(' ', "_"));
+            let _formatted = write!(tags, " *{}*", query.trim().replace(' ', "_"));
         }
         let order_tag = selection.order_tag_value();
         if !order_tag.is_empty() {
@@ -316,11 +320,22 @@ impl E621 {
         let prefs = self.prefs();
         #[expect(clippy::cast_precision_loss, reason = "pool sizes are small")]
         #[expect(clippy::cast_possible_truncation, reason = "pool sizes are small")]
-        #[expect(clippy::cast_sign_loss, reason = "pool sizes are positive")]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_sign_loss,
+            reason = "pool sizes are positive"
+        )]
         let cutoff = (pool.post_ids.len() as f64 * 0.2) as usize;
         let posts = if prefs.better_details {
             let start = cutoff.min(pool.post_ids.len());
-            let selected: Vec<i64> = pool.post_ids[start..].iter().copied().take(40).collect();
+            let selected: Vec<i64> = pool
+                .post_ids
+                .get(start..)
+                .ok_or_else(|| SourceError::Other("invalid post_ids index".to_owned()))?
+                .iter()
+                .copied()
+                .take(40)
+                .collect();
             self.batch_fetch_posts(&selected).await?
         } else {
             Vec::new()
@@ -397,6 +412,7 @@ impl E621 {
                         name: format!("Post #{post_id}"),
                         url: format!("/posts/{post_id}"),
                         #[expect(
+                            clippy::as_conversions,
                             clippy::cast_precision_loss,
                             reason = "chapter_number is f32 (ADR-010)"
                         )]
@@ -465,6 +481,7 @@ impl E621 {
                     name: format!("Post #{}", post.id),
                     url: format!("/posts/{}", post.id),
                     #[expect(
+                        clippy::as_conversions,
                         clippy::cast_precision_loss,
                         reason = "chapter_number is f32 (ADR-010)"
                     )]
@@ -487,6 +504,7 @@ impl E621 {
                 name: format!("{chapter_title} ({} pages)", sub.post_ids.len()),
                 url: format!("/pools/{}", sub.id),
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_precision_loss,
                     reason = "chapter_number is f32 (ADR-010)"
                 )]
@@ -712,9 +730,9 @@ impl Source for E621 {
         let chapter_url = format!("{BASE_URL}{}", chapter.url);
         let url =
             Url::parse(&chapter_url).map_err(|error| SourceError::Other(error.to_string()))?;
-        let segments: Vec<String> = url.path_segments().map_or_else(Vec::new, |segments| {
-            segments.map(ToString::to_string).collect()
-        });
+        let segments: Vec<String> = url
+            .path_segments()
+            .map_or_else(Vec::new, |segments| segments.map(str::to_owned).collect());
         let blocked_groups: Vec<Vec<String>> = if prefs.account_blocked_tags {
             self.fetch_account_blocked_tags(&prefs)
                 .await?
@@ -790,7 +808,7 @@ impl Source for E621 {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

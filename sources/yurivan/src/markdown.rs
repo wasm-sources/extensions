@@ -6,7 +6,7 @@ const SEPARATOR: &str = "---";
 const BLOCK_CHARS: &[char] = &['-', '=', ':', '|', '~', ' ', '\t'];
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (index, line) in input.split('\n').enumerate() {
         if index > 0 {
@@ -81,7 +81,11 @@ fn escape_backticks(input: &str) -> String {
     let chars: Vec<char> = input.chars().collect();
     let mut out = String::with_capacity(input.len());
     for (index, ch) in chars.iter().enumerate() {
-        if *ch == '`' && chars[index + 1..].contains(&'`') {
+        if *ch == '`'
+            && chars
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*ch);
@@ -90,6 +94,7 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before the cast"
@@ -114,7 +119,7 @@ fn format_number(value: f64) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
@@ -126,27 +131,27 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn rating(&mut self, value: f64, max: f64, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: f64, max: f64, votes: Option<i64>) {
         if !value.is_finite() {
             return;
         }
         let mut text = format!("{} {}", rating_stars(value, max), format_number(value));
         if let Some(votes) = votes {
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.add(Some(text));
     }
 
-    pub fn separator(&mut self) {
+    pub(crate) fn separator(&mut self) {
         self.add(Some(SEPARATOR.to_owned()));
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
             if section != SEPARATOR
@@ -164,7 +169,7 @@ impl MarkdownDescription {
 }
 
 #[must_use]
-pub fn parse_instant(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(raw: Option<&str>) -> i64 {
     raw.and_then(|raw| DateTime::parse_from_rfc3339(raw).ok())
         .map_or(0, |datetime| datetime.timestamp_millis())
 }

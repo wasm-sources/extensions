@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 type Models = HashMap<String, Value>;
 type Chunks = HashMap<String, String>;
 
-pub fn extract<T, F>(content_type: &str, body: &[u8], predicate: F) -> Result<T, SourceError>
+pub(crate) fn extract<T, F>(content_type: &str, body: &[u8], predicate: F) -> Result<T, SourceError>
 where
     T: DeserializeOwned,
     F: Fn(&Value) -> bool + Copy,
@@ -16,7 +16,7 @@ where
     extract_optional(content_type, body, predicate)?.ok_or_else(missing_payload)
 }
 
-pub fn extract_optional<T, F>(
+pub(crate) fn extract_optional<T, F>(
     content_type: &str,
     body: &[u8],
     predicate: F,
@@ -46,11 +46,11 @@ where
 }
 
 #[must_use]
-pub fn missing_payload() -> SourceError {
+pub(crate) fn missing_payload() -> SourceError {
     SourceError::Other("java.lang.NullPointerException: null".to_owned())
 }
 
-pub struct Flight {
+pub(crate) struct Flight {
     chunks: Chunks,
     models: Models,
     payloads: Vec<Value>,
@@ -58,7 +58,7 @@ pub struct Flight {
 
 impl Flight {
     #[must_use]
-    pub fn parse(body: &str) -> Self {
+    pub(crate) fn parse(body: &str) -> Self {
         let mut chunks = Chunks::new();
         let mut models = Models::new();
         let payloads = parse_chunks(body, &mut chunks, &mut models);
@@ -69,7 +69,7 @@ impl Flight {
         }
     }
 
-    pub fn extract<T, F>(&self, predicate: F) -> Option<T>
+    pub(crate) fn extract<T, F>(&self, predicate: F) -> Option<T>
     where
         T: DeserializeOwned,
         F: Fn(&Value) -> bool + Copy,
@@ -96,7 +96,7 @@ where
         Value::Array(items) => items
             .iter()
             .find_map(|child| find_matching(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -180,7 +180,10 @@ fn parse_chunks(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
     let mut results = Vec::new();
     let mut position = 0;
     while position < bytes.len() {
-        let Some(offset) = bytes[position..].iter().position(|byte| *byte == b':') else {
+        let Some(offset) = bytes
+            .get(position..)
+            .and_then(|rest| rest.iter().position(|byte| *byte == b':'))
+        else {
             break;
         };
         let colon = position + offset;
@@ -195,9 +198,12 @@ fn parse_chunks(body: &str, chunks: &mut Chunks, models: &mut Models) -> Vec<Val
         if position >= bytes.len() {
             break;
         }
-        if bytes[position] == b'T' {
+        if bytes.get(position) == Some(&b'T') {
             position += 1;
-            let Some(offset) = bytes[position..].iter().position(|byte| *byte == b',') else {
+            let Some(offset) = bytes
+                .get(position..)
+                .and_then(|rest| rest.iter().position(|byte| *byte == b','))
+            else {
                 break;
             };
             let comma = position + offset;
@@ -233,8 +239,7 @@ fn parse_json_at(body: &str, start: usize) -> (Option<Value>, usize) {
     let mut in_string = false;
     let mut escape = false;
     let mut index = start;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         index += 1;
         if escape {
             escape = false;
@@ -286,7 +291,7 @@ fn resolve(value: &Value, chunks: &Chunks, models: &Models, resolving: &HashSet<
         Value::String(text) => {
             resolve_string(text, chunks, models, resolving).unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => value.clone(),
     }
 }
 
@@ -368,7 +373,7 @@ fn walk_segment(value: &Value, segment: &str) -> Option<Value> {
                     .and_then(|index| items.get(index).cloned())
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -432,7 +437,7 @@ mod tests {
         let found: Value = flight
             .extract(|value| value.get("story").is_some())
             .unwrap();
-        assert_eq!(found["story"], "çay");
+        assert_eq!(*found.get("story").unwrap(), "çay");
     }
 
     #[test]
@@ -441,7 +446,7 @@ mod tests {
                        <script>self.__next_f.push([1,"\"News\"}\n"])</script>"#;
         let found: Value =
             extract("text/html", html, |value| value.get("story").is_some()).unwrap();
-        assert_eq!(found["story"], "News");
+        assert_eq!(*found.get("story").unwrap(), "News");
     }
 }
 #[cfg(test)]

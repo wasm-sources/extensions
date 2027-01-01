@@ -7,13 +7,13 @@ const LOCKED_PREFIX: &str = "🔒 ";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     pub data: Vec<ComicDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -35,7 +35,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let genre = self
             .genres
             .iter()
@@ -61,7 +61,7 @@ impl ComicDto {
         }
     }
 
-    pub fn to_schapters(&self, hide_locked: bool) -> Vec<SChapter> {
+    pub(crate) fn to_schapters(&self, hide_locked: bool) -> Vec<SChapter> {
         let mut chapters: Vec<SChapter> = self
             .episodes
             .iter()
@@ -98,7 +98,7 @@ fn description(comic: &ComicDto) -> Option<String> {
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeDto {
+pub(crate) struct EpisodeDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -117,7 +117,7 @@ pub struct EpisodeDto {
 }
 
 impl EpisodeDto {
-    pub fn to_schapter(&self, comic_slug: &str, locked: bool) -> SChapter {
+    pub(crate) fn to_schapter(&self, comic_slug: &str, locked: bool) -> SChapter {
         let mut full_name = self.title.clone();
         if let Some(episode_name) = self.episode_name.as_deref()
             && !episode_name.trim().is_empty()
@@ -145,6 +145,7 @@ impl EpisodeDto {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -153,24 +154,24 @@ fn to_f32(value: Option<f64>) -> f32 {
 }
 
 #[derive(Deserialize)]
-pub struct EpisodePagesDto {
+pub(crate) struct EpisodePagesDto {
     #[serde(default)]
     pub panels: Vec<PanelDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PanelDto {
+pub(crate) struct PanelDto {
     pub index: i32,
     pub url: String,
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub kind: String,
     pub size: String,
     pub url: String,
@@ -251,19 +252,22 @@ mod tests {
         let episodes = vec![episode(1.0, "free"), episode(2.0, "paid")];
         let hidden = comic(episodes.clone(), false).to_schapters(true);
         assert_eq!(hidden.len(), 1);
-        assert_eq!(hidden[0].name, "Episode 1");
+        assert_eq!(hidden.first().unwrap().name, "Episode 1");
         let kept = comic(episodes, false).to_schapters(false);
         assert_eq!(kept.len(), 2);
-        assert_eq!(kept[0].name, "🔒 Episode 2");
-        assert_eq!(kept[0].url, "/comics/coat-check-night/episode-2/");
-        assert!((kept[0].chapter_number - 2.0).abs() < f32::EPSILON);
+        assert_eq!(kept.first().unwrap().name, "🔒 Episode 2");
+        assert_eq!(
+            kept.first().unwrap().url,
+            "/comics/coat-check-night/episode-2/"
+        );
+        assert!((kept.first().unwrap().chapter_number - 2.0).abs() < f32::EPSILON);
     }
 
     #[test]
     fn purchased_comics_unlock_their_episodes() {
         let chapters = comic(vec![episode(1.0, "paid")], true).to_schapters(true);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "Episode 1");
+        assert_eq!(chapters.first().unwrap().name, "Episode 1");
     }
 
     #[test]
@@ -272,6 +276,9 @@ mod tests {
         pending.coming_soon = true;
         let chapters = comic(vec![pending, episode(1.0, "free")], false).to_schapters(false);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/comics/coat-check-night/episode-1/");
+        assert_eq!(
+            chapters.first().unwrap().url,
+            "/comics/coat-check-night/episode-1/"
+        );
     }
 }

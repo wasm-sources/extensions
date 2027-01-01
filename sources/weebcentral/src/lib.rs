@@ -199,13 +199,13 @@ impl Weebcentral {
         if !alternate.is_empty() {
             description.push_str("\n\nAssociated Name(s):");
             for name in alternate {
-                let _ = write!(description, "\n- {}", jsoup_text(name));
+                let _formatted = write!(description, "\n- {}", jsoup_text(name));
             }
         }
         if !trackers.is_empty() {
             description.push_str("\n\nTracker(s):");
             for (name, href) in trackers {
-                let _ = write!(description, "\n- [{name}]({href})");
+                let _formatted = write!(description, "\n- [{name}]({href})");
             }
         }
 
@@ -402,6 +402,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 and the index is small"
 )]
@@ -547,22 +548,35 @@ impl SearchState {
         );
         let mut url = format!("{BASE_URL}/search/data?text={}", query_encode(text.trim()));
         for (name, value) in [
-            ("sort", SORT_VALUES[self.sort.min(SORT_VALUES.len() - 1)]),
+            (
+                "sort",
+                (*SORT_VALUES
+                    .get(self.sort.min(SORT_VALUES.len() - 1))
+                    .unwrap_or(&SORT_VALUES[0])),
+            ),
             (
                 "order",
-                SORT_ORDER_VALUES[self.order.min(SORT_ORDER_VALUES.len() - 1)],
+                (*SORT_ORDER_VALUES
+                    .get(self.order.min(SORT_ORDER_VALUES.len() - 1))
+                    .unwrap_or(&SORT_ORDER_VALUES[0])),
             ),
             (
                 "official",
-                ANY_TRUE_FALSE[self.official.min(ANY_TRUE_FALSE.len() - 1)],
+                (*ANY_TRUE_FALSE
+                    .get(self.official.min(ANY_TRUE_FALSE.len() - 1))
+                    .unwrap_or(&ANY_TRUE_FALSE[0])),
             ),
             (
                 "anime",
-                ANY_TRUE_FALSE[self.anime.min(ANY_TRUE_FALSE.len() - 1)],
+                (*ANY_TRUE_FALSE
+                    .get(self.anime.min(ANY_TRUE_FALSE.len() - 1))
+                    .unwrap_or(&ANY_TRUE_FALSE[0])),
             ),
             (
                 "adult",
-                ANY_TRUE_FALSE[self.adult.min(ANY_TRUE_FALSE.len() - 1)],
+                (*ANY_TRUE_FALSE
+                    .get(self.adult.min(ANY_TRUE_FALSE.len() - 1))
+                    .unwrap_or(&ANY_TRUE_FALSE[0])),
             ),
         ] {
             url.push('&');
@@ -577,30 +591,38 @@ impl SearchState {
         for (index, checked) in self.status.iter().enumerate() {
             if *checked {
                 url.push_str("&included_status=");
-                url.push_str(&query_encode(STATUS_VALUES[index]));
+                url.push_str(&query_encode(
+                    STATUS_VALUES.get(index).unwrap_or(&STATUS_VALUES[0]),
+                ));
             }
         }
         for (index, checked) in self.kind.iter().enumerate() {
             if *checked {
                 url.push_str("&included_type=");
-                url.push_str(&query_encode(TYPE_VALUES[index]));
+                url.push_str(&query_encode(
+                    TYPE_VALUES.get(index).unwrap_or(&TYPE_VALUES[0]),
+                ));
             }
         }
         for (index, tri) in self.tags.iter().enumerate() {
             match tri {
                 TriState::Include => {
                     url.push_str("&included_tag=");
-                    url.push_str(&query_encode(TAG_VALUES[index]));
+                    url.push_str(&query_encode(
+                        TAG_VALUES.get(index).unwrap_or(&TAG_VALUES[0]),
+                    ));
                 }
                 TriState::Exclude => {
                     url.push_str("&excluded_tag=");
-                    url.push_str(&query_encode(TAG_VALUES[index]));
+                    url.push_str(&query_encode(
+                        TAG_VALUES.get(index).unwrap_or(&TAG_VALUES[0]),
+                    ));
                 }
                 TriState::Ignore => {}
             }
         }
-        let _ = write!(url, "&limit={FETCH_LIMIT}");
-        let _ = write!(url, "&offset={}", (page - 1) * FETCH_LIMIT);
+        let _formatted = write!(url, "&limit={FETCH_LIMIT}");
+        let _formatted = write!(url, "&offset={}", (page - 1) * FETCH_LIMIT);
         url.push_str("&display_mode=");
         url.push_str(&query_encode("Full Display"));
         url
@@ -779,7 +801,7 @@ impl Source for Weebcentral {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

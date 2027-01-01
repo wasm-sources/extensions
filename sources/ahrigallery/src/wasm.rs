@@ -6,7 +6,7 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::AhriGallery;
 
-const LANGS: &[&str] = &[
+const LANGS: &[&str; 16] = &[
     "all", "de", "en", "es", "fr", "hu", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "th", "vi",
     "zh",
 ];
@@ -14,8 +14,8 @@ const LANGS: &[&str] = &[
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(AhriGallery::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(AhriGallery::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

@@ -9,16 +9,20 @@ use sha2::{Digest, Sha256};
 
 const JPEG_QUALITY: u8 = 95;
 
-pub fn decrypt_seed(seed: &str, ticket: &str, chapter_id: &str) -> Result<String, SourceError> {
+pub(crate) fn decrypt_seed(
+    seed: &str,
+    ticket: &str,
+    chapter_id: &str,
+) -> Result<String, SourceError> {
     let parts: Vec<&str> = seed.split('.').collect();
     if parts.len() != 3 {
         return Err(SourceError::Other(
             "Invalid scramble seed format".to_owned(),
         ));
     }
-    let iv = decode_hex(parts[0])?;
-    let ciphertext = decode_hex(parts[1])?;
-    let tag = decode_hex(parts[2])?;
+    let iv = decode_hex(parts.first().ok_or(SourceError::NotFound)?)?;
+    let ciphertext = decode_hex(parts.get(1).ok_or(SourceError::NotFound)?)?;
+    let tag = decode_hex(parts.get(2).ok_or(SourceError::NotFound)?)?;
     if iv.len() != 12 {
         return Err(SourceError::Other(format!(
             "Invalid GCM IV length: {}",
@@ -66,12 +70,12 @@ fn hex_nibble(byte: u8) -> Result<u8, SourceError> {
     }
 }
 
-pub fn percent_decode(input: &str) -> String {
+pub(crate) fn percent_decode(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(hi), Some(lo)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -81,7 +85,7 @@ pub fn percent_decode(input: &str) -> String {
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -96,7 +100,7 @@ const fn hex_value(byte: u8) -> Option<u8> {
     }
 }
 
-pub fn descramble_jpeg(bytes: &[u8], seed: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble_jpeg(bytes: &[u8], seed: &str) -> Result<Vec<u8>, SourceError> {
     let reader = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("Could not guess image format: {error}")))?;
@@ -132,6 +136,7 @@ fn tile_order(cols: usize, rows: usize, seed: &str) -> Vec<usize> {
         t ^= (t ^ (t >> 7)).wrapping_mul(t | 0x3d).wrapping_add(t);
         let random = f64::from(t ^ (t >> 14)) / 4_294_967_296.0;
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             clippy::cast_possible_truncation,
             clippy::cast_sign_loss,
@@ -181,7 +186,7 @@ mod tests {
     fn to_hex(bytes: &[u8]) -> String {
         use std::fmt::Write as _;
         bytes.iter().fold(String::new(), |mut acc, b| {
-            let _ = write!(acc, "{b:02x}");
+            let _formatted = write!(acc, "{b:02x}");
             acc
         })
     }

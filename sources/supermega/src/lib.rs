@@ -182,6 +182,7 @@ impl Source for Supermega {
                 url: format!("?i={number}"),
                 name: number.to_string(),
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_precision_loss,
                     reason = "chapter_number is f32, same as Kotlin's toFloat()"
                 )]
@@ -250,7 +251,7 @@ impl Source for Supermega {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

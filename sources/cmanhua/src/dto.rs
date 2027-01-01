@@ -5,14 +5,14 @@ use serde_json::Map;
 use crate::BASE_URL;
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     slug: String,
     title: String,
     cover: String,
 }
 
 impl SearchDto {
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),

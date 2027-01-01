@@ -7,7 +7,7 @@ use ext_common::{
 use scraper::{Html, Node};
 use url::Url;
 
-pub const FAILED: &str = "頁面順序讀取失敗，請重試";
+pub(crate) const FAILED: &str = "頁面順序讀取失敗，請重試";
 const BAD_LINK: &str = "章節鏈接錯誤";
 
 impl BiliManga {
@@ -28,7 +28,7 @@ impl BiliManga {
             .ok_or_else(|| other(BAD_LINK))?;
         let target = Url::parse(&response.url)
             .and_then(|u| u.join(&path))
-            .map_err(|_| other(BAD_LINK))?;
+            .map_err(|_error| other(BAD_LINK))?;
         self.document(target.as_str()).await
     }
 
@@ -150,7 +150,7 @@ async fn eval_json(session: &dyn WebViewSession, prefix: &str) -> Result<Vec<Str
     serde_json::from_str(&raw).map_err(other)
 }
 
-pub async fn reader_order(
+pub(crate) async fn reader_order(
     source: &BiliManga,
     url: &str,
     html: &str,
@@ -167,7 +167,7 @@ pub async fn reader_order(
         },
     )
     .await
-    .map_err(|_| other(FAILED))?;
+    .map_err(|_error| other(FAILED))?;
     if urls.len() != count {
         return Err(other(FAILED));
     }

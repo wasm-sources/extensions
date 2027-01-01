@@ -44,12 +44,16 @@ fn canonicalize(component: &str, reserved: &[u8]) -> String {
     let bytes = component.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
             && let (Some(high), Some(low)) = (
-                char::from(bytes[index + 1]).to_digit(16),
-                char::from(bytes[index + 2]).to_digit(16),
+                bytes
+                    .get(index + 1)
+                    .and_then(|&b| char::from(b).to_digit(16)),
+                bytes
+                    .get(index + 2)
+                    .and_then(|&b| char::from(b).to_digit(16)),
             )
             && let Ok(decoded) = u8::try_from(high * 16 + low)
             && decoded >= 0x21
@@ -59,7 +63,7 @@ fn canonicalize(component: &str, reserved: &[u8]) -> String {
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| component.to_owned())
@@ -246,7 +250,7 @@ impl Source for PelaTeam {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

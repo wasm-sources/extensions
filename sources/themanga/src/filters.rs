@@ -106,7 +106,7 @@ const STATUS_POSITION: i32 = 0;
 const GENRE_POSITION: i32 = 1;
 const OTHER_POSITION: i32 = 3;
 
-pub struct SearchParams {
+pub(crate) struct SearchParams {
     pub status: String,
     pub genre: String,
     pub others: Vec<(&'static str, String)>,
@@ -124,7 +124,7 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Status", STATUS_OPTIONS),
         select("Genre", GENRE_OPTIONS),
@@ -145,7 +145,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn search_params(changes: &[FilterChange]) -> SearchParams {
+pub(crate) fn search_params(changes: &[FilterChange]) -> SearchParams {
     let mut params = SearchParams {
         status: String::new(),
         genre: String::new(),
@@ -204,14 +204,20 @@ mod tests {
     fn filter_list_keeps_the_original_shape() {
         let filters = filter_list();
         assert_eq!(filters.len(), 4);
-        match &filters[1] {
+        match filters.get(1).unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Genre");
                 assert_eq!(values.len(), 85);
                 assert_eq!(values.first().map(String::as_str), Some("All"));
                 assert_eq!(values.last().map(String::as_str), Some("Zombies"));
             }
-            _ => panic!("expected a select"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("expected a select"),
         }
     }
 
@@ -223,8 +229,8 @@ mod tests {
         ]);
         assert_eq!(params.status, "ongoing");
         assert_eq!(params.genre, "action");
-        assert_eq!(params.others[0].0, "rating_min");
-        assert_eq!(params.others[0].1, "");
+        assert_eq!(params.others.first().unwrap().0, "rating_min");
+        assert_eq!(params.others.first().unwrap().1, "");
     }
 
     #[test]

@@ -15,7 +15,7 @@ const FRENCH_MONTHS: [&str; 12] = [
     "décembre",
 ];
 
-pub fn parse_french_date(text: &str) -> i64 {
+pub(crate) fn parse_french_date(text: &str) -> i64 {
     let parts: Vec<&str> = text.split_whitespace().collect();
     let [day, month, year] = parts.as_slice() else {
         return 0;

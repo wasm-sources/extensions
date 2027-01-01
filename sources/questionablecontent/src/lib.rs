@@ -223,11 +223,11 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
 fn uri_encode(text: &str) -> String {
     let mut out = String::new();
     for byte in text.as_bytes() {
-        let ch = *byte as char;
+        let ch = char::from(*byte);
         if ch.is_ascii_alphanumeric() || URI_ALLOWED.contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -394,7 +394,7 @@ impl Source for Questionablecontent {
         }
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

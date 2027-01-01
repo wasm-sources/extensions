@@ -8,18 +8,18 @@ static SIZE_SEGMENT: LazyLock<Option<Regex>> =
 static SIZE_SUFFIX: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"=[swh]\d+[^/=]*$").ok());
 
-pub fn is_arabic(text: &str) -> bool {
+pub(crate) fn is_arabic(text: &str) -> bool {
     ARABIC.as_ref().is_some_and(|regex| regex.is_match(text))
 }
 
-pub fn arabic_start(text: &str) -> usize {
+pub(crate) fn arabic_start(text: &str) -> usize {
     ARABIC
         .as_ref()
         .and_then(|regex| regex.find(text))
         .map_or(text.len(), |found| found.start())
 }
 
-pub fn to_original_size(url: &str) -> String {
+pub(crate) fn to_original_size(url: &str) -> String {
     let without_segment = SIZE_SEGMENT.as_ref().map_or_else(
         || url.to_owned(),
         |regex| regex.replace(url, "/s0/$1").into_owned(),

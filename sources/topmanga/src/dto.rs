@@ -9,14 +9,14 @@ use crate::markdown::MarkdownDescription;
 const DATE_FORMAT: &str = "%b %-d, %Y";
 
 #[derive(Deserialize)]
-pub struct Card {
+pub(crate) struct Card {
     slug: String,
     title: String,
     cover: Option<String>,
 }
 
 impl Card {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -35,14 +35,14 @@ impl Card {
 }
 
 #[derive(Deserialize)]
-pub struct ListPayload {
+pub(crate) struct ListPayload {
     items: Vec<Card>,
     #[serde(rename = "hasNext")]
     has_next: bool,
 }
 
 impl ListPayload {
-    pub fn to_mangas_page(&self) -> (Vec<SManga>, bool) {
+    pub(crate) fn to_mangas_page(&self) -> (Vec<SManga>, bool) {
         (
             self.items.iter().map(Card::to_smanga).collect(),
             self.has_next,
@@ -51,7 +51,7 @@ impl ListPayload {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     number: String,
     name: String,
     #[serde(rename = "publishedAt")]
@@ -59,7 +59,7 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn to_schapter(&self, slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, slug: &str) -> SChapter {
         SChapter {
             url: format!("{slug}/{}", self.number),
             name: self.name.clone(),
@@ -79,7 +79,7 @@ struct Rating {
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     slug: String,
     title: String,
     cover: Option<String>,
@@ -106,7 +106,7 @@ pub struct Series {
 }
 
 impl Series {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let author = self.authors.join(", ");
         let mut names: Vec<String> = Vec::new();
         if let Some(kind) = self
@@ -183,12 +183,12 @@ fn format_date(timestamp_ms: i64) -> Option<String> {
 }
 
 #[derive(Deserialize)]
-pub struct Pages {
+pub(crate) struct Pages {
     pages: Vec<String>,
 }
 
 impl Pages {
-    pub fn to_pages(&self) -> Vec<ext_common::api::Page> {
+    pub(crate) fn to_pages(&self) -> Vec<ext_common::api::Page> {
         self.pages
             .iter()
             .enumerate()

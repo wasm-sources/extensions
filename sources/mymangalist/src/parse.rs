@@ -15,7 +15,7 @@ static READER: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"MYMANGALIST_READER = (\{.*\});").ok());
 
 #[derive(Clone)]
-pub struct SelectData {
+pub(crate) struct SelectData {
     label: String,
     pub parameter: String,
     pub options: Vec<(String, String)>,
@@ -23,7 +23,7 @@ pub struct SelectData {
 }
 
 impl SelectData {
-    pub fn into_filter(self) -> Filter {
+    pub(crate) fn into_filter(self) -> Filter {
         Filter::Select {
             name: self.label,
             values: self.options.into_iter().map(|(label, _)| label).collect(),
@@ -57,14 +57,14 @@ fn document_base(document: &Html, response_url: &str) -> Result<Url, SourceError
         .unwrap_or(base))
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attribute: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attribute: &str) -> String {
     el.attr(attribute)
         .filter(|value| !value.is_empty())
         .and_then(|value| base.join(value).ok())
         .map_or_else(String::new, Into::into)
 }
 
-pub fn listing(html: &str, response_url: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(html: &str, response_url: &str) -> Result<MangasPage, SourceError> {
     let document = Html::parse_document(html);
     let base = document_base(&document, response_url)?;
     let title_selector = selector(".card-copy strong")?;
@@ -105,7 +105,7 @@ pub fn listing(html: &str, response_url: &str) -> Result<MangasPage, SourceError
     })
 }
 
-pub fn filters_from_html(html: &str) -> Result<Vec<SelectData>, SourceError> {
+pub(crate) fn filters_from_html(html: &str) -> Result<Vec<SelectData>, SourceError> {
     let document = Html::parse_document(html);
     let options = selector("option")?;
     document
@@ -139,7 +139,11 @@ pub fn filters_from_html(html: &str) -> Result<Vec<SelectData>, SourceError> {
         .collect()
 }
 
-pub fn manga_details(html: &str, response_url: &str, path: &str) -> Result<SManga, SourceError> {
+pub(crate) fn manga_details(
+    html: &str,
+    response_url: &str,
+    path: &str,
+) -> Result<SManga, SourceError> {
     let document = Html::parse_document(html);
     let base = document_base(&document, response_url)?;
     let title = document
@@ -253,7 +257,7 @@ fn description(
     Ok((!description.is_empty()).then_some(description))
 }
 
-pub fn chapter_date(date: Option<&str>) -> i64 {
+pub(crate) fn chapter_date(date: Option<&str>) -> i64 {
     date.and_then(parse_date)
         .and_then(|date| date.and_hms_opt(0, 0, 0))
         .and_then(|date| Local.from_local_datetime(&date).earliest())
@@ -285,7 +289,7 @@ struct Reader {
     page_urls: Vec<String>,
 }
 
-pub fn reader_pages(html: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn reader_pages(html: &str) -> Result<Vec<Page>, SourceError> {
     let document = Html::parse_document(html);
     let script = document
         .select(&selector("script")?)
@@ -338,7 +342,7 @@ mod tests {
             r#"<script>window.MYMANGALIST_READER = {"pageUrls":["/a","/b"]};</script>"#,
         )
         .unwrap();
-        assert_eq!(pages[1].index, 1);
-        assert_eq!(pages[1].image_url.as_deref(), Some("/b"));
+        assert_eq!(pages.get(1).unwrap().index, 1);
+        assert_eq!(pages.get(1).unwrap().image_url.as_deref(), Some("/b"));
     }
 }

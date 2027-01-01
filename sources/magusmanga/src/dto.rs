@@ -13,13 +13,13 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct SeriesPageDto {
+pub(crate) struct SeriesPageDto {
     pub data: Vec<SeriesDto>,
     pub next: Option<i64>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: i64,
     pub slug: String,
     pub title: String,
@@ -31,7 +31,7 @@ pub struct SeriesDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     pub id: i64,
     pub slug: String,
     pub title: String,
@@ -50,27 +50,27 @@ pub struct SeriesDetailsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct StatsDto {
+pub(crate) struct StatsDto {
     pub average_rating: Option<f32>,
     pub review_count: i64,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
     pub slug: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub data: Vec<ChapterDto>,
     pub next_cursor: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i64,
     pub slug: String,
     pub number: f32,
@@ -80,22 +80,22 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImagesDto {
+pub(crate) struct ChapterImagesDto {
     pub images: Vec<ImageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     pub url: String,
     pub order: i32,
 }
 
 impl SeriesDto {
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.kind == "NOVEL"
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("{}#{}", self.slug, self.id),
             title: Some(self.title.clone()),
@@ -114,7 +114,7 @@ impl SeriesDto {
 }
 
 impl SeriesDetailsDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut genres = vec![capitalize(&self.kind.to_lowercase())];
         for genre in &self.genres {
             if !genres.contains(&genre.name) {
@@ -180,7 +180,7 @@ impl SeriesDetailsDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, series_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, series_slug: &str) -> SChapter {
         let number = self.number.to_string();
         let prefix = if self.requires_purchase { "🔒 " } else { "" };
         let suffix = self
@@ -213,7 +213,7 @@ fn rating_line(average: f32, votes: i64) -> Option<String> {
     ))
 }
 
-pub fn strip_invisible(text: &str) -> String {
+pub(crate) fn strip_invisible(text: &str) -> String {
     text.chars()
         .filter(|character| !matches!(character, '\u{200B}' | '\u{AD}'))
         .collect()
@@ -232,6 +232,7 @@ fn rating_number(rating: f64) -> String {
 fn rating_stars(rating: f64, max: f64) -> String {
     let scaled = (rating * 10.0 / max - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]

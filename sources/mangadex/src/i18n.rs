@@ -5,7 +5,7 @@ const MESSAGES_ES: &str = include_str!("../assets/i18n/messages_es.properties");
 const MESSAGES_PT_BR: &str = include_str!("../assets/i18n/messages_pt_br.properties");
 const MESSAGES_RU: &str = include_str!("../assets/i18n/messages_ru.properties");
 
-pub struct Intl {
+pub(crate) struct Intl {
     chosen_language: String,
     base: HashMap<&'static str, &'static str>,
     bundle: HashMap<&'static str, &'static str>,
@@ -13,7 +13,7 @@ pub struct Intl {
 
 impl Intl {
     #[must_use]
-    pub fn new(lang: &str) -> Self {
+    pub(crate) fn new(lang: &str) -> Self {
         let chosen = match lang {
             "en" | "pt-BR" | "pt" | "es" | "es-419" | "ru" => lang,
             _ => "en",
@@ -33,12 +33,12 @@ impl Intl {
     }
 
     #[must_use]
-    pub fn is_english(&self) -> bool {
+    pub(crate) fn is_english(&self) -> bool {
         self.chosen_language == "en"
     }
 
     #[must_use]
-    pub fn get(&self, key: &str) -> String {
+    pub(crate) fn get(&self, key: &str) -> String {
         self.bundle
             .get(key)
             .or_else(|| self.base.get(key))
@@ -46,17 +46,17 @@ impl Intl {
     }
 
     #[must_use]
-    pub fn format_str(&self, key: &str, arg: &str) -> String {
+    pub(crate) fn format_str(&self, key: &str, arg: &str) -> String {
         self.get(key).replacen("%s", arg, 1)
     }
 
     #[must_use]
-    pub fn format_int(&self, key: &str, arg: u16) -> String {
+    pub(crate) fn format_int(&self, key: &str, arg: u16) -> String {
         self.get(key).replacen("%d", &arg.to_string(), 1)
     }
 
     #[must_use]
-    pub fn language_display_name(&self, code: &str) -> String {
+    pub(crate) fn language_display_name(&self, code: &str) -> String {
         language_display_name(code, &self.chosen_language)
     }
 }
@@ -76,7 +76,7 @@ fn parse_properties(content: &'static str) -> HashMap<&'static str, &'static str
 }
 
 #[must_use]
-pub fn language_display_name(code: &str, locale: &str) -> String {
+pub(crate) fn language_display_name(code: &str, locale: &str) -> String {
     let base_code = code.split('-').next().unwrap_or(code);
     let localized = match locale {
         "es" | "es-419" => match base_code {

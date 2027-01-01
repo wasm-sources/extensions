@@ -14,12 +14,12 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Clone)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
     pub value: String,
 }
 
-pub fn doc_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     let base_sel = sel("base[href]")?;
@@ -33,7 +33,7 @@ pub fn doc_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     Ok(parsed)
 }
 
-pub fn to_manga(dto: &MangaDto) -> SManga {
+pub(crate) fn to_manga(dto: &MangaDto) -> SManga {
     SManga {
         url: dto.slug.clone(),
         title: Some(dto.title.clone()),
@@ -50,7 +50,7 @@ pub fn to_manga(dto: &MangaDto) -> SManga {
     }
 }
 
-pub fn parse_details(doc: &Html, base: &Url, slug: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, slug: &str) -> Result<SManga, SourceError> {
     let title = first_el(doc, "h1")?
         .map(text_of)
         .ok_or_else(|| SourceError::Other("missing h1".to_owned()))?;
@@ -80,7 +80,7 @@ pub fn parse_details(doc: &Html, base: &Url, slug: &str) -> Result<SManga, Sourc
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let rows = sel("a.chapter-row")?;
     let name_sel = sel("strong")?;
     let time_sel = sel("time")?;
@@ -108,7 +108,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = sel("img[data-reader-image]")?;
     Ok(doc
         .select(&img_sel)
@@ -122,7 +122,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn parse_genres(doc: &Html) -> Result<Vec<Genre>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html) -> Result<Vec<Genre>, SourceError> {
     let option_sel = sel("select[data-genre-select] option")?;
     Ok(doc
         .select(&option_sel)
@@ -136,7 +136,7 @@ pub fn parse_genres(doc: &Html) -> Result<Vec<Genre>, SourceError> {
         .collect())
 }
 
-pub fn jakarta_millis(value: Option<&str>) -> i64 {
+pub(crate) fn jakarta_millis(value: Option<&str>) -> i64 {
     let Some(value) = value else {
         return 0;
     };
@@ -148,7 +148,7 @@ pub fn jakarta_millis(value: Option<&str>) -> i64 {
         .map_or(0, |time| time.timestamp_millis())
 }
 
-pub fn strip_count_suffix(text: &str) -> &str {
+pub(crate) fn strip_count_suffix(text: &str) -> &str {
     let Some(inner) = text.strip_suffix(')') else {
         return text;
     };
@@ -162,7 +162,7 @@ pub fn strip_count_suffix(text: &str) -> &str {
     inner[..open].trim_end()
 }
 
-pub fn path_without_domain(absolute: &str) -> String {
+pub(crate) fn path_without_domain(absolute: &str) -> String {
     let Ok(url) = Url::parse(absolute) else {
         return absolute.to_owned();
     };
@@ -253,7 +253,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize(&raw)

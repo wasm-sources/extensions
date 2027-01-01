@@ -133,7 +133,7 @@ impl Projectsuki {
     fn prefs(&self) -> Result<MutexGuard<'_, Prefs>, SourceError> {
         self.prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))
     }
 
     async fn get_document(&self, url: String) -> Result<(Html, Url), SourceError> {
@@ -518,7 +518,7 @@ fn encode_query_value(value: &str) -> String {
         {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -750,7 +750,7 @@ impl Source for Projectsuki {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-const LISTS: &[(&str, &str)] = &[
+const LISTS: &[(&str, &str); 7] = &[
     ("今週の人気", "top/last7Days.json"),
     ("今月の人気", "top/last30Days.json"),
     ("急上昇", "top/rising.json"),
@@ -13,14 +13,14 @@ const LISTS: &[(&str, &str)] = &[
 const GENRE_FILTER_POSITION: i32 = 4;
 
 #[derive(Clone)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
     pub slug: String,
     pub id: i32,
     pub total: i32,
 }
 
-pub fn build_filter_list(genres: Option<&[Genre]>) -> Vec<Filter> {
+pub(crate) fn build_filter_list(genres: Option<&[Genre]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Select {
             name: "一覧".to_owned(),
@@ -59,7 +59,7 @@ pub fn build_filter_list(genres: Option<&[Genre]>) -> Vec<Filter> {
     filters
 }
 
-pub fn selected_list_path(filters: &[FilterChange]) -> &'static str {
+pub(crate) fn selected_list_path(filters: &[FilterChange]) -> &'static str {
     let index = filters
         .iter()
         .find(|change| change.position == 0)
@@ -69,7 +69,7 @@ pub fn selected_list_path(filters: &[FilterChange]) -> &'static str {
     LISTS.get(index).map_or(LISTS[0].1, |entry| entry.1)
 }
 
-pub fn selected_genre<'a>(
+pub(crate) fn selected_genre<'a>(
     filters: &[FilterChange],
     genres: Option<&'a [Genre]>,
 ) -> Option<&'a Genre> {

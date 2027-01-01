@@ -1,12 +1,12 @@
 use ext_common::{Request, api::SourceError};
 use url::Url;
-pub enum Fetch {
+pub(crate) enum Fetch {
     Document,
     Image,
 }
 
 impl Fetch {
-    pub fn request(&self, url: &str, base: &str) -> Result<Request, SourceError> {
+    pub(crate) fn request(&self, url: &str, base: &str) -> Result<Request, SourceError> {
         let url = Url::parse(url).map_err(|e| SourceError::Other(e.to_string()))?;
         let request = Request::get(url.as_str());
         let request = match self {

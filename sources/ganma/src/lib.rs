@@ -524,7 +524,7 @@ impl Source for Ganma {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_file(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

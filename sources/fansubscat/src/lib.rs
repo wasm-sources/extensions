@@ -263,7 +263,7 @@ impl Source for FansubsCat {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -293,7 +293,11 @@ mod tests {
 
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = FansubsCat::new(sites::site("fansubscat").unwrap(), net, clock);
+        let source = FansubsCat::new(
+            sites::site("fansubscat").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(source.api_base_url(), "https://api.fansubs.cat");
         assert_eq!(
             source.search_url(1, "love", &[])?.as_str(),

@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 use serde_json::{Map, Value};
 
-pub fn extract_nextjs_rsc(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn extract_nextjs_rsc(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
     let mut chunk_cache = HashMap::new();
     let mut model_cache = HashMap::new();
     let payloads = extract_rsc_payloads(body, &mut chunk_cache, &mut model_cache);
@@ -25,7 +25,7 @@ fn find_value(payload: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Val
     match payload {
         Value::Object(map) => map.values().find_map(|child| find_value(child, predicate)),
         Value::Array(items) => items.iter().find_map(|child| find_value(child, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -166,7 +166,7 @@ fn resolve_refs(
         ),
         Value::String(text) => resolve_string_ref(text, chunk_cache, model_cache, resolving)
             .unwrap_or_else(|| element.clone()),
-        _ => element.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => element.clone(),
     }
 }
 
@@ -218,7 +218,7 @@ fn resolve_model_ref(
     let mut guard = resolving.clone();
     guard.insert(id.to_owned());
     let mut value = model_cache.get(id)?.clone();
-    for segment in &segments[1..] {
+    for segment in segments.iter().skip(1) {
         if let Value::String(s) = &value
             && s.starts_with('$')
         {
@@ -244,7 +244,7 @@ fn walk_ref_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                 segment.parse::<usize>().ok().and_then(|idx| items.get(idx))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -269,12 +269,12 @@ fn resolve_map_ref(
     let mut map = Map::new();
     for pair in resolved {
         if let Value::Array(items) = pair
-            && items.len() == 2
+            && let [key_value, map_value] = items.as_slice()
         {
-            let key = items[0]
+            let key = key_value
                 .as_str()
-                .map_or_else(|| items[0].to_string(), ToOwned::to_owned);
-            map.insert(key, items[1].clone());
+                .map_or_else(|| key_value.to_string(), ToOwned::to_owned);
+            map.insert(key, map_value.clone());
         }
     }
     Some(Value::Object(map))
@@ -311,14 +311,20 @@ mod tests {
                 .is_some_and(|object| object.get("slug").is_some())
         })
         .unwrap();
-        assert_eq!(found["slug"].as_str(), Some("jinx"));
+        assert_eq!(found.get("slug").unwrap().as_str(), Some("jinx"));
     }
 
     #[test]
     fn resolves_outlined_model_references() {
         let body = "1:{\"name\":\"a\"}\n2:{\"ref\":\"$1\",\"list\":[\"$1:name\"]}";
         let found = extract_nextjs_rsc(body, &|value| value.get("list").is_some()).unwrap();
-        assert_eq!(found["ref"]["name"].as_str(), Some("a"));
-        assert_eq!(found["list"][0].as_str(), Some("a"));
+        assert_eq!(
+            found.get("ref").unwrap().get("name").unwrap().as_str(),
+            Some("a")
+        );
+        assert_eq!(
+            found.get("list").unwrap().get(0).unwrap().as_str(),
+            Some("a")
+        );
     }
 }

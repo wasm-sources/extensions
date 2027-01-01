@@ -272,7 +272,12 @@ fn append_text(element: ElementRef<'_>, output: &mut String) {
                     output.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -367,8 +372,12 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             continue;
         };
         if let Some(index) = files.iter().position(|known| *known == file) {
-            if names[index].is_none() {
-                names[index] = chapter_name(link, base);
+            if names
+                .get(index)
+                .ok_or_else(|| SourceError::Other("invalid names index".to_owned()))?
+                .is_none()
+            {
+                *names.get_mut(index).ok_or(SourceError::NotFound)? = chapter_name(link, base);
             }
         } else {
             files.push(file);
@@ -565,7 +574,7 @@ impl Source for TimelineComics {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -658,7 +667,7 @@ mod tests {
         let parsed: FeedResponse = serde_json::from_str(feed).unwrap_or(FeedResponse {
             feed: Feed { entry: Vec::new() },
         });
-        let manga = parsed.feed.entry[0].to_smanga();
+        let manga = parsed.feed.entry.first().unwrap().to_smanga();
         assert_eq!(manga.url, "/2015/08/homem-aranha.html");
         assert_eq!(manga.title.as_deref(), Some("Spaced"));
         assert_eq!(

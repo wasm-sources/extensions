@@ -1,6 +1,6 @@
 const BANGKOK_OFFSET_SECONDS: i64 = 7 * 3600;
 
-pub fn to_epoch_millis(text: &str) -> i64 {
+pub(crate) fn to_epoch_millis(text: &str) -> i64 {
     if text.trim().is_empty() {
         return 0;
     }

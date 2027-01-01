@@ -1,12 +1,12 @@
 use chrono::{DateTime, FixedOffset};
 
-pub fn parse_instant(value: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(value: Option<&str>) -> i64 {
     value
         .and_then(|text| DateTime::parse_from_rfc3339(text).ok())
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn format_unlock_date(value: &str) -> Option<String> {
+pub(crate) fn format_unlock_date(value: &str) -> Option<String> {
     let date = DateTime::parse_from_rfc3339(value).ok()?;
     let zone = FixedOffset::east_opt(7 * 3600)?;
     Some(date.with_timezone(&zone).format("%d/%m").to_string())

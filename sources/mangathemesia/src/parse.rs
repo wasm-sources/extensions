@@ -21,11 +21,11 @@ static CHAPTER_ID: LazyLock<Option<Regex>> =
 static IMAGE_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"["']?(?:images|imageUrls)["']?\s*[:=]\s*(\[.*?])"#).ok());
 
-pub fn captured<'a>(regex: Option<&Regex>, value: &'a str) -> Option<&'a str> {
+pub(crate) fn captured<'a>(regex: Option<&Regex>, value: &'a str) -> Option<&'a str> {
     regex?.captures(value)?.get(1).map(|m| m.as_str())
 }
 
-pub fn post_id(doc: &Html) -> Result<Option<String>, SourceError> {
+pub(crate) fn post_id(doc: &Html) -> Result<Option<String>, SourceError> {
     for script in select(doc.root_element(), "script")? {
         let code = script.text().collect::<String>();
         if let Some(id) =
@@ -37,7 +37,7 @@ pub fn post_id(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-pub fn image_attr(el: ElementRef<'_>, base: &Url, site: &Site) -> String {
+pub(crate) fn image_attr(el: ElementRef<'_>, base: &Url, site: &Site) -> String {
     if site.has(Quirk::OriginalSrc) {
         if let Some((_, value)) = el
             .value()
@@ -81,7 +81,7 @@ fn img_first(
     Ok(first(root, css)?.map_or_default(|el| image_attr(el, base, site)))
 }
 
-pub fn parse_list(doc: &Html, base: &Url, site: &Site) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_list(doc: &Html, base: &Url, site: &Site) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let mangas = select(root, &site.search_manga_selector)?
         .into_iter()
@@ -97,7 +97,11 @@ pub fn parse_list(doc: &Html, base: &Url, site: &Site) -> Result<MangasPage, Sou
     })
 }
 
-pub fn list_entry(el: ElementRef<'_>, base: &Url, site: &Site) -> Result<SManga, SourceError> {
+pub(crate) fn list_entry(
+    el: ElementRef<'_>,
+    base: &Url,
+    site: &Site,
+) -> Result<SManga, SourceError> {
     let links = select(el, "a")?;
     let mut title = attr(&links, "title").to_owned();
     let mut url = strip_domain(attr(&links, "href"));
@@ -231,11 +235,14 @@ fn creator(
         .filter(|value| !matches!(value.as_str(), "" | "-" | "N/A" | "n/a" | "Unknown")))
 }
 
-pub fn details_root<'a>(doc: &'a Html, site: &Site) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn details_root<'a>(
+    doc: &'a Html,
+    site: &Site,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     first(doc.root_element(), &site.series_details_selector)
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     doc: &Html,
     location: &Url,
     base: &Url,
@@ -422,7 +429,7 @@ fn title_genre(genre: &str, lang: &str) -> String {
     (first + chars.as_str()).trim().to_owned()
 }
 
-pub fn parse_status(value: Option<&str>, site: &Site) -> i32 {
+pub(crate) fn parse_status(value: Option<&str>, site: &Site) -> i32 {
     let lower = value.unwrap_or_default().to_lowercase();
     if site.has(Quirk::SummerToon) {
         return match lower.as_str() {
@@ -523,7 +530,7 @@ pub fn parse_status(value: Option<&str>, site: &Site) -> i32 {
     .map_or(0, |(code, _)| code)
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -653,12 +660,12 @@ pub(crate) fn chapter(
     })
 }
 
-pub fn decode64(data: &str) -> Result<String, SourceError> {
+pub(crate) fn decode64(data: &str) -> Result<String, SourceError> {
     let decoded = decode64_bytes(data)?;
     Ok(String::from_utf8_lossy(&decoded).into_owned())
 }
 
-pub fn decode64_bytes(data: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decode64_bytes(data: &str) -> Result<Vec<u8>, SourceError> {
     let compact: String = data.chars().filter(|c| !c.is_ascii_whitespace()).collect();
     let engine = if compact.ends_with('=') {
         &STANDARD
@@ -668,7 +675,7 @@ pub fn decode64_bytes(data: &str) -> Result<Vec<u8>, SourceError> {
     engine.decode(compact).map_err(|err| error(err.to_string()))
 }
 
-pub fn pages<I: IntoIterator<Item = String>>(images: I) -> Vec<Page> {
+pub(crate) fn pages<I: IntoIterator<Item = String>>(images: I) -> Vec<Page> {
     images
         .into_iter()
         .enumerate()
@@ -681,7 +688,7 @@ pub fn pages<I: IntoIterator<Item = String>>(images: I) -> Vec<Page> {
         .collect()
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -734,7 +741,7 @@ pub fn parse_pages(
     Ok(result)
 }
 
-pub fn genres(root: ElementRef<'_>) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn genres(root: ElementRef<'_>) -> Result<Vec<(String, String)>, SourceError> {
     let Some(list) = first(root, "ul.genrez")? else {
         return Ok(Vec::new());
     };
@@ -764,11 +771,11 @@ mod tests {
         let base = Url::parse("https://example.test/chapter/").unwrap();
         let pages = parse_pages(&doc, &base, &site, "https://example.test").unwrap();
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://example.test/a.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://cdn.test/b.jpg")
         );
     }

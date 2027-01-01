@@ -110,10 +110,10 @@ impl TheManga {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().map_or_else(Vec::new, Iterator::collect);
-        if segments.len() < 2 || segments[0] != "manga" {
+        if segments.len() < 2 || *segments.first().ok_or(SourceError::NotFound)? != "manga" {
             return Ok(None);
         }
-        let slug = segments[1];
+        let slug = *segments.get(1).ok_or(SourceError::NotFound)?;
         if slug.is_empty() {
             return Ok(None);
         }
@@ -249,7 +249,7 @@ fn encode_query_value(value: &str) -> String {
         {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -392,7 +392,7 @@ impl Source for TheManga {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

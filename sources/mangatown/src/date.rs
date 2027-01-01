@@ -25,7 +25,7 @@ const MONTHS: &[(&str, u32)] = &[
     ("dec", 12),
 ];
 
-pub fn parse_date(text: &str, now_millis: i64) -> i64 {
+pub(crate) fn parse_date(text: &str, now_millis: i64) -> i64 {
     if text.contains("Today") {
         return now_millis;
     }

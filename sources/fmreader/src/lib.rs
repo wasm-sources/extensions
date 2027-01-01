@@ -260,7 +260,7 @@ fn encode_query_component(input: &str, out: &mut String) {
             out.push(char::from(byte));
         } else {
             use std::fmt::Write;
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
 }
@@ -423,7 +423,7 @@ impl Source for FMReader {
             .then_some(page.url.as_str());
         let fetched = self.fetch_to_file(&url, referer).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -450,7 +450,11 @@ mod tests {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
 
-        let rawlh = FMReader::new(sites::site("rawlh").unwrap(), net.clone(), clock.clone());
+        let rawlh = FMReader::new(
+            sites::site("rawlh").unwrap(),
+            net.clone(),
+            Arc::clone(&clock),
+        );
         assert_eq!(
             rawlh.popular_url(1),
             "https://weloma.net/manga-list.html?listType=pagination&page=1&sort=views&sort_type=DESC"
@@ -467,7 +471,7 @@ mod tests {
         let love4u = FMReader::new(
             sites::site("welovemangaone").unwrap(),
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         assert_eq!(
             love4u.latest_url(1),

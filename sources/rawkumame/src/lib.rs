@@ -388,7 +388,7 @@ impl Source for RawkumaMe {
         let url = url.split_once('#').map_or(url.as_str(), |(plain, _)| plain);
         let fetched = self.fetch_to_file(url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -556,7 +556,8 @@ fn status_of(status: Option<&str>) -> i32 {
 
 fn chapter_number_text(number: f32) -> String {
     let text = number.to_string();
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 fn chapter_date(chapter: &Chapter) -> i64 {

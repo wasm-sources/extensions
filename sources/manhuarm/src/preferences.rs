@@ -61,14 +61,14 @@ impl Default for Settings {
     }
 }
 
-pub struct Preferences {
+pub(crate) struct Preferences {
     font_settings: bool,
     settings: Mutex<Settings>,
 }
 
 impl Preferences {
     #[must_use]
-    pub fn new(lang: &str) -> Self {
+    pub(crate) fn new(lang: &str) -> Self {
         Self {
             font_settings: lang != "ar",
             settings: Mutex::new(Settings::default()),
@@ -92,7 +92,7 @@ impl Preferences {
     }
 
     #[must_use]
-    pub fn list(&self) -> Vec<Preference> {
+    pub(crate) fn list(&self) -> Vec<Preference> {
         let settings = self.current();
         let mut prefs = vec![
             font_size_pref(&settings.font_size),
@@ -125,7 +125,7 @@ impl Preferences {
         prefs
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) -> Vec<Preference> {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) -> Vec<Preference> {
         let key = self.keys().get(position).copied();
         if let Ok(mut guard) = self.settings.lock() {
             apply(&mut guard, key, value);

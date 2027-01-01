@@ -288,7 +288,7 @@ impl Source for VisorMangaUnoriginal {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         if self.cached_genres().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             return Ok(vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }]);
@@ -425,7 +425,7 @@ impl Source for VisorMangaUnoriginal {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -468,10 +468,10 @@ mod tests {
         );
         let genres = parse_genres(&doc, &base).unwrap();
         assert_eq!(genres.len(), 2);
-        assert_eq!(genres[0].name, "Acción");
-        assert_eq!(genres[0].slug, "accion");
-        assert_eq!(genres[1].name, "Recuentos de la vida");
-        assert_eq!(genres[1].slug, "recuentos-de-la-vida");
+        assert_eq!(genres.first().unwrap().name, "Acción");
+        assert_eq!(genres.first().unwrap().slug, "accion");
+        assert_eq!(genres.get(1).unwrap().name, "Recuentos de la vida");
+        assert_eq!(genres.get(1).unwrap().slug, "recuentos-de-la-vida");
     }
 
     #[test]
@@ -508,10 +508,10 @@ mod tests {
                </ul>"#,
         );
         let chapters = parse_chapters(&doc, &base).unwrap();
-        assert_eq!(chapters[0].url, "x-2.00");
-        assert_eq!(chapters[0].name, "Capítulo 2.00");
-        assert_eq!(chapters[0].chapter_number, 2.0);
-        assert_eq!(chapters[1].chapter_number, 1.0);
+        assert_eq!(chapters.first().unwrap().url, "x-2.00");
+        assert_eq!(chapters.first().unwrap().name, "Capítulo 2.00");
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
     }
 
     #[test]
@@ -532,7 +532,7 @@ mod tests {
         let urls: Vec<&str> = mangas.iter().map(|manga| manga.url.as_str()).collect();
         assert_eq!(urls, vec!["x", "y"]);
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://thumbs.visormanga.com/cover/x.jpg")
         );
     }

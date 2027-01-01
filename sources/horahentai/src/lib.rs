@@ -275,7 +275,7 @@ fn gallery_chapter(
         if chapter_title.is_empty() {
             "Capítulo".to_owned()
         } else {
-            chapter_title.clone()
+            chapter_title
         }
     } else if chapter_title.is_empty() {
         label.clone()
@@ -470,7 +470,7 @@ impl Source for HoraHentai {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

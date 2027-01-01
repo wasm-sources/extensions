@@ -9,14 +9,14 @@ const SEPARATOR: &str = "---";
 
 static BLANK_LINES_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub struct MarkdownBuilder {
+pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
 }
 
 impl MarkdownBuilder {
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -54,7 +54,7 @@ impl MarkdownBuilder {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, votes: Option<i32>) -> &mut Self {
+    pub(crate) fn rating(&mut self, rating: Option<f64>, votes: Option<i32>) -> &mut Self {
         let Some(value) = rating.filter(|v| v.is_finite()) else {
             return self;
         };
@@ -62,14 +62,14 @@ impl MarkdownBuilder {
         let stars = rating_stars(value, 10.0);
         let mut text = format!("{stars} {number}");
         if let Some(count) = votes {
-            let _ = write!(text, " ({count})");
+            let _formatted = write!(text, " ({count})");
         }
         self.add(Some(text));
         self.last_is_rating = true;
         self
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
         let joined: Vec<String> = facts
             .iter()
             .filter_map(|f| f.as_deref().map(str::trim).filter(|s| !s.is_empty()))
@@ -81,7 +81,7 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         if let Some(v) = value.map(str::trim).filter(|s| !s.is_empty()) {
             self.add_inline(Some(format!(
                 "**{}:** {}",
@@ -92,12 +92,16 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn separator(&mut self) -> &mut Self {
+    pub(crate) fn separator(&mut self) -> &mut Self {
         self.add(Some(SEPARATOR.to_owned()));
         self
     }
 
-    pub fn description_html(&mut self, html: Option<&str>, keep_newlines: bool) -> &mut Self {
+    pub(crate) fn description_html(
+        &mut self,
+        html: Option<&str>,
+        keep_newlines: bool,
+    ) -> &mut Self {
         let Some(raw) = html else {
             return self;
         };
@@ -107,7 +111,7 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) -> &mut Self {
         let mut seen = HashSet::new();
         let mut lines = Vec::new();
         for t in titles {
@@ -124,7 +128,7 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
             if section != SEPARATOR
@@ -150,8 +154,13 @@ fn format_rating_number(value: f64) -> String {
     s.trim_end_matches('0').trim_end_matches('.').to_owned()
 }
 
-pub fn rating_stars(rating: f64, max: f64) -> String {
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Preserve the upstream numeric rounding and conversion rules"
+    )]
     let halves = ((rating * 10.0 / max - 0.5).ceil() as i32).clamp(0, 10) as usize;
     let full = halves / 2;
     let half = halves % 2;
@@ -164,7 +173,7 @@ pub fn rating_stars(rating: f64, max: f64) -> String {
     )
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (idx, line) in text.split('\n').enumerate() {
         if idx > 0 {
@@ -184,30 +193,36 @@ pub fn escape_markdown(text: &str) -> String {
 }
 
 fn escape_block_prefix(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&b| b == b'#').count();
         if (1..=6).contains(&hashes)
-            && (hashes == bytes.len() || line[hashes..].starts_with(char::is_whitespace))
+            && (hashes == bytes.len()
+                || line
+                    .get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && (bytes.len() == 1 || line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && (bytes.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && line
             .bytes()
             .all(|b| matches!(b, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
@@ -255,9 +270,10 @@ fn html_to_markdown(root: ElementRef<'_>, keep_newlines: bool) -> String {
         let trimmed = no_end.trim_start_matches([' ', '\t']);
         cleaned.push_str(trimmed);
     }
-    let collapsed = BLANK_LINES_RE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let collapsed = BLANK_LINES_RE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     escape_backticks(collapsed.trim())
 }
 
@@ -314,7 +330,11 @@ fn append_children(parent: ElementRef<'_>, keep_newlines: bool, out: &mut String
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

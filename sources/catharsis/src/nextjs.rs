@@ -23,7 +23,7 @@ static NEXT_DATA_SEL: LazyLock<Selector> = LazyLock::new(|| {
 });
 
 #[must_use]
-pub fn extract_series_details(html: &str, slug: &str) -> Option<Value> {
+pub(crate) fn extract_series_details(html: &str, slug: &str) -> Option<Value> {
     let doc = Html::parse_document(html);
     let mut chunk_cache = HashMap::new();
     let mut model_cache = HashMap::new();
@@ -64,7 +64,7 @@ fn find_series(value: &Value, key: &str) -> Option<Value> {
             map.values().find_map(|child| find_series(child, key))
         }
         Value::Array(items) => items.iter().find_map(|child| find_series(child, key)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -72,7 +72,7 @@ fn json_scalar_string(value: &Value) -> Option<String> {
     match value {
         Value::String(s) => Some(s.clone()),
         Value::Number(n) => Some(n.to_string()),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
@@ -176,7 +176,7 @@ fn extract_rsc_payloads(
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             pos += 1;
             let Some(rel_comma) = body[pos..].find(',') else {
                 break;
@@ -291,7 +291,7 @@ fn resolve_refs(
             resolve_string_ref(s, chunk_cache, model_cache, resolving)
                 .unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
     }
 }
 
@@ -362,7 +362,7 @@ fn walk_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                 segment.parse::<usize>().ok().and_then(|idx| items.get(idx))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -381,13 +381,13 @@ fn resolve_map_ref(
     let mut out = Map::new();
     for entry in entries {
         let resolved = resolve_refs(entry, chunk_cache, model_cache, &guard);
-        let Some(pair) = resolved.as_array().filter(|p| p.len() == 2) else {
+        let Some([raw_key, value]) = resolved.as_array().map(Vec::as_slice) else {
             continue;
         };
-        let key = pair[0]
+        let key = raw_key
             .as_str()
-            .map_or_else(|| pair[0].to_string(), str::to_owned);
-        out.insert(key, pair[1].clone());
+            .map_or_else(|| raw_key.to_string(), str::to_owned);
+        out.insert(key, value.clone());
     }
     Some(Value::Object(out))
 }
@@ -415,15 +415,24 @@ mod tests {
     fn extracts_series_from_app_router_rsc_payload() {
         let html = r#"<html><body><script>self.__next_f.push([1,"1:T5,hello2:{\"slug\":\"demo\",\"nombre\":\"$1\",\"capitulos\":[{\"numero\":1}]}\n"])</script></body></html>"#;
         let found = extract_series_details(html, "demo").unwrap();
-        assert_eq!(found["slug"], "demo");
-        assert_eq!(found["nombre"], "hello");
-        assert_eq!(found["capitulos"][0]["numero"], 1);
+        assert_eq!(*found.get("slug").unwrap(), "demo");
+        assert_eq!(*found.get("nombre").unwrap(), "hello");
+        assert_eq!(
+            *found
+                .get("capitulos")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("numero")
+                .unwrap(),
+            1
+        );
     }
 
     #[test]
     fn extracts_series_from_pages_router_next_data() {
         let html = r#"<html><body><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"series":{"slug":"demo","capitulos":[]}}}}</script></body></html>"#;
         let found = extract_series_details(html, "demo").unwrap();
-        assert_eq!(found["slug"], "demo");
+        assert_eq!(*found.get("slug").unwrap(), "demo");
     }
 }

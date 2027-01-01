@@ -224,7 +224,7 @@ impl Source for ReiManga {
     }
 
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         let manga = self
             .by_slug(slug(&url).ok_or(SourceError::NotFound)?)
             .await?;
@@ -249,7 +249,7 @@ impl Source for ReiManga {
     ) -> Result<Fetched, SourceError> {
         let image = self.image(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

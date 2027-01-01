@@ -8,14 +8,14 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub results: Vec<MangaDto>,
     #[serde(default)]
     pub next: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(default)]
     pub id: Option<i64>,
     #[serde(default, rename = "serie_id")]
@@ -25,7 +25,7 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     pub id: i64,
     pub title: String,
     pub poster: PosterDto,
@@ -46,41 +46,41 @@ pub struct MangaDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub results: Vec<ChapterDto>,
     #[serde(default)]
     pub next: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct PageListDto {
+pub(crate) struct PageListDto {
     pub serie: SerieRefDto,
     #[serde(default)]
     pub images: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SerieRefDto {
+pub(crate) struct SerieRefDto {
     pub id: i64,
 }
 
 #[derive(Deserialize)]
-pub struct PosterDto {
+pub(crate) struct PosterDto {
     pub medium: String,
 }
 
 #[derive(Deserialize)]
-pub struct StatusDto {
+pub(crate) struct StatusDto {
     pub id: i32,
 }
 
 #[derive(Deserialize)]
-pub struct AttributesDto {
+pub(crate) struct AttributesDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: i64,
     #[serde(default)]
     pub slug: String,
@@ -90,19 +90,19 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub image: String,
     pub order: i32,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub id: i64,
     pub name: String,
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self) -> Option<SManga> {
+    pub(crate) fn to_smanga(&self) -> Option<SManga> {
         let id = self.id.or(self.serie_id)?;
         Some(SManga {
             url: id.to_string(),
@@ -114,7 +114,7 @@ impl MangaDto {
 }
 
 impl MangaDetailsDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut genre: Vec<&str> = Vec::new();
         if let Some(kind) = self.kind.as_ref() {
             genre.push(kind.name.as_str());
@@ -138,7 +138,7 @@ impl MangaDetailsDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: format!("/chapters/{}/{}/", self.id, self.slug),
             name: self.chapter.clone(),
@@ -152,13 +152,13 @@ impl ChapterDto {
 }
 
 #[must_use]
-pub fn http_url(value: &str) -> Option<url::Url> {
+pub(crate) fn http_url(value: &str) -> Option<url::Url> {
     let url = url::Url::parse(value.trim()).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
 }
 
 #[must_use]
-pub fn to_app_host(url: &str) -> String {
+pub(crate) fn to_app_host(url: &str) -> String {
     const APP_HOST: &str = "appswat.com";
     let Ok(mut parsed) = url::Url::parse(url) else {
         return url.to_owned();
@@ -209,7 +209,7 @@ fn build_description(story: Option<&str>, alternative: Option<&str>) -> Option<S
 }
 
 #[must_use]
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for character in text.chars() {
         if matches!(character, '\\' | '*' | '_' | '[' | ']' | '<') {
@@ -300,7 +300,7 @@ mod tests {
             r#"{"results":[{"id":1624038,"title":"T","poster":{"medium":"https://meshmanga.com/v2/media/a.webp"}}],"next":null}"#,
         )
         .unwrap();
-        let manga = list.results[0].to_smanga().unwrap();
+        let manga = list.results.first().unwrap().to_smanga().unwrap();
         assert_eq!(manga.url, "1624038");
         assert_eq!(
             manga.thumbnail_url.as_deref(),

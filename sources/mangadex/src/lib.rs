@@ -187,7 +187,7 @@ impl MangaDex {
         self.prefs
             .lock()
             .map(|guard| guard.clone())
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))
     }
 
     async fn get_json<T: DeserializeOwned>(&self, url: &str) -> Result<T, SourceError> {
@@ -1047,7 +1047,7 @@ impl Source for MangaDex {
             let mut guard = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             guard.apply(position, value)?;
         }
         self.preferences().await

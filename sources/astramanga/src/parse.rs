@@ -16,11 +16,13 @@ fn cover_url(title: &Title, media_url: &str) -> Option<String> {
     let path = title
         .cover_image
         .as_deref()
-        .or(title.cover_versions.as_ref().and_then(|c| c.mid.as_deref()))
-        .or(title
-            .cover_versions
-            .as_ref()
-            .and_then(|c| c.high.as_deref()))?;
+        .or_else(|| title.cover_versions.as_ref().and_then(|c| c.mid.as_deref()))
+        .or_else(|| {
+            title
+                .cover_versions
+                .as_ref()
+                .and_then(|c| c.high.as_deref())
+        })?;
     Some(format!("{media_url}/{path}"))
 }
 
@@ -30,7 +32,7 @@ fn id_memo(id: i64) -> Map<String, Value> {
     memo
 }
 
-pub fn to_smanga(title: &Title, media_url: &str) -> SManga {
+pub(crate) fn to_smanga(title: &Title, media_url: &str) -> SManga {
     SManga {
         url: title.slug.clone(),
         title: Some(title.name.clone()),
@@ -41,7 +43,7 @@ pub fn to_smanga(title: &Title, media_url: &str) -> SManga {
     }
 }
 
-pub fn to_smanga_details(title: &Title, media_url: &str) -> SManga {
+pub(crate) fn to_smanga_details(title: &Title, media_url: &str) -> SManga {
     SManga {
         url: title.slug.clone(),
         title: Some(title.name.clone()),
@@ -71,15 +73,15 @@ fn description(title: &Title) -> String {
     if let Some(secondary) = title.secondary_name.as_deref()
         && !secondary.trim().is_empty()
     {
-        let _ = writeln!(out, "Альт. название: {secondary}");
+        let _formatted = writeln!(out, "Альт. название: {secondary}");
     }
     if let Some(names) = title.alternative_names.as_ref()
         && !names.is_empty()
     {
-        let _ = writeln!(out, "Другие названия: {}", names.join(", "));
+        let _formatted = writeln!(out, "Другие названия: {}", names.join(", "));
     }
     if let Some(year) = title.year {
-        let _ = writeln!(out, "Год выпуска: {year}");
+        let _formatted = writeln!(out, "Год выпуска: {year}");
     }
     if !out.is_empty() {
         out.push('\n');
@@ -133,7 +135,7 @@ fn type_name(kind: &str) -> &str {
     }
 }
 
-pub fn number_text(number: f32) -> String {
+pub(crate) fn number_text(number: f32) -> String {
     number.to_string()
 }
 
@@ -143,8 +145,9 @@ fn is_plain_chapter_name(name: &str) -> bool {
     })
 }
 
-pub fn to_schapter(chapter: &Chapter, slug: &str, translator: Option<&str>) -> SChapter {
+pub(crate) fn to_schapter(chapter: &Chapter, slug: &str, translator: Option<&str>) -> SChapter {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -152,14 +155,14 @@ pub fn to_schapter(chapter: &Chapter, slug: &str, translator: Option<&str>) -> S
     let text = number_text(number);
     let mut name = String::new();
     if let Some(volume) = chapter.volume_number {
-        let _ = write!(name, "Том {volume} ");
+        let _formatted = write!(name, "Том {volume} ");
     }
-    let _ = write!(name, "Глава {text}");
+    let _formatted = write!(name, "Глава {text}");
     if let Some(extra) = chapter.name.as_deref()
         && !extra.trim().is_empty()
         && !is_plain_chapter_name(extra)
     {
-        let _ = write!(name, " — {extra}");
+        let _formatted = write!(name, " — {extra}");
     }
     SChapter {
         url: format!("{slug}/{text}/{}", chapter.id),

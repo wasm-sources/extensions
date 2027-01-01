@@ -15,7 +15,7 @@ const MONTHS: [&str; 12] = [
 
 const MILLIS_PER_DAY: i64 = 86_400_000;
 
-pub fn parse_day_start_ms(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_day_start_ms(raw: Option<&str>) -> i64 {
     let Some(text) = raw else {
         return 0;
     };

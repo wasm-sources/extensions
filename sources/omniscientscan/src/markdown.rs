@@ -5,6 +5,7 @@ use crate::html::escape_markdown;
 fn rating_stars(rating: f64, max: f64) -> String {
     let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0);
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "clamped to 0..=10 before cast"
@@ -28,7 +29,7 @@ fn format_rating(value: f64) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -71,20 +72,20 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
         let mut text = format!("{} {}", rating_stars(value, max), format_rating(value));
         if let Some(votes) = votes {
             use std::fmt::Write as _;
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.add(Some(text));
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<&str>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -96,11 +97,11 @@ impl MarkdownDescription {
         self.add_inline(Some(joined));
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub fn field(&mut self, label: &str, values: &[String]) {
+    pub(crate) fn field(&mut self, label: &str, values: &[String]) {
         let value = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -119,7 +120,7 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -131,7 +132,7 @@ impl MarkdownDescription {
         self.add(markdown_list("Alternative Names", &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

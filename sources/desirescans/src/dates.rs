@@ -1,4 +1,4 @@
-pub fn parse_instant(raw: &str) -> i64 {
+pub(crate) fn parse_instant(raw: &str) -> i64 {
     chrono::DateTime::parse_from_rfc3339(raw).map_or(0, |moment| moment.timestamp_millis())
 }
 

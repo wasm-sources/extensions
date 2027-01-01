@@ -118,7 +118,7 @@ impl Source for Hentaifull {
         if let Some(tags) = self.cached_tags() {
             return Ok(filters::build(Some(&tags)));
         }
-        let _ = self.load_tags().await;
+        let _preload = self.load_tags().await;
         Ok(filters::build(None))
     }
 
@@ -225,7 +225,7 @@ impl Source for Hentaifull {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

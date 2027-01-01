@@ -1,6 +1,6 @@
 use crate::proto::{self, Fields};
 
-pub struct Ranking {
+pub(crate) struct Ranking {
     pub tag_id: String,
     pub tag_type: String,
     pub titles: Option<Vec<Title>>,
@@ -8,7 +8,7 @@ pub struct Ranking {
 }
 
 #[derive(Clone)]
-pub struct Title {
+pub(crate) struct Title {
     pub id: i64,
     pub name: String,
     pub thumbnail: Option<String>,
@@ -23,7 +23,7 @@ fn title(fields: &Fields<'_>) -> Option<Title> {
     })
 }
 
-pub fn rankings(fields: &Fields<'_>) -> Vec<Ranking> {
+pub(crate) fn rankings(fields: &Fields<'_>) -> Vec<Ranking> {
     proto::messages(fields, 2)
         .iter()
         .map(|ranking| {
@@ -58,7 +58,7 @@ pub fn rankings(fields: &Fields<'_>) -> Vec<Ranking> {
 }
 
 impl Ranking {
-    pub fn manga_list(&self) -> Vec<Title> {
+    pub(crate) fn manga_list(&self) -> Vec<Title> {
         if let Some(titles) = &self.titles {
             return titles.clone();
         }
@@ -80,32 +80,32 @@ impl Ranking {
     }
 }
 
-pub fn latest_titles(fields: &Fields<'_>) -> Vec<Title> {
+pub(crate) fn latest_titles(fields: &Fields<'_>) -> Vec<Title> {
     let Some(list) = proto::message(fields, 1) else {
         return Vec::new();
     };
     proto::messages(&list, 2).iter().filter_map(title).collect()
 }
 
-pub struct Details {
+pub(crate) struct Details {
     pub title: Option<Title>,
     pub authors: Option<Vec<String>>,
     pub description: Option<String>,
     pub chapters: Vec<Chapter>,
 }
 
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i64,
     pub name: String,
     pub points: Option<Points>,
     pub start_epoch: i64,
 }
 
-pub struct Points {
+pub(crate) struct Points {
     pub point: Option<i64>,
 }
 
-pub fn details(fields: &Fields<'_>) -> Details {
+pub(crate) fn details(fields: &Fields<'_>) -> Details {
     let has_authors = proto::bytes(fields, 3).is_some();
     Details {
         title: proto::message(fields, 2).and_then(|entry| title(&entry)),
@@ -132,13 +132,13 @@ pub fn details(fields: &Fields<'_>) -> Details {
     }
 }
 
-pub struct Viewer {
+pub(crate) struct Viewer {
     pub pages: Vec<String>,
     pub key: String,
     pub iv: String,
 }
 
-pub fn viewer(fields: &Fields<'_>) -> Viewer {
+pub(crate) fn viewer(fields: &Fields<'_>) -> Viewer {
     Viewer {
         pages: proto::messages(fields, 2)
             .iter()

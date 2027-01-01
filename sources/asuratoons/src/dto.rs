@@ -6,7 +6,7 @@ use crate::markdown::Description;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BrowseDto {
+pub(crate) struct BrowseDto {
     pub manga: Vec<MangaDto>,
     current_page: i32,
     total_pages: i32,
@@ -14,14 +14,14 @@ pub struct BrowseDto {
 
 impl BrowseDto {
     #[must_use]
-    pub const fn has_next_page(&self) -> bool {
+    pub(crate) const fn has_next_page(&self) -> bool {
         self.current_page < self.total_pages
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub manga: Vec<MangaDto>,
     page: i32,
     total_pages: i32,
@@ -29,14 +29,14 @@ pub struct SearchDto {
 
 impl SearchDto {
     #[must_use]
-    pub const fn has_next_page(&self) -> bool {
+    pub(crate) const fn has_next_page(&self) -> bool {
         self.page < self.total_pages
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     title: String,
     slug: String,
     cover_image: Option<String>,
@@ -44,7 +44,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -56,13 +56,13 @@ impl MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaPageDto {
+pub(crate) struct MangaPageDto {
     pub manga: MangaDetailsDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     title: String,
     slug: String,
     alternative_name: Option<String>,
@@ -78,7 +78,7 @@ pub struct MangaDetailsDto {
 
 impl MangaDetailsDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = Description::default();
         description.description(self.description.as_deref());
         description.alt_titles(
@@ -110,7 +110,7 @@ impl MangaDetailsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     slug: String,
     title: String,
     chapter_number: Option<String>,
@@ -119,7 +119,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let mut chapter = SChapter {
             url: format!("/chapter/{}", self.slug),
             name: self.title.clone(),
@@ -138,12 +138,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub chapter: ChapterImagesDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImagesDto {
+pub(crate) struct ChapterImagesDto {
     pub images: Vec<String>,
 }
 

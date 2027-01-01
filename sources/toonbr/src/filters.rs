@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("Todas", ""),
     ("Ação", "9c302e17-a1df-42f7-84f9-8de76bc97afb"),
     ("Artes Marciais", "016c5ed9-8471-4a53-ad4e-22108ddc7cef"),
@@ -45,10 +45,10 @@ pub const CATEGORIES: &[(&str, &str)] = &[
     ("Wuxia", "4e7b53c7-cc94-4967-859c-6be94bf3a52e"),
 ];
 
-pub const CATEGORY_POSITION: usize = 0;
+pub(crate) const CATEGORY_POSITION: usize = 0;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![Filter::Select {
         name: "Categoria".to_owned(),
         values: CATEGORIES
@@ -60,7 +60,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected_category(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_category(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .find(|change| usize::try_from(change.position).ok() == Some(CATEGORY_POSITION))
@@ -104,7 +104,7 @@ mod tests {
         let list = filters();
         assert_eq!(list.len(), 1);
         assert!(
-            matches!(&list[0], Filter::Select { name, values, .. } if name == "Categoria" && values.len() == CATEGORIES.len())
+            matches!(list.first().unwrap(), Filter::Select { name, values, .. } if name == "Categoria" && values.len() == CATEGORIES.len())
         );
     }
 }

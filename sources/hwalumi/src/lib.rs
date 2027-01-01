@@ -327,7 +327,7 @@ impl Source for Hwalumi {
             }
             return Ok(filters);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         filters.push(Filter::Separator {
             name: String::new(),
         });
@@ -382,7 +382,7 @@ impl Source for Hwalumi {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -408,7 +408,11 @@ mod tests {
     fn search_url_encodes_filters_in_order() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = Hwalumi::new(sites::site("hwago").unwrap(), net, clock);
+        let source = Hwalumi::new(
+            sites::site("hwago").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         let changes = vec![
             FilterChange {
                 position: 0,

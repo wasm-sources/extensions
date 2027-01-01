@@ -11,7 +11,7 @@ use regex::Regex;
 use scraper::{ElementRef, Html, Selector};
 use url::{Position, Url};
 
-pub fn css(s: &str) -> Result<Selector, SourceError> {
+pub(crate) fn css(s: &str) -> Result<Selector, SourceError> {
     Selector::parse(s).map_err(other)
 }
 fn text(e: ElementRef<'_>) -> String {
@@ -37,7 +37,7 @@ fn path(base: &Url, e: ElementRef<'_>) -> Result<String, SourceError> {
     Ok(url[Position::BeforePath..].into())
 }
 
-pub fn list(response: &Response) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(response: &Response) -> Result<MangasPage, SourceError> {
     let base = Url::parse(&response.url).map_err(other)?;
     let doc = Html::parse_document(&response.text());
     let root = doc.root_element();
@@ -130,7 +130,7 @@ fn description(
     Ok((!parts.is_empty()).then(|| parts.join("\n\n")))
 }
 
-pub fn details(
+pub(crate) fn details(
     response: &Response,
     sections: &[String],
 ) -> Result<(SManga, Vec<SManga>), SourceError> {
@@ -173,7 +173,7 @@ pub fn details(
     Ok((manga, related(&doc, &base)?))
 }
 
-pub fn related(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn related(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let mut list = Vec::new();
     if let Some(container) = doc.select(&css("#book-friend-list-container")?).next_back() {
         for e in container.select(&css(".module-slide-a")?) {
@@ -232,7 +232,7 @@ fn volume(
     Ok(())
 }
 
-pub fn chapters(response: &Response) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(response: &Response) -> Result<Vec<SChapter>, SourceError> {
     let base = Url::parse(&response.url).map_err(other)?;
     let doc = Html::parse_document(&response.text());
     let root = doc.root_element();

@@ -8,13 +8,13 @@ use crate::{markdown, other};
 
 #[derive(Deserialize, Default)]
 #[serde(default)]
-pub struct Latest {
+pub(crate) struct Latest {
     pub books: Vec<Book>,
     pub total: i32,
 }
 
 #[derive(Deserialize)]
-pub struct Book {
+pub(crate) struct Book {
     #[serde(rename = "book_name")]
     title: String,
     id: i32,
@@ -22,7 +22,7 @@ pub struct Book {
 }
 
 impl Book {
-    pub fn manga(self, host: &str) -> SManga {
+    pub(crate) fn manga(self, host: &str) -> SManga {
         SManga {
             title: Some(self.title),
             url: format!("/book/{}", self.id),
@@ -32,11 +32,11 @@ impl Book {
     }
 }
 
-pub fn select(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn select(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|error| other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -49,7 +49,7 @@ fn missing() -> SourceError {
     other("java.lang.NullPointerException: null")
 }
 
-pub fn document_base(doc: &Html, url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(doc: &Html, url: &str) -> Result<Url, SourceError> {
     let base = Url::parse(url).map_err(other)?;
     Ok(doc
         .select(&select("base[href]")?)
@@ -72,7 +72,7 @@ fn image(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     absolute(base, el, attr).map_or_default(Into::into)
 }
 
-pub fn popular(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn popular(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let img = select("img")?;
     doc.select(&select("#rankList_2 > a")?)
         .map(|element| {
@@ -93,7 +93,11 @@ pub fn popular(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
         .collect()
 }
 
-pub fn search(doc: &Html, base: &Url, book_list: bool) -> Result<(Vec<SManga>, bool), SourceError> {
+pub(crate) fn search(
+    doc: &Html,
+    base: &Url,
+    book_list: bool,
+) -> Result<(Vec<SManga>, bool), SourceError> {
     let (entries, titles, attr) = if book_list {
         ("ul.manga-list-2 > li", "p.manga-list-2-title", "src")
     } else {
@@ -127,7 +131,7 @@ pub fn search(doc: &Html, base: &Url, book_list: bool) -> Result<(Vec<SManga>, b
     Ok((mangas, next))
 }
 
-pub fn update(doc: &Html, base: &Url, manga: SManga) -> Result<MangaUpdate, SourceError> {
+pub(crate) fn update(doc: &Html, base: &Url, manga: SManga) -> Result<MangaUpdate, SourceError> {
     let title = doc
         .select(&select(".detail-main-info-title")?)
         .next()
@@ -202,7 +206,7 @@ pub fn update(doc: &Html, base: &Url, manga: SManga) -> Result<MangaUpdate, Sour
     })
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     doc.select(&select("#cp_img > div.img-content > img[data-r-src]")?)
         .enumerate()
         .map(|(index, img)| {

@@ -155,7 +155,7 @@ fn encode_body_component(input: &str) -> String {
         } else if byte == b' ' {
             out.push('+');
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
         out
     })
@@ -167,7 +167,7 @@ fn encode_query_component(input: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
         out
     })
@@ -442,11 +442,11 @@ impl Source for Mikagogo {
         }
         let mut url = format!("{BASE_URL}/");
         if page > 1 {
-            let _ = write!(url, "page/{page}");
+            let _formatted = write!(url, "page/{page}");
         }
-        let _ = write!(url, "?s={}", encode_query_component(query.trim()));
+        let _formatted = write!(url, "?s={}", encode_query_component(query.trim()));
         if category != "0" {
-            let _ = write!(url, "&cat={category}");
+            let _formatted = write!(url, "&cat={category}");
         }
         let (doc, base) = self.send_doc(Request::get(url)).await?;
         let mangas = post_mangas(&doc, &base)?;
@@ -536,7 +536,7 @@ impl Source for Mikagogo {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -578,9 +578,9 @@ mod tests {
     #[test]
     fn category_options_match_the_site() {
         assert_eq!(CATEGORIES.len(), 13);
-        assert_eq!(CATEGORIES[0], ("全部", "0"));
-        assert_eq!(CATEGORIES[9], ("动漫快讯", "9"));
-        assert_eq!(SORTS[2], ("浏览数量", "views"));
+        assert_eq!(*CATEGORIES.first().unwrap(), ("全部", "0"));
+        assert_eq!(*CATEGORIES.get(9).unwrap(), ("动漫快讯", "9"));
+        assert_eq!(*SORTS.get(2).unwrap(), ("浏览数量", "views"));
     }
 
     #[test]

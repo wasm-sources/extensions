@@ -60,7 +60,11 @@ const BLOCK_ELEMENTS: &[&str] = &[
 
 const SEPARATOR: &str = "---";
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url, keep_newlines: bool) -> String {
+pub(crate) fn element_to_markdown(
+    element: ElementRef<'_>,
+    base: &Url,
+    keep_newlines: bool,
+) -> String {
     let mut raw = String::new();
     append_children(element, base, keep_newlines, &mut raw);
     let lines: Vec<String> = raw
@@ -84,7 +88,11 @@ fn append_children(parent: ElementRef<'_>, base: &Url, keep_newlines: bool, out:
                     append_element(element, base, keep_newlines, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -162,7 +170,12 @@ fn append_emphasis(
         .collect();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(out.chars().last().is_some_and(char::is_alphanumeric)
         && text.chars().next().is_some_and(is_punctuation));
@@ -291,13 +304,13 @@ fn replace_line_breaks(text: &str, indent: &str) -> String {
     out
 }
 
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl Builder {
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -327,7 +340,7 @@ impl Builder {
         self.last_is_inline = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let parts: Vec<String> = facts
             .iter()
             .flatten()
@@ -337,7 +350,7 @@ impl Builder {
         self.add_inline(Some(parts.join(" · ")));
     }
 
-    pub fn description_element(
+    pub(crate) fn description_element(
         &mut self,
         element: Option<ElementRef<'_>>,
         base: &Url,
@@ -346,7 +359,7 @@ impl Builder {
         self.add(element.map(|element| element_to_markdown(element, base, keep_newlines)));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen: Vec<&str> = Vec::new();
         let mut lines = Vec::new();
         for title in titles {
@@ -363,7 +376,7 @@ impl Builder {
         }
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {
             if section == SEPARATOR && (kept.is_empty() || kept.last() == Some(&SEPARATOR)) {
@@ -382,7 +395,7 @@ impl Builder {
     }
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     escape_backticks(&escape_markdown_syntax(text))
 }
 
@@ -502,30 +515,36 @@ fn escape_markdown_syntax(text: &str) -> String {
 }
 
 fn escape_block_start(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && (hashes == bytes.len() || line[hashes..].starts_with(char::is_whitespace))
+            && (hashes == bytes.len()
+                || line
+                    .get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && (bytes.len() == 1 || line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && (bytes.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && line
             .bytes()
             .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))

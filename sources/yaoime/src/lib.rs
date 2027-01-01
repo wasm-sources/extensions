@@ -103,7 +103,7 @@ impl Yaoime {
         changes: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
         if !changes.is_empty() && self.cached_data().is_none() {
-            let _ = self.load_filter_data().await;
+            let _preload = self.load_filter_data().await;
         }
         let data = self.cached_data();
         let url = filters::search_url(
@@ -361,7 +361,7 @@ impl Source for Yaoime {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -3,19 +3,19 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::Map;
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn last_chapter(doc: &Html) -> Result<i32, SourceError> {
+pub(crate) fn last_chapter(doc: &Html) -> Result<i32, SourceError> {
     let last_sel = parse_selector("img[title=Last]")?;
     if let Some(link) = doc
         .select(&last_sel)
@@ -52,7 +52,7 @@ fn number_after_equals(href: &str) -> Option<i32> {
         .ok()
 }
 
-pub fn chapter_list(manga_url: &str, last: i32) -> Vec<SChapter> {
+pub(crate) fn chapter_list(manga_url: &str, last: i32) -> Vec<SChapter> {
     (1..=last)
         .rev()
         .map(|number| SChapter {
@@ -67,7 +67,11 @@ pub fn chapter_list(manga_url: &str, last: i32) -> Vec<SChapter> {
         .collect()
 }
 
-pub fn parse_image_page(doc: &Html, base: &Url, url: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_image_page(
+    doc: &Html,
+    base: &Url,
+    url: &str,
+) -> Result<Vec<Page>, SourceError> {
     let image = if url.contains("sequentialart") {
         select_image(doc, base, ".w3-image")?
     } else if url.contains("battlebunnies") || url.contains("spiderandscorpion") {
@@ -124,10 +128,10 @@ mod tests {
     fn chapter_list_counts_down_from_the_last_chapter() {
         let chapters = chapter_list("/sequentialart.php", 3);
         assert_eq!(chapters.len(), 3);
-        assert_eq!(chapters[0].url, "/sequentialart.php?s=3");
-        assert_eq!(chapters[0].name, "Chapter - 3");
-        assert_eq!(chapters[2].chapter_number, 1.0);
-        assert_eq!(chapters[2].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().url, "/sequentialart.php?s=3");
+        assert_eq!(chapters.first().unwrap().name, "Chapter - 3");
+        assert_eq!(chapters.get(2).unwrap().chapter_number, 1.0);
+        assert_eq!(chapters.get(2).unwrap().date_upload, 0);
     }
 
     #[test]
@@ -137,7 +141,7 @@ mod tests {
         let pages =
             parse_image_page(&doc, &base, "https://www.example.com/sequentialart.php?s=1").unwrap();
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://www.example.com/pages/1.jpg")
         );
         assert!(parse_image_page(&doc, &base, "https://www.example.com/other.php").is_err());

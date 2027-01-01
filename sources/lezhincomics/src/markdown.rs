@@ -44,7 +44,7 @@ fn replace(text: &str, pattern: &LazyLock<Option<Regex>>, template: &str) -> Str
     )
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let stripped = replace(text, &MARKDOWN_INDENT, "");
     let inline = replace(&stripped, &MARKDOWN_INLINE, "\\$0");
     let block = escape_block_markers(&inline);
@@ -116,13 +116,13 @@ fn escape_block_line(line: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl MarkdownDescription {
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         self.add(
             text.map(str::trim)
                 .filter(|text| !text.is_empty())
@@ -132,7 +132,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         let rendered = value
             .map(str::trim)
             .filter(|value| !value.is_empty())
@@ -162,13 +162,13 @@ impl MarkdownDescription {
         }
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
 }
 
-pub fn html_to_markdown(fragment: &str) -> Option<String> {
+pub(crate) fn html_to_markdown(fragment: &str) -> Option<String> {
     let document = Html::parse_fragment(fragment);
     let body = document.root_element();
     let mut out = String::new();
@@ -280,7 +280,11 @@ fn append_node(out: &mut String, value: &Node, element: Option<ElementRef<'_>>) 
                 }
             }
         }
-        _ => {}
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::ProcessingInstruction(_) => {}
     }
 }
 

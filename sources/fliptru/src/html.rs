@@ -2,12 +2,12 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn normalize_whitespace(raw: &str) -> String {
+pub(crate) fn normalize_whitespace(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let mut pending_space = false;
     for ch in raw.chars() {
@@ -24,19 +24,19 @@ pub fn normalize_whitespace(raw: &str) -> String {
     out
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     normalize_whitespace(&raw)
 }
 
-pub fn attr_blank_to_none(element: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_blank_to_none(element: ElementRef<'_>, attr: &str) -> Option<String> {
     element
         .attr(attr)
         .filter(|value| !value.trim().is_empty())
         .map(str::to_owned)
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -50,7 +50,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = element.attr(attr).map(str::trim).filter(|v| !v.is_empty()) else {
         return String::new();
     };
@@ -61,7 +61,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
         .map_or_else(|_| value.to_owned(), Into::into)
 }
 
-pub fn css_url(style: &str) -> Option<String> {
+pub(crate) fn css_url(style: &str) -> Option<String> {
     let start = style.find("url(")? + 4;
     let rest = &style[start..];
     let end = rest.find(')')?;

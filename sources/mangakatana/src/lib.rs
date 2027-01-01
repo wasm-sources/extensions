@@ -509,7 +509,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(inner) if inner.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_ws(&raw)
@@ -815,7 +820,7 @@ impl Source for Mangakatana {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -843,8 +848,9 @@ async fn sleep_secs(secs: u64) {
 }
 
 #[cfg(target_arch = "wasm32")]
-async fn sleep_secs(secs: u64) {
+fn sleep_secs(secs: u64) -> std::future::Ready<()> {
     std::thread::sleep(Duration::from_secs(secs));
+    std::future::ready(())
 }
 
 #[cfg(test)]

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Acción", "2"),
     ("Animación", "6198"),
     ("Apocalíptico", "861"),
@@ -52,14 +52,14 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Vida Escolar", "23"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Publicándose", "12"),
     ("Finalizado", "19"),
     ("Pausado", "174"),
     ("Cancelado", "198"),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Doujinshi", "207"),
     ("Manga", "14"),
     ("Manhua", "31"),
@@ -69,9 +69,9 @@ pub const TYPES: &[(&str, &str)] = &[
     ("One shot", "12312"),
 ];
 
-pub const GENRE_POSITION: usize = 0;
-pub const TYPE_POSITION: usize = 1;
-pub const STATUS_POSITION: usize = 2;
+pub(crate) const GENRE_POSITION: usize = 0;
+pub(crate) const TYPE_POSITION: usize = 1;
+pub(crate) const STATUS_POSITION: usize = 2;
 
 fn group(name: &str, table: &[(&str, &str)]) -> Filter {
     Filter::Group {
@@ -87,7 +87,7 @@ fn group(name: &str, table: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         group("Géneros", GENRES),
         group("Tipo", TYPES),
@@ -96,7 +96,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn checked(
+pub(crate) fn checked(
     changes: &[FilterChange],
     position: usize,
     table: &'static [(&'static str, &'static str)],
@@ -156,10 +156,10 @@ mod tests {
         let list = filters();
         assert_eq!(list.len(), 3);
         assert!(
-            matches!(&list[0], Filter::Group { name, filters } if name == "Géneros" && filters.len() == GENRES.len())
+            matches!(list.first().unwrap(), Filter::Group { name, filters } if name == "Géneros" && filters.len() == GENRES.len())
         );
         assert!(
-            matches!(&list[2], Filter::Group { name, filters } if name == "Estado" && filters.len() == STATUSES.len())
+            matches!(list.get(2).unwrap(), Filter::Group { name, filters } if name == "Estado" && filters.len() == STATUSES.len())
         );
     }
 }

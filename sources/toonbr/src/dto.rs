@@ -2,7 +2,7 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Manga {
+pub(crate) struct Manga {
     pub title: String,
     pub slug: String,
     pub description: Option<String>,
@@ -13,7 +13,7 @@ pub struct Manga {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: String,
     pub title: String,
     #[serde(rename = "chapterNumber")]
@@ -24,11 +24,11 @@ pub struct Chapter {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Page {
+pub(crate) struct Page {
     pub image_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaList {
+pub(crate) struct MangaList {
     pub data: Vec<Manga>,
 }

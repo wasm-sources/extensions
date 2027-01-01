@@ -1,6 +1,6 @@
 use ext_common::api::Filter;
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Death Game", "death-game"),
     ("Psychological", "psychological"),
     ("Boys Love", "boys-love"),
@@ -24,7 +24,7 @@ pub const GENRES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Group {
             name: "Genres".to_owned(),
@@ -48,6 +48,6 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn genre_value(index: usize) -> Option<&'static str> {
+pub(crate) fn genre_value(index: usize) -> Option<&'static str> {
     GENRES.get(index).map(|(_, value)| *value)
 }

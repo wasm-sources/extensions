@@ -118,7 +118,7 @@ const STATUSES: &[(&str, &str)] = &[
     ("Not Yet Released", "not_yet_released"),
 ];
 
-const SORTS: &[(&str, &str, &str)] = &[
+const SORTS: &[(&str, &str, &str); 12] = &[
     ("Latest update", "order[chapter_updated_at]", "desc"),
     ("Best match", "order[relevance]", "desc"),
     ("Recently added", "order[created_at]", "desc"),

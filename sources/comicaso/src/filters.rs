@@ -1,17 +1,18 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const TYPE_VALUES: &[Option<&str>] = &[None, Some("Manga"), Some("Manhwa"), Some("Manhua")];
+pub(crate) const TYPE_VALUES: &[Option<&str>] =
+    &[None, Some("Manga"), Some("Manhwa"), Some("Manhua")];
 const TYPE_LABELS: &[&str] = &["Semua jenis", "Manga", "Manhwa", "Manhua"];
 
-pub const STATUS_VALUES: &[Option<&str>] = &[None, Some("Ongoing"), Some("Completed")];
+pub(crate) const STATUS_VALUES: &[Option<&str>] = &[None, Some("Ongoing"), Some("Completed")];
 const STATUS_LABELS: &[&str] = &["Semua status", "Berjalan", "Tamat"];
 
-pub const SORT_VALUES: &[Option<&str>] = &[Some("updated"), Some("new")];
+pub(crate) const SORT_VALUES: &[Option<&str>] = &[Some("updated"), Some("new")];
 const SORT_LABELS: &[&str] = &["Terakhir diperbarui", "Terbaru ditambahkan"];
 
-pub const TYPE_POSITION: usize = 0;
-pub const STATUS_POSITION: usize = 1;
-pub const SORT_POSITION: usize = 2;
+pub(crate) const TYPE_POSITION: usize = 0;
+pub(crate) const STATUS_POSITION: usize = 1;
+pub(crate) const SORT_POSITION: usize = 2;
 
 fn select(name: &str, labels: &[&str]) -> Filter {
     Filter::Select {
@@ -22,7 +23,7 @@ fn select(name: &str, labels: &[&str]) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Jenis", TYPE_LABELS),
         select("Status", STATUS_LABELS),
@@ -37,7 +38,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected<'a>(
+pub(crate) fn selected<'a>(
     changes: &[FilterChange],
     position: usize,
     options: &'a [Option<&'a str>],
@@ -86,7 +87,7 @@ mod tests {
         let list = filters();
         assert_eq!(list.len(), 5);
         assert!(
-            matches!(&list[0], Filter::Select { name, values, .. } if name == "Jenis" && values.len() == 4)
+            matches!(list.first().unwrap(), Filter::Select { name, values, .. } if name == "Jenis" && values.len() == 4)
         );
     }
 }

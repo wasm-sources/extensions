@@ -208,6 +208,7 @@ fn rating(root: ElementRef<'_>) -> Option<MangaRating> {
         return None;
     }
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "Rating is bounded to 0 through 100"
     )]
@@ -230,6 +231,7 @@ fn count(el: ElementRef<'_>) -> Option<i64> {
         .parse::<f64>()
         .ok()?;
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "Compact counts represent whole views or followers"
     )]

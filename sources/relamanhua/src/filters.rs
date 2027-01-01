@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, SortSelection};
 
-const SORTS: &[(&str, &str)] = &[("更新時間", "datetime_updated"), ("熱度", "popular")];
+const SORTS: &[(&str, &str); 2] = &[("更新時間", "datetime_updated"), ("熱度", "popular")];
 
 const THEMES: &[(&str, Option<&str>)] = &[
     ("全部", None),
@@ -26,7 +26,7 @@ const THEMES: &[(&str, Option<&str>)] = &[
     ("节操", Some("jiecao")),
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "輸入關鍵字搜尋時，篩選不會生效".to_owned(),
@@ -50,7 +50,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub struct FilterState {
+pub(crate) struct FilterState {
     sort: SortSelection,
     theme: usize,
 }
@@ -68,7 +68,7 @@ impl Default for FilterState {
 }
 
 impl FilterState {
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self::default();
         for change in changes {
             match change.position {
@@ -91,14 +91,14 @@ impl FilterState {
         state
     }
 
-    pub fn ordering(&self) -> String {
+    pub(crate) fn ordering(&self) -> String {
         let name = SORTS
             .get(usize::try_from(self.sort.index).unwrap_or(usize::MAX))
             .map_or(SORTS[0].1, |(_, name)| *name);
         format!("{}{name}", if self.sort.ascending { "" } else { "-" })
     }
 
-    pub fn theme(&self) -> Option<&'static str> {
+    pub(crate) fn theme(&self) -> Option<&'static str> {
         THEMES.get(self.theme).and_then(|(_, theme)| *theme)
     }
 }
@@ -136,13 +136,25 @@ mod tests {
     fn the_filter_list_has_its_header_sort_and_theme() {
         let filters = filter_list();
         assert_eq!(filters.len(), 3);
-        match &filters[1] {
+        match filters.get(1).unwrap() {
             Filter::Sort { values, .. } => assert_eq!(values.len(), 2),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match &filters[2] {
+        match filters.get(2).unwrap() {
             Filter::Select { values, .. } => assert_eq!(values.len(), 21),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 }

@@ -4,14 +4,14 @@ use scraper::{ElementRef, Html, Selector};
 use serde_json::{Map, Value};
 use url::{Position, Url};
 
-pub const BASE_URL: &str = "https://kirapo.jp";
+pub(crate) const BASE_URL: &str = "https://kirapo.jp";
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid URL: {error}")))?;
     let base = doc
@@ -21,7 +21,7 @@ pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError>
     Ok(base.unwrap_or(url))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     element
         .text()
         .collect::<String>()
@@ -60,7 +60,7 @@ fn without_domain(base: &Url, element: ElementRef<'_>, attribute: &str) -> Strin
     percent_decode_str(&parsed).decode_utf8_lossy().into_owned()
 }
 
-pub fn parse_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let cards = selector("#titles-container a, .content-container .grid-group .w-auto a")?;
     let images = selector("img")?;
     doc.select(&cards)
@@ -79,14 +79,14 @@ pub fn parse_cards(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
         .collect()
 }
 
-pub fn read_at(doc: &Html) -> Result<Option<String>, SourceError> {
+pub(crate) fn read_at(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(doc
         .select(&selector("#more_titles_button")?)
         .next()
         .and_then(|button| button.attr("data-read-at").map(str::to_owned)))
 }
 
-pub fn parse_details(doc: &Html) -> Result<(SManga, Vec<SChapter>), SourceError> {
+pub(crate) fn parse_details(doc: &Html) -> Result<(SManga, Vec<SChapter>), SourceError> {
     let title = doc
         .select(&selector("main h2")?)
         .next()
@@ -205,7 +205,7 @@ fn parse_tokyo_date(raw: &str) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let content = doc
         .select(&selector("#content")?)
         .next()
@@ -225,7 +225,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn chapter_url(chapter: &SChapter) -> Result<String, SourceError> {
+pub(crate) fn chapter_url(chapter: &SChapter) -> Result<String, SourceError> {
     let label = chapter
         .memo
         .get("label")
@@ -287,8 +287,8 @@ mod tests {
         let base = Url::parse("https://kirapo.jp/titles").unwrap();
         let cards = parse_cards(&doc, &base).unwrap();
         assert_eq!(cards.len(), 1);
-        assert_eq!(cards[0].url, "/etoile/titles/kawaiiwatashi");
-        assert_eq!(cards[0].title.as_deref(), Some("Title"));
+        assert_eq!(cards.first().unwrap().url, "/etoile/titles/kawaiiwatashi");
+        assert_eq!(cards.first().unwrap().title.as_deref(), Some("Title"));
     }
 
     #[test]
@@ -303,7 +303,7 @@ mod tests {
         let pages = parse_pages(&doc, &base).unwrap();
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://kirapo.jp/pt/etoile/kawaiiwatashi/2023463/data/0001.ptimg.json")
         );
     }

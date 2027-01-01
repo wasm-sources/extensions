@@ -2,11 +2,11 @@ use ext_common::api::{PrefValue, Preference, SourceError};
 
 use crate::i18n::Intl;
 
-pub const ALL_CONTENT_RATINGS: &[&str] = &["safe", "suggestive", "erotica", "pornographic"];
+pub(crate) const ALL_CONTENT_RATINGS: &[&str] = &["safe", "suggestive", "erotica", "pornographic"];
 
-pub const TITLE_PREF_VAL_EXTENSION: &str = "extension";
-pub const TITLE_PREF_VAL_ROMANIZED: &str = "romanized";
-pub const TITLE_PREF_VAL_MAIN: &str = "main";
+pub(crate) const TITLE_PREF_VAL_EXTENSION: &str = "extension";
+pub(crate) const TITLE_PREF_VAL_ROMANIZED: &str = "romanized";
+pub(crate) const TITLE_PREF_VAL_MAIN: &str = "main";
 
 const COVER_QUALITY_PREF: &str = "thumbnailQuality";
 const TRY_USING_FIRST_VOLUME_COVER_PREF: &str = "tryUsingFirstVolumeCover";
@@ -25,7 +25,7 @@ const BLOCKED_UPLOADER_PREF: &str = "blockedUploader";
     clippy::struct_excessive_bools,
     reason = "mirrors MangaDex extension switch preferences"
 )]
-pub struct Prefs {
+pub(crate) struct Prefs {
     pub cover_quality: String,
     pub try_using_first_volume_cover: bool,
     pub use_data_saver: bool,
@@ -57,16 +57,16 @@ impl Default for Prefs {
 
 impl Prefs {
     #[must_use]
-    pub fn content_ratings(&self) -> Vec<&'static str> {
+    pub(crate) fn content_ratings(&self) -> Vec<&'static str> {
         let count = ALL_CONTENT_RATINGS
             .iter()
             .position(|rating| *rating == self.content_rating_level)
             .map_or(0, |index| index + 1);
-        ALL_CONTENT_RATINGS[..count].to_vec()
+        ALL_CONTENT_RATINGS.iter().take(count).copied().collect()
     }
 
     #[must_use]
-    pub fn expanded_original_languages(&self) -> Vec<String> {
+    pub(crate) fn expanded_original_languages(&self) -> Vec<String> {
         let mut out = self.original_languages.clone();
         if out.iter().any(|lang| lang == "zh") && !out.iter().any(|lang| lang == "zh-hk") {
             out.push("zh-hk".to_owned());
@@ -75,17 +75,17 @@ impl Prefs {
     }
 
     #[must_use]
-    pub fn blocked_group_uuids(&self) -> Vec<String> {
+    pub(crate) fn blocked_group_uuids(&self) -> Vec<String> {
         parse_uuid_list(self.blocked_groups.as_deref())
     }
 
     #[must_use]
-    pub fn blocked_uploader_uuids(&self) -> Vec<String> {
+    pub(crate) fn blocked_uploader_uuids(&self) -> Vec<String> {
         parse_uuid_list(self.blocked_uploaders.as_deref())
     }
 
     #[must_use]
-    pub fn to_preferences(&self, dex_lang: &str, intl: &Intl) -> Vec<Preference> {
+    pub(crate) fn to_preferences(&self, dex_lang: &str, intl: &Intl) -> Vec<Preference> {
         vec![
             list_pref(
                 &format!("{COVER_QUALITY_PREF}_{dex_lang}"),
@@ -156,7 +156,7 @@ impl Prefs {
         ]
     }
 
-    pub fn apply(&mut self, position: usize, value: PrefValue) -> Result<(), SourceError> {
+    pub(crate) fn apply(&mut self, position: usize, value: PrefValue) -> Result<(), SourceError> {
         match (position, value) {
             (0, PrefValue::Text(val)) => self.cover_quality = val,
             (1, PrefValue::Bool(val)) => self.try_using_first_volume_cover = val,

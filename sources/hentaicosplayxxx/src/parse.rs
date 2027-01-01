@@ -4,12 +4,12 @@ use url::Url;
 
 use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 
-pub struct ListingResult {
+pub(crate) struct ListingResult {
     pub page: MangasPage,
     pub dates: Vec<(String, String)>,
 }
 
-pub fn parse_listing(doc: &Html, base: &Url) -> Result<ListingResult, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &Url) -> Result<ListingResult, SourceError> {
     let desktop_item = parse_selector("div.image-list-item")?;
     if doc.select(&desktop_item).next().is_none() {
         parse_mobile_listing(doc, base)
@@ -111,7 +111,7 @@ fn parse_desktop_listing(
     })
 }
 
-pub fn parse_tags(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_tags(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector("#tags a")?;
     let mut tags = vec![(String::new(), String::new())];
     for el in doc.select(&sel) {
@@ -122,17 +122,17 @@ pub fn parse_tags(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     Ok(tags)
 }
 
-pub fn strip_tag_count(text: &str) -> String {
+pub(crate) fn strip_tag_count(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let bytes = text.as_bytes();
     let mut i = 0;
     while i < bytes.len() {
-        if bytes[i] == b'(' {
+        if bytes.get(i) == Some(&b'(') {
             let mut j = i + 1;
-            while j < bytes.len() && bytes[j].is_ascii_digit() {
+            while bytes.get(j).is_some_and(u8::is_ascii_digit) {
                 j += 1;
             }
-            if j > i + 1 && j < bytes.len() && bytes[j] == b')' {
+            if j > i + 1 && j < bytes.len() && bytes.get(j) == Some(&b')') {
                 i = j + 1;
                 continue;
             }
@@ -146,7 +146,7 @@ pub fn strip_tag_count(text: &str) -> String {
     out.trim().to_owned()
 }
 
-pub fn parse_manga_by_url(doc: &Html, slug: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_by_url(doc: &Html, slug: &str) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("meta[property=\"og:title\"]")?;
     let image_sel = parse_selector("meta[property=\"og:image\"]")?;
     let title_meta = doc
@@ -170,7 +170,7 @@ pub fn parse_manga_by_url(doc: &Html, slug: &str) -> Result<SManga, SourceError>
     })
 }
 
-pub fn apply_manga_details(doc: &Html, manga: &mut SManga) -> Result<(), SourceError> {
+pub(crate) fn apply_manga_details(doc: &Html, manga: &mut SManga) -> Result<(), SourceError> {
     let sel = parse_selector("#detail_tag a[href*=\"/tag/\"]")?;
     let genres: Vec<String> = doc
         .select(&sel)
@@ -183,7 +183,7 @@ pub fn apply_manga_details(doc: &Html, manga: &mut SManga) -> Result<(), SourceE
     Ok(())
 }
 
-pub fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let sel = parse_selector("amp-img[src*=\"upload\"]:not(.related-thumbnail)")?;
     let mut pages = Vec::new();
     for (index, el) in doc.select(&sel).enumerate() {

@@ -2,7 +2,7 @@ use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
 use crate::dto::{GENRES, SORTS, STATUS_LABELS, TAGS, TYPE_LABELS};
 
-pub fn select(name: &str, options: &[(&str, &str)]) -> Filter {
+pub(crate) fn select(name: &str, options: &[(&str, &str)]) -> Filter {
     Filter::Select {
         name: name.to_owned(),
         values: options
@@ -26,7 +26,7 @@ fn tri_state_group(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Сортировка".to_owned(),
@@ -43,7 +43,7 @@ pub fn filters() -> Vec<Filter> {
     ]
 }
 
-pub fn sort_key(changes: &[FilterChange]) -> String {
+pub(crate) fn sort_key(changes: &[FilterChange]) -> String {
     let selection = changes
         .iter()
         .find(|change| change.position == 0)
@@ -65,12 +65,16 @@ pub fn sort_key(changes: &[FilterChange]) -> String {
 }
 
 #[derive(Default)]
-pub struct TriStates {
+pub(crate) struct TriStates {
     pub included: Vec<String>,
     pub excluded: Vec<String>,
 }
 
-pub fn tri_states(changes: &[FilterChange], position: i32, options: &[(&str, &str)]) -> TriStates {
+pub(crate) fn tri_states(
+    changes: &[FilterChange],
+    position: i32,
+    options: &[(&str, &str)],
+) -> TriStates {
     let mut state = vec![TriState::Ignore; options.len()];
     for change in changes.iter().filter(|change| change.position == position) {
         if let Some(inner) = change.group_change.as_deref()
@@ -92,7 +96,7 @@ pub fn tri_states(changes: &[FilterChange], position: i32, options: &[(&str, &st
     states
 }
 
-pub fn select_id(
+pub(crate) fn select_id(
     changes: &[FilterChange],
     position: i32,
     options: &[(&str, &str)],

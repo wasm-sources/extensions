@@ -92,7 +92,7 @@ impl Zing {
             return true;
         }
         let labels: Vec<&str> = host.split('.').collect();
-        labels.len() == 2 && labels[0] == base_host.split('.').next().unwrap_or("")
+        matches!(labels.as_slice(), [label,_] if *label == base_host.split('.').next().unwrap_or(""))
     }
 
     async fn get_doc(&self, url: String) -> Result<(Html, Url), SourceError> {
@@ -372,9 +372,10 @@ impl Source for Zing {
             .and_then(|c| c.text_state.as_deref())
             .unwrap_or_default();
         let tag_lower = raw_tag.to_lowercase();
-        let tag = TAG_SEP_RE.as_ref().map_or(tag_lower.clone(), |re| {
-            re.replace_all(&tag_lower, "-").into_owned()
-        });
+        let tag = TAG_SEP_RE.as_ref().map_or_else(
+            || tag_lower.clone(),
+            |re| re.replace_all(&tag_lower, "-").into_owned(),
+        );
         let tag = tag.trim_matches('-');
         if query.is_empty() && !tag.is_empty() {
             return self.fetch_tag_page(tag, page).await;
@@ -522,7 +523,7 @@ impl Source for Zing {
         let req = Request::get(url).header("Referer", format!("{}/", self.current_base_url()));
         let fetched = self.net.send(req).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -611,7 +612,12 @@ fn own_text(el: ElementRef<'_>) -> String {
     el.children()
         .filter_map(|c| match c.value() {
             Node::Text(t) => Some(t.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -654,16 +660,19 @@ fn percent_decode_path(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%'
+    while let Some(&byte) = bytes.get(i) {
+        if byte == b'%'
             && i + 2 < bytes.len()
-            && let (Some(hi), Some(lo)) = (hex_val(bytes[i + 1]), hex_val(bytes[i + 2]))
+            && let (Some(hi), Some(lo)) = (
+                bytes.get(i + 1).copied().and_then(hex_val),
+                bytes.get(i + 2).copied().and_then(hex_val),
+            )
         {
             out.push((hi << 4) | lo);
             i += 3;
             continue;
         }
-        out.push(bytes[i]);
+        out.push(byte);
         i += 1;
     }
     String::from_utf8(out).unwrap_or_else(|_| input.to_owned())
@@ -723,9 +732,10 @@ fn element_to_markdown(el: ElementRef<'_>) -> String {
             }
         }
     }
-    let collapsed = BLANK_LINES_RE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let collapsed = BLANK_LINES_RE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     collapsed.trim().to_owned()
 }
 
@@ -763,7 +773,11 @@ fn append_md_children(parent: ElementRef<'_>, out: &mut String) {
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

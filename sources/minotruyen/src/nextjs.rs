@@ -3,7 +3,7 @@ use serde_json::Value;
 
 use crate::dto::ReaderChapter;
 
-pub fn extract_reader(html: &str) -> Option<ReaderChapter> {
+pub(crate) fn extract_reader(html: &str) -> Option<ReaderChapter> {
     let stream = flight_stream(html);
     let mut position = 0;
     while position < stream.len() {
@@ -139,7 +139,7 @@ fn find_reader(value: &Value) -> Option<ReaderChapter> {
             map.values().find_map(find_reader)
         }
         Value::Array(items) => items.iter().find_map(find_reader),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -154,7 +154,17 @@ mod tests {
         let html = format!("<script>self.__next_f.push([1,{encoded}])</script>");
         let reader = extract_reader(&html).unwrap();
         assert_eq!(reader.chapter_id, 42);
-        assert_eq!(reader.images[0].servers[0].image_url, "https://a/1.jpg");
+        assert_eq!(
+            reader
+                .images
+                .first()
+                .unwrap()
+                .servers
+                .first()
+                .unwrap()
+                .image_url,
+            "https://a/1.jpg"
+        );
     }
 
     #[test]

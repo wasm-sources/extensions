@@ -111,7 +111,12 @@ fn whole_own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             scraper::Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
 }
@@ -151,11 +156,11 @@ fn strip_query(raw_url: &str) -> Result<String, SourceError> {
 fn query_encode(value: &str) -> String {
     let mut out = String::new();
     for byte in value.as_bytes() {
-        let ch = *byte as char;
+        let ch = char::from(*byte);
         if ch.is_ascii_alphanumeric() || matches!(ch, '-' | '.' | '_' | '~') {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -427,7 +432,7 @@ impl Source for HentaiYoga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

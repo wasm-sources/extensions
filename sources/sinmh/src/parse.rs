@@ -6,11 +6,11 @@ use crate::date::parse_upload;
 use crate::filters::Category;
 use crate::html::{abs_attr, css, normalize, path_and_query, text};
 
-pub fn missing() -> SourceError {
+pub(crate) fn missing() -> SourceError {
     SourceError::Other("java.lang.NullPointerException: null".into())
 }
 
-pub fn list(document: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(document: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let items = document
         .select(&css("#contList > li, li.list-comic")?)
         .collect::<Vec<_>>();
@@ -45,7 +45,7 @@ fn thumbnail(base: &Url, item: ElementRef<'_>, image: &Selector) -> Option<Strin
     })
 }
 
-pub fn details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = document
         .select(&css("#comicName")?)
         .next()
@@ -109,7 +109,7 @@ pub fn details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn chapters(
+pub(crate) fn chapters(
     document: &Html,
     base: &Url,
     reverse_items: bool,
@@ -158,7 +158,7 @@ fn last_text_node(element: ElementRef<'_>) -> String {
     normalize(&raw)
 }
 
-pub fn categories(document: &Html) -> Result<Vec<Category>, SourceError> {
+pub(crate) fn categories(document: &Html) -> Result<Vec<Category>, SourceError> {
     let Some(nav) = document.select(&css(".filter-nav")?).next() else {
         return Ok(Vec::new());
     };

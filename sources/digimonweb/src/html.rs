@@ -43,7 +43,7 @@ const BLOCK_TAGS: &[&str] = &[
 
 const DATA_TAGS: &[&str] = &["script", "style"];
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -68,7 +68,7 @@ fn append_normalised(out: &mut String, text: &str) {
 }
 
 #[must_use]
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     for node in el.descendants() {
         match node.value() {
@@ -86,14 +86,14 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
             {
                 out.push(' ');
             }
-            _ => {}
+            Node::Document | Node::Fragment | Node::Doctype(_) | Node::Comment(_) | Node::Element(_) | Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -107,25 +107,25 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     base.join(value).map_or_else(|_| String::new(), Into::into)
 }
 
-pub fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }
 
 #[must_use]
-pub fn text_of(el: Option<ElementRef<'_>>) -> Option<String> {
+pub(crate) fn text_of(el: Option<ElementRef<'_>>) -> Option<String> {
     el.map(jsoup_text)
 }
 
 #[must_use]
-pub fn closest<'a>(el: ElementRef<'a>, selector: &Selector) -> Option<ElementRef<'a>> {
+pub(crate) fn closest<'a>(el: ElementRef<'a>, selector: &Selector) -> Option<ElementRef<'a>> {
     el.ancestors()
         .filter_map(ElementRef::wrap)
         .find(|ancestor| selector.matches(ancestor))
 }
 
 #[must_use]
-pub fn document_title(doc: &Html) -> String {
+pub(crate) fn document_title(doc: &Html) -> String {
     match parse_selector("title") {
         Ok(selector) => doc
             .select(&selector)
@@ -136,7 +136,7 @@ pub fn document_title(doc: &Html) -> String {
 }
 
 #[must_use]
-pub fn without_domain(raw: &str) -> String {
+pub(crate) fn without_domain(raw: &str) -> String {
     let Ok(url) = Url::parse(raw) else {
         return raw.to_owned();
     };
@@ -152,17 +152,19 @@ fn decode_percent(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_value(bytes[index + 1]), hex_value(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_value),
+                bytes.get(index + 2).copied().and_then(hex_value),
+            )
         {
             out.push(high * 16 + low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()

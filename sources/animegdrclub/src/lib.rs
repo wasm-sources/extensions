@@ -193,8 +193,9 @@ fn search_state(changes: &[FilterChange]) -> SearchState {
                     && let Some(checked) = inner.check_box_state
                     && let Ok(position) = usize::try_from(inner.position)
                     && position < state.statuses.len()
+                    && let Some(slot) = state.statuses.get_mut(position)
                 {
-                    state.statuses[position] = checked;
+                    *slot = checked;
                 }
             }
             3 => {
@@ -546,7 +547,7 @@ impl Source for AnimeGDRClub {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

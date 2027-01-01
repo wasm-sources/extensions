@@ -423,7 +423,7 @@ fn memo_string(memo: &Map<String, Value>, key: &str) -> Option<String> {
     match memo.get(key)? {
         Value::String(value) => Some(value.clone()),
         Value::Array(_) | Value::Object(_) => None,
-        value => Some(value.to_string()),
+        value @ (Value::Null | Value::Bool(_) | Value::Number(_)) => Some(value.to_string()),
     }
 }
 

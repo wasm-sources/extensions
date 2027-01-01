@@ -3,7 +3,7 @@ use serde::Deserialize;
 use url::Url;
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     pub items: Vec<Item>,
     page: i32,
     #[serde(rename = "totalPages")]
@@ -12,13 +12,13 @@ pub struct SeriesResponse {
 
 impl SeriesResponse {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.page < self.total_pages
     }
 }
 
 #[derive(Deserialize)]
-pub struct Item {
+pub(crate) struct Item {
     slug: String,
     title: String,
     #[serde(rename = "coverImageUrl")]
@@ -27,7 +27,7 @@ pub struct Item {
 
 impl Item {
     #[must_use]
-    pub fn to_smanga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &Url) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -38,7 +38,7 @@ impl Item {
 }
 
 #[derive(Deserialize)]
-pub struct DetailsResponse {
+pub(crate) struct DetailsResponse {
     title: String,
     #[serde(rename = "alternativeTitles")]
     alternative_titles: Option<Vec<String>>,
@@ -53,7 +53,7 @@ pub struct DetailsResponse {
 
 impl DetailsResponse {
     #[must_use]
-    pub fn to_smanga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &Url) -> SManga {
         let mut description = self.synopsis.clone().unwrap_or_default();
         if let Some(alternatives) = self
             .alternative_titles
@@ -91,17 +91,17 @@ impl DetailsResponse {
 }
 
 #[derive(Deserialize)]
-pub struct Info {
+pub(crate) struct Info {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub items: Vec<ChapterItem>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     #[serde(rename = "number")]
     number: String,
     title: Option<String>,
@@ -114,35 +114,35 @@ pub struct ChapterItem {
 }
 
 #[derive(Deserialize)]
-pub struct TokenResponse {
+pub(crate) struct TokenResponse {
     pub token: String,
     #[serde(rename = "expiresAt")]
     pub expires_at: i64,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     pub chapter: Chapter,
     #[serde(rename = "hasAccess")]
     pub has_access: bool,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i32,
     pub scrambled: bool,
     pub pages: Vec<ReaderPage>,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderPage {
+pub(crate) struct ReaderPage {
     pub position: i32,
     pub url: String,
     pub mime: String,
 }
 
 #[derive(Deserialize)]
-pub struct PageKeys {
+pub(crate) struct PageKeys {
     #[serde(rename = "chapterKeyB64")]
     pub chapter_key_b64: String,
     #[serde(rename = "gridSize")]
@@ -152,7 +152,7 @@ pub struct PageKeys {
 }
 
 #[derive(Deserialize)]
-pub struct OpenResponse {
+pub(crate) struct OpenResponse {
     #[serde(rename = "sessionId")]
     pub session_id: String,
     #[serde(rename = "payloadA")]
@@ -160,19 +160,19 @@ pub struct OpenResponse {
 }
 
 #[derive(Deserialize)]
-pub struct DrmResponse {
+pub(crate) struct DrmResponse {
     #[serde(rename = "payloadB")]
     pub payload_b: Option<String>,
 }
 
 impl ChapterItem {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.purchased == Some(false) && self.coin_price != Some(0)
     }
 
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let lock = if self.is_locked() { "\u{1f512} " } else { "" };
         let valid_title = match self
             .title

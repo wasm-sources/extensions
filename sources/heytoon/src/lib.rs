@@ -425,7 +425,7 @@ impl Source for HeyToon {
     ) -> Result<Fetched, SourceError> {
         let result = self.download(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(result)
     }

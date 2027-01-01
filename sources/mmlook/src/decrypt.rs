@@ -41,7 +41,7 @@ impl<'a> SubstringExtractor<'a> {
     }
 }
 
-pub fn unpack(script: &str) -> String {
+pub(crate) fn unpack(script: &str) -> String {
     let mut outer = SubstringExtractor::new(script);
     let packed = outer
         .substring_between("}('", ".split('|'),0,{}))")
@@ -102,7 +102,7 @@ fn decode_base64_lenient(input: &[u8]) -> Result<Vec<u8>, SourceError> {
         .map_err(|error| SourceError::Other(format!("base64 decode failed: {error}")))
 }
 
-pub fn decrypt(data: &str, index: i32) -> Result<String, SourceError> {
+pub(crate) fn decrypt(data: &str, index: i32) -> Result<String, SourceError> {
     let key: &[u8] = match index {
         0 => b"smkhy258",
         1 => b"smkd95fv",
@@ -118,7 +118,9 @@ pub fn decrypt(data: &str, index: i32) -> Result<String, SourceError> {
     };
     let mut bytes = decode_base64_lenient(data.as_bytes())?;
     for (i, byte) in bytes.iter_mut().enumerate() {
-        *byte ^= key[i % key.len()];
+        *byte ^= *key
+            .get(i % key.len())
+            .ok_or_else(|| SourceError::Other("invalid key index".to_owned()))?;
     }
     let decoded = decode_base64_lenient(&bytes)?;
     String::from_utf8(decoded)
@@ -144,7 +146,7 @@ mod tests {
             .as_bytes()
             .iter()
             .enumerate()
-            .map(|(i, b)| b ^ key[i % key.len()])
+            .map(|(i, b)| b ^ *key.get(i % key.len()).unwrap())
             .collect();
         let outer = STANDARD.encode(xored);
         assert_eq!(decrypt(&outer, 1).unwrap(), plain);

@@ -2,7 +2,7 @@ fn is_space(ch: char) -> bool {
     ch == ' ' || ch == '\t'
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let without_indent = text
         .split('\n')
         .map(|line| line.trim_start_matches(is_space))
@@ -92,6 +92,7 @@ fn escape_paired_backticks(text: &str) -> String {
 
 fn rating_stars(rating: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "ratings are finite and bounded to 0..=10 halves"
@@ -114,13 +115,13 @@ fn rating_number(value: f64) -> String {
 }
 
 #[must_use]
-pub fn rating_section(rate: Option<f64>) -> Option<String> {
+pub(crate) fn rating_section(rate: Option<f64>) -> Option<String> {
     let value = rate.filter(|value| value.is_finite())?;
     Some(format!("{} {}", rating_stars(value), rating_number(value)))
 }
 
 #[must_use]
-pub fn alt_titles_section(titles: &[&str]) -> Option<String> {
+pub(crate) fn alt_titles_section(titles: &[&str]) -> Option<String> {
     let mut seen: Vec<&str> = Vec::new();
     for title in titles {
         let title = title.trim();
@@ -140,14 +141,14 @@ pub fn alt_titles_section(titles: &[&str]) -> Option<String> {
 }
 
 #[must_use]
-pub enum Section {
+pub(crate) enum Section {
     Rating(Option<String>),
     Inline(Option<String>),
     Block(Option<String>),
 }
 
 #[must_use]
-pub fn build(sections: Vec<Section>) -> Option<String> {
+pub(crate) fn build(sections: Vec<Section>) -> Option<String> {
     let mut out: Vec<String> = Vec::new();
     let mut last_inline = false;
     let mut last_rating = false;
@@ -184,7 +185,7 @@ pub fn build(sections: Vec<Section>) -> Option<String> {
                 last_inline = false;
                 last_rating = false;
             }
-            _ => {}
+            Section::Rating(_) | Section::Inline(_) | Section::Block(_) => {}
         }
     }
     if out.is_empty() {
@@ -195,7 +196,7 @@ pub fn build(sections: Vec<Section>) -> Option<String> {
 }
 
 #[must_use]
-pub fn info_line(facts: &[Option<&str>]) -> Option<String> {
+pub(crate) fn info_line(facts: &[Option<&str>]) -> Option<String> {
     let parts = facts
         .iter()
         .flatten()

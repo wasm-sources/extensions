@@ -124,7 +124,7 @@ fn strip_domain(url: &Url) -> String {
 fn percent_encode(out: &mut String, ch: char) {
     let mut buffer = [0u8; 4];
     for byte in ch.encode_utf8(&mut buffer).as_bytes() {
-        let _ = std::fmt::Write::write_fmt(out, format_args!("%{byte:02X}"));
+        let _formatted = std::fmt::Write::write_fmt(out, format_args!("%{byte:02X}"));
     }
 }
 
@@ -133,7 +133,7 @@ fn query_encode(value: &str) -> String {
     for ch in value.chars() {
         match ch {
             '"' | '#' | '<' | '>' | '&' | '=' | '%' => percent_encode(&mut out, ch),
-            ch if ch.is_whitespace() || (ch as u32) < 0x20 || ch == '\u{7f}' => {
+            ch if ch.is_whitespace() || (u32::from(ch)) < 0x20 || ch == '\u{7f}' => {
                 percent_encode(&mut out, ch);
             }
             ch => out.push(ch),
@@ -149,7 +149,10 @@ fn is_manga_or_chapter_path(url: &Url) -> bool {
     if segments.is_empty() {
         return false;
     }
-    if NON_POST_PREFIXES.contains(&segments[0]) {
+    if segments
+        .first()
+        .is_some_and(|first| NON_POST_PREFIXES.contains(first))
+    {
         return false;
     }
     segments.len() >= 2
@@ -207,8 +210,8 @@ fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Result<SManga, Sou
         .next()
         .map(|link| abs_url(base, link, "href"))
         .ok_or_else(|| SourceError::Other("Post URL not found".to_owned()))?;
-    let parsed =
-        Url::parse(&link).map_err(|_| SourceError::Other(format!("Invalid post URL: {link}")))?;
+    let parsed = Url::parse(&link)
+        .map_err(|_error| SourceError::Other(format!("Invalid post URL: {link}")))?;
     let title = element
         .select(&link_selector)
         .next()
@@ -283,19 +286,24 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let mut sections: Vec<String> = Vec::new();
     let mut section: Vec<String> = Vec::new();
     for line in &info_lines {
-        if line.len() == 1 && line[0].is_empty() {
-            if !section.is_empty() {
-                sections.push(section.join("\n"));
-                section.clear();
+        match line.as_slice() {
+            [text] if text.is_empty() => {
+                if !section.is_empty() {
+                    sections.push(section.join("\n"));
+                    section.clear();
+                }
             }
-        } else if line.len() == 1 {
-            section.push(ext_common::markdown::escape_markdown(&line[0]));
-        } else if !matches!(line[0].as_str(), "Password Download" | "Ouo") && !line[1].is_empty() {
-            section.push(format!(
-                "**{}:** {}",
-                ext_common::markdown::escape_markdown(&line[0]),
-                ext_common::markdown::escape_markdown(&line[1])
-            ));
+            [text] => section.push(ext_common::markdown::escape_markdown(text)),
+            [label, value, ..]
+                if !matches!(label.as_str(), "Password Download" | "Ouo") && !value.is_empty() =>
+            {
+                section.push(format!(
+                    "**{}:** {}",
+                    ext_common::markdown::escape_markdown(label),
+                    ext_common::markdown::escape_markdown(value)
+                ));
+            }
+            _ => {}
         }
     }
     if !section.is_empty() {
@@ -536,7 +544,7 @@ impl Source for Mitaku {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -4,7 +4,7 @@ use crate::markdown::MarkdownDescription;
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     id: i64,
     api_id: Option<i64>,
     title: String,
@@ -23,19 +23,19 @@ pub struct SeriesDto {
 }
 
 impl SeriesDto {
-    pub fn is_manga(&self) -> bool {
+    pub(crate) fn is_manga(&self) -> bool {
         self.kind == "MANGA"
     }
 
-    pub fn key(&self) -> String {
+    pub(crate) fn key(&self) -> String {
         self.api_id.unwrap_or(self.id).to_string()
     }
 
-    pub fn view_count(&self) -> i64 {
+    pub(crate) fn view_count(&self) -> i64 {
         self.view_count
     }
 
-    pub fn matches(&self, query: &str) -> bool {
+    pub(crate) fn matches(&self, query: &str) -> bool {
         let needle = query.to_lowercase();
         std::iter::once(&self.title)
             .chain(self.title_tr.iter())
@@ -43,11 +43,11 @@ impl SeriesDto {
             .any(|value| value.to_lowercase().contains(&needle))
     }
 
-    pub fn first_episode(&self) -> Option<&EpisodeNumberDto> {
+    pub(crate) fn first_episode(&self) -> Option<&EpisodeNumberDto> {
         self.episodes.first()
     }
 
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: format!("/detay/{}-{}", self.slug, self.key()),
             title: Some(shown_title(
@@ -63,19 +63,19 @@ impl SeriesDto {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeNumberDto {
+pub(crate) struct EpisodeNumberDto {
     episode_num: f64,
 }
 
 impl EpisodeNumberDto {
-    pub fn number(&self) -> String {
+    pub(crate) fn number(&self) -> String {
         number_string(self.episode_num)
     }
 }
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDataDto {
+pub(crate) struct ChapterDataDto {
     #[serde(default)]
     pub manga_pages: Vec<PageDto>,
     pub series: SeriesDetailsDto,
@@ -83,14 +83,14 @@ pub struct ChapterDataDto {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub image_url: String,
     pub page_order: i64,
 }
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     id: i64,
     api_id: Option<i64>,
     title: String,
@@ -114,7 +114,7 @@ impl SeriesDetailsDto {
         format!("{}-{}", self.slug, self.api_id.unwrap_or(self.id))
     }
 
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         let shown = shown_title(
             self.display_title.as_deref(),
             &self.title,
@@ -146,7 +146,7 @@ impl SeriesDetailsDto {
         }
     }
 
-    pub fn to_s_chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_s_chapters(&self) -> Vec<SChapter> {
         let path_key = self.path_key();
         self.episodes
             .iter()
@@ -158,7 +158,7 @@ impl SeriesDetailsDto {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeDto {
+pub(crate) struct EpisodeDto {
     episode_num: f64,
     title: Option<String>,
     translator: Option<String>,
@@ -169,6 +169,7 @@ impl EpisodeDto {
     fn to_s_chapter(&self, path_key: &str) -> SChapter {
         let number = number_string(self.episode_num);
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]

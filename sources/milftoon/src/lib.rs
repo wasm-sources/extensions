@@ -435,7 +435,7 @@ impl Source for Milftoon {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -460,7 +460,7 @@ mod tests {
         let html = r#"<script>window.__INITIAL_ROUTE_DATA__={"data":{"items":[{"slug":"a","title":"A"}],"page":1,"pageSize":24,"total":25}}</script>"#;
         let page = parse_list(html).unwrap();
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/comics/a");
+        assert_eq!(page.mangas.first().unwrap().url, "/comics/a");
         assert!(page.has_next_page);
     }
 
@@ -520,9 +520,9 @@ mod tests {
             pages: Vec::new(),
         };
         let chapters = chapter_list(&details, &data, "/comics/t");
-        assert_eq!(chapters[0].url, "/comics/t/chapter-2");
-        assert_eq!(chapters[0].name, "Chapter 2 Extra");
-        assert_eq!(chapters[1].url, "/comics/t");
-        assert_eq!(chapters[1].name, "Chapter 1");
+        assert_eq!(chapters.first().unwrap().url, "/comics/t/chapter-2");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 2 Extra");
+        assert_eq!(chapters.get(1).unwrap().url, "/comics/t");
+        assert_eq!(chapters.get(1).unwrap().name, "Chapter 1");
     }
 }

@@ -6,12 +6,12 @@ use scraper::Html;
 
 use crate::html::{jsoup_text, parse_selector};
 
-pub const BASE_URL: &str = "https://manga-boomers.cz";
-pub const READER_PATH: &str = "/read";
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const BASE_URL: &str = "https://manga-boomers.cz";
+pub(crate) const READER_PATH: &str = "/read";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
 #[must_use]
-pub fn status_code(translate_state: Option<&str>) -> i32 {
+pub(crate) fn status_code(translate_state: Option<&str>) -> i32 {
     match translate_state
         .map(str::trim)
         .map(str::to_lowercase)
@@ -26,7 +26,7 @@ pub fn status_code(translate_state: Option<&str>) -> i32 {
 }
 
 #[must_use]
-pub fn resolve_url(base: &str, value: &str) -> Option<String> {
+pub(crate) fn resolve_url(base: &str, value: &str) -> Option<String> {
     if value.starts_with("http://") || value.starts_with("https://") {
         return Some(value.to_owned());
     }
@@ -37,7 +37,7 @@ pub fn resolve_url(base: &str, value: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn description_from_html(html: &str) -> String {
+pub(crate) fn description_from_html(html: &str) -> String {
     let doc = Html::parse_document(html);
     let Ok(paragraph_selector) = parse_selector("p") else {
         return String::new();
@@ -63,7 +63,7 @@ pub fn description_from_html(html: &str) -> String {
 const DATE_FORMAT: &str = "%Y-%m-%d %H:%M:%S%.6f";
 
 #[must_use]
-pub fn chapter_date(raw: Option<&str>) -> i64 {
+pub(crate) fn chapter_date(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };
@@ -77,12 +77,12 @@ pub fn chapter_date(raw: Option<&str>) -> i64 {
 }
 
 #[must_use]
-pub fn api_url(endpoint: &str) -> String {
+pub(crate) fn api_url(endpoint: &str) -> String {
     format!("{BASE_URL}/api/{endpoint}")
 }
 
 #[must_use]
-pub fn chapter_data_url(manga_id: &str) -> String {
+pub(crate) fn chapter_data_url(manga_id: &str) -> String {
     format!(
         "{BASE_URL}/api/chapterdata?mangaId={}",
         encode_query(manga_id)
@@ -90,7 +90,7 @@ pub fn chapter_data_url(manga_id: &str) -> String {
 }
 
 #[must_use]
-pub fn page_data_url(manga_id: &str, chapter_id: &str) -> String {
+pub(crate) fn page_data_url(manga_id: &str, chapter_id: &str) -> String {
     format!(
         "{BASE_URL}/api/pagedata?mangaId={}&chapterId={}",
         encode_query(manga_id),
@@ -99,25 +99,25 @@ pub fn page_data_url(manga_id: &str, chapter_id: &str) -> String {
 }
 
 #[must_use]
-pub fn encode_query(raw: &str) -> String {
+pub(crate) fn encode_query(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     for byte in raw.bytes() {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
 }
 
 #[must_use]
-pub fn manga_url(manga_url: &str) -> String {
+pub(crate) fn manga_url(manga_url: &str) -> String {
     format!("{BASE_URL}{READER_PATH}?m={manga_url}")
 }
 
 #[must_use]
-pub fn chapter_url(chapter: &ext_common::api::SChapter, manga_id: &str) -> String {
+pub(crate) fn chapter_url(chapter: &ext_common::api::SChapter, manga_id: &str) -> String {
     format!("{BASE_URL}{READER_PATH}?m={manga_id}&c={}", chapter.url)
 }
 

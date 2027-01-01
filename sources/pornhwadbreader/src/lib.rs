@@ -453,7 +453,7 @@ impl Source for PornhwadbReader {
             });
         }
         if loaded.is_none() {
-            let _ = self.filters.get_or_try_init(|| self.load_filters()).await;
+            let _preload = self.filters.get_or_try_init(|| self.load_filters()).await;
             out.push(Filter::Separator {
                 name: String::new(),
             });
@@ -481,10 +481,19 @@ impl Source for PornhwadbReader {
             let parts: Vec<_> = url.path_segments().into_iter().flatten().collect();
             let mangas = if url.host_str() == Some("pornhwareader.com")
                 && parts.len() >= 2
-                && parts[0] == "series"
-                && parts[1].parse::<i32>().is_ok()
+                && *parts.first().ok_or(SourceError::NotFound)? == "series"
+                && parts
+                    .get(1)
+                    .ok_or(SourceError::NotFound)?
+                    .parse::<i32>()
+                    .is_ok()
             {
-                let (doc, base) = self.doc(&format!("{BASE}/series/{}", parts[1])).await?;
+                let (doc, base) = self
+                    .doc(&format!(
+                        "{BASE}/series/{}",
+                        *parts.get(1).ok_or(SourceError::NotFound)?
+                    ))
+                    .await?;
                 vec![Self::details(&doc, &base)?]
             } else {
                 Vec::new()
@@ -557,7 +566,12 @@ impl Source for PornhwadbReader {
         let data: serde_json::Value = nextjs::extract("text/html", &r.body, |v| {
             v.get("edition").is_some() && v.get("pages").is_some_and(serde_json::Value::is_array)
         })?;
-        let mut pages = data["pages"].as_array().cloned().unwrap_or_default();
+        let mut pages = data
+            .pointer("/pages")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
         pages.sort_by_key(|v| v["ordinal"].as_i64().unwrap_or_default());
         Ok(pages
             .iter()
@@ -605,7 +619,7 @@ impl Source for PornhwadbReader {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }

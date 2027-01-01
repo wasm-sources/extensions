@@ -132,6 +132,7 @@ fn book_chapters(book: ElementRef<'_>) -> Result<Vec<SChapter>, SourceError> {
     for (index, element) in book.select(&parse_selector(CHAPTER_SELECTOR)?).enumerate() {
         let url = element.attr("href").unwrap_or_default().to_owned();
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -343,7 +344,7 @@ impl Source for Schlockmercenary {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -1,7 +1,10 @@
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
-pub fn extract<T: DeserializeOwned>(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<T> {
+pub(crate) fn extract<T: DeserializeOwned>(
+    body: &str,
+    predicate: &dyn Fn(&Value) -> bool,
+) -> Option<T> {
     for line in body.lines() {
         let Some((_, payload)) = line.split_once(':') else {
             continue;
@@ -25,7 +28,7 @@ fn find<'a>(value: &'a Value, predicate: &dyn Fn(&Value) -> bool) -> Option<&'a 
     match value {
         Value::Object(fields) => fields.values().find_map(|value| find(value, predicate)),
         Value::Array(items) => items.iter().find_map(|value| find(value, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 

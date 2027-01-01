@@ -5,7 +5,7 @@ use regex::Regex;
 
 static MARKDOWN_INDENT: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?m)^[ \t]+").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -108,6 +108,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "the value is clamped to 0..=10 before the cast"
@@ -137,7 +138,7 @@ fn format_rating_number(value: f64) -> String {
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -180,7 +181,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
@@ -190,13 +191,13 @@ impl MarkdownDescription {
             format_rating_number(value)
         );
         if let Some(votes) = votes {
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.add(Some(text));
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let joined = facts
             .iter()
             .flatten()
@@ -210,15 +211,15 @@ impl MarkdownDescription {
         }
     }
 
-    pub fn separator(&mut self) {
+    pub(crate) fn separator(&mut self) {
         self.add(Some(SEPARATOR.to_owned()));
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen: Vec<String> = Vec::new();
         let items: Vec<String> = titles
             .iter()
@@ -237,7 +238,7 @@ impl MarkdownDescription {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
         for section in self.sections {
             if section != SEPARATOR || (kept.last().is_some_and(|last| last != SEPARATOR)) {

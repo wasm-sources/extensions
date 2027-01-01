@@ -6,23 +6,23 @@ use serde_json::Map;
 const BASE_URL: &str = "https://www.ganganonline.com";
 
 #[derive(Deserialize)]
-pub struct NextData<T> {
+pub(crate) struct NextData<T> {
     pub props: Props<T>,
 }
 
 #[derive(Deserialize)]
-pub struct Props<T> {
+pub(crate) struct Props<T> {
     #[serde(rename = "pageProps")]
     pub page_props: PageProps<T>,
 }
 
 #[derive(Deserialize)]
-pub struct PageProps<T> {
+pub(crate) struct PageProps<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     #[serde(rename = "titleSections")]
     pub title_sections: Option<Vec<MangaSectionDto>>,
     pub sections: Option<Vec<SearchSectionDto>>,
@@ -33,18 +33,18 @@ pub struct MangaListDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaSectionDto {
+pub(crate) struct MangaSectionDto {
     pub titles: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchSectionDto {
+pub(crate) struct SearchSectionDto {
     #[serde(rename = "titleLinks")]
     pub title_links: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(rename = "titleId")]
     title_id: i64,
     #[serde(alias = "header", alias = "name")]
@@ -57,7 +57,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/title/{}", self.title_id),
             title: Some(self.title.clone()),
@@ -70,24 +70,24 @@ impl MangaDto {
     }
 
     #[must_use]
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.is_novel == Some(true)
     }
 }
 
 #[derive(Deserialize)]
-pub struct PixivPageDto {
+pub(crate) struct PixivPageDto {
     #[serde(rename = "ganganTitles")]
     pub gangan_titles: Option<Vec<MangaDto>>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailDto {
+pub(crate) struct MangaDetailDto {
     default: MangaDetailDefaultDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailDefaultDto {
+pub(crate) struct MangaDetailDefaultDto {
     #[serde(rename = "titleName")]
     title_name: String,
     author: String,
@@ -99,7 +99,7 @@ pub struct MangaDetailDefaultDto {
 
 impl MangaDetailDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             title: Some(self.default.title_name.clone()),
             author: Some(self.default.author.clone()),
@@ -110,7 +110,7 @@ impl MangaDetailDto {
     }
 
     #[must_use]
-    pub fn to_chapters(&self, manga_url: &str) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self, manga_url: &str) -> Vec<SChapter> {
         self.default
             .chapters
             .iter()
@@ -121,7 +121,7 @@ impl MangaDetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: Option<i64>,
     pub status: Option<i32>,
     #[serde(rename = "mainText")]
@@ -155,12 +155,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageListDto {
+pub(crate) struct PageListDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     image: Option<PageImageUrlDto>,
     #[serde(rename = "linkImage")]
     link_image: Option<PageImageUrlDto>,
@@ -168,7 +168,7 @@ pub struct PageDto {
 
 impl PageDto {
     #[must_use]
-    pub fn image_url(&self) -> Option<&str> {
+    pub(crate) fn image_url(&self) -> Option<&str> {
         self.image
             .as_ref()
             .or(self.link_image.as_ref())
@@ -177,20 +177,20 @@ impl PageDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageImageUrlDto {
+pub(crate) struct PageImageUrlDto {
     #[serde(rename = "imageUrl")]
     image_url: String,
 }
 
-pub fn parse_date(value: &str) -> i64 {
+pub(crate) fn parse_date(value: &str) -> i64 {
     let parts: Vec<&str> = value.split('.').collect();
-    if parts.len() != 3 {
+    let [first, second, third] = parts.as_slice() else {
         return 0;
-    }
+    };
     let (Ok(year), Ok(month), Ok(day)) = (
-        parts[0].parse::<i32>(),
-        parts[1].parse::<u32>(),
-        parts[2].parse::<u32>(),
+        first.parse::<i32>(),
+        second.parse::<u32>(),
+        third.parse::<u32>(),
     ) else {
         return 0;
     };

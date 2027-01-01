@@ -29,7 +29,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_UNKNOWN: i32 = 0;
 
-const SORT_VALUES: &[&str] = &["popularity", "created_at", "release_date"];
+const SORT_VALUES: &[&str; 3] = &["popularity", "created_at", "release_date"];
 
 const KEYWORDS: &[(&str, &str)] = &[
     ("Tarihi", "history"),
@@ -633,7 +633,7 @@ impl Source for Mangacix {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -645,8 +645,8 @@ impl Source for Mangacix {
 
 fn chapter_web_url(chapter: &SChapter) -> String {
     let segments: Vec<&str> = chapter.url.split('/').collect();
-    if segments.len() >= 2 {
-        format!("{BASE_URL}/books/{}/episode/{}", segments[0], segments[1])
+    if let [book, episode, ..] = segments.as_slice() {
+        format!("{BASE_URL}/books/{book}/episode/{episode}")
     } else {
         format!("{BASE_URL}/books/{}", chapter.url)
     }
@@ -736,12 +736,15 @@ mod tests {
             },
         ]);
         let chapters = details.chapters();
-        assert_eq!(chapters[0].name, "Second");
-        assert_eq!(chapters[1].name, "1. Bölüm");
-        assert_eq!(chapters[1].url, "13519/1");
-        assert_eq!(chapters[1].scanlator.as_deref(), Some("Kikka Fansub"));
-        assert_eq!(chapters[1].date_upload, 1_787_221_646_121);
-        assert_eq!(chapters[0].chapter_number, 2.0);
+        assert_eq!(chapters.first().unwrap().name, "Second");
+        assert_eq!(chapters.get(1).unwrap().name, "1. Bölüm");
+        assert_eq!(chapters.get(1).unwrap().url, "13519/1");
+        assert_eq!(
+            chapters.get(1).unwrap().scanlator.as_deref(),
+            Some("Kikka Fansub")
+        );
+        assert_eq!(chapters.get(1).unwrap().date_upload, 1_787_221_646_121);
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
     }
 
     #[test]
@@ -799,7 +802,7 @@ mod tests {
         let header = source.auth_header("page=1&perPage=16").unwrap();
         let parts: Vec<&str> = header.split('.').collect();
         assert_eq!(parts.len(), 2);
-        assert_eq!(STANDARD.decode(parts[1]).unwrap().len(), 12);
+        assert_eq!(STANDARD.decode(*parts.get(1).unwrap()).unwrap().len(), 12);
         assert_ne!(header, source.auth_header("page=1&perPage=16").unwrap());
     }
 

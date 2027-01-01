@@ -12,7 +12,7 @@ static PUSH_RE: std::sync::LazyLock<Option<Regex>> = std::sync::LazyLock::new(||
     Regex::new(r"(?s)self\.__next_f\.push\(\s*(\[.*\])\s*\)\s*;?\s*$").ok()
 });
 
-pub struct Rsc {
+pub(crate) struct Rsc {
     chunks: HashMap<String, String>,
     models: HashMap<String, Value>,
 }
@@ -27,11 +27,16 @@ impl Rsc {
         let bytes = body.as_bytes();
         let mut pos = 0;
         while pos < bytes.len() {
-            let Some(offset) = bytes[pos..].iter().position(|byte| *byte == b':') else {
+            let Some(offset) = bytes
+                .get(pos..)
+                .and_then(|rest| rest.iter().position(|byte| *byte == b':'))
+            else {
                 break;
             };
             let colon = pos + offset;
-            let id = &bytes[pos..colon];
+            let Some(id) = bytes.get(pos..colon) else {
+                break;
+            };
             if id.is_empty() || !id.iter().all(u8::is_ascii_hexdigit) {
                 pos += 1;
                 continue;
@@ -41,7 +46,7 @@ impl Rsc {
             if pos >= bytes.len() {
                 break;
             }
-            if bytes[pos] == b'T' {
+            if bytes.get(pos) == Some(&b'T') {
                 match binary_chunk(body, pos + 1) {
                     Some((content, end)) => {
                         if let Ok(value) = serde_json::from_str::<Value>(content) {
@@ -80,7 +85,7 @@ impl Rsc {
                     .collect(),
             ),
             Value::String(text) => self.resolve_string(text, element, resolving),
-            other => other.clone(),
+            other @ (Value::Null | Value::Bool(_) | Value::Number(_)) => other.clone(),
         }
     }
 
@@ -156,13 +161,17 @@ impl Rsc {
         let mut map = Map::new();
         for pair in pairs {
             if let Value::Array(items) = pair
-                && items.len() == 2
+                && let [key_value, map_value] = items.as_slice()
             {
-                let key = match &items[0] {
+                let key = match &key_value {
                     Value::String(key) => key.clone(),
-                    other => other.to_string(),
+                    other @ (Value::Null
+                    | Value::Bool(_)
+                    | Value::Number(_)
+                    | Value::Array(_)
+                    | Value::Object(_)) => other.to_string(),
                 };
-                map.insert(key, items[1].clone());
+                map.insert(key, map_value.clone());
             }
         }
         Some(Value::Object(map))
@@ -218,7 +227,7 @@ fn walk(value: &Value, segment: &str) -> Option<Value> {
             };
             index.and_then(|index| items.get(index).cloned())
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -232,14 +241,14 @@ fn find_value<'a>(value: &'a Value, predicate: &dyn Fn(&Value) -> bool) -> Optio
     let children: Vec<&Value> = match value {
         Value::Object(map) => map.values().collect(),
         Value::Array(items) => items.iter().collect(),
-        _ => Vec::new(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Vec::new(),
     };
     children
         .into_iter()
         .find_map(|child| find_value(child, predicate))
 }
 
-pub fn app_router_stream(doc: &Html) -> String {
+pub(crate) fn app_router_stream(doc: &Html) -> String {
     let mut stream = String::new();
     let Ok(script_sel) = Selector::parse("script:not([src])") else {
         return stream;
@@ -296,7 +305,7 @@ fn extract_body<T: DeserializeOwned>(
     Err(SourceError::Other("Next.js payload not found".to_owned()))
 }
 
-pub fn extract_document<T: DeserializeOwned>(
+pub(crate) fn extract_document<T: DeserializeOwned>(
     doc: &Html,
     predicate: &dyn Fn(&Value) -> bool,
 ) -> Result<T, SourceError> {
@@ -321,7 +330,16 @@ mod tests {
         );
         let found: Value = extract_document(&page(html), &|value| value.get("dataRead").is_some())
             .expect("payload");
-        assert_eq!(found["dataRead"]["pages"][0], Value::from("p1"));
+        assert_eq!(
+            *found
+                .get("dataRead")
+                .unwrap()
+                .get("pages")
+                .unwrap()
+                .get(0)
+                .unwrap(),
+            Value::from("p1")
+        );
     }
 
     #[test]
@@ -334,7 +352,7 @@ mod tests {
         let found: Value =
             extract_document(&page(html), &|value| value.get("dataDetails").is_some())
                 .expect("payload");
-        assert!(found["dataDetails"].is_object());
+        assert!(found.get("dataDetails").unwrap().is_object());
     }
 
     #[test]

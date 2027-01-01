@@ -97,7 +97,7 @@ impl MangaKawaii {
             return Ok(None);
         }
         let manga = SManga {
-            url: format!("/manga/{}", segments[1]),
+            url: format!("/manga/{}", *segments.get(1).ok_or(SourceError::NotFound)?),
             ..SManga::default()
         };
         let (base, doc) = self
@@ -604,7 +604,7 @@ impl Source for MangaKawaii {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -8,8 +8,7 @@ fn parse_json_at(body: &str, start: usize) -> (Option<Value>, usize) {
     let mut in_string = false;
     let mut escape = false;
     let mut index = start;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         index += 1;
         if escape {
             escape = false;
@@ -51,7 +50,7 @@ fn chunk_content(body: &str, start: usize) -> Option<(String, usize)> {
     let content_start = index;
     let mut counted = 0;
     while index < bytes.len() && counted < length {
-        counted += utf8_len(bytes[index]);
+        counted += utf8_len(*bytes.get(index)?);
         index += 1;
     }
     Some((body[content_start..index].to_owned(), index))
@@ -69,7 +68,7 @@ fn utf8_len(byte: u8) -> usize {
     }
 }
 
-pub fn parse(body: &str, models: &mut HashMap<String, Value>) -> Vec<Value> {
+pub(crate) fn parse(body: &str, models: &mut HashMap<String, Value>) -> Vec<Value> {
     let mut payloads = Vec::new();
     let mut pos = 0_usize;
     while pos < body.len() {
@@ -85,7 +84,7 @@ pub fn parse(body: &str, models: &mut HashMap<String, Value>) -> Vec<Value> {
         if pos >= body.len() {
             break;
         }
-        if body.as_bytes()[pos] == b'T' {
+        if body.as_bytes().get(pos) == Some(&b'T') {
             let Some((content, end)) = chunk_content(body, pos + 1) else {
                 break;
             };
@@ -107,7 +106,7 @@ pub fn parse(body: &str, models: &mut HashMap<String, Value>) -> Vec<Value> {
     payloads
 }
 
-pub fn deserialize<T: for<'de> serde::Deserialize<'de>>(body: &str, key: &str) -> Option<T> {
+pub(crate) fn deserialize<T: for<'de> serde::Deserialize<'de>>(body: &str, key: &str) -> Option<T> {
     let mut models = HashMap::new();
     for payload in parse(body, &mut models) {
         if let Some(found) = find_with_key(&payload, key)
@@ -140,7 +139,7 @@ fn find_with_key(value: &Value, key: &str) -> Option<Value> {
             }
             None
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -156,8 +155,8 @@ mod tests {
         assert_eq!(payloads.len(), 2);
         assert!(models.contains_key("2"));
         let found: Value = serde_json::from_str("{\"all\":{\"rankingList\":[]}}").unwrap();
-        assert_eq!(payloads[1][3], found);
-        assert!(find_with_key(&payloads[1], "all").is_some());
+        assert_eq!(*payloads.get(1).unwrap().get(3).unwrap(), found);
+        assert!(find_with_key(payloads.get(1).unwrap(), "all").is_some());
     }
 
     #[test]

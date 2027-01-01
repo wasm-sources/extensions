@@ -54,7 +54,7 @@ const THAI_MONTHS: [(&str, &str); 12] = [
 ];
 
 #[must_use]
-pub fn parse_date(raw: &str, pattern: &str, locale: &str, thai_months: bool) -> i64 {
+pub(crate) fn parse_date(raw: &str, pattern: &str, locale: &str, thai_months: bool) -> i64 {
     let owned;
     let text = if thai_months {
         owned = replace_thai_months(raw);
@@ -151,7 +151,7 @@ fn parse_year(text: &str) -> Option<i32> {
     text.parse().ok()
 }
 
-pub fn relative(label: &str, now: i64) -> Option<i64> {
+pub(crate) fn relative(label: &str, now: i64) -> Option<i64> {
     let text = &label[label.find(|c: char| c.is_ascii_digit())?..];
     let split = text.find(|c: char| !c.is_ascii_digit())?;
     let amount = text[..split].parse::<u32>().ok()?;

@@ -8,7 +8,7 @@ use url::Url;
 use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 use crate::markdown::MarkdownDescription;
 
-pub fn parse_results(document: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_results(document: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let card = parse_selector("article.bw-card, article.result-card")?;
     let heading = parse_selector("h3 a")?;
     let image = parse_selector("img")?;
@@ -31,13 +31,13 @@ pub fn parse_results(document: &Html, base: &Url) -> Result<Vec<SManga>, SourceE
     Ok(mangas)
 }
 
-pub fn has_next_page(document: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(document: &Html) -> Result<bool, SourceError> {
     let selector =
         parse_selector(".bw-pagination .fa-chevron-right, .pagination .fa-chevron-right")?;
     Ok(document.select(&selector).next().is_some())
 }
 
-pub fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
     let title_selector = parse_selector("h1.manga-title-minimal")?;
     let status_text = meta_item(document, "fa-info-circle")?;
     let cover = parse_selector(".manga-cover-minimal img")?;
@@ -81,7 +81,7 @@ pub fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SManga, S
     })
 }
 
-pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item = parse_selector("#chaptersList a.chapter-item-minimal")?;
     let heading = parse_selector("h4")?;
     let date = parse_selector(".chapter-meta-minimal span:has(.fa-calendar)")?;
@@ -111,7 +111,7 @@ pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, Sour
     Ok(chapters)
 }
 
-pub fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let image = parse_selector(".pages-container .reader-page img")?;
     Ok(document
         .select(&image)
@@ -152,15 +152,15 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_date(value: &str) -> i64 {
+pub(crate) fn parse_date(value: &str) -> i64 {
     let parts: Vec<&str> = value.split('.').collect();
-    if parts.len() != 3 {
+    let [first, second, third] = parts.as_slice() else {
         return 0;
-    }
+    };
     let (Ok(day), Ok(month), Ok(year)) = (
-        parts[0].parse::<u32>(),
-        parts[1].parse::<u32>(),
-        parts[2].parse::<i32>(),
+        first.parse::<u32>(),
+        second.parse::<u32>(),
+        third.parse::<i32>(),
     ) else {
         return 0;
     };

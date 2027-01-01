@@ -3,47 +3,37 @@ use ext_common::api::FilterChange;
 const PATH_SEGMENT_SAFE: &[u8] = b"-._~!$&'()*+,;=:@";
 const QUERY_SAFE: &[u8] = b"-._~*";
 
-pub fn encode<S: AsRef<str>>(raw: S, safe: &[u8]) -> String {
+pub(crate) fn encode<S: AsRef<str>>(raw: S, safe: &[u8]) -> String {
     let raw = raw.as_ref();
     let bytes = raw.as_bytes();
     let mut out = String::with_capacity(raw.len());
-    let mut index = 0;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    for (index, &byte) in bytes.iter().enumerate() {
         if byte.is_ascii_alphanumeric() || safe.contains(&byte) {
             out.push(char::from(byte));
-            index += 1;
-        } else if byte == b'%' && is_escape(&bytes[index + 1..]) {
+        } else if byte == b'%' && bytes.get(index + 1..).is_some_and(is_escape) {
             out.push('%');
-            index += 1;
         } else {
             out.push('%');
-            out.push_str(HEX[usize::from(byte >> 4)]);
-            out.push_str(HEX[usize::from(byte & 0x0f)]);
-            index += 1;
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out
 }
 
-const HEX: [&str; 16] = [
-    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F",
-];
-
 fn is_escape(rest: &[u8]) -> bool {
-    rest.len() >= 2 && rest[0].is_ascii_hexdigit() && rest[1].is_ascii_hexdigit()
+    matches!(rest, [hi, lo, ..] if hi.is_ascii_hexdigit() && lo.is_ascii_hexdigit())
 }
 
-pub fn path_segment(raw: &str) -> String {
+pub(crate) fn path_segment(raw: &str) -> String {
     encode(raw.replace(' ', "%20"), PATH_SEGMENT_SAFE)
 }
 
-pub fn query_value(raw: &str) -> String {
+pub(crate) fn query_value(raw: &str) -> String {
     encode(raw, QUERY_SAFE)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub enum FilterKind {
+pub(crate) enum FilterKind {
     Genre,
     WorkType,
     Sort,
@@ -61,7 +51,7 @@ impl FilterKind {
     }
 }
 
-pub fn selected(filters: &[FilterChange], kind: FilterKind, len: usize) -> Option<usize> {
+pub(crate) fn selected(filters: &[FilterChange], kind: FilterKind, len: usize) -> Option<usize> {
     if len == 0 {
         return None;
     }
@@ -73,7 +63,7 @@ pub fn selected(filters: &[FilterChange], kind: FilterKind, len: usize) -> Optio
         .map(|state| state.min(len - 1))
 }
 
-pub fn entered(filters: &[FilterChange], position: i32) -> String {
+pub(crate) fn entered(filters: &[FilterChange], position: i32) -> String {
     filters
         .iter()
         .filter(|change| change.position == position)
@@ -83,7 +73,7 @@ pub fn entered(filters: &[FilterChange], position: i32) -> String {
         .to_owned()
 }
 
-pub fn index_or<'a, T>(values: &'a [(T, &'a str)], state: Option<usize>) -> &'a str {
+pub(crate) fn index_or<'a, T>(values: &'a [(T, &'a str)], state: Option<usize>) -> &'a str {
     state
         .and_then(|state| values.get(state))
         .map_or("", |(_, value)| *value)

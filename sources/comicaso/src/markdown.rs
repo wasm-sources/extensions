@@ -59,7 +59,11 @@ const BLOCK_ELEMENTS: &[&str] = &[
     "video",
 ];
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &str, keep_newlines: bool) -> String {
+pub(crate) fn element_to_markdown(
+    element: ElementRef<'_>,
+    base: &str,
+    keep_newlines: bool,
+) -> String {
     let mut raw = String::new();
     append_children(element, base, keep_newlines, &mut raw);
     let lines: Vec<String> = raw
@@ -83,7 +87,11 @@ fn append_children(parent: ElementRef<'_>, base: &str, keep_newlines: bool, out:
                     append_element(element, base, keep_newlines, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -165,7 +173,12 @@ fn append_emphasis(
         .collect();
     let after = element.next_sibling().and_then(|node| match node.value() {
         Node::Text(text) => text.text.chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let opens = !(out.chars().last().is_some_and(char::is_alphanumeric)
         && text.chars().next().is_some_and(is_punctuation));
@@ -283,12 +296,12 @@ fn replace_line_breaks(text: &str, indent: &str) -> String {
     out
 }
 
-pub struct Builder {
+pub(crate) struct Builder {
     sections: Vec<String>,
 }
 
 impl Builder {
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -301,11 +314,11 @@ impl Builder {
         self.sections.push(text);
     }
 
-    pub fn description(&mut self, text: Option<String>) {
+    pub(crate) fn description(&mut self, text: Option<String>) {
         self.add(text);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen: Vec<&str> = Vec::new();
         let mut lines = Vec::new();
         for title in titles {
@@ -322,7 +335,7 @@ impl Builder {
         }
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -331,7 +344,7 @@ impl Builder {
     }
 }
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     escape_backticks(&escape_markdown_syntax(text))
 }
 
@@ -452,30 +465,36 @@ fn escape_markdown_syntax(text: &str) -> String {
 }
 
 fn escape_block_start(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&byte| byte == b'#').count();
         if (1..=6).contains(&hashes)
-            && (hashes == bytes.len() || line[hashes..].starts_with(char::is_whitespace))
+            && (hashes == bytes.len()
+                || line
+                    .get(hashes..)
+                    .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && (bytes.len() == 1 || line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && (bytes.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && line
             .bytes()
             .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))

@@ -2,7 +2,7 @@ use chrono::{Local, NaiveDateTime, TimeZone};
 
 const PATTERN: &str = "%Y-%m-%d %H:%M:%S";
 
-pub fn parse_datetime(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_datetime(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };

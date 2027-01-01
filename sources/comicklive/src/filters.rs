@@ -59,7 +59,7 @@ fn owned(options: &[(&str, &str)]) -> Options {
         .collect()
 }
 
-pub fn release_options(year: i32) -> Options {
+pub(crate) fn release_options(year: i32) -> Options {
     let mut options = vec![(String::new(), String::new())];
     options.extend(
         (OLDEST_YEAR..=year)
@@ -154,7 +154,7 @@ fn text(name: &str) -> Filter {
     }
 }
 
-pub fn build(metadata: Option<&Metadata>, year: i32) -> Vec<Filter> {
+pub(crate) fn build(metadata: Option<&Metadata>, year: i32) -> Vec<Filter> {
     let mut filters = vec![
         sort_filter(),
         checkbox_group("Demographic", &DEMOGRAPHICS),
@@ -417,7 +417,7 @@ fn minimum_params(changes: &[FilterChange], position: i32) -> Result<Options, So
     Ok(vec![("minimum".to_owned(), value)])
 }
 
-pub fn search_params(
+pub(crate) fn search_params(
     changes: &[FilterChange],
     metadata: Option<&Metadata>,
     year: i32,

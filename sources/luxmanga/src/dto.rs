@@ -8,28 +8,28 @@ use url::Url;
 use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
-pub struct Data<T> {
+pub(crate) struct Data<T> {
     pub data: Vec<T>,
 }
 
 #[derive(Deserialize)]
-pub struct List<T> {
+pub(crate) struct List<T> {
     pub data: Vec<T>,
     pub meta: Meta,
 }
 
 #[derive(Deserialize)]
-pub struct Meta {
+pub(crate) struct Meta {
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
-pub struct WorkId {
+pub(crate) struct WorkId {
     pub work_id: String,
 }
 
 #[derive(Deserialize)]
-pub struct Work {
+pub(crate) struct Work {
     id: String,
     title: String,
     description: Option<String>,
@@ -39,13 +39,13 @@ pub struct Work {
 }
 
 #[derive(Deserialize)]
-pub struct Metadata {
+pub(crate) struct Metadata {
     alternative_titles: Vec<String>,
     tags: Vec<String>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub slug: String,
     pub name_en: String,
     #[serde(default)]
@@ -53,7 +53,7 @@ pub struct Genre {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: String,
     #[serde(rename = "chapter_number")]
     number: f32,
@@ -65,7 +65,12 @@ pub struct Chapter {
 }
 
 impl Work {
-    pub fn into_manga(self, api: &Url, metadata: Option<Metadata>, genres: Vec<Genre>) -> SManga {
+    pub(crate) fn into_manga(
+        self,
+        api: &Url,
+        metadata: Option<Metadata>,
+        genres: Vec<Genre>,
+    ) -> SManga {
         let status = match self.status.as_deref() {
             Some("ongoing") => 1,
             Some("completed") => 2,
@@ -121,7 +126,7 @@ impl Work {
 }
 
 impl Chapter {
-    pub fn into_chapter(self) -> SChapter {
+    pub(crate) fn into_chapter(self) -> SChapter {
         let number = self.number.to_string();
         let label = format!("Chapter {number}");
         let title = self.title.as_deref().map(str::trim).filter(|title| {

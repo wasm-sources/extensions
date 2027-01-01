@@ -5,27 +5,27 @@ use serde::Deserialize;
 use serde::de::{Deserializer, MapAccess, Visitor};
 
 #[derive(Clone)]
-pub struct OrderedMap<T> {
+pub(crate) struct OrderedMap<T> {
     entries: Vec<(String, T)>,
 }
 
 impl<T> OrderedMap<T> {
-    pub fn into_entries(self) -> Vec<(String, T)> {
+    pub(crate) fn into_entries(self) -> Vec<(String, T)> {
         self.entries
     }
 
-    pub fn entries(&self) -> &[(String, T)] {
+    pub(crate) fn entries(&self) -> &[(String, T)] {
         &self.entries
     }
 
-    pub fn get(&self, key: &str) -> Option<&T> {
+    pub(crate) fn get(&self, key: &str) -> Option<&T> {
         self.entries
             .iter()
             .find(|(existing, _)| existing == key)
             .map(|(_, value)| value)
     }
 
-    pub fn first(&self) -> Option<&(String, T)> {
+    pub(crate) fn first(&self) -> Option<&(String, T)> {
         self.entries.first()
     }
 }

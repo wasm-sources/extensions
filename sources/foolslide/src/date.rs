@@ -15,7 +15,7 @@ const MONTHS: [&str; 12] = [
     "December",
 ];
 
-pub fn chapter_date(text: &str, now_ms: i64) -> i64 {
+pub(crate) fn chapter_date(text: &str, now_ms: i64) -> i64 {
     let date = text.split_once(", ").map_or(text, |(_, date)| date);
     let Some(now) = Local.timestamp_millis_opt(now_ms).single() else {
         return 0;

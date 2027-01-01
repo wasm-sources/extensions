@@ -171,6 +171,7 @@ impl Source for LXManga {
                 *cache = Some(parse::genres(&r.text())?);
             }
         }
+        drop(cache);
         Ok(f)
     }
 
@@ -203,7 +204,7 @@ impl Source for LXManga {
     }
 
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         let manga = self.by_url(&url).await?.ok_or(SourceError::NotFound)?;
         Ok(ResolvedResource::Manga {
             manga,
@@ -239,7 +240,7 @@ impl Source for LXManga {
         }
         let image = self.send(req).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }
@@ -296,7 +297,7 @@ const SEARCH: &[(&str, &str)] = &[
     ("Tác giả", "artist"),
     ("Doujinshi", "doujinshi"),
 ];
-const SORT: &[(&str, &str)] = &[
+const SORT: &[(&str, &str); 6] = &[
     ("Mới cập nhật", "-updated_at"),
     ("Mới nhất", "-created_at"),
     ("Cũ nhất", "created_at"),
@@ -320,8 +321,8 @@ fn selection(
         .find(|f| f.position == index)
         .and_then(|f| usize::try_from(f.select_state?).ok())
         .and_then(|i| options.get(i))
-        .unwrap_or(&options[0])
-        .1
+        .or_else(|| options.first())
+        .map_or("", |pair| pair.1)
 }
 
 fn group(filters: &[FilterChange], pos: i32, index: usize) -> Option<&FilterChange> {
@@ -414,6 +415,7 @@ impl LXManga {
                         .append_pair(&format!("filter[{key}]"), &slugs.join(","));
                 }
             }
+            drop(cache);
         }
         parse::list(
             &self

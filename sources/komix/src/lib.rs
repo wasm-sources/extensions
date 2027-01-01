@@ -263,12 +263,12 @@ fn synopsis(json_ld: Option<&str>) -> Option<String> {
 fn encode_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || matches!(character, '-' | '.' | '_' | '~') {
             out.push(character);
         } else {
             out.push('%');
-            let _ = write!(out, "{byte:02X}");
+            let _formatted = write!(out, "{byte:02X}");
         }
     }
     out
@@ -284,7 +284,7 @@ impl Source for Komix {
         if let Some(genres) = self.cached_genres() {
             return Ok(Self::build_filters(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(Self::build_filters(None))
     }
 
@@ -444,7 +444,7 @@ impl Source for Komix {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

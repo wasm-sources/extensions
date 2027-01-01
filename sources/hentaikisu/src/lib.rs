@@ -259,7 +259,7 @@ impl Source for HentaiKisu {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -288,9 +288,9 @@ mod tests {
             br#"[{"id":"12345","title":"A Title","img":"https://example.com/covers/1.jpg"}]"#;
         let page = parse_popular(body).expect("json");
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/g/12345");
+        assert_eq!(page.mangas.first().unwrap().url, "/g/12345");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://example.com/covers/1.jpg")
         );
         assert!(page.has_next_page);

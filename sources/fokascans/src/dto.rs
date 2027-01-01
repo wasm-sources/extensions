@@ -10,13 +10,13 @@ const STATUS_COMPLETED: i32 = 2;
 const RECORDED_OFFSET_SECONDS: i32 = 7 * 3600;
 
 #[derive(Deserialize)]
-pub struct LibraryDto {
+pub(crate) struct LibraryDto {
     pub library: Vec<EntryDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EntryDto {
+pub(crate) struct EntryDto {
     pub id: String,
     pub title: String,
     #[serde(rename = "type")]
@@ -34,7 +34,7 @@ pub struct EntryDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: Option<String>,
     pub title: Option<String>,
@@ -45,18 +45,18 @@ pub struct ChapterDto {
 
 impl EntryDto {
     #[must_use]
-    pub fn is_readable(&self) -> bool {
+    pub(crate) fn is_readable(&self) -> bool {
         self.kind == "manga" || self.kind == "sbs"
     }
 
     #[must_use]
-    pub fn path(&self) -> String {
+    pub(crate) fn path(&self) -> String {
         let section = if self.kind == "sbs" { "sbs" } else { "manga" };
         format!("/{section}/{}", self.id)
     }
 
     #[must_use]
-    pub fn matches(&self, query: &str) -> bool {
+    pub(crate) fn matches(&self, query: &str) -> bool {
         let needle = query.trim().to_lowercase();
         self.alt_titles
             .iter()
@@ -65,7 +65,7 @@ impl EntryDto {
     }
 
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.path(),
             title: Some(self.title.clone()),
@@ -82,7 +82,7 @@ impl EntryDto {
         }
     }
 
-    pub fn to_schapters(&self) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn to_schapters(&self) -> Result<Vec<SChapter>, SourceError> {
         let mut chapters: Vec<&ChapterDto> = self.chapters.iter().collect();
         chapters.sort_by(|a, b| {
             b.number_value()
@@ -105,7 +105,7 @@ impl EntryDto {
             .collect()
     }
 
-    pub fn pages(&self, chapter_id: &str) -> Result<&[String], SourceError> {
+    pub(crate) fn pages(&self, chapter_id: &str) -> Result<&[String], SourceError> {
         self.chapters
             .iter()
             .find(|chapter| chapter.id == chapter_id)

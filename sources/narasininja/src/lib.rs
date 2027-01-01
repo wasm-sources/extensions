@@ -306,7 +306,11 @@ fn parse_chapter_number(raw: &str) -> f32 {
         Some(minor) => format!("{major}.{}", minor.as_str())
             .parse::<f32>()
             .unwrap_or(-1.0),
-        #[expect(clippy::cast_precision_loss, reason = "chapter numbers are small")]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_precision_loss,
+            reason = "chapter numbers are small"
+        )]
         None => major as f32,
     }
 }
@@ -786,7 +790,7 @@ impl Source for NarasiNinja {
         let url = self.image_url(page).await?;
         let response = self.net.send(Request::get(url)).await?.success()?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(response.into_fetched())
     }

@@ -26,7 +26,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const SOURCE_ID: i64 = 1_967_300_925_218_548_785;
 const PREF_MIRROR: &str = "preferred_mirror";
 
-const MIRRORS: &[&str] = &[
+const MIRRORS: &[&str; 15] = &[
     "https://long52.com",
     "https://long92.org",
     "https://long91.xyz",
@@ -95,7 +95,7 @@ impl Longjinman {
             .lock()
             .map_or(0, |guard| *guard)
             .min(MIRRORS.len() - 1);
-        MIRRORS[index].to_owned()
+        (*MIRRORS.get(index).unwrap_or(&MIRRORS[0])).to_owned()
     }
 
     async fn get_doc(&self, url: &str) -> Result<(Html, Url), SourceError> {
@@ -494,7 +494,7 @@ impl Source for Longjinman {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -552,7 +552,7 @@ mod tests {
             panic!("expected a list preference");
         };
         assert_eq!(entries.len(), 15);
-        assert_eq!(entries[0], "long52.com");
+        assert_eq!(*entries.first().unwrap(), "long52.com");
         assert_eq!(current_value.as_deref(), Some("0"));
     }
 

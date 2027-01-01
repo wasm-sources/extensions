@@ -21,7 +21,7 @@ fn labels_for(values: &[(&str, &str)], selected: &[String]) -> String {
     }
 }
 
-pub fn build(settings: &Settings) -> Vec<Preference> {
+pub(crate) fn build(settings: &Settings) -> Vec<Preference> {
     let language = settings.language();
     let age = settings.age();
     let genres = settings.genres();
@@ -33,7 +33,7 @@ pub fn build(settings: &Settings) -> Vec<Preference> {
             summary: Some("%s".to_owned()),
             visible: true,
             enabled: true,
-            current_value: Some(language.clone()),
+            current_value: Some(language),
             default: Some("ua".to_owned()),
             entries: vec!["Українська".to_owned(), "Англійська".to_owned()],
             entry_values: vec!["ua".to_owned(), "eng".to_owned()],

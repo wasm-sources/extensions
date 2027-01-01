@@ -36,7 +36,7 @@ fn image(base: &Url, item: ElementRef<'_>, selector: &Selector) -> Option<String
     )
 }
 
-pub fn list(response: &Response) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(response: &Response) -> Result<MangasPage, SourceError> {
     let base = Url::parse(&response.url).map_err(|e| error(e.to_string()))?;
     let doc = Html::parse_document(&response.text());
     let title = css("div.series-data span.title a")?;
@@ -96,7 +96,7 @@ struct Comic {
     update_text: String,
 }
 
-pub struct Detail {
+pub(crate) struct Detail {
     pub manga: SManga,
     pub related: Vec<SManga>,
     pub token: Option<String>,
@@ -111,7 +111,7 @@ fn names(items: Vec<Named>) -> String {
         .join(", ")
 }
 
-pub fn status(code: i32, label: &str) -> i32 {
+pub(crate) fn status(code: i32, label: &str) -> i32 {
     let label = label.to_lowercase();
     match code {
         0 if label.starts_with("toda") => STATUS_ONGOING,
@@ -123,7 +123,7 @@ pub fn status(code: i32, label: &str) -> i32 {
     }
 }
 
-pub fn details(response: &Response, base: &str) -> Result<Detail, SourceError> {
+pub(crate) fn details(response: &Response, base: &str) -> Result<Detail, SourceError> {
     let doc = Html::parse_document(&response.text());
     let script = doc
         .select(&css("script#comic")?)
@@ -181,7 +181,7 @@ pub fn details(response: &Response, base: &str) -> Result<Detail, SourceError> {
     })
 }
 
-pub fn segments(url: &Url) -> Option<(&str, &str)> {
+pub(crate) fn segments(url: &Url) -> Option<(&str, &str)> {
     let mut parts = url.path_segments()?;
     if parts.next()? != "comics" {
         return None;
@@ -192,7 +192,11 @@ pub fn segments(url: &Url) -> Option<(&str, &str)> {
     ))
 }
 
-pub fn episodes_url(id: &str, lang: &str, token: Option<&str>) -> Result<String, SourceError> {
+pub(crate) fn episodes_url(
+    id: &str,
+    lang: &str,
+    token: Option<&str>,
+) -> Result<String, SourceError> {
     let scope = if token.is_some() {
         "comic"
     } else {
@@ -231,7 +235,7 @@ struct Episode {
     owned: bool,
 }
 
-pub fn chapters(
+pub(crate) fn chapters(
     body: &[u8],
     slug: &str,
     lang: &str,

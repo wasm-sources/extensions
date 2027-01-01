@@ -27,7 +27,7 @@ const BASE_URL: &str = "https://momon-ga.la";
 const SOURCE_ID: i64 = 5_332_628_982_027_198_645;
 const CATEGORY_FILTER: &str = "カテゴリーグループ";
 
-const CATEGORIES: &[(&str, &str)] = &[
+const CATEGORIES: &[(&str, &str); 5] = &[
     ("人気", "popularity"),
     ("同人誌", "fanzine"),
     ("商業誌", "magazine"),
@@ -217,7 +217,7 @@ impl Source for MomonGA {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

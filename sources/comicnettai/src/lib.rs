@@ -261,7 +261,7 @@ fn okhttp_query(value: &str) -> String {
     for byte in value.bytes() {
         match byte {
             b' ' | b'"' | b'\'' | b'<' | b'>' | b'#' | b'&' | b'=' => {
-                let _ = write!(encoded, "%{byte:02X}");
+                let _formatted = write!(encoded, "%{byte:02X}");
             }
             _ => encoded.push(char::from(byte)),
         }
@@ -535,7 +535,7 @@ impl Source for ComicNettai {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

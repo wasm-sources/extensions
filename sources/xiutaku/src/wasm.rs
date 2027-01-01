@@ -11,8 +11,8 @@ const LANGS: &[&str] = &["all"];
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(Xiutaku::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(Xiutaku::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

@@ -597,7 +597,10 @@ impl Madara {
         if segments.len() > start + 2 {
             let path = format!(
                 "/{}{}",
-                segments[..start + 2].join("/"),
+                segments
+                    .get(..start + 2)
+                    .ok_or(SourceError::NotFound)?
+                    .join("/"),
                 if self.site.has(Quirk::HighlightSynopsis) {
                     ""
                 } else {
@@ -834,7 +837,7 @@ impl Madara {
         if let Some(nonce) = data.nonce.filter(|nonce| !nonce.trim().is_empty()) {
             form.add("nonce", nonce);
         }
-        let _ = self
+        let _preload = self
             .post(self.admin_ajax(), form, Some(&response.url))
             .await;
     }
@@ -863,7 +866,7 @@ impl Source for Madara {
         self.settings
             .lock()
             .map(|settings| settings.preferences(&self.site))
-            .map_err(|_| error("Preferences unavailable"))
+            .map_err(|_error| error("Preferences unavailable"))
     }
 
     async fn set_preference(
@@ -874,7 +877,7 @@ impl Source for Madara {
         let mut settings = self
             .settings
             .lock()
-            .map_err(|_| error("Preferences unavailable"))?;
+            .map_err(|_error| error("Preferences unavailable"))?;
         let previous_url = settings.base_url.clone();
         settings.set(&self.site, position, value);
         if settings.base_url != previous_url
@@ -934,7 +937,7 @@ impl Source for Madara {
     ) -> Result<MangaUpdate, SourceError> {
         self.refresh_base().await;
         if self.site.archive_path_from_home {
-            let _ = self.archive_path().await;
+            let _preload = self.archive_path().await;
         }
         if self.site.has(Quirk::ComicToMangaPath)
             && let Some(path) = manga_path(&manga)
@@ -971,7 +974,7 @@ impl Source for Madara {
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         self.refresh_base().await;
         if self.site.archive_path_from_home {
-            let _ = self.archive_path().await;
+            let _preload = self.archive_path().await;
         }
         let chapter_url = self.chapter_url(chapter)?;
         let response = self.fetch_chapter_response(&chapter_url).await?;
@@ -1038,7 +1041,7 @@ impl Source for Madara {
             None => response,
         };
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(response.into_fetched())
     }
@@ -1116,7 +1119,7 @@ fn form_escape(out: &mut String, input: &str) {
         if byte.is_ascii_alphanumeric() || b"-._*".contains(&byte) {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
 }

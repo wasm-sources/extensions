@@ -7,38 +7,38 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
 #[derive(Deserialize)]
-pub struct GraphQlEnvelope<T> {
+pub(crate) struct GraphQlEnvelope<T> {
     pub data: Option<T>,
     #[serde(default)]
     pub errors: Vec<GraphQlError>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQlError {
+pub(crate) struct GraphQlError {
     pub message: String,
 }
 
 #[derive(Deserialize)]
-pub struct RankingResponse {
+pub(crate) struct RankingResponse {
     #[serde(rename = "storeLatestWeeklySalesRankings")]
     pub rankings: Vec<StoreLatestWeeklySalesRanking>,
 }
 
 #[derive(Deserialize)]
-pub struct StoreLatestWeeklySalesRanking {
+pub(crate) struct StoreLatestWeeklySalesRanking {
     #[serde(default)]
     pub ranking: Vec<Ranking>,
 }
 
 #[derive(Deserialize)]
-pub struct Ranking {
+pub(crate) struct Ranking {
     #[serde(rename = "titleId")]
     pub title_id: i64,
     pub title: Title,
 }
 
 #[derive(Deserialize)]
-pub struct Title {
+pub(crate) struct Title {
     #[serde(rename = "titleName")]
     pub title_name: String,
     #[serde(rename = "compressedTitleThumbnailPath")]
@@ -46,13 +46,13 @@ pub struct Title {
 }
 
 #[derive(Deserialize)]
-pub struct LatestResponse {
+pub(crate) struct LatestResponse {
     #[serde(rename = "newArrivalContents", default)]
     pub contents: Vec<Hit>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     #[serde(default)]
     pub hits: Vec<Hit>,
     pub page: i64,
@@ -61,7 +61,7 @@ pub struct SearchResponse {
 }
 
 #[derive(Deserialize)]
-pub struct Hit {
+pub(crate) struct Hit {
     #[serde(rename = "titleId")]
     pub title_id: i64,
     #[serde(rename = "contentName", alias = "titleName")]
@@ -74,7 +74,7 @@ pub struct Hit {
 }
 
 #[derive(Deserialize)]
-pub struct DetailsResponse {
+pub(crate) struct DetailsResponse {
     #[serde(rename = "bookTitle")]
     pub title: BookTitle,
     #[serde(rename = "bookContents", default)]
@@ -82,7 +82,7 @@ pub struct DetailsResponse {
 }
 
 #[derive(Deserialize)]
-pub struct BookTitle {
+pub(crate) struct BookTitle {
     #[serde(rename = "titleName")]
     pub title_name: String,
     #[serde(rename = "titleNameKana")]
@@ -103,17 +103,17 @@ pub struct BookTitle {
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub genre: Option<GenreName>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreName {
+pub(crate) struct GenreName {
     pub name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct BookContent {
+pub(crate) struct BookContent {
     #[serde(rename = "distributionId")]
     pub distribution_id: String,
     #[serde(rename = "contentName")]
@@ -133,7 +133,7 @@ pub struct BookContent {
 }
 
 #[derive(Deserialize)]
-pub struct LimitedRead {
+pub(crate) struct LimitedRead {
     #[serde(rename = "distributionId")]
     pub distribution_id: String,
 }
@@ -145,7 +145,7 @@ impl BookContent {
             || self.current_price == Some(0)
     }
 
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         !self.is_free()
             && self
                 .sample_distribution_id
@@ -153,7 +153,7 @@ impl BookContent {
                 .is_none_or(str::is_empty)
     }
 
-    pub fn is_preview(&self) -> bool {
+    pub(crate) fn is_preview(&self) -> bool {
         !self.is_free()
             && self
                 .sample_distribution_id
@@ -163,7 +163,7 @@ impl BookContent {
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     #[serde(rename = "contentId")]
     pub content_id: String,
     #[serde(rename = "contentType")]
@@ -171,23 +171,23 @@ pub struct ViewerResponse {
 }
 
 #[derive(Deserialize)]
-pub struct AccessResponse {
+pub(crate) struct AccessResponse {
     pub url: String,
     pub token: String,
 }
 
 #[derive(Deserialize)]
-pub struct MdPackage {
+pub(crate) struct MdPackage {
     #[serde(default)]
     pub spine: Vec<SpineItem>,
 }
 
 #[derive(Deserialize)]
-pub struct SpineItem {
+pub(crate) struct SpineItem {
     pub href: String,
 }
 
-pub fn ranking_to_manga(ranking: &Ranking) -> SManga {
+pub(crate) fn ranking_to_manga(ranking: &Ranking) -> SManga {
     SManga {
         url: ranking.title_id.to_string(),
         title: Some(ranking.title.title_name.clone()),
@@ -204,7 +204,7 @@ pub fn ranking_to_manga(ranking: &Ranking) -> SManga {
     }
 }
 
-pub fn hit_to_manga(hit: &Hit) -> SManga {
+pub(crate) fn hit_to_manga(hit: &Hit) -> SManga {
     SManga {
         url: hit.title_id.to_string(),
         title: Some(hit.title_name.clone()),
@@ -221,7 +221,7 @@ pub fn hit_to_manga(hit: &Hit) -> SManga {
     }
 }
 
-pub fn title_to_manga(title: &BookTitle) -> SManga {
+pub(crate) fn title_to_manga(title: &BookTitle) -> SManga {
     let mut description = String::new();
     if let Some(long) = title.long_description.as_deref() {
         description.push_str(&html_text(long));
@@ -278,7 +278,7 @@ pub fn title_to_manga(title: &BookTitle) -> SManga {
     }
 }
 
-pub fn content_to_chapter(content: &BookContent, date_upload: i64) -> SChapter {
+pub(crate) fn content_to_chapter(content: &BookContent, date_upload: i64) -> SChapter {
     let prefix = if content.is_locked() {
         "🔒 "
     } else if content.is_preview() {
@@ -301,6 +301,7 @@ pub fn content_to_chapter(content: &BookContent, date_upload: i64) -> SChapter {
         memo.insert("distributionId".to_owned(), Value::String(id));
     }
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
@@ -316,7 +317,7 @@ pub fn content_to_chapter(content: &BookContent, date_upload: i64) -> SChapter {
     }
 }
 
-pub fn parse_json<T: for<'de> Deserialize<'de>>(body: &[u8]) -> Result<T, SourceError> {
+pub(crate) fn parse_json<T: for<'de> Deserialize<'de>>(body: &[u8]) -> Result<T, SourceError> {
     serde_json::from_slice(body).map_err(|error| SourceError::Other(error.to_string()))
 }
 
@@ -337,7 +338,11 @@ fn walk(document: &Html, out: &mut String) {
                     out.push(' ');
                 }
             }
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -369,7 +374,7 @@ fn is_block(name: &str) -> bool {
     )
 }
 
-pub fn normalise(text: &str) -> String {
+pub(crate) fn normalise(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut space = false;
     for ch in text.chars() {

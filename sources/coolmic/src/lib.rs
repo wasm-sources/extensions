@@ -208,7 +208,7 @@ fn encode_query(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -409,7 +409,7 @@ impl Source for Coolmic {
                 url.set_fragment(Some(&chapter.url));
                 Ok(Page {
                     index: i32::try_from(index)
-                        .map_err(|_| SourceError::Other("Too many pages".into()))?,
+                        .map_err(|_error| SourceError::Other("Too many pages".into()))?,
                     url: String::new(),
                     image_url: Some(url.into()),
                     music_key: None,
@@ -481,7 +481,7 @@ impl Source for Coolmic {
             None => response.into_fetched(),
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

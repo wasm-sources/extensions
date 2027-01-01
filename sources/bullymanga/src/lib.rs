@@ -214,7 +214,10 @@ fn reader_images(value: &serde_json::Value) -> Option<&serde_json::Value> {
         }
         serde_json::Value::Object(map) => map.values().find_map(reader_images),
         serde_json::Value::Array(items) => items.iter().find_map(reader_images),
-        _ => None,
+        serde_json::Value::Null
+        | serde_json::Value::Bool(_)
+        | serde_json::Value::Number(_)
+        | serde_json::Value::String(_) => None,
     }
 }
 
@@ -297,7 +300,7 @@ impl Source for BullyManga {
                     .filter(|(slug, n)| {
                         slug.len() > 1 && !n.is_empty() && n.bytes().all(|c| c.is_ascii_digit())
                     })
-                    .map_or(url.path(), |(slug, _)| slug);
+                    .map_or_else(|| url.path(), |(slug, _)| slug);
                 let (doc, base) = self.doc(path).await?;
                 if doc.select(&css(".d-cover img")?).next().is_some() {
                     result.mangas.push(details(
@@ -409,7 +412,7 @@ impl Source for BullyManga {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

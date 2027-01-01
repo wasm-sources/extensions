@@ -49,7 +49,7 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list(genres: Option<&[String]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[String]>) -> Vec<Filter> {
     let mut filters = vec![
         select("Ordenar por", SORT_OPTIONS),
         select("Tipo", TYPE_OPTIONS),
@@ -75,7 +75,7 @@ pub fn filter_list(genres: Option<&[String]>) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn url_params(
+pub(crate) fn url_params(
     changes: &[FilterChange],
     genres: Option<&[String]>,
 ) -> Vec<(&'static str, String)> {

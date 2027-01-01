@@ -120,8 +120,7 @@ fn encode_query_component(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = String::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        let byte = bytes[index];
+    while let Some(&byte) = bytes.get(index) {
         if byte == b'%' {
             let keeps_escape = bytes.get(index + 1).is_some_and(u8::is_ascii_hexdigit)
                 && bytes.get(index + 2).is_some_and(u8::is_ascii_hexdigit);
@@ -131,7 +130,7 @@ fn encode_query_component(value: &str) -> String {
         }
         let reserved = matches!(byte, b' ' | b'"' | b'\'' | b'<' | b'>' | b'#' | b'&' | b'=');
         if reserved || !(0x20..=0x7e).contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -256,7 +255,7 @@ impl Source for ManhuaPlusTop {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

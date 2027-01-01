@@ -151,7 +151,12 @@ fn whole_text(fragment: &str) -> String {
         match node.value() {
             Node::Text(text) => out.push_str(&text.text),
             Node::Element(element) if element.name() == "br" => out.push('\n'),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     out
@@ -574,7 +579,7 @@ impl Source for Gorakuweb {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

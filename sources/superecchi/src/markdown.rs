@@ -24,20 +24,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -87,7 +92,11 @@ fn append_children(out: &mut String, parent: ElementRef<'_>, skip_h3: bool) {
                     append_element(out, element, skip_h3);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -131,7 +140,12 @@ fn append_emphasis(out: &mut String, element: ElementRef<'_>, marker: &str, skip
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalise_whitespace(&text.text).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let prev = out.chars().last();
     let first = text.chars().next();
@@ -228,10 +242,10 @@ fn cleanup(raw: &str) -> String {
     let s = strip_line_indent(raw);
     let s = MARKDOWN_INNER_SPACE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, "$1 ").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, "$1 ").into_owned());
     let s = MARKDOWN_BLANK_LINES
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, "\n\n").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, "\n\n").into_owned());
     escape_backticks(s.trim())
 }
 
@@ -261,7 +275,7 @@ fn keep_indent(after_spaces: &str) -> bool {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
 }
@@ -278,7 +292,7 @@ impl MarkdownDescription {
         self.last_is_inline = false;
     }
 
-    pub fn description_element(&mut self, element: Option<ElementRef<'_>>, skip_h3: bool) {
+    pub(crate) fn description_element(&mut self, element: Option<ElementRef<'_>>, skip_h3: bool) {
         let Some(element) = element else {
             return;
         };
@@ -287,7 +301,7 @@ impl MarkdownDescription {
         self.add(Some(cleanup(&raw)));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
         for section in self.sections {
             if section != SEPARATOR

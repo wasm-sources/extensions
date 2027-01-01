@@ -3,7 +3,7 @@ use chrono::{FixedOffset, NaiveDateTime, TimeZone};
 const HOST_OFFSET_SECONDS: i32 = 7 * 3600;
 const DATE_FORMATS: &[&str] = &["%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M:%S%.f"];
 
-pub fn parse_date(raw: &str) -> i64 {
+pub(crate) fn parse_date(raw: &str) -> i64 {
     let raw = raw.trim();
     if raw.is_empty() {
         return 0;

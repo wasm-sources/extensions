@@ -62,7 +62,6 @@ static STRICT_DATE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^([0-9]{2})/([0-9]{2})/([0-9]{4})$").ok());
 
 const ENCODE_SET: &[char] = &[' ', '"', '\'', '<', '>', '#', '&', '='];
-const HEX_DIGITS: &[u8; 16] = b"0123456789ABCDEF";
 
 struct Settings {
     custom_base_url: Mutex<String>,
@@ -233,7 +232,7 @@ impl HentaiVNReal {
             .map(|paragraph| whole_text(paragraph).trim().to_owned());
         let mut description = String::new();
         if let Some(names) = other_names.filter(|names| !names.trim().is_empty()) {
-            let _ = write!(description, "Tên khác: {names}");
+            let _formatted = write!(description, "Tên khác: {names}");
         }
         if let Some(synopsis) = synopsis.filter(|synopsis| !synopsis.trim().is_empty()) {
             if !description.is_empty() {
@@ -356,7 +355,10 @@ impl Source for HentaiVNReal {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let sort = SORTS[POPULAR_SORT].1;
+        let sort = SORTS
+            .get(POPULAR_SORT)
+            .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+            .1;
         self.get_list(search_url(
             &self.base_url(),
             page,
@@ -367,7 +369,10 @@ impl Source for HentaiVNReal {
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let sort = SORTS[LATEST_SORT].1;
+        let sort = SORTS
+            .get(LATEST_SORT)
+            .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+            .1;
         self.get_list(search_url(
             &self.base_url(),
             page,
@@ -458,7 +463,7 @@ impl Source for HentaiVNReal {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -577,8 +582,7 @@ fn encode_query(value: &str) -> String {
             out.push(ch);
         } else {
             out.push('%');
-            out.push(char::from(HEX_DIGITS[usize::from(byte >> 4)]));
-            out.push(char::from(HEX_DIGITS[usize::from(byte & 0x0F)]));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out

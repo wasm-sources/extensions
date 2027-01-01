@@ -1,9 +1,9 @@
 use serde::Deserialize;
 
-pub const CDN_URL: &str = "https://cdn.lemoon.io";
+pub(crate) const CDN_URL: &str = "https://cdn.lemoon.io";
 
 #[derive(Deserialize)]
-pub struct PageDto<T> {
+pub(crate) struct PageDto<T> {
     pub items: Vec<T>,
     #[serde(rename = "page_number")]
     page_number: i32,
@@ -12,25 +12,25 @@ pub struct PageDto<T> {
 }
 
 impl<T> PageDto<T> {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.page_number < self.page_last_number
     }
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     category: String,
     name: String,
 }
 
 impl ImageDto {
-    pub fn url(&self) -> String {
+    pub(crate) fn url(&self) -> String {
         format!("{CDN_URL}/{}/{}", self.category, self.name)
     }
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     #[serde(rename = "public_id")]
     public_id: String,
     title: String,
@@ -39,7 +39,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn into_parts(self) -> (String, String, Option<String>) {
+    pub(crate) fn into_parts(self) -> (String, String, Option<String>) {
         (
             self.public_id,
             self.title,
@@ -49,7 +49,7 @@ impl ComicDto {
 }
 
 #[derive(Deserialize)]
-pub struct ComicDetailsDto {
+pub(crate) struct ComicDetailsDto {
     #[serde(rename = "public_id")]
     public_id: String,
     title: String,
@@ -62,59 +62,59 @@ pub struct ComicDetailsDto {
 }
 
 impl ComicDetailsDto {
-    pub fn public_id(&self) -> &str {
+    pub(crate) fn public_id(&self) -> &str {
         &self.public_id
     }
 
-    pub fn title(&self) -> &str {
+    pub(crate) fn title(&self) -> &str {
         &self.title
     }
 
-    pub fn description(&self) -> Option<&str> {
+    pub(crate) fn description(&self) -> Option<&str> {
         self.description.as_deref()
     }
 
-    pub fn status(&self) -> &str {
+    pub(crate) fn status(&self) -> &str {
         &self.status
     }
 
-    pub fn locale(&self) -> &str {
+    pub(crate) fn locale(&self) -> &str {
         &self.locale
     }
 
-    pub fn cover_url(&self) -> Option<String> {
+    pub(crate) fn cover_url(&self) -> Option<String> {
         self.cover_image.as_ref().map(ImageDto::url)
     }
 
-    pub fn author(&self) -> Option<String> {
+    pub(crate) fn author(&self) -> Option<String> {
         self.comic.created_by.profile.as_ref()?.display_name.clone()
     }
 
-    pub fn categories(&self) -> &[String] {
+    pub(crate) fn categories(&self) -> &[String] {
         &self.comic.categories
     }
 }
 
 #[derive(Deserialize)]
-pub struct ComicInfoDto {
+pub(crate) struct ComicInfoDto {
     categories: Vec<String>,
     #[serde(rename = "created_by")]
     created_by: CreatorDto,
 }
 
 #[derive(Deserialize)]
-pub struct CreatorDto {
+pub(crate) struct CreatorDto {
     profile: Option<ProfileDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ProfileDto {
+pub(crate) struct ProfileDto {
     #[serde(rename = "display_name")]
     display_name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct EpisodeDto {
+pub(crate) struct EpisodeDto {
     #[serde(rename = "public_id")]
     public_id: String,
     #[serde(rename = "comic_translation")]
@@ -131,7 +131,7 @@ pub struct EpisodeDto {
     is_mature: bool,
 }
 
-pub struct Episode {
+pub(crate) struct Episode {
     pub url: String,
     pub name: String,
     pub number: f32,
@@ -142,10 +142,11 @@ pub struct Episode {
 
 impl EpisodeDto {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
-    pub fn into_episode(self) -> Episode {
+    pub(crate) fn into_episode(self) -> Episode {
         let guarded = self.is_locked || self.is_member_locked || self.is_mature;
         Episode {
             url: format!("/series/{}/{}", self.comic_id, self.public_id),
@@ -173,12 +174,12 @@ fn parse_instant(date: &str) -> Option<i64> {
 }
 
 #[derive(Deserialize)]
-pub struct ContentDto {
+pub(crate) struct ContentDto {
     media: ImageDto,
 }
 
 impl ContentDto {
-    pub fn into_url(self) -> String {
+    pub(crate) fn into_url(self) -> String {
         self.media.url()
     }
 }

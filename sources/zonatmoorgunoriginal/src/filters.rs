@@ -4,7 +4,7 @@ use url::form_urlencoded::Serializer;
 use crate::BASE_URL;
 
 #[derive(Clone)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
     pub id: String,
 }
@@ -75,7 +75,7 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn build(genres: Option<&[Genre]>) -> Vec<Filter> {
+pub(crate) fn build(genres: Option<&[Genre]>) -> Vec<Filter> {
     let mut filters = vec![
         select("Buscar por", SEARCH_BY),
         Filter::Sort {
@@ -166,7 +166,12 @@ fn genre_ids<'a>(changes: &[FilterChange], genres: &'a [Genre], wanted: TriState
         .collect()
 }
 
-pub fn search_url(page: i32, query: &str, changes: &[FilterChange], genres: &[Genre]) -> String {
+pub(crate) fn search_url(
+    page: i32,
+    query: &str,
+    changes: &[FilterChange],
+    genres: &[Genre],
+) -> String {
     let (sort, ascending) = sort_part(changes);
     let mut params = Serializer::new(String::new());
     params

@@ -144,7 +144,7 @@ pub(crate) fn memo_id(memo: &Map<String, Value>) -> Option<Cow<'_, str>> {
     match memo.get("id")? {
         Value::String(value) => Some(Cow::Borrowed(value)),
         Value::Null | Value::Array(_) | Value::Object(_) => None,
-        value => Some(Cow::Owned(value.to_string())),
+        value @ (Value::Bool(_) | Value::Number(_)) => Some(Cow::Owned(value.to_string())),
     }
 }
 

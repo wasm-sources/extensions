@@ -11,13 +11,13 @@ static INLINE_ESCAPE_RE: LazyLock<Option<regex::Regex>> =
     LazyLock::new(|| regex::Regex::new(r"[\\*_\[\]<]").ok());
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl Description {
-    pub fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
         let text = facts
             .iter()
             .flatten()
@@ -28,7 +28,7 @@ impl Description {
         self.inline(&text)
     }
 
-    pub fn field(&mut self, label: &str, values: &[String]) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, values: &[String]) -> &mut Self {
         let joined = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -58,7 +58,7 @@ impl Description {
         self
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -74,7 +74,7 @@ fn escape(text: &str) -> String {
     )
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let list_sel = parse_selector("div.post-list")?;
     let list = doc
         .select(&list_sel)
@@ -117,7 +117,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
     let mut builder = Description::default();
     let number_sel = parse_selector("#post-number")?;
     let number = doc.select(&number_sel).next().map(jsoup_text);
@@ -170,7 +170,7 @@ pub fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SManga, Sour
     })
 }
 
-pub fn parse_chapter(doc: &Html, url: String) -> Result<SChapter, SourceError> {
+pub(crate) fn parse_chapter(doc: &Html, url: String) -> Result<SChapter, SourceError> {
     let time_sel = parse_selector("#post-time")?;
     let date_upload = doc
         .select(&time_sel)
@@ -185,7 +185,7 @@ pub fn parse_chapter(doc: &Html, url: String) -> Result<SChapter, SourceError> {
     })
 }
 
-pub fn parse_post_date(text: &str) -> i64 {
+pub(crate) fn parse_post_date(text: &str) -> i64 {
     static POST_DATE_RE: LazyLock<Option<regex::Regex>> =
         LazyLock::new(|| regex::Regex::new(r"(\d{4})年(\d{1,2})月(\d{1,2})日(\d{1,2})時").ok());
     let Some(caps) = POST_DATE_RE
@@ -215,7 +215,7 @@ pub fn parse_post_date(text: &str) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("#post-hentai img")?;
     Ok(doc
         .select(&img_sel)
@@ -229,11 +229,11 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
         .collect())
 }
 
-pub fn post_url(response_url: &Url) -> String {
+pub(crate) fn post_url(response_url: &Url) -> String {
     response_url.path().to_owned()
 }
 
-pub fn add_segments(url: &mut Url, path: &str) -> Result<(), SourceError> {
+pub(crate) fn add_segments(url: &mut Url, path: &str) -> Result<(), SourceError> {
     let mut segments = url
         .path_segments_mut()
         .map_err(|()| SourceError::Other("base url cannot have path segments".to_owned()))?;

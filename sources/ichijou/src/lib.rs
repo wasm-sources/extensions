@@ -221,7 +221,7 @@ impl Source for Ichijou {
             }
             return Ok(filters);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         filters.push(Filter::Separator {
             name: String::new(),
         });
@@ -397,7 +397,7 @@ impl Source for Ichijou {
             response
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(response.success()?.into_fetched())
     }

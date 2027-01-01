@@ -1,23 +1,21 @@
 const UNRESERVED: &[u8] = b"-._~";
-const HEX: &[u8; 16] = b"0123456789ABCDEF";
 
 #[must_use]
-pub fn encode_query_component(value: &str) -> String {
+pub(crate) fn encode_query_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
         if byte.is_ascii_alphanumeric() || UNRESERVED.contains(&byte) {
             out.push(char::from(byte));
         } else {
             out.push('%');
-            out.push(char::from(HEX[usize::from(byte >> 4)]));
-            out.push(char::from(HEX[usize::from(byte & 0x0f)]));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
         }
     }
     out
 }
 
 #[must_use]
-pub fn append_query(url: &str, pairs: &[(String, String)]) -> String {
+pub(crate) fn append_query(url: &str, pairs: &[(String, String)]) -> String {
     let mut out = url.to_owned();
     let mut separator = if out.contains('?') { '&' } else { '?' };
     for (key, value) in pairs {

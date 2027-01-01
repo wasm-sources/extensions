@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Actualización", "latest"),
     ("Más vistos", "views"),
     ("Mejor valorados", "rating"),
@@ -145,7 +145,7 @@ fn text(name: &str) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Ordenar por".to_owned(),
@@ -183,11 +183,11 @@ fn sort_selection(index: i32, ascending: bool) -> SortSelection {
     SortSelection { index, ascending }
 }
 
-pub fn popular_state() -> SearchState {
+pub(crate) fn popular_state() -> SearchState {
     SearchState::default()
 }
 
-pub fn latest_state() -> SearchState {
+pub(crate) fn latest_state() -> SearchState {
     SearchState {
         sort: Some(sort_selection(0, false)),
         ..SearchState::default()
@@ -195,7 +195,7 @@ pub fn latest_state() -> SearchState {
 }
 
 #[derive(Clone, Debug)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     sort: Option<SortSelection>,
     field: usize,
     types: Vec<bool>,
@@ -227,7 +227,7 @@ impl Default for SearchState {
 
 impl SearchState {
     #[must_use]
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self::default();
         for change in changes {
             state.apply(change);
@@ -264,7 +264,7 @@ impl SearchState {
     }
 
     #[must_use]
-    pub fn params(&self) -> Vec<(&'static str, &str)> {
+    pub(crate) fn params(&self) -> Vec<(&'static str, &str)> {
         let mut params = Vec::new();
         if let Some(sort) = self.sort {
             let key = usize::try_from(sort.index)

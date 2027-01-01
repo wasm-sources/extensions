@@ -98,7 +98,7 @@ const ZH: &[(&str, &str)] = &[
     ("filter.category-type.channels.title", "频道"),
 ];
 
-pub fn text(zh: bool, key: &str) -> &'static str {
+pub(crate) fn text(zh: bool, key: &str) -> &'static str {
     let table = if zh { ZH } else { EN };
     table
         .iter()

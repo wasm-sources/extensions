@@ -1,5 +1,5 @@
 #[derive(Default, serde::Deserialize)]
-pub struct ComicSeriesLd {
+pub(crate) struct ComicSeriesLd {
     #[serde(rename = "@type", default)]
     pub node_type: String,
     #[serde(default)]
@@ -14,13 +14,13 @@ pub struct ComicSeriesLd {
 }
 
 #[derive(serde::Deserialize)]
-pub struct AuthorLd {
+pub(crate) struct AuthorLd {
     #[serde(default)]
     pub name: String,
 }
 
 #[derive(Default, serde::Deserialize)]
-pub struct SearchResultDto {
+pub(crate) struct SearchResultDto {
     #[serde(default)]
     pub label: String,
     #[serde(default)]

@@ -8,14 +8,23 @@ use url::{Position, Url};
 
 use crate::sites::{Quirk, Site};
 
-#[expect(clippy::expect_used)]
+#[expect(
+    clippy::expect_used,
+    reason = "The regular expression is a fixed literal"
+)]
 static CHAPTER_NUMBER: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"Chapter(?-u:\s)+([0-9]+(?:\.[0-9]+)?)").expect("chapter number regex")
 });
-#[expect(clippy::expect_used)]
+#[expect(
+    clippy::expect_used,
+    reason = "The regular expression is a fixed literal"
+)]
 static KAIJI_CHAPTER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"/manga/(.+)-chapter-([0-9]+)/?$").expect("Kaiji chapter regex"));
-#[expect(clippy::expect_used)]
+#[expect(
+    clippy::expect_used,
+    reason = "The regular expression is a fixed literal"
+)]
 static MAID_SAMA_SPECIAL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"Oneshot Special ([0-9]+)").expect("Maid Sama special regex"));
 
@@ -24,7 +33,7 @@ fn selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn document_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let url = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid response URL: {error}")))?;
     let base = doc
@@ -46,7 +55,12 @@ fn text(element: ElementRef<'_>) -> String {
         match node.value() {
             Node::Text(value) => raw.push_str(value),
             Node::Element(value) if value.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -59,7 +73,11 @@ fn meta_content(doc: &Html, css: &str) -> Result<Option<String>, SourceError> {
         .map(|element| element.attr("content").unwrap_or_default().to_owned()))
 }
 
-pub fn parse_details(doc: &Html, site: &Site, mut manga: SManga) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    site: &Site,
+    mut manga: SManga,
+) -> Result<SManga, SourceError> {
     manga.initialized = true;
     manga.thumbnail_url = meta_content(doc, "meta[property='og:image']")?;
     manga.description = meta_content(doc, "meta[property='og:description']")?;
@@ -118,7 +136,11 @@ fn chapter_number(site: &Site, name: &str, url: &str) -> f32 {
     captured_number(&CHAPTER_NUMBER, name).unwrap_or(-1.0)
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url, site: &Site) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    site: &Site,
+) -> Result<Vec<SChapter>, SourceError> {
     let list = selector(&site.chapter_list_selector)?;
     let span = site
         .quirks
@@ -159,7 +181,7 @@ fn image_url(base: &Url, image: ElementRef<'_>) -> Option<String> {
         .or_else(|| absolute_attr(base, image, "src").map(Into::into))
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     base: &Url,
     site: &Site,
@@ -238,10 +260,10 @@ mod tests {
         let base = document_base(&doc, "https://example.test/").unwrap();
         let chapters = parse_chapters(&doc, &base, &maid_sama).unwrap();
         assert_eq!(
-            chapters[0].url,
+            chapters.first().unwrap().url,
             "/manga/maid-sama-chapter-59-5/?view=1#read"
         );
-        assert_eq!(chapters[0].name, "Maid Sama, Chapter 60");
+        assert_eq!(chapters.first().unwrap().name, "Maid Sama, Chapter 60");
         assert_eq!(
             chapters
                 .iter()
@@ -274,7 +296,7 @@ mod tests {
         );
         let base = Url::parse(&exiled.base_url).unwrap();
         let chapters = parse_chapters(&doc, &base, &exiled).unwrap();
-        assert_eq!(chapters[0].name, "Chapter 12");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 12");
     }
 
     #[test]

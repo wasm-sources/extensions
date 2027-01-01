@@ -1,15 +1,15 @@
 use ext_common::api::{Filter, FilterChange};
 use serde::Deserialize;
 
-pub const SORT_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
-pub const TYPE_POSITION: i32 = 2;
-pub const GENRE_POSITION: i32 = 3;
+pub(crate) const SORT_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
+pub(crate) const TYPE_POSITION: i32 = 2;
+pub(crate) const GENRE_POSITION: i32 = 3;
 
 type Choice = (String, String);
 
 #[derive(Deserialize)]
-pub struct FilterResponse {
+pub(crate) struct FilterResponse {
     genres: Option<Vec<String>>,
     statuses: Option<Vec<String>>,
     types: Option<Vec<String>>,
@@ -17,13 +17,13 @@ pub struct FilterResponse {
 }
 
 #[derive(Deserialize)]
-pub struct SortDto {
+pub(crate) struct SortDto {
     key: Option<String>,
     label: Option<String>,
 }
 
 #[derive(Clone)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     sorts: Vec<Choice>,
     statuses: Vec<Choice>,
     types: Vec<Choice>,
@@ -32,7 +32,7 @@ pub struct FilterData {
 
 impl FilterData {
     #[must_use]
-    pub fn from_response(response: FilterResponse) -> Self {
+    pub(crate) fn from_response(response: FilterResponse) -> Self {
         let sorts = response
             .sorts
             .unwrap_or_default()
@@ -65,7 +65,7 @@ impl FilterData {
     }
 
     #[must_use]
-    pub fn filters(&self) -> Vec<Filter> {
+    pub(crate) fn filters(&self) -> Vec<Filter> {
         let mut filters = vec![
             select_filter("Sort", &self.sorts, "update"),
             select_filter("Status", &self.statuses, ""),
@@ -79,7 +79,7 @@ impl FilterData {
     }
 
     #[must_use]
-    pub fn query(&self, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
+    pub(crate) fn query(&self, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
         let mut pairs = Vec::new();
         if let Some(sort) = select_value(&self.sorts, "update", changes, SORT_POSITION) {
             pairs.push(("sort", sort));

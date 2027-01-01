@@ -1,37 +1,37 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct LibraryDto {
+pub(crate) struct LibraryDto {
     #[serde(default)]
     pub series: Vec<LibrarySeriesDto>,
 }
 
 #[derive(Deserialize)]
-pub struct LibrarySeriesDto {
+pub(crate) struct LibrarySeriesDto {
     pub name: String,
     #[serde(default)]
     pub cover: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct LibrarySeriesDetailDto {
+pub(crate) struct LibrarySeriesDetailDto {
     #[serde(default)]
     pub volumes: Vec<LibraryVolumeDto>,
 }
 
 #[derive(Deserialize)]
-pub struct LibraryVolumeDto {
+pub(crate) struct LibraryVolumeDto {
     #[serde(default)]
     pub cover: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct CatalogDto {
+pub(crate) struct CatalogDto {
     pub series: Vec<CatalogSeriesDto>,
 }
 
 #[derive(Deserialize)]
-pub struct CatalogSeriesDto {
+pub(crate) struct CatalogSeriesDto {
     #[serde(rename = "series_title")]
     pub series_title: String,
     #[serde(rename = "external_ids", default)]
@@ -47,7 +47,7 @@ pub struct CatalogSeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct ExternalIdsDto {
+pub(crate) struct ExternalIdsDto {
     #[serde(default)]
     pub anilist: Option<i64>,
     #[serde(default)]
@@ -55,7 +55,7 @@ pub struct ExternalIdsDto {
 }
 
 #[derive(Deserialize)]
-pub struct TitlesDto {
+pub(crate) struct TitlesDto {
     #[serde(default)]
     pub native: Option<String>,
     #[serde(default)]
@@ -65,7 +65,7 @@ pub struct TitlesDto {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetailDto {
+pub(crate) struct SeriesDetailDto {
     #[serde(rename = "series_title")]
     pub series_title: String,
     #[serde(default)]
@@ -73,7 +73,7 @@ pub struct SeriesDetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct VolumeDto {
+pub(crate) struct VolumeDto {
     #[serde(rename = "volume_title")]
     pub volume_title: String,
     #[serde(rename = "mokuro_modified", default)]
@@ -81,18 +81,18 @@ pub struct VolumeDto {
 }
 
 #[derive(Deserialize)]
-pub struct MokuroDto {
+pub(crate) struct MokuroDto {
     pub pages: Vec<MokuroPageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MokuroPageDto {
+pub(crate) struct MokuroPageDto {
     #[serde(rename = "img_path")]
     pub img_path: String,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
-pub struct ImageRequest {
+pub(crate) struct ImageRequest {
     pub name: String,
     pub offset: i64,
     #[serde(rename = "compressedSize")]

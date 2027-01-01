@@ -8,12 +8,12 @@ use serde::de::{self, Deserializer, Visitor};
 use crate::i18n::Strings;
 
 #[derive(Debug, Deserialize)]
-pub struct ResponseDto<T> {
+pub(crate) struct ResponseDto<T> {
     pub response: T,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub name: String,
     #[serde(rename = "alternativeName", default)]
     pub alternative_name: Option<String>,
@@ -43,7 +43,7 @@ pub struct SeriesDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct TrendingDto {
+pub(crate) struct TrendingDto {
     #[serde(rename = "visitas", default = "some_zero_i64")]
     pub views: Option<i64>,
     #[serde(rename = "mensual", default = "some_zero_i64")]
@@ -51,28 +51,28 @@ pub struct TrendingDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct GenderDto {
+pub(crate) struct GenderDto {
     pub gender: DetailDataNameDto,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct AuthorDto {
+pub(crate) struct AuthorDto {
     #[serde(rename = "autor")]
     pub author: DetailDataNameDto,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ArtistDto {
+pub(crate) struct ArtistDto {
     pub artist: DetailDataNameDto,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct DetailDataNameDto {
+pub(crate) struct DetailDataNameDto {
     pub name: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "num", deserialize_with = "deserialize_f32")]
     pub number: f32,
     #[serde(default)]
@@ -97,6 +97,7 @@ where
 
         fn visit_i64<E: de::Error>(self, value: i64) -> Result<Self::Value, E> {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "matches Kotlin Float deserialization"
             )]
@@ -105,6 +106,7 @@ where
 
         fn visit_u64<E: de::Error>(self, value: u64) -> Result<Self::Value, E> {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_precision_loss,
                 reason = "matches Kotlin Float deserialization"
             )]
@@ -113,6 +115,7 @@ where
 
         fn visit_f64<E: de::Error>(self, value: f64) -> Result<Self::Value, E> {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_possible_truncation,
                 reason = "matches Kotlin Float deserialization"
             )]
@@ -122,7 +125,7 @@ where
         fn visit_str<E: de::Error>(self, value: &str) -> Result<Self::Value, E> {
             value
                 .parse::<f32>()
-                .map_err(|_| E::custom(format!("invalid float string: {value}")))
+                .map_err(|_error| E::custom(format!("invalid float string: {value}")))
         }
     }
 
@@ -141,17 +144,17 @@ const fn some_zero_i64() -> Option<i64> {
 
 impl SeriesDto {
     #[must_use]
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.kind.as_deref() == Some("novela")
     }
 
     #[must_use]
-    pub fn views(&self) -> Option<i64> {
+    pub(crate) fn views(&self) -> Option<i64> {
         self.trending.as_ref().and_then(|trending| trending.views)
     }
 
     #[must_use]
-    pub fn monthly_views(&self) -> i64 {
+    pub(crate) fn monthly_views(&self) -> i64 {
         self.trending
             .as_ref()
             .and_then(|trending| trending.monthly_views)
@@ -159,7 +162,7 @@ impl SeriesDto {
     }
 
     #[must_use]
-    pub fn to_smanga(&self, series_path: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, series_path: &str) -> SManga {
         SManga {
             url: format!("{series_path}/{}", self.slug),
             title: Some(self.name.clone()),
@@ -169,7 +172,7 @@ impl SeriesDto {
     }
 
     #[must_use]
-    pub fn to_smanga_details(&self, url: String, intl: &Strings) -> SManga {
+    pub(crate) fn to_smanga_details(&self, url: String, intl: &Strings) -> SManga {
         let mut description = self.synopsis.clone();
         if let Some(alt) = self.alternative_name.as_deref()
             && !alt.trim().is_empty()
@@ -178,7 +181,7 @@ impl SeriesDto {
             if !desc.trim().is_empty() && desc != "null" {
                 desc.push_str("\n\n");
             }
-            let _ = write!(desc, "{}: {alt}", intl.alternative_names);
+            let _formatted = write!(desc, "{}: {alt}", intl.alternative_names);
             description = Some(desc);
         }
         let genre = self
@@ -215,12 +218,17 @@ impl SeriesDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, series_path: &str, series_slug: &str, intl: &Strings) -> SChapter {
+    pub(crate) fn to_schapter(
+        &self,
+        series_path: &str,
+        series_slug: &str,
+        intl: &Strings,
+    ) -> SChapter {
         let mut name = format!("{} {}", intl.chapter, format_chapter_number(self.number));
         if let Some(title) = self.name.as_deref()
             && !title.trim().is_empty()
         {
-            let _ = write!(name, " - {title}");
+            let _formatted = write!(name, " - {title}");
         }
         SChapter {
             url: format!("{series_path}/{series_slug}/{}", self.slug),
@@ -232,7 +240,7 @@ impl ChapterDto {
 }
 
 #[must_use]
-pub fn format_chapter_number(number: f32) -> String {
+pub(crate) fn format_chapter_number(number: f32) -> String {
     let formatted = format!("{number}");
     formatted
         .strip_suffix(".0")
@@ -241,7 +249,7 @@ pub fn format_chapter_number(number: f32) -> String {
 }
 
 #[must_use]
-pub fn parse_iso_instant(date: &str) -> i64 {
+pub(crate) fn parse_iso_instant(date: &str) -> i64 {
     DateTime::parse_from_rfc3339(date).map_or(0, |dt| dt.timestamp_millis())
 }
 

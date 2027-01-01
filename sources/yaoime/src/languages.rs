@@ -1,4 +1,4 @@
-pub fn source_id(lang: &str) -> Option<i64> {
+pub(crate) fn source_id(lang: &str) -> Option<i64> {
     match lang {
         "en" => Some(3_681_435_886_557_602_253),
         "ja" => Some(684_979_558_971_387_583),

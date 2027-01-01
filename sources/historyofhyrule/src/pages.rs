@@ -51,7 +51,7 @@ fn first_matching(files: &[String], pattern: Option<&Regex>) -> Option<String> {
 }
 
 #[must_use]
-pub fn page_files(files: &[String]) -> Vec<String> {
+pub(crate) fn page_files(files: &[String]) -> Vec<String> {
     let mut seen = std::collections::HashSet::new();
     let mut pages = Vec::new();
     if let Some(cover) = first_matching(files, COVER_FILE.as_ref()) {

@@ -11,7 +11,7 @@ pub async fn with_session<T, F: Future<Output = Result<T, SourceError>>>(
     operation: impl FnOnce(Arc<dyn WebViewSession>) -> F,
 ) -> Result<T, SourceError> {
     let session: Arc<dyn WebViewSession> = webview.open(options).await?.into();
-    let result = operation(session.clone()).await;
+    let result = operation(Arc::clone(&session)).await;
     let closed = session.close().await;
     result.and_then(|value| closed.map(|()| value))
 }

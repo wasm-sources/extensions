@@ -26,7 +26,7 @@ const BASE_URL: &str = "https://mangalotus.com";
 const SITE_HOST: &str = "mangalotus.com";
 const SOURCE_NAME: &str = "Manga Lotus (unoriginal)";
 
-const LANGS: &[(&str, i64)] = &[
+const LANGS: &[(&str, i64); 5] = &[
     ("all", 3_924_233_836_113_798_269),
     ("en", 2_494_989_395_865_456_034),
     ("ja", 2_588_058_543_256_741_171),
@@ -257,7 +257,7 @@ impl Source for MangaLotus {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

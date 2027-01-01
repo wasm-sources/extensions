@@ -232,7 +232,11 @@ fn append_normalised_text(out: &mut String, element: ElementRef<'_>) {
                     append_normalised_text(out, child_element);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -328,7 +332,7 @@ fn parse_manga_list(document: &Html, base: &Url) -> Result<MangasPage, SourceErr
             .select(&selector(".size10")?)
             .next()
             .map(jsoup_text)
-            .map(|text| text.split(',').next().unwrap_or_default().to_string());
+            .map(|text| text.split(',').next().unwrap_or_default().to_owned());
         let description = element
             .select(&selector(".comicdescparagraphs")?)
             .next()
@@ -403,6 +407,7 @@ fn chapter_list(document: &Html, manga_url: &str) -> Result<Vec<SChapter>, Sourc
             Some(SChapter {
                 chapter_number: {
                     #[expect(
+                        clippy::as_conversions,
                         clippy::cast_precision_loss,
                         reason = "SChapter.chapter_number is f32 (ADR-010)"
                     )]
@@ -591,7 +596,7 @@ impl Source for TheDuckWebcomics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -648,7 +653,7 @@ mod tests {
             ..FilterChange::default()
         };
         let checked = checked_labels(&[change], 3, GENRES.len());
-        assert!(checked[7]);
+        assert!(*checked.get(7).unwrap());
         assert_eq!(checked.iter().filter(|flag| **flag).count(), 1);
         assert_eq!(update_value(&[]), "");
     }
@@ -666,14 +671,36 @@ mod tests {
         );
         let groups = chapters(&document)?;
         assert_eq!(groups.len(), 3);
-        assert_eq!(groups[0].len(), 1);
-        assert_eq!(groups[1].len(), 3);
-        assert_eq!(groups[2].len(), 1);
-        assert_eq!(groups[2][0].id, "1");
+        assert_eq!(
+            groups.first().expect("expected test fixture entry").len(),
+            1
+        );
+        assert_eq!(groups.get(1).expect("expected test fixture entry").len(), 3);
+        assert_eq!(groups.get(2).expect("expected test fixture entry").len(), 1);
+        assert_eq!(
+            groups
+                .get(2)
+                .expect("expected test fixture entry")
+                .first()
+                .expect("expected test fixture entry")
+                .id,
+            "1"
+        );
         let list = chapter_list(&document, "/Familiar/")?;
-        assert_eq!(list[0].name, "Chapter 1");
-        assert_eq!(list[0].url, "/Familiar/1/");
-        assert_eq!(list[0].chapter_number, 3.0);
+        assert_eq!(
+            list.first().expect("expected test fixture entry").name,
+            "Chapter 1"
+        );
+        assert_eq!(
+            list.first().expect("expected test fixture entry").url,
+            "/Familiar/1/"
+        );
+        assert_eq!(
+            list.first()
+                .expect("expected test fixture entry")
+                .chapter_number,
+            3.0
+        );
         Ok(())
     }
 }

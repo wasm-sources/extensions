@@ -14,7 +14,7 @@ const UNLOCKED_ICON: &str = "\u{1F513}";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ApiSeries {
+pub(crate) struct ApiSeries {
     #[serde(default)]
     pub data: Vec<MangaDto>,
     pub meta: Option<Pagination>,
@@ -22,14 +22,14 @@ pub struct ApiSeries {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Pagination {
+pub(crate) struct Pagination {
     #[serde(default)]
     pub has_more: bool,
 }
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: String,
     pub title: String,
     pub cover_image: Option<String>,
@@ -63,7 +63,7 @@ pub struct MangaDto {
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     #[serde(default)]
     pub name: String,
     pub genre: Option<GenreSlugDto>,
@@ -71,19 +71,19 @@ pub struct GenreDto {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct GenreSlugDto {
+pub(crate) struct GenreSlugDto {
     #[serde(default)]
     pub slug: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct TeamDto {
+pub(crate) struct TeamDto {
     pub name: Option<String>,
 }
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: f64,
     pub title: Option<String>,
@@ -96,7 +96,7 @@ pub struct ChapterDto {
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DetailDto {
+pub(crate) struct DetailDto {
     pub series: MangaDto,
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
@@ -106,35 +106,35 @@ pub struct DetailDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RelatedDto {
+pub(crate) struct RelatedDto {
     #[serde(default)]
     pub similar_series: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailDto {
+pub(crate) struct ChapterDetailDto {
     pub chapter: ChapterPagesDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     #[serde(default)]
     pub pages: Vec<Value>,
 }
 
 #[derive(Deserialize)]
-pub struct JsonLdScriptDto {
+pub(crate) struct JsonLdScriptDto {
     #[serde(rename = "__html")]
     pub html: String,
 }
 
 #[derive(Deserialize)]
-pub struct JsonLdBookDto {
+pub(crate) struct JsonLdBookDto {
     pub author: Option<JsonLdPersonDto>,
 }
 
 #[derive(Deserialize)]
-pub struct JsonLdPersonDto {
+pub(crate) struct JsonLdPersonDto {
     pub name: Option<String>,
 }
 
@@ -157,26 +157,26 @@ fn is_novel(series: Option<&Value>) -> bool {
 }
 
 #[must_use]
-pub fn detail_predicate(value: &Value) -> bool {
+pub(crate) fn detail_predicate(value: &Value) -> bool {
     is_object_with(value, "series")
         && is_object_with(value, "chapters")
         && !is_novel(value.get("series"))
 }
 
 #[must_use]
-pub fn related_predicate(value: &Value) -> bool {
+pub(crate) fn related_predicate(value: &Value) -> bool {
     is_object_with(value, "similarSeries")
 }
 
 #[must_use]
-pub fn chapter_predicate(value: &Value) -> bool {
+pub(crate) fn chapter_predicate(value: &Value) -> bool {
     value
         .get("chapter")
         .is_some_and(|chapter| is_object_with(chapter, "pages"))
 }
 
 #[must_use]
-pub fn json_ld_predicate(value: &Value) -> bool {
+pub(crate) fn json_ld_predicate(value: &Value) -> bool {
     value
         .get("__html")
         .and_then(Value::as_str)
@@ -238,12 +238,12 @@ impl GenreDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn is_comic(&self) -> bool {
+    pub(crate) fn is_comic(&self) -> bool {
         COMIC_TYPES.contains(&self.kind.as_str())
     }
 
     #[must_use]
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         base: &Url,
         memo_slug: Option<&str>,
@@ -337,22 +337,28 @@ impl MangaDto {
 
 impl ChapterDto {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32"
     )]
     #[must_use]
-    pub fn chapter_number(&self) -> f32 {
+    pub(crate) fn chapter_number(&self) -> f32 {
         self.number as f32
     }
 
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str, team: Option<&str>, base_url: &str) -> SChapter {
+    pub(crate) fn to_schapter(
+        &self,
+        manga_slug: &str,
+        team: Option<&str>,
+        base_url: &str,
+    ) -> SChapter {
         let number = self.number.to_string();
         let title = match self.title.as_deref() {
             Some(title) if !title.trim().is_empty() && title != number => title.to_owned(),
             _ => format!("Chapter {number}"),
         };
-        let coin_price = self.coin_price.unwrap_or(i64::from(self.is_locked));
+        let coin_price = self.coin_price.unwrap_or_else(|| i64::from(self.is_locked));
         let name = if self.is_locked {
             format!("{LOCKED_ICON} {title}")
         } else if coin_price != 0 {

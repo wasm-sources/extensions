@@ -309,7 +309,7 @@ fn is_real_image_success(resp: &Response) -> bool {
         return false;
     }
     let prefix_len = resp.body.len().min(64);
-    let head = String::from_utf8_lossy(&resp.body[..prefix_len]);
+    let head = String::from_utf8_lossy(resp.body.get(..prefix_len).unwrap_or(&resp.body));
     !head.to_ascii_lowercase().contains("<html")
 }
 
@@ -386,7 +386,10 @@ impl Source for GalleryAdults {
         if self.site.has_quirk(Quirk::HentaiFoxSidebar) {
             let orders = sort_orders(&self.site);
             if state.sort_state >= 2 && state.sort_state < orders.len() {
-                let category = orders[state.sort_state].1;
+                let category = orders
+                    .get(state.sort_state)
+                    .ok_or_else(|| SourceError::Other("invalid orders index".to_owned()))?
+                    .1;
                 let req =
                     self.xhr_post(format!("{base_url}/{SIDEBAR_PATH}"), &[("type", category)]);
                 let resp = self.net.send(req).await?.success()?;
@@ -507,7 +510,7 @@ impl Source for GalleryAdults {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

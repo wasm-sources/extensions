@@ -518,7 +518,7 @@ fn query_encode(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for byte in input.bytes() {
         if !(0x20..0x7f).contains(&byte) || b" \"'<>#&=%,".contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -527,6 +527,7 @@ fn query_encode(input: &str) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -535,6 +536,7 @@ fn chapter_number(value: f64) -> f32 {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "whole chapter numbers are small integers"
 )]
@@ -549,16 +551,16 @@ fn number_text(value: f64) -> String {
 fn to_chapter(item: &ChapterDto) -> SChapter {
     let mut name = String::new();
     if let Some(volume) = item.volume.as_deref().filter(|v| !v.trim().is_empty()) {
-        let _ = write!(name, "Vol.{volume} ");
+        let _formatted = write!(name, "Vol.{volume} ");
     }
-    let _ = write!(name, "Cap.{}", number_text(item.number));
+    let _formatted = write!(name, "Cap.{}", number_text(item.number));
     if let Some(title) = item
         .title
         .as_deref()
         .map(str::trim)
         .filter(|t| !t.is_empty())
     {
-        let _ = write!(name, " - {title}");
+        let _formatted = write!(name, " - {title}");
     }
     let groups = item
         .groups
@@ -785,7 +787,7 @@ impl Source for Taiyo {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

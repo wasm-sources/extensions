@@ -8,41 +8,46 @@ use url::Url;
 static IMG_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"url\(['"]?([^()'"\[]+)"#).ok());
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn attr_or_null(el: ElementRef<'_>, key: &str) -> Option<String> {
+pub(crate) fn attr_or_null(el: ElementRef<'_>, key: &str) -> Option<String> {
     el.attr(key)
         .map(str::trim)
         .filter(|value| !value.is_empty())
         .map(str::to_owned)
 }
 
-pub fn text_or_null(el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_null(el: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(el);
     (!text.is_empty()).then_some(text)
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -56,14 +61,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -81,7 +86,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn select_first_including_self<'a>(
+pub(crate) fn select_first_including_self<'a>(
     el: ElementRef<'a>,
     selector: &Selector,
 ) -> Option<ElementRef<'a>> {
@@ -92,15 +97,17 @@ pub fn select_first_including_self<'a>(
     }
 }
 
-pub fn next_element_sibling(el: ElementRef<'_>) -> Option<ElementRef<'_>> {
+pub(crate) fn next_element_sibling(el: ElementRef<'_>) -> Option<ElementRef<'_>> {
     el.next_siblings().find_map(ElementRef::wrap)
 }
 
-pub fn following_element_siblings(el: ElementRef<'_>) -> impl Iterator<Item = ElementRef<'_>> {
+pub(crate) fn following_element_siblings(
+    el: ElementRef<'_>,
+) -> impl Iterator<Item = ElementRef<'_>> {
     el.next_siblings().filter_map(ElementRef::wrap)
 }
 
-pub fn is_novel(el: ElementRef<'_>) -> bool {
+pub(crate) fn is_novel(el: ElementRef<'_>) -> bool {
     if is_novel_node(el) {
         return true;
     }
@@ -125,7 +132,7 @@ fn is_novel_node(el: ElementRef<'_>) -> bool {
     el.value().name() == "span" && own_text(el).eq_ignore_ascii_case("novel")
 }
 
-pub fn parse_status(el: Option<ElementRef<'_>>) -> i32 {
+pub(crate) fn parse_status(el: Option<ElementRef<'_>>) -> i32 {
     let Some(el) = el else {
         return 0;
     };
@@ -140,7 +147,7 @@ pub fn parse_status(el: Option<ElementRef<'_>>) -> i32 {
     }
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     if el.attr("data-lazy-src").is_some() {
         abs_url(base, el, "data-lazy-src")
     } else if el.attr("data-src").is_some() {
@@ -150,7 +157,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     }
 }
 
-pub fn background_image_url(el: ElementRef<'_>, selector: &Selector) -> Option<String> {
+pub(crate) fn background_image_url(el: ElementRef<'_>, selector: &Selector) -> Option<String> {
     let target = select_first_including_self(el, selector)?;
     let style = target.attr("style")?;
     let raw = IMG_RE.as_ref()?.captures(style)?.get(1)?.as_str();

@@ -130,6 +130,10 @@ impl DogeManga {
             .map_err(|error| SourceError::Other(error.to_string()))
     }
 
+    #[expect(
+        clippy::significant_drop_tightening,
+        reason = "Keep the cursor lock across all iterations of a paginated request"
+    )]
     async fn browse(
         &self,
         page: i32,
@@ -156,6 +160,7 @@ impl DogeManga {
             if current == page {
                 let result = parse_cards(&cards);
                 cursors.push(cards.next);
+                drop(cursors);
                 return result;
             }
             cursors.push(cards.next);
@@ -284,7 +289,7 @@ impl Source for DogeManga {
         let url = page.image_url.as_deref().ok_or(SourceError::Unsupported)?;
         let fetched = self.fetch_thumbnail(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -472,7 +477,12 @@ fn text(el: ElementRef<'_>) -> String {
         .filter_map(|node| match node.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(el) if el.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split([' ', '\t', '\n', '\r', '\u{c}', '\u{a0}'])

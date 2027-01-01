@@ -405,7 +405,7 @@ impl Source for MangaBab {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }
@@ -431,5 +431,5 @@ async fn direct_link() {
         .await
         .unwrap();
     assert_eq!(result.mangas.len(), 1);
-    assert!(result.mangas[0].initialized);
+    assert!(result.mangas.first().unwrap().initialized);
 }

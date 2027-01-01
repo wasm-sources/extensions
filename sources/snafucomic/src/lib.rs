@@ -319,7 +319,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -487,7 +492,7 @@ impl Source for SnafuComic {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -532,11 +537,17 @@ mod tests {
         );
         let entries = parse_catalog(&html).unwrap();
         assert_eq!(entries.len(), 1);
-        assert_eq!(entries[0].url, "powerpuffgirls");
-        assert_eq!(entries[0].title.as_deref(), Some("Powerpuff Girls D"));
-        assert_eq!(entries[0].author.as_deref(), Some("BeeAre and Bleedman"));
+        assert_eq!(entries.first().unwrap().url, "powerpuffgirls");
         assert_eq!(
-            entries[0].thumbnail_url.as_deref(),
+            entries.first().unwrap().title.as_deref(),
+            Some("Powerpuff Girls D")
+        );
+        assert_eq!(
+            entries.first().unwrap().author.as_deref(),
+            Some("BeeAre and Bleedman")
+        );
+        assert_eq!(
+            entries.first().unwrap().thumbnail_url.as_deref(),
             Some("https://www.snafu-comics.com/images/thumbs/powerpuff.jpg")
         );
     }
@@ -552,11 +563,11 @@ mod tests {
         );
         let chapters = parse_chapters(&html, "demo").unwrap();
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/demo/one");
-        assert_eq!(chapters[0].name, "one");
-        assert_eq!(chapters[0].chapter_number, -1.0);
-        assert_eq!(chapters[1].name, "Demo Chapter 2");
-        assert_eq!(chapters[1].chapter_number, 2.0);
+        assert_eq!(chapters.first().unwrap().url, "/demo/one");
+        assert_eq!(chapters.first().unwrap().name, "one");
+        assert_eq!(chapters.first().unwrap().chapter_number, -1.0);
+        assert_eq!(chapters.get(1).unwrap().name, "Demo Chapter 2");
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 2.0);
     }
 
     #[test]
@@ -567,7 +578,7 @@ mod tests {
         );
         let chapters = parse_chapters(&html, "demo").unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/demo/demo/one");
-        assert_eq!(chapters[0].name, "January 18, 2004 - One");
+        assert_eq!(chapters.first().unwrap().url, "/demo/demo/one");
+        assert_eq!(chapters.first().unwrap().name, "January 18, 2004 - One");
     }
 }

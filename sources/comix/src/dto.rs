@@ -11,36 +11,36 @@ use url::Url;
 
 use crate::markdown::MarkdownDescription;
 
-pub const CHAPTER_ID_MEMO: &str = "chapterId";
-pub const CHAPTER_VOTES_MEMO: &str = "votes";
-pub const CHAPTER_OFFICIAL_MEMO: &str = "official";
-pub const CHAPTER_GROUP_ID_MEMO: &str = "groupId";
-pub const CHAPTER_LIST_DEDUPLICATED_MEMO: &str = "chapterListDeduplicated";
-pub const CHAPTER_LIST_BLOCKED_GROUPS_MEMO: &str = "chapterListBlacklist";
-pub const CHAPTER_DATA_VERSION_MEMO: &str = "chapterDataVersion";
+pub(crate) const CHAPTER_ID_MEMO: &str = "chapterId";
+pub(crate) const CHAPTER_VOTES_MEMO: &str = "votes";
+pub(crate) const CHAPTER_OFFICIAL_MEMO: &str = "official";
+pub(crate) const CHAPTER_GROUP_ID_MEMO: &str = "groupId";
+pub(crate) const CHAPTER_LIST_DEDUPLICATED_MEMO: &str = "chapterListDeduplicated";
+pub(crate) const CHAPTER_LIST_BLOCKED_GROUPS_MEMO: &str = "chapterListBlacklist";
+pub(crate) const CHAPTER_DATA_VERSION_MEMO: &str = "chapterDataVersion";
 
 static DATE_REGEX: LazyLock<Option<Regex>> = LazyLock::new(|| {
     Regex::new(r"^(\d+)\s*(s|m|h|d|w|mo|mos|y|yr|yrs|min|mins|sec|secs|hr|hrs|day|days|week|weeks|month|months|year|years)$").ok()
 });
 
 #[derive(Deserialize)]
-pub struct Term {
+pub(crate) struct Term {
     pub title: String,
 }
 
 #[derive(Deserialize)]
-pub struct TagSearchResponse {
+pub(crate) struct TagSearchResponse {
     pub result: Vec<TagSearchHit>,
 }
 
 #[derive(Deserialize)]
-pub struct TagSearchHit {
+pub(crate) struct TagSearchHit {
     pub id: i64,
     pub label: String,
 }
 
 #[derive(Deserialize)]
-pub struct Poster {
+pub(crate) struct Poster {
     #[serde(default)]
     medium: Option<String>,
     #[serde(default)]
@@ -56,7 +56,7 @@ impl Poster {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Manga {
+pub(crate) struct Manga {
     title: String,
     #[serde(default)]
     alt_titles: Vec<String>,
@@ -106,7 +106,7 @@ fn default_content_rating() -> String {
 }
 
 impl Manga {
-    pub fn to_smanga(&self, base_url: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &Url) -> SManga {
         let mut desc = MarkdownDescription::default();
         desc.rating((self.rated_avg > 0.0).then_some(self.rated_avg));
         desc.markdown(self.synopsis.as_deref());
@@ -149,7 +149,7 @@ impl Manga {
         }
     }
 
-    pub fn to_basic_smanga(&self, base_url: &Url) -> SManga {
+    pub(crate) fn to_basic_smanga(&self, base_url: &Url) -> SManga {
         SManga {
             url: after_title(&self.url),
             title: Some(self.title.clone()),
@@ -287,31 +287,31 @@ fn capitalize_first(s: &str) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub result: T,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Meta {
+pub(crate) struct Meta {
     pub page: i32,
     pub last_page: i32,
 }
 
 #[derive(Deserialize)]
-pub struct MangaItems {
+pub(crate) struct MangaItems {
     pub items: Vec<Manga>,
     pub meta: Meta,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterItems {
+pub(crate) struct ChapterItems {
     pub items: Vec<Chapter>,
     pub meta: Meta,
 }
 
 #[derive(Deserialize)]
-pub struct ApiRefusal {
+pub(crate) struct ApiRefusal {
     #[serde(default)]
     pub code: Option<Value>,
     #[serde(default)]
@@ -320,22 +320,22 @@ pub struct ApiRefusal {
 
 impl ApiRefusal {
     #[must_use]
-    pub fn code_str(&self) -> Option<String> {
+    pub(crate) fn code_str(&self) -> Option<String> {
         match self.code.as_ref()? {
             Value::String(s) => Some(s.clone()),
             Value::Number(n) => Some(n.to_string()),
-            _ => None,
+            Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => None,
         }
     }
 }
 
 #[derive(Deserialize)]
-pub struct EncryptedBody {
+pub(crate) struct EncryptedBody {
     pub e: String,
 }
 
 #[derive(Deserialize)]
-pub struct Uploader {
+pub(crate) struct Uploader {
     #[serde(default)]
     pub id: Option<i64>,
     #[serde(default)]
@@ -344,7 +344,7 @@ pub struct Uploader {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i64,
     url: String,
     number: f64,
@@ -366,10 +366,11 @@ pub struct Chapter {
 
 impl Chapter {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32 matching Tachiyomi"
     )]
-    pub fn to_schapter(&self, now_ms: i64) -> SChapter {
+    pub(crate) fn to_schapter(&self, now_ms: i64) -> SChapter {
         let mut memo = Map::new();
         memo.insert(CHAPTER_ID_MEMO.to_owned(), Value::from(self.id));
         memo.insert(CHAPTER_VOTES_MEMO.to_owned(), Value::from(self.votes));
@@ -383,7 +384,7 @@ impl Chapter {
 
         let mut name = String::new();
         if self.volume > 0 {
-            let _ = write!(name, "Vol. {} ", self.volume);
+            let _formatted = write!(name, "Vol. {} ", self.volume);
         }
         name.push_str("Chapter ");
         let num_str = format_chapter_number(self.number);
@@ -424,12 +425,12 @@ fn format_chapter_number(number: f64) -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesResult {
+pub(crate) struct ChapterPagesResult {
     pub pages: ChapterPages,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPages {
+pub(crate) struct ChapterPages {
     pub items: Vec<PageDto>,
     #[serde(default)]
     alt: Vec<String>,
@@ -441,12 +442,15 @@ pub struct ChapterPages {
 
 impl ChapterPages {
     #[must_use]
-    pub fn alt_hosts(&self, host: &str, index: usize) -> Vec<String> {
+    pub(crate) fn alt_hosts(&self, host: &str, index: usize) -> Vec<String> {
         let (label, domain) = host.split_once('.').unwrap_or((host, ""));
         let mut domains: Vec<String> = Vec::new();
         push_unique(&mut domains, domain.to_owned());
-        if !self.alt.is_empty() {
-            push_unique(&mut domains, self.alt[index % self.alt.len()].clone());
+        if let Some(alt) = index
+            .checked_rem(self.alt.len())
+            .and_then(|i| self.alt.get(i))
+        {
+            push_unique(&mut domains, alt.clone());
         }
         if let Some(alt2) = json_primitive_content(self.alt2.as_ref()) {
             push_unique(&mut domains, alt2);
@@ -480,16 +484,16 @@ fn json_primitive_content(val: Option<&Value>) -> Option<String> {
         Value::String(s) => Some(s.clone()),
         Value::Number(n) => Some(n.to_string()),
         Value::Bool(b) => Some(b.to_string()),
-        _ => None,
+        Value::Null | Value::Array(_) | Value::Object(_) => None,
     }
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub url: String,
 }
 
-pub fn parse_relative_date(date_str: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(date_str: &str, now_ms: i64) -> i64 {
     if date_str.is_empty() {
         return 0;
     }

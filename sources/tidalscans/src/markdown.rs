@@ -1,12 +1,12 @@
 use std::collections::HashSet;
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
     #[must_use]
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -19,12 +19,12 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         self.add(text.map(|text| escape_markdown(text.trim())));
         self
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -36,7 +36,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn links(&mut self, links: &[(String, String)], label: &str) -> &mut Self {
+    pub(crate) fn links(&mut self, links: &[(String, String)], label: &str) -> &mut Self {
         let items: Vec<String> = links
             .iter()
             .filter(|(_, url)| !url.trim().is_empty())
@@ -47,7 +47,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
@@ -77,7 +77,7 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_markdown_backticks(&escape_markdown_syntax(input))
 }
 
@@ -120,26 +120,29 @@ fn escape_block_start(line: &str) -> String {
         }
     }
     if (line.starts_with('-') || line.starts_with('+'))
-        && (line.len() == 1 || line[1..].starts_with(char::is_whitespace))
+        && (line.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
-    if matches!(line.as_bytes()[0], b'-' | b'=' | b':' | b'|' | b'~')
-        && line
-            .bytes()
-            .all(|b| matches!(b, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
+    if matches!(
+        line.as_bytes().first(),
+        Some(b'-' | b'=' | b':' | b'|' | b'~')
+    ) && line
+        .bytes()
+        .all(|b| matches!(b, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
     {
         return format!("\\{line}");
     }
     let digits = line.bytes().take_while(u8::is_ascii_digit).count();
-    if (1..=9).contains(&digits) && digits < line.len() {
-        let marker = line.as_bytes()[digits];
-        let rest = &line[digits + 1..];
-        if matches!(marker, b'.' | b')')
-            && (rest.is_empty() || rest.starts_with(char::is_whitespace))
-        {
-            return format!("{}\\{}", &line[..digits], &line[digits..]);
-        }
+    if (1..=9).contains(&digits)
+        && let Some((prefix, suffix)) = line.split_at_checked(digits)
+        && let Some(rest) = suffix.strip_prefix(['.', ')'])
+        && (rest.is_empty() || rest.starts_with(char::is_whitespace))
+    {
+        return format!("{prefix}\\{suffix}");
     }
     line.to_owned()
 }
@@ -148,7 +151,7 @@ fn escape_markdown_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let chars: Vec<char> = input.chars().collect();
     for (idx, &ch) in chars.iter().enumerate() {
-        if ch == '`' && chars[idx + 1..].contains(&'`') {
+        if ch == '`' && chars.get(idx + 1..).is_some_and(|rest| rest.contains(&'`')) {
             out.push('\\');
         }
         out.push(ch);

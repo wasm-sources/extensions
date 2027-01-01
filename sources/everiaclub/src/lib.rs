@@ -200,7 +200,9 @@ impl EveriaClub {
         if url.host_str() != base.host_str() || non_empty.is_empty() {
             return Ok(MangasPage::default());
         }
-        let first = non_empty[0];
+        let first = *non_empty
+            .first()
+            .ok_or_else(|| SourceError::Other("invalid non_empty index".to_owned()))?;
         if first != "category" && first != "tag" {
             let (doc, _) = self.get_doc(url.as_str()).await?;
             let title_css = selector(".entry-title")?;
@@ -221,7 +223,7 @@ impl EveriaClub {
         let mut path: Vec<String> = segments;
         if let Some(index) = path.iter().position(|segment| segment == "page") {
             if index + 1 < path.len() {
-                path[index + 1] = page.to_string();
+                *path.get_mut(index + 1).ok_or(SourceError::NotFound)? = page.to_string();
             } else {
                 path.push(page.to_string());
             }
@@ -471,7 +473,7 @@ impl Source for EveriaClub {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

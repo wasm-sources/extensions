@@ -21,7 +21,7 @@ use crate::dto::FilterGroup;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const MIRRORS: &[(&str, &str)] = &[
+const MIRRORS: &[(&str, &str); 17] = &[
     ("cn.baozimh.com", "https://cn.baozimh.com"),
     ("tw.baozimh.com", "https://tw.baozimh.com"),
     ("www.baozimh.com", "https://www.baozimh.com"),
@@ -219,7 +219,11 @@ impl Baozimanhua {
             _ => 0,
         };
         let genre = if tags.len() > 1 {
-            Some(tags[1..].join(", "))
+            Some(
+                tags.get(1..)
+                    .ok_or_else(|| SourceError::Other("invalid tags index".to_owned()))?
+                    .join(", "),
+            )
         } else {
             None
         };
@@ -448,7 +452,7 @@ fn encode(value: &str) -> String {
         if ch.is_ascii_alphanumeric() || "-._~".contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -697,7 +701,7 @@ impl Source for Baozimanhua {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -780,6 +784,6 @@ mod tests {
         ];
         let filters = filter_list(Some(&groups));
         assert_eq!(filters.len(), 2);
-        assert!(matches!(&filters[0], Filter::Header { .. }));
+        assert!(matches!(filters.first().unwrap(), Filter::Header { .. }));
     }
 }

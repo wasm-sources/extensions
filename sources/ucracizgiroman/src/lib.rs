@@ -180,8 +180,9 @@ fn drive_referer(mut location: Url, url: &Url) -> Option<Url> {
     if location.scheme() == "https" && url.scheme() != "https" {
         return None;
     }
-    let _ = location.set_username("");
-    let _ = location.set_password(None);
+    if location.set_username("").is_err() || location.set_password(None).is_err() {
+        return None;
+    }
     location.set_fragment(None);
     if location.origin() != url.origin() {
         location.set_path("/");
@@ -334,7 +335,7 @@ impl Source for UcraCizgiRoman {
         }
         let fetched = self.fetch(&url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

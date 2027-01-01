@@ -252,7 +252,7 @@ fn query_component(value: &str) -> String {
         if allowed {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -305,7 +305,9 @@ impl Source for MangaParkPublisher {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let (_, kind, value) = TYPES[Self::type_index(filters)];
+        let (_, kind, value) = *TYPES
+            .get(Self::type_index(filters))
+            .ok_or_else(|| SourceError::Other("invalid TYPES index".to_owned()))?;
         let url = Self::search_url(query, kind, value)?;
         let (doc, base) = self.get_doc(url.into()).await?;
         Self::parse_page(&doc, &base)
@@ -352,8 +354,9 @@ impl Source for MangaParkPublisher {
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let url = format!("{BASE_URL}/api/chapter/{}", chapter.url);
         let response = self.net.send(Request::get(url)).await?.success()?;
-        let parsed: ApiResponse = serde_json::from_slice(&response.body)
-            .map_err(|_| SourceError::Other("You need to purchase this chapter.".to_owned()))?;
+        let parsed: ApiResponse = serde_json::from_slice(&response.body).map_err(|_error| {
+            SourceError::Other("You need to purchase this chapter.".to_owned())
+        })?;
         parsed
             .data
             .chapter
@@ -401,7 +404,7 @@ impl Source for MangaParkPublisher {
             xor_in_place(&mut body, &key);
         }
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(Fetched { content_type, body })
     }

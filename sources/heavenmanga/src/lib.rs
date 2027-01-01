@@ -273,7 +273,7 @@ impl HeavenManga {
 }
 
 fn selector(css: &str) -> Result<Selector, SourceError> {
-    Selector::parse(css).map_err(|_| SourceError::Other(format!("invalid selector {css}")))
+    Selector::parse(css).map_err(|_error| SourceError::Other(format!("invalid selector {css}")))
 }
 
 fn jsoup_text(element: ElementRef<'_>) -> String {
@@ -291,7 +291,11 @@ fn own_text(element: ElementRef<'_>) -> String {
         .map(|child| match child.value() {
             Node::Text(text) => text.text.to_string(),
             Node::Element(_) => " ".to_owned(),
-            _ => String::new(),
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => String::new(),
         })
         .collect::<String>()
         .split_whitespace()
@@ -482,7 +486,7 @@ fn parse_latest(document: &Html, base: &Url) -> Result<MangasPage, SourceError> 
             let href = abs_url(base, anchor, "href");
             let manga_url = href
                 .rsplit_once('/')
-                .map_or(href.clone(), |(head, _)| head.to_owned());
+                .map_or_else(|| href.clone(), |(head, _)| head.to_owned());
             let title = anchor
                 .select(&captitle)
                 .next()
@@ -732,7 +736,7 @@ impl Source for HeavenManga {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

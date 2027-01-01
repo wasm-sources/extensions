@@ -1,6 +1,6 @@
 use ext_common::api::Filter;
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Recently Updated", ""),
     ("Trending", "trending"),
     ("Most Viewed", "views"),
@@ -9,9 +9,9 @@ pub const SORTS: &[(&str, &str)] = &[
     ("New Manga", "added"),
 ];
 
-pub const ORDERS: &[(&str, &str)] = &[("Descending", "desc"), ("Ascending", "asc")];
+pub(crate) const ORDERS: &[(&str, &str)] = &[("Descending", "desc"), ("Ascending", "asc")];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
     ("Manhua", "manhua"),
@@ -19,7 +19,7 @@ pub const TYPES: &[(&str, &str)] = &[
     ("Comic", "comic"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("On Going", "on_going"),
     ("Completed", "completed"),
     ("On Hold", "on_hold"),
@@ -51,7 +51,7 @@ fn group(name: &str, values: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list(genres: Option<&[(String, String)]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[(String, String)]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Header {
             name: "Note: Search and active filters are applied together".to_owned(),
@@ -77,6 +77,6 @@ pub fn filter_list(genres: Option<&[(String, String)]>) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
+pub(crate) fn value_at(values: &[(&'static str, &'static str)], index: usize) -> &'static str {
     values.get(index).map_or("", |(_, value)| *value)
 }

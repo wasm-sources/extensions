@@ -282,7 +282,11 @@ impl KappaBeast {
             .and_then(|change| change.select_state)
             .and_then(|state| usize::try_from(state).ok())
             .unwrap_or(0);
-        options.get(state).copied().unwrap_or(options[0])
+        options
+            .get(state)
+            .or_else(|| options.first())
+            .copied()
+            .unwrap_or_default()
     }
 
     fn details_pairs(slug: &str) -> Vec<(&'static str, String)> {
@@ -538,7 +542,7 @@ impl Source for KappaBeast {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

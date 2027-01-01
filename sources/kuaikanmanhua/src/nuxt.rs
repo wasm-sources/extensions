@@ -1,7 +1,7 @@
 use rquickjs::{Context, Runtime};
 use scraper::{Html, Selector};
 
-pub fn evaluate(html: &str) -> Option<String> {
+pub(crate) fn evaluate(html: &str) -> Option<String> {
     let definition = nuxt_definition(html)?;
     let runtime = Runtime::new().ok()?;
     let context = Context::full(&runtime).ok()?;

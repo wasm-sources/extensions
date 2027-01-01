@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: [(&str, &str); 5] = [
+pub(crate) const SORTS: [(&str, &str); 5] = [
     ("Relevance", "relevance"),
     ("Recently Added", "newest"),
     ("Oldest", "oldest"),
@@ -8,17 +8,17 @@ pub const SORTS: [(&str, &str); 5] = [
     ("Explicitness", "erotic_rating"),
 ];
 
-pub const STATUSES: [(&str, &str); 4] = [
+pub(crate) const STATUSES: [(&str, &str); 4] = [
     ("All", ""),
     ("All Ages", "is_mature:0"),
     ("Mature (18+)", "is_mature:1"),
     ("Uncensored", "is_uncensored:1"),
 ];
 
-pub const SORT_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
+pub(crate) const SORT_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     [("Sort by", &SORTS[..]), ("Content Rating", &STATUSES[..])]
         .into_iter()
         .map(|(name, values)| Filter::Select {
@@ -32,7 +32,7 @@ pub fn filter_list() -> Vec<Filter> {
         .collect()
 }
 
-pub fn select_state(changes: &[FilterChange], position: i32) -> Option<usize> {
+pub(crate) fn select_state(changes: &[FilterChange], position: i32) -> Option<usize> {
     changes
         .iter()
         .rev()
@@ -41,13 +41,13 @@ pub fn select_state(changes: &[FilterChange], position: i32) -> Option<usize> {
         .and_then(|state| usize::try_from(state).ok())
 }
 
-pub fn sort_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> &'static str {
     select_state(changes, SORT_POSITION)
         .and_then(|index| SORTS.get(index))
         .map_or(SORTS[0].1, |(_, value)| *value)
 }
 
-pub fn status_value(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn status_value(changes: &[FilterChange]) -> &'static str {
     select_state(changes, STATUS_POSITION)
         .and_then(|index| STATUSES.get(index))
         .map_or(STATUSES[0].1, |(_, value)| *value)

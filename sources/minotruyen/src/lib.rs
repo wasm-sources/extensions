@@ -214,7 +214,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
         }
     }
     out
@@ -290,8 +290,8 @@ fn decode_drm_map(drm_data: &str) -> Vec<(i32, i32)> {
     let key = DRM_XOR_KEY.as_bytes();
     let plain: Vec<u8> = encrypted
         .iter()
-        .enumerate()
-        .map(|(index, byte)| byte ^ key[index % key.len()])
+        .zip(key.iter().cycle())
+        .map(|(byte, mask)| byte ^ mask)
         .collect();
     let text = String::from_utf8_lossy(&plain);
     let Some(map) = text.strip_prefix(DRM_PREFIX) else {
@@ -350,7 +350,7 @@ impl Source for MinoTruyen {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let Some(tags) = self.cached_tags() else {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             return Ok(vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }]);
@@ -540,7 +540,7 @@ impl Source for MinoTruyen {
             fetched
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -596,7 +596,7 @@ mod tests {
         let encrypted: Vec<u8> = plain
             .bytes()
             .enumerate()
-            .map(|(index, byte)| byte ^ key[index % key.len()])
+            .map(|(index, byte)| byte ^ *key.get(index % key.len()).unwrap())
             .collect();
         let encoded = base64::engine::general_purpose::STANDARD.encode(encrypted);
         assert_eq!(decode_drm_map(&encoded), vec![(0, 100), (100, 50)]);

@@ -10,7 +10,7 @@ const MONTHS: [&str; 12] = [
 static RELATIVE_DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(a|one|[0-9]+)\s*(\w+)\s+ago").ok());
 
-pub fn parse_date(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(raw: &str, now_ms: i64) -> i64 {
     if raw.contains("ago") {
         parse_relative_date(raw, now_ms)
     } else {

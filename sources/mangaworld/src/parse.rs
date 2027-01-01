@@ -11,7 +11,7 @@ use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 static CHAPTER_NUMBER_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)capitolo(?-u:\s)([0-9]+(?:\.[0-9]+)?)").ok());
 
-pub fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector(".archive-grid .archive-card, article.card")?;
     let cover_sel = parse_selector(".card-cover img")?;
     let link_sel = parse_selector(".card-title a")?;
@@ -47,7 +47,7 @@ pub fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceErr
     })
 }
 
-pub fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info_sel = parse_selector(".manga-info")?;
     let info = doc
         .select(&info_sel)
@@ -127,7 +127,7 @@ fn build_genres(info: ElementRef<'_>) -> Result<String, SourceError> {
 }
 
 #[must_use]
-pub fn parse_status(status: Option<&str>) -> i32 {
+pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     match status.map(str::to_lowercase).as_deref() {
         Some("in corso") => 1,
         Some("finito") => 2,
@@ -137,7 +137,7 @@ pub fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let row_sel = parse_selector(".volume-list .ch-row")?;
     let link_sel = parse_selector("a.ch")?;
     let name_sel = parse_selector(".ch-name")?;
@@ -167,7 +167,7 @@ pub fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, Sourc
 }
 
 #[must_use]
-pub fn fix_chapter_url(url: &str) -> String {
+pub(crate) fn fix_chapter_url(url: &str) -> String {
     if url.is_empty() {
         return String::new();
     }
@@ -184,13 +184,13 @@ pub fn fix_chapter_url(url: &str) -> String {
 }
 
 #[must_use]
-pub fn parse_chapter_number(name: &str) -> Option<f32> {
+pub(crate) fn parse_chapter_number(name: &str) -> Option<f32> {
     let re = CHAPTER_NUMBER_RE.as_ref()?;
     let caps = re.captures(name)?;
     caps.get(1)?.as_str().parse::<f32>().ok()
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("img.reader-page")?;
     let mut pages = Vec::new();
     for (index, img) in doc.select(&img_sel).enumerate() {
@@ -263,10 +263,27 @@ mod tests {
         let page = parse_mangas_page(&html, &base)?;
         assert!(page.has_next_page);
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/manga/1/test");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Test Title"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/manga/1/test"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Test Title")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://cdn.mangaworld.me/a.jpg")
         );
         Ok(())

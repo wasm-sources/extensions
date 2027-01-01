@@ -10,18 +10,18 @@ use crate::markdown;
 use crate::sites::UrlLayout;
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     pub data: ChapterData,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     pub chapters: Vec<ChapterDto>,
     pub last_page: i32,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     chapter_name: String,
     chapter_slug: String,
     chapter_num: Option<f32>,
@@ -29,7 +29,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn into_chapter(self, slug: &str, layout: UrlLayout) -> SChapter {
+    pub(crate) fn into_chapter(self, slug: &str, layout: UrlLayout) -> SChapter {
         let mut memo = Map::new();
         let url = match layout {
             UrlLayout::MangaSlugChapterSlug => {
@@ -81,7 +81,7 @@ fn unescape_entities(text: &str) -> String {
     joined.strip_prefix('_').unwrap_or(&joined).to_owned()
 }
 
-pub fn manga_path(slug: &str, layout: UrlLayout) -> String {
+pub(crate) fn manga_path(slug: &str, layout: UrlLayout) -> String {
     match layout {
         UrlLayout::MangaSlugChapterSlug => slug.to_owned(),
         UrlLayout::LegacyMangaPathChapterPath | UrlLayout::LegacyMangaPathChapterSlug => {
@@ -90,7 +90,7 @@ pub fn manga_path(slug: &str, layout: UrlLayout) -> String {
     }
 }
 
-pub fn manga_slug(url: &Url) -> Option<String> {
+pub(crate) fn manga_slug(url: &Url) -> Option<String> {
     url.path_segments()?.nth(1).map(|slug| {
         percent_encoding::percent_decode_str(slug)
             .decode_utf8_lossy()
@@ -126,7 +126,7 @@ fn manga_from_element(
     })
 }
 
-pub fn parse_manga_list(
+pub(crate) fn parse_manga_list(
     doc: &Html,
     base: &Url,
     layout: UrlLayout,
@@ -185,7 +185,7 @@ fn author(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(authors.and_then(nonempty))
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     mut manga: SManga,
     doc: &Html,
     base: &Url,
@@ -260,7 +260,7 @@ pub fn parse_details(
     Ok(manga)
 }
 
-pub fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, SourceError> {
     Ok(doc
         .select(&parse_selector(".menu-item-object-wp-manga-genre a")?)
         .map(|link| {
@@ -273,7 +273,7 @@ pub fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String)>, Sou
         .collect())
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     doc.select(&parse_selector(".reading-content .page-break img")?)
         .enumerate()
         .map(|(index, image)| {
@@ -304,7 +304,7 @@ mod tests {
         };
         let legacy_slug = chapter().into_chapter("story", UrlLayout::LegacyMangaPathChapterSlug);
         assert_eq!(legacy_slug.url, "chapter-8");
-        assert_eq!(legacy_slug.memo["mangaPath"], "/manga/story");
+        assert_eq!(*legacy_slug.memo.get("mangaPath").unwrap(), "/manga/story");
         assert_eq!(legacy_slug.date_upload, 3000);
         assert_eq!(legacy_slug.chapter_number.to_bits(), (-1.0_f32).to_bits());
         let legacy_path = chapter().into_chapter("story", UrlLayout::LegacyMangaPathChapterPath);
@@ -312,7 +312,7 @@ mod tests {
         assert!(legacy_path.memo.is_empty());
         let modern = chapter().into_chapter("story", UrlLayout::MangaSlugChapterSlug);
         assert_eq!(modern.url, "chapter-8");
-        assert_eq!(modern.memo["mangaSlug"], "story");
+        assert_eq!(*modern.memo.get("mangaSlug").unwrap(), "story");
     }
 
     #[test]

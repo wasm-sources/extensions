@@ -175,7 +175,11 @@ impl SearchState {
         ));
         pairs.push((
             "orderby".to_owned(),
-            SORTINGS[self.sort.min(SORTINGS.len() - 1)].0.to_owned(),
+            SORTINGS
+                .get(self.sort.min(SORTINGS.len() - 1))
+                .unwrap_or(&SORTINGS[0])
+                .0
+                .to_owned(),
         ));
         if query.is_empty() {
             match self.featured {
@@ -487,7 +491,7 @@ impl TaoSect {
             body.into_bytes(),
         )
         .header("X-Requested-With", "XMLHttpRequest");
-        let _ = self.net.send(request).await;
+        let _response = self.net.send(request).await;
     }
 }
 
@@ -694,7 +698,7 @@ impl Source for TaoSect {
         let request = Request::get(&url).header("Referer", page.url.clone());
         let fetched = self.net.send(request).await?.success()?.into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -827,7 +831,10 @@ mod tests {
             ..SearchState::default()
         };
         let pairs = state.filter_pairs("");
-        assert_eq!(pairs[0], ("paises".to_owned(), "59,13".to_owned()));
+        assert_eq!(
+            *pairs.first().unwrap(),
+            ("paises".to_owned(), "59,13".to_owned())
+        );
     }
 
     #[test]
@@ -842,8 +849,14 @@ mod tests {
             ..SearchState::default()
         };
         let pairs = state.filter_pairs("");
-        assert_eq!(pairs[0], ("situacao_exclude".to_owned(), "5".to_owned()));
-        assert_eq!(pairs[1], ("situacao".to_owned(), "4".to_owned()));
+        assert_eq!(
+            *pairs.first().unwrap(),
+            ("situacao_exclude".to_owned(), "5".to_owned())
+        );
+        assert_eq!(
+            *pairs.get(1).unwrap(),
+            ("situacao".to_owned(), "4".to_owned())
+        );
     }
 
     #[test]

@@ -1,4 +1,4 @@
-pub const RANKING_QUERY: &str = r"query SeriesOverallRankingPage {
+pub(crate) const RANKING_QUERY: &str = r"query SeriesOverallRankingPage {
   rankingFeedV2(rankingFeedType: OVERALL_V2) {
     seriesList(publishDestinationType: WEB, first: 30) {
       series {
@@ -10,7 +10,7 @@ pub const RANKING_QUERY: &str = r"query SeriesOverallRankingPage {
   }
 }";
 
-pub const LATEST_QUERY: &str = r"query TopPageData {
+pub(crate) const LATEST_QUERY: &str = r"query TopPageData {
   dailyUpdatedSeriesFeedList(publishDestinationType: WEB, type: UPDATED_SERIES_FEED) {
     rankedSeriesList {
       series {
@@ -22,7 +22,7 @@ pub const LATEST_QUERY: &str = r"query TopPageData {
   }
 }";
 
-pub const SEARCH_QUERY: &str = r"query SearchSeries($q: String!, $offset: Int, $first: Int) {
+pub(crate) const SEARCH_QUERY: &str = r"query SearchSeries($q: String!, $offset: Int, $first: Int) {
   searchSeries(q: $q, offset: $offset, first: $first, publishDestinationType: WEB) {
     totalCount
     seriesList {
@@ -38,7 +38,7 @@ pub const SEARCH_QUERY: &str = r"query SearchSeries($q: String!, $offset: Int, $
   }
 }";
 
-pub const DETAILS_QUERY: &str = r"query SeriesPageData($seriesId: ID!, $hasSession: Boolean!) {
+pub(crate) const DETAILS_QUERY: &str = r"query SeriesPageData($seriesId: ID!, $hasSession: Boolean!) {
   series(id: $seriesId) {
     name
     description
@@ -87,7 +87,7 @@ pub const DETAILS_QUERY: &str = r"query SeriesPageData($seriesId: ID!, $hasSessi
   }
 }";
 
-pub const CONTENT_QUERY: &str = r"query SeriesEpisodePageData($seriesId: ID!, $id: IntID!) {
+pub(crate) const CONTENT_QUERY: &str = r"query SeriesEpisodePageData($seriesId: ID!, $id: IntID!) {
   content: seriesEpisodeContent(id: $id, seriesId: $seriesId) {
     seriesId
     number
@@ -99,7 +99,7 @@ pub const CONTENT_QUERY: &str = r"query SeriesEpisodePageData($seriesId: ID!, $i
   }
 }";
 
-pub const COMICS_QUERY: &str = r"query SeriesComicsViewerContent($seriesId: ID!, $id: IntID!) {
+pub(crate) const COMICS_QUERY: &str = r"query SeriesComicsViewerContent($seriesId: ID!, $id: IntID!) {
   content: seriesComicsContent(id: $id, seriesId: $seriesId) {
     seriesId
     number
@@ -111,7 +111,7 @@ pub const COMICS_QUERY: &str = r"query SeriesComicsViewerContent($seriesId: ID!,
   }
 }";
 
-pub const PREVIEW_QUERY: &str = r"query SeriesComicsTrialPreviewContent($seriesId: ID!, $id: IntID!) {
+pub(crate) const PREVIEW_QUERY: &str = r"query SeriesComicsTrialPreviewContent($seriesId: ID!, $id: IntID!) {
   content: seriesComicsPreviewContent(id: $id, seriesId: $seriesId) {
     seriesId
     number
@@ -123,7 +123,7 @@ pub const PREVIEW_QUERY: &str = r"query SeriesComicsTrialPreviewContent($seriesI
   }
 }";
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("BATTLE_ACTION", "バトル・アクション"),
     ("BOY", "少年"),
     ("BUSINESS", "お仕事もの"),

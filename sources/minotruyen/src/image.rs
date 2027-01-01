@@ -6,7 +6,7 @@ use std::io::Cursor;
 const JPEG_QUALITY: u8 = 90;
 
 #[must_use]
-pub fn strips(fragment: &str) -> Vec<(u32, u32)> {
+pub(crate) fn strips(fragment: &str) -> Vec<(u32, u32)> {
     let Some(map) = fragment.strip_prefix("mino:") else {
         return Vec::new();
     };
@@ -20,7 +20,7 @@ pub fn strips(fragment: &str) -> Vec<(u32, u32)> {
         .collect()
 }
 
-pub fn descramble(data: &[u8], fragment: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble(data: &[u8], fragment: &str) -> Result<Vec<u8>, SourceError> {
     let strips = strips(fragment);
     if strips.is_empty() {
         return Ok(data.to_vec());

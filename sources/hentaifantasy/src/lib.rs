@@ -183,7 +183,12 @@ impl Source for HentaiFantasy {
         let path = if !search_tags {
             "search".to_owned()
         } else if names.len() == 1 {
-            format!("tag/{}/{page}", names[0])
+            format!(
+                "tag/{}/{page}",
+                *names
+                    .first()
+                    .ok_or_else(|| SourceError::Other("invalid names index".to_owned()))?
+            )
         } else {
             "search_tags".to_owned()
         };
@@ -275,7 +280,7 @@ impl Source for HentaiFantasy {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -301,7 +306,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(t) => Some(t.text.as_ref()),
             Node::Element(e) if e.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -500,11 +510,11 @@ mod tests {
         let pages = page_urls(body);
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://site/a/001.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://site/b/002.jpg")
         );
     }

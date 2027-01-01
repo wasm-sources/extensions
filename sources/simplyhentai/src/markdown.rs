@@ -1,11 +1,11 @@
-pub struct MarkdownBuilder {
+pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl MarkdownBuilder {
     #[must_use]
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -35,12 +35,12 @@ impl MarkdownBuilder {
         self.last_is_inline = true;
     }
 
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         self.add(text.map(str::trim).map(escape_markdown));
         self
     }
 
-    pub fn field(&mut self, label: &str, values: &[String]) -> &mut Self {
+    pub(crate) fn field(&mut self, label: &str, values: &[String]) -> &mut Self {
         let joined = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -59,7 +59,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -69,7 +69,7 @@ impl MarkdownBuilder {
 }
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let syntax = escape_markdown_syntax(input);
     escape_markdown_backticks(&syntax)
 }

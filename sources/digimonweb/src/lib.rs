@@ -38,7 +38,7 @@ const COMIC_JA: &[&str] = &[
 ];
 const COMIC_ZH: &[&str] = &["/digimondreamers/cn/"];
 
-const LANGS: &[(&str, i64)] = &[
+const LANGS: &[(&str, i64); 3] = &[
     ("en", 8_468_605_053_315_567_898),
     ("ja", 8_660_471_815_685_206_424),
     ("zh", 3_133_590_428_988_410_706),
@@ -348,7 +348,7 @@ impl Source for DigimonWeb {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

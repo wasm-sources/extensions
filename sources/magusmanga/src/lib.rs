@@ -280,7 +280,7 @@ impl Source for Magusmanga {
         if let Some(genres) = self.cached_genres() {
             return Ok(filter_list(Some(genres.as_slice())));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(filter_list(None))
     }
 
@@ -406,7 +406,7 @@ impl Source for Magusmanga {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

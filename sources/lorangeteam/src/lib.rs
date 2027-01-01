@@ -153,8 +153,9 @@ impl LorangeTeam {
 
     async fn mangas_by_url(&self, url: &Url, page: i32) -> Result<MangasPage, SourceError> {
         let segments = url_segments(url);
-        let is_list =
-            segments.as_slice() == ["truyen"] || (segments.len() == 2 && segments[0] == "the-loai");
+        let is_list = segments.as_slice() == ["truyen"]
+            || (segments.len() == 2
+                && *segments.first().ok_or(SourceError::NotFound)? == "the-loai");
         if !host_matches(url, &self.current_base_url()) || !is_list {
             return Ok(MangasPage {
                 mangas: self.manga_by_url(url).await?.into_iter().collect(),
@@ -176,11 +177,11 @@ impl LorangeTeam {
         let segments = url_segments(url);
         if !host_matches(url, &self.current_base_url())
             || segments.len() < 2
-            || segments[0] != "truyen"
+            || *segments.first().ok_or(SourceError::NotFound)? != "truyen"
         {
             return Ok(None);
         }
-        let path = format!("/truyen/{}", segments[1]);
+        let path = format!("/truyen/{}", *segments.get(1).ok_or(SourceError::NotFound)?);
         let site = self.current_base_url();
         let (doc, base) = self.get_doc(format!("{site}{path}")).await?;
         Ok(Some(parse_details(&doc, &base, &path)?))
@@ -348,7 +349,7 @@ impl Source for LorangeTeam {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -434,7 +435,7 @@ fn encode_query(value: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -645,27 +646,30 @@ mod tests {
             ),
         ];
         let active = active_filters(Some(&genres));
-        assert_eq!(active[0].param, "genre");
+        assert_eq!(active.first().unwrap().param, "genre");
         assert_eq!(
-            selected_value(&[select(1)], 0, &active[0].options).as_deref(),
+            selected_value(&[select(1)], 0, &active.first().unwrap().options).as_deref(),
             Some("boy-love")
         );
         assert_eq!(
-            selected_value(&[select(2)], 0, &active[0].options).as_deref(),
+            selected_value(&[select(2)], 0, &active.first().unwrap().options).as_deref(),
             Some("cong-ban-manh-meo-meo")
         );
-        assert_eq!(selected_value(&[select(0)], 0, &active[0].options), None);
-        assert_eq!(active[1].param, "type");
-        assert_eq!(active[2].param, "status");
+        assert_eq!(
+            selected_value(&[select(0)], 0, &active.first().unwrap().options),
+            None
+        );
+        assert_eq!(active.get(1).unwrap().param, "type");
+        assert_eq!(active.get(2).unwrap().param, "status");
     }
 
     #[test]
     fn without_genres_the_selects_shift_up() {
         let active = active_filters(None);
-        assert_eq!(active[0].param, "type");
-        assert_eq!(active[1].param, "status");
+        assert_eq!(active.first().unwrap().param, "type");
+        assert_eq!(active.get(1).unwrap().param, "status");
         assert_eq!(
-            selected_value(&[select(2)], 0, &active[0].options).as_deref(),
+            selected_value(&[select(2)], 0, &active.first().unwrap().options).as_deref(),
             Some("manga")
         );
     }

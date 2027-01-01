@@ -5,23 +5,23 @@ use regex::Regex;
 use serde::Deserialize;
 use serde_json::Map;
 
-pub const DEFAULT_PAGE_SIZE: i32 = 20;
+pub(crate) const DEFAULT_PAGE_SIZE: i32 = 20;
 
 #[derive(Deserialize)]
-pub struct ResponseDto<T> {
+pub(crate) struct ResponseDto<T> {
     #[serde(default)]
     pub errmsg: String,
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct Wrapped<T> {
+pub(crate) struct Wrapped<T> {
     #[serde(alias = "comicInfo")]
     pub data: Option<T>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: i32,
     title: String,
     #[serde(default)]
@@ -38,7 +38,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -62,7 +62,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDataDto {
+pub(crate) struct ChapterDataDto {
     id: i32,
     #[serde(alias = "last_update_chapter_id")]
     last_update_chapter_id: i32,
@@ -78,11 +78,11 @@ pub struct ChapterDataDto {
 
 impl ChapterDataDto {
     #[must_use]
-    pub fn should_refetch(&self) -> bool {
+    pub(crate) fn should_refetch(&self) -> bool {
         self.is_hide_chapter == Some(1) && self.can_read == Some(true)
     }
 
-    pub fn parse_chapter_list(&self, now: i64) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn parse_chapter_list(&self, now: i64) -> Result<Vec<SChapter>, SourceError> {
         let groups = self.chapter_list.as_ref().ok_or_else(empty_chapters)?;
         let manga_id = self.id.to_string();
         let last_update_chapter = self.last_update_chapter_id.to_string();
@@ -114,13 +114,13 @@ fn empty_chapters() -> SourceError {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterGroupDto {
+pub(crate) struct ChapterGroupDto {
     title: String,
     data: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "chapter_id")]
     id: i32,
     #[serde(rename = "chapter_title")]
@@ -131,7 +131,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.id.to_string(),
             name: format_chapter_name(&self.name),
@@ -145,7 +145,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImagesDto {
+pub(crate) struct ChapterImagesDto {
     #[serde(rename = "page_url_hd")]
     pub images: Vec<String>,
     #[serde(rename = "canRead")]
@@ -153,7 +153,7 @@ pub struct ChapterImagesDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(alias = "comicList", default)]
     list: Option<Vec<PageItemDto>>,
     #[serde(default)]
@@ -165,7 +165,7 @@ pub struct PageDto {
 }
 
 impl PageDto {
-    pub fn to_mangas_page(&self, page: i32) -> Result<MangasPage, SourceError> {
+    pub(crate) fn to_mangas_page(&self, page: i32) -> Result<MangasPage, SourceError> {
         let current_page = self.page.unwrap_or(page);
         let page_size = self.size.unwrap_or(DEFAULT_PAGE_SIZE);
         let list = self
@@ -181,7 +181,7 @@ impl PageDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageItemDto {
+pub(crate) struct PageItemDto {
     #[serde(default)]
     id: Option<i32>,
     #[serde(rename = "comic_id", default)]
@@ -199,7 +199,7 @@ pub struct PageItemDto {
 }
 
 impl PageItemDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let id = self
             .comic_id
             .filter(|id| *id != 0)
@@ -223,7 +223,7 @@ impl PageItemDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     #[serde(rename = "tag_name")]
     pub name: String,
 }
@@ -237,7 +237,7 @@ fn join_tags(tags: Option<&[TagDto]>) -> Option<String> {
     })
 }
 
-pub fn parse_status(status: &str) -> i32 {
+pub(crate) fn parse_status(status: &str) -> i32 {
     match status {
         "连载中" => 1,
         "已完结" => 2,
@@ -245,14 +245,14 @@ pub fn parse_status(status: &str) -> i32 {
     }
 }
 
-pub fn format_list(value: &str) -> String {
+pub(crate) fn format_list(value: &str) -> String {
     value.replace('/', ", ")
 }
 
 static CHAPTER_NAME_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^(?:连载版?)?(\d[.\d]*)([话卷])?$").ok());
 
-pub fn format_chapter_name(name: &str) -> String {
+pub(crate) fn format_chapter_name(name: &str) -> String {
     let Some(re) = CHAPTER_NAME_RE.as_ref() else {
         return name.to_owned();
     };
@@ -307,10 +307,10 @@ mod tests {
         )
         .expect("dto");
         let chapters = dto.parse_chapter_list(1_796_484_973_000).expect("chapters");
-        assert_eq!(chapters[0].url, "89733/195734");
-        assert_eq!(chapters[0].name, "第2话");
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("连载"));
-        assert_eq!(chapters[0].date_upload, 1_796_484_973_000);
-        assert_eq!(chapters[1].date_upload, 1_796_484_862_000);
+        assert_eq!(chapters.first().unwrap().url, "89733/195734");
+        assert_eq!(chapters.first().unwrap().name, "第2话");
+        assert_eq!(chapters.first().unwrap().scanlator.as_deref(), Some("连载"));
+        assert_eq!(chapters.first().unwrap().date_upload, 1_796_484_973_000);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 1_796_484_862_000);
     }
 }

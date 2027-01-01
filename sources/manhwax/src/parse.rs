@@ -57,7 +57,11 @@ fn render_children(el: ElementRef<'_>, base: &Url) -> String {
                     render_element(element, base, &mut out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     out
@@ -102,7 +106,7 @@ fn render_element(element: ElementRef<'_>, base: &Url, out: &mut String) {
     }
 }
 
-pub fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     let raw = render_children(el, base);
     let mut text = String::new();
     let mut newlines = 0;
@@ -133,7 +137,7 @@ pub fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     lines.join("\n").trim().to_owned()
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let card_sel = parse_selector(".hx-grid a.hx-card")?;
     let title_sel = parse_selector(".hx-title")?;
     let image_sel = parse_selector("img")?;
@@ -169,7 +173,11 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &Url,
+    mut manga: SManga,
+) -> Result<SManga, SourceError> {
     let title_sel = parse_selector("h1.wt-title")?;
     let title = doc
         .select(&title_sel)
@@ -189,7 +197,7 @@ pub fn parse_details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga
     Ok(manga)
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let chapter_sel = parse_selector(".wt-chapters a.wt-ch")?;
     let name_sel = parse_selector(".wt-ch-t")?;
     let mut chapters = Vec::new();
@@ -207,7 +215,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<GenreDto>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<GenreDto>, SourceError> {
     let card_sel = parse_selector("a.tag-card")?;
     let name_sel = parse_selector("span")?;
     let mut genres = Vec::new();

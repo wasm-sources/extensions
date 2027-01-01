@@ -159,7 +159,7 @@ impl Mangastash {
                 summary: Some("Left out of popular, latest and search".to_owned()),
                 visible: true,
                 enabled: true,
-                current_value: Some(hidden[index].clone()),
+                current_value: hidden.get(index).cloned(),
                 default: Some(Vec::new()),
                 dialog_title: None,
                 dialog_message: None,
@@ -237,7 +237,10 @@ impl Source for Mangastash {
             match (position, value) {
                 (0, PrefValue::Text(rating)) => prefs.rating = rating,
                 (index @ 1..=3, PrefValue::Multi(values)) => {
-                    prefs.hidden[index - 1] = values;
+                    *prefs
+                        .hidden
+                        .get_mut(index - 1)
+                        .ok_or(SourceError::NotFound)? = values;
                 }
                 _ => {}
             }
@@ -342,7 +345,7 @@ impl Source for Mangastash {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -407,11 +410,11 @@ mod tests {
         let preferences = source.build_preferences();
         assert_eq!(preferences.len(), 4);
         assert!(matches!(
-            preferences[0],
+            *preferences.first().unwrap(),
             Preference::ListPreference { current_value: Some(ref value), .. } if value == RATING_ALL
         ));
         assert!(matches!(
-            preferences[1],
+            *preferences.get(1).unwrap(),
             Preference::MultiSelectListPreference { key: Some(ref key), .. } if key == "hide_genres"
         ));
     }

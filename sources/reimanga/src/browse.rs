@@ -33,7 +33,7 @@ struct Tag {
 }
 
 #[derive(Deserialize)]
-pub struct Tags {
+pub(crate) struct Tags {
     genres: Vec<Tag>,
     tags: Vec<Tag>,
 }
@@ -133,7 +133,7 @@ impl ReiManga {
                 });
             }
         } else {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             filters.extend([
                 Filter::Separator {
                     name: String::new(),

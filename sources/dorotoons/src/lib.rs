@@ -490,10 +490,10 @@ fn encode(value: &str) -> String {
             | b'('
             | b')' => out.push(char::from(byte)),
             b' ' => {
-                let _ = write!(out, "%20");
+                let _formatted = write!(out, "%20");
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -557,11 +557,11 @@ fn solve(challenge: &str, bits: u32) -> u32 {
             digest.update(prefix.as_bytes());
             digest.update(nonce.to_string().as_bytes());
             let hash = digest.finalize();
-            u64::from_be_bytes([
-                hash[0], hash[1], hash[2], hash[3], hash[4], hash[5], hash[6], hash[7],
-            ])
-            .leading_zeros()
-                >= bits
+            let mut prefix_bytes = [0; 8];
+            for (dest, byte) in prefix_bytes.iter_mut().zip(hash) {
+                *dest = byte;
+            }
+            u64::from_be_bytes(prefix_bytes).leading_zeros() >= bits
         })
         .unwrap_or(0)
 }
@@ -710,7 +710,7 @@ impl Source for Dorotoons {
             response.success()?.into_fetched()
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -785,7 +785,14 @@ mod tests {
         digest.update(nonce.to_string().as_bytes());
         let hash = digest.finalize();
         let leading = u64::from_be_bytes([
-            hash[0], hash[1], hash[2], hash[3], hash[4], hash[5], hash[6], hash[7],
+            *hash.first().unwrap(),
+            *hash.get(1).unwrap(),
+            *hash.get(2).unwrap(),
+            *hash.get(3).unwrap(),
+            *hash.get(4).unwrap(),
+            *hash.get(5).unwrap(),
+            *hash.get(6).unwrap(),
+            *hash.get(7).unwrap(),
         ])
         .leading_zeros();
         assert!(leading >= 1);

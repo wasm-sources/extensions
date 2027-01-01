@@ -465,7 +465,7 @@ fn fragment_text(html: &str) -> String {
     let bytes = html.as_bytes();
     let mut index = 0;
     while index < bytes.len() {
-        if bytes[index] == b'<' {
+        if bytes.get(index) == Some(&b'<') {
             let (tag, next) = tag_at(html, index);
             if tag.as_deref().is_some_and(is_block_tag) {
                 out.push(' ');
@@ -620,7 +620,7 @@ impl Source for VoyceMe {
         let raw = raw.split('#').next().unwrap_or_default();
         let chapter_id: i32 = raw
             .parse()
-            .map_err(|_| SourceError::Other(format!("invalid chapter id: {raw}")))?;
+            .map_err(|_error| SourceError::Other(format!("invalid chapter id: {raw}")))?;
         let collection: ChapterImagesCollection = self
             .post(PAGES_QUERY, PagesVariables { chapter_id }, None)
             .await?;
@@ -652,7 +652,7 @@ impl Source for VoyceMe {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url, Some(page.url.clone())).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -723,9 +723,9 @@ mod tests {
         };
         let page = manga_list(full);
         assert!(page.has_next_page);
-        assert_eq!(page.mangas[0].url, "/series/series-0");
+        assert_eq!(page.mangas.first().unwrap().url, "/series/series-0");
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://dlkfxmdtxtzpb.cloudfront.net/cover.jpeg")
         );
         let short = SeriesCollection::default();

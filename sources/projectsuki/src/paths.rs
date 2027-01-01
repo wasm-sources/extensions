@@ -3,11 +3,11 @@ use std::sync::LazyLock;
 use regex::Regex;
 use url::Url;
 
-pub struct PathPattern {
+pub(crate) struct PathPattern {
     segments: Vec<Regex>,
 }
 
-pub struct PathMatch {
+pub(crate) struct PathMatch {
     matched: bool,
     groups: Vec<Vec<Option<String>>>,
 }
@@ -25,7 +25,7 @@ impl PathPattern {
         }
     }
 
-    pub fn matches(&self, url: &Url) -> PathMatch {
+    pub(crate) fn matches(&self, url: &Url) -> PathMatch {
         let actual: Vec<String> = url.path_segments().map_or_else(Vec::new, |segments| {
             segments
                 .filter(|segment| !segment.is_empty())
@@ -49,19 +49,21 @@ impl PathPattern {
                 None => vec![None],
             })
             .collect();
-        let matched = groups.iter().all(|segment| segment[0].is_some());
+        let matched = groups
+            .iter()
+            .all(|segment| segment.first().is_some_and(Option::is_some));
         PathMatch { matched, groups }
     }
 }
 
 impl PathMatch {
     #[must_use]
-    pub fn does_match(&self) -> bool {
+    pub(crate) fn does_match(&self) -> bool {
         self.matched
     }
 
     #[must_use]
-    pub fn group(&self, segment: usize, group: usize) -> Option<&str> {
+    pub(crate) fn group(&self, segment: usize, group: usize) -> Option<&str> {
         self.groups
             .get(segment)
             .and_then(|groups| groups.get(group))
@@ -69,31 +71,31 @@ impl PathMatch {
     }
 }
 
-pub fn book_pattern() -> &'static PathPattern {
+pub(crate) fn book_pattern() -> &'static PathPattern {
     static PATTERN: LazyLock<PathPattern> = LazyLock::new(|| PathPattern::new(&["book", "(.+)"]));
     &PATTERN
 }
 
-pub fn thumbnail_pattern() -> &'static PathPattern {
+pub(crate) fn thumbnail_pattern() -> &'static PathPattern {
     static PATTERN: LazyLock<PathPattern> = LazyLock::new(|| {
         PathPattern::new(&["images", "gallery", "(.+)", r"(\d+-)?thumb(?:\.(.+))?"])
     });
     &PATTERN
 }
 
-pub fn chapter_pattern() -> &'static PathPattern {
+pub(crate) fn chapter_pattern() -> &'static PathPattern {
     static PATTERN: LazyLock<PathPattern> =
         LazyLock::new(|| PathPattern::new(&["read", "(.+)", "(.+)", "(.+)"]));
     &PATTERN
 }
 
-pub fn page_pattern() -> &'static PathPattern {
+pub(crate) fn page_pattern() -> &'static PathPattern {
     static PATTERN: LazyLock<PathPattern> =
         LazyLock::new(|| PathPattern::new(&["images", "gallery", "(.+)", "(.+)", "(.+)"]));
     &PATTERN
 }
 
-pub fn genre_pattern() -> &'static PathPattern {
+pub(crate) fn genre_pattern() -> &'static PathPattern {
     static PATTERN: LazyLock<PathPattern> = LazyLock::new(|| PathPattern::new(&["genre", "(.+)"]));
     &PATTERN
 }

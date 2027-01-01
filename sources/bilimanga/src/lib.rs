@@ -283,7 +283,7 @@ impl Source for BiliManga {
     }
 
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         let manga = self
             .manga_by_url(&url)
             .await?
@@ -308,7 +308,7 @@ impl Source for BiliManga {
     ) -> Result<Fetched, SourceError> {
         let image = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

@@ -4,7 +4,7 @@ use serde_json::{Map, Value};
 
 use crate::markdown::escape_markdown;
 
-pub const MEMO_ID: &str = "id";
+pub(crate) const MEMO_ID: &str = "id";
 
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
@@ -12,12 +12,12 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct ApiResult<T> {
+pub(crate) struct ApiResult<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct Thumbnail {
+pub(crate) struct Thumbnail {
     #[serde(rename = "imagePath")]
     image_path: String,
     #[serde(rename = "type")]
@@ -25,7 +25,7 @@ pub struct Thumbnail {
 }
 
 #[derive(Deserialize)]
-pub struct ListItem {
+pub(crate) struct ListItem {
     id: i64,
     alias: String,
     title: String,
@@ -35,19 +35,19 @@ pub struct ListItem {
 }
 
 #[derive(Deserialize)]
-pub struct Creator {
+pub(crate) struct Creator {
     name: String,
     #[serde(rename = "type")]
     kind: String,
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Content {
+pub(crate) struct Content {
     id: i64,
     alias: String,
     title: String,
@@ -62,7 +62,7 @@ pub struct Content {
 }
 
 #[derive(Deserialize)]
-pub struct Search {
+pub(crate) struct Search {
     pub contents: Vec<ListItem>,
     #[serde(rename = "hasNext")]
     pub has_next: bool,
@@ -71,12 +71,12 @@ pub struct Search {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPageContent {
+pub(crate) struct SeriesPageContent {
     pub episodes: Vec<ContentEpisode>,
 }
 
 #[derive(Deserialize)]
-pub struct ContentEpisode {
+pub(crate) struct ContentEpisode {
     alias: String,
     title: String,
     #[serde(rename = "subTitle")]
@@ -92,7 +92,7 @@ pub struct ContentEpisode {
 }
 
 #[derive(Deserialize)]
-pub struct EpisodeData {
+pub(crate) struct EpisodeData {
     #[serde(default)]
     pub result: Option<Episode>,
     #[serde(default)]
@@ -100,17 +100,17 @@ pub struct EpisodeData {
 }
 
 #[derive(Deserialize)]
-pub struct EpisodeError {
+pub(crate) struct EpisodeError {
     pub code: String,
 }
 
 #[derive(Deserialize)]
-pub struct Episode {
+pub(crate) struct Episode {
     pub images: Vec<Image>,
 }
 
 #[derive(serde::Serialize)]
-pub struct DetailsBody<'a> {
+pub(crate) struct DetailsBody<'a> {
     #[serde(rename = "contentsIds")]
     pub ids: &'a str,
     #[serde(rename = "contentsThumbnailType")]
@@ -120,7 +120,7 @@ pub struct DetailsBody<'a> {
 }
 
 #[derive(Deserialize)]
-pub struct Image {
+pub(crate) struct Image {
     #[serde(rename = "imagePath")]
     pub path: String,
 }
@@ -143,7 +143,7 @@ fn joined(names: impl Iterator<Item = String>) -> Option<String> {
 }
 
 impl ListItem {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut memo = Map::new();
         memo.insert(MEMO_ID.to_owned(), Value::from(self.id));
         SManga {
@@ -159,7 +159,7 @@ impl ListItem {
 }
 
 impl Content {
-    pub fn to_smanga(&self, previous_memo: &Map<String, Value>) -> SManga {
+    pub(crate) fn to_smanga(&self, previous_memo: &Map<String, Value>) -> SManga {
         let mut memo = previous_memo.clone();
         memo.insert(MEMO_ID.to_owned(), Value::from(self.id));
         SManga {
@@ -199,7 +199,7 @@ fn description(text: &str) -> Option<String> {
 }
 
 impl ContentEpisode {
-    pub fn is_paid(&self) -> bool {
+    pub(crate) fn is_paid(&self) -> bool {
         let coins = self.event_possession_coin.unwrap_or(self.possession_coin);
         coins > 0
             && self
@@ -208,7 +208,7 @@ impl ContentEpisode {
                 .is_none_or(|status| status == "NONE")
     }
 
-    pub fn to_schapter(&self, content_alias: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, content_alias: &str) -> SChapter {
         let mut name = String::new();
         if self.is_paid() {
             name.push_str("🔒 ");

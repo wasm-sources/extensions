@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, SortSelection};
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("", "Все"),
     ("manga", "Манга"),
     ("manhwa", "Манхва"),
@@ -8,14 +8,14 @@ pub const TYPES: &[(&str, &str)] = &[
     ("comic", "Комикс"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("", "Любой"),
     ("ongoing", "Онгоинг"),
     ("completed", "Завершён"),
     ("pause", "Приостановлен"),
 ];
 
-pub const SORT_LABELS: &[&str] = &[
+pub(crate) const SORT_LABELS: &[&str] = &[
     "Популярное",
     "Дата обновления",
     "Дата добавления",
@@ -25,7 +25,7 @@ pub const SORT_LABELS: &[&str] = &[
     "Кол-во глав",
 ];
 
-pub const SORT_VALUES: &[&str] = &[
+pub(crate) const SORT_VALUES: &[&str] = &[
     "views",
     "updatedAt",
     "createdAt",
@@ -35,9 +35,9 @@ pub const SORT_VALUES: &[&str] = &[
     "totalChapters",
 ];
 
-pub const GENRE_HEADER: &str = "Жанры (могут не комбинироваться с текстовым поиском)";
+pub(crate) const GENRE_HEADER: &str = "Жанры (могут не комбинироваться с текстовым поиском)";
 
-pub const GENRES: &[&str] = &[
+pub(crate) const GENRES: &[&str] = &[
     "Азартные игры",
     "Алхимия",
     "Альтернативное настоящее",
@@ -188,7 +188,7 @@ pub const GENRES: &[&str] = &[
     "Япония",
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Тип".to_owned(),
@@ -243,17 +243,17 @@ fn select_state(changes: &[FilterChange], position: usize) -> usize {
         .unwrap_or(0)
 }
 
-pub fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_type(changes: &[FilterChange]) -> Option<&'static str> {
     let (value, _) = TYPES.get(select_state(changes, 0))?;
     (!value.is_empty()).then_some(*value)
 }
 
-pub fn selected_status(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn selected_status(changes: &[FilterChange]) -> Option<&'static str> {
     let (value, _) = STATUSES.get(select_state(changes, 1))?;
     (!value.is_empty()).then_some(*value)
 }
 
-pub fn sort_selection(changes: &[FilterChange]) -> (&'static str, bool) {
+pub(crate) fn sort_selection(changes: &[FilterChange]) -> (&'static str, bool) {
     let selection = changes
         .iter()
         .find(|change| change.position == 2)
@@ -268,7 +268,7 @@ pub fn sort_selection(changes: &[FilterChange]) -> (&'static str, bool) {
     )
 }
 
-pub fn selected_genres(changes: &[FilterChange]) -> Vec<String> {
+pub(crate) fn selected_genres(changes: &[FilterChange]) -> Vec<String> {
     let mut genres = Vec::new();
     for change in changes {
         if change.position != 5 {
@@ -306,13 +306,19 @@ mod tests {
     fn the_filter_list_matches_the_original() {
         let list = filter_list();
         assert_eq!(list.len(), 6);
-        match &list[5] {
+        match list.get(5).unwrap() {
             Filter::Group { name, filters } => {
                 assert_eq!(name, "Жанры");
                 assert_eq!(filters.len(), GENRES.len());
                 assert_eq!(GENRES.len(), 148);
             }
-            _ => panic!("expected the genre group"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. } => panic!("expected the genre group"),
         }
     }
 

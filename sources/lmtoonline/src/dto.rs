@@ -8,7 +8,7 @@ use serde_json::{Map, Value};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaList {
+pub(crate) struct MangaList {
     pub mangas: Vec<MangaDto>,
     pub total: i32,
     pub page: i32,
@@ -17,7 +17,7 @@ pub struct MangaList {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -42,7 +42,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn into_smanga(self) -> SManga {
+    pub(crate) fn into_smanga(self) -> SManga {
         let kind = self.manga_type.as_deref().unwrap_or_default();
         let label = match kind {
             "manga" => Some("Manga"),
@@ -59,6 +59,7 @@ impl MangaDto {
             .collect();
         let rating = self.rating.filter(|r| *r > 0.0).map(|r| {
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_possible_truncation,
                 reason = "rating rounded to a whole percentage"
             )]
@@ -98,14 +99,14 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     pub chapters: Vec<ChapterDto>,
     pub manga: MangaDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     slug: String,
     number: f32,
     title: Option<String>,
@@ -124,7 +125,7 @@ struct Version {
 }
 
 impl ChapterDto {
-    pub fn into_chapters(self, manga_slug: &str) -> Vec<SChapter> {
+    pub(crate) fn into_chapters(self, manga_slug: &str) -> Vec<SChapter> {
         let mut name = format!("Capítulo {}", self.number);
         if let Some(title) = self.title.filter(|t| !t.is_empty()) {
             name.push_str(": ");
@@ -179,7 +180,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPages {
+pub(crate) struct ChapterPages {
     pub pages: Vec<String>,
 }
 

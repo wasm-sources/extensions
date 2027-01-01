@@ -30,7 +30,7 @@ const LOCKED_PREFIX: &str = "🔒 ";
 const LOCKED_CHAPTERS_ES: &str = "Todos los capítulos están bloqueados: activa \"Mostrar capítulos bloqueados\" en los ajustes de la fuente";
 const LOCKED_READER_ES: &str = "Capítulo bloqueado: desbloquéalo con el anuncio en WebView";
 const SORT_LABELS: &[&str] = &["Más visto", "Actualizado", "Mejor valorado", "A-Z"];
-const SORT_VALUES: &[&str] = &["views", "updated", "rating", "title"];
+const SORT_VALUES: &[&str; 4] = &["views", "updated", "rating", "title"];
 const TYPE_OPTIONS: &[&str] = &["Manga", "Manhwa", "Manhua", "Doujinshi", "Other"];
 const STATUS_OPTIONS: &[&str] = &["Ongoing", "Completed", "Hiatus", "Cancelled"];
 const STATUS_UNKNOWN: i32 = 0;
@@ -177,7 +177,7 @@ fn parse_status(text: Option<&str>) -> i32 {
 
 fn peek_text(body: &[u8]) -> String {
     let end = body.len().min(PEEK_BYTES);
-    String::from_utf8_lossy(&body[..end]).into_owned()
+    String::from_utf8_lossy(body.get(..end).unwrap_or(body)).into_owned()
 }
 
 fn first_match<'a>(root: ElementRef<'a>, sel: &Selector) -> Option<ElementRef<'a>> {
@@ -310,7 +310,7 @@ impl Rncalation {
         };
         let chapter_id: i64 = chapter_id
             .parse()
-            .map_err(|_| SourceError::Other("invalid chapter id".to_owned()))?;
+            .map_err(|_error| SourceError::Other("invalid chapter id".to_owned()))?;
         let body = serde_json::to_vec(&CutyStartRequest { chapter_id })
             .map_err(|error| SourceError::Other(error.to_string()))?;
         let request = Request::post(format!("{BASE_URL}/api/chapters/cuty/start"), body)
@@ -603,7 +603,7 @@ impl Source for Rncalation {
             });
             return Ok(out);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         out.push(Filter::Separator {
             name: String::new(),
         });
@@ -738,7 +738,7 @@ impl Source for Rncalation {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -116,9 +116,13 @@ async fn verifies_turnstile_then_renews_access_on_forbidden() -> Result<(), Sour
         ],
     );
     let pages = src.page_list(&chapter()).await?;
-    assert_eq!(pages[0].index, 0);
+    assert_eq!(pages.first().expect("expected test fixture entry").index, 0);
     assert_eq!(
-        pages[0].image_url.as_deref(),
+        pages
+            .first()
+            .expect("expected test fixture entry")
+            .image_url
+            .as_deref(),
         Some("https://cdn.codearctraducciones.com/a?access=new")
     );
     assert_eq!(src.page_list(&chapter()).await?, pages);
@@ -219,7 +223,10 @@ fn genre_order_related_paths_and_pagination() -> Result<(), SourceError> {
     let related = parse::related(
         r#"1:{"items":[{"href":"https://example.org/other?q=x","titulo":"Other","portada":"image"}]}"#,
     )?;
-    assert_eq!(related[0].url, "/other");
+    assert_eq!(
+        related.first().expect("expected test fixture entry").url,
+        "/other"
+    );
     let response = Response {
         code: 200,
         url: BASE.into(),
@@ -253,7 +260,21 @@ async fn appends_next_batch_in_order() -> Result<(), SourceError> {
     );
     let pages = src.page_list(&chapter()).await?;
     assert_eq!(pages.len(), 101);
-    assert_eq!(pages[99].image_url.as_deref(), Some("100"));
-    assert_eq!(pages[100].image_url.as_deref(), Some("last"));
+    assert_eq!(
+        pages
+            .get(99)
+            .expect("expected test fixture entry")
+            .image_url
+            .as_deref(),
+        Some("100")
+    );
+    assert_eq!(
+        pages
+            .get(100)
+            .expect("expected test fixture entry")
+            .image_url
+            .as_deref(),
+        Some("last")
+    );
     view.verify()
 }

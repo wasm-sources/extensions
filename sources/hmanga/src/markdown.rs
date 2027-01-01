@@ -1,6 +1,6 @@
 const INLINE_CHARS: [char; 6] = ['\\', '*', '_', '[', ']', '<'];
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_syntax(input))
 }
 
@@ -83,13 +83,13 @@ fn escape_backticks(text: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
     #[must_use]
-    pub fn field(mut self, label: &str, values: &[String]) -> Self {
+    pub(crate) fn field(mut self, label: &str, values: &[String]) -> Self {
         let joined = values
             .iter()
             .map(|value| value.trim())
@@ -108,7 +108,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
     }

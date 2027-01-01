@@ -4,10 +4,10 @@ use serde_json::{Map, Value};
 
 use crate::parse::{BASE_URL, chapter_date, description_from_html, resolve_url};
 
-pub const MANGA_ID: &str = "mangaId";
+pub(crate) const MANGA_ID: &str = "mangaId";
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: i64,
     pub name: String,
     #[serde(default)]
@@ -16,7 +16,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -30,12 +30,12 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct SearchDto {
+pub(crate) struct SearchDto {
     pub mangas: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaInfoDto {
+pub(crate) struct MangaInfoDto {
     id: i64,
     name: String,
     #[serde(default)]
@@ -60,7 +60,7 @@ pub struct MangaInfoDto {
 
 impl MangaInfoDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let genre = self
             .genres
             .iter()
@@ -123,17 +123,17 @@ impl MangaInfoDto {
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterGroupDto {
+pub(crate) struct ChapterGroupDto {
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i64,
     #[serde(rename = "nameFixed")]
     name_fixed: String,
@@ -143,7 +143,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, manga_id: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_id: &str) -> SChapter {
         let number = self.name_fixed.parse::<f32>().ok();
         let name = number.map_or_else(
             || self.name_fixed.clone(),
@@ -163,17 +163,17 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct DateDto {
+pub(crate) struct DateDto {
     pub date: String,
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub image: String,
 }
 
@@ -191,7 +191,7 @@ mod tests {
         assert_eq!(chapter.name, "200. kapitola");
         assert_eq!(chapter.chapter_number, 200.0);
         assert_eq!(chapter.url, "14952");
-        assert_eq!(chapter.memo[MANGA_ID], "198");
+        assert_eq!(*chapter.memo.get(MANGA_ID).unwrap(), "198");
 
         let named: ChapterDto = serde_json::from_str(r#"{"id":1,"nameFixed":"Extra"}"#)
             .unwrap_or_else(|error| panic!("{error}"));

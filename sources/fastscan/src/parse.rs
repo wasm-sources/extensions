@@ -13,7 +13,7 @@ const STATUS_COMPLETED: i32 = 2;
 
 static DETAIL_PATH_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"^/[^/]+-\d+$").ok());
 
-pub fn is_detail_path(path: &str) -> bool {
+pub(crate) fn is_detail_path(path: &str) -> bool {
     !path.starts_with("/tim-kiem")
         && !path.starts_with("/the-loai")
         && DETAIL_PATH_RE
@@ -21,7 +21,7 @@ pub fn is_detail_path(path: &str) -> bool {
             .is_some_and(|regex| regex.is_match(path))
 }
 
-pub fn genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let mut seen = std::collections::HashSet::new();
     Ok(doc
         .select(&selector(r#"a[href*="/the-loai/"]"#)?)
@@ -94,7 +94,7 @@ fn required<'a>(scope: ElementRef<'a>, css: &str) -> Result<ElementRef<'a>, Sour
     first(scope, css)?.ok_or_else(|| SourceError::Other(format!("missing element {css}")))
 }
 
-pub fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let mut mangas = Vec::new();
     for element in select_all(root, "ul.list_grid.grid > li")? {
@@ -172,7 +172,11 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_manga_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(
+    doc: &Html,
+    base: &Url,
+    url: &str,
+) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title = element_text(required(root, ".book_detail .book_other h1")?);
     let genres = select_all(root, ".book_other ul.list01 a")?
@@ -193,7 +197,7 @@ pub fn parse_manga_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, 
     })
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for element in select_all(doc.root_element(), ".list_chapter .works-chapter-item")? {
         let link = required(element, ".name-chap a[href]")?;
@@ -216,7 +220,7 @@ fn parse_date(raw: Option<&str>) -> i64 {
         .map_or(0, |start| start.timestamp_millis())
 }
 
-pub fn parse_page_urls(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_page_urls(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
     let mut urls: Vec<String> = Vec::new();
     for img in select_all(
         doc.root_element(),
@@ -230,7 +234,7 @@ pub fn parse_page_urls(doc: &Html, base: &Url) -> Result<Vec<String>, SourceErro
     Ok(urls)
 }
 
-pub fn breadcrumb_detail(doc: &Html, base: &Url) -> Result<Option<Url>, SourceError> {
+pub(crate) fn breadcrumb_detail(doc: &Html, base: &Url) -> Result<Option<Url>, SourceError> {
     for anchor in select_all(doc.root_element(), ".breadcrumb a[href]")? {
         let Ok(url) = Url::parse(&abs_url(base, anchor, "href")) else {
             continue;

@@ -8,7 +8,7 @@ use crate::html::{
     absolute, first_absolute_src, first_attr, first_in, joined_text, select_all, select_in, text,
 };
 
-pub const UNSUPPORTED: &str = "This comic has a unsupported chapter list";
+pub(crate) const UNSUPPORTED: &str = "This comic has a unsupported chapter list";
 const UNSUPPORTED_HOSTS: [&str; 4] = [
     "sparklermonthly.com",
     "explosm.net",
@@ -16,7 +16,7 @@ const UNSUPPORTED_HOSTS: [&str; 4] = [
     "dumbingofage.com",
 ];
 
-pub type BlockParser = fn(ElementRef<'_>, &Url) -> Result<SManga, SourceError>;
+pub(crate) type BlockParser = fn(ElementRef<'_>, &Url) -> Result<SManga, SourceError>;
 
 fn missing(what: &str) -> SourceError {
     SourceError::Other(format!("missing {what}"))
@@ -78,12 +78,12 @@ fn manga(url: String, block: ElementRef<'_>, base: &Url) -> Result<SManga, Sourc
     })
 }
 
-pub fn block_manga(block: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn block_manga(block: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let url = manga_link(block, base)?;
     manga(url, block, base)
 }
 
-pub fn comic_blocks(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn comic_blocks(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let mut mangas = Vec::new();
     for block in select_all(doc, "div.comicblock")? {
         let url = manga_link(block, base)?;
@@ -98,7 +98,11 @@ pub fn comic_blocks(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn find_block(doc: &Html, base: &Url, wanted: &str) -> Result<Option<SManga>, SourceError> {
+pub(crate) fn find_block(
+    doc: &Html,
+    base: &Url,
+    wanted: &str,
+) -> Result<Option<SManga>, SourceError> {
     for block in select_all(doc, "div.comicblock")? {
         if manga_link(block, base)? == wanted {
             return block_manga(block, base).map(Some);
@@ -107,7 +111,7 @@ pub fn find_block(doc: &Html, base: &Url, wanted: &str) -> Result<Option<SManga>
     Ok(None)
 }
 
-pub fn original_block(block: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn original_block(block: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let images = select_in(block, "img")?;
     let thumbnail = images
         .get(1)
@@ -134,11 +138,11 @@ pub fn original_block(block: ElementRef<'_>, base: &Url) -> Result<SManga, Sourc
     })
 }
 
-pub fn is_unsupported_host(url: &str) -> bool {
+pub(crate) fn is_unsupported_host(url: &str) -> bool {
     UNSUPPORTED_HOSTS.iter().any(|host| url.contains(host))
 }
 
-pub fn default_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn default_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let scripts = select_all(doc, "div script")?;
     let script_html = scripts
         .iter()
@@ -171,7 +175,7 @@ pub fn default_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
         .collect())
 }
 
-pub fn awkward_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn awkward_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for line in select_all(doc, "div.archive-line")? {
         let date_text = joined_text(&select_in(line, ".archive-date")?);
@@ -194,7 +198,7 @@ pub fn awkward_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceE
     Ok(chapters)
 }
 
-pub fn witchy_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn witchy_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
     let elements = select_all(doc, ".cc-storyline-pagethumb a")?;
     if elements.is_empty() {
         return Err(SourceError::Other(UNSUPPORTED.to_owned()));
@@ -215,7 +219,11 @@ pub fn witchy_chapters(doc: &Html, now_ms: i64) -> Result<Vec<SChapter>, SourceE
         .collect())
 }
 
-pub fn ssss_chapters(doc: &Html, request: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn ssss_chapters(
+    doc: &Html,
+    request: &Url,
+    now_ms: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let adventures = select_all(doc, "div[id^=adv]")?.len();
     let mut chapters = Vec::new();
     for adventure in 1..=adventures {
@@ -242,7 +250,7 @@ pub fn ssss_chapters(doc: &Html, request: &Url, now_ms: i64) -> Result<Vec<SChap
     Ok(chapters)
 }
 
-pub fn pages(doc: &Html, page_url: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, page_url: &Url) -> Result<Vec<Page>, SourceError> {
     let mut pages: Vec<Page> = select_all(doc, "div#cc-comicbody img")?
         .into_iter()
         .map(|image| image.value().attr("src").unwrap_or_default().to_owned())

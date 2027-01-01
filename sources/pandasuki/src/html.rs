@@ -43,7 +43,7 @@ const BLOCK_TAGS: &[&str] = &[
 
 const DATA_TAGS: &[&str] = &["script", "style"];
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -68,7 +68,7 @@ fn append_normalised(out: &mut String, text: &str) {
 }
 
 #[must_use]
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     for node in el.descendants() {
         match node.value() {
@@ -87,18 +87,18 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
             {
                 out.push(' ');
             }
-            _ => {}
+            Node::Document | Node::Fragment | Node::Doctype(_) | Node::Comment(_) | Node::Element(_) | Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
 }
 
-pub fn each_text(doc: &scraper::Html, selector: &Selector) -> Vec<String> {
+pub(crate) fn each_text(doc: &scraper::Html, selector: &Selector) -> Vec<String> {
     doc.select(selector).map(jsoup_text).collect()
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -120,7 +120,7 @@ fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn resolve(base: &str, value: &str) -> String {
+pub(crate) fn resolve(base: &str, value: &str) -> String {
     if value.starts_with("http://") || value.starts_with("https://") {
         return value.to_owned();
     }
@@ -131,7 +131,7 @@ pub fn resolve(base: &str, value: &str) -> String {
 }
 
 #[must_use]
-pub fn image_url(base: &Url, el: ElementRef<'_>, source_base: &str) -> Option<String> {
+pub(crate) fn image_url(base: &Url, el: ElementRef<'_>, source_base: &str) -> Option<String> {
     let widest = attr_or_null(el, "data-srcset")
         .or_else(|| attr_or_null(el, "srcset"))
         .and_then(|srcset| {
@@ -139,7 +139,15 @@ pub fn image_url(base: &Url, el: ElementRef<'_>, source_base: &str) -> Option<St
                 .split(',')
                 .map(|entry| entry.trim().split(' ').collect::<Vec<_>>())
                 .filter(|parts| parts.len() == 2)
-                .max_by_key(|parts| parts[1].trim_end_matches('w').parse::<i64>().unwrap_or(0))
+                .max_by_key(|parts| {
+                    parts
+                        .get(1)
+                        .copied()
+                        .unwrap_or_default()
+                        .trim_end_matches('w')
+                        .parse::<i64>()
+                        .unwrap_or(0)
+                })
                 .and_then(|parts| parts.first().map(|url| resolve(source_base, url.trim())))
         });
     widest
@@ -152,16 +160,16 @@ pub fn image_url(base: &Url, el: ElementRef<'_>, source_base: &str) -> Option<St
         })
 }
 
-pub fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }
 
-pub fn first<'a>(doc: &'a scraper::Html, selector: &Selector) -> Option<ElementRef<'a>> {
+pub(crate) fn first<'a>(doc: &'a scraper::Html, selector: &Selector) -> Option<ElementRef<'a>> {
     doc.select(selector).next()
 }
 
 #[must_use]
-pub fn text_of(el: Option<ElementRef<'_>>) -> Option<String> {
+pub(crate) fn text_of(el: Option<ElementRef<'_>>) -> Option<String> {
     el.map(jsoup_text)
 }

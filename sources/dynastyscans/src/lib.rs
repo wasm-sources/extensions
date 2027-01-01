@@ -80,7 +80,7 @@ fn cached(dir: &str, slug: &str) -> Option<String> {
             encode(slug)
         ));
     }
-    cover(COVERS[dir][slug].as_str()?).ok()
+    cover(COVERS.get(dir)?.get(slug)?.as_str()?).ok()
 }
 fn encode(s: &str) -> String {
     url::form_urlencoded::byte_serialize(s.as_bytes())
@@ -128,7 +128,9 @@ impl DynastyScans {
             .await
     }
     fn limit(&self) -> &'static str {
-        LIMITS[self.limit.load(Ordering::Relaxed)]
+        LIMITS
+            .get(self.limit.load(Ordering::Relaxed))
+            .unwrap_or(&LIMITS[0])
     }
 }
 
@@ -226,7 +228,7 @@ impl Source for DynastyScans {
     async fn fetch_image(&self, page: &Page, progress: Option<Sender<i32>>) -> Result<Fetched> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -265,7 +267,7 @@ async fn lookup_and_limit() {
             .search(1, &format!("{BASE}/chapters/{slug}"), &[])
             .await
             .unwrap();
-        assert_eq!(result.mangas[0].url, "/series/story");
+        assert_eq!(result.mangas.first().unwrap().url, "/series/story");
     }
     let result = source
         .search(1, "https://example.com/series/story", &[])

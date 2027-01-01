@@ -120,7 +120,12 @@ fn path_of(base: &Url, el: ElementRef<'_>) -> String {
 
 fn format_rating(score: f64, votes: i32) -> String {
     let clamped = score.clamp(0.0, 5.0);
-    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Preserve the upstream numeric rounding and conversion rules"
+    )]
     let filled = clamped.round() as usize;
     let empty = 5usize.saturating_sub(filled);
     let stars = format!("{}{}", "★".repeat(filled), "☆".repeat(empty));
@@ -623,7 +628,7 @@ impl Source for MangaBlackCat {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -2,10 +2,10 @@ use ext_common::api::{SChapter, SManga};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-pub const MANGA_ID_MEMO: &str = "mangaId";
+pub(crate) const MANGA_ID_MEMO: &str = "mangaId";
 
 #[derive(Serialize)]
-pub struct MangaListRequest {
+pub(crate) struct MangaListRequest {
     pub search: String,
     pub genre: String,
     pub lang: String,
@@ -17,14 +17,14 @@ pub struct MangaListRequest {
 }
 
 #[derive(Serialize)]
-pub struct MangaGetRequest {
+pub(crate) struct MangaGetRequest {
     pub target: String,
     #[serde(rename = "withReviews")]
     pub with_reviews: bool,
 }
 
 #[derive(Serialize)]
-pub struct ChapterListRequest {
+pub(crate) struct ChapterListRequest {
     pub target: String,
     pub status: i32,
     pub limit: i32,
@@ -34,13 +34,13 @@ pub struct ChapterListRequest {
 }
 
 #[derive(Serialize)]
-pub struct ChapterGetRequest {
+pub(crate) struct ChapterGetRequest {
     pub target: String,
     pub all: bool,
 }
 
 #[derive(Deserialize)]
-pub struct MangaListResponse {
+pub(crate) struct MangaListResponse {
     pub list: Vec<MangaDto>,
     #[serde(default = "minus_one")]
     pub total: i64,
@@ -51,23 +51,23 @@ const fn minus_one() -> i64 {
 }
 
 #[derive(Deserialize)]
-pub struct MangaGetResponse {
+pub(crate) struct MangaGetResponse {
     pub manga: MangaDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterGetResponse {
+pub(crate) struct ChapterGetResponse {
     pub chapter: ChapterDto,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: String,
     title: String,
     cover: Option<String>,
@@ -79,7 +79,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -94,7 +94,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     title: String,
     #[serde(default)]
@@ -105,7 +105,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_s_chapter(&self, manga_id: &str) -> SChapter {
+    pub(crate) fn to_s_chapter(&self, manga_id: &str) -> SChapter {
         let mut memo = serde_json::Map::new();
         memo.insert(MANGA_ID_MEMO.to_owned(), Value::from(manga_id.to_owned()));
         SChapter {
@@ -122,19 +122,19 @@ impl ChapterDto {
     }
 
     #[must_use]
-    pub fn seq(&self) -> i32 {
+    pub(crate) fn seq(&self) -> i32 {
         self.seq
     }
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub url: String,
     #[serde(default)]
     pub seq: i32,
 }
 
-pub fn manga_status(status: Option<&str>) -> i32 {
+pub(crate) fn manga_status(status: Option<&str>) -> i32 {
     match status.map(str::to_lowercase).as_deref() {
         Some("ongoing") => 1,
         Some("completed") => 2,

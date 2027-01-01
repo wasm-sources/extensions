@@ -4,41 +4,46 @@ use url::Url;
 
 use crate::crypto::decode_base64;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn text_or_null(el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_null(el: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(el);
     (!text.is_empty()).then_some(text)
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
     el.attr(attr)
         .map(str::trim)
         .filter(|value| !value.is_empty())
         .map(str::to_owned)
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -52,21 +57,21 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> Option<String> {
     ["data-original-src", "data-src", "src"]
         .into_iter()
         .map(|attr| abs_url(base, el, attr))
         .find(|url| !url.is_empty() && !url.starts_with("data:"))
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -84,13 +89,13 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn encoded_path(raw_url: &str) -> Result<String, SourceError> {
+pub(crate) fn encoded_path(raw_url: &str) -> Result<String, SourceError> {
     let parsed = Url::parse(raw_url)
         .map_err(|error| SourceError::Other(format!("invalid url {raw_url}: {error}")))?;
     Ok(parsed.path().to_owned())
 }
 
-pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     let link_sel = parse_selector("ul.uk-pagination li:not(.uk-disabled) a")?;
     let next_sel = parse_selector("[uk-pagination-next]")?;
     Ok(doc
@@ -98,7 +103,7 @@ pub fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
         .any(|anchor| anchor.select(&next_sel).next().is_some()))
 }
 
-pub fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     let sel = parse_selector("div.manga-info-details")?;
     let Some(container) = doc.select(&sel).next() else {
         return Ok(None);
@@ -119,7 +124,7 @@ pub fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError
     Ok(None)
 }
 
-pub fn script_contents(doc: &Html) -> Result<Vec<String>, SourceError> {
+pub(crate) fn script_contents(doc: &Html) -> Result<Vec<String>, SourceError> {
     let sel = parse_selector("script")?;
     let mut out = Vec::new();
     for script in doc.select(&sel) {
@@ -137,7 +142,7 @@ pub fn script_contents(doc: &Html) -> Result<Vec<String>, SourceError> {
     Ok(out)
 }
 
-pub fn object_literal(script: &str) -> Option<&str> {
+pub(crate) fn object_literal(script: &str) -> Option<&str> {
     let start = script.find('{')?;
     let end = script.rfind('}')?;
     (start <= end).then(|| &script[start..=end])
@@ -183,6 +188,6 @@ mod tests {
         );
         let scripts = script_contents(&html).unwrap();
         assert_eq!(scripts, vec!["var x = {\"a\":1};", "var y = 2;"]);
-        assert_eq!(object_literal(&scripts[0]), Some("{\"a\":1}"));
+        assert_eq!(object_literal(scripts.first().unwrap()), Some("{\"a\":1}"));
     }
 }

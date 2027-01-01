@@ -261,7 +261,7 @@ impl Source for Yupmanga {
     ) -> Result<Fetched, SourceError> {
         let image = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

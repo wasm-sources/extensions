@@ -14,7 +14,7 @@ static IMPORT_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static EXPORT_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"export\{[^}]*\};?").ok());
 
 #[must_use]
-pub fn read_apicore_key(source: &str, legacy: bool) -> Option<SiteKey> {
+pub(crate) fn read_apicore_key(source: &str, legacy: bool) -> Option<SiteKey> {
     let rewritten = IMPORT_RE.as_ref()?.replace_all(
         source,
         "const $1=globalThis.__n,$2=globalThis.__r,$3=globalThis.__t;",
@@ -25,7 +25,7 @@ pub fn read_apicore_key(source: &str, legacy: bool) -> Option<SiteKey> {
     let context = Context::full(&runtime).ok()?;
     let raw: String = context.with(|ctx| {
         ctx.eval::<(), _>(PRELUDE).ok()?;
-        let _ = ctx.eval::<(), _>(script.as_ref());
+        let _evaluation = ctx.eval::<(), _>(script.as_ref());
         ctx.eval::<(), _>(FIND_KEY).ok()?;
         ctx.globals().get::<_, Option<String>>("__comixKey").ok()?
     })?;

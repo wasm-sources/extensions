@@ -173,9 +173,20 @@ impl Ikiru {
             .success()?;
         let v: Value =
             serde_json::from_slice(&r.body).map_err(|e| SourceError::Other(e.to_string()))?;
-        if v["success"].as_bool() != Some(true) || v["data"].is_null() {
+        if v.pointer("/success")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_bool()
+            != Some(true)
+            || v.pointer("/data")
+                .unwrap_or(&serde_json::Value::Null)
+                .is_null()
+        {
             return Err(SourceError::Other(
-                v["message"].as_str().unwrap_or("Request failed").into(),
+                v.pointer("/message")
+                    .unwrap_or(&serde_json::Value::Null)
+                    .as_str()
+                    .unwrap_or("Request failed")
+                    .into(),
             ));
         }
         Ok(v)
@@ -184,11 +195,16 @@ impl Ikiru {
         self.genres
             .get_or_try_init(|| async {
                 let v = self.get(&format!("{}/api/v1/genres", self.base())).await?;
-                Ok::<_, SourceError>(v["data"].as_array().map_or_else(Vec::new, |a| {
-                    a.iter()
-                        .filter_map(|v| Some((string(v, "name")?, string(v, "slug")?)))
-                        .collect()
-                }))
+                Ok::<_, SourceError>(
+                    v.pointer("/data")
+                        .unwrap_or(&serde_json::Value::Null)
+                        .as_array()
+                        .map_or_else(Vec::new, |a| {
+                            a.iter()
+                                .filter_map(|v| Some((string(v, "name")?, string(v, "slug")?)))
+                                .collect()
+                        }),
+                )
             })
             .await
             .map(|_| ())
@@ -225,7 +241,13 @@ impl Ikiru {
                         .and_then(|f| f.select_state)
                         .and_then(|x| usize::try_from(x).ok())
                         .unwrap_or_default();
-                    if let Some(v) = OPTIONS[i].2.get(index).filter(|s| !s.is_empty()) {
+                    if let Some(v) = OPTIONS
+                        .get(i)
+                        .ok_or_else(|| SourceError::Other("invalid OPTIONS index".to_owned()))?
+                        .2
+                        .get(index)
+                        .filter(|s| !s.is_empty())
+                    {
                         q.append_pair(key, v);
                     }
                 }
@@ -259,10 +281,16 @@ impl Ikiru {
         }
         let v = self.get(u.as_str()).await?;
         Ok(MangasPage {
-            mangas: v["data"]
+            mangas: v
+                .pointer("/data")
+                .unwrap_or(&serde_json::Value::Null)
                 .as_array()
                 .map_or_else(Vec::new, |a| a.iter().map(item).collect()),
-            has_next_page: v["pagination"]["hasNextPage"].as_bool().unwrap_or(false),
+            has_next_page: v
+                .pointer("/pagination/hasNextPage")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_bool()
+                .unwrap_or(false),
         })
     }
 }
@@ -293,7 +321,7 @@ impl Source for Ikiru {
             }),
         });
         if self.genres.get().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             out.push(Filter::Separator {
                 name: String::new(),
             });
@@ -340,8 +368,13 @@ impl Source for Ikiru {
                 .flatten()
                 .filter(|s| !s.is_empty())
                 .collect();
-            let slug = if valid && parts.len() == 2 && matches!(parts[0], "series" | "manga") {
-                Some(parts[1].to_owned())
+            let slug = if valid
+                && parts.len() == 2
+                && matches!(
+                    *parts.first().ok_or(SourceError::NotFound)?,
+                    "series" | "manga"
+                ) {
+                Some((*parts.get(1).ok_or(SourceError::NotFound)?).to_owned())
             } else {
                 None
             };
@@ -369,7 +402,10 @@ impl Source for Ikiru {
         }
         self.list(p, q, f, None).await
     }
-    #[expect(clippy::many_single_char_names)]
+    #[expect(
+        clippy::many_single_char_names,
+        reason = "Short bindings mirror the upstream payload keys"
+    )]
     async fn manga_update(
         &self,
         m: SManga,
@@ -381,7 +417,7 @@ impl Source for Ikiru {
         let v = self
             .get(&format!("{}/api/v1/series/{s}", self.base()))
             .await?;
-        let d = &v["data"];
+        let d = v.pointer("/data").unwrap_or(&serde_json::Value::Null);
         if d["title"].as_str().is_none() || d["slug"].as_str().is_none() {
             return Err(SourceError::Other("kotlinx.serialization.MissingFieldException: Fields [title, slug] are required for type with serial name 'eu.kanade.tachiyomi.extension.id.ikiru.IkiruSeriesDetailDto', but they were missing at path: $.data".into()));
         }
@@ -416,14 +452,22 @@ impl Source for Ikiru {
             related: None,
         })
     }
-    #[expect(clippy::many_single_char_names)]
+    #[expect(
+        clippy::many_single_char_names,
+        reason = "Short bindings mirror the upstream payload keys"
+    )]
     async fn page_list(&self, c: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (s, n) = chapter_key(&c.url)
             .ok_or_else(|| SourceError::Other("Refresh the chapter list".into()))?;
         let v = self
             .get(&format!("{}/api/v1/series/{s}/chapters/{n}", self.base()))
             .await?;
-        let mut a = v["data"]["pages"].as_array().cloned().unwrap_or_default();
+        let mut a = v
+            .pointer("/data/pages")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_array()
+            .cloned()
+            .unwrap_or_default();
         a.sort_by_key(|p| p["pageNumber"].as_i64());
         Ok(a.iter()
             .enumerate()
@@ -490,7 +534,7 @@ impl Source for Ikiru {
     ) -> Result<Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }

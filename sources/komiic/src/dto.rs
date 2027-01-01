@@ -1,19 +1,19 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Envelope<T> {
+pub(crate) struct Envelope<T> {
     pub data: Option<T>,
     #[serde(default)]
     pub errors: Option<Vec<GraphQlError>>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQlError {
+pub(crate) struct GraphQlError {
     pub message: String,
 }
 
 #[derive(Deserialize)]
-pub struct DataDto {
+pub(crate) struct DataDto {
     pub comics: Option<Vec<MangaDto>>,
     #[serde(rename = "searchComicsAndAuthors")]
     search_comics_and_authors: Option<SearchDto>,
@@ -39,7 +39,7 @@ struct SearchDto {
 }
 
 impl DataDto {
-    pub fn listing(&self) -> Option<&Vec<MangaDto>> {
+    pub(crate) fn listing(&self) -> Option<&Vec<MangaDto>> {
         self.comics
             .as_ref()
             .or_else(|| self.search_comics_and_authors.as_ref()?.comics.as_ref())
@@ -47,13 +47,13 @@ impl DataDto {
 }
 
 #[derive(Deserialize)]
-pub struct ItemDto {
+pub(crate) struct ItemDto {
     pub id: String,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: String,
     title: String,
     description: String,
@@ -66,11 +66,11 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn url(&self) -> String {
+    pub(crate) fn url(&self) -> String {
         format!("/comic/{}", self.id)
     }
 
-    pub fn to_smanga(&self) -> ext_common::api::SManga {
+    pub(crate) fn to_smanga(&self) -> ext_common::api::SManga {
         use ext_common::api::{SManga, UpdateStrategy};
 
         let genre: Vec<String> = self
@@ -107,7 +107,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     pub serial: String,
     #[serde(rename = "type")]
@@ -118,7 +118,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, manga_url: &str) -> ext_common::api::SChapter {
+    pub(crate) fn to_schapter(&self, manga_url: &str) -> ext_common::api::SChapter {
         use ext_common::api::SChapter;
 
         let name = match self.kind.as_str() {
@@ -139,6 +139,6 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub kid: String,
 }

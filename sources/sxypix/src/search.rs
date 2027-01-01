@@ -14,13 +14,12 @@ fn strip_combining_marks(input: &str) -> String {
         .collect()
 }
 
-pub fn search_key(query: &str) -> String {
+pub(crate) fn search_key(query: &str) -> String {
     let normalized = strip_combining_marks(query);
-    let spaced = SEARCH_PUNCTUATION
-        .as_ref()
-        .map_or(normalized.clone(), |re| {
-            re.replace_all(&normalized, " ").into_owned()
-        });
+    let spaced = SEARCH_PUNCTUATION.as_ref().map_or_else(
+        || normalized.clone(),
+        |re| re.replace_all(&normalized, " ").into_owned(),
+    );
     let trimmed = spaced.trim();
     let words: Vec<&str> = WHITESPACE.as_ref().map_or_else(
         || trimmed.split(' ').collect(),

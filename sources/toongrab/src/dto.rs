@@ -3,27 +3,27 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BrowseResponse {
+pub(crate) struct BrowseResponse {
     pub data: Vec<BrowseManga>,
     pub total_pages: i32,
 }
 
 impl BrowseResponse {
-    pub fn has_next_page(&self, page: i32) -> bool {
+    pub(crate) fn has_next_page(&self, page: i32) -> bool {
         page < self.total_pages
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BrowseManga {
+pub(crate) struct BrowseManga {
     pub slug: String,
     pub title: String,
     pub cover_url: String,
 }
 
 impl BrowseManga {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -35,7 +35,7 @@ impl BrowseManga {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetails {
+pub(crate) struct MangaDetails {
     pub title: String,
     pub cover_url: String,
     #[serde(default)]
@@ -53,7 +53,7 @@ pub struct MangaDetails {
 }
 
 impl MangaDetails {
-    pub fn to_smanga(&self, slug: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, slug: &str) -> SManga {
         let mut genres = self.genres.clone();
         if let Some(kind) = &self.kind {
             genres.push(kind.clone());
@@ -74,14 +74,14 @@ impl MangaDetails {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     pub chapters: Vec<ChapterDto>,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub chapter_number: f64,
     #[serde(default)]
     pub title: Option<String>,
@@ -90,7 +90,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, slug: &str, date_upload: i64) -> SChapter {
+    pub(crate) fn to_schapter(&self, slug: &str, date_upload: i64) -> SChapter {
         let number = number_text(self.chapter_number);
         let mut name = format!("Chapter {number}");
         if let Some(title) = &self.title {
@@ -122,6 +122,7 @@ fn number_text(value: f64) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -130,7 +131,7 @@ fn to_f32(value: f64) -> f32 {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImages {
+pub(crate) struct ChapterImages {
     pub images: Vec<String>,
 }
 

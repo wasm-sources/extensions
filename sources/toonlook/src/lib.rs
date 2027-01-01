@@ -299,7 +299,7 @@ fn description(doc: &Html) -> Result<String, SourceError> {
         }
         description.push_str("Alternative Titles:\n");
         for title in titles.split(", ") {
-            let _ = writeln!(description, "- {title}");
+            let _formatted = writeln!(description, "- {title}");
         }
     }
     Ok(description)
@@ -393,9 +393,13 @@ fn search_url(
     let mut pairs: Vec<(String, String)> = Vec::new();
     if query.trim().is_empty() {
         let (index, ascending) = sort_selection(filters, sort_default);
-        let sort_by = SORT_OPTIONS
-            .get(index)
-            .map_or(SORT_OPTIONS[sort_default].1, |(_, value)| *value);
+        let sort_by = SORT_OPTIONS.get(index).map_or(
+            SORT_OPTIONS
+                .get(sort_default)
+                .ok_or_else(|| SourceError::Other("invalid SORT_OPTIONS index".to_owned()))?
+                .1,
+            |(_, value)| *value,
+        );
         segments.push("manhwa".to_owned());
         if let Some(genre) = genre_slug(filters) {
             pairs.push(("genre".to_owned(), genre));
@@ -448,7 +452,7 @@ fn encode_query(value: &str) -> String {
         } else {
             let mut buffer = [0u8; 4];
             for byte in c.encode_utf8(&mut buffer).as_bytes() {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -660,7 +664,7 @@ impl Source for ToonLook {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -32,7 +32,7 @@ const SEARCH_TYPES: &[(&str, &str)] = &[
     ("태그", "tag"),
 ];
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 5] = &[
     ("최신순", "created_at"),
     ("주간 BEST", "week"),
     ("월간 BEST", "month"),
@@ -515,7 +515,7 @@ impl Source for Mangatoki {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

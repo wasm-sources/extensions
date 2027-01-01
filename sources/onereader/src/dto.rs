@@ -1,20 +1,20 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Catalog {
+pub(crate) struct Catalog {
     pub works: Vec<Work>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct Updates {
+pub(crate) struct Updates {
     pub items: Vec<Work>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Pagination {
+pub(crate) struct Pagination {
     page: i32,
     #[serde(default)]
     pages: Option<i32>,
@@ -23,13 +23,13 @@ pub struct Pagination {
 }
 
 impl Pagination {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.page < self.pages.or(self.total_pages).unwrap_or(self.page)
     }
 }
 
 #[derive(Deserialize)]
-pub struct WorkDetails {
+pub(crate) struct WorkDetails {
     pub work: Work,
     #[serde(default)]
     pub chapters: Vec<Chapter>,
@@ -37,7 +37,7 @@ pub struct WorkDetails {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Work {
+pub(crate) struct Work {
     pub id: String,
     pub title: String,
     #[serde(default)]
@@ -72,7 +72,7 @@ pub struct Work {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Publisher {
+pub(crate) struct Publisher {
     #[serde(default)]
     pub name: Option<String>,
     #[serde(default)]
@@ -81,7 +81,7 @@ pub struct Publisher {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub number: f64,
     #[serde(default)]
     pub title: Option<String>,
@@ -91,12 +91,12 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Manifest {
+pub(crate) struct Manifest {
     pub chapter: ManifestChapter,
 }
 
 #[derive(Deserialize)]
-pub struct ManifestChapter {
+pub(crate) struct ManifestChapter {
     #[serde(default)]
     pub pages: Vec<String>,
 }

@@ -30,7 +30,7 @@ fn capture(html: &str, pattern: &str) -> Result<Option<String>, SourceError> {
         .map(|value| value.as_str().to_owned()))
 }
 
-pub fn page_list(html: &str, base_url: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn page_list(html: &str, base_url: &str) -> Result<Vec<Page>, SourceError> {
     let encoded = capture(html, MURL_PATTERN)?
         .ok_or_else(|| SourceError::Other("找不到图片列表，页面结构可能已更改".to_owned()))?;
     let compact: String = encoded

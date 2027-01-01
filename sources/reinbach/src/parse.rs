@@ -9,9 +9,9 @@ use serde_json::{Map, Value};
 use crate::date::parse_wp_date;
 use crate::html::unescape;
 
-pub const AUTHOR: &str = "Reinbach";
-pub const TRW_SLUG: &str = "this-romantic-world";
-pub const GENRES: &[&str] = &["Adult", "Comedy", "Romance", "School Life", "Slice of Life"];
+pub(crate) const AUTHOR: &str = "Reinbach";
+pub(crate) const TRW_SLUG: &str = "this-romantic-world";
+pub(crate) const GENRES: &[&str] = &["Adult", "Comedy", "Romance", "School Life", "Slice of Life"];
 
 static CHAPTER_TITLE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)^\s*chapter\b").ok());
@@ -23,12 +23,12 @@ static DATA_SRC: LazyLock<Option<Regex>> =
 static SRC: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r#"(?i)\ssrc="([^"]+)""#).ok());
 
 #[derive(Deserialize)]
-pub struct Rendered {
+pub(crate) struct Rendered {
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct WpCategory {
+pub(crate) struct WpCategory {
     pub id: i32,
     pub name: String,
     pub slug: String,
@@ -38,7 +38,7 @@ pub struct WpCategory {
 }
 
 #[derive(Deserialize)]
-pub struct WpPostMarker {
+pub(crate) struct WpPostMarker {
     pub id: i32,
     pub date: String,
     pub title: Rendered,
@@ -46,7 +46,7 @@ pub struct WpPostMarker {
 }
 
 #[derive(Deserialize)]
-pub struct WpPostPage {
+pub(crate) struct WpPostPage {
     #[serde(rename = "id")]
     pub _id: i32,
     pub title: Rendered,
@@ -54,16 +54,16 @@ pub struct WpPostPage {
 }
 
 #[derive(Deserialize)]
-pub struct WpContent {
+pub(crate) struct WpContent {
     pub content: Rendered,
 }
 
-pub fn parse_json<T: serde::de::DeserializeOwned>(body: &str) -> Result<T, SourceError> {
+pub(crate) fn parse_json<T: serde::de::DeserializeOwned>(body: &str) -> Result<T, SourceError> {
     serde_json::from_str(body).map_err(|error| SourceError::Other(error.to_string()))
 }
 
 #[must_use]
-pub fn is_story(category: &WpCategory) -> bool {
+pub(crate) fn is_story(category: &WpCategory) -> bool {
     category.parent == 0
         && category.count > 1
         && !category.link.trim().is_empty()
@@ -74,12 +74,12 @@ pub fn is_story(category: &WpCategory) -> bool {
 }
 
 #[must_use]
-pub fn is_chapter_title(title: &str) -> bool {
+pub(crate) fn is_chapter_title(title: &str) -> bool {
     CHAPTER_TITLE.as_ref().is_some_and(|re| re.is_match(title))
 }
 
 #[must_use]
-pub fn to_smanga(category: &WpCategory, cover: Option<String>) -> SManga {
+pub(crate) fn to_smanga(category: &WpCategory, cover: Option<String>) -> SManga {
     let mut memo = Map::new();
     memo.insert("slug".to_owned(), Value::from(category.slug.clone()));
     SManga {
@@ -99,7 +99,7 @@ pub fn to_smanga(category: &WpCategory, cover: Option<String>) -> SManga {
 }
 
 #[must_use]
-pub fn image_url(html: &str) -> Option<String> {
+pub(crate) fn image_url(html: &str) -> Option<String> {
     let tag = IMG_TAG.as_ref()?.find(html)?.as_str();
     let raw = DATA_SRC
         .as_ref()
@@ -112,7 +112,7 @@ pub fn image_url(html: &str) -> Option<String> {
     cleaned.starts_with("http").then_some(cleaned)
 }
 
-pub fn chapters(markers: Vec<WpPostMarker>, category_id: i32) -> Vec<SChapter> {
+pub(crate) fn chapters(markers: Vec<WpPostMarker>, category_id: i32) -> Vec<SChapter> {
     let mut filtered: Vec<WpPostMarker> = markers
         .into_iter()
         .filter(|marker| is_chapter_title(&unescape(&marker.title.rendered)))
@@ -142,6 +142,7 @@ pub fn chapters(markers: Vec<WpPostMarker>, category_id: i32) -> Vec<SChapter> {
 
 fn chapter_number(index: usize) -> f32 {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "the original stores the 1-based chapter index as a float"
     )]
@@ -154,7 +155,7 @@ fn path_of(link: &str) -> String {
 }
 
 #[must_use]
-pub fn to_pages(urls: &[String]) -> Vec<Page> {
+pub(crate) fn to_pages(urls: &[String]) -> Vec<Page> {
     urls.iter()
         .enumerate()
         .map(|(index, url)| Page {
@@ -166,7 +167,7 @@ pub fn to_pages(urls: &[String]) -> Vec<Page> {
         .collect()
 }
 
-pub fn scraped_description(html: &str) -> Option<String> {
+pub(crate) fn scraped_description(html: &str) -> Option<String> {
     let doc = Html::parse_document(html);
     let selector = scraper::Selector::parse("p").ok()?;
     let paragraphs: Vec<String> = doc
@@ -185,7 +186,7 @@ mod tests {
     fn category(name: &str, parent: i32, count: i32) -> WpCategory {
         WpCategory {
             id: 4,
-            name: name.to_string(),
+            name: name.to_owned(),
             slug: "slug".to_owned(),
             count,
             parent,

@@ -7,19 +7,19 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct Listing {
+pub(crate) struct Listing {
     pub data: Vec<Content>,
     pub meta: Meta,
 }
 #[derive(Deserialize)]
-pub struct Meta {
+pub(crate) struct Meta {
     pub page: i32,
     pub pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Content {
+pub(crate) struct Content {
     id: i32,
     title: String,
     slug: String,
@@ -63,7 +63,7 @@ fn names(value: Value) -> Option<String> {
                 .collect::<Vec<_>>()
                 .join(", "),
         ),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::Object(_) => None,
     }
 }
 fn capitalized(s: &str) -> String {
@@ -81,16 +81,16 @@ fn count(n: u64) -> String {
 }
 
 impl Content {
-    pub fn readable(&self) -> bool {
+    pub(crate) fn readable(&self) -> bool {
         self.kind != "novel" && !self.is_blocked_series
     }
-    pub fn has_genre(&self, name: &str) -> bool {
+    pub(crate) fn has_genre(&self, name: &str) -> bool {
         self.metadata
             .as_ref()
             .and_then(|m| m.genres.as_ref())
             .is_some_and(|g| g.iter().any(|v| v == name))
     }
-    pub fn details(self) -> SManga {
+    pub(crate) fn details(self) -> SManga {
         let meta = self.metadata.unwrap_or_default();
         let image = |path: String| {
             if path.starts_with('/') {
@@ -156,16 +156,16 @@ impl Content {
 }
 
 #[derive(Deserialize)]
-pub struct Chapters {
+pub(crate) struct Chapters {
     pub total: u32,
     pub data: Vec<Chapter>,
 }
 #[derive(Deserialize)]
-pub struct ChapterRef {
+pub(crate) struct ChapterRef {
     pub content_id: i32,
 }
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: i32,
     #[serde(rename = "chapter_number")]
     number: String,
@@ -186,7 +186,7 @@ struct Locks {
     locked_by_exclusive: Option<bool>,
 }
 impl Chapter {
-    pub fn convert(self, slug: &str, show_locked: bool) -> Option<SChapter> {
+    pub(crate) fn convert(self, slug: &str, show_locked: bool) -> Option<SChapter> {
         let l = self.locks;
         let locked = l.forever
             || l.locked_by_coins

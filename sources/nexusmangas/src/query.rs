@@ -5,13 +5,13 @@ use unicode_normalization::UnicodeNormalization;
 
 use crate::other;
 
-pub const POPULAR: &str = "avg_rating.desc.nullslast";
-pub const LATEST: &str = "updated_at.desc";
-pub const PAGE_SIZE: i32 = 30;
-pub const CHAPTER_PAGE_SIZE: usize = 1000;
+pub(crate) const POPULAR: &str = "avg_rating.desc.nullslast";
+pub(crate) const LATEST: &str = "updated_at.desc";
+pub(crate) const PAGE_SIZE: i32 = 30;
+pub(crate) const CHAPTER_PAGE_SIZE: usize = 1000;
 
-pub const API_HOST: &str = "supabase.nexusmangas.com";
-pub const MEDIA_PATH: &str = "/functions/v1/read-public-media";
+pub(crate) const API_HOST: &str = "supabase.nexusmangas.com";
+pub(crate) const MEDIA_PATH: &str = "/functions/v1/read-public-media";
 
 const SITE_API: &str = "https://supabase.nexusmangas.com";
 const LIST_COLUMNS: &str = "slug,title,cover_url,status,type";
@@ -64,7 +64,7 @@ const SELECTS: [(&str, Options); 4] = [
     ),
 ];
 
-pub fn filters(genres: Option<&[String]>) -> Vec<Filter> {
+pub(crate) fn filters(genres: Option<&[String]>) -> Vec<Filter> {
     let mut result: Vec<_> = SELECTS
         .iter()
         .map(|(name, options)| Filter::Select {
@@ -97,7 +97,7 @@ pub fn filters(genres: Option<&[String]>) -> Vec<Filter> {
     result
 }
 
-pub fn selection(changes: &[FilterChange], position: i32) -> usize {
+pub(crate) fn selection(changes: &[FilterChange], position: i32) -> usize {
     changes
         .iter()
         .rev()
@@ -107,7 +107,7 @@ pub fn selection(changes: &[FilterChange], position: i32) -> usize {
         .unwrap_or_default()
 }
 
-pub fn search(
+pub(crate) fn search(
     page: i32,
     query: &str,
     changes: &[FilterChange],
@@ -128,7 +128,7 @@ pub fn search(
     Ok(works(page, order, query, kind, status, demographic, genre))
 }
 
-pub fn works(
+pub(crate) fn works(
     page: i32,
     order: &str,
     query: &str,
@@ -176,7 +176,7 @@ pub fn works(
     url
 }
 
-pub fn detail(slug: &str) -> String {
+pub(crate) fn detail(slug: &str) -> String {
     let mut url = endpoint("/rest/v1/works");
     append(&mut url, "select", DETAIL_COLUMNS);
     append(&mut url, "slug", &format!("eq.{slug}"));
@@ -184,7 +184,7 @@ pub fn detail(slug: &str) -> String {
     url
 }
 
-pub fn chapters(slug: &str, offset: usize) -> String {
+pub(crate) fn chapters(slug: &str, offset: usize) -> String {
     let mut url = endpoint("/rest/v1/chapters");
     append(&mut url, "select", CHAPTER_COLUMNS);
     append(&mut url, "works.slug", &format!("eq.{slug}"));
@@ -194,7 +194,7 @@ pub fn chapters(slug: &str, offset: usize) -> String {
     url
 }
 
-pub fn chapter_id(slug: &str, number: &str) -> String {
+pub(crate) fn chapter_id(slug: &str, number: &str) -> String {
     let mut url = endpoint("/rest/v1/chapters");
     append(&mut url, "select", "id,works!work_id!inner()");
     append(&mut url, "works.slug", &format!("eq.{slug}"));
@@ -203,15 +203,15 @@ pub fn chapter_id(slug: &str, number: &str) -> String {
     url
 }
 
-pub fn genres() -> String {
+pub(crate) fn genres() -> String {
     endpoint("/rest/v1/genres?select=name&order=name.asc&limit=200")
 }
 
-pub fn reader() -> String {
+pub(crate) fn reader() -> String {
     endpoint("/functions/v1/read-chapter")
 }
 
-pub fn cover(key: &str) -> String {
+pub(crate) fn cover(key: &str) -> String {
     let mut url = endpoint(MEDIA_PATH);
     append(&mut url, "key", key);
     url
@@ -229,7 +229,7 @@ fn append(url: &mut String, key: &str, value: &str) {
         if (0x21..0x7f).contains(&byte) && !b"!\"#$%&'()+,/:;<=>?@[]\\^`{|}~".contains(&byte) {
             url.push(char::from(byte));
         } else {
-            let _ = write!(url, "%{byte:02X}");
+            let _formatted = write!(url, "%{byte:02X}");
         }
     }
 }

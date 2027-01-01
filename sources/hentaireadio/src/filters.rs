@@ -1,11 +1,11 @@
-pub const STATUS: &[(&str, &str)] = &[
+pub(crate) const STATUS: &[(&str, &str)] = &[
     ("All", "all"),
     ("Completed", "complete"),
     ("Ongoing", "in-process"),
     ("Hiatus", "pause"),
 ];
 
-pub const SORT: &[(&str, &str)] = &[
+pub(crate) const SORT: &[(&str, &str)] = &[
     ("Latest update", "lastest-chap"),
     ("Top all", "top-manga"),
     ("Hot", "hot"),
@@ -18,7 +18,7 @@ pub const SORT: &[(&str, &str)] = &[
     ("Num. Chapter", "num-chap"),
 ];
 
-pub const GENRE: &[(&str, &str)] = &[
+pub(crate) const GENRE: &[(&str, &str)] = &[
     ("All genres", ""),
     ("Adult", "adult"),
     ("Action", "action"),

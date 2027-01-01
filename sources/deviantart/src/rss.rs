@@ -1,7 +1,7 @@
 use url::Url;
 
 #[derive(Debug, Default)]
-pub struct Item {
+pub(crate) struct Item {
     pub title: String,
     pub link: String,
     pub credit: Option<String>,
@@ -11,7 +11,7 @@ pub struct Item {
 }
 
 #[derive(Debug, Default)]
-pub struct Feed {
+pub(crate) struct Feed {
     pub items: Vec<Item>,
     pub next: Option<String>,
 }
@@ -76,7 +76,7 @@ fn text_between(xml: &str, tags: &[Tag<'_>], index: usize, name: &str) -> Option
         .iter()
         .skip(index + 1)
         .find(|tag| tag.name == name && tag.is_close)?;
-    let raw = &xml[tags[index].open_end..close.start];
+    let raw = &xml[tags.get(index)?.open_end..close.start];
     Some(normalize(&unescape(raw)))
 }
 
@@ -164,7 +164,7 @@ fn absolute(base: &Url, raw: &str) -> String {
 }
 
 fn image_url(base: &Url, tags: &[Tag<'_>], index: usize) -> Option<String> {
-    let attrs = tags[index].attrs;
+    let attrs = tags.get(index)?.attrs;
     if let Some(value) = attribute(attrs, "url") {
         return Some(absolute(base, &unescape(value)));
     }
@@ -183,7 +183,7 @@ fn image_url(base: &Url, tags: &[Tag<'_>], index: usize) -> Option<String> {
 }
 
 #[must_use]
-pub fn parse(xml: &str, base: &Url) -> Feed {
+pub(crate) fn parse(xml: &str, base: &Url) -> Feed {
     let tags = scan_tags(xml);
     let mut items = Vec::new();
     for (index, tag) in tags.iter().enumerate() {
@@ -259,13 +259,19 @@ mod tests {
             </channel></rss>"#;
         let feed = parse(xml, &base());
         assert_eq!(feed.items.len(), 2);
-        assert_eq!(feed.items[0].title, "A & B");
-        assert_eq!(feed.items[0].link, "https://www.deviantart.com/me/art/A-12");
-        assert_eq!(feed.items[0].credit.as_deref(), Some("me"));
-        assert_eq!(feed.items[0].image.as_deref(), Some("https://i/x.png"));
-        assert!(!feed.items[0].is_video);
-        assert!(feed.items[1].is_video);
-        assert_eq!(feed.items[1].credit, None);
+        assert_eq!(feed.items.first().unwrap().title, "A & B");
+        assert_eq!(
+            feed.items.first().unwrap().link,
+            "https://www.deviantart.com/me/art/A-12"
+        );
+        assert_eq!(feed.items.first().unwrap().credit.as_deref(), Some("me"));
+        assert_eq!(
+            feed.items.first().unwrap().image.as_deref(),
+            Some("https://i/x.png")
+        );
+        assert!(!feed.items.first().unwrap().is_video);
+        assert!(feed.items.get(1).unwrap().is_video);
+        assert_eq!(feed.items.get(1).unwrap().credit, None);
         assert_eq!(
             feed.next.as_deref(),
             Some("https://backend.deviantart.com/rss.xml?type=deviation&offset=60")

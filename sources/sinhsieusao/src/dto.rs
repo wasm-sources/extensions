@@ -7,7 +7,7 @@ const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
 
 #[derive(Deserialize)]
-pub struct WorksResponse {
+pub(crate) struct WorksResponse {
     meta: WorksMeta,
     #[serde(default)]
     items: Option<Vec<Work>>,
@@ -15,7 +15,7 @@ pub struct WorksResponse {
 
 impl WorksResponse {
     #[must_use]
-    pub fn into_page(self) -> (Vec<SManga>, bool) {
+    pub(crate) fn into_page(self) -> (Vec<SManga>, bool) {
         let mangas = self
             .items
             .unwrap_or_default()
@@ -39,14 +39,14 @@ struct Pagy {
 }
 
 #[derive(Deserialize)]
-pub struct TopWorksResponse {
+pub(crate) struct TopWorksResponse {
     #[serde(default)]
     items: Option<Vec<Work>>,
 }
 
 impl TopWorksResponse {
     #[must_use]
-    pub fn into_mangas(self) -> Vec<SManga> {
+    pub(crate) fn into_mangas(self) -> Vec<SManga> {
         self.items
             .unwrap_or_default()
             .iter()
@@ -56,7 +56,7 @@ impl TopWorksResponse {
 }
 
 #[derive(Deserialize)]
-pub struct Work {
+pub(crate) struct Work {
     pub id: i32,
     kind: String,
     name: String,
@@ -78,12 +78,12 @@ pub struct Work {
 
 impl Work {
     #[must_use]
-    pub fn is_album(&self) -> bool {
+    pub(crate) fn is_album(&self) -> bool {
         self.kind == "album"
     }
 
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -117,7 +117,7 @@ impl Work {
     }
 
     #[must_use]
-    pub fn to_memo(&self) -> Map<String, Value> {
+    pub(crate) fn to_memo(&self) -> Map<String, Value> {
         let mut memo = Map::new();
         memo.insert("workId".to_owned(), Value::from(self.id));
         memo.insert("kind".to_owned(), Value::from(self.kind.clone()));
@@ -142,14 +142,14 @@ struct WorkTag {
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     #[serde(default)]
     chapters: Option<Vec<Chapter>>,
 }
 
 impl Manga {
     #[must_use]
-    pub fn into_chapters(self, work_id: i32) -> Vec<SChapter> {
+    pub(crate) fn into_chapters(self, work_id: i32) -> Vec<SChapter> {
         let mut chapters: Vec<Chapter> = self
             .chapters
             .unwrap_or_default()
@@ -203,14 +203,14 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetail {
+pub(crate) struct ChapterDetail {
     #[serde(default)]
     pages: Option<Vec<ImagePage>>,
 }
 
 impl ChapterDetail {
     #[must_use]
-    pub fn into_pages(self) -> Vec<Page> {
+    pub(crate) fn into_pages(self) -> Vec<Page> {
         let mut pages = self.pages.unwrap_or_default();
         pages.sort_by_key(|page| page.order);
         pages
@@ -233,7 +233,7 @@ struct ImagePage {
 }
 
 #[derive(Deserialize)]
-pub struct Album {
+pub(crate) struct Album {
     id: i32,
     #[serde(default)]
     updated_at: Option<String>,
@@ -245,7 +245,7 @@ pub struct Album {
 
 impl Album {
     #[must_use]
-    pub fn photos_total(&self) -> usize {
+    pub(crate) fn photos_total(&self) -> usize {
         match self.meta.as_ref().and_then(|meta| meta.photos.as_ref()) {
             Some(photos) => photos.total,
             None => self.photo_count(),
@@ -253,12 +253,12 @@ impl Album {
     }
 
     #[must_use]
-    pub fn photo_count(&self) -> usize {
+    pub(crate) fn photo_count(&self) -> usize {
         self.photos.as_ref().map_or(0, Vec::len)
     }
 
     #[must_use]
-    pub fn photos(&self) -> Vec<(i32, String)> {
+    pub(crate) fn photos(&self) -> Vec<(i32, String)> {
         self.photos
             .as_deref()
             .unwrap_or_default()
@@ -268,7 +268,7 @@ impl Album {
     }
 
     #[must_use]
-    pub fn to_s_chapter(&self, work_id: i32) -> SChapter {
+    pub(crate) fn to_s_chapter(&self, work_id: i32) -> SChapter {
         let mut memo = Map::new();
         memo.insert("albumId".to_owned(), Value::from(self.id));
         SChapter {
@@ -294,7 +294,7 @@ struct AlbumPhotos {
 }
 
 #[must_use]
-pub fn instant_millis(raw: Option<&str>) -> i64 {
+pub(crate) fn instant_millis(raw: Option<&str>) -> i64 {
     raw.and_then(|value| DateTime::parse_from_rfc3339(value).ok())
         .map_or(0, |date| date.timestamp_millis())
 }
@@ -322,7 +322,7 @@ mod tests {
         let plain = work(r#"{"id":12,"kind":"manga","name":"a"}"#);
         assert_eq!(plain.to_memo().len(), 2);
         let linked = work(r#"{"id":12,"kind":"manga","name":"a","workable_id":9}"#);
-        assert_eq!(linked.to_memo()["workableId"], Value::from(9));
+        assert_eq!(*linked.to_memo().get("workableId").unwrap(), Value::from(9));
         assert!(!linked.is_album());
     }
 
@@ -347,10 +347,10 @@ mod tests {
         .unwrap();
         let chapters = manga.into_chapters(7);
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/works/7/chapters/3");
-        assert!((chapters[0].chapter_number + 1.0).abs() < f32::EPSILON);
-        assert_eq!(chapters[0].name, "Chapter x");
-        assert_eq!(chapters[1].date_upload, 1_764_382_511_058);
+        assert_eq!(chapters.first().unwrap().url, "/works/7/chapters/3");
+        assert!((chapters.first().unwrap().chapter_number + 1.0).abs() < f32::EPSILON);
+        assert_eq!(chapters.first().unwrap().name, "Chapter x");
+        assert_eq!(chapters.get(1).unwrap().date_upload, 1_764_382_511_058);
     }
 
     #[test]
@@ -361,8 +361,8 @@ mod tests {
         .unwrap();
         let pages = detail.into_pages();
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].index, 0);
-        assert_eq!(pages[0].image_url.as_deref(), Some("a"));
+        assert_eq!(pages.first().unwrap().index, 0);
+        assert_eq!(pages.first().unwrap().image_url.as_deref(), Some("a"));
     }
 
     #[test]
@@ -374,7 +374,10 @@ mod tests {
         let counted: Album =
             serde_json::from_str(r#"{"id":3,"meta":{"photos":{"total":5}},"photos":[]}"#).unwrap();
         assert_eq!(counted.photos_total(), 5);
-        assert_eq!(counted.to_s_chapter(4).memo["albumId"], Value::from(3));
+        assert_eq!(
+            *counted.to_s_chapter(4).memo.get("albumId").unwrap(),
+            Value::from(3)
+        );
     }
 
     #[test]

@@ -417,7 +417,7 @@ impl Source for NexusMangas {
             .ok_or(SourceError::Unsupported)?;
         let fetched = self.request_image(url).await?.success()?.into_fetched();
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

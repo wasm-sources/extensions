@@ -6,13 +6,13 @@ use ext_common::api::{Http, Package, Source};
 
 use crate::Niadd;
 
-const LANGS: &[&str] = &["de", "en", "es", "fr", "it", "pt-BR", "ru"];
+const LANGS: &[&str; 7] = &["de", "en", "es", "fr", "it", "pt-BR", "ru"];
 
 fn build(http: Arc<dyn Http>) -> Sources {
     std::iter::repeat_n(http, LANGS.len())
         .zip(LANGS)
-        .map(|(http, lang)| {
-            Box::new(Niadd::new(lang, Net::Host(http), Arc::new(now_ms))) as Box<dyn Source>
+        .map(|(http, lang)| -> Box<dyn Source> {
+            Box::new(Niadd::new(lang, Net::Host(http), Arc::new(now_ms)))
         })
         .collect()
 }

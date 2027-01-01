@@ -10,7 +10,7 @@ use crate::html::{
 };
 
 #[derive(Deserialize)]
-pub struct SearchResult {
+pub(crate) struct SearchResult {
     slug: String,
     title: String,
     #[serde(default)]
@@ -18,17 +18,21 @@ pub struct SearchResult {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub html: String,
     #[serde(rename = "has_more")]
     pub has_more: bool,
 }
 
-pub fn parse_json<T: serde::de::DeserializeOwned>(body: &str) -> Result<T, SourceError> {
+pub(crate) fn parse_json<T: serde::de::DeserializeOwned>(body: &str) -> Result<T, SourceError> {
     serde_json::from_str(body).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn search_results(results: Vec<SearchResult>, base_url: &str, base: &Url) -> Vec<SManga> {
+pub(crate) fn search_results(
+    results: Vec<SearchResult>,
+    base_url: &str,
+    base: &Url,
+) -> Vec<SManga> {
     results
         .into_iter()
         .filter_map(|result| {
@@ -52,7 +56,7 @@ pub fn search_results(results: Vec<SearchResult>, base_url: &str, base: &Url) ->
         .collect()
 }
 
-pub fn manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_selector = parse_selector("div.story-result-item, div.comic-item")?;
     let mangas = doc
         .select(&item_selector)
@@ -70,7 +74,7 @@ pub fn manga_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Option<SManga> {
+pub(crate) fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Option<SManga> {
     let link_selector = Selector::parse("a.story-result-title, a.story-result-cover, a").ok()?;
     let link = element.select(&link_selector).next()?;
     let manga_url = abs_url(base, link, "href");
@@ -100,7 +104,7 @@ pub fn manga_from_element(element: ElementRef<'_>, base: &Url) -> Option<SManga>
 }
 
 #[must_use]
-pub fn is_novel_url(raw_url: &str, base: &Url) -> bool {
+pub(crate) fn is_novel_url(raw_url: &str, base: &Url) -> bool {
     let resolved = Url::parse(raw_url).or_else(|_| base.join(raw_url)).ok();
     let Some(parsed) = resolved else {
         return false;
@@ -133,7 +137,7 @@ fn new_manga(url: String, title: String, thumbnail_url: Option<String>) -> SMang
     }
 }
 
-pub fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     let title = doc
         .select(&parse_selector(
             "div.info-title h2, h1.manga-title, div.info-title",
@@ -260,7 +264,7 @@ fn description_text(doc: &Html) -> Result<String, SourceError> {
     Ok(paragraphs.join("\n\n"))
 }
 
-pub fn chapters(doc: &Html, base: &Url, now_millis: i64) -> Vec<SChapter> {
+pub(crate) fn chapters(doc: &Html, base: &Url, now_millis: i64) -> Vec<SChapter> {
     let Ok(item_selector) = parse_selector("li.chapter-item, li.episode-item, a.chapter-item")
     else {
         return Vec::new();
@@ -310,7 +314,7 @@ fn chapter_from_element(element: ElementRef<'_>, base: &Url, now_millis: i64) ->
     })
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let selector = parse_selector("img.manga-image")?;
     Ok(doc
         .select(&selector)

@@ -12,7 +12,7 @@ const MONTHS: [&str; 12] = [
     "JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ",
 ];
 
-pub fn parse_date(ago: Option<&str>, day: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_date(ago: Option<&str>, day: Option<&str>, now_ms: i64) -> i64 {
     let Some(captures) = DAY_RE.as_ref().and_then(|re| re.captures(day?)) else {
         return 0;
     };

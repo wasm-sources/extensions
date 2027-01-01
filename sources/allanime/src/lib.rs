@@ -97,7 +97,12 @@ struct Body<'a, V> {
 }
 
 fn data(mut envelope: Value) -> Result<Value, SourceError> {
-    if let Some(errors) = envelope["errors"].as_array().filter(|v| !v.is_empty()) {
+    if let Some(errors) = envelope
+        .pointer("/errors")
+        .unwrap_or(&serde_json::Value::Null)
+        .as_array()
+        .filter(|v| !v.is_empty())
+    {
         return Err(error(
             errors
                 .iter()
@@ -106,10 +111,16 @@ fn data(mut envelope: Value) -> Result<Value, SourceError> {
                 .join("\n"),
         ));
     }
-    if envelope["data"].is_null() {
+    if envelope
+        .pointer("/data")
+        .unwrap_or(&serde_json::Value::Null)
+        .is_null()
+    {
         return Err(error("GraphQL response is missing the 'data' field"));
     }
-    Ok(envelope["data"].take())
+    Ok(envelope
+        .pointer_mut("/data")
+        .map_or(Value::Null, Value::take))
 }
 
 fn retry_after(message: &str) -> Option<u64> {
@@ -278,9 +289,12 @@ impl AllManga {
             .await?;
         let mut seen = std::collections::HashSet::new();
         [
-            &v["mangasWithIds"],
-            &v["mangas"]["edges"],
-            &v["fewerGenresSearch"]["edges"],
+            v.pointer("/mangasWithIds")
+                .unwrap_or(&serde_json::Value::Null),
+            v.pointer("/mangas/edges")
+                .unwrap_or(&serde_json::Value::Null),
+            v.pointer("/fewerGenresSearch/edges")
+                .unwrap_or(&serde_json::Value::Null),
         ]
         .into_iter()
         .take(if include { 3 } else { 1 })
@@ -320,7 +334,11 @@ impl Source for AllManga {
         let data = self
             .graphql(include_str!("popular.graphql"), variables, None)
             .await?;
-        parse::list(&data["queryPopular"]["recommendations"], true)
+        parse::list(
+            data.pointer("/queryPopular/recommendations")
+                .unwrap_or(&serde_json::Value::Null),
+            true,
+        )
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
@@ -346,7 +364,11 @@ impl Source for AllManga {
         let data = self
             .graphql(include_str!("search.graphql"), variables, None)
             .await?;
-        parse::list(&data["mangas"]["edges"], false)
+        parse::list(
+            data.pointer("/mangas/edges")
+                .unwrap_or(&serde_json::Value::Null),
+            false,
+        )
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
@@ -381,7 +403,7 @@ impl Source for AllManga {
         Ok(Url::parse(url).is_ok_and(|url| deep_link(&url).is_some()))
     }
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         Ok(ResolvedResource::Manga {
             manga: self.by_url(&url).await?.ok_or(SourceError::NotFound)?,
             chapter: None,
@@ -402,7 +424,7 @@ impl Source for AllManga {
         let image = reader::image_url(&url, self.prefs.read().await.quality.as_deref())?;
         let result = self.fetch_thumbnail(&image).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(result)
     }

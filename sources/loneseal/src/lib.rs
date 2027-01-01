@@ -454,7 +454,7 @@ impl Source for LoneSeal {
         let cached = self.genres.lock().ok().and_then(|g| g.clone());
         let genres_loaded = cached.is_some();
         if !genres_loaded {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
         }
         let mut out = vec![
             select_filter("Sort", SORT_OPTIONS, 2),
@@ -607,18 +607,16 @@ impl Source for LoneSeal {
             .ok()
             .and_then(|u| u.fragment().and_then(ScrambleKey::parse));
         let mut resp = self.net.send(Request::get(&url)).await?.success()?;
-        let fetched = if let Some(scramble) = key {
+        if let Some(scramble) = key {
             let (bytes, content_type) = unscramble_image(&resp.body, &scramble)?;
             resp.body = bytes;
             resp.headers
                 .retain(|(k, _)| !k.eq_ignore_ascii_case("content-type"));
             resp.headers.push(("Content-Type".to_owned(), content_type));
-            resp.into_fetched()
-        } else {
-            resp.into_fetched()
-        };
+        }
+        let fetched = resp.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -772,10 +770,14 @@ fn json_as_i32(val: Option<&Value>) -> Option<i32> {
 
 fn json_as_f32(val: &Value) -> f32 {
     match val {
-        #[allow(clippy::cast_possible_truncation)]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "Preserve the upstream numeric rounding and conversion rules"
+        )]
         Value::Number(n) => n.as_f64().unwrap_or(0.0) as f32,
         Value::String(s) => s.trim().parse::<f32>().unwrap_or(0.0),
-        _ => 0.0,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => 0.0,
     }
 }
 
@@ -833,9 +835,12 @@ fn to_image_url(raw: &str, api_url: &str) -> String {
     if !url.path().starts_with("/api/uploads/") {
         return raw.to_owned();
     }
-    let _ = url.set_scheme(api.scheme());
-    let _ = url.set_host(api.host_str());
-    let _ = url.set_port(api.port());
+    if url.set_scheme(api.scheme()).is_err()
+        || url.set_host(api.host_str()).is_err()
+        || url.set_port(api.port()).is_err()
+    {
+        return raw.to_owned();
+    }
     url.to_string()
 }
 
@@ -847,9 +852,10 @@ fn to_full_resolution_image_url(url: &str) -> String {
         || url.to_owned(),
         |re| re.replace_all(url, "=s0$1").into_owned(),
     );
-    BLOGGER_PATH_RE.as_ref().map_or(stage1.clone(), |re| {
-        re.replace_all(&stage1, "/s0/").into_owned()
-    })
+    BLOGGER_PATH_RE.as_ref().map_or_else(
+        || stage1.clone(),
+        |re| re.replace_all(&stage1, "/s0/").into_owned(),
+    )
 }
 
 fn is_ainz_ad(url: &str) -> bool {

@@ -48,7 +48,7 @@ fn escape_backticks(text: &str) -> String {
     escaped
 }
 
-pub fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     escape_backticks(&escape_syntax(text))
 }
 
@@ -64,9 +64,9 @@ fn rating_text(rating: f64, votes: Option<i32>) -> String {
         "☆".repeat(5 - halves.div_ceil(2))
     );
     let decimal = rating.to_string();
-    let rounded = decimal
-        .split_once('.')
-        .map_or(decimal.clone(), |(whole, fraction)| {
+    let rounded = decimal.split_once('.').map_or_else(
+        || decimal.clone(),
+        |(whole, fraction)| {
             let mut digits = fraction.bytes().chain(std::iter::repeat(b'0'));
             let cents =
                 (digits.next().unwrap_or(b'0') - b'0') * 10 + digits.next().unwrap_or(b'0') - b'0';
@@ -85,7 +85,8 @@ fn rating_text(rating: f64, votes: Option<i32>) -> String {
             format!("{whole}.{cents:02}")
                 .trim_end_matches('0')
                 .to_owned()
-        });
+        },
+    );
     votes.map_or_else(
         || format!("{stars} {rounded}"),
         |votes| format!("{stars} {rounded} ({votes})"),
@@ -93,7 +94,7 @@ fn rating_text(rating: f64, votes: Option<i32>) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
@@ -105,7 +106,7 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, votes: Option<i32>) {
+    pub(crate) fn rating(&mut self, rating: Option<f64>, votes: Option<i32>) {
         let Some(rating) = rating.filter(|value| value.is_finite()) else {
             return;
         };
@@ -113,16 +114,16 @@ impl MarkdownDescription {
         self.add(text);
     }
 
-    pub fn separator(&mut self) {
+    pub(crate) fn separator(&mut self) {
         self.add(SEPARATOR.to_owned());
     }
 
-    pub fn markdown(&mut self, text: Option<&str>) {
+    pub(crate) fn markdown(&mut self, text: Option<&str>) {
         let text = text.map_or_else(String::new, |text| text.trim().to_owned());
         self.add(text);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = HashSet::new();
         let items = titles
             .iter()
@@ -142,7 +143,7 @@ impl MarkdownDescription {
         self.add(section);
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
             if section == SEPARATOR && kept.last().is_none_or(|last| last == SEPARATOR) {

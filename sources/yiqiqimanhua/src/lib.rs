@@ -79,7 +79,7 @@ impl YiqiqiManhua {
             url.push('/');
         }
         if page > 1 {
-            let _ = write!(url, "page/{page}/");
+            let _formatted = write!(url, "page/{page}/");
         }
         url
     }
@@ -206,7 +206,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -222,7 +227,7 @@ fn encode_query_component(input: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
         out
     })
@@ -446,7 +451,7 @@ impl Source for YiqiqiManhua {
                 encode_query_component(query.trim())
             );
             if let Some((id, _, _)) = category {
-                let _ = write!(url, "&cat={id}");
+                let _formatted = write!(url, "&cat={id}");
             }
             url
         };
@@ -521,7 +526,7 @@ impl Source for YiqiqiManhua {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

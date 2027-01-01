@@ -237,7 +237,9 @@ impl Source for TwoKinds {
             return Err(SourceError::Other("chapter not in the archive".to_owned()));
         };
         let last_index = pages.len().min(first_index + 20);
-        Ok(pages[first_index..last_index]
+        Ok(pages
+            .get(first_index..last_index)
+            .ok_or_else(|| SourceError::Other("invalid pages index".to_owned()))?
             .iter()
             .enumerate()
             .map(|(index, page)| Page {
@@ -276,7 +278,7 @@ impl Source for TwoKinds {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -333,7 +335,7 @@ mod tests {
         let entry = manga_grouped();
         let chapters = TwoKinds::chapter_list(&doc, &entry).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "20-1");
-        assert_eq!(chapters[0].name, "Pages 1-2");
+        assert_eq!(chapters.first().unwrap().url, "20-1");
+        assert_eq!(chapters.first().unwrap().name, "Pages 1-2");
     }
 }

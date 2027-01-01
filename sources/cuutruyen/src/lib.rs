@@ -391,7 +391,7 @@ impl Source for Cuutruyen {
         let target = url.split('#').next().unwrap_or(&url).to_owned();
         let fetched = self.fetch_to_file(&target).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

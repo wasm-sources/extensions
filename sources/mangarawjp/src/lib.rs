@@ -333,7 +333,7 @@ pub fn encode_query_component(value: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -395,7 +395,7 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing h1".to_owned()))?;
-    manga.title = Some(title.clone());
+    manga.title = Some(title);
     manga.thumbnail_url = document
         .select(&selector(".manga-detail .poster img")?)
         .next()
@@ -594,7 +594,7 @@ impl Source for MangaRawJP {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

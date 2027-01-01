@@ -73,7 +73,7 @@ fn escape_backticks(raw: &str) -> String {
 }
 
 #[must_use]
-pub fn escape_markdown(raw: &str) -> String {
+pub(crate) fn escape_markdown(raw: &str) -> String {
     let without_indent = strip_line_indent(raw);
     let inline = escape_inline(&without_indent);
     let block = escape_block(&inline);
@@ -81,7 +81,7 @@ pub fn escape_markdown(raw: &str) -> String {
 }
 
 #[must_use]
-pub fn description(raw: Option<&str>) -> Option<String> {
+pub(crate) fn description(raw: Option<&str>) -> Option<String> {
     let text = raw?.trim();
     if text.is_empty() {
         return None;

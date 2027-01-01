@@ -27,7 +27,7 @@ const MONTHS: [(&str, u32); 16] = [
 ];
 
 #[derive(Deserialize)]
-pub struct ComicListResponse {
+pub(crate) struct ComicListResponse {
     items: Option<Vec<ComicDto>>,
     page: Option<i64>,
     #[serde(rename = "totalPages")]
@@ -36,7 +36,7 @@ pub struct ComicListResponse {
 
 impl ComicListResponse {
     #[must_use]
-    pub fn into_page(self) -> MangasPage {
+    pub(crate) fn into_page(self) -> MangasPage {
         let has_next_page = self.page.unwrap_or(0) < self.total_pages.unwrap_or(0);
         MangasPage {
             mangas: self
@@ -52,7 +52,7 @@ impl ComicListResponse {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub id: i64,
     pub slug: String,
     pub title: String,
@@ -66,7 +66,7 @@ pub struct ComicDto {
 
 impl ComicDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let author = [self.author.as_deref(), self.artist.as_deref()]
             .into_iter()
             .flatten()
@@ -104,7 +104,7 @@ fn status(code: Option<&str>) -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i64,
     n: Option<f32>,
     title: Option<String>,
@@ -114,7 +114,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, comic_id: i64, slug: &str, now: i64) -> SChapter {
+    pub(crate) fn to_schapter(&self, comic_id: i64, slug: &str, now: i64) -> SChapter {
         let number = self.n.map(|value| value.to_string());
         let mut memo = Map::new();
         if let Some(number) = &number {
@@ -139,13 +139,13 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailDto {
+pub(crate) struct ChapterDetailDto {
     pages: Option<Vec<PageDto>>,
 }
 
 impl ChapterDetailDto {
     #[must_use]
-    pub fn into_pages(self) -> Vec<Page> {
+    pub(crate) fn into_pages(self) -> Vec<Page> {
         self.pages
             .unwrap_or_default()
             .into_iter()
@@ -161,7 +161,7 @@ impl ChapterDetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     url: String,
 }
 

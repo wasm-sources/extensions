@@ -128,7 +128,8 @@ impl Manben {
             .and_then(|change| change.select_state)
             .and_then(|state| usize::try_from(state).ok())
             .and_then(|state| options.get(state))
-            .map_or(options[0].1, |(_, value)| *value)
+            .or_else(|| options.first())
+            .map_or("", |(_, value)| *value)
     }
 
     async fn manga_list_url(
@@ -195,7 +196,7 @@ fn form_encode(value: &str) -> String {
             b'*' | b'-' | b'.' | b'_' => out.push(char::from(byte)),
             _ if byte.is_ascii_alphanumeric() => out.push(char::from(byte)),
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -369,7 +370,7 @@ impl Source for Manben {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -491,7 +492,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(inner) if inner.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")

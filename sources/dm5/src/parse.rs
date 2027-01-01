@@ -15,7 +15,7 @@ use crate::unpacker::unpack;
 
 static CHAPTER_ID_REGEX: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(\d+)/?$").ok());
 
-pub fn parse_popular_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let sel_item = parse_selector("ul.mh-list > li > div.mh-item")?;
     let sel_title = parse_selector("h2.title > a")?;
     let sel_cover = parse_selector("p.mh-cover")?;
@@ -42,7 +42,7 @@ pub fn parse_popular_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceEr
     })
 }
 
-pub fn parse_search_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let sel_item = parse_selector("ul.mh-list > li, div.banner_detail_form")?;
     let sel_title = parse_selector(".title > a")?;
     let sel_img = parse_selector("img")?;
@@ -81,17 +81,17 @@ fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
     Ok(doc.select(&sel_next).any(|el| jsoup_text(el).contains('>')))
 }
 
-pub fn has_details(doc: &Html) -> Result<bool, SourceError> {
+pub(crate) fn has_details(doc: &Html) -> Result<bool, SourceError> {
     let sel = parse_selector("div.banner_detail_form")?;
     Ok(doc.select(&sel).next().is_some())
 }
 
-pub fn parse_back_url(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
+pub(crate) fn parse_back_url(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     let sel = parse_selector("a.back")?;
     Ok(doc.select(&sel).next().map(|el| abs_url(base, el, "href")))
 }
 
-pub fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
     let sel_details = parse_selector("div.banner_detail_form")?;
     let sel_title = parse_selector("p.title")?;
     let sel_score = parse_selector("p.title span.score")?;
@@ -155,7 +155,7 @@ pub fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), S
     Ok(())
 }
 
-pub fn parse_chapters(
+pub(crate) fn parse_chapters(
     doc: &Html,
     base: &Url,
     source_name: &str,
@@ -236,7 +236,7 @@ fn chapter_id(url: &str) -> i64 {
         .unwrap_or(0)
 }
 
-pub fn parse_date(raw: &str) -> i64 {
+pub(crate) fn parse_date(raw: &str) -> i64 {
     let Ok(date) = NaiveDate::parse_from_str(raw.trim(), "%Y-%m-%d") else {
         return 0;
     };
@@ -252,7 +252,7 @@ pub fn parse_date(raw: &str) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_pages(
+pub(crate) fn parse_pages(
     doc: &Html,
     base: &Url,
     chapter_url: &str,
@@ -366,7 +366,7 @@ fn append_comment_pages(
     Ok(())
 }
 
-pub fn parse_image_url(body: &str) -> String {
+pub(crate) fn parse_image_url(body: &str) -> String {
     let script = unpack(body);
     let pix = substring_before(substring_after(&script, "var pix=\""), "\"");
     let pvalue = substring_before(substring_after(&script, "var pvalue=[\""), "\"");

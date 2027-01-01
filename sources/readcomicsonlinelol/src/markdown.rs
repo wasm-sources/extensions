@@ -1,7 +1,7 @@
 const INLINE_CHARS: [char; 6] = ['\\', '*', '_', '[', ']', '<'];
 
 #[must_use]
-pub fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     let unindented: Vec<&str> = text
         .split('\n')
         .map(|line| line.trim_start_matches([' ', '\t']))
@@ -61,7 +61,7 @@ fn escape_backticks(text: &str) -> String {
 }
 
 #[must_use]
-pub fn description(text: Option<&str>, publisher: Option<&str>) -> Option<String> {
+pub(crate) fn description(text: Option<&str>, publisher: Option<&str>) -> Option<String> {
     let mut sections: Vec<String> = Vec::new();
     if let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) {
         sections.push(escape(text));

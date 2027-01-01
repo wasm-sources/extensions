@@ -2,14 +2,14 @@ use ext_common::api::{Filter, FilterChange, SortSelection};
 
 use crate::dto::GenreDto;
 
-pub const FILTER_HINT: &str = "Tap 'Reset' to load filters";
+pub(crate) const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 const DEFAULT_SORT: usize = 1;
 const SORT_POSITION: usize = 0;
 const STATUS_POSITION: usize = 1;
 const TYPE_POSITION: usize = 2;
 const GENRE_POSITION: usize = 3;
 
-const SORT_OPTIONS: &[(&str, &str)] = &[
+const SORT_OPTIONS: &[(&str, &str); 4] = &[
     ("Latest", "latest"),
     ("Popular", "popular"),
     ("Newest", "newest"),
@@ -32,7 +32,7 @@ const TYPE_OPTIONS: &[(&str, Option<&str>)] = &[
     ("Manhwa", Some("MANHWA")),
 ];
 
-pub struct Browse {
+pub(crate) struct Browse {
     pub sort: &'static str,
     pub order: &'static str,
     pub status: Option<&'static str>,
@@ -41,7 +41,7 @@ pub struct Browse {
 }
 
 impl Browse {
-    pub fn with_sort(sort: &'static str) -> Self {
+    pub(crate) fn with_sort(sort: &'static str) -> Self {
         Self {
             sort,
             order: "desc",
@@ -51,7 +51,7 @@ impl Browse {
         }
     }
 
-    pub fn from_changes(changes: &[FilterChange], genres: Option<&[GenreDto]>) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange], genres: Option<&[GenreDto]>) -> Self {
         let (index, ascending) = sort_selection(changes);
         let (_, sort) = SORT_OPTIONS
             .get(index)
@@ -67,7 +67,7 @@ impl Browse {
     }
 }
 
-pub fn filter_list(genres: Option<&[GenreDto]>) -> Vec<Filter> {
+pub(crate) fn filter_list(genres: Option<&[GenreDto]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Sort {
             name: "Sort by".to_owned(),

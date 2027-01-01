@@ -10,7 +10,7 @@ use crate::html::{
 };
 use crate::markdown::MarkdownDescription;
 
-pub fn parse_manga_from_element(
+pub(crate) fn parse_manga_from_element(
     element: ElementRef<'_>,
     base: &Url,
     title_selector: &str,
@@ -45,7 +45,7 @@ fn thumbnail_from_style(element: ElementRef<'_>) -> Result<Option<String>, Sourc
     Ok(Some(url.trim_matches(['"', '\'']).trim().to_owned()))
 }
 
-pub fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
     let info = first(document, ".banner_detail_form .info")?
         .ok_or_else(|| SourceError::Other("missing manga info".to_owned()))?;
     let title = info_title(info)?;
@@ -155,7 +155,7 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let selector = parse_selector("#detail-list-select li a")?;
     let mut chapters: Vec<SChapter> = document
         .select(&selector)
@@ -173,7 +173,7 @@ pub fn parse_chapters(document: &Html, base: &Url) -> Result<Vec<SChapter>, Sour
     Ok(chapters)
 }
 
-pub fn update_date(document: &Html) -> Result<i64, SourceError> {
+pub(crate) fn update_date(document: &Html) -> Result<i64, SourceError> {
     let Some(element) = containing(document, ".tip span.block", "更新时间")? else {
         return Ok(0);
     };
@@ -185,15 +185,15 @@ pub fn update_date(document: &Html) -> Result<i64, SourceError> {
     Ok(parse_date(value))
 }
 
-pub fn parse_date(value: &str) -> i64 {
+pub(crate) fn parse_date(value: &str) -> i64 {
     let parts: Vec<&str> = value.split('-').collect();
-    if parts.len() != 3 {
+    let [first, second, third] = parts.as_slice() else {
         return 0;
-    }
+    };
     let (Ok(year), Ok(month), Ok(day)) = (
-        parts[0].parse::<i32>(),
-        parts[1].parse::<u32>(),
-        parts[2].parse::<u32>(),
+        first.parse::<i32>(),
+        second.parse::<u32>(),
+        third.parse::<u32>(),
     ) else {
         return 0;
     };
@@ -203,7 +203,7 @@ pub fn parse_date(value: &str) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(document: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let selector = parse_selector(".comicpage img")?;
     Ok(document
         .select(&selector)

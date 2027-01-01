@@ -681,7 +681,7 @@ impl Source for MangoTheme {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -727,7 +727,11 @@ mod tests {
     fn builds_search_urls_with_filters() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = MangoTheme::new(sites::site("bladetoons").unwrap(), net, clock);
+        let source = MangoTheme::new(
+            sites::site("bladetoons").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         let url = source.build_search_url(
             2,
             "solo",
@@ -772,7 +776,7 @@ mod tests {
         let blade = MangoTheme::new(
             sites::site("bladetoons").unwrap(),
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         let manga = SManga {
             url: "/obra/1404?slug=imperador-demoniaco".to_owned(),

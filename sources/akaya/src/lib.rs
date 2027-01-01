@@ -459,7 +459,7 @@ impl Source for Akaya {
 
 async fn finish_progress(progress: Option<Sender<i32>>) {
     if let Some(sender) = progress {
-        let _ = sender.send(100).await;
+        let _progress_sent = sender.send(100).await;
     }
 }
 

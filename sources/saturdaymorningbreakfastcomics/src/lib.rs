@@ -115,6 +115,7 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
         let text = jsoup_text(option);
         let (date, title) = split_date_and_title(&text)?;
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -264,7 +265,7 @@ impl Source for SaturdayMorningBreakfastComics {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

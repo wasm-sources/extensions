@@ -33,15 +33,18 @@ fn escape_markdown_syntax(input: &str) -> String {
             value.push('\n');
         }
     }
-    let value = MARKDOWN_INLINE.as_ref().map_or(value.clone(), |re| {
-        re.replace_all(&value, r"\$0").into_owned()
-    });
-    let value = MARKDOWN_BLOCK_START.as_ref().map_or(value.clone(), |re| {
-        re.replace_all(&value, r"\$0").into_owned()
-    });
-    MARKDOWN_ORDERED_LIST.as_ref().map_or(value.clone(), |re| {
-        re.replace_all(&value, r"$1\$2$3").into_owned()
-    })
+    let value = MARKDOWN_INLINE.as_ref().map_or_else(
+        || value.clone(),
+        |re| re.replace_all(&value, r"\$0").into_owned(),
+    );
+    let value = MARKDOWN_BLOCK_START.as_ref().map_or_else(
+        || value.clone(),
+        |re| re.replace_all(&value, r"\$0").into_owned(),
+    );
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || value.clone(),
+        |re| re.replace_all(&value, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn is_ordered_item(line: &str) -> bool {
@@ -53,7 +56,11 @@ fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (index, ch) in input.char_indices() {
-        if ch == '`' && bytes[index + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -85,7 +92,7 @@ fn normalise_text_node(text: &str) -> String {
     out
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -108,7 +115,11 @@ fn append_children(out: &mut String, parent: ElementRef<'_>, bold: bool, base: &
                     append_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -208,7 +219,12 @@ fn append_emphasis(
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalise_text_node(&text.text).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let before = out.chars().last();
     let opens = !(before.is_some_and(char::is_alphanumeric)
@@ -271,7 +287,11 @@ fn append_list(out: &mut String, list: ElementRef<'_>, ordered: bool, bold: bool
                     append_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
         out.push_str("\n\n");
     }
@@ -314,21 +334,23 @@ fn trim_line_ends(input: &str) -> String {
     out
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_children(&mut raw, element, false, base);
     let cleaned = trim_line_ends(&raw);
-    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "${1} ").into_owned()
-    });
-    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "${1} ").into_owned(),
+    );
+    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     escape_backticks(cleaned.trim())
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     last_is_inline: bool,
 }
@@ -363,11 +385,11 @@ impl Description {
         self.last_is_inline = true;
     }
 
-    pub fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
+    pub(crate) fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|el| element_to_markdown(el, base)));
     }
 
-    pub fn field(&mut self, label: &str, values: &[String]) {
+    pub(crate) fn field(&mut self, label: &str, values: &[String]) {
         let joined = values
             .iter()
             .filter(|value| !value.trim().is_empty())
@@ -380,7 +402,7 @@ impl Description {
         self.add_inline(Some(format!("**{}:** {joined}", escape_markdown(label))));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

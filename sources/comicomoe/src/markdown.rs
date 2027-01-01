@@ -9,7 +9,7 @@ enum Tail {
 }
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     tail: Tail,
 }
@@ -41,7 +41,7 @@ impl Description {
         self.tail = Tail::Inline;
     }
 
-    pub fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
@@ -54,7 +54,7 @@ impl Description {
         self.tail = Tail::Rating;
     }
 
-    pub fn info(&mut self, facts: &[Option<String>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
         let text: Vec<String> = facts
             .iter()
             .flatten()
@@ -64,11 +64,11 @@ impl Description {
         self.add_inline(Some(text.join(" · ")));
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let items: Vec<String> = distinct(
             titles
                 .iter()
@@ -82,7 +82,7 @@ impl Description {
         self.add(markdown_list("Alternative Names", &items));
     }
 
-    pub fn links(&mut self, links: &[(String, String)]) {
+    pub(crate) fn links(&mut self, links: &[(String, String)]) {
         let items: Vec<String> = links
             .iter()
             .filter(|(_, url)| !url.trim().is_empty())
@@ -92,7 +92,7 @@ impl Description {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
     }
@@ -115,6 +115,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "the value is clamped to 0..=10 before the cast"
@@ -142,7 +143,7 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-pub fn distinct(items: Vec<String>) -> Vec<String> {
+pub(crate) fn distinct(items: Vec<String>) -> Vec<String> {
     let mut unique: Vec<String> = Vec::with_capacity(items.len());
     for item in items {
         if !unique.contains(&item) {

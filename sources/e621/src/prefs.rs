@@ -3,25 +3,25 @@ use std::sync::LazyLock;
 use ext_common::api::Preference;
 use regex::Regex;
 
-pub const FULL_RESOLUTION: &str = "first_end";
-pub const BETTER_DETAILS: &str = "better_details";
-pub const SPLIT_CHAPTERS: &str = "split_chapters2";
-pub const USERNAME: &str = "username";
-pub const API_KEY: &str = "api_key";
-pub const ACCOUNT_BLOCKED_TAGS: &str = "account_blacklist";
-pub const TAG_MODE_ENABLE: &str = "tag_mode_enable";
-pub const POPULAR_MODE: &str = "popular_mode";
-pub const BLOCKED_TAGS: &str = "blacklist";
-pub const REQUIRED_TAGS: &str = "whitelist";
-pub const SCORE_THRESH: &str = "score_thresh";
-pub const CATEGORY: &str = "category_filter";
+pub(crate) const FULL_RESOLUTION: &str = "first_end";
+pub(crate) const BETTER_DETAILS: &str = "better_details";
+pub(crate) const SPLIT_CHAPTERS: &str = "split_chapters2";
+pub(crate) const USERNAME: &str = "username";
+pub(crate) const API_KEY: &str = "api_key";
+pub(crate) const ACCOUNT_BLOCKED_TAGS: &str = "account_blacklist";
+pub(crate) const TAG_MODE_ENABLE: &str = "tag_mode_enable";
+pub(crate) const POPULAR_MODE: &str = "popular_mode";
+pub(crate) const BLOCKED_TAGS: &str = "blacklist";
+pub(crate) const REQUIRED_TAGS: &str = "whitelist";
+pub(crate) const SCORE_THRESH: &str = "score_thresh";
+pub(crate) const CATEGORY: &str = "category_filter";
 
-pub const DEFAULT_BLOCKED_TAGS: &str = "( gore necrophilia ) ( gore sex ) mutilation snuff torture gore_focus character_prepared_as_food castration feces urine diaper fart burp_cloud";
-pub const DEFAULT_REQUIRED_TAGS: &str = "score:>10";
-pub const DEFAULT_POPULAR_MODE: &str = "order:score date:year";
-pub const DEFAULT_SCORE_THRESH: &str = "20";
-pub const DEFAULT_CATEGORY: &str = "series";
-pub const DEFAULT_SPLIT_CHAPTERS: &str = "chapters";
+pub(crate) const DEFAULT_BLOCKED_TAGS: &str = "( gore necrophilia ) ( gore sex ) mutilation snuff torture gore_focus character_prepared_as_food castration feces urine diaper fart burp_cloud";
+pub(crate) const DEFAULT_REQUIRED_TAGS: &str = "score:>10";
+pub(crate) const DEFAULT_POPULAR_MODE: &str = "order:score date:year";
+pub(crate) const DEFAULT_SCORE_THRESH: &str = "20";
+pub(crate) const DEFAULT_CATEGORY: &str = "series";
+pub(crate) const DEFAULT_SPLIT_CHAPTERS: &str = "chapters";
 
 static TAG_TOKEN_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\([^)]*\)|\S+").ok());
 static WHITESPACE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\s+").ok());
@@ -38,7 +38,7 @@ fn normalize(raw: &str) -> String {
     reason = "the field set mirrors the extension's switch preferences"
 )]
 #[derive(Debug, Clone)]
-pub struct Prefs {
+pub(crate) struct Prefs {
     pub full_resolution: bool,
     pub better_details: bool,
     pub split_chapters: String,
@@ -74,7 +74,7 @@ impl Default for Prefs {
 
 impl Prefs {
     #[must_use]
-    pub fn search_mode(&self) -> &'static str {
+    pub(crate) fn search_mode(&self) -> &'static str {
         if self.tag_mode_enable {
             "tags"
         } else {
@@ -83,7 +83,7 @@ impl Prefs {
     }
 
     #[must_use]
-    pub fn split_chapters_value(&self) -> &str {
+    pub(crate) fn split_chapters_value(&self) -> &str {
         if self.split_chapters.is_empty() {
             DEFAULT_SPLIT_CHAPTERS
         } else {
@@ -92,7 +92,7 @@ impl Prefs {
     }
 
     #[must_use]
-    pub fn blocked_tags_query(&self) -> String {
+    pub(crate) fn blocked_tags_query(&self) -> String {
         let normalized = normalize(&self.blocked_tags);
         match TAG_TOKEN_RE.as_ref() {
             Some(regex) => regex
@@ -105,17 +105,17 @@ impl Prefs {
     }
 
     #[must_use]
-    pub fn required_tags_query(&self) -> String {
+    pub(crate) fn required_tags_query(&self) -> String {
         normalize(&self.required_tags)
     }
 
     #[must_use]
-    pub fn score_thresh_query(&self) -> String {
+    pub(crate) fn score_thresh_query(&self) -> String {
         normalize(&self.score_thresh)
     }
 
     #[must_use]
-    pub fn build(&self) -> Vec<Preference> {
+    pub(crate) fn build(&self) -> Vec<Preference> {
         vec![
             switch(
                 FULL_RESOLUTION,

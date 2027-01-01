@@ -2,41 +2,41 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct BuildId {
+pub(crate) struct BuildId {
     pub build_id: String,
 }
 
 #[derive(Deserialize)]
-pub struct NextData<T> {
+pub(crate) struct NextData<T> {
     #[serde(rename = "pageProps")]
     pub page_props: T,
 }
 
 #[derive(Deserialize)]
-pub struct Browse {
+pub(crate) struct Browse {
     pub series: Vec<Series>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Latest {
+pub(crate) struct Latest {
     pub all_series: Vec<Series>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPage {
+pub(crate) struct SeriesPage {
     pub series: Series,
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPage {
+pub(crate) struct ChapterPage {
     pub chapter: ChapterImages,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Series {
+pub(crate) struct Series {
     pub title: String,
     pub alt_titles: Option<Vec<String>>,
     pub description: Option<String>,
@@ -56,14 +56,14 @@ pub struct Series {
 
 #[derive(Deserialize)]
 #[serde(untagged)]
-pub enum Number {
+pub(crate) enum Number {
     Float(f64),
     Text(String),
 }
 
 impl Number {
     #[must_use]
-    pub fn as_f64(&self) -> Option<f64> {
+    pub(crate) fn as_f64(&self) -> Option<f64> {
         match self {
             Self::Float(value) => Some(*value),
             Self::Text(text) => text.trim().parse().ok(),
@@ -73,7 +73,7 @@ impl Number {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(rename = "chapter")]
     pub number: Number,
     pub title: Option<String>,
@@ -85,7 +85,7 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImages {
+pub(crate) struct ChapterImages {
     #[serde(rename = "release_date")]
     pub release_date: i64,
     #[serde(rename = "series_id")]

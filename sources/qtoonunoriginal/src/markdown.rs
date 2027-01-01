@@ -45,12 +45,12 @@ const BLOCK_TAGS: &[&str] = &[
     "ul",
 ];
 
-pub struct MarkdownBuilder {
+pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
 }
 
 impl MarkdownBuilder {
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -63,12 +63,12 @@ impl MarkdownBuilder {
         self.sections.push(section);
     }
 
-    pub fn description_html(&mut self, el: Option<ElementRef<'_>>, base: &Url) -> &mut Self {
+    pub(crate) fn description_html(&mut self, el: Option<ElementRef<'_>>, base: &Url) -> &mut Self {
         self.add(el.map(|node| to_markdown(node, base, false)));
         self
     }
 
-    pub fn alt_titles(&mut self, titles: Vec<String>, label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: Vec<String>, label: &str) -> &mut Self {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .into_iter()
@@ -80,7 +80,7 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
             if section != SEPARATOR
@@ -114,7 +114,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
     Some(out)
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_markdown_backticks(&escape_markdown_syntax(input))
 }
 
@@ -157,26 +157,29 @@ fn escape_block_start(line: &str) -> String {
         }
     }
     if (line.starts_with('-') || line.starts_with('+'))
-        && (line.len() == 1 || line[1..].starts_with(char::is_whitespace))
+        && (line.len() == 1
+            || line
+                .get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace)))
     {
         return format!("\\{line}");
     }
-    if matches!(line.as_bytes()[0], b'-' | b'=' | b':' | b'|' | b'~')
-        && line
-            .bytes()
-            .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
+    if matches!(
+        line.as_bytes().first(),
+        Some(b'-' | b'=' | b':' | b'|' | b'~')
+    ) && line
+        .bytes()
+        .all(|byte| matches!(byte, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
     {
         return format!("\\{line}");
     }
     let digits = line.bytes().take_while(u8::is_ascii_digit).count();
-    if (1..=9).contains(&digits) && digits < line.len() {
-        let marker = line.as_bytes()[digits];
-        let rest = &line[digits + 1..];
-        if matches!(marker, b'.' | b')')
-            && (rest.is_empty() || rest.starts_with(char::is_whitespace))
-        {
-            return format!("{}\\{}", &line[..digits], &line[digits..]);
-        }
+    if (1..=9).contains(&digits)
+        && let Some((prefix, suffix)) = line.split_at_checked(digits)
+        && let Some(rest) = suffix.strip_prefix(['.', ')'])
+        && (rest.is_empty() || rest.starts_with(char::is_whitespace))
+    {
+        return format!("{prefix}\\{suffix}");
     }
     line.to_owned()
 }
@@ -185,7 +188,7 @@ fn escape_markdown_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let chars: Vec<char> = input.chars().collect();
     for (idx, &ch) in chars.iter().enumerate() {
-        if ch == '`' && chars[idx + 1..].contains(&'`') {
+        if ch == '`' && chars.get(idx + 1..).is_some_and(|rest| rest.contains(&'`')) {
             out.push('\\');
         }
         out.push(ch);
@@ -344,7 +347,11 @@ fn append_node(
                 _ => append_children(out, el, base, bold, keep_newlines),
             }
         }
-        _ => {}
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::ProcessingInstruction(_) => {}
     }
 }
 
@@ -402,7 +409,12 @@ fn append_emphasis(
     out.push_str(&lead);
     let after = el.next_sibling().and_then(|sib| match sib.value() {
         Node::Text(t) => normalize_text_node(&t.text).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let prev = out.chars().last();
     let first = text.chars().next();

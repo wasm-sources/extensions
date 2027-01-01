@@ -313,7 +313,7 @@ impl Mangano {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (prefs.token.clone(), prefs.expires)
         };
         if (self.now)() < expires
@@ -337,7 +337,7 @@ impl Mangano {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             prefs.token = Some(tokens.id_token.clone());
             prefs.refresh.clone_from(&tokens.refresh_token);
             prefs.expires = (self.now)().saturating_add(TOKEN_LIFETIME_MS);
@@ -357,7 +357,7 @@ impl Mangano {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (prefs.email.clone(), prefs.password.clone())
         };
         if email.is_empty() || password.is_empty() {
@@ -529,17 +529,19 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_value(bytes[index + 1]), hex_value(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_value),
+                bytes.get(index + 2).copied().and_then(hex_value),
+            )
         {
             out.push(high * 16 + low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -605,7 +607,7 @@ impl Source for Mangano {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
         Ok(vec![
             Preference::SwitchPreference {
                 key: Some(PREF_HIDE_LOCKED.to_owned()),
@@ -660,7 +662,7 @@ impl Source for Mangano {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             match (position, value) {
                 (0, PrefValue::Bool(value)) => prefs.hide_locked = value,
                 (1, PrefValue::Text(value)) => {
@@ -882,7 +884,7 @@ impl Source for Mangano {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

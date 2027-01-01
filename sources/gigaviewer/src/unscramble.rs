@@ -8,7 +8,7 @@ const DIVIDE_NUM: u32 = 4;
 const MULTIPLE_NUM: u32 = 8;
 const JPEG_QUALITY: u8 = 90;
 
-pub fn unscramble_jpeg(bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn unscramble_jpeg(bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
     let reader = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| SourceError::Other(format!("guess image format: {error}")))?;

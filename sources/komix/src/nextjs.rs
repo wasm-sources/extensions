@@ -4,7 +4,7 @@ use serde_json::Value;
 
 const PUSH_MARKER: &str = "self.__next_f.push(";
 
-pub fn extract_reader_payload(html: &str) -> Result<Option<Value>, SourceError> {
+pub(crate) fn extract_reader_payload(html: &str) -> Result<Option<Value>, SourceError> {
     let doc = Html::parse_document(html);
     let scripts = Selector::parse("script")
         .map_err(|error| SourceError::Other(format!("invalid selector: {error}")))?;
@@ -41,7 +41,7 @@ fn balanced_end(text: &str) -> Option<usize> {
     let mut in_string = false;
     let mut escaped = false;
     for (index, byte) in bytes.iter().enumerate() {
-        let character = *byte as char;
+        let character = char::from(*byte);
         if in_string {
             if escaped {
                 escaped = false;
@@ -83,7 +83,7 @@ fn find_in_stream(stream: &str) -> Option<Value> {
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if *bytes.get(pos)? == b'T' {
             let Some((content, next)) = text_chunk(stream, pos) else {
                 break;
             };
@@ -130,19 +130,19 @@ fn text_chunk(stream: &str, start: usize) -> Option<(&str, usize)> {
 fn parse_json_at(stream: &str, pos: usize) -> (Option<Value>, usize) {
     let bytes = stream.as_bytes();
     let mut start = pos;
-    while start < bytes.len() && (bytes[start] as char).is_ascii_whitespace() {
+    while start < bytes.len() && bytes.get(start).is_some_and(u8::is_ascii_whitespace) {
         start += 1;
     }
-    if start >= bytes.len() {
+    let Some(&byte) = bytes.get(start) else {
         return (None, bytes.len());
-    }
-    match bytes[start] as char {
+    };
+    match char::from(byte) {
         '[' | '{' => {
             let mut depth = 0_i32;
             let mut in_string = false;
             let mut escaped = false;
             for (index, byte) in bytes.iter().enumerate().skip(start) {
-                let character = *byte as char;
+                let character = char::from(*byte);
                 if in_string {
                     if escaped {
                         escaped = false;
@@ -171,7 +171,7 @@ fn parse_json_at(stream: &str, pos: usize) -> (Option<Value>, usize) {
         '"' => {
             let mut escaped = false;
             for (index, byte) in bytes.iter().enumerate().skip(start + 1) {
-                let character = *byte as char;
+                let character = char::from(*byte);
                 if escaped {
                     escaped = false;
                 } else if character == '\\' {
@@ -185,7 +185,10 @@ fn parse_json_at(stream: &str, pos: usize) -> (Option<Value>, usize) {
         }
         _ => {
             let mut end = start;
-            while end < bytes.len() && bytes[end] != b',' && bytes[end] != b'\n' {
+            while bytes
+                .get(end)
+                .is_some_and(|byte| !matches!(byte, b',' | b'\n'))
+            {
                 end += 1;
             }
             let text = stream[start..end].trim();
@@ -204,7 +207,7 @@ fn find_reader_object(value: &Value) -> Option<Value> {
     match value {
         Value::Object(map) => map.values().find_map(find_reader_object),
         Value::Array(items) => items.iter().find_map(find_reader_object),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 

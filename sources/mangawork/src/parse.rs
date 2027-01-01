@@ -10,28 +10,28 @@ const PAGE_NEXT: &str = ".pagination .page-numbers.current + a[href]";
 const DEFAULT_CHAPTER_COUNT: &str = "1000";
 const DEFAULT_CHAPTER_ORDER: &str = "DESC";
 
-pub struct Container {
+pub(crate) struct Container {
     pub post_id: String,
     pub count: String,
 }
 
-pub struct Button {
+pub(crate) struct Button {
     pub paged: String,
     pub order: String,
 }
 
-pub struct Listing {
+pub(crate) struct Listing {
     pub container: Option<Container>,
     pub chapters: Vec<SChapter>,
     pub next: Option<Button>,
 }
 
-pub struct Details {
+pub(crate) struct Details {
     pub manga: SManga,
     pub listing: Listing,
 }
 
-pub fn search_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn search_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let entry_sel = parse_selector("div.w-full.h-full:has(a[href*='/manga/'])")?;
     let anchor_sel = parse_selector("a[href*='/manga/']")?;
     let title_sel = parse_selector("h1")?;
@@ -67,12 +67,12 @@ pub fn search_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
 }
 
 #[derive(Clone, Copy)]
-pub enum DateFormat {
+pub(crate) enum DateFormat {
     Numeric,
     PortugueseMonths,
 }
 
-pub fn read_details(
+pub(crate) fn read_details(
     doc: &Html,
     base: &Url,
     current_page: i32,
@@ -83,7 +83,7 @@ pub fn read_details(
     Ok(Details { manga, listing })
 }
 
-pub fn read_listing(
+pub(crate) fn read_listing(
     doc: &Html,
     base: &Url,
     current_page: i32,
@@ -202,7 +202,7 @@ fn non_empty(text: String) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
-pub fn parse_status(status: Option<&str>) -> i32 {
+pub(crate) fn parse_status(status: Option<&str>) -> i32 {
     match status.map(str::to_lowercase).as_deref() {
         Some("publishing" | "ongoing" | "em andamento") => 1,
         Some("finished" | "completed" | "concluído" | "concluido" | "finalizado") => 2,
@@ -339,7 +339,7 @@ fn parse_day_month_year(text: &str) -> i64 {
         .map_or(0, |local| local.timestamp_millis())
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector(
         "div.reader-area img#imagech, div.reader-area img[src*='/manga_auto_capitulos/']",
     )?;

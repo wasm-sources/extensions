@@ -2,14 +2,14 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct ConvexResponse {
+pub(crate) struct ConvexResponse {
     pub status: String,
     pub value: Option<Value>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FanficListDto {
+pub(crate) struct FanficListDto {
     pub fanfics: Vec<FanficCardDto>,
     pub has_more: bool,
     pub next_start_index_key: Option<Value>,
@@ -17,7 +17,7 @@ pub struct FanficListDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FanficCardDto {
+pub(crate) struct FanficCardDto {
     pub fanfic_slug: String,
     pub name: String,
     pub medium: String,
@@ -33,13 +33,13 @@ pub struct FanficCardDto {
 }
 
 #[derive(Deserialize)]
-pub struct SearchResultsDto {
+pub(crate) struct SearchResultsDto {
     pub fanfics: Vec<SearchResultDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchResultDto {
+pub(crate) struct SearchResultDto {
     pub fanfic_slug: String,
     pub name: String,
     pub medium: String,
@@ -48,14 +48,14 @@ pub struct SearchResultDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FanficPageDto {
+pub(crate) struct FanficPageDto {
     pub fanfic: FanficDto,
     pub episodes: Vec<EpisodeDto>,
     pub followers: Option<i32>,
 }
 
 impl FanficPageDto {
-    pub fn comic_episodes(&self) -> &[EpisodeDto] {
+    pub(crate) fn comic_episodes(&self) -> &[EpisodeDto] {
         if self.fanfic.medium == "FANCOMIC" {
             &self.episodes
         } else {
@@ -66,7 +66,7 @@ impl FanficPageDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FanficDto {
+pub(crate) struct FanficDto {
     pub fanfic_slug: String,
     pub name: String,
     pub medium: String,
@@ -86,20 +86,20 @@ pub struct FanficDto {
 }
 
 #[derive(Deserialize)]
-pub struct CreatorDto {
+pub(crate) struct CreatorDto {
     pub nickname: String,
     #[serde(default)]
     pub roles: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeDto {
+pub(crate) struct EpisodeDto {
     pub name: String,
     pub number: i32,
     pub title: Option<String>,
@@ -110,7 +110,7 @@ pub struct EpisodeDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FancomicDto {
+pub(crate) struct FancomicDto {
     pub page_count: i32,
     #[serde(default)]
     pub pages: Vec<PageDto>,
@@ -118,6 +118,6 @@ pub struct FancomicDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub updated_at: Option<f64>,
 }

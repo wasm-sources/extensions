@@ -16,22 +16,29 @@ fn escape_syntax(input: &str) -> String {
         || input.to_owned(),
         |re| re.replace_all(input, "").into_owned(),
     );
-    let text = MARKDOWN_INLINE.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"\$0").into_owned()
-    });
-    let text = MARKDOWN_BLOCK_START.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"\$0").into_owned()
-    });
-    MARKDOWN_ORDERED_LIST.as_ref().map_or(text.clone(), |re| {
-        re.replace_all(&text, r"$1\$2$3").into_owned()
-    })
+    let text = MARKDOWN_INLINE.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"\$0").into_owned(),
+    );
+    let text = MARKDOWN_BLOCK_START.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"\$0").into_owned(),
+    );
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || text.clone(),
+        |re| re.replace_all(&text, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -39,7 +46,7 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_syntax(input))
 }
 

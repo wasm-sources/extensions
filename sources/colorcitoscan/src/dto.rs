@@ -1,13 +1,13 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ComicsResponse {
+pub(crate) struct ComicsResponse {
     #[serde(default)]
     pub response: Vec<ComicData>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicData {
+pub(crate) struct ComicData {
     #[serde(default)]
     pub name: String,
     #[serde(default)]
@@ -31,7 +31,7 @@ pub struct ComicData {
 }
 
 impl ComicData {
-    pub fn contains_query(&self, query: &str) -> bool {
+    pub(crate) fn contains_query(&self, query: &str) -> bool {
         contains_ignore_case(&self.name, query)
             || self
                 .alternative_name
@@ -39,7 +39,7 @@ impl ComicData {
                 .is_some_and(|name| contains_ignore_case(name, query))
     }
 
-    pub fn genre_names(&self) -> Vec<String> {
+    pub(crate) fn genre_names(&self) -> Vec<String> {
         self.genders
             .iter()
             .filter_map(|item| item.gender.as_ref())
@@ -48,7 +48,7 @@ impl ComicData {
             .collect()
     }
 
-    pub fn origin_names(&self) -> Vec<&str> {
+    pub(crate) fn origin_names(&self) -> Vec<&str> {
         self.origins
             .iter()
             .filter_map(|item| item.origin.as_ref())
@@ -56,7 +56,7 @@ impl ComicData {
             .collect()
     }
 
-    pub fn views(&self) -> i64 {
+    pub(crate) fn views(&self) -> i64 {
         self.trending
             .as_ref()
             .map_or(0, |trending| trending.visitas)
@@ -68,36 +68,36 @@ fn contains_ignore_case(haystack: &str, needle: &str) -> bool {
 }
 
 #[derive(Deserialize)]
-pub struct OriginItem {
+pub(crate) struct OriginItem {
     #[serde(default)]
     pub origin: Option<Named>,
 }
 
 #[derive(Deserialize)]
-pub struct GenderItem {
+pub(crate) struct GenderItem {
     #[serde(default)]
     pub gender: Option<Named>,
 }
 
 #[derive(Deserialize)]
-pub struct Named {
+pub(crate) struct Named {
     #[serde(default)]
     pub name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Trending {
+pub(crate) struct Trending {
     #[serde(default)]
     pub visitas: i64,
 }
 
 #[derive(Deserialize)]
-pub struct ProjectDetailsResponse {
+pub(crate) struct ProjectDetailsResponse {
     pub response: ProjectDetails,
 }
 
 #[derive(Deserialize)]
-pub struct ProjectDetails {
+pub(crate) struct ProjectDetails {
     #[serde(default)]
     pub name: String,
     #[serde(default)]
@@ -121,7 +121,7 @@ pub struct ProjectDetails {
 }
 
 impl ProjectDetails {
-    pub fn genre_names(&self) -> Vec<&str> {
+    pub(crate) fn genre_names(&self) -> Vec<&str> {
         let origins = self
             .origins
             .iter()
@@ -143,13 +143,13 @@ impl ProjectDetails {
 }
 
 #[derive(Deserialize)]
-pub struct ProjectState {
+pub(crate) struct ProjectState {
     #[serde(default)]
     pub estado: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(default)]
     pub num: Option<String>,
     #[serde(default)]

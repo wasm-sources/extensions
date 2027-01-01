@@ -1,6 +1,6 @@
 use chrono::DateTime;
 
-pub fn parse_instant(raw: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(raw: Option<&str>) -> i64 {
     let Some(text) = raw.map(str::trim) else {
         return 0;
     };

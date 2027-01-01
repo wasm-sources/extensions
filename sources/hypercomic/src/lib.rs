@@ -96,7 +96,7 @@ fn weekday(changes: &[FilterChange]) -> i64 {
         .and_then(|state| usize::try_from(state).ok())
         .filter(|state| *state < DAYS.len())
         .unwrap_or(0);
-    DAYS[state].1
+    DAYS.get(state).unwrap_or(&DAYS[0]).1
 }
 
 fn list_item(link: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
@@ -470,7 +470,7 @@ impl Source for Hypercomic {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -513,12 +513,21 @@ mod tests {
                <div class="webtoon_list_type_06"><a href="javascript:;" onclick="javascript:viewPage('4845')"><div class="title">Ep. 01</div></a></div>"#,
         );
         let chapters = chapters_of(&html, "138").unwrap();
-        assert_eq!(chapters[0].url, "/Webtoon/episodeview/138/38318/1/1/asc");
-        assert_eq!(chapters[0].name, "🔒 Ep.66");
-        assert_eq!(chapters[0].memo.get("locked"), Some(&Value::Bool(true)));
-        assert_eq!(chapters[1].url, "/Webtoon/episodeview/138/4845/1/1/asc");
-        assert_eq!(chapters[1].name, "Ep. 01");
-        assert!(chapters[1].memo.is_empty());
+        assert_eq!(
+            chapters.first().unwrap().url,
+            "/Webtoon/episodeview/138/38318/1/1/asc"
+        );
+        assert_eq!(chapters.first().unwrap().name, "🔒 Ep.66");
+        assert_eq!(
+            chapters.first().unwrap().memo.get("locked"),
+            Some(&Value::Bool(true))
+        );
+        assert_eq!(
+            chapters.get(1).unwrap().url,
+            "/Webtoon/episodeview/138/4845/1/1/asc"
+        );
+        assert_eq!(chapters.get(1).unwrap().name, "Ep. 01");
+        assert!(chapters.get(1).unwrap().memo.is_empty());
     }
 
     #[test]

@@ -9,7 +9,7 @@ fn vietnam() -> Option<FixedOffset> {
     FixedOffset::east_opt(7 * 60 * 60)
 }
 
-pub fn parse_date(raw: Option<&str>, now_millis: i64) -> i64 {
+pub(crate) fn parse_date(raw: Option<&str>, now_millis: i64) -> i64 {
     let Some(value) = raw.map(str::trim).filter(|value| !value.is_empty()) else {
         return 0;
     };

@@ -66,7 +66,10 @@ fn top_private_domain(host: &str) -> &str {
     if parts.len() <= 2 {
         return host;
     }
-    let last2 = format!("{}.{}", parts[parts.len() - 2], parts[parts.len() - 1]);
+    let [.., penultimate, last] = parts.as_slice() else {
+        return host;
+    };
+    let last2 = format!("{penultimate}.{last}");
     let two_level_tlds = ["my.id", "co.id", "web.id", "or.id", "co.uk", "com.br"];
     let keep = if two_level_tlds.contains(&last2.as_str()) {
         3
@@ -78,7 +81,7 @@ fn top_private_domain(host: &str) -> &str {
     }
     let skip = parts.len() - keep;
     let mut idx = 0;
-    for part in &parts[..skip] {
+    for part in parts.iter().take(skip) {
         idx += part.len() + 1;
     }
     &host[idx..]
@@ -119,9 +122,10 @@ pub fn site(stem: &str) -> Result<Site, String> {
 pub fn source_id(name: &str, lang: &str, version_id: i32) -> i64 {
     let key = format!("{}/{lang}/{version_id}", name.to_lowercase());
     let digest = Md5::digest(key.as_bytes());
-    let bytes = [
-        digest[0], digest[1], digest[2], digest[3], digest[4], digest[5], digest[6], digest[7],
-    ];
+    let mut bytes = [0; 8];
+    for (dest, byte) in bytes.iter_mut().zip(digest) {
+        *dest = byte;
+    }
     i64::from_be_bytes(bytes) & i64::MAX
 }
 

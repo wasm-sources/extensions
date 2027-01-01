@@ -156,11 +156,17 @@ impl InitManga {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|segs| segs.filter(|s| !s.is_empty()).collect());
-        if segments.len() < 2 || segments[0] != self.config.manga_url_directory {
+        if segments.len() < 2
+            || *segments.first().ok_or(SourceError::NotFound)? != self.config.manga_url_directory
+        {
             return Ok(None);
         }
         let manga = SManga {
-            url: format!("/{}/{}/", self.config.manga_url_directory, segments[1]),
+            url: format!(
+                "/{}/{}/",
+                self.config.manga_url_directory,
+                *segments.get(1).ok_or(SourceError::NotFound)?
+            ),
             ..SManga::default()
         };
         let update = self.manga_update(manga, Vec::new(), true, false).await?;
@@ -555,10 +561,14 @@ fn plan_page_list(doc: &Html, base: Url) -> Result<PagePlan, SourceError> {
     })
 }
 
-async fn sleep_ms(ms: u64) {
-    #[cfg(target_arch = "wasm32")]
+#[cfg(target_arch = "wasm32")]
+fn sleep_ms(ms: u64) -> std::future::Ready<()> {
     std::thread::sleep(Duration::from_millis(ms));
-    #[cfg(not(target_arch = "wasm32"))]
+    std::future::ready(())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+async fn sleep_ms(ms: u64) {
     tokio::time::sleep(Duration::from_millis(ms)).await;
 }
 
@@ -640,7 +650,7 @@ impl Source for InitManga {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         if self.cached_genres().is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             return Ok(build_filters(&self.config, None));
         }
         let genres = self.cached_genres().unwrap_or_default();
@@ -796,7 +806,7 @@ impl Source for InitManga {
             self.fetch_to_file(&raw_url).await?
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -832,7 +842,11 @@ mod tests {
     fn list_urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = InitManga::new(sites::site("merlinscans").unwrap(), net, clock);
+        let source = InitManga::new(
+            sites::site("merlinscans").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             source
                 .list_url(&[source.config.popular_slug()], 1)?
@@ -882,12 +896,12 @@ mod tests {
         let prefs = source.preferences().await?;
         assert_eq!(prefs.len(), 2);
         assert!(matches!(
-            &prefs[0],
+            prefs.first().expect("expected test fixture entry"),
             Preference::EditTextPreference { key: Some(k), title: Some(t), .. }
                 if k == PREF_OVERRIDE_BASE_URL_KEY && t == "Tên miền tự chọn"
         ));
         assert!(matches!(
-            &prefs[1],
+            prefs.get(1).expect("expected test fixture entry"),
             Preference::SwitchPreference { key: Some(k), .. } if k == PREF_HIDE_LOCKED_KEY
         ));
 
@@ -895,7 +909,7 @@ mod tests {
             .set_preference(0, PrefValue::Text("https://mirror.example/foo".to_owned()))
             .await?;
         assert!(matches!(
-            &updated[0],
+            updated.first().expect("expected test fixture entry"),
             Preference::EditTextPreference { current_value: Some(v), .. } if v == "https://mirror.example"
         ));
         Ok(())

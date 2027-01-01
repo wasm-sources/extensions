@@ -196,13 +196,24 @@ impl SxyPix {
         let segments: Vec<String> = parsed
             .path_segments()
             .map_or_default(|segments| segments.map(str::to_owned).collect());
-        if segments.len() != 7 || !segments[0].starts_with("pixi") {
+        if segments.len() != 7
+            || !segments
+                .first()
+                .ok_or(SourceError::NotFound)?
+                .starts_with("pixi")
+        {
             return Ok(None);
         }
-        let size = segments[3].clone();
-        let uploader_id = segments[4].clone();
-        let gallery_id = segments[5].clone();
-        let photo_id = segments[6].split('.').next().unwrap_or_default().to_owned();
+        let size = segments.get(3).ok_or(SourceError::NotFound)?.clone();
+        let uploader_id = segments.get(4).ok_or(SourceError::NotFound)?.clone();
+        let gallery_id = segments.get(5).ok_or(SourceError::NotFound)?.clone();
+        let photo_id = segments
+            .get(6)
+            .ok_or(SourceError::NotFound)?
+            .split('.')
+            .next()
+            .unwrap_or_default()
+            .to_owned();
         let now = (self.now)();
         let cached = self
             .resigned
@@ -469,7 +480,7 @@ impl Source for SxyPix {
         };
         let fetched = self.fetch_signed(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

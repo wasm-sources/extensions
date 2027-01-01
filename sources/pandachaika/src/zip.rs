@@ -1,6 +1,6 @@
 use ext_common::api::SourceError;
 
-pub const MAX_EOCD_SEARCH: u64 = 65_558;
+pub(crate) const MAX_EOCD_SEARCH: u64 = 65_558;
 const MAX_LOCAL_FILE_HEADER: u64 = 512;
 
 const EOCD_SIG: u32 = 0x0605_4b50;
@@ -53,14 +53,14 @@ const UNICODE_PATH_VERSION_OFFSET: usize = 0;
 const UNICODE_PATH_NAME_CRC_OFFSET: usize = 1;
 const UNICODE_PATH_NAME_OFFSET: usize = 5;
 
-pub struct Entry {
+pub(crate) struct Entry {
     pub name: String,
     pub method: u16,
     pub compressed_size: u64,
     pub local_header_offset: u64,
 }
 
-pub struct ZipDirectory {
+pub(crate) struct ZipDirectory {
     pub entries: Vec<Entry>,
 }
 
@@ -70,7 +70,7 @@ struct Eocd {
     record_offset: usize,
 }
 
-pub struct Location {
+pub(crate) struct Location {
     pub bytes: Option<Vec<u8>>,
     pub range: (u64, u64),
     zip_start: u64,
@@ -149,7 +149,10 @@ fn usize_of(value: u64) -> Option<usize> {
     usize::try_from(value).ok()
 }
 
-pub fn locate_central_directory(tail: &[u8], total_size: u64) -> Result<Location, SourceError> {
+pub(crate) fn locate_central_directory(
+    tail: &[u8],
+    total_size: u64,
+) -> Result<Location, SourceError> {
     let tail_start = total_size.saturating_sub(u64::try_from(tail.len()).unwrap_or(0));
     let eocd = find_eocd(tail)?;
 
@@ -179,7 +182,7 @@ pub fn locate_central_directory(tail: &[u8], total_size: u64) -> Result<Location
 }
 
 impl Location {
-    pub fn parse(self, cd: &[u8]) -> Result<ZipDirectory, SourceError> {
+    pub(crate) fn parse(self, cd: &[u8]) -> Result<ZipDirectory, SourceError> {
         let mut entries = parse_central_directory(cd)?;
         if self.zip_start != 0 {
             for entry in &mut entries {
@@ -190,7 +193,7 @@ impl Location {
     }
 }
 
-pub fn parse_central_directory(cd: &[u8]) -> Result<Vec<Entry>, SourceError> {
+pub(crate) fn parse_central_directory(cd: &[u8]) -> Result<Vec<Entry>, SourceError> {
     let mut entries = Vec::new();
     let mut p = 0;
     while p + CDH_MIN_LEN <= cd.len() && u32_le(cd, p) == Some(CDH_SIG) {
@@ -203,8 +206,12 @@ pub fn parse_central_directory(cd: &[u8]) -> Result<Vec<Entry>, SourceError> {
         if header_end > cd.len() {
             return Err(invalid("Truncated central directory"));
         }
-        let stored_name = &cd[name_start..name_start + name_len];
-        let extra = &cd[name_start + name_len..name_start + name_len + extra_len];
+        let stored_name = cd
+            .get(name_start..name_start + name_len)
+            .ok_or_else(|| SourceError::Other("invalid cd index".to_owned()))?;
+        let extra = cd
+            .get(name_start + name_len..name_start + name_len + extra_len)
+            .ok_or_else(|| SourceError::Other("invalid cd index".to_owned()))?;
 
         let mut compressed_size =
             u64::from(u32_le(cd, p + CDH_COMPRESSED_SIZE_OFFSET).unwrap_or(0));
@@ -268,14 +275,14 @@ fn extra_field(extra: &[u8], id: u16) -> Option<&[u8]> {
 
 fn unicode_path(field: &[u8], stored_name: &[u8]) -> Option<String> {
     if field.len() < UNICODE_PATH_NAME_OFFSET
-        || field[UNICODE_PATH_VERSION_OFFSET] != UNICODE_PATH_VERSION
+        || *field.get(UNICODE_PATH_VERSION_OFFSET)? != UNICODE_PATH_VERSION
     {
         return None;
     }
     if u64::from(u32_le(field, UNICODE_PATH_NAME_CRC_OFFSET)?) != u64::from(crc32(stored_name)) {
         return None;
     }
-    Some(String::from_utf8_lossy(&field[UNICODE_PATH_NAME_OFFSET..]).into_owned())
+    Some(String::from_utf8_lossy(field.get(UNICODE_PATH_NAME_OFFSET..)?).into_owned())
 }
 
 fn crc32(bytes: &[u8]) -> u32 {
@@ -293,14 +300,18 @@ fn crc32(bytes: &[u8]) -> u32 {
     !crc
 }
 
-pub fn data_range(local_header_offset: u64, compressed_size: u64) -> (u64, u64) {
+pub(crate) fn data_range(local_header_offset: u64, compressed_size: u64) -> (u64, u64) {
     (
         local_header_offset,
         local_header_offset + MAX_LOCAL_FILE_HEADER + compressed_size,
     )
 }
 
-pub fn read_entry(body: &[u8], compressed_size: u64, method: u16) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn read_entry(
+    body: &[u8],
+    compressed_size: u64,
+    method: u16,
+) -> Result<Vec<u8>, SourceError> {
     if method != METHOD_STORED && method != METHOD_DEFLATE {
         return Err(invalid("Unsupported ZIP method"));
     }
@@ -333,15 +344,29 @@ mod tests {
         let mut cd = Vec::new();
         for (name, method, compressed_size, offset) in entries {
             let mut header = vec![0u8; CDH_MIN_LEN];
-            header[0..4].copy_from_slice(&CDH_SIG.to_le_bytes());
-            header[CDH_METHOD_OFFSET..CDH_METHOD_OFFSET + 2].copy_from_slice(&method.to_le_bytes());
-            header[CDH_COMPRESSED_SIZE_OFFSET..CDH_COMPRESSED_SIZE_OFFSET + 4]
+            header
+                .get_mut(0..4)
+                .unwrap()
+                .copy_from_slice(&CDH_SIG.to_le_bytes());
+            header
+                .get_mut(CDH_METHOD_OFFSET..CDH_METHOD_OFFSET + 2)
+                .unwrap()
+                .copy_from_slice(&method.to_le_bytes());
+            header
+                .get_mut(CDH_COMPRESSED_SIZE_OFFSET..CDH_COMPRESSED_SIZE_OFFSET + 4)
+                .unwrap()
                 .copy_from_slice(&compressed_size.to_le_bytes());
-            header[CDH_UNCOMPRESSED_SIZE_OFFSET..CDH_UNCOMPRESSED_SIZE_OFFSET + 4]
+            header
+                .get_mut(CDH_UNCOMPRESSED_SIZE_OFFSET..CDH_UNCOMPRESSED_SIZE_OFFSET + 4)
+                .unwrap()
                 .copy_from_slice(&compressed_size.to_le_bytes());
-            header[CDH_NAME_LEN_OFFSET..CDH_NAME_LEN_OFFSET + 2]
+            header
+                .get_mut(CDH_NAME_LEN_OFFSET..CDH_NAME_LEN_OFFSET + 2)
+                .unwrap()
                 .copy_from_slice(&u16::try_from(name.len()).unwrap().to_le_bytes());
-            header[CDH_LOCAL_HEADER_START_OFFSET..CDH_LOCAL_HEADER_START_OFFSET + 4]
+            header
+                .get_mut(CDH_LOCAL_HEADER_START_OFFSET..CDH_LOCAL_HEADER_START_OFFSET + 4)
+                .unwrap()
                 .copy_from_slice(&offset.to_le_bytes());
             cd.extend_from_slice(&header);
             cd.extend_from_slice(name.as_bytes());
@@ -351,10 +376,17 @@ mod tests {
 
     fn build_eocd(cd_size: u32, cd_offset: u32) -> Vec<u8> {
         let mut record = vec![0u8; EOCD_MIN_LEN];
-        record[0..4].copy_from_slice(&EOCD_SIG.to_le_bytes());
-        record[EOCD_CD_SIZE_OFFSET..EOCD_CD_SIZE_OFFSET + 4]
+        record
+            .get_mut(0..4)
+            .unwrap()
+            .copy_from_slice(&EOCD_SIG.to_le_bytes());
+        record
+            .get_mut(EOCD_CD_SIZE_OFFSET..EOCD_CD_SIZE_OFFSET + 4)
+            .unwrap()
             .copy_from_slice(&cd_size.to_le_bytes());
-        record[EOCD_CD_START_OFFSET..EOCD_CD_START_OFFSET + 4]
+        record
+            .get_mut(EOCD_CD_START_OFFSET..EOCD_CD_START_OFFSET + 4)
+            .unwrap()
             .copy_from_slice(&cd_offset.to_le_bytes());
         record
     }
@@ -370,9 +402,12 @@ mod tests {
         let location = locate_central_directory(&tail, u64::try_from(tail.len()).unwrap()).unwrap();
         let directory = location.parse(&cd).unwrap();
         assert_eq!(directory.entries.len(), 2);
-        assert_eq!(directory.entries[1].name, "2_002.jpg");
-        assert_eq!(directory.entries[1].compressed_size, 1_357_976);
-        assert_eq!(directory.entries[1].local_header_offset, 1_273_588);
+        assert_eq!(directory.entries.get(1).unwrap().name, "2_002.jpg");
+        assert_eq!(directory.entries.get(1).unwrap().compressed_size, 1_357_976);
+        assert_eq!(
+            directory.entries.get(1).unwrap().local_header_offset,
+            1_273_588
+        );
     }
 
     #[test]
@@ -384,8 +419,11 @@ mod tests {
     fn stored_entries_are_read_past_the_local_header() {
         let payload = b"hello";
         let mut body = vec![0u8; LFH_MIN_LEN];
-        body[0..4].copy_from_slice(&LFH_SIG.to_le_bytes());
-        body[LFH_NAME_LEN_OFFSET..LFH_NAME_LEN_OFFSET + 2]
+        body.get_mut(0..4)
+            .unwrap()
+            .copy_from_slice(&LFH_SIG.to_le_bytes());
+        body.get_mut(LFH_NAME_LEN_OFFSET..LFH_NAME_LEN_OFFSET + 2)
+            .unwrap()
             .copy_from_slice(&u16::try_from(5).unwrap().to_le_bytes());
         body.extend_from_slice(b"a.jpg");
         body.extend_from_slice(payload);
@@ -397,7 +435,9 @@ mod tests {
     fn deflated_entries_are_inflated() {
         let payload = miniz_oxide::deflate::compress_to_vec(b"{\"a\":1}", 6);
         let mut body = vec![0u8; LFH_MIN_LEN];
-        body[0..4].copy_from_slice(&LFH_SIG.to_le_bytes());
+        body.get_mut(0..4)
+            .unwrap()
+            .copy_from_slice(&LFH_SIG.to_le_bytes());
         body.extend_from_slice(&payload);
         let read =
             read_entry(&body, u64::try_from(payload.len()).unwrap(), METHOD_DEFLATE).unwrap();

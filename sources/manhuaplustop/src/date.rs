@@ -6,7 +6,7 @@ use regex::Regex;
 static RELATIVE_DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^(\d+)([smhdwMy]) ago\z").ok());
 
-pub fn parse_relative_date(date: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(date: &str, now_ms: i64) -> i64 {
     let Some(regex) = RELATIVE_DATE_RE.as_ref() else {
         return 0;
     };

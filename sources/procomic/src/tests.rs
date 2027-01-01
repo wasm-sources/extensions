@@ -20,13 +20,13 @@ impl Http for Mock {
         let (code, body) = self
             .responses
             .lock()
-            .map_err(|_| error("Responses poisoned"))?
+            .map_err(|_error| error("Responses poisoned"))?
             .pop_front()
             .ok_or_else(|| error("Unexpected request"))?;
         let url = request.url.clone();
         self.requests
             .lock()
-            .map_err(|_| error("Requests poisoned"))?
+            .map_err(|_error| error("Requests poisoned"))?
             .push(request);
         Ok(Response {
             code,
@@ -54,7 +54,11 @@ fn fixture(
         responses: std::sync::Mutex::new(responses.into()),
         requests: std::sync::Mutex::default(),
     });
-    let source = ProComic::new(Net::Host(mock.clone()), view.clone(), || 1_798_308_152_046);
+    let source = ProComic::new(
+        Net::Host(Arc::<Mock>::clone(&mock)),
+        Arc::<TapeWebView>::clone(&view),
+        || 1_798_308_152_046,
+    );
     (source, view, mock)
 }
 fn step(call: Call, v: Value) -> WebViewStep {
@@ -131,7 +135,7 @@ async fn turnstile_retries_listing_and_caches_token() {
     s.latest(1).await.unwrap();
     v.verify().unwrap();
     let requests = m.requests.lock().unwrap();
-    assert_eq!(requests[0].url, requests[1].url);
+    assert_eq!(requests.first().unwrap().url, requests.get(1).unwrap().url);
     assert_eq!(requests.len(), 3);
     for (i, r) in requests.iter().enumerate() {
         assert_eq!(
@@ -173,7 +177,9 @@ async fn filter_query_and_genre_matching() {
         ],
     );
     assert_eq!(s.filters().await.unwrap().len(), 6);
-    assert!(matches!(&s.filters().await.unwrap()[4],Filter::Group{filters,..} if filters.len()==2));
+    assert!(
+        matches!(s.filters().await.unwrap().get(4).unwrap(),Filter::Group{filters,..} if filters.len()==2)
+    );
     let changes = [
         selection(0, 3),
         selection(1, 4),
@@ -184,8 +190,8 @@ async fn filter_query_and_genre_matching() {
     ];
     let page = s.search(1, "my book", &changes).await.unwrap();
     assert_eq!(page.mangas.len(), 1);
-    assert_eq!(page.mangas[0].url, "1");
-    let url = Url::parse(&m.requests.lock().unwrap()[1].url).unwrap();
+    assert_eq!(page.mangas.first().unwrap().url, "1");
+    let url = Url::parse(&m.requests.lock().unwrap().get(1).unwrap().url).unwrap();
     assert_eq!(
         url.query_pairs().collect::<Vec<_>>(),
         [
@@ -216,13 +222,23 @@ async fn discovers_ordered_pages_and_remembers_mirror() {
     let (s, v, m) = fixture(steps, vec![(200, vec![1, 2])]);
     let pages = s.page_list(&chapter()).await.unwrap();
     assert_eq!(pages.len(), 2);
-    assert_eq!(pages[0].image_url.as_deref(), Some(FIRST));
-    assert_eq!(pages[1].image_url.as_deref(), Some(SECOND));
-    assert_eq!(pages[1].index, 1);
+    assert_eq!(pages.first().unwrap().image_url.as_deref(), Some(FIRST));
+    assert_eq!(pages.get(1).unwrap().image_url.as_deref(), Some(SECOND));
+    assert_eq!(pages.get(1).unwrap().index, 1);
     assert_eq!(s.base(), MIRROR);
-    assert_eq!(s.fetch_image(&pages[0], None).await.unwrap().body, [1, 2]);
+    assert_eq!(
+        s.fetch_image(pages.first().unwrap(), None)
+            .await
+            .unwrap()
+            .body,
+        [1, 2]
+    );
     assert!(
-        m.requests.lock().unwrap()[0]
+        m.requests
+            .lock()
+            .unwrap()
+            .first()
+            .unwrap()
             .headers
             .contains(&("Referer".into(), format!("{MIRROR}/")))
     );
@@ -274,7 +290,7 @@ async fn stitches_png_and_jpeg_on_white_canvas() {
     );
     let pages = s.page_list(&chapter()).await.unwrap();
     v.verify().unwrap();
-    let result = s.fetch_image(&pages[0], None).await.unwrap();
+    let result = s.fetch_image(pages.first().unwrap(), None).await.unwrap();
     assert_eq!(result.content_type, "image/jpeg");
     assert_eq!(
         image::guess_format(&result.body).unwrap(),
@@ -282,9 +298,9 @@ async fn stitches_png_and_jpeg_on_white_canvas() {
     );
     let img = image::load_from_memory(&result.body).unwrap().to_rgb8();
     assert_eq!(img.dimensions(), (32, 32));
-    assert!(img[(8, 8)][0] > 245 && img[(8, 8)][2] < 10);
-    assert!(img[(24, 24)][2] > 245 && img[(24, 24)][0] < 10);
-    assert!(img[(8, 24)].0.iter().all(|v| *v > 245));
+    assert!(img.get_pixel(8, 8).0[0] > 245 && img.get_pixel(8, 8).0[2] < 10);
+    assert!(img.get_pixel(24, 24).0[2] > 245 && img.get_pixel(24, 24).0[0] < 10);
+    assert!(img.get_pixel(8, 24).0.iter().all(|v| *v > 245));
 }
 
 #[tokio::test]
@@ -304,10 +320,16 @@ async fn chapter_link_resolves_content_on_primary_host() {
         .search(1, "https://procomic.net/en/chapter/book-1-7", &[])
         .await
         .unwrap();
-    assert_eq!(page.mangas[0].url, "42");
+    assert_eq!(page.mangas.first().unwrap().url, "42");
     let requests = m.requests.lock().unwrap();
-    assert_eq!(requests[0].url, format!("{BASE}/api/public/chapters/7"));
-    assert_eq!(requests[1].url, format!("{BASE}/api/public/content/42"));
+    assert_eq!(
+        requests.first().unwrap().url,
+        format!("{BASE}/api/public/chapters/7")
+    );
+    assert_eq!(
+        requests.get(1).unwrap().url,
+        format!("{BASE}/api/public/content/42")
+    );
     v.verify().unwrap();
 }
 
@@ -332,16 +354,16 @@ async fn backfills_type_and_respects_locked_preference() {
     };
     let update = s.manga_update(manga, vec![], false, true).await.unwrap();
     assert_eq!(update.chapters, Vec::<SChapter>::new());
-    assert_eq!(update.manga.memo["type"], "manga");
+    assert_eq!(*update.manga.memo.get("type").unwrap(), "manga");
     s.set_preference(0, PrefValue::Bool(true)).await.unwrap();
     let update = s
         .manga_update(update.manga, vec![], false, true)
         .await
         .unwrap();
     assert_eq!(update.chapters.len(), 1);
-    assert!(update.chapters[0].name.contains('🔒'));
+    assert!(update.chapters.first().unwrap().name.contains('🔒'));
     assert_eq!(
-        m.requests.lock().unwrap()[1].url,
+        m.requests.lock().unwrap().get(1).unwrap().url,
         format!("{BASE}/api/public/manga/42/chapters?limit=100&order=desc&page=1")
     );
     v.verify().unwrap();
@@ -356,10 +378,10 @@ let data=json!({"meta":{"page":page,"pages":3},"data":[{"id":page,"title":"Book"
 }).collect();
     let (s, v, m) = fixture(vec![], responses);
     let first = s.latest(1).await.unwrap();
-    assert_eq!(first.mangas[0].url, "2");
+    assert_eq!(first.mangas.first().unwrap().url, "2");
     assert!(first.has_next_page);
     let last = s.latest(2).await.unwrap();
-    assert_eq!(last.mangas[0].url, "3");
+    assert_eq!(last.mangas.first().unwrap().url, "3");
     assert!(!last.has_next_page);
     for (i, r) in m.requests.lock().unwrap().iter().enumerate() {
         assert_eq!(

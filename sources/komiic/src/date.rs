@@ -1,6 +1,6 @@
 use chrono::DateTime;
 
-pub fn parse_required(text: &str) -> Option<i64> {
+pub(crate) fn parse_required(text: &str) -> Option<i64> {
     DateTime::parse_from_rfc3339(text)
         .ok()
         .map(|date| date.timestamp_millis())

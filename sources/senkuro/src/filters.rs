@@ -56,14 +56,14 @@ const LABEL_GROUPS: [(&str, &str); 5] = [
 ];
 
 #[derive(Clone, Debug)]
-pub struct LabelFilter {
+pub(crate) struct LabelFilter {
     pub name: String,
     pub slug: String,
     pub root_id: String,
 }
 
 #[must_use]
-pub fn labels_from_dto(labels: Vec<LabelDto>) -> Vec<LabelFilter> {
+pub(crate) fn labels_from_dto(labels: Vec<LabelDto>) -> Vec<LabelFilter> {
     let mut out: Vec<LabelFilter> = labels
         .into_iter()
         .map(|label| {
@@ -87,7 +87,7 @@ pub fn labels_from_dto(labels: Vec<LabelDto>) -> Vec<LabelFilter> {
 }
 
 #[must_use]
-pub fn filter_fetch_hint(lang: &str) -> &'static str {
+pub(crate) fn filter_fetch_hint(lang: &str) -> &'static str {
     match lang {
         "ru" => "Нажмите «Сбросить», чтобы загрузить фильтры",
         _ => "Tap 'Reset' to load filters",
@@ -95,7 +95,7 @@ pub fn filter_fetch_hint(lang: &str) -> &'static str {
 }
 
 #[must_use]
-pub fn mirror_title(lang: &str) -> &'static str {
+pub(crate) fn mirror_title(lang: &str) -> &'static str {
     match lang {
         "ru" => "Домен",
         _ => "Preferred Mirror",
@@ -116,7 +116,7 @@ fn tri_group(name: &str, items: &[(&str, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn build_filter_list(lang: &str, labels: Option<&[LabelFilter]>) -> Vec<Filter> {
+pub(crate) fn build_filter_list(lang: &str, labels: Option<&[LabelFilter]>) -> Vec<Filter> {
     let mut filters = vec![
         Filter::Sort {
             name: "Сортировка".to_owned(),
@@ -191,7 +191,7 @@ fn collect_static_exclude_include(
 }
 
 #[must_use]
-pub fn apply_filters(
+pub(crate) fn apply_filters(
     changes: &[FilterChange],
     labels: Option<&[LabelFilter]>,
     query: &str,
@@ -290,9 +290,9 @@ mod tests {
     fn filter_list_without_cache_appends_separator_and_ru_hint() {
         let filters = build_filter_list("ru", None);
         assert_eq!(filters.len(), 8);
-        assert!(matches!(&filters[6], Filter::Separator { name } if name.is_empty()));
+        assert!(matches!(filters.get(6).unwrap(), Filter::Separator { name } if name.is_empty()));
         assert!(matches!(
-            &filters[7],
+            filters.get(7).unwrap(),
             Filter::Header { name } if name == "Нажмите «Сбросить», чтобы загрузить фильтры"
         ));
     }
@@ -319,14 +319,24 @@ mod tests {
         ]);
         let filters = build_filter_list("ru", Some(&labels));
         assert_eq!(filters.len(), 11);
-        match &filters[6] {
+        match filters.get(6).unwrap() {
             Filter::Group { name, filters } => {
                 assert_eq!(name, "Темы");
                 assert_eq!(filters.len(), 2);
-                assert!(matches!(&filters[0], Filter::TriState { name, .. } if name == "Боевик"));
-                assert!(matches!(&filters[1], Filter::TriState { name, .. } if name == "Драма"));
+                assert!(
+                    matches!(filters.first().unwrap(), Filter::TriState { name, .. } if name == "Боевик")
+                );
+                assert!(
+                    matches!(filters.get(1).unwrap(), Filter::TriState { name, .. } if name == "Драма")
+                );
             }
-            other => panic!("expected group, got {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }) => panic!("expected group, got {other:?}"),
         }
     }
 

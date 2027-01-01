@@ -1,6 +1,6 @@
 const INLINE_CHARS: [char; 6] = ['\\', '*', '_', '[', ']', '<'];
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_syntax(input))
 }
 
@@ -83,7 +83,7 @@ fn escape_backticks(text: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
@@ -97,12 +97,12 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn description(self, text: Option<&str>) -> Self {
+    pub(crate) fn description(self, text: Option<&str>) -> Self {
         self.add(text.map(|text| escape_markdown(text.trim())))
     }
 
     #[must_use]
-    pub fn alt_titles(self, titles: &[String], label: &str) -> Self {
+    pub(crate) fn alt_titles(self, titles: &[String], label: &str) -> Self {
         let mut seen: Vec<&str> = Vec::new();
         for title in titles {
             let title = title.trim();
@@ -122,7 +122,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
     }

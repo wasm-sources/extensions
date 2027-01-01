@@ -1,4 +1,4 @@
-pub const AD: &str = r"(function(){
+pub(crate) const AD: &str = r"(function(){
     if (window.aclib) return;
     window.aclib = {
         runPop: function runPop(){},
@@ -9,7 +9,7 @@ pub const AD: &str = r"(function(){
     };
 })();";
 
-pub const PAGINATED_HOOK: &str = r"(function(){
+pub(crate) const PAGINATED_HOOK: &str = r"(function(){
     if (window.__japscanHooked) return;
     window.__japscanHooked = true;
     var drawn = 0;
@@ -36,7 +36,7 @@ pub const PAGINATED_HOOK: &str = r"(function(){
     } catch(e) {}
 })();";
 
-pub const STRIP_HOOK: &str = r"(function(){
+pub(crate) const STRIP_HOOK: &str = r"(function(){
     try {
         var nativeLog = console.log.bind(console);
         window.__jlog = function(){ try { nativeLog.apply(console, arguments); } catch(e) {} };
@@ -178,7 +178,7 @@ pub const STRIP_HOOK: &str = r"(function(){
     window.__jlog('[japscan] hooks installed');
 })();";
 
-pub const PAGINATED_DRIVER: &str = r#"void (async function(){
+pub(crate) const PAGINATED_DRIVER: &str = r#"void (async function(){
     if (window.__japscanDriverStarted) return;
     window.__japscanDriverStarted = true;
     var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
@@ -277,7 +277,7 @@ pub const PAGINATED_DRIVER: &str = r#"void (async function(){
     }
 })();"#;
 
-pub const STRIP_DRIVER: &str = r#"void (async function(){
+pub(crate) const STRIP_DRIVER: &str = r#"void (async function(){
     if (window.__japscanDriverStarted) return;
     window.__japscanDriverStarted = true;
     var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };

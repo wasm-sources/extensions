@@ -2,14 +2,14 @@ use ext_common::api::{SChapter, SManga};
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub message: String,
     pub data: Option<T>,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaListBody<'a> {
+pub(crate) struct MangaListBody<'a> {
     pub page_num: i32,
     pub page_size: i32,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -25,7 +25,7 @@ pub struct MangaListBody<'a> {
 }
 
 #[derive(Deserialize)]
-pub struct MangaPageDto {
+pub(crate) struct MangaPageDto {
     pub records: Vec<MangaDto>,
     pub current: i64,
     pub pages: i64,
@@ -33,7 +33,7 @@ pub struct MangaPageDto {
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: i64,
     title: String,
     cover: Option<String>,
@@ -46,7 +46,7 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self, api_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, api_url: &str) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.title.clone()),
@@ -66,14 +66,14 @@ impl MangaDto {
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i64,
     title: String,
     update_time: Option<String>,
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.id.to_string(),
             name: self.title.clone(),
@@ -84,24 +84,24 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub chapters: Vec<FileDto>,
 }
 
 #[derive(Deserialize)]
-pub struct FileDto {
+pub(crate) struct FileDto {
     pub url: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct CategoryDto {
+pub(crate) struct CategoryDto {
     pub key: String,
     pub label: String,
     pub value: Vec<CategoryOptionDto>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct CategoryOptionDto {
+pub(crate) struct CategoryOptionDto {
     pub label: String,
     pub value: String,
 }

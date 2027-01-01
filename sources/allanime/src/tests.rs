@@ -29,6 +29,7 @@ impl Http for ReaderHttp {
             json!({"data":{"tobeparsed":"encrypted"}})
         };
         requests.push(body);
+        drop(requests);
         Ok(Response {
             url: request.url,
             code: 200,
@@ -117,7 +118,11 @@ async fn run_reader(
     }
     let view = Arc::new(TapeWebView::new(WebViewTape { sessions }));
     let http = Arc::new(ReaderHttp::default());
-    let source = AllManga::new(Net::Host(http.clone()), view.clone(), || 321_123);
+    let source = AllManga::new(
+        Net::Host(Arc::<ReaderHttp>::clone(&http)),
+        Arc::<TapeWebView>::clone(&view),
+        || 321_123,
+    );
     let chapter = SChapter {
         url: "/read/abc/slug/chapter-12.5-sub".into(),
         ..SChapter::default()
@@ -133,25 +138,31 @@ async fn turnstile_retries_once_and_closes_every_session() {
     let pages = pages.unwrap();
     assert_eq!(pages.len(), 2);
     assert_eq!(
-        pages[0].image_url.as_deref(),
+        pages.first().unwrap().image_url.as_deref(),
         Some("https://cdn.test/book/01.jpg")
     );
     assert_eq!(
-        pages[1].image_url.as_deref(),
+        pages.get(1).unwrap().image_url.as_deref(),
         Some("https://cdn.test/02.jpg")
     );
-    assert_eq!(pages[1].index, 1);
+    assert_eq!(pages.get(1).unwrap().index, 1);
     assert_eq!(requests.len(), 2);
     assert_eq!(
-        requests[0]["variables"],
+        *requests.first().unwrap().get("variables").unwrap(),
         json!({"chapterString":"12.5","mangaId":"abc","translationType":"sub","limit":10,"offset":0})
     );
     assert_eq!(
-        requests[0]["extensions"],
+        *requests.first().unwrap().get("extensions").unwrap(),
         json!({"k":"k9","aaReq":"signature"})
     );
     assert_eq!(
-        requests[1]["extensions"]["captcha"],
+        *requests
+            .get(1)
+            .unwrap()
+            .get("extensions")
+            .unwrap()
+            .get("captcha")
+            .unwrap(),
         json!({"token":"token","provider":"turnstile1"})
     );
 }
@@ -204,9 +215,12 @@ fn filters_exclude_include_and_omit_defaults() {
 fn order_titles_and_legacy_urls() {
     let update=parse::update(&json!({"manga":{"_id":"abc","name":"Title","availableChaptersDetail":{"sub":["2","1.50"]},"pageStatus":{"userScoreCount":2,"userScoreAverValue":8.6}},"episodeInfos":[{"episodeIdNum":"1.5","notes":"Part 1.5"},{"episodeIdNum":2,"notes":"Finale"}]}),"abc",Some("slug")).unwrap();
     assert_eq!(update.manga.description.as_deref(), Some("★★★★✬ 8.6 (2)"));
-    assert_eq!(update.chapters[0].name, "Chapter 2: Finale");
-    assert_eq!(update.chapters[1].name, "Chapter 1.5");
-    assert_eq!(update.chapters[1].url, "/read/abc/slug/chapter-1.5-sub");
+    assert_eq!(update.chapters.first().unwrap().name, "Chapter 2: Finale");
+    assert_eq!(update.chapters.get(1).unwrap().name, "Chapter 1.5");
+    assert_eq!(
+        update.chapters.get(1).unwrap().url,
+        "/read/abc/slug/chapter-1.5-sub"
+    );
     assert_eq!(
         deep_link(&Url::parse("https://allmanga.to/read/a%20b/chapter-1").unwrap()).as_deref(),
         Some("a b")
@@ -224,7 +238,11 @@ fn order_titles_and_legacy_urls() {
 #[tokio::test]
 async fn preferences_and_modern_urls() {
     let view = Arc::new(TapeWebView::new(WebViewTape::default()));
-    let source = AllManga::new(Net::Tape(std::path::PathBuf::new()), view.clone(), || 0);
+    let source = AllManga::new(
+        Net::Tape(std::path::PathBuf::new()),
+        Arc::<TapeWebView>::clone(&view),
+        || 0,
+    );
     source
         .set_preference(1, PrefValue::Bool(true))
         .await
@@ -233,8 +251,14 @@ async fn preferences_and_modern_urls() {
         .set_preference(0, PrefValue::Text("480".into()))
         .await
         .unwrap();
-    assert_eq!(json!(prefs)[0]["currentValue"], "480");
-    assert_eq!(json!(prefs)[1]["currentValue"], true);
+    assert_eq!(
+        *json!(prefs).get(0).unwrap().get("currentValue").unwrap(),
+        "480"
+    );
+    assert_eq!(
+        *json!(prefs).get(1).unwrap().get("currentValue").unwrap(),
+        true
+    );
     let manga = SManga {
         url: "/manga/abc".into(),
         ..SManga::default()
@@ -250,7 +274,7 @@ async fn preferences_and_modern_urls() {
         Some("https://mkissa.to/manga/abc?fromSearch=1")
     );
     assert_eq!(
-        chapters[0].as_deref(),
+        chapters.first().unwrap().as_deref(),
         Some("https://mkissa.to/manga/abc/chapter-12.5-sub")
     );
     assert_eq!(source.related(&manga).await.unwrap(), Vec::<SManga>::new());

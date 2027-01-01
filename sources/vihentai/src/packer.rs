@@ -16,7 +16,7 @@ fn error(message: &str) -> SourceError {
     SourceError::Other(message.to_owned())
 }
 
-pub fn extract_image_urls(script: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn extract_image_urls(script: &str) -> Result<Vec<String>, SourceError> {
     Ok(image_urls(&unpack(script)?))
 }
 
@@ -48,10 +48,10 @@ fn unpack(script: &str) -> Result<String, SourceError> {
     let charset = group(3)?;
     let offset: i64 = group(4)?
         .parse()
-        .map_err(|_| error("bad packed script offset"))?;
+        .map_err(|_error| error("bad packed script offset"))?;
     let base: usize = group(5)?
         .parse()
-        .map_err(|_| error("bad packed script base"))?;
+        .map_err(|_error| error("bad packed script base"))?;
     let charset_chars: Vec<char> = charset.chars().collect();
     let delimiter = *charset_chars
         .get(base)
@@ -61,8 +61,17 @@ fn unpack(script: &str) -> Result<String, SourceError> {
     let mut index = 0;
     while index < data_chars.len() {
         let mut segment = String::new();
-        while index < data_chars.len() && data_chars[index] != delimiter {
-            segment.push(data_chars[index]);
+        while index < data_chars.len()
+            && *data_chars
+                .get(index)
+                .ok_or_else(|| SourceError::Other("invalid data_chars index".to_owned()))?
+                != delimiter
+        {
+            segment.push(
+                *data_chars
+                    .get(index)
+                    .ok_or_else(|| SourceError::Other("invalid data_chars index".to_owned()))?,
+            );
             index += 1;
         }
         index += 1;

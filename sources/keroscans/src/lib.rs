@@ -316,7 +316,7 @@ fn build_genre(
             .into_iter()
             .map(|text| {
                 text.split_once('#')
-                    .map_or(text.clone(), |(_, tail)| tail.trim().to_owned())
+                    .map_or_else(|| text.clone(), |(_, tail)| tail.trim().to_owned())
             })
             .filter(|text| !text.is_empty()),
     );
@@ -617,7 +617,7 @@ impl Source for Keroscans {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

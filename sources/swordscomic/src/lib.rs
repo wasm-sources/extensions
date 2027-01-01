@@ -145,7 +145,7 @@ fn uri_encode(value: &str) -> String {
         if character.is_ascii_alphanumeric() || "_-!.~'()*".contains(character) {
             out.push(character);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -314,7 +314,7 @@ impl Source for SwordsComic {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -367,11 +367,11 @@ mod tests {
         let pages = parse_pages(&doc, &base).expect("pages");
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://swordscomic.com/media/page.png")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("http://tachiyomi-lib-textinterceptor//Line%20one")
         );
     }

@@ -23,28 +23,28 @@ static SINGLE_QUOTE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"
 static BLOCK_CC_ARG_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\{.*\}").ok());
 
 #[derive(Deserialize)]
-pub struct Sl {
+pub(crate) struct Sl {
     pub e: Option<i64>,
     pub m: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Comic {
+pub(crate) struct Comic {
     pub files: Option<Vec<String>>,
     pub path: Option<String>,
     pub sl: Option<Sl>,
 }
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     normalise(&el.text().collect::<String>())
 }
 
-pub fn normalise(raw: &str) -> String {
+pub(crate) fn normalise(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let mut space = false;
     for ch in raw.chars() {
@@ -77,11 +77,11 @@ fn is_invisible(ch: char) -> bool {
     )
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     normalise(&el.text().collect::<String>())
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> Option<String> {
     let value = el
         .attr(attr)
         .map(str::trim)
@@ -142,7 +142,7 @@ fn search_manga_from_element(el: ElementRef<'_>, base: &Url) -> Result<SManga, S
     Ok(manga)
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), SourceError> {
     let item_sel = parse_selector("ul#contList > li")?;
     let next_sel = parse_selector("span.current + a")?;
     let mut mangas = Vec::new();
@@ -152,7 +152,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), S
     Ok((mangas, doc.select(&next_sel).next().is_some()))
 }
 
-pub fn parse_search(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), SourceError> {
+pub(crate) fn parse_search(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), SourceError> {
     let item_sel = parse_selector("div.book-result > ul > li")?;
     let next_sel = parse_selector("span.current + a")?;
     let mut mangas = Vec::new();
@@ -162,7 +162,7 @@ pub fn parse_search(doc: &Html, base: &Url) -> Result<(Vec<SManga>, bool), Sourc
     Ok((mangas, doc.select(&next_sel).next().is_some()))
 }
 
-pub fn parse_rank(doc: &Html) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_rank(doc: &Html) -> Result<Vec<SManga>, SourceError> {
     let item_sel = parse_selector("td.rank-title")?;
     let link_sel = parse_selector("a")?;
     let mut mangas = Vec::new();
@@ -208,7 +208,7 @@ fn span_links_text(doc: &Html, needles: &[&str]) -> Result<String, SourceError> 
     Ok(text)
 }
 
-pub fn manga_url(doc: &Html) -> Option<String> {
+pub(crate) fn manga_url(doc: &Html) -> Option<String> {
     let sel =
         parse_selector("div.book-detail > ul.detail-list > li.status > span > a.blue").ok()?;
     doc.select(&sel)
@@ -217,7 +217,7 @@ pub fn manga_url(doc: &Html) -> Option<String> {
         .map(str::to_owned)
 }
 
-pub fn apply_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
+pub(crate) fn apply_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), SourceError> {
     let title_sel = parse_selector("div.book-title > h1:nth-child(1)")?;
     let intro_sel = parse_selector("div#intro-all")?;
     let cover_sel = parse_selector("p.hcover > img")?;
@@ -250,7 +250,7 @@ fn parse_date(text: &str) -> i64 {
     })
 }
 
-pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let section_sel = parse_selector("[id^=\"chapter-list-\"]")?;
     let ul_sel = parse_selector("ul")?;
     let link_sel = parse_selector("li > a.status0")?;
@@ -293,7 +293,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
-pub fn bid(url: &str) -> Option<String> {
+pub(crate) fn bid(url: &str) -> Option<String> {
     NUMBER_RE
         .as_ref()?
         .find(url)
@@ -318,9 +318,10 @@ fn decode_image_json(html: &str) -> Result<Comic, SourceError> {
             format!("'{}'.split('|')", decompress_from_base64(lzs))
         })
         .into_owned();
-    let code = SINGLE_QUOTE_RE
-        .as_ref()
-        .map_or(code.clone(), |re| re.replace_all(&code, "-").into_owned());
+    let code = SINGLE_QUOTE_RE.as_ref().map_or_else(
+        || code.clone(),
+        |re| re.replace_all(&code, "-").into_owned(),
+    );
     let decoded = unpack(&code);
     let block_re = BLOCK_CC_ARG_RE
         .as_ref()
@@ -332,7 +333,7 @@ fn decode_image_json(html: &str) -> Result<Comic, SourceError> {
     serde_json::from_str(json).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn parse_pages(html: &str, image_server: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(html: &str, image_server: &str) -> Result<Vec<Page>, SourceError> {
     let comic = decode_image_json(html)?;
     let path = comic.path.unwrap_or_default();
     let e = comic.sl.as_ref().and_then(|sl| sl.e).unwrap_or(0);

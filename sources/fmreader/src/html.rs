@@ -4,19 +4,19 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
 #[must_use]
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     normalize_ws(&raw)
 }
 
 #[must_use]
-pub fn elements_text<'a>(elements: impl IntoIterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(elements: impl IntoIterator<Item = ElementRef<'a>>) -> String {
     elements
         .into_iter()
         .map(jsoup_text)
@@ -26,20 +26,25 @@ pub fn elements_text<'a>(elements: impl IntoIterator<Item = ElementRef<'a>>) -> 
 }
 
 #[must_use]
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_ws(&raw)
 }
 
 #[must_use]
-pub fn text_excluding_direct_children(el: ElementRef<'_>, skip_tags: &[&str]) -> String {
+pub(crate) fn text_excluding_direct_children(el: ElementRef<'_>, skip_tags: &[&str]) -> String {
     let mut raw = String::new();
     for child in el.children() {
         match child.value() {
@@ -53,7 +58,11 @@ pub fn text_excluding_direct_children(el: ElementRef<'_>, skip_tags: &[&str]) ->
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     normalize_ws(&raw)
@@ -63,7 +72,7 @@ fn normalize_ws(raw: &str) -> String {
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -78,7 +87,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
 }
 
 #[must_use]
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
@@ -86,7 +95,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
 }
 
 #[must_use]
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -104,7 +113,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn select_jsoup<'a>(
+pub(crate) fn select_jsoup<'a>(
     root: ElementRef<'a>,
     selector: &str,
 ) -> Result<Vec<ElementRef<'a>>, SourceError> {
@@ -245,11 +254,11 @@ mod tests {
         let root = doc.root_element();
         let alt = select_jsoup(root, "li:contains(Other names)").unwrap();
         assert_eq!(alt.len(), 1);
-        assert_eq!(own_text(alt[0]), "Other names: Alt 1, Alt 2");
+        assert_eq!(own_text(*alt.first().unwrap()), "Other names: Alt 1, Alt 2");
 
         let genres = select_jsoup(root, "li:has(.fa-tags) a.btn-danger").unwrap();
         assert_eq!(genres.len(), 1);
-        assert_eq!(jsoup_text(genres[0]), "Action");
+        assert_eq!(jsoup_text(*genres.first().unwrap()), "Action");
 
         let desc = select_jsoup(
             root,
@@ -264,7 +273,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(next.len(), 1);
-        assert_eq!(jsoup_text(next[0]), "»");
+        assert_eq!(jsoup_text(*next.first().unwrap()), "»");
     }
 
     #[test]
@@ -275,6 +284,6 @@ mod tests {
         let a = doc.select(&a_sel).next().unwrap();
         let matched = select_jsoup(a, "a").unwrap();
         assert_eq!(matched.len(), 1);
-        assert_eq!(matched[0].attr("href"), Some("/c/1"));
+        assert_eq!(matched.first().unwrap().attr("href"), Some("/c/1"));
     }
 }

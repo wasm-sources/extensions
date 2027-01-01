@@ -15,7 +15,7 @@ static IMAGE_URL_RE: LazyLock<Option<Regex>> =
 
 const IMAGE_KEYS: &[&str] = &["data-src", "data-lazy-src", "src"];
 
-pub fn link_path(link: &str) -> String {
+pub(crate) fn link_path(link: &str) -> String {
     let path = Url::parse(link).map_or_else(|_| String::new(), |url| url.path().to_owned());
     let path = percent_decode(&path);
     if path.trim().is_empty() {
@@ -25,11 +25,11 @@ pub fn link_path(link: &str) -> String {
     }
 }
 
-pub fn list_manga_from_post(post: &Post, base_url: &str) -> Option<SManga> {
+pub(crate) fn list_manga_from_post(post: &Post, base_url: &str) -> Option<SManga> {
     (link_path(&post.link) != "/").then(|| manga_from_post(post, base_url))
 }
 
-pub fn manga_from_post(post: &Post, base_url: &str) -> SManga {
+pub(crate) fn manga_from_post(post: &Post, base_url: &str) -> SManga {
     let mut memo = Map::new();
     memo.insert("post_id".to_owned(), json!(post.id));
     SManga {
@@ -48,7 +48,7 @@ pub fn manga_from_post(post: &Post, base_url: &str) -> SManga {
     }
 }
 
-pub fn chapter_from_post(post: &Post) -> SChapter {
+pub(crate) fn chapter_from_post(post: &Post) -> SChapter {
     let mut memo = Map::new();
     memo.insert("post_id".to_owned(), json!(post.id));
     SChapter {
@@ -62,7 +62,7 @@ pub fn chapter_from_post(post: &Post) -> SChapter {
     }
 }
 
-pub fn title_text(post: &Post) -> String {
+pub(crate) fn title_text(post: &Post) -> String {
     html_to_text(&post.title.rendered)
 }
 
@@ -101,7 +101,7 @@ fn thumbnail_url(post: &Post, base_url: &str) -> Option<String> {
         })
 }
 
-pub fn image_urls(html: &str, base_url: &str) -> Vec<String> {
+pub(crate) fn image_urls(html: &str, base_url: &str) -> Vec<String> {
     if html.trim().is_empty() {
         return Vec::new();
     }

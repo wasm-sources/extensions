@@ -4,11 +4,11 @@ use ext_common::api::SourceError;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Manifest {
+pub(crate) struct Manifest {
     d: String,
 }
 
-pub fn decode_urls(manifest: &Manifest, key: &[u8]) -> Result<Vec<String>, SourceError> {
+pub(crate) fn decode_urls(manifest: &Manifest, key: &[u8]) -> Result<Vec<String>, SourceError> {
     if key.is_empty() {
         return Err(SourceError::Other("manifest key is empty".to_owned()));
     }
@@ -26,14 +26,16 @@ pub fn decode_urls(manifest: &Manifest, key: &[u8]) -> Result<Vec<String>, Sourc
         .decode(normalized)
         .map_err(|error| SourceError::Other(format!("manifest base64: {error}")))?;
     for (index, byte) in bytes.iter_mut().enumerate() {
-        *byte ^= key[index % key.len()];
+        *byte ^= *key
+            .get(index % key.len())
+            .ok_or_else(|| SourceError::Other("invalid key index".to_owned()))?;
     }
     let text = String::from_utf8_lossy(&bytes);
     serde_json::from_str(&text)
         .map_err(|error| SourceError::Other(format!("manifest json: {error}")))
 }
 
-pub fn parse_manifest(raw: &str) -> Result<Manifest, SourceError> {
+pub(crate) fn parse_manifest(raw: &str) -> Result<Manifest, SourceError> {
     serde_json::from_str(raw).map_err(|error| SourceError::Other(format!("manifest: {error}")))
 }
 
@@ -47,7 +49,7 @@ mod tests {
         let json = serde_json::to_string(urls).unwrap_or_default();
         let mut bytes = json.into_bytes();
         for (index, byte) in bytes.iter_mut().enumerate() {
-            *byte ^= key[index % key.len()];
+            *byte ^= *key.get(index % key.len()).unwrap();
         }
         Manifest {
             d: STANDARD.encode(bytes).replace('+', "-").replace('/', "_"),

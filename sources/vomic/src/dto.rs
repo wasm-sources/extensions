@@ -6,14 +6,14 @@ use serde_json::Map;
 use crate::date::{group_digits, parse_date_time};
 
 #[derive(Deserialize)]
-pub struct Envelope<T> {
+pub(crate) struct Envelope<T> {
     data: Option<T>,
     code: Option<i32>,
     message: Option<String>,
 }
 
 impl<T> Envelope<T> {
-    pub fn result(self) -> Result<T, SourceError> {
+    pub(crate) fn result(self) -> Result<T, SourceError> {
         if self.code != Some(200) {
             let message = self
                 .message
@@ -28,14 +28,14 @@ impl<T> Envelope<T> {
 }
 
 #[derive(Deserialize)]
-pub struct LoginResult {
+pub(crate) struct LoginResult {
     token: Option<String>,
     code: Option<i32>,
     message: Option<String>,
 }
 
 impl LoginResult {
-    pub fn result(self) -> Result<String, SourceError> {
+    pub(crate) fn result(self) -> Result<String, SourceError> {
         match self.token {
             Some(token) if self.code == Some(200) => Ok(token),
             _ => {
@@ -51,13 +51,13 @@ impl LoginResult {
 }
 
 #[derive(serde::Serialize)]
-pub struct LoginPayload<'a> {
+pub(crate) struct LoginPayload<'a> {
     pub identity: &'a str,
     pub password: &'a str,
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     id: i32,
     name: String,
     intro: Option<String>,
@@ -79,7 +79,7 @@ pub struct Manga {
 
 impl Manga {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut genre: Vec<String> = self.cat.iter().map(|cat| cat.name.clone()).collect();
         genre.extend(self.tag.iter().map(|tag| tag.name.clone()));
         if let Some(tags) = &self.tags {
@@ -122,7 +122,7 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn chapters(&self) -> Vec<SChapter> {
         self.chapter_list
             .iter()
             .flat_map(|group| group.values.iter())
@@ -132,25 +132,25 @@ impl Manga {
 }
 
 #[derive(Deserialize)]
-pub struct Category {
+pub(crate) struct Category {
     #[expect(dead_code, reason = "the original DTO parses it without using it")]
     pub id: i32,
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangaTag {
+pub(crate) struct MangaTag {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterGroup {
+pub(crate) struct ChapterGroup {
     #[serde(default)]
     values: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: i32,
     name: String,
     #[serde(rename = "car_id")]
@@ -178,12 +178,12 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Pages {
+pub(crate) struct Pages {
     #[serde(rename = "img_list", default)]
     pub images: Vec<Image>,
 }
 
 #[derive(Deserialize)]
-pub struct Image {
+pub(crate) struct Image {
     pub url: Option<String>,
 }

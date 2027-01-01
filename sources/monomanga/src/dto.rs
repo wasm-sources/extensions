@@ -2,7 +2,7 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaPageDto {
+pub(crate) struct MangaPageDto {
     pub manga: MangaDetailsDto,
     #[serde(default)]
     pub initial_chapters: Vec<ChapterDto>,
@@ -12,7 +12,7 @@ pub struct MangaPageDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     #[serde(rename = "_id")]
     pub id: String,
     pub name: String,
@@ -37,13 +37,13 @@ pub struct MangaDetailsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct VolumeDto {
+pub(crate) struct VolumeDto {
     #[serde(rename = "startChapter")]
     pub start_chapter: f64,
     #[serde(rename = "endChapter")]
@@ -52,7 +52,7 @@ pub struct VolumeDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(default)]
     pub chapter_number: Option<f32>,
     #[serde(default)]
@@ -64,7 +64,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn chapter_name(&self) -> String {
+    pub(crate) fn chapter_name(&self) -> String {
         let titled =
             self.chapter_number.is_none() || self.title.to_lowercase().starts_with("bölüm");
         if titled {
@@ -79,12 +79,12 @@ impl ChapterDto {
     }
 
     #[must_use]
-    pub fn chapter_number(&self) -> f32 {
+    pub(crate) fn chapter_number(&self) -> f32 {
         self.chapter_number.unwrap_or(-1.0)
     }
 
     #[must_use]
-    pub fn date_upload(&self) -> i64 {
+    pub(crate) fn date_upload(&self) -> i64 {
         self.upload_date
             .as_deref()
             .and_then(|text| chrono::DateTime::parse_from_rfc3339(text).ok())
@@ -93,18 +93,19 @@ impl ChapterDto {
 }
 
 #[must_use]
-pub fn kotlin_float(value: f32) -> String {
+pub(crate) fn kotlin_float(value: f32) -> String {
     let text = if value.fract() == 0.0 {
         format!("{value:.1}")
     } else {
         format!("{value}")
     };
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterListResponseDto {
+pub(crate) struct ChapterListResponseDto {
     #[serde(default)]
     pub data: Vec<ChapterDto>,
     #[serde(default)]
@@ -115,13 +116,13 @@ pub struct ChapterListResponseDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub chapter: ChapterContentDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterContentDto {
+pub(crate) struct ChapterContentDto {
     #[serde(default)]
     pub content: Option<Vec<String>>,
 }

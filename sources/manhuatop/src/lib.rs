@@ -153,7 +153,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -181,7 +186,7 @@ fn encode(part: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -202,10 +207,10 @@ fn listing_url(page: i32, query: &str, changes: &[FilterChange]) -> Result<Strin
     if keyword.is_empty() {
         url.push_str("/series/");
         if page > 1 {
-            let _ = write!(url, "page/{page}/");
+            let _formatted = write!(url, "page/{page}/");
         }
     } else {
-        let _ = write!(url, "/search/{}/", encode(keyword));
+        let _formatted = write!(url, "/search/{}/", encode(keyword));
         if page > 1 {
             pairs.push(("page", page.to_string()));
         }
@@ -609,7 +614,7 @@ impl Source for ManhuaTop {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

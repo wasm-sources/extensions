@@ -6,18 +6,18 @@ use regex::Regex;
 use serde::Deserialize;
 use url::Url;
 
-pub const SERIES_LABEL: &str = "Series";
+pub(crate) const SERIES_LABEL: &str = "Series";
 
 static IMAGE_SIZE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"/s\d+(-[^/]*)?/").ok());
 
 #[derive(Deserialize)]
-pub struct FeedResponse {
+pub(crate) struct FeedResponse {
     pub feed: Feed,
 }
 
 #[derive(Deserialize)]
-pub struct Feed {
+pub(crate) struct Feed {
     #[serde(rename = "openSearch$totalResults")]
     total_results: Text,
     #[serde(rename = "openSearch$startIndex")]
@@ -27,19 +27,19 @@ pub struct Feed {
 }
 
 impl Feed {
-    pub fn next_start_index(&self) -> i64 {
+    pub(crate) fn next_start_index(&self) -> i64 {
         self.start_index.value.parse::<i64>().unwrap_or(0)
             + i64::try_from(self.entry.len()).unwrap_or(0)
     }
 
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         !self.entry.is_empty()
             && self.next_start_index() <= self.total_results.value.parse::<i64>().unwrap_or(0)
     }
 }
 
 #[derive(Deserialize)]
-pub struct Entry {
+pub(crate) struct Entry {
     title: Text,
     published: Text,
     #[serde(default)]
@@ -51,7 +51,7 @@ pub struct Entry {
 
 impl Entry {
     #[must_use]
-    pub fn is_series(&self) -> bool {
+    pub(crate) fn is_series(&self) -> bool {
         self.category.iter().any(|item| item.term == SERIES_LABEL)
     }
 
@@ -66,7 +66,7 @@ impl Entry {
         Ok(url.path().to_owned())
     }
 
-    pub fn to_smanga(&self) -> Result<SManga, SourceError> {
+    pub(crate) fn to_smanga(&self) -> Result<SManga, SourceError> {
         Ok(SManga {
             url: self.path()?,
             title: Some(self.title.value.clone()),
@@ -78,7 +78,7 @@ impl Entry {
         })
     }
 
-    pub fn to_schapter(&self) -> Result<SChapter, SourceError> {
+    pub(crate) fn to_schapter(&self) -> Result<SChapter, SourceError> {
         Ok(SChapter {
             url: self.path()?,
             name: self.title.value.trim().to_owned(),
@@ -111,7 +111,7 @@ struct Thumbnail {
 }
 
 #[must_use]
-pub fn full_size_image(url: &str) -> String {
+pub(crate) fn full_size_image(url: &str) -> String {
     IMAGE_SIZE_RE.as_ref().map_or_else(
         || url.to_owned(),
         |re| re.replace_all(url, "/s1600/").into_owned(),
@@ -158,7 +158,14 @@ mod tests {
         )?;
         assert_eq!(feed.feed.next_start_index(), 2);
         assert!(feed.feed.has_next_page());
-        assert!(!feed.feed.entry[0].is_series());
+        assert!(
+            !feed
+                .feed
+                .entry
+                .first()
+                .expect("expected test fixture entry")
+                .is_series()
+        );
         Ok(())
     }
 
@@ -167,7 +174,11 @@ mod tests {
         let feed: FeedResponse = serde_json::from_str(
             r#"{"feed":{"openSearch$totalResults":{"$t":"1"},"openSearch$startIndex":{"$t":"1"},"entry":[{"title":{"$t":" ตอนที่ 29 "},"published":{"$t":"2025-04-09T04:34:00.003+07:00"},"category":[{"term":"Series"}],"link":[{"rel":"alternate","href":"https://bocchi-manga.blogspot.com/2025/04/29.html"}],"media$thumbnail":{"url":"https://x.test/s72-c/photo.jpg"}}]}}"#,
         )?;
-        let entry = &feed.feed.entry[0];
+        let entry = feed
+            .feed
+            .entry
+            .first()
+            .expect("expected test fixture entry");
         assert!(entry.is_series());
         let manga = entry.to_smanga()?;
         assert_eq!(manga.url, "/2025/04/29.html");

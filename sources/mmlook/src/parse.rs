@@ -8,18 +8,18 @@ use crate::html::{abs_url_opt, first_attr, jsoup_text, own_text, parse_selector}
 use crate::markdown::build_description;
 
 #[derive(Deserialize)]
-pub struct ResponseDto {
+pub(crate) struct ResponseDto {
     pub data: Vec<ChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     chapterid: String,
     chaptername: String,
 }
 
 impl ChapterDto {
-    pub fn into_chapter(self, manga_id: &str) -> SChapter {
+    pub(crate) fn into_chapter(self, manga_id: &str) -> SChapter {
         SChapter {
             url: format!("{manga_id}/{}", self.chapterid),
             name: self.chaptername,
@@ -28,7 +28,7 @@ impl ChapterDto {
     }
 }
 
-pub fn remove_surrounding<'a>(s: &'a str, delimiter: &str) -> &'a str {
+pub(crate) fn remove_surrounding<'a>(s: &'a str, delimiter: &str) -> &'a str {
     if s.len() >= delimiter.len() * 2 && s.starts_with(delimiter) && s.ends_with(delimiter) {
         &s[delimiter.len()..s.len() - delimiter.len()]
     } else {
@@ -36,7 +36,7 @@ pub fn remove_surrounding<'a>(s: &'a str, delimiter: &str) -> &'a str {
     }
 }
 
-pub fn must_remove_surrounding<'a>(
+pub(crate) fn must_remove_surrounding<'a>(
     s: &'a str,
     prefix: &str,
     suffix: &str,
@@ -50,7 +50,7 @@ pub fn must_remove_surrounding<'a>(
     }
 }
 
-pub fn format_manga_url(id: &str, use_legacy_manga_url: bool) -> String {
+pub(crate) fn format_manga_url(id: &str, use_legacy_manga_url: bool) -> String {
     if use_legacy_manga_url {
         format!("/{id}/")
     } else {
@@ -58,7 +58,7 @@ pub fn format_manga_url(id: &str, use_legacy_manga_url: bool) -> String {
     }
 }
 
-pub fn parse_ranking(
+pub(crate) fn parse_ranking(
     doc: &Html,
     base: &Url,
     use_legacy_manga_url: bool,
@@ -102,7 +102,7 @@ pub fn parse_ranking(
     })
 }
 
-pub fn parse_search(
+pub(crate) fn parse_search(
     doc: &Html,
     base: &Url,
     use_legacy_manga_url: bool,
@@ -144,7 +144,7 @@ pub fn parse_search(
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let sel_info = parse_selector(".comicInfo")?;
     let sel_img = parse_selector("img")?;
     let sel_det = parse_selector(".detinfo")?;
@@ -217,7 +217,7 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_initial_chapters(doc: &Html) -> Result<(Vec<SChapter>, bool), SourceError> {
+pub(crate) fn parse_initial_chapters(doc: &Html) -> Result<(Vec<SChapter>, bool), SourceError> {
     let sel_container = parse_selector(".chapterlistload")?;
     let sel_more = parse_selector(".chaplist-more")?;
 
@@ -244,7 +244,7 @@ pub fn parse_initial_chapters(doc: &Html) -> Result<(Vec<SChapter>, bool), Sourc
     Ok((chapters, has_more))
 }
 
-pub fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let sel_reader = parse_selector(".readerContainer")?;
     let sel_script = parse_selector("script")?;
 

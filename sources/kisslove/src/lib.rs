@@ -85,7 +85,7 @@ impl KissLove {
             Sha256::digest(payload.as_bytes())
                 .iter()
                 .fold(String::new(), |mut hex, byte| {
-                    let _ = write!(hex, "{byte:02x}");
+                    let _formatted = write!(hex, "{byte:02x}");
                     hex
                 });
         Request::get(url)
@@ -204,7 +204,7 @@ fn to_page(index: usize, raw: &str) -> Result<Page, SourceError> {
     if let Some(host) = url.host_str().map(str::to_owned) {
         let mapped = image_host(&host).to_owned();
         url.set_host(Some(&mapped))
-            .map_err(|_| SourceError::Other(format!("invalid image host {mapped}")))?;
+            .map_err(|_error| SourceError::Other(format!("invalid image host {mapped}")))?;
     }
     Ok(Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
@@ -416,7 +416,7 @@ impl Source for KissLove {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

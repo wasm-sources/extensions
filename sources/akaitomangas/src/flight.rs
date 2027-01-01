@@ -7,7 +7,7 @@ const PUSH_MARKER: &str = "self.__next_f.push(";
 const MAX_REF_DEPTH: usize = 64;
 
 #[derive(Default)]
-pub struct Payloads {
+pub(crate) struct Payloads {
     rows: Vec<Value>,
     models: HashMap<String, Value>,
     chunks: HashMap<String, String>,
@@ -48,7 +48,7 @@ fn json_at(stream: &str, start: usize) -> Option<(Value, usize)> {
     let mut escaped = false;
     let mut index = start;
     while index < bytes.len() {
-        let byte = bytes[index];
+        let byte = *bytes.get(index)?;
         index += 1;
         if escaped {
             escaped = false;
@@ -98,12 +98,12 @@ fn skip_binary_chunk(stream: &str, start: usize) -> usize {
 }
 
 #[must_use]
-pub fn from_html(doc: &Html) -> Payloads {
+pub(crate) fn from_html(doc: &Html) -> Payloads {
     parse(&collect_stream(doc))
 }
 
 #[must_use]
-pub fn from_rsc(body: &str) -> Payloads {
+pub(crate) fn from_rsc(body: &str) -> Payloads {
     parse(body)
 }
 
@@ -125,7 +125,7 @@ fn parse(stream: &str) -> Payloads {
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             pos = skip_binary_chunk(stream, pos);
             continue;
         }
@@ -143,7 +143,7 @@ fn parse(stream: &str) -> Payloads {
 
 impl Payloads {
     #[must_use]
-    pub fn find(&self, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+    pub(crate) fn find(&self, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
         for row in &self.rows {
             let resolved = self.resolve(row, 0);
             if let Some(found) = find_in(&resolved, predicate) {
@@ -172,7 +172,7 @@ impl Payloads {
             Value::String(text) if text.starts_with('$') && text.len() >= 2 => self
                 .resolve_ref(text, depth)
                 .unwrap_or_else(|| value.clone()),
-            _ => value.clone(),
+            Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
         }
     }
 
@@ -204,8 +204,8 @@ impl Payloads {
             if pair.len() != 2 {
                 continue;
             }
-            let key = pair[0].as_str()?.to_owned();
-            map.insert(key, self.resolve(&pair[1], depth + 1));
+            let key = pair.first()?.as_str()?.to_owned();
+            map.insert(key, self.resolve(pair.get(1)?, depth + 1));
         }
         Some(Value::Object(map))
     }
@@ -240,7 +240,7 @@ impl Payloads {
                     .parse::<usize>()
                     .ok()
                     .and_then(|index| items.get(index).cloned())?,
-                _ => return None,
+                Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => return None,
             };
         }
         Some(self.resolve(&value, depth + 1))
@@ -265,7 +265,7 @@ fn find_in(value: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
             }
             items.iter().find_map(|item| find_in(item, predicate))
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 

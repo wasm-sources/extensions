@@ -242,7 +242,7 @@ impl Source for Arvenscansnet {
                 Self::genre_filter(&genres),
             ]);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![
             Self::sort_filter(),
             Filter::Separator {
@@ -376,7 +376,7 @@ impl Source for Arvenscansnet {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

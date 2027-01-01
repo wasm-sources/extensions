@@ -26,20 +26,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -55,7 +60,7 @@ fn encode_markdown_url(url: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
@@ -70,22 +75,22 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
         let Some(value) = value.filter(|value| value.is_finite()) else {
             return;
         };
         let mut text = format!("{} {}", rating_stars(value, max), rating_number(value));
         if let Some(votes) = votes {
-            let _ = write!(text, " ({votes})");
+            let _formatted = write!(text, " ({votes})");
         }
         self.add(Some(text));
     }
 
-    pub fn description_html(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
+    pub(crate) fn description_html(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|element| element_to_markdown(element, base)));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -124,16 +129,18 @@ fn rating_number(value: f64) -> String {
         .to_owned()
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_markdown_children(&mut raw, element, false, base);
     let cleaned = normalize_markdown_lines(&raw);
-    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "$1 ").into_owned()
-    });
-    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "$1 ").into_owned(),
+    );
+    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     escape_backticks(cleaned.trim())
 }
 
@@ -198,7 +205,11 @@ fn append_markdown_children(out: &mut String, parent: ElementRef<'_>, bold: bool
                     append_markdown_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -266,7 +277,12 @@ fn append_markdown_emphasis(
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalise_whitespace(&text.text).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let prev = out.chars().last();
     let first = text.chars().next();
@@ -288,7 +304,7 @@ fn has_empty_path(href: &str) -> bool {
         return false;
     };
     rest.find(['/', '?', '#'])
-        .is_none_or(|end| rest.as_bytes()[end] != b'/')
+        .is_none_or(|end| rest.as_bytes().get(end) != Some(&b'/'))
 }
 
 fn jsoup_abs_url(base: &Url, href: &str) -> Option<String> {
@@ -359,7 +375,11 @@ fn append_markdown_list(
                         append_markdown_element(out, element, bold, base);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }

@@ -2,13 +2,13 @@ use ext_common::api::SManga;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct HentaraIndexDto {
+pub(crate) struct HentaraIndexDto {
     #[serde(default)]
     pub comics: Vec<HentaraComicDto>,
 }
 
 #[derive(Deserialize)]
-pub struct HentaraComicDto {
+pub(crate) struct HentaraComicDto {
     pub title: String,
     pub slug: String,
     #[serde(default)]
@@ -22,7 +22,7 @@ pub struct HentaraComicDto {
 }
 
 impl HentaraComicDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/manhwa/{}", self.slug),
             title: Some(self.title.clone()),
@@ -34,19 +34,19 @@ impl HentaraComicDto {
 }
 
 #[derive(Deserialize)]
-pub struct HentaraGenreDto {
+pub(crate) struct HentaraGenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct HentaraMangaDto {
+pub(crate) struct HentaraMangaDto {
     pub comic: HentaraComicFullDto,
     #[serde(default)]
     pub episodes: Vec<HentaraEpisodeShortDto>,
 }
 
 #[derive(Deserialize)]
-pub struct HentaraComicFullDto {
+pub(crate) struct HentaraComicFullDto {
     pub title: String,
     pub slug: String,
     #[serde(default)]
@@ -58,7 +58,7 @@ pub struct HentaraComicFullDto {
 }
 
 impl HentaraComicFullDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/manhwa/{}", self.slug),
             title: Some(self.title.clone()),
@@ -71,7 +71,7 @@ impl HentaraComicFullDto {
 }
 
 #[derive(Deserialize)]
-pub struct HentaraEpisodeShortDto {
+pub(crate) struct HentaraEpisodeShortDto {
     pub episode_number: i32,
     #[serde(default)]
     pub title: Option<String>,
@@ -80,7 +80,7 @@ pub struct HentaraEpisodeShortDto {
 }
 
 impl HentaraEpisodeShortDto {
-    pub fn chapter_name(&self) -> String {
+    pub(crate) fn chapter_name(&self) -> String {
         let mut name = format!("Chapter {}", self.episode_number);
         if let Some(title) = self.title.as_deref()
             && !title.trim().is_empty()
@@ -93,13 +93,13 @@ impl HentaraEpisodeShortDto {
 }
 
 #[derive(Deserialize)]
-pub struct HentaraEpisodeDto {
+pub(crate) struct HentaraEpisodeDto {
     #[serde(default)]
     pub pages: Vec<HentaraPageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct HentaraPageDto {
+pub(crate) struct HentaraPageDto {
     pub page_number: i32,
     pub image_url: String,
 }

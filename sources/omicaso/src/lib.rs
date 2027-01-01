@@ -198,7 +198,7 @@ impl Source for Omicaso {
         if let Some(genres) = self.cached_genres() {
             return Ok(build_filters(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(build_filters(None))
     }
 
@@ -307,7 +307,7 @@ impl Source for Omicaso {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

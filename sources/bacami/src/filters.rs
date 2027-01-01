@@ -1,7 +1,7 @@
 use ext_common::api::{Filter, FilterChange};
 
 #[must_use]
-pub fn build() -> Vec<Filter> {
+pub(crate) fn build() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Filter diabaikan jika menggunakan pencarian teks.".to_owned(),
@@ -47,7 +47,7 @@ fn labels(pairs: &[(&str, &str)]) -> Vec<String> {
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub new_komik: bool,
     pub genre: String,
     pub status: String,
@@ -56,7 +56,7 @@ pub struct SearchState {
 }
 
 #[must_use]
-pub fn state(changes: &[FilterChange]) -> SearchState {
+pub(crate) fn state(changes: &[FilterChange]) -> SearchState {
     SearchState {
         new_komik: checkbox_at(changes, 8).unwrap_or(false),
         genre: selected(GENRE, changes, 2),
@@ -75,7 +75,7 @@ fn selected(pairs: &[(&str, &str)], changes: &[FilterChange], at: usize) -> Stri
         .and_then(|state| usize::try_from(state).ok())
         .filter(|index| *index < pairs.len())
         .unwrap_or_default();
-    pairs[index].1.to_owned()
+    pairs.get(index).map_or("", |pair| pair.1).to_owned()
 }
 
 fn checkbox_at(changes: &[FilterChange], at: usize) -> Option<bool> {
@@ -85,27 +85,27 @@ fn checkbox_at(changes: &[FilterChange], at: usize) -> Option<bool> {
         .find_map(|change| change.check_box_state)
 }
 
-pub const ORDER_BY: &[(&str, &str)] = &[
+pub(crate) const ORDER_BY: &[(&str, &str)] = &[
     ("Latest Updates", "latest"),
     ("Alphabetical", "name"),
     ("Score", "score"),
 ];
 
-pub const STATUS: &[(&str, &str)] = &[
+pub(crate) const STATUS: &[(&str, &str)] = &[
     ("All", "all"),
     ("Hot", "hot"),
     ("Project", "project"),
     ("Completed", "tamat"),
 ];
 
-pub const TYPE: &[(&str, &str)] = &[
+pub(crate) const TYPE: &[(&str, &str)] = &[
     ("All", "all"),
     ("Manga", "manga"),
     ("Manhua", "manhua"),
     ("Manhwa", "manhwa"),
 ];
 
-pub const GENRE: &[(&str, &str)] = &[
+pub(crate) const GENRE: &[(&str, &str)] = &[
     ("All", "all"),
     ("Action", "action-2"),
     ("Adult", "adult"),

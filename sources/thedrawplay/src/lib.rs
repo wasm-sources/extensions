@@ -206,8 +206,8 @@ fn kotlin_lines(text: &str) -> Vec<&str> {
     let mut lines = Vec::new();
     let mut start = 0;
     let mut index = 0;
-    while index < bytes.len() {
-        match bytes[index] {
+    while let Some(&byte) = bytes.get(index) {
+        match byte {
             b'\r' => {
                 lines.push(&text[start..index]);
                 if bytes.get(index + 1) == Some(&b'\n') {
@@ -253,7 +253,7 @@ fn uri_encode(text: &str) -> String {
         if ch.is_ascii_alphanumeric() || "-_.!~*'()".contains(ch) {
             out.push(ch);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -328,7 +328,11 @@ fn push_outer_html(out: &mut String, element: ElementRef<'_>) {
                 }
             }
             Node::Text(text) => push_escaped_text(out, &text.text),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     out.push_str("</");
@@ -508,7 +512,7 @@ impl Source for Thedrawplay {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -8,7 +8,7 @@ fn fail(message: &str) -> SourceError {
     SourceError::Other(message.to_owned())
 }
 
-pub fn decode_body(body: &str) -> Result<Value, SourceError> {
+pub(crate) fn decode_body(body: &str) -> Result<Value, SourceError> {
     let first = body
         .lines()
         .find(|line| !line.trim().is_empty())
@@ -28,7 +28,7 @@ pub fn decode_body(body: &str) -> Result<Value, SourceError> {
     decode_pool(data)
 }
 
-pub fn decode_pool(pool: &Value) -> Result<Value, SourceError> {
+pub(crate) fn decode_pool(pool: &Value) -> Result<Value, SourceError> {
     let items = pool
         .as_array()
         .ok_or_else(|| fail("data node is not an array"))?;
@@ -48,7 +48,9 @@ fn resolve(pool: &[Value], element: &Value) -> Value {
                 .map(|(key, value)| (key.clone(), resolve_ref(pool, value)))
                 .collect(),
         ),
-        other => other.clone(),
+        other @ (Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_)) => {
+            other.clone()
+        }
     }
 }
 

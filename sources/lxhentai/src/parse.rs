@@ -30,7 +30,7 @@ fn document(r: &Response) -> Result<(Html, Url), SourceError> {
     ))
 }
 
-pub fn genres(html: &str) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn genres(html: &str) -> Result<Vec<(String, String)>, SourceError> {
     let doc = Html::parse_document(html);
     let mut seen = std::collections::HashSet::new();
     Ok(doc
@@ -59,7 +59,7 @@ fn cover(e: ElementRef<'_>, base: &Url) -> Option<String> {
         .map(Into::into)
 }
 
-pub fn list(r: &Response) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(r: &Response) -> Result<MangasPage, SourceError> {
     let (doc, base) = document(r)?;
     let page = base
         .query_pairs()
@@ -185,7 +185,7 @@ fn description(doc: &Html, title: &str) -> Result<Option<String>, SourceError> {
     Ok(desc.build())
 }
 
-pub fn update(mut manga: SManga, r: &Response) -> Result<MangaUpdate, SourceError> {
+pub(crate) fn update(mut manga: SManga, r: &Response) -> Result<MangaUpdate, SourceError> {
     let (doc, base) = document(r)?;
     let title = doc
         .select(&css(

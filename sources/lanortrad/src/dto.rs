@@ -4,7 +4,7 @@ use serde::Deserialize;
 use crate::parse::{BASE_URL, status_code, strip_prefix_slash};
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     #[serde(default)]
     pub id: String,
     #[serde(default)]
@@ -29,7 +29,7 @@ pub struct SeriesDto {
 
 impl SeriesDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let thumbnail_url = if self.cover.starts_with("http") {
             self.cover.clone()
         } else {

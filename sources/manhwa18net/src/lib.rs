@@ -23,7 +23,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://manhwa18.net";
 const SOURCE_ID: i64 = 687_150_405_919_946_955;
 const SOURCE_NAME: &str = "Manhwa18.Net";
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 4] = &[
     ("Latest Updates", "update"),
     ("Most Viewed", "top"),
     ("Most Liked", "like"),
@@ -269,7 +269,7 @@ impl Source for Manhwa18Net {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -303,7 +303,7 @@ fn build_search_url(page: i32, query: &str, filters: &[FilterChange]) -> String 
         format!("{BASE_URL}/tim-kiem?q={}", encode_query_value(query))
     };
     let separator = if url.contains('?') { '&' } else { '?' };
-    let _ = write!(url, "{separator}page={page}");
+    let _formatted = write!(url, "{separator}page={page}");
     let sort_index = filters
         .iter()
         .find(|change| change.position == 2)
@@ -313,7 +313,7 @@ fn build_search_url(page: i32, query: &str, filters: &[FilterChange]) -> String 
     let sort = SORTS
         .get(sort_index)
         .map_or(SORTS[0].1, |(_, value)| *value);
-    let _ = write!(url, "&sort={sort}");
+    let _formatted = write!(url, "&sort={sort}");
     let mut checked = vec![false; STATUSES.len()];
     for change in filters.iter().filter(|change| change.position == 3) {
         let Some(inner) = change.group_change.as_deref() else {
@@ -327,7 +327,7 @@ fn build_search_url(page: i32, query: &str, filters: &[FilterChange]) -> String 
     }
     for ((_, param), selected) in STATUSES.iter().zip(checked) {
         if selected {
-            let _ = write!(url, "&{param}=1");
+            let _formatted = write!(url, "&{param}=1");
         }
     }
     url
@@ -365,7 +365,7 @@ fn encode_query_value(value: &str) -> String {
             }
             _ => {
                 out.push('%');
-                let _ = write!(out, "{byte:02X}");
+                let _formatted = write!(out, "{byte:02X}");
             }
         }
     }

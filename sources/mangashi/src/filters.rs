@@ -1,8 +1,8 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const FILTER_FETCH_HINT: &str = "Нажмите «Сбросить», чтобы загрузить фильтры";
+pub(crate) const FILTER_FETCH_HINT: &str = "Нажмите «Сбросить», чтобы загрузить фильтры";
 
-pub const SORTS: [(&str, &str); 6] = [
+pub(crate) const SORTS: [(&str, &str); 6] = [
     ("По дате добавления", "added"),
     ("По обновлению глав", "updated"),
     ("По рейтингу", "rating"),
@@ -11,14 +11,14 @@ pub const SORTS: [(&str, &str); 6] = [
     ("По году выпуска", "year"),
 ];
 
-pub const STATUSES: [(&str, &str); 4] = [
+pub(crate) const STATUSES: [(&str, &str); 4] = [
     ("Все", ""),
     ("Онгоинг", "ONGOING"),
     ("Завершён", "COMPLETED"),
     ("Хиатус", "HIATUS"),
 ];
 
-pub const TYPES: [(&str, &str); 5] = [
+pub(crate) const TYPES: [(&str, &str); 5] = [
     ("Все", ""),
     ("Манга", "MANGA"),
     ("Манхва", "MANHWA"),
@@ -26,10 +26,10 @@ pub const TYPES: [(&str, &str); 5] = [
     ("Западный комикс", "WESTERN"),
 ];
 
-pub const AGE_RATINGS: [(&str, &str); 3] =
+pub(crate) const AGE_RATINGS: [(&str, &str); 3] =
     [("Все", ""), ("Без 18+", "sfw"), ("Только 18+", "adult")];
 
-pub const YEARS: [(&str, &str); 24] = [
+pub(crate) const YEARS: [(&str, &str); 24] = [
     ("Все годы", ""),
     ("2026", "2026"),
     ("2025", "2025"),
@@ -56,14 +56,14 @@ pub const YEARS: [(&str, &str); 24] = [
     ("1977", "1977"),
 ];
 
-pub const SORT_POSITION: i32 = 0;
-pub const STATUS_POSITION: i32 = 1;
-pub const TYPE_POSITION: i32 = 2;
-pub const AGE_RATING_POSITION: i32 = 3;
-pub const YEAR_POSITION: i32 = 4;
+pub(crate) const SORT_POSITION: i32 = 0;
+pub(crate) const STATUS_POSITION: i32 = 1;
+pub(crate) const TYPE_POSITION: i32 = 2;
+pub(crate) const AGE_RATING_POSITION: i32 = 3;
+pub(crate) const YEAR_POSITION: i32 = 4;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         select("Сортировка", &SORTS, 3),
         select("Статус", &STATUSES, 0),
@@ -91,7 +91,7 @@ fn select(name: &str, options: &[(&str, &str)], default: i32) -> Filter {
 }
 
 #[must_use]
-pub fn selected(
+pub(crate) fn selected(
     changes: &[FilterChange],
     position: i32,
     options: &[(&str, &str)],

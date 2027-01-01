@@ -25,8 +25,8 @@ const ONGOING: i32 = 1;
 const COMPLETED: i32 = 2;
 const DATE_FORMAT: &str = "%Y-%m-%d";
 
-const SORT: &[(&str, &str)] = &[("Top Views", "VIEWS DESC"), ("A To Z", "NAME ASC")];
-const STATUS: &[(&str, &str)] = &[
+const SORT: &[(&str, &str); 2] = &[("Top Views", "VIEWS DESC"), ("A To Z", "NAME ASC")];
+const STATUS: &[(&str, &str); 3] = &[
     ("All", "all"),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
@@ -188,9 +188,9 @@ fn filter_search_url(page: i32, filters: &[FilterChange]) -> String {
     let state = search_state(filters);
     let mut url = format!("{BASE_URL}/advanced.php?list={page}");
     url.push_str("&orderby=");
-    url.push_str(&encode_query(SORT[state.sort].1));
+    url.push_str(&encode_query(SORT.get(state.sort).unwrap_or(&SORT[0]).1));
     url.push_str("&status=");
-    url.push_str(STATUS[state.status].1);
+    url.push_str(STATUS.get(state.status).unwrap_or(&STATUS[0]).1);
     for (index, checked) in state.genres.iter().enumerate() {
         if *checked && let Some((_, id)) = GENRES.get(index) {
             url.push_str("&genre[]=");
@@ -517,7 +517,7 @@ impl Source for MangaDemon {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

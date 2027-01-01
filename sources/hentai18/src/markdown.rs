@@ -1,6 +1,6 @@
 use scraper::{ElementRef, Node};
 
-pub fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
@@ -85,8 +85,9 @@ fn escape_syntax(text: &str) -> String {
     out
 }
 
-pub fn rating_stars(rating: f64, max: f64) -> String {
+pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "clamped to 0..=10 half stars"
@@ -106,12 +107,12 @@ fn decimal(value: f64) -> String {
     trimmed.to_owned()
 }
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
-    pub fn builder() -> Self {
+    pub(crate) fn builder() -> Self {
         Self {
             sections: Vec::new(),
         }
@@ -125,7 +126,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn rating(self, rating: Option<f64>, max: u8, votes: Option<i64>) -> Self {
+    pub(crate) fn rating(self, rating: Option<f64>, max: u8, votes: Option<i64>) -> Self {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return self;
         };
@@ -138,11 +139,11 @@ impl MarkdownDescription {
         self.add(Some(text))
     }
 
-    pub fn description(self, element: Option<ElementRef<'_>>) -> Self {
+    pub(crate) fn description(self, element: Option<ElementRef<'_>>) -> Self {
         self.add(element.map(to_markdown))
     }
 
-    pub fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
+    pub(crate) fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
         let mut seen: Vec<&str> = Vec::new();
         for title in titles {
             let title = title.trim();
@@ -162,7 +163,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
     }
@@ -204,7 +205,7 @@ fn is_block(name: &str) -> bool {
     )
 }
 
-pub fn to_markdown(element: ElementRef<'_>) -> String {
+pub(crate) fn to_markdown(element: ElementRef<'_>) -> String {
     let mut out = String::new();
     append_children(&mut out, element, false);
     normalize(&out)
@@ -258,7 +259,11 @@ fn append_children(out: &mut String, element: ElementRef<'_>, bold: bool) {
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

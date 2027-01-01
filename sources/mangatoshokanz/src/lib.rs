@@ -71,7 +71,7 @@ impl MangaToshokanZ {
             headers: vec![("cookie".to_owned(), "_LANG_=ja".to_owned())],
             body: None,
         };
-        let _ = self.net.send(request).await;
+        let _response = self.net.send(request).await;
     }
 
     async fn send(&self, request: Request) -> Result<ext_common::Response, SourceError> {
@@ -382,10 +382,24 @@ impl Source for MangaToshokanZ {
             encode_query_component(query)
         );
         if category != 0 {
-            let _ = write!(url, "&category={}", CATEGORIES[category].to_lowercase());
+            let _formatted = write!(
+                url,
+                "&category={}",
+                CATEGORIES
+                    .get(category)
+                    .ok_or_else(|| SourceError::Other("invalid CATEGORIES index".to_owned()))?
+                    .to_lowercase()
+            );
         }
         {
-            let _ = write!(url, "&sort={}", SORTS[sort].to_lowercase());
+            let _formatted = write!(
+                url,
+                "&sort={}",
+                SORTS
+                    .get(sort)
+                    .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?
+                    .to_lowercase()
+            );
         }
         let (doc, _) = self.get_doc(url).await?;
         page_of(&doc)
@@ -478,7 +492,7 @@ impl Source for MangaToshokanZ {
             None => response.into_fetched(),
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -524,7 +538,7 @@ fn encode_query_component(raw: &str) -> String {
         if keep {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

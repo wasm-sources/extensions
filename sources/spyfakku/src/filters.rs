@@ -24,7 +24,7 @@ const TERMS: [(&str, &str); 7] = [
     ("Events", "event"),
 ];
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     let mut result = vec![
         Filter::Sort {
             name: "Sort by".into(),
@@ -53,7 +53,7 @@ pub fn filters() -> Vec<Filter> {
     result
 }
 
-pub fn search(page: i32, query: &str, changes: &[FilterChange]) -> String {
+pub(crate) fn search(page: i32, query: &str, changes: &[FilterChange]) -> String {
     let change = |i| {
         changes
             .iter()

@@ -6,7 +6,7 @@ use image::imageops::{FilterType, overlay, resize};
 use image::{DynamicImage, ImageFormat};
 use url::Url;
 
-pub fn layered_image_url(base: &str, layer: Option<&str>) -> String {
+pub(crate) fn layered_image_url(base: &str, layer: Option<&str>) -> String {
     let Some(layer) = layer.filter(|s| !s.is_empty()) else {
         return base.to_owned();
     };
@@ -19,7 +19,7 @@ pub fn layered_image_url(base: &str, layer: Option<&str>) -> String {
     }
 }
 
-pub fn split_layered_url(raw: &str) -> Option<(String, String)> {
+pub(crate) fn split_layered_url(raw: &str) -> Option<(String, String)> {
     let mut parsed = Url::parse(raw).ok()?;
     let frag = parsed.fragment()?.to_owned();
     let layer = Url::parse(&frag).ok()?;
@@ -30,7 +30,10 @@ pub fn split_layered_url(raw: &str) -> Option<(String, String)> {
     Some((parsed.into(), layer.into()))
 }
 
-pub fn composite_layers(base_bytes: &[u8], layer_bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn composite_layers(
+    base_bytes: &[u8],
+    layer_bytes: &[u8],
+) -> Result<Vec<u8>, SourceError> {
     let mut page = image::load_from_memory(base_bytes)
         .map_err(|error| SourceError::Other(format!("decode base image: {error}")))?
         .into_rgba8();
@@ -52,7 +55,7 @@ pub fn composite_layers(base_bytes: &[u8], layer_bytes: &[u8]) -> Result<Vec<u8>
     Ok(encoded.into_inner())
 }
 
-pub async fn fetch_layered_image(net: &Net, url: &str) -> Result<Fetched, SourceError> {
+pub(crate) async fn fetch_layered_image(net: &Net, url: &str) -> Result<Fetched, SourceError> {
     let Some((base_url, layer_url)) = split_layered_url(url) else {
         return Ok(net.send(Request::get(url)).await?.success()?.into_fetched());
     };

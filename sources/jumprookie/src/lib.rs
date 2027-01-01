@@ -229,7 +229,12 @@ fn genre_value(state: i32) -> Result<Option<&'static str>, SourceError> {
         .ok()
         .filter(|index| *index < GENRES.len())
         .ok_or_else(|| SourceError::Other(format!("genre index out of range: {state}")))?;
-    Ok(Some(GENRES[index].1))
+    Ok(Some(
+        GENRES
+            .get(index)
+            .ok_or_else(|| SourceError::Other("invalid GENRES index".to_owned()))?
+            .1,
+    ))
 }
 
 fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
@@ -440,7 +445,7 @@ impl Source for JumpRookie {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

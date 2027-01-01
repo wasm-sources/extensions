@@ -291,12 +291,15 @@ impl Source for Kusowanka {
                 .filter(|value| !value.is_empty())
                 .map(str::to_owned)
         });
-        let image_url = original_type.map_or(image.clone(), |extension| {
-            let stem = image
-                .rsplit_once('.')
-                .map_or(image.as_str(), |(stem, _)| stem);
-            format!("{}.{extension}", stem.replace("/samples/", "/original/"))
-        });
+        let image_url = original_type.map_or_else(
+            || image.clone(),
+            |extension| {
+                let stem = image
+                    .rsplit_once('.')
+                    .map_or(image.as_str(), |(stem, _)| stem);
+                format!("{}.{extension}", stem.replace("/samples/", "/original/"))
+            },
+        );
         Ok(vec![Page {
             index: 0,
             url: String::new(),
@@ -317,7 +320,7 @@ impl Source for Kusowanka {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -666,10 +669,10 @@ mod tests {
         let base = Url::parse(BASE_URL).expect("base");
         let mangas = post_mangas(&doc, ".box_thumbs", &base).expect("mangas");
         assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].url, "1");
-        assert_eq!(mangas[0].title.as_deref(), Some("Post 1"));
+        assert_eq!(mangas.first().unwrap().url, "1");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("Post 1"));
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://kusowanka.com/t1.jpg")
         );
     }

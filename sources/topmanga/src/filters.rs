@@ -20,10 +20,10 @@ const KINDS: &[(&str, &str)] = &[
     ("Adult", "adult"),
 ];
 
-pub const POPULAR_SORT: &str = "popular";
+pub(crate) const POPULAR_SORT: &str = "popular";
 const POPULAR_STATE: i32 = 2;
 
-pub fn genre_name(slug: &str) -> String {
+pub(crate) fn genre_name(slug: &str) -> String {
     slug.split('-')
         .map(|word| {
             let mut chars = word.chars();
@@ -35,7 +35,7 @@ pub fn genre_name(slug: &str) -> String {
         .join(" ")
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Search text ignores the filters. Coming soon, Featured and Top are single lists without genre"
@@ -69,13 +69,13 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub struct FilterState {
+pub(crate) struct FilterState {
     sort: usize,
     kind: usize,
 }
 
 impl FilterState {
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self {
             sort: usize::try_from(POPULAR_STATE).unwrap_or(0),
             kind: 0,
@@ -104,7 +104,7 @@ impl FilterState {
         KINDS.get(self.kind).map_or("", |(_, slug)| *slug)
     }
 
-    pub fn list_params(&self) -> String {
+    pub(crate) fn list_params(&self) -> String {
         let kind = self.kind_slug();
         if !kind.is_empty() {
             return format!("kind={kind}");
@@ -152,18 +152,30 @@ mod tests {
     fn the_recorded_filter_list_has_eight_entries() {
         let filters = filter_list();
         assert_eq!(filters.len(), 8);
-        match &filters[1] {
+        match filters.get(1).unwrap() {
             Filter::Select {
                 values, default, ..
             } => {
                 assert_eq!(values.len(), 9);
                 assert_eq!(*default, 2);
             }
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
-        match &filters[5] {
+        match filters.get(5).unwrap() {
             Filter::Select { values, .. } => assert_eq!(values.len(), 5),
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 }

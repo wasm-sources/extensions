@@ -12,7 +12,7 @@ const STATUS_PUBLISHING_FINISHED: i32 = 4;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
-pub fn browse(comic: BrowseComic) -> SManga {
+pub(crate) fn browse(comic: BrowseComic) -> SManga {
     SManga {
         url: comic.slug,
         title: Some(comic.title),
@@ -29,7 +29,7 @@ pub fn browse(comic: BrowseComic) -> SManga {
     }
 }
 
-pub fn details(data: ComicData, base_url: &str) -> SManga {
+pub(crate) fn details(data: ComicData, base_url: &str) -> SManga {
     let titles = titles(data.md_titles.as_ref());
     let genre = genres(&data);
     let author = join_names(&data.authors);
@@ -51,7 +51,7 @@ pub fn details(data: ComicData, base_url: &str) -> SManga {
     }
 }
 
-pub fn chapter(slug: &str, chapter: &ChapterDto) -> SChapter {
+pub(crate) fn chapter(slug: &str, chapter: &ChapterDto) -> SChapter {
     SChapter {
         url: format!(
             "/comic/{slug}/{}-chapter-{}-{}",
@@ -66,7 +66,7 @@ pub fn chapter(slug: &str, chapter: &ChapterDto) -> SChapter {
     }
 }
 
-pub fn pages(data: PageListData) -> Vec<Page> {
+pub(crate) fn pages(data: PageListData) -> Vec<Page> {
     data.chapter
         .images
         .into_iter()
@@ -154,7 +154,12 @@ fn build_description(data: &ComicData, alt_titles: &[String], base_url: &str) ->
         && let Some(score) = data.rating.as_deref().and_then(|r| r.parse::<f64>().ok())
     {
         let normalized = (score / 2.0).clamp(0.0, 5.0);
-        #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "Preserve the upstream numeric rounding and conversion rules"
+        )]
         let filled = normalized.round() as usize;
         let empty = 5usize.saturating_sub(filled);
         stats_parts.push(format!(

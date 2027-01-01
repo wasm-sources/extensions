@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-pub fn find_object_with_key(body: &str, key: &str) -> Option<Value> {
+pub(crate) fn find_object_with_key(body: &str, key: &str) -> Option<Value> {
     for payload in payloads(body) {
         if let Some(found) = search(&payload, key) {
             return Some(found);
@@ -20,7 +20,7 @@ fn search(element: &Value, key: &str) -> Option<Value> {
             map.values().find_map(|value| search(value, key))
         }
         Value::Array(items) => items.iter().find_map(|item| search(item, key)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -41,7 +41,7 @@ fn payloads(body: &str) -> Vec<Value> {
         if pos >= body.len() {
             break;
         }
-        if body.as_bytes()[pos] == b'T' {
+        if body.as_bytes().get(pos) == Some(&b'T') {
             let Some(next) = skip_binary_chunk(body, pos + 1) else {
                 break;
             };

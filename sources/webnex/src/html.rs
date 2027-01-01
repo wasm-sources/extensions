@@ -8,33 +8,38 @@ use url::Url;
 static PLACEHOLDER_ID: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"<template\b[^>]*\bid="P:([^"]+)""#).ok());
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     collapse(&raw)
 }
 
-pub fn collapse(raw: &str) -> String {
+pub(crate) fn collapse(raw: &str) -> String {
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn own_text(element: ElementRef<'_>) -> String {
+pub(crate) fn own_text(element: ElementRef<'_>) -> String {
     let raw: String = element
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(el) if el.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     collapse(&raw)
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(selector) = Selector::parse("base[href]")
@@ -48,14 +53,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => base.join(value).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn merge_streamed_chunks(html: &str) -> String {
+pub(crate) fn merge_streamed_chunks(html: &str) -> String {
     let mut document = html.to_owned();
     if !document.contains("id=\"S:") {
         return document;
@@ -198,8 +203,9 @@ fn find_ignore_case(html: &str, from: usize, needle: &str) -> Option<usize> {
     let haystack = html.as_bytes();
     let needle = needle.as_bytes();
     (from..haystack.len()).find(|&start| {
-        haystack[start..]
-            .get(..needle.len())
+        haystack
+            .get(start..)
+            .and_then(|rest| rest.get(..needle.len()))
             .is_some_and(|slice| slice.eq_ignore_ascii_case(needle))
     })
 }
@@ -219,7 +225,8 @@ fn tag_at(html: &str, at: usize) -> Option<Tag> {
     let name_start = at + if end_tag { 2 } else { 1 };
     let mut cursor = name_start;
     while cursor < bytes.len()
-        && (bytes[cursor].is_ascii_alphanumeric() || matches!(bytes[cursor], b'-' | b':' | b'_'))
+        && (bytes.get(cursor)?.is_ascii_alphanumeric()
+            || matches!(*bytes.get(cursor)?, b'-' | b':' | b'_'))
     {
         cursor += 1;
     }
@@ -234,7 +241,7 @@ fn tag_at(html: &str, at: usize) -> Option<Tag> {
     let name = html[name_start..cursor].to_ascii_lowercase();
     let mut quote = None;
     while cursor < bytes.len() {
-        let byte = bytes[cursor];
+        let byte = *bytes.get(cursor)?;
         match quote {
             Some(open) => {
                 if byte == open {

@@ -157,10 +157,10 @@ fn publication_folder(link: &str) -> Option<String> {
         && segments
             .first()
             .is_some_and(|first| first == "publications")
-        && !segments[1].contains('.')
+        && !segments.get(1)?.contains('.')
         && page.is_none_or(|page| page.is_empty() || has_html_extension(page));
     if is_publication {
-        Some(segments[1].clone())
+        Some(segments.get(1)?.clone())
     } else {
         None
     }
@@ -443,7 +443,7 @@ impl Source for HistoryOfHyrule {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

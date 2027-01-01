@@ -13,25 +13,25 @@ const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesListDto {
+pub(crate) struct SeriesListDto {
     pub items: Vec<SeriesDto>,
     pub pagination: PaginationDto,
 }
 
 #[derive(Deserialize)]
-pub struct PaginationDto {
+pub(crate) struct PaginationDto {
     pub page: i64,
     pub pages: i64,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     pub item: SeriesDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     pub title: String,
     pub alternative_titles: Vec<String>,
@@ -50,39 +50,39 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct RatingDto {
+pub(crate) struct RatingDto {
     pub average: Option<f64>,
     pub count: i64,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TeamAssignmentDto {
+pub(crate) struct TeamAssignmentDto {
     pub role: String,
     pub user: TeamUserDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TeamUserDto {
+pub(crate) struct TeamUserDto {
     pub display_name: String,
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub items: Vec<ChapterDto>,
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub display_number: String,
     pub number: f32,
@@ -94,28 +94,28 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub images: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SelectDto {
+pub(crate) struct SelectDto {
     pub children: Vec<Value>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct OptionDto {
+pub(crate) struct OptionDto {
     pub value: String,
     #[serde(rename = "children")]
     pub name: String,
 }
 
 impl SeriesDto {
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.kind == "novel"
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut genres = vec![capitalize(&self.kind)];
         genres.extend(self.genres.iter().map(|genre| genre.name.clone()));
         genres.extend(self.tags.iter().map(|tag| tag.name.clone()));
@@ -189,7 +189,7 @@ impl SeriesDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, series_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, series_slug: &str) -> SChapter {
         let subtitle = self
             .extended_title
             .as_deref()
@@ -219,7 +219,7 @@ impl ChapterDto {
     }
 }
 
-pub fn select_options(children: &[Value]) -> Result<Vec<OptionDto>, SourceError> {
+pub(crate) fn select_options(children: &[Value]) -> Result<Vec<OptionDto>, SourceError> {
     if children.get(1).and_then(Value::as_str) == Some("option") {
         let props = children
             .get(3)
@@ -301,6 +301,7 @@ fn rating_number(rating: f64) -> String {
 fn rating_stars(rating: f64) -> String {
     let scaled = (rating - 0.5).ceil();
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "the value is clamped to 0..=10 right after"
     )]

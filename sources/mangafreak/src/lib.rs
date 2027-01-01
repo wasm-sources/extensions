@@ -530,7 +530,7 @@ impl Source for Mangafreak {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -594,8 +594,14 @@ mod tests {
             ..FilterChange::default()
         };
         let states = genre_states(&[genre_change]);
-        assert_eq!(states[0], TriState::Include);
-        assert_eq!(states[1], TriState::Ignore);
+        assert_eq!(
+            *states.first().expect("expected test fixture entry"),
+            TriState::Include
+        );
+        assert_eq!(
+            *states.get(1).expect("expected test fixture entry"),
+            TriState::Ignore
+        );
         Ok(())
     }
 }

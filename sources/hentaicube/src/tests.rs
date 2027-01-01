@@ -73,7 +73,11 @@ impl Fixture {
         queue.push_front((HUB, 301, BASE));
         let http = Arc::new(Mock(Mutex::new(queue)));
         let view = Arc::new(TapeWebView::new(tape));
-        let source = HentaiCube::new(Net::Host(http.clone()), view.clone(), || 1_700_000_000_000);
+        let source = HentaiCube::new(
+            Net::Host(Arc::<Mock>::clone(&http)),
+            Arc::<TapeWebView>::clone(&view),
+            || 1_700_000_000_000,
+        );
         Self { source, http, view }
     }
 
@@ -121,8 +125,8 @@ async fn direct_pages_strip_bom_and_keep_referer() {
     );
     let pages = f.source.page_list(&chapter()).await.unwrap();
     assert_eq!(pages.len(), 2);
-    assert_eq!(pages[0], page(NEW));
-    assert_eq!(pages[1].index, 1);
+    assert_eq!(*pages.first().unwrap(), page(NEW));
+    assert_eq!(pages.get(1).unwrap().index, 1);
     f.verify();
 }
 
@@ -137,7 +141,15 @@ async fn unauthorized_verifies_and_retries_once() {
         ],
         challenge(r#"{"ok":"tok-123"}"#),
     );
-    assert_eq!(f.source.page_list(&chapter()).await.unwrap()[0], page(NEW));
+    assert_eq!(
+        *f.source
+            .page_list(&chapter())
+            .await
+            .unwrap()
+            .first()
+            .unwrap(),
+        page(NEW)
+    );
     f.verify();
 }
 
@@ -223,7 +235,7 @@ async fn hub_accepts_only_same_site_redirects_and_honors_override() {
         (200, "", BASE),
     ] {
         let f = Fixture::new(&[], WebViewTape::default());
-        f.http.0.lock().unwrap()[0] = (HUB, code, location);
+        *f.http.0.lock().unwrap().front_mut().unwrap() = (HUB, code, location);
         assert_eq!(f.source.base().await, expected);
         f.source
             .set_preference(
@@ -250,9 +262,12 @@ async fn reset_exposes_genres_loaded_from_directory() {
     assert_eq!(f.source.filters().await.unwrap().len(), 8);
     let filters = f.source.filters().await.unwrap();
     assert!(
-        matches!(&filters[9],ext_common::api::Filter::Group{filters,..} if matches!(&filters[0],ext_common::api::Filter::CheckBox{name,..} if name=="Sci Fi"))
+        matches!(filters.get(9).unwrap(),ext_common::api::Filter::Group{filters,..} if matches!(filters.first().unwrap(),ext_common::api::Filter::CheckBox{name,..} if name=="Sci Fi"))
     );
-    assert_eq!(f.source.genres.get().unwrap()[0].slug, "sci-fi");
+    assert_eq!(
+        f.source.genres.get().unwrap().first().unwrap().slug,
+        "sci-fi"
+    );
     f.verify();
 }
 
@@ -284,11 +299,11 @@ async fn chapter_deep_link_follows_post_id_and_parses_second_layout() {
         WebViewTape::default(),
     );
     let result = f.source.search(1, CHAPTER, &[]).await.unwrap();
-    let m = &result.mangas[0];
+    let m = result.mangas.first().unwrap();
     assert_eq!(m.url, "17");
     assert_eq!(m.author.as_deref(), Some("Writer"));
     assert_eq!(m.artist, None);
-    assert_eq!(m.extra_info[0].value, "Team");
+    assert_eq!(m.extra_info.first().unwrap().value, "Team");
     assert_eq!(m.status, ext_common::api::STATUS_ON_HIATUS);
     assert_eq!(m.alt_titles, ["Other"]);
     assert_eq!(m.genres, ["A", "B"]);

@@ -13,20 +13,20 @@ use crate::feed::cover_url;
 use crate::markdown::escape_markdown;
 use crate::{invalid_url, missing_element};
 
-pub const DRIVE_FRAME: &str = "iframe[src*='drive.google.com/file/d/']";
+pub(crate) const DRIVE_FRAME: &str = "iframe[src*='drive.google.com/file/d/']";
 static LINE_BREAK: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"<br[ \t\r\n\x0b\x0c]*/?>").ok());
 static FIELD: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^([A-ZÇĞİÖŞÜ ]+):[ \t\r\n\x0b\x0c]*(.+)$").ok());
 
-pub struct Post {
+pub(crate) struct Post {
     pub doc: Html,
     pub location: Url,
     pub base: Url,
 }
 
 impl Post {
-    pub fn parse(response: &Response) -> Result<Self, SourceError> {
+    pub(crate) fn parse(response: &Response) -> Result<Self, SourceError> {
         let doc = Html::parse_document(&response.text());
         let location = Url::parse(&response.url).map_err(invalid_url)?;
         let base = doc
@@ -40,11 +40,11 @@ impl Post {
         })
     }
 
-    pub fn first(&self, css: &str) -> Result<Option<ElementRef<'_>>, SourceError> {
+    pub(crate) fn first(&self, css: &str) -> Result<Option<ElementRef<'_>>, SourceError> {
         Ok(self.doc.select(&selector(css)?).next())
     }
 
-    pub fn named_link(&self, css: &str, label: &str) -> Result<Option<Url>, SourceError> {
+    pub(crate) fn named_link(&self, css: &str, label: &str) -> Result<Option<Url>, SourceError> {
         Ok(self
             .doc
             .select(&selector(css)?)
@@ -52,7 +52,7 @@ impl Post {
             .and_then(|element| resolve_attr(&self.base, element, "href")))
     }
 
-    pub fn manga(&self, url: &str) -> Result<SManga, SourceError> {
+    pub(crate) fn manga(&self, url: &str) -> Result<SManga, SourceError> {
         let mut fields = HashMap::new();
         let mut summary = Vec::new();
         if let Some(description) = self.first("p#description")? {
@@ -109,7 +109,7 @@ impl Post {
             .ok_or_else(missing_element)
     }
 
-    pub fn chapters(&self, url: &str) -> Result<Vec<SChapter>, SourceError> {
+    pub(crate) fn chapters(&self, url: &str) -> Result<Vec<SChapter>, SourceError> {
         if self.first("div.issue")?.is_none() {
             return if self.is_readable()? {
                 Ok(vec![chapter(url.to_owned(), self.title()?, -1.0)])
@@ -143,11 +143,11 @@ impl Post {
         Ok(chapters)
     }
 
-    pub fn is_readable(&self) -> Result<bool, SourceError> {
+    pub(crate) fn is_readable(&self) -> Result<bool, SourceError> {
         Ok(self.first(DRIVE_FRAME)?.is_some() || self.images()?.next().is_some())
     }
 
-    pub fn image_pages(&self) -> Result<Vec<Page>, SourceError> {
+    pub(crate) fn image_pages(&self) -> Result<Vec<Page>, SourceError> {
         Ok(self
             .images()?
             .enumerate()
@@ -179,16 +179,16 @@ impl Post {
     }
 }
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn resolve_attr(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<Url> {
+pub(crate) fn resolve_attr(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<Url> {
     let value = element.attr(attribute)?.trim();
     (!value.is_empty()).then(|| base.join(value).ok()).flatten()
 }
 
-pub fn element_text(element: ElementRef<'_>) -> String {
+pub(crate) fn element_text(element: ElementRef<'_>) -> String {
     let mut text = String::new();
     append_text(element, &mut text);
     text.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -226,7 +226,11 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -276,6 +280,7 @@ fn description(summary: &[String], fields: &HashMap<String, String>) -> Option<S
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "the source API stores issue numbers as f32"
 )]
@@ -350,11 +355,11 @@ mod tests {
         assert!(post.is_readable().unwrap());
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://example.test/posts/pages/1.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://example.test/pages/2.jpg")
         );
     }

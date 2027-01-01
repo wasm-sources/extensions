@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     #[serde(default)]
     pub records: std::collections::BTreeMap<String, Vec<Record>>,
     #[serde(default)]
@@ -9,7 +9,7 @@ pub struct SearchResponse {
 }
 
 #[derive(Deserialize)]
-pub struct PageInfo {
+pub(crate) struct PageInfo {
     #[serde(rename = "current_page")]
     pub current_page: i32,
     #[serde(rename = "num_pages")]
@@ -17,7 +17,7 @@ pub struct PageInfo {
 }
 
 #[derive(Deserialize)]
-pub struct Record {
+pub(crate) struct Record {
     pub uuid: String,
     pub title: Option<String>,
     pub slug: Option<String>,
@@ -27,7 +27,7 @@ pub struct Record {
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     pub uuid: String,
     pub title: String,
     pub slug: Option<String>,
@@ -43,14 +43,14 @@ pub struct Series {
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: Option<String>,
     #[serde(default)]
     pub categories: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesBooks {
+pub(crate) struct SeriesBooks {
     #[serde(rename = "num_pages")]
     pub num_pages: i32,
     #[serde(default)]
@@ -58,7 +58,7 @@ pub struct SeriesBooks {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesBook {
+pub(crate) struct SeriesBook {
     pub uuid: String,
     pub slug: Option<String>,
     pub title: Option<String>,
@@ -81,31 +81,31 @@ pub struct SeriesBook {
 }
 
 #[derive(Deserialize)]
-pub struct Book {
+pub(crate) struct Book {
     #[serde(rename = "series_uuid")]
     pub series_uuid: String,
 }
 
 #[derive(Deserialize)]
-pub struct Claims {
+pub(crate) struct Claims {
     pub data: ClaimsData,
 }
 
 #[derive(Deserialize)]
-pub struct ClaimsData {
+pub(crate) struct ClaimsData {
     #[serde(rename = "urn:df:clm:premium")]
     pub premium: PremiumClaim,
 }
 
 #[derive(Deserialize)]
-pub struct PremiumClaim {
+pub(crate) struct PremiumClaim {
     pub plan: Option<String>,
     #[serde(rename = "user_type")]
     pub user_type: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Schedule {
+pub(crate) struct Schedule {
     #[serde(rename = "start_time")]
     pub start_time: Option<String>,
     #[serde(rename = "end_time")]
@@ -117,17 +117,17 @@ pub struct Schedule {
 }
 
 #[derive(Deserialize)]
-pub struct Creator {
+pub(crate) struct Creator {
     pub name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Rights {
+pub(crate) struct Rights {
     pub rights: RightsInfo,
 }
 
 #[derive(Deserialize)]
-pub struct RightsInfo {
+pub(crate) struct RightsInfo {
     #[serde(rename = "can_read")]
     pub can_read: bool,
     #[serde(default, rename = "hd_available")]
@@ -135,7 +135,7 @@ pub struct RightsInfo {
 }
 
 #[derive(Deserialize)]
-pub struct Download {
+pub(crate) struct Download {
     pub uuid: String,
     #[serde(rename = "job_id")]
     pub job_id: String,
@@ -147,7 +147,7 @@ pub struct Download {
 }
 
 #[derive(Deserialize)]
-pub struct DownloadImage {
+pub(crate) struct DownloadImage {
     #[serde(rename = "page_number")]
     pub page_number: i32,
     #[serde(rename = "signed_url")]
@@ -155,35 +155,35 @@ pub struct DownloadImage {
 }
 
 #[derive(Deserialize)]
-pub struct BrowseResponse {
+pub(crate) struct BrowseResponse {
     #[serde(rename = "collection_items")]
     pub collection_items: Vec<BrowseCollectionItem>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseCollectionItem {
+pub(crate) struct BrowseCollectionItem {
     pub item: BrowseItem,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseItem {
+pub(crate) struct BrowseItem {
     pub metadata: BrowseMetadata,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseMetadata {
+pub(crate) struct BrowseMetadata {
     #[serde(rename = "filter_sets")]
     pub filter_sets: std::collections::BTreeMap<String, BrowseFilterSet>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseFilterSet {
+pub(crate) struct BrowseFilterSet {
     #[serde(rename = "browse_filter_sections")]
     pub browse_filter_sections: Vec<BrowseSection>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseSection {
+pub(crate) struct BrowseSection {
     pub name: String,
     #[serde(rename = "document_type")]
     pub document_type: Option<String>,
@@ -192,14 +192,14 @@ pub struct BrowseSection {
 }
 
 #[derive(Deserialize)]
-pub struct BrowseFilter {
+pub(crate) struct BrowseFilter {
     pub name: String,
     #[serde(default)]
     pub search: Vec<BrowseSearch>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseSearch {
+pub(crate) struct BrowseSearch {
     #[serde(rename = "filter_key")]
     pub key: String,
     #[serde(rename = "filter_value")]
@@ -209,14 +209,14 @@ pub struct BrowseSearch {
 }
 
 #[derive(Clone)]
-pub struct FilterOption {
+pub(crate) struct FilterOption {
     pub name: String,
     pub key: String,
     pub value: String,
 }
 
 #[derive(Clone)]
-pub struct FilterSection {
+pub(crate) struct FilterSection {
     pub name: String,
     pub options: Vec<FilterOption>,
 }

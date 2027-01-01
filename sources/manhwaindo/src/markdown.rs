@@ -18,7 +18,7 @@ static MARKDOWN_INNER_SPACE: LazyLock<Option<Regex>> =
 static MARKDOWN_LINE_BREAKS: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n+").ok());
 static MARKDOWN_BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -29,20 +29,25 @@ fn escape_markdown_syntax(input: &str) -> String {
     );
     let s = MARKDOWN_INLINE
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
     let s = MARKDOWN_BLOCK_START
         .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+        .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -58,6 +63,7 @@ fn encode_markdown_url(url: &str) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "clamped to 0..=10 before cast"
@@ -98,7 +104,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -141,7 +147,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, value: Option<f64>) {
+    pub(crate) fn rating(&mut self, value: Option<f64>) {
         let Some(value) = value.filter(|v| v.is_finite()) else {
             return;
         };
@@ -154,7 +160,7 @@ impl MarkdownDescription {
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<&str>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
         let joined: Vec<String> = facts
             .iter()
             .filter_map(|fact| fact.map(str::trim).filter(|s| !s.is_empty()))
@@ -165,13 +171,13 @@ impl MarkdownDescription {
         }
     }
 
-    pub fn description_element(&mut self, el: Option<ElementRef<'_>>, base: &Url) {
+    pub(crate) fn description_element(&mut self, el: Option<ElementRef<'_>>, base: &Url) {
         if let Some(el) = el {
             self.add(Some(element_to_markdown(el, Some(base), false)));
         }
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)
             .filter(|s| !s.is_empty())
@@ -179,7 +185,7 @@ impl MarkdownDescription {
         self.add_inline(formatted);
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -191,7 +197,7 @@ impl MarkdownDescription {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -200,16 +206,22 @@ impl MarkdownDescription {
     }
 }
 
-pub fn element_to_markdown(el: ElementRef<'_>, base: Option<&Url>, keep_newlines: bool) -> String {
+pub(crate) fn element_to_markdown(
+    el: ElementRef<'_>,
+    base: Option<&Url>,
+    keep_newlines: bool,
+) -> String {
     let mut raw = String::new();
     append_markdown_children(&mut raw, el, false, keep_newlines, base);
     let cleaned = normalize_markdown_lines(&raw);
-    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "$1 ").into_owned()
-    });
-    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let cleaned = MARKDOWN_INNER_SPACE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "$1 ").into_owned(),
+    );
+    let cleaned = MARKDOWN_BLANK_LINES.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     escape_backticks(cleaned.trim())
 }
 
@@ -280,7 +292,11 @@ fn append_markdown_children(
                     append_markdown_element(out, el_ref, bold, keep_newlines, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -359,7 +375,12 @@ fn append_markdown_emphasis(
     out.push_str(&content[..lead_len]);
     let after = el.next_sibling().and_then(|sib| match sib.value() {
         Node::Text(t) => normalise_whitespace(&t.text).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let prev = out.chars().last();
     let first = text.chars().next();
@@ -437,7 +458,11 @@ fn append_markdown_list(
                         append_markdown_element(out, el_ref, bold, keep_newlines, base);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }

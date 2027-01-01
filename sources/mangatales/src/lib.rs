@@ -287,7 +287,7 @@ fn number_text(raw: &str, error: &str) -> Result<String, SourceError> {
     }
     raw.parse::<i64>()
         .map(|_| raw.to_owned())
-        .map_err(|_| SourceError::Other(error.to_owned()))
+        .map_err(|_error| SourceError::Other(error.to_owned()))
 }
 
 fn date_text(raw: &str, error: &str) -> Result<String, SourceError> {
@@ -296,7 +296,7 @@ fn date_text(raw: &str, error: &str) -> Result<String, SourceError> {
     }
     NaiveDate::parse_from_str(raw, "%Y/%m/%d")
         .map(|_| raw.to_owned())
-        .map_err(|_| SourceError::Other(error.to_owned()))
+        .map_err(|_error| SourceError::Other(error.to_owned()))
 }
 
 fn tag_filter(tag: &Tag) -> Filter {
@@ -455,6 +455,7 @@ fn details_to_smanga(manga: &Manga) -> SManga {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -467,6 +468,7 @@ fn chapter_number_text(number: f32) -> String {
         number.to_string()
     } else {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "whole chapter numbers are small integers"
         )]
@@ -707,7 +709,7 @@ impl Source for MangaTales {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -801,6 +803,6 @@ mod tests {
             .map(|chapter| chapter.chapter_number)
             .collect();
         assert_eq!(numbers, vec![3.0, 3.0, 2.0]);
-        assert_eq!(chapters[0].date_upload, 9);
+        assert_eq!(chapters.first().unwrap().date_upload, 9);
     }
 }

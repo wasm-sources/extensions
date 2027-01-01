@@ -3,21 +3,24 @@ use percent_encoding::percent_decode_str;
 use scraper::{ElementRef, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn find<'a>(scope: ElementRef<'a>, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn find<'a>(
+    scope: ElementRef<'a>,
+    css: &str,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(scope.select(&selector(css)?).next())
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     element
         .value()
         .attr(attr)
@@ -27,11 +30,11 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
         .map_or_else(String::new, String::from)
 }
 
-pub fn raw_attr<'a>(element: ElementRef<'a>, attr: &str) -> &'a str {
+pub(crate) fn raw_attr<'a>(element: ElementRef<'a>, attr: &str) -> &'a str {
     element.value().attr(attr).unwrap_or_default()
 }
 
-pub fn without_domain(raw: &str) -> String {
+pub(crate) fn without_domain(raw: &str) -> String {
     let Ok(parsed) = Url::parse(raw) else {
         return raw.to_owned();
     };

@@ -113,7 +113,12 @@ fn html_description(html: &str) -> String {
             Node::Text(t) => text.push_str(&escape_preserving_spaces(t)),
             Node::Element(e) if e.name() == "br" => text.push('\n'),
             Node::Element(e) if matches!(e.name(), "p" | "div") => text.push_str("\n\n"),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     text.trim().to_owned()
@@ -348,8 +353,8 @@ fn series_and_doujin_chapters() {
     assert!(text.contains("Only first 2 pages"));
     assert!(text.contains("Read & enjoy") && !text.contains("removed"));
     let list = chapters(&data);
-    assert_eq!(list[0].name, "Two");
-    assert_eq!(list[1].name, "Vol 1 One");
+    assert_eq!(list.first().unwrap().name, "Two");
+    assert_eq!(list.get(1).unwrap().name, "Vol 1 One");
     data.kind = "Doujin".into();
-    assert_eq!(chapters(&data)[0].name, "Vol 1 One by A");
+    assert_eq!(chapters(&data).first().unwrap().name, "Vol 1 One by A");
 }

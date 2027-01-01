@@ -27,12 +27,14 @@ pub struct Image {
     pub imagen_url: String,
 }
 
-pub type Cache = VecDeque<(String, HashMap<i32, String>)>;
+pub(crate) type Cache = VecDeque<(String, HashMap<i32, String>)>;
 
 fn expiry(token: &str) -> Option<i64> {
     let (payload, _) = token.split_once('.')?;
     let data = URL_SAFE_NO_PAD.decode(payload.trim_end_matches('=')).ok()?;
-    serde_json::from_slice::<Value>(&data).ok()?["exp"]
+    serde_json::from_slice::<Value>(&data)
+        .ok()?
+        .get("exp")?
         .as_i64()?
         .checked_mul(1000)
 }
@@ -150,7 +152,11 @@ impl CodeArc {
         let mut response = self.batch(&endpoint, start).await?;
         if response.code == 403 && !needs_access {
             let body: Value = serde_json::from_slice(&response.body).map_err(error)?;
-            let reason = body["error"].as_str().unwrap_or_default();
+            let reason = body
+                .pointer("/error")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_str()
+                .unwrap_or_default();
             if reason != "READER_ACCESS_REQUIRED" {
                 return Err(error(format!("Reader pages HTTP 403: {reason}")));
             }
@@ -207,6 +213,7 @@ impl CodeArc {
         } else {
             cache.push_front((key.into(), pages));
             cache.truncate(4);
+            drop(cache);
         }
         Ok(result)
     }

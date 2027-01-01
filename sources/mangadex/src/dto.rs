@@ -4,15 +4,15 @@ use std::fmt;
 use serde::Deserialize;
 use serde::de::{Deserializer, MapAccess, SeqAccess, Visitor};
 
-pub const MANGA: &str = "manga";
-pub const COVER_ART: &str = "cover_art";
-pub const SCANLATION_GROUP: &str = "scanlation_group";
-pub const USER: &str = "user";
-pub const AUTHOR: &str = "author";
-pub const ARTIST: &str = "artist";
+pub(crate) const MANGA: &str = "manga";
+pub(crate) const COVER_ART: &str = "cover_art";
+pub(crate) const SCANLATION_GROUP: &str = "scanlation_group";
+pub(crate) const USER: &str = "user";
+pub(crate) const AUTHOR: &str = "author";
+pub(crate) const ARTIST: &str = "artist";
 
 #[derive(Deserialize)]
-pub struct PagedDto<T> {
+pub(crate) struct PagedDto<T> {
     pub data: Vec<T>,
     pub limit: i32,
     pub offset: i32,
@@ -21,18 +21,18 @@ pub struct PagedDto<T> {
 
 impl<T> PagedDto<T> {
     #[must_use]
-    pub const fn has_next_page(&self) -> bool {
+    pub(crate) const fn has_next_page(&self) -> bool {
         self.limit + self.offset < self.total
     }
 }
 
 #[derive(Deserialize)]
-pub struct DataDto<T> {
+pub(crate) struct DataDto<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct RelationshipDto {
+pub(crate) struct RelationshipDto {
     pub id: String,
     #[serde(rename = "type")]
     pub rel_type: String,
@@ -42,7 +42,7 @@ pub struct RelationshipDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RelationshipAttributesDto {
+pub(crate) struct RelationshipAttributesDto {
     #[serde(default)]
     pub name: Option<String>,
     #[serde(default)]
@@ -52,7 +52,7 @@ pub struct RelationshipAttributesDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: String,
     pub attributes: MangaAttributesDto,
     pub relationships: Vec<RelationshipDto>,
@@ -60,7 +60,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn cover_file_name(&self) -> Option<&str> {
+    pub(crate) fn cover_file_name(&self) -> Option<&str> {
         self.relationships
             .iter()
             .find(|rel| rel.rel_type == COVER_ART)
@@ -71,7 +71,7 @@ impl MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaAttributesDto {
+pub(crate) struct MangaAttributesDto {
     pub title: LocalizedString,
     pub alt_titles: Vec<LocalizedString>,
     pub description: LocalizedString,
@@ -88,18 +88,18 @@ pub struct MangaAttributesDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub id: String,
     pub attributes: TagAttributesDto,
 }
 
 #[derive(Deserialize)]
-pub struct TagAttributesDto {
+pub(crate) struct TagAttributesDto {
     pub group: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub attributes: ChapterAttributesDto,
     pub relationships: Vec<RelationshipDto>,
@@ -107,7 +107,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn manga_id(&self) -> Option<&str> {
+    pub(crate) fn manga_id(&self) -> Option<&str> {
         self.relationships
             .iter()
             .find(|rel| rel.rel_type == MANGA)
@@ -117,7 +117,7 @@ impl ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterAttributesDto {
+pub(crate) struct ChapterAttributesDto {
     #[serde(default)]
     pub title: Option<String>,
     #[serde(default)]
@@ -137,21 +137,21 @@ pub struct ChapterAttributesDto {
 
 impl ChapterAttributesDto {
     #[must_use]
-    pub fn is_invalid(&self) -> bool {
+    pub(crate) fn is_invalid(&self) -> bool {
         self.external_url.is_some()
             && (self.pages == 0 || (self.pages == 1 && self.updated_at != self.readable_at))
     }
 }
 
 #[derive(Deserialize)]
-pub struct CoverDto {
+pub(crate) struct CoverDto {
     pub attributes: CoverAttributesDto,
     pub relationships: Vec<RelationshipDto>,
 }
 
 impl CoverDto {
     #[must_use]
-    pub fn manga_id(&self) -> Option<&str> {
+    pub(crate) fn manga_id(&self) -> Option<&str> {
         self.relationships
             .iter()
             .find(|rel| rel.rel_type == MANGA)
@@ -161,61 +161,61 @@ impl CoverDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CoverAttributesDto {
+pub(crate) struct CoverAttributesDto {
     pub file_name: String,
     #[serde(default)]
     pub locale: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct AuthorDto {
+pub(crate) struct AuthorDto {
     pub id: String,
     pub attributes: RelationshipAttributesDto,
 }
 
 #[derive(Deserialize)]
-pub struct CustomListDto {
+pub(crate) struct CustomListDto {
     pub relationships: Vec<RelationshipDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AtHomeDto {
+pub(crate) struct AtHomeDto {
     pub base_url: String,
     pub chapter: AtHomeChapterDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AtHomeChapterDto {
+pub(crate) struct AtHomeChapterDto {
     pub hash: String,
     pub data: Vec<String>,
     pub data_saver: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct AggregateDto {
+pub(crate) struct AggregateDto {
     #[serde(deserialize_with = "deserialize_object_or_array")]
     pub volumes: HashMap<String, AggregateVolumeDto>,
 }
 
 #[derive(Deserialize)]
-pub struct AggregateVolumeDto {
+pub(crate) struct AggregateVolumeDto {
     #[serde(deserialize_with = "deserialize_object_or_array")]
     pub chapters: HashMap<String, AggregateChapterDto>,
 }
 
 #[derive(Deserialize)]
-pub struct AggregateChapterDto {
+pub(crate) struct AggregateChapterDto {
     pub chapter: String,
 }
 
 #[derive(Default)]
-pub struct LocalizedString(pub Vec<(String, String)>);
+pub(crate) struct LocalizedString(pub Vec<(String, String)>);
 
 impl LocalizedString {
     #[must_use]
-    pub fn get(&self, lang: &str) -> Option<&str> {
+    pub(crate) fn get(&self, lang: &str) -> Option<&str> {
         self.0
             .iter()
             .find(|(key, _)| key == lang)
@@ -223,11 +223,11 @@ impl LocalizedString {
     }
 
     #[must_use]
-    pub fn first_value(&self) -> Option<&str> {
+    pub(crate) fn first_value(&self) -> Option<&str> {
         self.0.first().map(|(_, value)| value.as_str())
     }
 
-    pub fn values(&self) -> impl Iterator<Item = &str> {
+    pub(crate) fn values(&self) -> impl Iterator<Item = &str> {
         self.0.iter().map(|(_, value)| value.as_str())
     }
 }

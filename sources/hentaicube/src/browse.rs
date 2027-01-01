@@ -82,7 +82,7 @@ impl HentaiCube {
             filters.push(select("Genre condition", ["OR", "AND"]));
             filters.push(group("Genres", genres.iter().map(|g| g.name.clone())));
         } else {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             filters.push(Filter::Header {
                 name: "Tap 'Reset' to load filters".into(),
             });
@@ -167,7 +167,7 @@ impl HentaiCube {
             for (i, status) in statuses.into_iter().enumerate() {
                 form.add(
                     &format!("vars[meta_query][status][value][{i}]"),
-                    STATUS[status].1,
+                    STATUS.get(status).unwrap_or(&STATUS[0]).1,
                 );
             }
         }
@@ -198,11 +198,12 @@ impl HentaiCube {
                 "wp-manga-genre",
             );
             form.add(&format!("vars[tax_query][{tax}][field]"), "slug");
-            for (i, genre) in selected_genres.into_iter().enumerate() {
-                form.add(
-                    &format!("vars[tax_query][{tax}][terms][{i}]"),
-                    &genres[genre].slug,
-                );
+            for (i, genre) in selected_genres
+                .into_iter()
+                .filter_map(|idx| genres.get(idx))
+                .enumerate()
+            {
+                form.add(&format!("vars[tax_query][{tax}][terms][{i}]"), &genre.slug);
             }
         }
     }
@@ -301,7 +302,7 @@ fn form_escape(out: &mut String, input: &str) {
         if byte.is_ascii_alphanumeric() || b"-._*".contains(&byte) {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
 }

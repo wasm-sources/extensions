@@ -1,10 +1,10 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
+pub(crate) const FILTER_HINT: &str = "Toque em 'Redefinir' para carregar os filtros";
 
-pub const SECTIONS: &[(&str, &str)] = &[("Projetos", "projetos"), ("Hentai", "hentai")];
+pub(crate) const SECTIONS: &[(&str, &str); 2] = &[("Projetos", "projetos"), ("Hentai", "hentai")];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Em Andamento", "ACTIVE"),
     ("Em Dia", "UP_TO_DATE"),
     ("Completo", "FINISHED"),
@@ -14,7 +14,7 @@ pub const STATUSES: &[(&str, &str)] = &[
 ];
 
 #[must_use]
-pub fn build(genres: Option<&[String]>) -> Vec<Filter> {
+pub(crate) fn build(genres: Option<&[String]>) -> Vec<Filter> {
     let mut out = vec![
         Filter::Header {
             name: "Filtros são ignorados na busca por texto".to_owned(),
@@ -62,7 +62,7 @@ pub fn build(genres: Option<&[String]>) -> Vec<Filter> {
 }
 
 #[derive(Default)]
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub section: usize,
     pub status: Option<String>,
     pub genre: Option<String>,
@@ -71,7 +71,7 @@ pub struct SearchState {
 }
 
 #[must_use]
-pub fn state(changes: &[FilterChange], genres: Option<&[String]>) -> SearchState {
+pub(crate) fn state(changes: &[FilterChange], genres: Option<&[String]>) -> SearchState {
     let genres = genres.filter(|genres| !genres.is_empty());
     let author_position = if genres.is_some() { 4 } else { 3 };
     let genre_options: Vec<&str> = genres.map_or_else(Vec::new, |genres| {
@@ -139,7 +139,7 @@ fn position(change: &FilterChange) -> Option<usize> {
 }
 
 #[must_use]
-pub fn section_path(section: usize) -> &'static str {
+pub(crate) fn section_path(section: usize) -> &'static str {
     SECTIONS
         .get(section)
         .map_or(SECTIONS[0].1, |(_, path)| *path)

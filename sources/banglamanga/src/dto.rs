@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub slug: String,
     #[serde(rename = "title_bn")]
     pub title_bn: String,
@@ -17,7 +17,7 @@ pub struct MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: f64,
     #[serde(rename = "title_bn")]
@@ -27,11 +27,11 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     pub pages: Option<Vec<ChapterPageDto>>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub url: String,
 }

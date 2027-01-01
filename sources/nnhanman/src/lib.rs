@@ -240,7 +240,7 @@ impl Source for NNHanman {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -285,7 +285,8 @@ fn select_part<'a>(
         .and_then(|change| change.select_state)
         .and_then(|state| usize::try_from(state).ok())
         .and_then(|state| options.get(state))
-        .map_or(options[0].1, |(_, value)| *value)
+        .or_else(|| options.first())
+        .map_or("", |(_, value)| *value)
 }
 
 fn text(element: ElementRef<'_>) -> String {
@@ -299,7 +300,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(t) => Some(t.text.as_ref()),
             Node::Element(e) if e.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")

@@ -478,7 +478,7 @@ impl Source for PornSticky {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -537,10 +537,10 @@ mod tests {
         let base = Url::parse("https://pornsticky.com/search/porn/").unwrap();
         let (mangas, has_next) = parse_gallery_list(&doc, &base).unwrap();
         assert!(!has_next);
-        assert_eq!(mangas[0].url, "/pics/a-gallery-123/");
-        assert_eq!(mangas[0].title.as_deref(), Some("A gallery"));
+        assert_eq!(mangas.first().unwrap().url, "/pics/a-gallery-123/");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("A gallery"));
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://cdn/a.jpg")
         );
     }
@@ -564,7 +564,7 @@ mod tests {
         );
         let base = Url::parse("https://pornsticky.com/").unwrap();
         let categories = parse_categories(&doc, &base).unwrap();
-        assert_eq!(categories[0].name, "Amateur");
-        assert_eq!(categories[0].slug, "amateur");
+        assert_eq!(categories.first().unwrap().name, "Amateur");
+        assert_eq!(categories.first().unwrap().slug, "amateur");
     }
 }

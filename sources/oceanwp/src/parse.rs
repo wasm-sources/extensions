@@ -6,7 +6,7 @@ use url::Url;
 use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct FilterData {
+pub(crate) struct FilterData {
     pub categories: Vec<(String, String)>,
     pub tags: Vec<(String, String)>,
 }
@@ -29,7 +29,7 @@ fn parse_entry(element: ElementRef<'_>, link_css: &str, base: &Url) -> Result<SM
     })
 }
 
-pub fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let entry_sel = parse_selector("article.blog-entry")?;
     let next_sel = parse_selector("ul.page-numbers li a.next")?;
     let mangas = doc
@@ -42,7 +42,7 @@ pub fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> 
     })
 }
 
-pub fn parse_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let entry_sel = parse_selector("article")?;
     let next_sel = parse_selector("ul.page-numbers li a.next")?;
     let mangas = doc
@@ -55,7 +55,7 @@ pub fn parse_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let content_sel = parse_selector("div#content")?;
     let content = doc
         .select(&content_sel)
@@ -93,13 +93,17 @@ pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_pages(doc: &Html, base: &Url, location: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(
+    doc: &Html,
+    base: &Url,
+    location: &str,
+) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("div.entry-content img")?;
     doc.select(&img_sel)
         .enumerate()
         .map(|(i, img)| {
             let index = i32::try_from(i)
-                .map_err(|_| SourceError::Other("page index overflow".to_owned()))?;
+                .map_err(|_error| SourceError::Other("page index overflow".to_owned()))?;
             Ok(Page {
                 index,
                 url: location.to_owned(),
@@ -110,7 +114,7 @@ pub fn parse_pages(doc: &Html, base: &Url, location: &str) -> Result<Vec<Page>, 
         .collect()
 }
 
-pub fn parse_filter_data(
+pub(crate) fn parse_filter_data(
     doc: &Html,
     base: &Url,
     has_tag_filter: bool,
@@ -150,10 +154,27 @@ mod tests {
         let page = parse_popular(&html, &base)?;
         assert!(page.has_next_page);
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/sample-title/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Sample Title"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/sample-title/"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Sample Title")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://hentaicrot.com/cover.jpg")
         );
         Ok(())
@@ -188,10 +209,17 @@ mod tests {
 
         let pages = parse_pages(&html, &base, "https://hentaicrot.com/my-title/")?;
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].index, 0);
-        assert_eq!(pages[0].url, "https://hentaicrot.com/my-title/");
+        assert_eq!(pages.first().expect("expected test fixture entry").index, 0);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().expect("expected test fixture entry").url,
+            "https://hentaicrot.com/my-title/"
+        );
+        assert_eq!(
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://img.example.com/p (1).webp")
         );
         Ok(())

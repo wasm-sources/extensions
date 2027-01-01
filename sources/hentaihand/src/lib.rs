@@ -96,7 +96,7 @@ impl HentaiHand {
             let guard = self
                 .auth
                 .lock()
-                .map_err(|_| SourceError::Other("auth lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("auth lock poisoned".to_owned()))?;
             (
                 guard.username.clone(),
                 guard.password.clone(),
@@ -125,13 +125,13 @@ impl HentaiHand {
             ));
         }
         let parsed: LoginResponseDto = serde_json::from_slice(&resp.body)
-            .map_err(|_| SourceError::Other("Cannot parse login response body".to_owned()))?;
+            .map_err(|_error| SourceError::Other("Cannot parse login response body".to_owned()))?;
         let new_token = parsed.auth.access_token;
         {
             let mut guard = self
                 .auth
                 .lock()
-                .map_err(|_| SourceError::Other("auth lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("auth lock poisoned".to_owned()))?;
             guard.token.clone_from(&new_token);
         }
         Ok(Some(new_token))
@@ -286,7 +286,7 @@ impl Source for HentaiHand {
             let mut guard = self
                 .auth
                 .lock()
-                .map_err(|_| SourceError::Other("auth lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("auth lock poisoned".to_owned()))?;
             match position {
                 0 => {
                     guard.username = val;
@@ -354,13 +354,34 @@ impl Source for HentaiHand {
         self.append_lang_params(&mut url);
 
         url.query_pairs_mut()
-            .append_pair("sort", SORT_PAIRS[state.sort].1)
-            .append_pair("order", ORDER_PAIRS[state.order].1)
-            .append_pair("duration", DURATION_PAIRS[state.duration].1);
+            .append_pair(
+                "sort",
+                SORT_PAIRS
+                    .get(state.sort)
+                    .ok_or_else(|| SourceError::Other("invalid SORT_PAIRS index".to_owned()))?
+                    .1,
+            )
+            .append_pair(
+                "order",
+                ORDER_PAIRS
+                    .get(state.order)
+                    .ok_or_else(|| SourceError::Other("invalid ORDER_PAIRS index".to_owned()))?
+                    .1,
+            )
+            .append_pair(
+                "duration",
+                DURATION_PAIRS
+                    .get(state.duration)
+                    .ok_or_else(|| SourceError::Other("invalid DURATION_PAIRS index".to_owned()))?
+                    .1,
+            );
 
         for (idx, (_, uri, singular)) in LOOKUP_FILTERS.iter().enumerate() {
             let mut resolved = Vec::new();
-            for term in state.lookups[idx]
+            for term in state
+                .lookups
+                .get(idx)
+                .ok_or_else(|| SourceError::Other("invalid lookups index".to_owned()))?
                 .split(',')
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
@@ -382,12 +403,20 @@ impl Source for HentaiHand {
         }
 
         for (idx, (_, value)) in ATTRIBUTE_PAIRS.iter().enumerate() {
-            if state.attributes[idx] {
+            if *state
+                .attributes
+                .get(idx)
+                .ok_or_else(|| SourceError::Other("invalid attributes index".to_owned()))?
+            {
                 url.query_pairs_mut().append_pair("attributes", value);
             }
         }
         for (idx, (_, value)) in STATUS_PAIRS.iter().enumerate() {
-            if state.statuses[idx] {
+            if *state
+                .statuses
+                .get(idx)
+                .ok_or_else(|| SourceError::Other("invalid statuses index".to_owned()))?
+            {
                 url.query_pairs_mut().append_pair("statuses", value);
             }
         }

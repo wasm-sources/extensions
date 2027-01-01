@@ -1,5 +1,5 @@
 #[derive(Clone, Copy)]
-pub struct Strings {
+pub(crate) struct Strings {
     pub genre_filter_title: &'static str,
     pub type_filter_title: &'static str,
     pub rating_filter_title: &'static str,
@@ -71,6 +71,6 @@ const PT_BR: Strings = Strings {
     custom_url_dialog_message: "Deixe em branco para usar a URL padrão",
 };
 
-pub fn strings(lang: &str) -> Strings {
+pub(crate) fn strings(lang: &str) -> Strings {
     if lang == "pt-BR" { PT_BR } else { EN }
 }

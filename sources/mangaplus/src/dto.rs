@@ -2,15 +2,15 @@ use ext_common::api::{ChapterThumbnail, SChapter, SManga, UpdateStrategy};
 
 use crate::proto::Message;
 
-pub const LANGUAGE_ENGLISH: i32 = 0;
-pub const LANGUAGE_SPANISH: i32 = 1;
-pub const LANGUAGE_FRENCH: i32 = 2;
-pub const LANGUAGE_INDONESIAN: i32 = 3;
-pub const LANGUAGE_PORTUGUESE_BR: i32 = 4;
-pub const LANGUAGE_RUSSIAN: i32 = 5;
-pub const LANGUAGE_THAI: i32 = 6;
-pub const LANGUAGE_GERMAN: i32 = 7;
-pub const LANGUAGE_VIETNAMESE: i32 = 9;
+pub(crate) const LANGUAGE_ENGLISH: i32 = 0;
+pub(crate) const LANGUAGE_SPANISH: i32 = 1;
+pub(crate) const LANGUAGE_FRENCH: i32 = 2;
+pub(crate) const LANGUAGE_INDONESIAN: i32 = 3;
+pub(crate) const LANGUAGE_PORTUGUESE_BR: i32 = 4;
+pub(crate) const LANGUAGE_RUSSIAN: i32 = 5;
+pub(crate) const LANGUAGE_THAI: i32 = 6;
+pub(crate) const LANGUAGE_GERMAN: i32 = 7;
+pub(crate) const LANGUAGE_VIETNAMESE: i32 = 9;
 
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
@@ -37,22 +37,22 @@ const MAGAZINES: &[(i32, &str)] = &[
     (24, "Young Jump+"),
 ];
 
-pub struct ApiResponse {
+pub(crate) struct ApiResponse {
     pub success: Option<Success>,
     pub error: Option<Error>,
 }
 
-pub struct Error {
+pub(crate) struct Error {
     english_popup: Option<Popup>,
     spanish_popup: Option<Popup>,
 }
 
-pub struct Popup {
+pub(crate) struct Popup {
     pub subject: String,
     pub body: String,
 }
 
-pub struct Success {
+pub(crate) struct Success {
     pub title_detail: Option<TitleDetail>,
     pub manga_viewer: Option<Viewer>,
     pub all_titles: Option<AllTitles>,
@@ -61,53 +61,53 @@ pub struct Success {
     pub web_home: Option<WebHome>,
 }
 
-pub struct AllTitles {
+pub(crate) struct AllTitles {
     pub groups: Vec<AllTitlesGroup>,
 }
 
-pub struct AllTitlesGroup {
+pub(crate) struct AllTitlesGroup {
     pub titles: Vec<Title>,
 }
 
-pub struct AllTitlesV3 {
+pub(crate) struct AllTitlesV3 {
     pub titles: Vec<AllTitlesEntry>,
 }
 
-pub struct AllTitlesEntry {
+pub(crate) struct AllTitlesEntry {
     pub title: Title,
 }
 
-pub struct TitleRanking {
+pub(crate) struct TitleRanking {
     pub ranked: Vec<RankedTitle>,
 }
 
-pub struct RankedTitle {
+pub(crate) struct RankedTitle {
     pub titles: Vec<Title>,
 }
 
-pub struct WebHome {
+pub(crate) struct WebHome {
     pub groups: Vec<UpdatedGroup>,
     pub featured: Option<Featured>,
 }
 
-pub struct Featured {
+pub(crate) struct Featured {
     pub title: Option<UpdatedTitle>,
 }
 
-pub struct UpdatedGroup {
+pub(crate) struct UpdatedGroup {
     pub titles: Vec<UpdatedTitle>,
 }
 
-pub struct UpdatedTitle {
+pub(crate) struct UpdatedTitle {
     pub latest_chapters: Vec<LatestChapter>,
     pub updated_at: u64,
 }
 
-pub struct LatestChapter {
+pub(crate) struct LatestChapter {
     pub title: Title,
 }
 
-pub struct Title {
+pub(crate) struct Title {
     pub id: i32,
     pub name: String,
     pub author: Option<String>,
@@ -115,7 +115,7 @@ pub struct Title {
     pub language: i32,
 }
 
-pub struct TitleDetail {
+pub(crate) struct TitleDetail {
     pub title: Title,
     pub overview: String,
     pub viewing_period_description: String,
@@ -126,24 +126,24 @@ pub struct TitleDetail {
     pub label_v2: Option<LabelV2>,
 }
 
-pub struct TitleLabels {
+pub(crate) struct TitleLabels {
     pub release_schedule: u64,
 }
 
-pub struct LabelV2 {
+pub(crate) struct LabelV2 {
     pub id: i32,
 }
 
-pub struct TagName {
+pub(crate) struct TagName {
     pub name: String,
 }
 
-pub struct ChapterGroup {
+pub(crate) struct ChapterGroup {
     pub first: Vec<Chapter>,
     pub last: Vec<Chapter>,
 }
 
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i32,
     pub name: String,
     pub sub_title: Option<String>,
@@ -151,16 +151,16 @@ pub struct Chapter {
     pub start_timestamp: u64,
 }
 
-pub struct Viewer {
+pub(crate) struct Viewer {
     pub pages: Vec<ViewerPage>,
     pub view_token: Option<String>,
 }
 
-pub struct ViewerPage {
+pub(crate) struct ViewerPage {
     pub manga_page: Option<MangaPage>,
 }
 
-pub struct MangaPage {
+pub(crate) struct MangaPage {
     pub image_url: String,
     pub encryption_key: Option<String>,
 }
@@ -173,7 +173,7 @@ fn text_or_empty(message: &Message<'_>, number: u32) -> String {
     message.text(number).unwrap_or_default()
 }
 
-pub fn decode(bytes: &[u8]) -> Option<ApiResponse> {
+pub(crate) fn decode(bytes: &[u8]) -> Option<ApiResponse> {
     let message = Message::parse(bytes)?;
     Some(ApiResponse {
         success: message.message(1).map(|message| decode_success(&message)),
@@ -182,7 +182,7 @@ pub fn decode(bytes: &[u8]) -> Option<ApiResponse> {
 }
 
 impl Error {
-    pub fn lang_popup(&self, lang_code: i32) -> Option<&Popup> {
+    pub(crate) fn lang_popup(&self, lang_code: i32) -> Option<&Popup> {
         if lang_code == LANGUAGE_SPANISH {
             self.spanish_popup.as_ref().or(self.english_popup.as_ref())
         } else {
@@ -394,7 +394,7 @@ impl Title {
         }
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let author = self
             .author
             .as_ref()
@@ -413,13 +413,13 @@ impl Title {
 }
 
 impl TitleDetail {
-    pub fn chapter_list(&self) -> impl Iterator<Item = &Chapter> {
+    pub(crate) fn chapter_list(&self) -> impl Iterator<Item = &Chapter> {
         self.chapter_groups
             .iter()
             .flat_map(|group| group.first.iter().chain(group.last.iter()))
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut manga = self.title.to_smanga();
         manga.description = Some(
             [
@@ -486,11 +486,11 @@ fn is_hiatus_text(text: &str) -> bool {
 }
 
 impl Chapter {
-    pub fn is_expired(&self) -> bool {
+    pub(crate) fn is_expired(&self) -> bool {
         self.sub_title.is_none()
     }
 
-    pub fn to_schapter(&self, subtitle_only: bool) -> SChapter {
+    pub(crate) fn to_schapter(&self, subtitle_only: bool) -> SChapter {
         let name = match (&self.sub_title, subtitle_only) {
             (Some(sub_title), true) => sub_title.clone(),
             (sub_title, _) => format!(
@@ -578,7 +578,7 @@ mod tests {
 
     fn length_delimited(number: u32, body: &[u8]) -> Vec<u8> {
         let mut out = varint(u64::from(number) << 3 | 2);
-        out.extend(varint(body.len() as u64));
+        out.extend(varint(u64::try_from(body.len()).unwrap()));
         out.extend(body);
         out
     }

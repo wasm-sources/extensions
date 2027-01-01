@@ -483,7 +483,7 @@ impl Source for ComiciViewer {
             response.into_fetched()
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -549,14 +549,14 @@ mod tests {
         let source = test_source("mangalt");
         let prefs = source.set_preference(0, PrefValue::Bool(false)).await?;
         assert!(matches!(
-            &prefs[0],
+            prefs.first().expect("expected test fixture entry"),
             Preference::SwitchPreference {
                 current_value: Some(false),
                 ..
             }
         ));
         assert!(matches!(
-            &prefs[1],
+            prefs.get(1).expect("expected test fixture entry"),
             Preference::SwitchPreference {
                 current_value: Some(true),
                 ..

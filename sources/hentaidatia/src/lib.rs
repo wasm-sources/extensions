@@ -109,7 +109,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split(|c: char| c.is_ascii_whitespace())
@@ -249,8 +254,9 @@ fn original_image_url(base: &Url, image: ElementRef<'_>) -> String {
             .map(|entry| entry.trim().split(' ').collect::<Vec<_>>())
             .filter(|parts| parts.len() == 2)
             .max_by_key(|parts| {
-                parts[1]
-                    .strip_suffix('w')
+                parts
+                    .get(1)
+                    .and_then(|width| width.strip_suffix('w'))
                     .and_then(|width| width.parse::<i64>().ok())
                     .unwrap_or(0)
             })
@@ -378,7 +384,7 @@ pub fn encode_query_component(value: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -525,7 +531,7 @@ impl Source for HentaiDaTia {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

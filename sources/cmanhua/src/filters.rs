@@ -1,23 +1,23 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORT_POSITION: i32 = 1;
-pub const STATUS_POSITION: i32 = 2;
+pub(crate) const SORT_POSITION: i32 = 1;
+pub(crate) const STATUS_POSITION: i32 = 2;
 
-pub const SORT_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const SORT_OPTIONS: &[(&str, &str)] = &[
     ("Update time", "updated_desc"),
     ("Views", "views_desc"),
     ("Bookmarks", "bookmark_desc"),
     ("Number of chapters", "chapter_desc"),
 ];
 
-pub const STATUS_OPTIONS: &[(&str, &str)] = &[
+pub(crate) const STATUS_OPTIONS: &[(&str, &str)] = &[
     ("All", ""),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
     ("Hiatus", "hiatus"),
 ];
 
-pub fn build() -> Vec<Filter> {
+pub(crate) fn build() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Filters are ignored when searching by name.".to_owned(),
@@ -27,7 +27,7 @@ pub fn build() -> Vec<Filter> {
     ]
 }
 
-pub fn selected_part(
+pub(crate) fn selected_part(
     changes: &[FilterChange],
     position: i32,
     options: &[(&str, &'static str)],

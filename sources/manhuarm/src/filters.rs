@@ -3,7 +3,7 @@ use ext_common::api::{Filter, FilterChange, TriState};
 use crate::data::{GENRES, MTL_GENRES, MTL_SORTS, MTL_STATUSES, SORTS, STATUSES, TYPES};
 use crate::sites::Quirk;
 
-pub struct FilterSet {
+pub(crate) struct FilterSet {
     sorts: &'static [(&'static str, &'static str)],
     genres: &'static [(&'static str, &'static str)],
     statuses: &'static [(&'static str, &'static str)],
@@ -11,7 +11,7 @@ pub struct FilterSet {
 
 impl FilterSet {
     #[must_use]
-    pub fn for_quirks(quirks: &[Quirk]) -> Self {
+    pub(crate) fn for_quirks(quirks: &[Quirk]) -> Self {
         if quirks.contains(&Quirk::MangaMtlArchive) {
             Self {
                 sorts: MTL_SORTS,
@@ -28,7 +28,7 @@ impl FilterSet {
     }
 
     #[must_use]
-    pub fn filters(&self) -> Vec<Filter> {
+    pub(crate) fn filters(&self) -> Vec<Filter> {
         vec![
             Filter::Select {
                 name: "Sort by".to_owned(),
@@ -56,7 +56,7 @@ impl FilterSet {
     }
 
     #[must_use]
-    pub fn url_params(&self, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
+    pub(crate) fn url_params(&self, changes: &[FilterChange]) -> Vec<(&'static str, String)> {
         let mut params = vec![("sort", self.sort_value(changes).to_owned())];
         let genres = tri_states(changes, 1, self.genres.len());
         for (index, state) in genres.into_iter().enumerate() {

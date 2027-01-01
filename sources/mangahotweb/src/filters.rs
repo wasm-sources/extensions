@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use ext_common::api::{Filter, FilterChange, SChapter};
 
-pub const GENRES: &[(&str, Option<&str>)] = &[
+pub(crate) const GENRES: &[(&str, Option<&str>)] = &[
     ("すべて", None),
     ("アクション", Some("1")),
     ("ファンタジー", Some("2")),
@@ -18,9 +18,9 @@ pub const GENRES: &[(&str, Option<&str>)] = &[
     ("仕事・スポーツ", Some("9")),
 ];
 
-pub const GENRE_FILTER: usize = 1;
+pub(crate) const GENRE_FILTER: usize = 1;
 
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     vec![
         Filter::Header {
             name: "Ignored when searching by keyword".to_owned(),
@@ -36,7 +36,7 @@ pub fn build_filters() -> Vec<Filter> {
     ]
 }
 
-pub fn genre_id(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn genre_id(changes: &[FilterChange]) -> Option<&'static str> {
     let state = changes
         .iter()
         .find(|change| usize::try_from(change.position) == Ok(GENRE_FILTER))
@@ -46,10 +46,10 @@ pub fn genre_id(changes: &[FilterChange]) -> Option<&'static str> {
     GENRES.get(state).and_then(|(_, id)| *id)
 }
 
-pub const ARTIST_ROLES: &[&str] = &["漫画", "作画"];
-pub const LOCKED_MEMO: &str = "locked";
+pub(crate) const ARTIST_ROLES: &[&str] = &["漫画", "作画"];
+pub(crate) const LOCKED_MEMO: &str = "locked";
 
-pub fn split_creators(raw: &str) -> Vec<(String, String)> {
+pub(crate) fn split_creators(raw: &str) -> Vec<(String, String)> {
     raw.split(['\u{3000}', '、'])
         .map(str::trim)
         .filter(|part| !part.is_empty())
@@ -60,7 +60,7 @@ pub fn split_creators(raw: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-pub fn creator_names(creators: &[(String, String)], artists: bool) -> Option<String> {
+pub(crate) fn creator_names(creators: &[(String, String)], artists: bool) -> Option<String> {
     let mut names: Vec<String> = Vec::new();
     for (role, name) in creators {
         let is_artist = ARTIST_ROLES.contains(&role.as_str());
@@ -72,13 +72,13 @@ pub fn creator_names(creators: &[(String, String)], artists: bool) -> Option<Str
     (!names.is_empty()).then(|| names.join(", "))
 }
 
-pub fn locked_memo() -> serde_json::Map<String, serde_json::Value> {
+pub(crate) fn locked_memo() -> serde_json::Map<String, serde_json::Value> {
     let mut memo = serde_json::Map::new();
     memo.insert(LOCKED_MEMO.to_owned(), serde_json::Value::Bool(true));
     memo
 }
 
-pub fn is_locked(chapter: &SChapter) -> bool {
+pub(crate) fn is_locked(chapter: &SChapter) -> bool {
     chapter
         .memo
         .get(LOCKED_MEMO)
@@ -86,7 +86,7 @@ pub fn is_locked(chapter: &SChapter) -> bool {
         .unwrap_or(false)
 }
 
-pub fn merge_windows(windows: Vec<Vec<(i32, String)>>) -> Vec<String> {
+pub(crate) fn merge_windows(windows: Vec<Vec<(i32, String)>>) -> Vec<String> {
     let mut merged: BTreeMap<i32, String> = BTreeMap::new();
     for window in windows {
         for (index, file) in window {

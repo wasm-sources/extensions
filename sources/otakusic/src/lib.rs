@@ -245,7 +245,7 @@ impl Otakusic {
             summary: Some(current.clone()),
             visible: true,
             enabled: true,
-            current_value: Some(current.clone()),
+            current_value: Some(current),
             default: Some(BASE_URL.to_owned()),
             dialog_title: Some(CUSTOM_URL_TITLE.to_owned()),
             dialog_message: Some(CUSTOM_URL_DIALOG_MESSAGE.to_owned()),
@@ -431,7 +431,7 @@ impl Source for Otakusic {
             }
             return Ok(out);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(vec![
             sort_filter(),
             status_filter(),
@@ -630,7 +630,7 @@ impl Source for Otakusic {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -716,7 +716,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -776,7 +781,11 @@ impl ChapterDto {
     fn chapter_name(&self) -> String {
         match &self.chapter_name {
             Value::String(text) => text.clone(),
-            other => other.to_string(),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::Array(_)
+            | Value::Object(_)) => other.to_string(),
         }
     }
 }

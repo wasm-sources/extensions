@@ -13,7 +13,7 @@ static PASTED_MARKDOWN_RE: LazyLock<Option<Regex>> =
 static BLANK_LINES_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 static LINE_BREAKS_RE: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n+").ok());
 
-pub fn is_placeholder(text: &str) -> bool {
+pub(crate) fn is_placeholder(text: &str) -> bool {
     if text.is_empty() {
         return true;
     }
@@ -21,7 +21,7 @@ pub fn is_placeholder(text: &str) -> bool {
     PLACEHOLDERS.iter().any(|item| *item == lower)
 }
 
-pub fn parse_description(synopsis: Option<ElementRef<'_>>, base: &Url) -> Option<String> {
+pub(crate) fn parse_description(synopsis: Option<ElementRef<'_>>, base: &Url) -> Option<String> {
     let el = synopsis?;
     let plain = filtered_text(el);
     if is_placeholder(&plain) {
@@ -33,7 +33,7 @@ pub fn parse_description(synopsis: Option<ElementRef<'_>>, base: &Url) -> Option
     }
     let cleaned = PASTED_MARKDOWN_RE
         .as_ref()
-        .map_or(md.clone(), |re| re.replace_all(&md, "").into_owned());
+        .map_or_else(|| md.clone(), |re| re.replace_all(&md, "").into_owned());
     let trimmed = cleaned.trim();
     let unwrapped = trimmed
         .strip_prefix('"')
@@ -68,7 +68,11 @@ fn collect_filtered_text(el: ElementRef<'_>, out: &mut String) {
                     collect_filtered_text(child_el, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -110,34 +114,38 @@ fn escape_markdown_syntax(text: &str) -> String {
 }
 
 fn escape_markdown_block_line(line: &str) -> String {
-    if line.is_empty() {
-        return String::new();
-    }
     let bytes = line.as_bytes();
-    if bytes[0] == b'>' {
+    let Some(&first) = bytes.first() else {
+        return String::new();
+    };
+    if first == b'>' {
         return format!("\\{line}");
     }
-    if bytes[0] == b'#' {
+    if first == b'#' {
         let hashes = bytes.iter().take_while(|&&b| b == b'#').count();
         if (1..=6).contains(&hashes)
             && bytes.get(hashes).is_none_or(|b| {
-                b.is_ascii_whitespace() || line[hashes..].starts_with(char::is_whitespace)
+                b.is_ascii_whitespace()
+                    || line
+                        .get(hashes..)
+                        .is_some_and(|rest| rest.starts_with(char::is_whitespace))
             })
         {
             return format!("\\{line}");
         }
     }
-    if matches!(bytes[0], b'-' | b'+')
-        && bytes
-            .get(1)
-            .is_none_or(|_| line[1..].starts_with(char::is_whitespace))
+    if matches!(first, b'-' | b'+')
+        && bytes.get(1).is_none_or(|_| {
+            line.get(1..)
+                .is_some_and(|rest| rest.starts_with(char::is_whitespace))
+        })
     {
         return format!("\\{line}");
     }
     if line.starts_with("~~~") {
         return format!("\\{line}");
     }
-    if matches!(bytes[0], b'-' | b'=' | b':' | b'|' | b'~')
+    if matches!(first, b'-' | b'=' | b':' | b'|' | b'~')
         && bytes
             .iter()
             .all(|&b| matches!(b, b'-' | b'=' | b':' | b'|' | b'~' | b' ' | b'\t'))
@@ -244,9 +252,10 @@ fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_markdown_children(el, false, base, &mut raw);
     let cleaned_lines = clean_markdown_lines(&raw);
-    let collapsed = BLANK_LINES_RE.as_ref().map_or(cleaned_lines.clone(), |re| {
-        re.replace_all(&cleaned_lines, "\n\n").into_owned()
-    });
+    let collapsed = BLANK_LINES_RE.as_ref().map_or_else(
+        || cleaned_lines.clone(),
+        |re| re.replace_all(&cleaned_lines, "\n\n").into_owned(),
+    );
     escape_markdown_backticks(collapsed.trim())
 }
 
@@ -306,7 +315,11 @@ fn append_markdown_children(parent: ElementRef<'_>, bold: bool, base: &Url, out:
                     append_markdown_element(el, bold, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -378,7 +391,12 @@ fn append_markdown_emphasis(
     out.push_str(&leading);
     let after = el.next_sibling().and_then(|sib| match sib.value() {
         Node::Text(t) => normalize_jsoup_text_node(t.text.as_ref()).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let first_is_punct = text.chars().next().is_some_and(is_punctuation);
     let last_is_punct = text.chars().last().is_some_and(is_punctuation);
@@ -457,7 +475,11 @@ fn append_markdown_list(
                         append_markdown_element(child_el, bold, base, out);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }

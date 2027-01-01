@@ -52,6 +52,7 @@ fn to_smanga(manga: &Manga) -> SManga {
 fn format_number(value: f32) -> String {
     if value.fract() == 0.0 {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "the value is a whole number after the fract check"
         )]
@@ -290,7 +291,7 @@ impl Source for Toonbr {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -1,4 +1,4 @@
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -99,7 +99,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
@@ -114,11 +114,11 @@ impl MarkdownDescription {
         self.sections.push(section);
     }
 
-    pub fn description(&mut self, text: Option<&str>) {
+    pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
         let mut seen: Vec<String> = Vec::new();
         let items: Vec<String> = titles
             .iter()
@@ -137,7 +137,7 @@ impl MarkdownDescription {
         self.add(markdown_list(label, &items));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::with_capacity(self.sections.len());
         for section in self.sections {
             if section != SEPARATOR || (kept.last().is_some_and(|last| last != SEPARATOR)) {

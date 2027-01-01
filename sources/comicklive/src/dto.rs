@@ -2,48 +2,48 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct Data<T> {
+pub(crate) struct Data<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub data: Vec<BrowseComic>,
     #[serde(default)]
     pub next_cursor: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct BrowseComic {
+pub(crate) struct BrowseComic {
     pub default_thumbnail: String,
     pub slug: String,
     pub title: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Metadata {
+pub(crate) struct Metadata {
     pub genres: Vec<Name>,
     pub tags: Vec<Name>,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct Name {
+pub(crate) struct Name {
     pub name: String,
     pub slug: String,
 }
 
 #[derive(Deserialize)]
-pub struct Label {
+pub(crate) struct Label {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct GenreEntry {
+pub(crate) struct GenreEntry {
     pub md_genres: Label,
 }
 
 #[derive(Deserialize)]
-pub struct ComicData {
+pub(crate) struct ComicData {
     pub title: String,
     pub slug: String,
     #[serde(default)]
@@ -83,35 +83,35 @@ pub struct ComicData {
 }
 
 #[derive(Deserialize)]
-pub struct MangaUpdatesData {
+pub(crate) struct MangaUpdatesData {
     #[serde(default, rename = "mu_comic_publishers")]
     pub publishers: Vec<PublisherEntry>,
 }
 
 #[derive(Deserialize)]
-pub struct PublisherEntry {
+pub(crate) struct PublisherEntry {
     #[serde(rename = "mu_publishers")]
     pub publisher: PublisherTitle,
 }
 
 #[derive(Deserialize)]
-pub struct PublisherTitle {
+pub(crate) struct PublisherTitle {
     pub title: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterList {
+pub(crate) struct ChapterList {
     pub data: Vec<ChapterDto>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct Pagination {
+pub(crate) struct Pagination {
     pub last_page: i32,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub hid: String,
     pub chap: String,
     pub vol: Option<String>,
@@ -122,16 +122,16 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageListData {
+pub(crate) struct PageListData {
     pub chapter: ChapterImages,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImages {
+pub(crate) struct ChapterImages {
     pub images: Vec<ImageUrl>,
 }
 
 #[derive(Deserialize)]
-pub struct ImageUrl {
+pub(crate) struct ImageUrl {
     pub url: String,
 }

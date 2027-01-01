@@ -15,8 +15,8 @@ const HEADER: Header = Header {
 fn build(http: Arc<dyn Http>, webview: Arc<dyn WebView>) -> Sources {
     std::iter::repeat_n((http, webview), SOURCES.len())
         .zip(SOURCES)
-        .map(|((http, view), config)| {
-            Box::new(Comikey::new(config, Net::Host(http), view, now_ms)) as Box<dyn Source>
+        .map(|((http, view), config)| -> Box<dyn Source> {
+            Box::new(Comikey::new(config, Net::Host(http), view, now_ms))
         })
         .collect()
 }

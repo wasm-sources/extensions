@@ -19,7 +19,7 @@ const STATUS_ON_HIATUS: i32 = 6;
 const DATE_FORMAT: &str = "%d/%m/%Y";
 
 #[derive(Deserialize)]
-pub struct SearchResultDto {
+pub(crate) struct SearchResultDto {
     id: i32,
     title: String,
     #[serde(rename = "cover_image", default)]
@@ -27,7 +27,7 @@ pub struct SearchResultDto {
 }
 
 impl SearchResultDto {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         SManga {
             title: Some(self.title),
             thumbnail_url: self.cover_image,
@@ -36,7 +36,7 @@ impl SearchResultDto {
     }
 }
 
-pub fn blank_manga(url: String) -> SManga {
+pub(crate) fn blank_manga(url: String) -> SManga {
     SManga {
         url,
         title: None,
@@ -57,7 +57,7 @@ fn missing(what: &str) -> SourceError {
     SourceError::Other(format!("missing {what}"))
 }
 
-pub fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_popular(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let mut mangas = Vec::new();
     for card in select_all(doc.root_element(), "a.manga-card")? {
         let title = select_first(card, "h2")?.ok_or_else(|| missing("series title"))?;
@@ -77,7 +77,7 @@ fn image_of(base: &Url, scope: ElementRef<'_>) -> Result<Option<String>, SourceE
     Ok(select_first(scope, "img")?.map(|img| abs_url(base, img, "src")))
 }
 
-pub fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_latest(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let mut mangas: Vec<SManga> = Vec::new();
     for release in select_all(doc.root_element(), "a.sortie-item")? {
         let url = format!(
@@ -112,7 +112,7 @@ fn series_id(href: &str) -> Result<String, SourceError> {
         .ok_or_else(|| missing("series id"))
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title = select_first(root, "h1.manga-title")?.ok_or_else(|| missing("series title"))?;
     let info = info_labels(root)?;
@@ -183,7 +183,7 @@ fn description(
     Ok(description.build())
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for card in select_all(doc.root_element(), "a.chapter-card")? {
         let name =
@@ -203,7 +203,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_date(text: &str) -> i64 {
+pub(crate) fn parse_date(text: &str) -> i64 {
     let Ok(date) = NaiveDate::parse_from_str(text, DATE_FORMAT) else {
         return 0;
     };
@@ -216,7 +216,7 @@ pub fn parse_date(text: &str) -> i64 {
         .map_or(0, |local| local.timestamp_millis())
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let images = select_all(doc.root_element(), "#pagesContainer img.page-image")?;
     Ok(images
         .into_iter()

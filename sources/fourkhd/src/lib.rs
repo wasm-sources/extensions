@@ -183,12 +183,12 @@ impl FourKHD {
                 .filter(|segment| !segment.trim().is_empty())
                 .collect()
         });
-        if segments.len() < 3 || segments[0] != "content" {
+        if segments.len() < 3 || *segments.first()? != "content" {
             return None;
         }
         let last = *segments.last()?;
         let slug_segment = if segments.len() >= 4 && last.chars().all(|c| c.is_ascii_digit()) {
-            segments[segments.len() - 2]
+            *segments.get(segments.len() - 2)?
         } else {
             last
         };
@@ -205,7 +205,11 @@ impl FourKHD {
             .map_err(|error| SourceError::Other(format!("json: {error}")))?;
         let posts: Vec<Post> = match value {
             Value::Array(_) => serde_json::from_value(value),
-            single => serde_json::from_value(single).map(|post| vec![post]),
+            single @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Object(_)) => serde_json::from_value(single).map(|post| vec![post]),
         }
         .map_err(|error| SourceError::Other(format!("json: {error}")))?;
         Ok(posts)
@@ -383,7 +387,7 @@ impl Source for FourKHD {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

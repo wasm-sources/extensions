@@ -7,20 +7,20 @@ const STATUS_UNKNOWN: i32 = 0;
 const UNNUMBERED: f32 = -1.0;
 
 #[derive(Clone)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub id: i32,
     pub name: String,
 }
 
 #[derive(Clone, Default)]
-pub struct SearchParameter {
+pub(crate) struct SearchParameter {
     pub genres: Vec<Tag>,
     pub themes: Vec<Tag>,
     pub highlights: Vec<Tag>,
     pub ratings: Vec<Tag>,
 }
 
-pub struct SeriesEntry {
+pub(crate) struct SeriesEntry {
     pub id: i32,
     pub cover: Option<String>,
     pub name: String,
@@ -30,7 +30,7 @@ pub struct SeriesEntry {
 }
 
 impl SeriesEntry {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -58,7 +58,10 @@ fn int32(value: Option<i64>) -> i32 {
         .unwrap_or(0)
 }
 
-pub fn series_entries(root: &Message<'_>, field: u32) -> Result<Vec<SeriesEntry>, SourceError> {
+pub(crate) fn series_entries(
+    root: &Message<'_>,
+    field: u32,
+) -> Result<Vec<SeriesEntry>, SourceError> {
     let Some(all) = root.message(field)? else {
         return Ok(Vec::new());
     };
@@ -93,7 +96,9 @@ fn tags(message: &Message<'_>, field: u32) -> Result<Vec<Tag>, SourceError> {
         .collect()
 }
 
-pub fn search_parameters(root: &Message<'_>) -> Result<Option<SearchParameter>, SourceError> {
+pub(crate) fn search_parameters(
+    root: &Message<'_>,
+) -> Result<Option<SearchParameter>, SourceError> {
     let Some(parameters) = root.message(21)? else {
         return Ok(None);
     };
@@ -105,7 +110,7 @@ pub fn search_parameters(root: &Message<'_>) -> Result<Option<SearchParameter>, 
     }))
 }
 
-pub fn details(root: &Message<'_>) -> Result<SManga, SourceError> {
+pub(crate) fn details(root: &Message<'_>) -> Result<SManga, SourceError> {
     let entry = root
         .message(50)?
         .ok_or_else(|| malformed("missing title entry"))?;
@@ -133,7 +138,7 @@ fn non_empty(text: String) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
-pub fn chapters(root: &Message<'_>, title_id: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(root: &Message<'_>, title_id: &str) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     if let Some(entry) = root.message(60)? {
         for group in entry.messages(2)? {
@@ -195,7 +200,7 @@ fn fix_extra_chapter_numbers(chapters: &mut [SChapter]) {
     }
 }
 
-pub fn pages(root: &Message<'_>) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(root: &Message<'_>) -> Result<Vec<Page>, SourceError> {
     let viewer = root
         .message(70)?
         .ok_or_else(|| malformed("missing viewer"))?;
@@ -217,7 +222,7 @@ pub fn pages(root: &Message<'_>) -> Result<Vec<Page>, SourceError> {
         .collect()
 }
 
-pub fn access_token(root: &Message<'_>) -> Result<String, SourceError> {
+pub(crate) fn access_token(root: &Message<'_>) -> Result<String, SourceError> {
     let token = root
         .message(170)?
         .ok_or_else(|| malformed("missing token"))?;

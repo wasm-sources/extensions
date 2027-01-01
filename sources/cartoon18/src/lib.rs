@@ -335,7 +335,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(inner) if inner.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -445,7 +450,7 @@ impl Source for Cartoon18 {
             });
             return Ok(filters);
         }
-        let _ = self.fetch_keywords().await;
+        let _preload = self.fetch_keywords().await;
         filters.push(Filter::Separator {
             name: String::new(),
         });
@@ -608,7 +613,7 @@ impl Source for Cartoon18 {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

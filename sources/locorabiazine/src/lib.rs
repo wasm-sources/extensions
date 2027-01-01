@@ -22,7 +22,7 @@ use crate::markdown::MarkdownDescription;
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://locorabia.myportfolio.com";
-const GALLERIES: &[(&str, &str)] = &[
+const GALLERIES: &[(&str, &str); 4] = &[
     ("Series", "work"),
     ("Completas", "completas"),
     ("Infanto juveniles", "viernes-a-capa-y-espada"),
@@ -183,7 +183,11 @@ fn parts(doc: &Html, base: &Url) -> Result<Vec<Part>, SourceError> {
         }
         let id_attr = module.attr("data-id").unwrap_or_default();
         let id = if id_attr.is_empty() {
-            image_file_id(&images[0])
+            image_file_id(
+                images
+                    .first()
+                    .ok_or_else(|| SourceError::Other("invalid images index".to_owned()))?,
+            )
         } else {
             id_attr.to_owned()
         };
@@ -395,7 +399,7 @@ impl Source for LocoRabiaZine {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

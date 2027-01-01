@@ -1,4 +1,4 @@
-pub const CATEGORIES: &[(&str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str)] = &[
     ("Мальопис", "MANGA_UA"),
     ("Манґа", "MANGA"),
     ("Манхва", "MANHVA"),
@@ -9,23 +9,23 @@ pub const CATEGORIES: &[(&str, &str)] = &[
     ("Інше", "OTHER"),
 ];
 
-pub const TITLE_STATUSES: &[(&str, &str)] = &[
+pub(crate) const TITLE_STATUSES: &[(&str, &str)] = &[
     ("Скоро", "COMING_SOON"),
     ("Видається", "ONGOING"),
     ("Призупинено", "PAUSED"),
     ("Завершено", "FINISHED"),
 ];
 
-pub const TRANSLATION_STATUSES: &[(&str, &str)] = &[
+pub(crate) const TRANSLATION_STATUSES: &[(&str, &str)] = &[
     ("Скоро", "COMING_SOON"),
     ("Перекладається", "ONGOING"),
     ("Призупинено", "PAUSED"),
     ("Завершено", "FINISHED"),
 ];
 
-pub const AGE: &[(&str, &str)] = &[("0+", "0"), ("16+", "16"), ("18+", "18")];
+pub(crate) const AGE: &[(&str, &str)] = &[("0+", "0"), ("16+", "16"), ("18+", "18")];
 
-pub const SORT: &[(&str, &str)] = &[
+pub(crate) const SORT: &[(&str, &str)] = &[
     ("По новизні", "createdAt"),
     ("За датою виходу", "releaseYear"),
     ("За кількістю переглядів", "viewsCount"),
@@ -33,7 +33,7 @@ pub const SORT: &[(&str, &str)] = &[
     ("За останніми оновленнями", "lastChapterCreatedAt"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Апокаліпсис", "Апокаліпсис"),
     ("Бойовик", "Бойовик"),
     ("Бойові мистецтва", "Бойові мистецтва"),
@@ -84,7 +84,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Яой", "Яой"),
 ];
 
-pub const TAGS: &[(&str, &str)] = &[
+pub(crate) const TAGS: &[(&str, &str)] = &[
     ("Авторський роман", "Авторський роман"),
     ("Альфа/Альфа", "Альфа/Альфа"),
     ("Альфа/Бета", "Альфа/Бета"),

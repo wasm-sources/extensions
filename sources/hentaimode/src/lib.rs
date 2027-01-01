@@ -79,7 +79,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
 }
@@ -148,7 +153,7 @@ fn manga_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     let mut description = String::new();
     for name in ADDITIONAL_INFOS {
         if let Some(value) = get_info(info, name)? {
-            let _ = writeln!(description, "{name}: {value}");
+            let _formatted = writeln!(description, "{name}: {value}");
         }
     }
     Ok(SManga {
@@ -189,11 +194,11 @@ fn page_paths(script: &str) -> Vec<String> {
 fn encode(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if character.is_ascii_alphanumeric() || UNRESERVED.contains(character) {
             out.push(character);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -328,7 +333,7 @@ impl Source for HentaiMode {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_image(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

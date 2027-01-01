@@ -10,25 +10,25 @@ const CANCELLED: i32 = 5;
 const PLACEHOLDER_CREATOR: &str = "Updating";
 
 #[derive(serde::Deserialize)]
-pub struct ResponseDto<T> {
+pub(crate) struct ResponseDto<T> {
     pub data: T,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ListResponseDto {
+pub(crate) struct ListResponseDto {
     pub data: Vec<ComicDto>,
     pub meta: MetaDto,
 }
 
 #[derive(serde::Deserialize)]
-pub struct MetaDto {
+pub(crate) struct MetaDto {
     pub page: i32,
     #[serde(rename = "total_pages")]
     pub total_pages: i32,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     id: String,
     title: String,
     #[serde(default, rename = "cover_image")]
@@ -42,7 +42,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -55,7 +55,7 @@ impl ComicDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ComicDetailDto {
+pub(crate) struct ComicDetailDto {
     id: String,
     title: String,
     #[serde(default, rename = "alternative_titles")]
@@ -86,7 +86,7 @@ pub struct ComicDetailDto {
 }
 
 impl ComicDetailDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
         let rating = self.rating.filter(|_| self.rating_count.unwrap_or(0) > 0);
         description.rating(rating, 10.0, self.rating_count);
@@ -133,7 +133,7 @@ fn dedupe_ignore_case(titles: &[String]) -> Vec<String> {
 }
 
 #[derive(serde::Deserialize)]
-pub struct GenreNameDto {
+pub(crate) struct GenreNameDto {
     name: String,
 }
 
@@ -166,7 +166,7 @@ fn parse_status(status: Option<&str>) -> i32 {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: String,
     chapter_number: f32,
     #[serde(default, rename = "created_at")]
@@ -174,7 +174,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, raw: bool) -> SChapter {
+    pub(crate) fn to_schapter(&self, raw: bool) -> SChapter {
         let number = format_chapter_number(self.chapter_number);
         SChapter {
             url: self.id.clone(),
@@ -189,16 +189,17 @@ impl ChapterDto {
 
 fn format_chapter_number(number: f32) -> String {
     let text = number.to_string();
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
 #[derive(serde::Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(serde::Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "image_url")]
     pub image_url: String,
     #[serde(default, rename = "backup_url")]
@@ -207,7 +208,7 @@ pub struct PageDto {
     pub page_order: i32,
 }
 
-pub fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
+pub(crate) fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
     serde_json::from_str(text).map_err(|error| SourceError::Other(error.to_string()))
 }
 

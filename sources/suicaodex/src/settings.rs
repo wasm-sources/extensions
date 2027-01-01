@@ -7,14 +7,14 @@ const KEY: &str = "overrideBaseUrl";
 const TITLE: &str = "Tên miền tự chọn";
 const DIALOG_MESSAGE: &str = "Bỏ trống để sử dụng giá trị mặc định";
 
-pub struct Settings {
+pub(crate) struct Settings {
     default_url: String,
     url: Mutex<String>,
 }
 
 impl Settings {
     #[must_use]
-    pub fn new(default_url: &str) -> Self {
+    pub(crate) fn new(default_url: &str) -> Self {
         Self {
             default_url: default_url.to_owned(),
             url: Mutex::new(default_url.to_owned()),
@@ -22,13 +22,13 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         self.url
             .lock()
             .map_or_else(|_| self.default_url.clone(), |url| url.clone())
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let (0, PrefValue::Text(text)) = (position, value) else {
             return;
         };
@@ -45,7 +45,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let current = self.base_url();
         vec![Preference::EditTextPreference {
             key: Some(KEY.to_owned()),
@@ -68,7 +68,7 @@ fn http_url(value: &str) -> Option<Url> {
 }
 
 #[must_use]
-pub fn api_url(base_url: &str) -> String {
+pub(crate) fn api_url(base_url: &str) -> String {
     let Ok(parsed) = Url::parse(base_url) else {
         return "https://redive.invalid".to_owned();
     };

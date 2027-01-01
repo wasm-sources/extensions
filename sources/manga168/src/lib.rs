@@ -118,6 +118,7 @@ fn to_schapter(series: &SeriesDto, chapter: &SeriesChapterDto) -> Option<SChapte
                 str::to_owned,
             ),
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]
@@ -358,7 +359,7 @@ impl Source for Manga168 {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -401,12 +402,15 @@ mod tests {
         .unwrap();
         let chapters = Manga168::chapter_list(&series);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/manga/s/chapter/ch-132");
-        assert_eq!(chapters[0].name, "named");
+        assert_eq!(chapters.first().unwrap().url, "/manga/s/chapter/ch-132");
+        assert_eq!(chapters.first().unwrap().name, "named");
         assert_eq!(
-            chapters[0].memo.get("mangaId"),
+            chapters.first().unwrap().memo.get("mangaId"),
             Some(&Value::from("733483"))
         );
-        assert_eq!(chapters[0].memo.get("number"), Some(&Value::from(132.0)));
+        assert_eq!(
+            chapters.first().unwrap().memo.get("number"),
+            Some(&Value::from(132.0))
+        );
     }
 }

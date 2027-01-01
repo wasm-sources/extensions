@@ -77,9 +77,9 @@ const GENRE_OPTIONS: &[(&str, &str)] = &[
     ("Workplace", "workplace"),
 ];
 
-pub const LATEST_SORT: &str = "latest";
+pub(crate) const LATEST_SORT: &str = "latest";
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("النوع", TYPE_OPTIONS),
         select("الحالة", STATUS_OPTIONS),
@@ -112,7 +112,7 @@ fn select(name: &str, options: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub struct FilterState {
+pub(crate) struct FilterState {
     kind: String,
     status: String,
     genre: String,
@@ -120,7 +120,7 @@ pub struct FilterState {
 }
 
 impl FilterState {
-    pub fn from_changes(changes: &[FilterChange]) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange]) -> Self {
         let mut state = Self {
             kind: String::new(),
             status: String::new(),
@@ -145,7 +145,7 @@ impl FilterState {
         state
     }
 
-    pub fn query_pairs(&self) -> Vec<(&'static str, String)> {
+    pub(crate) fn query_pairs(&self) -> Vec<(&'static str, String)> {
         let mut pairs = vec![("sort", self.sort.clone())];
         if !self.kind.is_empty() {
             pairs.push(("type", self.kind.clone()));
@@ -202,14 +202,20 @@ mod tests {
     fn the_filter_list_matches_the_recorded_options() {
         let filters = filter_list();
         assert_eq!(filters.len(), 4);
-        match &filters[3] {
+        match filters.get(3).unwrap() {
             Filter::Select {
                 values, default, ..
             } => {
                 assert_eq!(values.len(), 4);
                 assert_eq!(*default, 0);
             }
-            other => panic!("unexpected filter {other:?}"),
+            other @ (Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. }) => panic!("unexpected filter {other:?}"),
         }
     }
 }

@@ -34,7 +34,7 @@ const ORDER_BY_LABELS: &[&str] = &[
     "Top Rating",
     "Lowest Rating",
 ];
-const ORDER_BY_VALUES: &[&str] = &[
+const ORDER_BY_VALUES: &[&str; 12] = &[
     "name-az",
     "name-za",
     "last-updated",
@@ -193,7 +193,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(tag) if tag.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -435,7 +440,7 @@ impl Source for Niceoppai {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

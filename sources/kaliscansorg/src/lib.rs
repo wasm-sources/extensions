@@ -456,11 +456,11 @@ fn months_before(base: DateTime<Utc>, months: i64) -> Option<DateTime<Utc>> {
 fn query_encode(raw: &str) -> String {
     let mut out = String::new();
     for byte in raw.bytes() {
-        let character = byte as char;
+        let character = char::from(byte);
         if byte.is_ascii_alphanumeric() || "-._~!$&'()*+,;=:@/?".contains(character) {
             out.push(character);
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -597,7 +597,7 @@ impl Source for KaliScansOrg {
             });
             return Ok(filters);
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         filters.push(Filter::Separator {
             name: String::new(),
         });
@@ -658,7 +658,7 @@ impl Source for KaliScansOrg {
             url.push_str("&genre[]=");
             url.push_str(&query_encode(genre));
         }
-        let _ = write!(
+        let _formatted = write!(
             url,
             "&status={}&sort={}&page={page}",
             query_encode(&status),
@@ -720,7 +720,7 @@ impl Source for KaliScansOrg {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

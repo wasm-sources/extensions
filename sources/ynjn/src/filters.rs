@@ -5,25 +5,25 @@ use crate::dto::Label;
 const CACHE_MILLIS: i64 = 3 * 24 * 60 * 60 * 1000;
 
 #[derive(Default)]
-pub struct FilterCache {
+pub(crate) struct FilterCache {
     fetched: Option<(i64, Vec<Label>)>,
     displayed: Option<Vec<Label>>,
     failures: u8,
 }
 
 impl FilterCache {
-    pub fn display(&mut self) -> Vec<Filter> {
+    pub(crate) fn display(&mut self) -> Vec<Filter> {
         let labels = self.fetched.as_ref().map(|(_, labels)| labels.clone());
         let filters = filter_list(labels.as_deref());
         self.displayed = Some(labels.unwrap_or_default());
         filters
     }
 
-    pub fn has_displayed(&self) -> bool {
+    pub(crate) fn has_displayed(&self) -> bool {
         self.displayed.is_some()
     }
 
-    pub fn should_refresh(&self, now: i64) -> bool {
+    pub(crate) fn should_refresh(&self, now: i64) -> bool {
         self.failures < 3
             && self
                 .fetched
@@ -31,16 +31,16 @@ impl FilterCache {
                 .is_none_or(|(at, _)| now.saturating_sub(*at) > CACHE_MILLIS)
     }
 
-    pub fn store(&mut self, labels: Vec<Label>, now: i64) {
+    pub(crate) fn store(&mut self, labels: Vec<Label>, now: i64) {
         self.fetched = Some((now, labels));
         self.failures = 0;
     }
 
-    pub fn record_failure(&mut self) {
+    pub(crate) fn record_failure(&mut self) {
         self.failures += 1;
     }
 
-    pub fn selection(&self, index: i32) -> Result<(&'static str, String), SourceError> {
+    pub(crate) fn selection(&self, index: i32) -> Result<(&'static str, String), SourceError> {
         let labels = self
             .displayed
             .as_ref()

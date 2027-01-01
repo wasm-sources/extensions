@@ -91,7 +91,11 @@ fn fixture(
     });
     let view = Arc::new(TapeWebView::new(tape));
     (
-        ReiManga::new(Net::Host(net.clone()), view.clone(), || 1_700_000_000_000),
+        ReiManga::new(
+            Net::Host(Arc::<Mock>::clone(&net)),
+            Arc::<TapeWebView>::clone(&view),
+            || 1_700_000_000_000,
+        ),
         net,
         view,
     )
@@ -143,37 +147,52 @@ async fn signs_calls_retries_challenge_and_closes_view() {
     );
     let calls = http.requests.lock().unwrap();
     assert_eq!(calls.len(), 6);
-    assert_eq!(calls[0].url, URL);
-    assert_eq!(header(&calls[0], "rsc"), Some("1"));
-    assert_eq!(calls[1].url, format!("{BASE}/api/reader/guard"));
-    assert_eq!(body(&calls[1]), json!({"nonce":"nonce","mangaId":11}));
-    assert_eq!(calls[2].url, format!("{BASE}/api/reader/chapter-token"));
+    assert_eq!(calls.first().unwrap().url, URL);
+    assert_eq!(header(calls.first().unwrap(), "rsc"), Some("1"));
     assert_eq!(
-        body(&calls[2]),
+        calls.get(1).unwrap().url,
+        format!("{BASE}/api/reader/guard")
+    );
+    assert_eq!(
+        body(calls.get(1).unwrap()),
+        json!({"nonce":"nonce","mangaId":11})
+    );
+    assert_eq!(
+        calls.get(2).unwrap().url,
+        format!("{BASE}/api/reader/chapter-token")
+    );
+    assert_eq!(
+        body(calls.get(2).unwrap()),
         json!({"chapterId":22,"nonce":"nonce","mangaId":11})
     );
-    assert_eq!(header(&calls[2], "X-Reader-Pass"), None);
-    assert_eq!(calls[3].url, format!("{BASE}/api/reader/guard/verify"));
-    assert_eq!(body(&calls[3]), json!({"token":"solved"}));
+    assert_eq!(header(calls.get(2).unwrap(), "X-Reader-Pass"), None);
+    assert_eq!(
+        calls.get(3).unwrap().url,
+        format!("{BASE}/api/reader/guard/verify")
+    );
+    assert_eq!(body(calls.get(3).unwrap()), json!({"token":"solved"}));
     for i in [2, 4] {
         assert_eq!(
-            header(&calls[i], "X-Reader-Sig"),
+            header(calls.get(i).unwrap(), "X-Reader-Sig"),
             Some("v1.kid.1700000123.-.k4worDat0kfvWcBa0oDshw")
         );
     }
-    for r in &calls[4..] {
+    for r in calls.get(4..).unwrap() {
         assert_eq!(header(r, "X-Reader-Pass"), Some("verified"));
         assert_eq!(header(r, "Referer"), Some(URL));
     }
     assert_eq!(
-        calls[5].url,
+        calls.get(5).unwrap().url,
         format!("{BASE}/api/chapters/22/images?server=1")
     );
     assert_eq!(
-        header(&calls[5], "X-Reader-Sig"),
+        header(calls.get(5).unwrap(), "X-Reader-Sig"),
         Some("v1.kid.1700000123.-.LND2hG6h5VirEjkWXYcDPw")
     );
-    assert_eq!(header(&calls[5], "X-Chapter-Token"), Some("chapter-token"));
+    assert_eq!(
+        header(calls.get(5).unwrap(), "X-Chapter-Token"),
+        Some("chapter-token")
+    );
 }
 
 #[tokio::test]
@@ -207,7 +226,10 @@ async fn refreshes_guard_once_and_reuses_session() {
         WebViewTape::default(),
     );
     let pages = source.page_list(&chapter()).await.unwrap();
-    assert_eq!(pages[0].image_url.as_deref(), Some("https://cdn.test/page"));
+    assert_eq!(
+        pages.first().unwrap().image_url.as_deref(),
+        Some("https://cdn.test/page")
+    );
     assert_eq!(
         source.page_list(&chapter()).await.unwrap_err(),
         SourceError::Http { code: 403 }
@@ -227,9 +249,9 @@ async fn requests_range_only_for_packed_pages() {
         source.fetch_image(&page, None).await.unwrap();
     }
     let calls = http.requests.lock().unwrap();
-    assert_eq!(calls[0].url, "https://cdn.test/a");
-    assert_eq!(header(&calls[0], "Range"), Some("bytes=30-79"));
-    assert_eq!(header(&calls[1], "Range"), None);
+    assert_eq!(calls.first().unwrap().url, "https://cdn.test/a");
+    assert_eq!(header(calls.first().unwrap(), "Range"), Some("bytes=30-79"));
+    assert_eq!(header(calls.get(1).unwrap(), "Range"), None);
     view.verify().unwrap();
 }
 
@@ -248,11 +270,11 @@ async fn caches_sorted_filters_and_applies_exclusions() {
         .await
         .unwrap();
     assert!(
-        matches!(&prefs[0],Preference::MultiSelectListPreference{summary:Some(s),enabled:true,..} if s=="Magic")
+        matches!(prefs.first().unwrap(),Preference::MultiSelectListPreference{summary:Some(s),enabled:true,..} if s=="Magic")
     );
     let filters = source.filters().await.unwrap();
     assert!(
-        matches!(&filters[3],Filter::Group{filters,..} if matches!(&filters[0],Filter::TriState{default:TriState::Exclude,..}))
+        matches!(filters.get(3).unwrap(),Filter::Group{filters,..} if matches!(filters.first().unwrap(),Filter::TriState{default:TriState::Exclude,..}))
     );
     let changes = [FilterChange {
         position: 2,
@@ -271,9 +293,12 @@ async fn caches_sorted_filters_and_applies_exclusions() {
             .has_next_page
     );
     let calls = http.requests.lock().unwrap();
-    assert_eq!(calls[0].url, format!("{BASE}/advanced-search"));
     assert_eq!(
-        calls[1].url,
+        calls.first().unwrap().url,
+        format!("{BASE}/advanced-search")
+    );
+    assert_eq!(
+        calls.get(1).unwrap().url,
         format!(
             "{BASE}/api/manga?page=1&limit=24&search=a%20b&sort=latest&order=desc&genre=action&excludeGenres=magic"
         )
@@ -295,18 +320,18 @@ async fn resolves_duplicates_and_reuses_main_id() {
     );
     let ResolvedResource::Manga { mut manga, .. } = source.resolve(URL).await.unwrap();
     assert_eq!(manga.url, "main-42");
-    assert_eq!(manga.memo["mangaId"], 42);
+    assert_eq!(*manga.memo.get("mangaId").unwrap(), 42);
     manga.url = "duplicate-11".into();
     let update = source
         .manga_update(manga, vec![], false, true)
         .await
         .unwrap();
-    assert_eq!(update.chapters[0].url, "main-42/5");
-    assert_eq!(update.chapters[0].name, "Chapter 1");
+    assert_eq!(update.chapters.first().unwrap().url, "main-42/5");
+    assert_eq!(update.chapters.first().unwrap().name, "Chapter 1");
     let calls = http.requests.lock().unwrap();
-    assert_eq!(calls[1].url, format!("{BASE}/api/manga/42"));
-    assert_eq!(calls[2].url, calls[1].url);
-    assert_eq!(calls[3].url, format!("{BASE}/manga/main-42"));
+    assert_eq!(calls.get(1).unwrap().url, format!("{BASE}/api/manga/42"));
+    assert_eq!(calls.get(2).unwrap().url, calls.get(1).unwrap().url);
+    assert_eq!(calls.get(3).unwrap().url, format!("{BASE}/manga/main-42"));
     view.verify().unwrap();
 }
 
@@ -319,9 +344,9 @@ async fn fetches_related_manga_by_url_suffix() {
         ..ext_common::api::SManga::default()
     };
     let related = source.related_manga(&manga).await.unwrap();
-    assert_eq!(related[0].url, "another-3");
+    assert_eq!(related.first().unwrap().url, "another-3");
     assert_eq!(
-        http.requests.lock().unwrap()[0].url,
+        http.requests.lock().unwrap().first().unwrap().url,
         format!("{BASE}/api/manga/11/similar")
     );
     view.verify().unwrap();

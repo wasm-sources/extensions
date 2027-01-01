@@ -8,7 +8,7 @@ use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value};
 use url::Url;
 
-pub struct OrderedMap<V>(pub Vec<(String, V)>);
+pub(crate) struct OrderedMap<V>(pub Vec<(String, V)>);
 
 impl<'de, V: Deserialize<'de>> Deserialize<'de> for OrderedMap<V> {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -36,28 +36,28 @@ impl<'de, V: Deserialize<'de>> Deserialize<'de> for OrderedMap<V> {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub search_series: SeriesConnection,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesListNode {
+pub(crate) struct SeriesListNode {
     pub series: SeriesConnection,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesConnection {
+pub(crate) struct SeriesConnection {
     pub edges: Vec<SeriesEdge>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesEdge {
+pub(crate) struct SeriesEdge {
     pub node: SeriesListItem,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesListItem {
+pub(crate) struct SeriesListItem {
     pub database_id: String,
     title: String,
     thumbnail_uri: Option<String>,
@@ -70,7 +70,7 @@ pub struct SeriesListItem {
 
 impl SeriesListItem {
     #[must_use]
-    pub fn latest_published_at(&self) -> i64 {
+    pub(crate) fn latest_published_at(&self) -> i64 {
         parse_iso_instant(
             self.latest_episode
                 .as_ref()
@@ -79,11 +79,11 @@ impl SeriesListItem {
     }
 
     #[must_use]
-    pub const fn is_volume_only(&self) -> bool {
+    pub(crate) const fn is_volume_only(&self) -> bool {
         self.first_episode.is_none()
     }
 
-    pub fn to_s_manga(&self) -> Result<Option<SManga>, SourceError> {
+    pub(crate) fn to_s_manga(&self) -> Result<Option<SManga>, SourceError> {
         let Some(permalink) = self
             .first_episode
             .as_ref()
@@ -111,30 +111,30 @@ impl SeriesListItem {
 }
 
 #[derive(Deserialize)]
-pub struct Permalink {
+pub(crate) struct Permalink {
     pub permalink: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LatestEpisode {
+pub(crate) struct LatestEpisode {
     pub published_at: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LatestVolume {
+pub(crate) struct LatestVolume {
     pub thumbnail_uri: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     pub series: SeriesDetails,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SeriesDetails {
+pub(crate) struct SeriesDetails {
     database_id: String,
     title: String,
     author: Option<Author>,
@@ -148,7 +148,7 @@ pub struct SeriesDetails {
 }
 
 impl SeriesDetails {
-    pub fn to_s_manga(&self) -> Result<SManga, SourceError> {
+    pub(crate) fn to_s_manga(&self) -> Result<SManga, SourceError> {
         let permalink = self
             .first_episode
             .as_ref()
@@ -177,18 +177,18 @@ impl SeriesDetails {
 }
 
 #[derive(Deserialize)]
-pub struct Author {
+pub(crate) struct Author {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct TotalCount {
+pub(crate) struct TotalCount {
     pub total_count: usize,
 }
 
 #[derive(Deserialize)]
-pub struct ReadableProduct {
+pub(crate) struct ReadableProduct {
     #[serde(rename = "readable_product_id")]
     pub id: String,
     title: String,
@@ -201,15 +201,15 @@ pub struct ReadableProduct {
 
 impl ReadableProduct {
     #[must_use]
-    pub const fn is_locked(&self) -> bool {
+    pub(crate) const fn is_locked(&self) -> bool {
         !self.purchase_info.can_read && !self.purchase_info.unavailable
     }
 
-    pub fn to_s_chapter(&self, is_unavailable: bool) -> Result<SChapter, SourceError> {
+    pub(crate) fn to_s_chapter(&self, is_unavailable: bool) -> Result<SChapter, SourceError> {
         self.to_s_chapter_with_prefix(is_unavailable, None)
     }
 
-    pub fn to_s_chapter_with_prefix(
+    pub(crate) fn to_s_chapter_with_prefix(
         &self,
         is_unavailable: bool,
         title_prefix: Option<&str>,
@@ -242,32 +242,32 @@ impl ReadableProduct {
 }
 
 #[derive(Deserialize)]
-pub struct PurchaseInfo {
+pub(crate) struct PurchaseInfo {
     pub can_read: bool,
     pub unavailable: bool,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ViewerDto {
+pub(crate) struct ViewerDto {
     pub readable_product: ViewerReadableProduct,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ViewerReadableProduct {
+pub(crate) struct ViewerReadableProduct {
     pub page_structure: Option<PageStructure>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageStructure {
+pub(crate) struct PageStructure {
     pub pages: Vec<PageDto>,
     pub cho_ju_giga: String,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub src: Option<String>,
     #[serde(rename = "type")]
     pub kind: Option<String>,
@@ -290,7 +290,7 @@ fn first_path_segment(raw_url: &str) -> Result<String, SourceError> {
 }
 
 #[must_use]
-pub fn parse_iso_instant(date: Option<&str>) -> i64 {
+pub(crate) fn parse_iso_instant(date: Option<&str>) -> i64 {
     let Some(raw) = date else {
         return 0;
     };

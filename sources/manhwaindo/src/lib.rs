@@ -267,14 +267,20 @@ impl ManhwaIndo {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|s| s.filter(|seg| !seg.is_empty()).collect());
-        let slug = if segments.len() == 2 && segments[0] == "series" {
-            Some(segments[1].to_owned())
-        } else if segments.len() == 1 && segments[0].contains("-chapter-") {
-            let (doc, doc_base) = self.get_doc(url.to_string()).await?;
-            parse_reader_series_slug(&doc, &doc_base)?
-        } else {
-            None
-        };
+        let slug =
+            if segments.len() == 2 && *segments.first().ok_or(SourceError::NotFound)? == "series" {
+                Some((*segments.get(1).ok_or(SourceError::NotFound)?).to_owned())
+            } else if segments.len() == 1
+                && segments
+                    .first()
+                    .ok_or(SourceError::NotFound)?
+                    .contains("-chapter-")
+            {
+                let (doc, doc_base) = self.get_doc(url.to_string()).await?;
+                parse_reader_series_slug(&doc, &doc_base)?
+            } else {
+                None
+            };
         let Some(slug) = slug else {
             return Ok(None);
         };
@@ -397,7 +403,7 @@ impl ManhwaIndo {
                     .collect(),
             });
         } else {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -608,7 +614,7 @@ impl Source for ManhwaIndo {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -629,7 +635,7 @@ mod tests {
         let land = ManhwaIndo::new(
             sites::site("manhwalandmom").unwrap(),
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         let indo = ManhwaIndo::new(sites::site("manhwaindo").unwrap(), net, clock);
         let legacy = SManga {

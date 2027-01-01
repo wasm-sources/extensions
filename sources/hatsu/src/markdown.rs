@@ -1,6 +1,6 @@
 use scraper::{ElementRef, Node};
 
-pub fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
@@ -86,8 +86,9 @@ fn escape_syntax(text: &str) -> String {
 }
 
 #[must_use]
-pub fn rating_stars(rating: f64, max: f64) -> String {
+pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "clamped to 0..=10 half stars"
@@ -109,7 +110,7 @@ fn rating_number(value: f64) -> String {
         .to_owned()
 }
 
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -117,7 +118,7 @@ pub struct MarkdownDescription {
 
 impl MarkdownDescription {
     #[must_use]
-    pub const fn builder() -> Self {
+    pub(crate) const fn builder() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -157,7 +158,7 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn rating(self, rating: Option<f64>) -> Self {
+    pub(crate) fn rating(self, rating: Option<f64>) -> Self {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return self;
         };
@@ -169,19 +170,19 @@ impl MarkdownDescription {
         }
     }
 
-    pub fn info(self, fact: Option<&str>) -> Self {
+    pub(crate) fn info(self, fact: Option<&str>) -> Self {
         self.add_inline(fact.map(|fact| escape(fact.trim())))
     }
 
-    pub fn separator(self) -> Self {
+    pub(crate) fn separator(self) -> Self {
         self.add(Some("---".to_owned()))
     }
 
-    pub fn description_html(self, html: Option<&str>) -> Self {
+    pub(crate) fn description_html(self, html: Option<&str>) -> Self {
         self.add(html.map(description_markdown))
     }
 
-    pub fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
+    pub(crate) fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
         let mut seen: Vec<&str> = Vec::new();
         for title in titles {
             let title = title.trim();
@@ -201,7 +202,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
             let separator = section == "---";
@@ -218,7 +219,7 @@ impl MarkdownDescription {
     }
 }
 
-pub fn description_markdown(html: &str) -> String {
+pub(crate) fn description_markdown(html: &str) -> String {
     let doc = scraper::Html::parse_document(&format!("<html><body>{html}</body></html>"));
     scraper::Selector::parse("body")
         .ok()
@@ -316,7 +317,11 @@ fn append_children(out: &mut String, element: ElementRef<'_>, bold: bool) {
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

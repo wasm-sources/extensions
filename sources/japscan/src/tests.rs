@@ -67,7 +67,9 @@ async fn retries_other_mode_and_serves_captured_images() -> Result<(), SourceErr
     let s = source(&view, "reader");
     let pages = s.pages("/manga/book/3/").await?;
     assert_eq!(pages.len(), 1);
-    let image = s.fetch_image(&pages[0], None).await?;
+    let image = s
+        .fetch_image(pages.first().expect("expected test fixture entry"), None)
+        .await?;
     assert_eq!(image.content_type, "image/jpeg");
     assert_eq!(image.body, b"abc");
     view.verify()
@@ -124,7 +126,7 @@ fn visible_chapters_match_slug_and_spoiler_preference() {
     };
     let update = parse::update(SManga::default(), &r, false).unwrap();
     assert_eq!(update.chapters.len(), 1);
-    assert_eq!(update.chapters[0].url, "/manga/book/35/");
+    assert_eq!(update.chapters.first().unwrap().url, "/manga/book/35/");
     assert_eq!(
         parse::update(SManga::default(), &r, true)
             .unwrap()

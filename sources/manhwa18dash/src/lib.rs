@@ -367,7 +367,7 @@ impl Source for Manhwa18Dash {
         if let Some(genres) = self.cached_genres() {
             return Ok(Self::shape_filters(&genres));
         }
-        let _ = self.cached_filter_data().await;
+        let _preload = self.cached_filter_data().await;
         Ok(vec![
             sort_filter(),
             status_filter(),
@@ -484,7 +484,7 @@ impl Source for Manhwa18Dash {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

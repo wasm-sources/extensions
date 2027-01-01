@@ -424,7 +424,7 @@ impl Source for CiaoPlus {
             _ => self.fetch_to_file(&clean).await?,
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -567,6 +567,7 @@ impl Episode {
             name,
             chapter_number: self.index.map_or(-1.0, |index| {
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_precision_loss,
                     reason = "chapter numbers are small enough for f32"
                 )]
@@ -621,7 +622,7 @@ fn to_hex(bytes: &[u8]) -> String {
 
     let mut out = String::with_capacity(bytes.len() * 2);
     for byte in bytes {
-        let _ = write!(out, "{byte:02x}");
+        let _formatted = write!(out, "{byte:02x}");
     }
     out
 }

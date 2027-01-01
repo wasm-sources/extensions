@@ -8,8 +8,8 @@ use serde_json::Map;
 
 use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 
-pub const MANGA_SELECTOR: &str = "table.news_pic2";
-pub const NEXT_PAGE_SELECTOR: &str = "a.small";
+pub(crate) const MANGA_SELECTOR: &str = "table.news_pic2";
+pub(crate) const NEXT_PAGE_SELECTOR: &str = "a.small";
 
 static DATE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"\b\d{1,2}\s+[А-Яа-яЁё]+\s+(?:19|20)\d{2}\b").ok());
@@ -39,7 +39,7 @@ fn substring_after<'a>(value: &'a str, pattern: &str) -> &'a str {
     value.split_once(pattern).map_or(value, |(_, tail)| tail)
 }
 
-pub fn next_page(doc: &Html) -> Result<Option<ElementRef<'_>>, SourceError> {
+pub(crate) fn next_page(doc: &Html) -> Result<Option<ElementRef<'_>>, SourceError> {
     let selector = parse_selector(NEXT_PAGE_SELECTOR)?;
     Ok(doc
         .select(&selector)
@@ -54,7 +54,7 @@ fn link_with_heading(root: ElementRef<'_>) -> Result<Option<ElementRef<'_>>, Sou
         .find(|element| element.select(&heading).next().is_some()))
 }
 
-pub fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
     let row_selector = parse_selector(MANGA_SELECTOR)?;
     let image_selector = parse_selector("a img")?;
 
@@ -86,7 +86,11 @@ pub fn parse_mangas(doc: &Html, base: &str) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_details(doc: &Html, base: &str, manga_url: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    doc: &Html,
+    base: &str,
+    manga_url: &str,
+) -> Result<SManga, SourceError> {
     let heading_selector = parse_selector("h1")?;
     let title = doc
         .select(&heading_selector)
@@ -139,7 +143,7 @@ pub fn parse_details(doc: &Html, base: &str, manga_url: &str) -> Result<SManga, 
     })
 }
 
-pub fn all_chapters_link(doc: &Html, base: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn all_chapters_link(doc: &Html, base: &str) -> Result<Option<String>, SourceError> {
     let selector = parse_selector("td.button a")?;
     Ok(doc
         .select(&selector)
@@ -147,7 +151,7 @@ pub fn all_chapters_link(doc: &Html, base: &str) -> Result<Option<String>, Sourc
         .map(|link| abs_url(base, link, "href")))
 }
 
-pub fn parse_chapter_rows(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapter_rows(doc: &Html, base: &str) -> Result<Vec<SChapter>, SourceError> {
     let row_selector = parse_selector(MANGA_SELECTOR)?;
     let heading_selector = parse_selector("h2")?;
     let block_selector = parse_selector("tr[valign=top] td[align=left]")?;
@@ -191,7 +195,7 @@ pub fn parse_chapter_rows(doc: &Html, base: &str) -> Result<Vec<SChapter>, Sourc
     Ok(chapters)
 }
 
-pub fn single_page_chapter(doc: &Html, manga_url: &str) -> Result<SChapter, SourceError> {
+pub(crate) fn single_page_chapter(doc: &Html, manga_url: &str) -> Result<SChapter, SourceError> {
     let chapter_name = doc
         .select(&parse_selector("table td.bg_style1 h1")?)
         .next()
@@ -221,7 +225,7 @@ pub fn single_page_chapter(doc: &Html, manga_url: &str) -> Result<SChapter, Sour
     })
 }
 
-pub fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
     let selector = parse_selector("img[loading=lazy]")?;
     Ok(doc
         .select(&selector)
@@ -230,7 +234,7 @@ pub fn parse_pages(doc: &Html, base: &str) -> Result<Vec<String>, SourceError> {
         .collect())
 }
 
-pub fn parse_russian_date(text: &str) -> i64 {
+pub(crate) fn parse_russian_date(text: &str) -> i64 {
     let Some(regex) = DATE_RE.as_ref() else {
         return 0;
     };

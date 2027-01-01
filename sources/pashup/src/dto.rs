@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ContentResponse {
+pub(crate) struct ContentResponse {
     #[serde(rename = "TotalResults", default)]
     pub total_results: i32,
     #[serde(rename = "Contents", default)]
@@ -9,7 +9,7 @@ pub struct ContentResponse {
 }
 
 #[derive(Deserialize)]
-pub struct Content {
+pub(crate) struct Content {
     #[serde(rename = "SeriesID")]
     pub series_id: String,
     #[serde(rename = "Name")]
@@ -29,20 +29,20 @@ pub struct Content {
 }
 
 #[derive(Deserialize)]
-pub struct Images {
+pub(crate) struct Images {
     #[serde(rename = "Series")]
     pub series: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Writer {
+pub(crate) struct Writer {
     pub name: String,
     #[serde(rename = "role_name")]
     pub role_name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Product {
+pub(crate) struct Product {
     #[serde(rename = "ID")]
     pub id: String,
     #[serde(rename = "Name")]
@@ -58,6 +58,6 @@ pub struct Product {
 }
 
 #[derive(Deserialize)]
-pub struct PublusContent {
+pub(crate) struct PublusContent {
     pub url: Option<String>,
 }

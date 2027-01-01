@@ -16,7 +16,7 @@ fn parse_selector(css: &str) -> Result<Selector, SourceError> {
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn extract_nextjs_rsc(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
+pub(crate) fn extract_nextjs_rsc(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Option<Value> {
     let mut chunk_cache = HashMap::new();
     let mut model_cache = HashMap::new();
     let payloads = extract_rsc_payloads(body, &mut chunk_cache, &mut model_cache);
@@ -29,7 +29,7 @@ pub fn extract_nextjs_rsc(body: &str, predicate: &dyn Fn(&Value) -> bool) -> Opt
     None
 }
 
-pub fn extract_nextjs_html(
+pub(crate) fn extract_nextjs_html(
     html: &str,
     predicate: &dyn Fn(&Value) -> bool,
 ) -> Result<Option<Value>, SourceError> {
@@ -71,7 +71,7 @@ fn find_value(payload: &Value, predicate: &dyn Fn(&Value) -> bool) -> Option<Val
                 }
             }
         }
-        _ => {}
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => {}
     }
     None
 }
@@ -270,7 +270,7 @@ fn resolve_refs(
         ),
         Value::String(text) => resolve_string_ref(text, chunk_cache, model_cache, resolving)
             .unwrap_or_else(|| element.clone()),
-        _ => element.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => element.clone(),
     }
 }
 
@@ -322,7 +322,7 @@ fn resolve_model_ref(
     let mut guard = resolving.clone();
     guard.insert(id.to_owned());
     let mut value = model_cache.get(id)?.clone();
-    for segment in &segments[1..] {
+    for segment in segments.iter().skip(1) {
         if let Value::String(s) = &value
             && s.starts_with('$')
         {
@@ -348,7 +348,7 @@ fn walk_ref_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                 segment.parse::<usize>().ok().and_then(|idx| items.get(idx))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -373,12 +373,12 @@ fn resolve_map_ref(
     let mut map = Map::new();
     for pair in resolved {
         if let Value::Array(items) = pair
-            && items.len() == 2
+            && let [key_value, map_value] = items.as_slice()
         {
-            let key = items[0]
+            let key = key_value
                 .as_str()
-                .map_or_else(|| items[0].to_string(), ToOwned::to_owned);
-            map.insert(key, items[1].clone());
+                .map_or_else(|| key_value.to_string(), ToOwned::to_owned);
+            map.insert(key, map_value.clone());
         }
     }
     Some(Value::Object(map))

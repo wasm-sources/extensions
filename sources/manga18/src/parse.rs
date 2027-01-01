@@ -14,7 +14,7 @@ const BASE64_DECODER: GeneralPurpose = GeneralPurpose::new(
     GeneralPurposeConfig::new().with_decode_padding_mode(DecodePaddingMode::Indifferent),
 );
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.story_item")?;
     let link_sel = parse_selector("a")?;
     let title_sel = parse_selector("div.mg_info > div.mg_name a")?;
@@ -46,7 +46,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_tags(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_tags(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let sel = parse_selector("div.grid_cate li > a")?;
     Ok(doc
         .select(&sel)
@@ -59,7 +59,7 @@ pub fn parse_tags(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
         .collect())
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info_sel = parse_selector("div.detail_listInfo")?;
     let info = doc
         .select(&info_sel)
@@ -168,7 +168,7 @@ fn adjacent_info_value(
     Ok(None)
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = parse_selector("div.chapter_box .item")?;
     let link_sel = parse_selector("a")?;
     let date_sel = parse_selector("p")?;
@@ -189,7 +189,7 @@ pub fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base_url: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base_url: &str) -> Result<Vec<Page>, SourceError> {
     let script_sel = parse_selector("script")?;
     let script = doc
         .select(&script_sel)
@@ -249,10 +249,27 @@ mod tests {
         );
         let page = parse_manga_list(&doc, &url()?)?;
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/comic/secret-class");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("Secret Class"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "/comic/secret-class"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("Secret Class")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://img.example.com/1.jpg")
         );
         assert!(page.has_next_page);
@@ -321,14 +338,22 @@ mod tests {
         );
         let pages = parse_pages(&doc, "https://18porncomic.com")?;
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].index, 0);
+        assert_eq!(pages.first().expect("expected test fixture entry").index, 0);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://img.example.com/1.jpg")
         );
-        assert_eq!(pages[1].index, 1);
+        assert_eq!(pages.get(1).expect("expected test fixture entry").index, 1);
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://18porncomic.com/uploads/2.jpg")
         );
         Ok(())

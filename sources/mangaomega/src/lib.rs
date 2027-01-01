@@ -95,7 +95,7 @@ impl CachedPost {
     fn to_s_chapter(&self, chapter_label: &str, part_label: &str) -> SChapter {
         let mut name = format!("{chapter_label} {}", self.number);
         if let Some(part) = &self.part {
-            let _ = write!(name, " {part_label} {part}");
+            let _formatted = write!(name, " {part_label} {part}");
         }
         let mut memo = serde_json::Map::new();
         memo.insert(
@@ -230,7 +230,7 @@ impl MangaOmega {
     async fn fetch_posts(&self, modified_after: Option<&str>) -> Result<Vec<PostDto>, SourceError> {
         let mut first_url = posts_url(1)?;
         if let Some(modified_after) = modified_after {
-            let _ = write!(first_url, "&modified_after={modified_after}");
+            let _formatted = write!(first_url, "&modified_after={modified_after}");
         }
         let first = self.net.send(Request::get(first_url)).await?.success()?;
         let total_pages: usize = first
@@ -376,7 +376,7 @@ impl PostDto {
             lang: lang.to_owned(),
             key: to_key(&name),
             title: name,
-            number: number.clone(),
+            number,
             part: part_re
                 .captures(&bracket)
                 .and_then(|captures| captures.get(1))
@@ -553,7 +553,7 @@ impl Source for MangaOmega {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -600,10 +600,7 @@ mod tests {
             has_pages: true,
         };
         assert_eq!(post.chapter_number().to_bits(), 12.5_f32.to_bits());
-        let plain = CachedPost {
-            part: None,
-            ..post.clone()
-        };
+        let plain = CachedPost { part: None, ..post };
         assert_eq!(plain.chapter_number().to_bits(), 12.0_f32.to_bits());
     }
 

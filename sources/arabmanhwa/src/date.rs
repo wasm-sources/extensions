@@ -31,7 +31,7 @@ fn number_in(text: &str) -> Option<i64> {
     }
 }
 
-pub fn parse_relative_date(text: &str, known_date: Option<i64>, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(text: &str, known_date: Option<i64>, now_ms: i64) -> i64 {
     let count = number_in(text);
     let Some((unit_ms, dual)) = UNITS.iter().find_map(|(words, unit)| {
         words

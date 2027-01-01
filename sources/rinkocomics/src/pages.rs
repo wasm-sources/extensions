@@ -4,7 +4,7 @@ use ext_common::api::SourceError;
 
 const HEADER_LEN: usize = 16;
 
-pub fn decode_pages(payload: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn decode_pages(payload: &str) -> Result<Vec<String>, SourceError> {
     let cleaned: String = payload
         .chars()
         .filter(|character| !character.is_whitespace())
@@ -17,7 +17,13 @@ pub fn decode_pages(payload: &str) -> Result<Vec<String>, SourceError> {
     }
     let mut plain = Vec::with_capacity(raw.len() - HEADER_LEN);
     for index in 0..raw.len() - HEADER_LEN {
-        plain.push(raw[index + HEADER_LEN] ^ raw[index % HEADER_LEN]);
+        plain.push(
+            *raw.get(index + HEADER_LEN)
+                .ok_or_else(|| SourceError::Other("invalid raw index".to_owned()))?
+                ^ *raw
+                    .get(index % HEADER_LEN)
+                    .ok_or_else(|| SourceError::Other("invalid raw index".to_owned()))?,
+        );
     }
     let text = String::from_utf8(plain)
         .map_err(|error| SourceError::Other(format!("invalid pages text: {error}")))?;
@@ -35,7 +41,7 @@ mod tests {
         let plain = r#"["https://a/1.webp","https://a/2.webp"]"#;
         let mut raw = key.to_vec();
         for (index, byte) in plain.bytes().enumerate() {
-            raw.push(byte ^ key[index % HEADER_LEN]);
+            raw.push(byte ^ *key.get(index % HEADER_LEN).unwrap());
         }
         let payload = STANDARD.encode(raw);
         let pages = decode_pages(&payload).unwrap();

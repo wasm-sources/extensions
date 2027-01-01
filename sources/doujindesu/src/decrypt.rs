@@ -29,6 +29,7 @@ fn hour_key(hour: i32) -> String {
 
 fn candidate_keys(now_ms: i64) -> [String; 3] {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "System.currentTimeMillis()/3600000 is truncated to Int the same way"
     )]
@@ -48,6 +49,7 @@ fn xor_decode(hex: &str, key: &str) -> Vec<u8> {
     let mut previous: u8 = 42;
     for (index, &byte) in bytes.iter().enumerate() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "the index stays below the page size"
         )]
@@ -62,8 +64,8 @@ fn xor_decode(hex: &str, key: &str) -> Vec<u8> {
 fn url_decode(bytes: &[u8]) -> Option<String> {
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        match bytes[index] {
+    while let Some(&byte) = bytes.get(index) {
+        match byte {
             b'+' => {
                 out.push(b' ');
                 index += 1;
@@ -83,13 +85,13 @@ fn url_decode(bytes: &[u8]) -> Option<String> {
     String::from_utf8(out).ok()
 }
 
-pub fn decrypt(encrypted: &str, now_ms: i64) -> Option<String> {
+pub(crate) fn decrypt(encrypted: &str, now_ms: i64) -> Option<String> {
     candidate_keys(now_ms)
         .iter()
         .find_map(|key| url_decode(&xor_decode(encrypted, key)))
 }
 
-pub fn unwrap_envelope(body: &str, now_ms: i64) -> Result<String, SourceError> {
+pub(crate) fn unwrap_envelope(body: &str, now_ms: i64) -> Result<String, SourceError> {
     let Ok(serde_json::Value::Object(map)) = serde_json::from_str(body) else {
         return Ok(body.to_owned());
     };
@@ -107,7 +109,11 @@ mod tests {
 
     #[test]
     fn keys_rotate_every_hour_and_are_32_printable_chars() {
-        #[expect(clippy::cast_possible_truncation, reason = "test fixture fits in i32")]
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "test fixture fits in i32"
+        )]
         let hour = (1_796_588_435_240_i64 / HOUR_MS) as i32;
         let keys = candidate_keys(1_796_588_435_240);
         assert_eq!(keys[0], hour_key(hour));
@@ -128,9 +134,10 @@ mod tests {
         let mut previous: u8 = 42;
         for (index, &byte) in plain.iter().enumerate() {
             let position = u8::try_from(index).unwrap_or(0).wrapping_mul(13);
-            let cipher = byte ^ key.as_bytes()[index % key.len()] ^ position ^ previous;
+            let cipher =
+                byte ^ *key.as_bytes().get(index % key.len()).unwrap() ^ position ^ previous;
             previous = previous.wrapping_add(cipher);
-            let _ = write!(encoded, "{cipher:02x}");
+            let _formatted = write!(encoded, "{cipher:02x}");
         }
         assert_eq!(xor_decode(&encoded, &key), plain);
     }

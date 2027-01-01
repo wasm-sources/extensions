@@ -55,7 +55,7 @@ fn without_query(raw: &str) -> String {
     }
 }
 
-pub fn series_id(raw: &str) -> Result<String, SourceError> {
+pub(crate) fn series_id(raw: &str) -> Result<String, SourceError> {
     let url = Url::parse(raw).map_err(failure)?;
     url.path_segments()
         .and_then(|mut segments| segments.nth(1).map(str::to_owned))
@@ -66,7 +66,7 @@ fn cover_url(img: ElementRef<'_>) -> Option<String> {
     abs_attr(img, "src").map(|url| without_query(&url))
 }
 
-pub fn browse_page(doc: &Html) -> Result<MangasPage, SourceError> {
+pub(crate) fn browse_page(doc: &Html) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let tile_sel = sel("a.tile")?;
     let img_sel = sel("img")?;
@@ -228,7 +228,7 @@ fn description(
     (!text.is_empty()).then_some(text)
 }
 
-pub fn series_ld(doc: &Html) -> Result<SeriesLdDto, SourceError> {
+pub(crate) fn series_ld(doc: &Html) -> Result<SeriesLdDto, SourceError> {
     let script_sel = sel(r#"script[type="application/ld+json"]"#)?;
     let mut entries = Vec::new();
     for script in doc.root_element().select(&script_sel) {
@@ -241,7 +241,7 @@ pub fn series_ld(doc: &Html) -> Result<SeriesLdDto, SourceError> {
         .ok_or_else(|| SourceError::Other("no ComicSeries metadata".to_owned()))
 }
 
-pub fn details(doc: &Html, series: &SeriesLdDto) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, series: &SeriesLdDto) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let url = series_id(&series.url.clone().unwrap_or_default())?;
     let title = series

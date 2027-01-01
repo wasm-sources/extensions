@@ -18,7 +18,7 @@ use crate::html::{abs_url, doc_base_url, jsoup_text, parse_selector, strip_domai
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const HOSTS: &[&str] = &["hxy4.com", "qimeitj.com", "hxy10.com"];
+const HOSTS: &[&str; 3] = &["hxy4.com", "qimeitj.com", "hxy10.com"];
 const PREF_MIRROR: &str = "preferred_mirror";
 const CATEGORIES: &[&str] = &[
     "恐怖", "科幻", "悬疑", "真人", "穿越", "战争", "后宫", "霸总", "搞笑", "生活", "恋爱", "校园",
@@ -63,7 +63,7 @@ impl BudingManhua {
             .mirror
             .lock()
             .map_or(0, |guard| (*guard).min(HOSTS.len() - 1));
-        format!("https://{}", HOSTS[index])
+        format!("https://{}", (*HOSTS.get(index).unwrap_or(&HOSTS[0])))
     }
 
     async fn get_doc(&self, url: &str) -> Result<(Html, Url), SourceError> {
@@ -404,7 +404,7 @@ impl Source for BudingManhua {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

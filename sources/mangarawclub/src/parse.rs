@@ -16,7 +16,7 @@ struct BrowseDto {
     num_pages: i32,
 }
 
-pub fn new_manga(url: String, title: String, thumbnail_url: Option<String>) -> SManga {
+pub(crate) fn new_manga(url: String, title: String, thumbnail_url: Option<String>) -> SManga {
     SManga {
         url,
         title: Some(title),
@@ -33,7 +33,7 @@ pub fn new_manga(url: String, title: String, thumbnail_url: Option<String>) -> S
     }
 }
 
-pub fn browse_page(body: &str, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn browse_page(body: &str, base: &Url) -> Result<MangasPage, SourceError> {
     let dto: BrowseDto =
         serde_json::from_str(body).map_err(|error| SourceError::Other(error.to_string()))?;
     let fragment = Html::parse_fragment(&dto.results_html);
@@ -65,7 +65,7 @@ pub fn browse_page(body: &str, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn autocomplete_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn autocomplete_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_selector = parse_selector(".novel-item")?;
     let title_selector = parse_selector(".novel-title")?;
     let cover_selector = parse_selector(".novel-cover img")?;
@@ -98,7 +98,7 @@ pub fn autocomplete_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceErr
     })
 }
 
-pub fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     if doc
         .select(&parse_selector(".novel-header")?)
         .next()
@@ -226,7 +226,7 @@ fn status(doc: &Html) -> Result<i32, SourceError> {
     Ok(0)
 }
 
-pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     let item_selector = parse_selector("ul.chapter-list > li")?;
     let link_selector = parse_selector("a")?;
     let name_selector = parse_selector(".chapter-title, .chapter-number")?;
@@ -264,7 +264,7 @@ pub fn chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let selector = parse_selector("#chapter-reader img")?;
     Ok(doc
         .select(&selector)
@@ -283,7 +283,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
 }
 
 #[must_use]
-pub fn image_url(page: &Page) -> Option<&str> {
+pub(crate) fn image_url(page: &Page) -> Option<&str> {
     page.image_url.as_deref().filter(|url| !url.is_empty())
 }
 
@@ -304,8 +304,11 @@ mod tests {
         let base = Url::parse("https://www.mgeko.cc").unwrap();
         let page = browse_page(&body, &base).expect("page");
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "/manga/x/");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("X Title"));
+        assert_eq!(page.mangas.first().unwrap().url, "/manga/x/");
+        assert_eq!(
+            page.mangas.first().unwrap().title.as_deref(),
+            Some("X Title")
+        );
         assert!(page.has_next_page);
     }
 

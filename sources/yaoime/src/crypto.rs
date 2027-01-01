@@ -28,14 +28,14 @@ fn decode_hex(raw: &str) -> Vec<u8> {
         .collect()
 }
 
-pub fn signature(path: &str, time: i64) -> Result<String, SourceError> {
+pub(crate) fn signature(path: &str, time: i64) -> Result<String, SourceError> {
     let mut mac = <Hmac<Sha256> as hmac::digest::KeyInit>::new_from_slice(&decode_hex(SIGN_KEY))
         .map_err(failure)?;
     mac.update(format!("{path} {time}").as_bytes());
     Ok(URL_SAFE_NO_PAD.encode(mac.finalize().into_bytes()))
 }
 
-pub fn unseal(sealed: &str) -> Result<Vec<String>, SourceError> {
+pub(crate) fn unseal(sealed: &str) -> Result<Vec<String>, SourceError> {
     let data = URL_SAFE_NO_PAD
         .decode(sealed.trim_end_matches('='))
         .map_err(failure)?;

@@ -167,7 +167,11 @@ fn parse_date(value: &str) -> i64 {
 }
 
 fn num_to_f32(value: i32) -> f32 {
-    #[expect(clippy::cast_precision_loss, reason = "SChapter.chapter_number is f32")]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_precision_loss,
+        reason = "SChapter.chapter_number is f32"
+    )]
     let number = value as f32;
     number
 }
@@ -322,7 +326,7 @@ impl Source for BH3 {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -359,8 +363,8 @@ mod tests {
         let body = br#"[{"id":"47","title":"Chapter","bookid":"1001","chapterid":"7","timestamp":"2016-10-27 00:00:00"}]"#;
         let chapters: Vec<Dto> = serde_json::from_slice(body).expect("chapters");
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].title, "Chapter");
-        assert_eq!(chapters[0].book_id.value().ok(), Some(1001));
-        assert_eq!(chapters[0].chapter_id.value().ok(), Some(7));
+        assert_eq!(chapters.first().unwrap().title, "Chapter");
+        assert_eq!(chapters.first().unwrap().book_id.value().ok(), Some(1001));
+        assert_eq!(chapters.first().unwrap().chapter_id.value().ok(), Some(7));
     }
 }

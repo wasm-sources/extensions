@@ -7,7 +7,7 @@ use crate::sites::{Choice, Site};
 const SEARCH_ORDER_DEFAULT: &str = "title";
 
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
-pub struct Query {
+pub(crate) struct Query {
     pub order: String,
     pub status: String,
     pub kind: String,
@@ -22,7 +22,7 @@ fn default_index(options: &[Choice], value: &str) -> i32 {
         .unwrap_or(0)
 }
 
-pub fn filters(site: &Site) -> Vec<Filter> {
+pub(crate) fn filters(site: &Site) -> Vec<Filter> {
     let mut filters = Vec::new();
     if !site.order_options.is_empty() {
         filters.push(select(
@@ -67,7 +67,7 @@ fn group(name: &str, options: &[Choice]) -> Filter {
     }
 }
 
-pub struct Positions {
+pub(crate) struct Positions {
     order: Option<i32>,
     status: Option<i32>,
     kind: Option<i32>,
@@ -76,7 +76,7 @@ pub struct Positions {
 }
 
 impl Positions {
-    pub fn for_site(site: &Site) -> Self {
+    pub(crate) fn for_site(site: &Site) -> Self {
         let mut next = 0;
         let mut take = |present: bool| {
             present.then(|| {
@@ -94,7 +94,7 @@ impl Positions {
     }
 }
 
-pub fn query(site: &Site, changes: &[FilterChange], default_order: &str) -> Query {
+pub(crate) fn query(site: &Site, changes: &[FilterChange], default_order: &str) -> Query {
     let positions = Positions::for_site(site);
     let order = positions
         .order
@@ -159,16 +159,16 @@ fn checked(
         .collect()
 }
 
-pub fn multipart(parts: &[(&str, String)]) -> (String, Vec<u8>) {
+pub(crate) fn multipart(parts: &[(&str, String)]) -> (String, Vec<u8>) {
     const BOUNDARY: &str = "----mangaworkFormBoundary4Qx7VtRo2Lp9";
     let mut body = String::new();
     for (name, value) in parts {
-        let _ = write!(
+        let _formatted = write!(
             body,
             "--{BOUNDARY}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n"
         );
     }
-    let _ = write!(body, "--{BOUNDARY}--\r\n");
+    let _formatted = write!(body, "--{BOUNDARY}--\r\n");
     (
         format!("multipart/form-data; boundary={BOUNDARY}"),
         body.into_bytes(),

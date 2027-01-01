@@ -7,12 +7,12 @@ use crate::html::{html_unescape, jsoup_text, own_text, parse_selector};
 
 const REMOVED_MANGA_MESSAGE: &str = "該漫畫章節已下架，建议前往源站或官网訪問";
 
-pub fn get_key(link: &str) -> String {
+pub(crate) fn get_key(link: &str) -> String {
     let after = link.split_once("/manga/").map_or(link, |(_, rest)| rest);
     after.strip_suffix('/').unwrap_or(after).to_owned()
 }
 
-pub fn parse_manga_list(doc: &Html, lang: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, lang: &str) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector(".container > .cardlist .pb-2 a")?;
     let img_sel = parse_selector("img")?;
     let heading_sel = parse_selector("h3")?;
@@ -57,7 +57,7 @@ fn extract_thumbnail_url(img_src: &str) -> Result<String, SourceError> {
         .ok_or_else(|| SourceError::Other(format!("missing url param in {img_src}")))
 }
 
-pub fn parse_details(doc: &Html, removed_manga_error: bool) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, removed_manga_error: bool) -> Result<SManga, SourceError> {
     let manga_id = get_manga_id(doc, removed_manga_error)?;
     let main_sel = parse_selector("main")?;
     let h1_sel = parse_selector("h1")?;
@@ -90,21 +90,36 @@ pub fn parse_details(doc: &Html, removed_manga_error: bool) -> Result<SManga, So
         _ => 0,
     };
 
-    let author_raw = element_children(elements[1])
-        .skip(1)
-        .map(|el| strip_trailing_comma(&jsoup_text(el)))
-        .collect::<Vec<_>>()
-        .join(", ");
+    let author_raw = element_children(
+        *elements
+            .get(1)
+            .ok_or_else(|| SourceError::Other("invalid elements index".to_owned()))?,
+    )
+    .skip(1)
+    .map(|el| strip_trailing_comma(&jsoup_text(el)))
+    .collect::<Vec<_>>()
+    .join(", ");
     let author = html_unescape(&author_raw);
 
-    let mut genres: Vec<String> = element_children(elements[2])
-        .skip(1)
-        .map(|el| strip_trailing_comma(&jsoup_text(el)))
-        .collect();
-    genres.extend(element_children(elements[3]).map(|el| {
-        let text = jsoup_text(el);
-        text.strip_prefix('#').unwrap_or(&text).to_owned()
-    }));
+    let mut genres: Vec<String> = element_children(
+        *elements
+            .get(2)
+            .ok_or_else(|| SourceError::Other("invalid elements index".to_owned()))?,
+    )
+    .skip(1)
+    .map(|el| strip_trailing_comma(&jsoup_text(el)))
+    .collect();
+    genres.extend(
+        element_children(
+            *elements
+                .get(3)
+                .ok_or_else(|| SourceError::Other("invalid elements index".to_owned()))?,
+        )
+        .map(|el| {
+            let text = jsoup_text(el);
+            text.strip_prefix('#').unwrap_or(&text).to_owned()
+        }),
+    );
 
     let description = format!("{}\n\nID: {manga_id}", jsoup_text(desc_el))
         .trim()
@@ -169,7 +184,10 @@ fn strip_trailing_comma(text: &str) -> String {
     text.strip_suffix(" ,").unwrap_or(text).to_owned()
 }
 
-pub fn parse_chapters_html(doc: &Html, manga_id: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters_html(
+    doc: &Html,
+    manga_id: &str,
+) -> Result<Vec<SChapter>, SourceError> {
     let item_sel = parse_selector(".chapteritem")?;
     let anchor_sel = parse_selector("a")?;
     let items: Vec<ElementRef<'_>> = doc.select(&item_sel).collect();
@@ -191,7 +209,7 @@ pub fn parse_chapters_html(doc: &Html, manga_id: &str) -> Result<Vec<SChapter>, 
     Ok(chapters)
 }
 
-pub fn parse_pages_html(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages_html(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("#chapcontent > div > img")?;
     Ok(doc
         .select(&img_sel)
@@ -213,7 +231,7 @@ pub fn parse_pages_html(doc: &Html) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
+pub(crate) fn parse_genres(doc: &Html) -> Result<Vec<(String, String)>, SourceError> {
     let h2_sel = parse_selector("h2")?;
     let a_sel = parse_selector("a")?;
     let Some(container) = doc
@@ -278,14 +296,35 @@ mod tests {
         );
         let page = parse_manga_list(&doc, "en")?;
         assert_eq!(page.mangas.len(), 2);
-        assert_eq!(page.mangas[0].url, "first-one");
-        assert_eq!(page.mangas[0].title.as_deref(), Some("First"));
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "first-one"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
+            Some("First")
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://cdn.test/1.webp")
         );
         assert_eq!(
-            page.mangas[1].thumbnail_url.as_deref(),
+            page.mangas
+                .get(1)
+                .expect("expected test fixture entry")
+                .thumbnail_url
+                .as_deref(),
             Some("https://cdn.test/2.webp")
         );
         assert!(page.has_next_page);
@@ -342,9 +381,18 @@ mod tests {
         );
         let chapters = parse_chapters_html(&doc, "9")?;
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "s/2#9/102");
-        assert_eq!(chapters[0].name, "Ch 2");
-        assert_eq!(chapters[1].url, "s/1#9/101");
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").url,
+            "s/2#9/102"
+        );
+        assert_eq!(
+            chapters.first().expect("expected test fixture entry").name,
+            "Ch 2"
+        );
+        assert_eq!(
+            chapters.get(1).expect("expected test fixture entry").url,
+            "s/1#9/101"
+        );
         Ok(())
     }
 
@@ -361,11 +409,19 @@ mod tests {
         let pages = parse_pages_html(&doc)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.test/a.webp")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.test/b.webp")
         );
         Ok(())

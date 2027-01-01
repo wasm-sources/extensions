@@ -232,7 +232,7 @@ impl Source for PatchFriday {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -330,9 +330,9 @@ mod tests {
         )
         .unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/42/");
-        assert_eq!(chapters[0].name, "#42 - Sample");
-        assert_eq!(chapters[0].chapter_number, 42.0);
-        assert_eq!(chapters[0].date_upload, 7);
+        assert_eq!(chapters.first().unwrap().url, "/42/");
+        assert_eq!(chapters.first().unwrap().name, "#42 - Sample");
+        assert_eq!(chapters.first().unwrap().chapter_number, 42.0);
+        assert_eq!(chapters.first().unwrap().date_upload, 7);
     }
 }

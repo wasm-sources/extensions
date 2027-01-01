@@ -187,7 +187,7 @@ impl OceanWp {
 
     async fn build_filters(&self) -> Vec<Filter> {
         let Some(data) = self.cached_filter_data() else {
-            let _ = self.load_filter_data().await;
+            let _preload = self.load_filter_data().await;
             return vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }];
@@ -365,7 +365,7 @@ impl Source for OceanWp {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -391,7 +391,11 @@ mod tests {
     fn urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = OceanWp::new(sites::site("hentaicrot").unwrap(), net, clock);
+        let source = OceanWp::new(
+            sites::site("hentaicrot").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(source.page_url(1)?, "https://hentaicrot.com/");
         assert_eq!(source.page_url(2)?, "https://hentaicrot.com/page/2/");
         assert_eq!(

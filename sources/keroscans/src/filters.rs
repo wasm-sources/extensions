@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub struct SelectList {
+pub(crate) struct SelectList {
     pub name: &'static str,
     pub id: &'static str,
     pub values: &'static [(&'static str, &'static str)],
@@ -46,7 +46,7 @@ const SORT: &[(&str, &str)] = &[
     ("Release year", "year"),
 ];
 
-pub const FILTERS: &[SelectList] = &[
+pub(crate) const FILTERS: &[SelectList] = &[
     SelectList {
         name: "Status",
         id: "status",
@@ -74,7 +74,7 @@ pub const FILTERS: &[SelectList] = &[
     },
 ];
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     let mut list: Vec<Filter> = FILTERS
         .iter()
         .map(|filter| Filter::Select {
@@ -106,7 +106,7 @@ fn state_of(changes: &[FilterChange], position: usize) -> usize {
         .unwrap_or(0)
 }
 
-pub fn query_pairs(changes: &[FilterChange]) -> Vec<(&'static str, &'static str)> {
+pub(crate) fn query_pairs(changes: &[FilterChange]) -> Vec<(&'static str, &'static str)> {
     FILTERS
         .iter()
         .enumerate()
@@ -153,10 +153,19 @@ mod tests {
     fn the_filter_list_ends_with_the_fetch_hint() {
         let list = filter_list();
         assert_eq!(list.len(), FILTERS.len() + 2);
-        assert!(matches!(&list[FILTERS.len()], Filter::Separator { .. }));
-        match &list[FILTERS.len() + 1] {
+        assert!(matches!(
+            list.get(FILTERS.len()).unwrap(),
+            Filter::Separator { .. }
+        ));
+        match list.get(FILTERS.len() + 1).unwrap() {
             Filter::Header { name } => assert_eq!(name, "Tap 'Reset' to load filters"),
-            _ => panic!("expected the fetch hint header"),
+            Filter::Separator { .. }
+            | Filter::Select { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("expected the fetch hint header"),
         }
     }
 }

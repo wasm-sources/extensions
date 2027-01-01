@@ -17,7 +17,7 @@ const STATUSES: &[(&str, i32)] = &[
 
 const TAG_GROUP_ORDER: &[&str] = &["Formats:", "Demographic:", "Genres:", "Themes:", "Moods:"];
 
-pub fn status_of(text: &str) -> i32 {
+pub(crate) fn status_of(text: &str) -> i32 {
     let lower = text.to_lowercase();
     STATUSES
         .iter()
@@ -25,7 +25,11 @@ pub fn status_of(text: &str) -> i32 {
         .map_or(0, |(_, status)| *status)
 }
 
-pub fn mangas_page(doc: &Html, base: &Url, card_selector: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn mangas_page(
+    doc: &Html,
+    base: &Url,
+    card_selector: &str,
+) -> Result<MangasPage, SourceError> {
     let selector = parse_selector(card_selector)?;
     let mangas = doc
         .select(&selector)
@@ -72,12 +76,12 @@ fn card_to_manga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError
     })
 }
 
-pub struct SeriesDetails {
+pub(crate) struct SeriesDetails {
     pub manga: SManga,
     pub chapters: Vec<SChapter>,
 }
 
-pub fn series(doc: &Html, base: &Url, manga: &SManga) -> Result<SeriesDetails, SourceError> {
+pub(crate) fn series(doc: &Html, base: &Url, manga: &SManga) -> Result<SeriesDetails, SourceError> {
     let page = doc
         .select(&parse_selector(".series-page")?)
         .next()
@@ -252,7 +256,7 @@ fn chapters(page: ElementRef<'_>, base: &Url) -> Result<Vec<SChapter>, SourceErr
     Ok(chapters)
 }
 
-pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let selector = parse_selector("#reader-pages .reader-page img[data-src]")?;
     Ok(doc
         .select(&selector)
@@ -266,7 +270,7 @@ pub fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![Filter::Header {
         name: "Tap 'Reset' to load filters".to_owned(),
     }]
@@ -305,8 +309,8 @@ mod tests {
         let doc = Html::parse_document(html);
         let page = mangas_page(&doc, &base(), ".series-grid a.series-card").expect("page");
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "romelia-senki");
-        assert_eq!(page.mangas[0].status, 1);
+        assert_eq!(page.mangas.first().unwrap().url, "romelia-senki");
+        assert_eq!(page.mangas.first().unwrap().status, 1);
         assert!(page.has_next_page);
     }
 

@@ -5,7 +5,7 @@ use url::Url;
 use crate::html::{abs_url, jsoup_text, select_jsoup, strip_domain};
 use crate::sites::{AlbumKind, Quirk, Site};
 
-pub fn album_type(site: &Site, url: &str) -> AlbumKind {
+pub(crate) fn album_type(site: &Site, url: &str) -> AlbumKind {
     let haystack = url.to_lowercase();
     site.albums
         .iter()
@@ -14,7 +14,7 @@ pub fn album_type(site: &Site, url: &str) -> AlbumKind {
         .map_or(AlbumKind::Author, |album| album.kind)
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     if el.attr("data-src").is_some() {
         abs_url(base, el, "data-src")
     } else {
@@ -22,7 +22,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     }
 }
 
-pub fn manga_from_element(el: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn manga_from_element(el: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let thumbnail_url = select_jsoup(el, "img")?
         .into_iter()
         .next()
@@ -42,7 +42,7 @@ fn first_text(root: ElementRef<'_>, selector: &str) -> Result<String, SourceErro
         .map_or_else(String::new, jsoup_text))
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     root: ElementRef<'_>,
     base: &Url,
     location: &str,
@@ -103,7 +103,10 @@ fn replace_page_query(location: &str, page: i32) -> Option<String> {
     ))
 }
 
-pub fn next_page_url(root: ElementRef<'_>, location: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn next_page_url(
+    root: ElementRef<'_>,
+    location: &str,
+) -> Result<Option<String>, SourceError> {
     let Some(link) = select_jsoup(root, ".pagination span.current + span a")?
         .into_iter()
         .next()
@@ -125,7 +128,10 @@ pub fn next_page_url(root: ElementRef<'_>, location: &str) -> Result<Option<Stri
         .last()
         .is_some_and(|last| last.parse::<i32>().is_ok())
     {
-        let trimmed = segments[..segments.len().saturating_sub(1)].join("/");
+        let trimmed = segments
+            .get(..segments.len().saturating_sub(1))
+            .ok_or(SourceError::NotFound)?
+            .join("/");
         url.set_path(&format!("/{trimmed}"));
     }
     url.path_segments_mut()

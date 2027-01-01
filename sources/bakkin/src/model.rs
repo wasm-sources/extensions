@@ -5,7 +5,7 @@ use serde::Deserialize;
 use serde::de::{Deserializer, MapAccess, Visitor};
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     pub dir: String,
     pub name: String,
     #[serde(default)]
@@ -18,14 +18,14 @@ pub struct Series {
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct Volume {
+pub(crate) struct Volume {
     pub dir: String,
     pub name: String,
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub dir: String,
     pub name: String,
     pub pages: Vec<String>,
@@ -33,7 +33,7 @@ pub struct Chapter {
 
 impl Series {
     #[must_use]
-    pub fn display_name(&self) -> &str {
+    pub(crate) fn display_name(&self) -> &str {
         if self.name.is_empty() {
             &self.dir
         } else {
@@ -42,12 +42,12 @@ impl Series {
     }
 
     #[must_use]
-    pub fn cover(&self) -> &str {
+    pub(crate) fn cover(&self) -> &str {
         self.thumb.as_deref().unwrap_or("static/nocover.png")
     }
 
     #[must_use]
-    pub fn to_s_manga(&self, base_url: &str, initialized: bool) -> SManga {
+    pub(crate) fn to_s_manga(&self, base_url: &str, initialized: bool) -> SManga {
         let status = match self.status.as_deref() {
             Some("Ongoing") => 1,
             Some("Completed") => 2,
@@ -65,7 +65,7 @@ impl Series {
     }
 
     #[must_use]
-    pub fn chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn chapters(&self) -> Vec<SChapter> {
         let mut out = Vec::new();
         for vol in &self.volumes {
             let vol_label = vol.display_name();
@@ -85,7 +85,7 @@ impl Series {
     }
 
     #[must_use]
-    pub fn find_pages(&self, chapter_url: &str) -> Option<&[String]> {
+    pub(crate) fn find_pages(&self, chapter_url: &str) -> Option<&[String]> {
         for vol in &self.volumes {
             for chap in &vol.chapters {
                 if format!("{}/{}/{}", self.dir, vol.dir, chap.dir) == chapter_url {
@@ -99,7 +99,7 @@ impl Series {
 
 impl Volume {
     #[must_use]
-    pub fn display_name(&self) -> &str {
+    pub(crate) fn display_name(&self) -> &str {
         if self.name.is_empty() {
             &self.dir
         } else {
@@ -110,7 +110,7 @@ impl Volume {
 
 impl Chapter {
     #[must_use]
-    pub fn display_name(&self) -> &str {
+    pub(crate) fn display_name(&self) -> &str {
         if self.name.is_empty() {
             &self.dir
         } else {
@@ -120,7 +120,7 @@ impl Chapter {
 }
 
 #[must_use]
-pub fn chapter_number(full_dir: &str) -> f32 {
+pub(crate) fn chapter_number(full_dir: &str) -> f32 {
     let tail = full_dir
         .rsplit_once('c')
         .map_or(full_dir, |(_, after)| after);
@@ -162,7 +162,7 @@ impl<'de> Deserialize<'de> for OrderedSeriesMap {
     }
 }
 
-pub fn parse_series_map(body: &str) -> Result<Vec<Series>, SourceError> {
+pub(crate) fn parse_series_map(body: &str) -> Result<Vec<Series>, SourceError> {
     let parsed: OrderedSeriesMap = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid series json: {error}")))?;
     Ok(parsed.0)
@@ -210,20 +210,23 @@ mod tests {
         }"#;
         let list = parse_series_map(json).unwrap();
         assert_eq!(list.len(), 2);
-        assert_eq!(list[0].dir, "b_dir");
-        assert_eq!(list[0].display_name(), "b_dir");
-        assert_eq!(list[0].cover(), "static/nocover.png");
-        let manga = list[0].to_s_manga("https://example.com/", false);
+        assert_eq!(list.first().unwrap().dir, "b_dir");
+        assert_eq!(list.first().unwrap().display_name(), "b_dir");
+        assert_eq!(list.first().unwrap().cover(), "static/nocover.png");
+        let manga = list
+            .first()
+            .unwrap()
+            .to_s_manga("https://example.com/", false);
         assert_eq!(manga.status, 2);
         assert_eq!(
             manga.thumbnail_url.as_deref(),
             Some("https://example.com/static/nocover.png")
         );
-        let chapters = list[0].chapters();
+        let chapters = list.first().unwrap().chapters();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "b_dir/v01/c01");
-        assert_eq!(chapters[0].name, "v01 - c01");
-        assert!((chapters[0].chapter_number - 1.0).abs() < f32::EPSILON);
-        assert_eq!(list[1].dir, "a_dir");
+        assert_eq!(chapters.first().unwrap().url, "b_dir/v01/c01");
+        assert_eq!(chapters.first().unwrap().name, "v01 - c01");
+        assert!((chapters.first().unwrap().chapter_number - 1.0).abs() < f32::EPSILON);
+        assert_eq!(list.get(1).unwrap().dir, "a_dir");
     }
 }

@@ -8,16 +8,16 @@ use crate::Section;
 use crate::html::{abs_url, closest, has_class, jsoup_text, parse_selector, strip_domain};
 use crate::markdown::MarkdownDescription;
 
-pub const GALLERY: &str = ".sqs-block-gallery";
+pub(crate) const GALLERY: &str = ".sqs-block-gallery";
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     #[serde(rename = "totalCount")]
     pub total_count: i64,
     pub items: Vec<SearchItem>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchItem {
+pub(crate) struct SearchItem {
     title: String,
     #[serde(rename = "itemUrl")]
     item_url: String,
@@ -25,7 +25,7 @@ pub struct SearchItem {
     image_url: Option<String>,
 }
 
-pub struct Item {
+pub(crate) struct Item {
     pub title: String,
     pub asset_url: Option<String>,
     pub publish_on: i64,
@@ -50,7 +50,7 @@ fn string_list(value: Option<&serde_json::Value>, field: &str) -> Result<Vec<Str
 }
 
 impl Item {
-    pub fn parse(text: &str) -> Result<Self, SourceError> {
+    pub(crate) fn parse(text: &str) -> Result<Self, SourceError> {
         let root: serde_json::Value =
             serde_json::from_str(text).map_err(|error| invalid(&error.to_string()))?;
         let item = root.get("item").ok_or_else(|| invalid("item"))?;
@@ -94,7 +94,7 @@ fn named_entity(name: &str) -> Option<char> {
     }
 }
 
-pub fn unescape_entities(text: &str) -> String {
+pub(crate) fn unescape_entities(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(index) = rest.find('&') {
@@ -131,7 +131,7 @@ pub fn unescape_entities(text: &str) -> String {
     out.trim().to_owned()
 }
 
-pub fn cover_url(url: &str) -> String {
+pub(crate) fn cover_url(url: &str) -> String {
     let Ok(mut parsed) = Url::parse(url) else {
         return url.to_owned();
     };
@@ -161,17 +161,17 @@ fn title_of(el: ElementRef<'_>) -> String {
     unescape_entities(&jsoup_text(el))
 }
 
-pub fn is_post_path(url: &Url) -> bool {
+pub(crate) fn is_post_path(url: &Url) -> bool {
     let segments: Vec<&str> = url
         .path_segments()
         .into_iter()
         .flatten()
         .filter(|segment| !segment.is_empty())
         .collect();
-    segments.len() == 2 && Section::of(segments[0]).is_some()
+    matches!(segments.as_slice(), [section,_] if Section::of(section).is_some())
 }
 
-pub fn post_card(article: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn post_card(article: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
     let link_selector = parse_selector("h1.entry-title a")?;
     let link = article
         .select(&link_selector)
@@ -193,21 +193,21 @@ pub fn post_card(article: ElementRef<'_>, base: &Url) -> Result<SManga, SourceEr
     })
 }
 
-pub fn parse_listing(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
+pub(crate) fn parse_listing(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
     let article_selector = parse_selector("article.hentry")?;
     doc.select(&article_selector)
         .map(|article| post_card(article, base))
         .collect()
 }
 
-pub fn next_page(doc: &Html, base: &Url) -> Option<String> {
+pub(crate) fn next_page(doc: &Html, base: &Url) -> Option<String> {
     let selector = parse_selector("a#nextLink").ok()?;
     let link = doc.select(&selector).next()?;
     let href = abs_url(base, link, "href");
     (!href.is_empty()).then_some(href)
 }
 
-pub fn search_item(item: &SearchItem) -> Option<SManga> {
+pub(crate) fn search_item(item: &SearchItem) -> Option<SManga> {
     let resolved = crate::resolve(&item.item_url)?;
     if !is_post_path(&resolved) {
         return None;
@@ -226,7 +226,7 @@ pub fn search_item(item: &SearchItem) -> Option<SManga> {
     })
 }
 
-pub fn image_urls(body: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
+pub(crate) fn image_urls(body: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
     let image_selector = parse_selector("img[data-image]")?;
     let slideshow_selector = parse_selector(".sqs-gallery-block-slideshow")?;
     let link_selector = parse_selector("a[href]")?;
@@ -270,7 +270,7 @@ fn distinct(values: Vec<String>) -> Vec<String> {
     unique
 }
 
-pub fn parse_details(
+pub(crate) fn parse_details(
     item: &Item,
     manga: &SManga,
     section: &Section,

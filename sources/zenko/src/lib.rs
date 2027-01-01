@@ -250,20 +250,20 @@ fn details_manga(item: &MangaDetails, language: &str) -> SManga {
     if language == "ua" {
         description.push_str("\nАльтернативні назви:");
         if let Some(eng) = &item.eng_name {
-            let _ = write!(description, " {eng},");
+            let _formatted = write!(description, " {eng},");
         }
         if let Some(original) = &item.original_name {
-            let _ = write!(description, " {original}");
+            let _formatted = write!(description, " {original}");
         }
     }
     if let Some(value) = item.likes_count {
-        let _ = write!(description, "\nВподобайок: {value} ");
+        let _formatted = write!(description, "\nВподобайок: {value} ");
     }
     if let Some(value) = item.views_count {
-        let _ = write!(description, "\nПереглядів: {value} ");
+        let _formatted = write!(description, "\nПереглядів: {value} ");
     }
     if let Some(value) = item.bookmarks_count {
-        let _ = write!(description, "\nВ закладинках у: {value} ");
+        let _formatted = write!(description, "\nВ закладинках у: {value} ");
     }
     let mut genres: Vec<String> = Vec::new();
     if let Some(age) = item.age_limit.filter(|age| *age != 0) {
@@ -326,6 +326,7 @@ fn chapter_sort_key(item: &ChapterResponseItem) -> f64 {
         generated
     } else {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "chapter ids stay well below 2^53"
         )]
@@ -486,7 +487,7 @@ impl Source for Zenko {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -198,7 +198,7 @@ fn add_filters(query: &mut String, site: &Site, filters: &[FilterChange]) {
 pub(crate) fn category_query(site: &Site, query: &str, filters: &[FilterChange]) -> String {
     let mut value = String::from("{");
     for category in &site.included_categories {
-        let _ = write!(value, "label:\"{category}\" ");
+        let _formatted = write!(value, "label:\"{category}\" ");
     }
     value.push('}');
     for category in site.excluded_categories() {
@@ -225,7 +225,7 @@ mod tests {
         let list = filters(&lepoy);
         assert_eq!(list.len(), 4);
         assert!(matches!(
-            &list[2],
+            list.get(2).unwrap(),
             Filter::Select { values, .. } if values == &vec!["Semua", "Ongoing", "Completed"]
         ));
         let query = category_query(

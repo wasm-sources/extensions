@@ -282,7 +282,7 @@ impl Source for DarkScience {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -314,9 +314,12 @@ mod tests {
         "#;
         let chapters = chapters(html);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].chapter_number, 194.0);
-        assert_eq!(chapters[0].url, "/2026/11/23/dark-science-194-soundscape/");
-        assert_ne!(chapters[0].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 194.0);
+        assert_eq!(
+            chapters.first().unwrap().url,
+            "/2026/11/23/dark-science-194-soundscape/"
+        );
+        assert_ne!(chapters.first().unwrap().date_upload, 0);
     }
 
     #[test]
@@ -328,9 +331,9 @@ mod tests {
             </div>
         "#;
         let chapters = chapters(html);
-        assert_eq!(chapters[0].chapter_number, 0.01);
-        assert_eq!(chapters[1].chapter_number, 0.02);
-        assert_eq!(chapters[1].date_upload, 0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 0.01);
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 0.02);
+        assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
 
     #[test]

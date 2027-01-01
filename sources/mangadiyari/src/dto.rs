@@ -10,27 +10,27 @@ const ON_HIATUS: i32 = 6;
 const CANCELLED: i32 = 5;
 
 #[derive(serde::Deserialize)]
-pub struct SeriesListResponse {
+pub(crate) struct SeriesListResponse {
     pub series: Vec<SeriesDto>,
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 #[derive(serde::Deserialize)]
-pub struct LatestUpdatesResponse {
+pub(crate) struct LatestUpdatesResponse {
     pub updates: Vec<SeriesDto>,
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 #[derive(serde::Deserialize)]
-pub struct SeriesDetailsResponse {
+pub(crate) struct SeriesDetailsResponse {
     pub series: SeriesDto,
     pub chapters: Vec<ChapterDto>,
 }
 
 #[derive(serde::Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     title: String,
     #[serde(default, rename = "cover_url")]
@@ -52,7 +52,7 @@ pub struct SeriesDto {
 }
 
 impl SeriesDto {
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         let mut genre: Vec<String> = Vec::new();
         if let Some(series_type) = &self.series_type {
             genre.push(uppercase_first(series_type));
@@ -102,7 +102,7 @@ impl SeriesDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i32,
     #[serde(rename = "chapter_number")]
     pub chapter_number: f32,
@@ -115,7 +115,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, slug: &str) -> SChapter {
         let number = self.chapter_number.to_string();
         let number = number.strip_suffix(".0").unwrap_or(&number);
         let mut memo = Map::new();
@@ -139,19 +139,19 @@ impl ChapterDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ChapterPagesResponse {
+pub(crate) struct ChapterPagesResponse {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(serde::Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "page_number")]
     pub page_number: i32,
     #[serde(rename = "display_image")]
     pub display_image: String,
 }
 
-pub fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
+pub(crate) fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
     serde_json::from_str(text).map_err(|error| SourceError::Other(error.to_string()))
 }
 

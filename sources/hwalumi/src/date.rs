@@ -1,4 +1,4 @@
-pub fn parse_relative_date(date_str: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(date_str: Option<&str>, now_ms: i64) -> i64 {
     let Some(raw) = date_str.filter(|raw| !raw.trim().is_empty()) else {
         return 0;
     };

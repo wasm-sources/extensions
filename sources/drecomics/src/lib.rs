@@ -312,7 +312,7 @@ fn encode(value: &str) -> String {
             | b'('
             | b')' => out.push(char::from(byte)),
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -519,7 +519,7 @@ impl Source for Drecomics {
             None => response.into_fetched(),
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -570,10 +570,7 @@ mod tests {
             "https://drecomi-plus.jp/series/CD00007/episodes/CD00007-010-086"
         );
         memo.insert("isPreview".to_owned(), Value::Bool(true));
-        let preview = SChapter {
-            memo,
-            ..chapter.clone()
-        };
+        let preview = SChapter { memo, ..chapter };
         assert_eq!(
             chapter_url(&preview).unwrap(),
             "https://drecomi-plus.jp/series/CD00007/episodes/CD00007-010-086/trial"

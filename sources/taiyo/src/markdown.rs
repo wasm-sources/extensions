@@ -1,13 +1,13 @@
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
 }
 
 impl MarkdownDescription {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self::default()
     }
 
@@ -19,12 +19,12 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn description(&mut self, text: Option<&str>) -> &mut Self {
+    pub(crate) fn description(&mut self, text: Option<&str>) -> &mut Self {
         let escaped = text.map(|text| escape_markdown(text.trim()));
         self.add(escaped.as_deref())
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
         let mut seen = std::collections::HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -49,7 +49,7 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&String> = Vec::new();
         for section in &self.sections {
             if section == SEPARATOR
@@ -72,7 +72,7 @@ impl MarkdownDescription {
 }
 
 #[must_use]
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let stripped: Vec<String> = text
         .lines()
         .map(|line| line.trim_start_matches([' ', '\t']).to_owned())
@@ -146,7 +146,11 @@ fn escape_backticks(text: &str) -> String {
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     for (index, ch) in chars.iter().enumerate() {
-        if *ch == '`' && chars[index + 1..].contains(&'`') {
+        if *ch == '`'
+            && chars
+                .get(index + 1..)
+                .is_some_and(|rest| rest.contains(&'`'))
+        {
             out.push('\\');
         }
         out.push(*ch);

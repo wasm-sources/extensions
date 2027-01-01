@@ -78,39 +78,48 @@ fn collect(el: ElementRef<'_>, out: &mut String) {
                     collect(child_el, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
 
-pub fn text(el: ElementRef<'_>) -> String {
+pub(crate) fn text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     collect(el, &mut raw);
     normalize(&raw)
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let mut raw = String::new();
     for child in el.children() {
         match child.value() {
             Node::Text(node_text) => raw.push_str(node_text.text.as_ref()),
             Node::Element(node_element) if node_element.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     normalize(&raw)
 }
 
-pub fn selector(css: &str) -> Option<Selector> {
+pub(crate) fn selector(css: &str) -> Option<Selector> {
     Selector::parse(css).ok()
 }
 
-pub fn first_text(root: &Html, css: &str) -> Option<String> {
+pub(crate) fn first_text(root: &Html, css: &str) -> Option<String> {
     let sel = selector(css)?;
     root.select(&sel).next().map(text)
 }
 
-pub fn child_text(el: ElementRef<'_>, css: &str) -> Option<String> {
+pub(crate) fn child_text(el: ElementRef<'_>, css: &str) -> Option<String> {
     let sel = selector(css)?;
     el.select(&sel).next().map(text)
 }

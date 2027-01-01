@@ -21,7 +21,7 @@ const LANGUAGE_URIS: &[(&str, &str)] = &[
 ];
 
 #[derive(Default)]
-pub struct FilterLayout {
+pub(crate) struct FilterLayout {
     pub sort: Option<usize>,
     pub categories: Option<usize>,
     pub adv_tags: Option<usize>,
@@ -36,7 +36,7 @@ pub struct FilterLayout {
     pub page_count: Option<usize>,
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub sort_state: usize,
     pub categories: Vec<bool>,
     pub adv_tags: String,
@@ -53,7 +53,7 @@ pub struct SearchState {
 }
 
 impl SearchState {
-    pub fn has_advanced(&self) -> bool {
+    pub(crate) fn has_advanced(&self) -> bool {
         [
             &self.adv_tags,
             &self.adv_parodies,
@@ -66,7 +66,7 @@ impl SearchState {
     }
 }
 
-pub fn sort_orders(site: &Site) -> Vec<(&'static str, &'static str)> {
+pub(crate) fn sort_orders(site: &Site) -> Vec<(&'static str, &'static str)> {
     if site.has_quirk(Quirk::FiltersHentaiName) {
         return vec![("Relevance", ""), ("Date", "date"), ("Popular", "popular")];
     }
@@ -92,7 +92,7 @@ pub fn sort_orders(site: &Site) -> Vec<(&'static str, &'static str)> {
     orders
 }
 
-pub fn build_filters(site: &Site) -> (Vec<Filter>, FilterLayout) {
+pub(crate) fn build_filters(site: &Site) -> (Vec<Filter>, FilterLayout) {
     let mut filters = Vec::new();
     let mut layout = FilterLayout::default();
     if site.has_quirk(Quirk::EmptyFilters) {
@@ -245,7 +245,7 @@ fn append_extra_filters(site: &Site, filters: &mut Vec<Filter>, layout: &mut Fil
     }
 }
 
-pub fn decode_search_state(site: &Site, changes: &[FilterChange]) -> SearchState {
+pub(crate) fn decode_search_state(site: &Site, changes: &[FilterChange]) -> SearchState {
     let (_, layout) = build_filters(site);
     let mut state = SearchState {
         sort_state: 0,
@@ -322,7 +322,7 @@ fn apply_change(layout: &FilterLayout, state: &mut SearchState, change: &FilterC
     }
 }
 
-pub fn add_page_uri(url: &str, page: i32, site: &Site) -> String {
+pub(crate) fn add_page_uri(url: &str, page: i32, site: &Site) -> String {
     if site.has_quirk(Quirk::PageUriHentaiFox) {
         return if url.contains('?') {
             format!("{url}&page={page}")
@@ -338,7 +338,7 @@ pub fn add_page_uri(url: &str, page: i32, site: &Site) -> String {
     format!("{}{sep}page={page}", url.trim_matches('/'))
 }
 
-pub fn popular_manga_url(base_url: &str, site: &Site) -> String {
+pub(crate) fn popular_manga_url(base_url: &str, site: &Site) -> String {
     if site.has_quirk(Quirk::BrowsePathNew) {
         return format!("{base_url}/new/");
     }
@@ -367,7 +367,7 @@ pub fn popular_manga_url(base_url: &str, site: &Site) -> String {
     url
 }
 
-pub fn latest_updates_url(base_url: &str, site: &Site) -> String {
+pub(crate) fn latest_updates_url(base_url: &str, site: &Site) -> String {
     if site.has_quirk(Quirk::BrowsePathNew) {
         return format!("{base_url}/new/");
     }
@@ -387,7 +387,7 @@ pub fn latest_updates_url(base_url: &str, site: &Site) -> String {
     url
 }
 
-pub fn speechless_search_url(base_url: &str, site: &Site, sort_state: usize) -> String {
+pub(crate) fn speechless_search_url(base_url: &str, site: &Site, sort_state: usize) -> String {
     let mut url = format!("{base_url}/language/speechless");
     if sort_state == 0 && !site.search_popular_path.is_empty() {
         url.push('/');
@@ -396,7 +396,12 @@ pub fn speechless_search_url(base_url: &str, site: &Site, sort_state: usize) -> 
     url
 }
 
-pub fn basic_search_url(base_url: &str, site: &Site, query: &str, sort_state: usize) -> String {
+pub(crate) fn basic_search_url(
+    base_url: &str,
+    site: &Site,
+    query: &str,
+    sort_state: usize,
+) -> String {
     if site.has_quirk(Quirk::SearchPathSlug) {
         let orders = sort_orders(site);
         let sort = orders.get(sort_state).map_or("", |(_, v)| *v);
@@ -428,7 +433,7 @@ pub fn basic_search_url(base_url: &str, site: &Site, query: &str, sort_state: us
     url
 }
 
-pub fn nhentaito_search_url(
+pub(crate) fn nhentaito_search_url(
     base_url: &str,
     site: &Site,
     query: &str,
@@ -451,7 +456,7 @@ pub fn nhentaito_search_url(
     format!("{base_url}/search?{}", ser.finish())
 }
 
-pub fn intermediate_search_url(
+pub(crate) fn intermediate_search_url(
     base_url: &str,
     site: &Site,
     query: &str,
@@ -463,7 +468,7 @@ pub fn intermediate_search_url(
     format!("{base_url}/search/?{}", params.join("&"))
 }
 
-pub fn advanced_search_url(base_url: &str, site: &Site, state: &SearchState) -> String {
+pub(crate) fn advanced_search_url(base_url: &str, site: &Site, state: &SearchState) -> String {
     let mut params = common_search_params(site, state);
     let mut keys = Vec::new();
     for (key, raw) in [
@@ -530,7 +535,7 @@ fn to_binary(val: bool) -> &'static str {
     if val { "1" } else { "0" }
 }
 
-pub fn build_query_string(query: &str, site: &Site) -> String {
+pub(crate) fn build_query_string(query: &str, site: &Site) -> String {
     if site.has_quirk(Quirk::HentaiFoxQuery) {
         return [query, site.manga_lang()]
             .into_iter()
@@ -552,7 +557,7 @@ pub fn build_query_string(query: &str, site: &Site) -> String {
     replace_spaces_not_after_comma(trimmed)
 }
 
-pub fn replace_spaces_not_after_comma(input: &str) -> String {
+pub(crate) fn replace_spaces_not_after_comma(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let mut chars = input.chars().peekable();
     let mut prev: Option<char> = None;
@@ -568,11 +573,10 @@ pub fn replace_spaces_not_after_comma(input: &str) -> String {
                     chars.next();
                 }
             }
-            prev = Some(c);
         } else {
             out.push(c);
-            prev = Some(c);
         }
+        prev = Some(c);
     }
     out
 }

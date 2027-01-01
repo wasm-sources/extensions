@@ -45,7 +45,7 @@ static IDENTITY_KEY: LazyLock<String> = LazyLock::new(|| {
             if !raw.is_empty() {
                 raw.push('|');
             }
-            let _ = write!(raw, "{row};{column}");
+            let _formatted = write!(raw, "{row};{column}");
         }
     }
     STANDARD.encode(raw)
@@ -496,7 +496,7 @@ fn ref_from_url(url: &str) -> Result<i32, SourceError> {
         .rsplit('/')
         .next()
         .unwrap_or_default();
-    last.parse::<i32>().map_err(|_| {
+    last.parse::<i32>().map_err(|_error| {
         SourceError::Other(format!(
             "java.lang.NumberFormatException: For input string: \"{last}\""
         ))
@@ -731,7 +731,7 @@ impl Source for Hanabook {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
         Ok(vec![
             Preference::EditTextPreference {
                 key: Some(PREF_EMAIL.to_owned()),
@@ -771,7 +771,7 @@ impl Source for Hanabook {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             if let PrefValue::Text(text) = value {
                 match position {
                     0 => prefs.email = text,
@@ -949,7 +949,7 @@ impl Source for Hanabook {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -5,24 +5,24 @@ use serde_json::{Map, Value};
 use crate::date::parse_instant;
 
 #[derive(Deserialize)]
-pub struct RankingResponse {
+pub(crate) struct RankingResponse {
     pub items: Vec<RankingItem>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct RankingItem {
+pub(crate) struct RankingItem {
     pub series: Item,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     pub items: Vec<Item>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct Item {
+pub(crate) struct Item {
     code: String,
     name: String,
     thumbnail: Option<Thumbnail>,
@@ -30,7 +30,7 @@ pub struct Item {
 
 impl Item {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.code.clone(),
             title: Some(self.name.clone()),
@@ -48,7 +48,7 @@ impl Item {
 }
 
 #[derive(Deserialize)]
-pub struct Pagination {
+pub(crate) struct Pagination {
     #[serde(rename = "currentPage", alias = "current_page")]
     current_page: i32,
     #[serde(rename = "totalPages", alias = "total_pages")]
@@ -57,19 +57,19 @@ pub struct Pagination {
 
 impl Pagination {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.current_page < self.total_pages
     }
 }
 
 #[derive(Deserialize)]
-pub struct Thumbnail {
+pub(crate) struct Thumbnail {
     #[serde(rename = "cdn_url")]
     cdn_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct DetailsResponse {
+pub(crate) struct DetailsResponse {
     authors: Option<Vec<Author>>,
     code: String,
     genres: Option<Vec<Genre>>,
@@ -87,7 +87,7 @@ pub struct DetailsResponse {
 
 impl DetailsResponse {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = String::new();
         if let Some(summary) = &self.summary {
             description.push_str(summary);
@@ -140,23 +140,23 @@ impl DetailsResponse {
 }
 
 #[derive(Deserialize)]
-pub struct Author {
+pub(crate) struct Author {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub items: Vec<ChapterItem>,
     pub pagination: Pagination,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     #[serde(rename = "actual_price")]
     actual_price: Option<i32>,
     code: String,
@@ -181,21 +181,22 @@ impl ChapterItem {
     }
 
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.is_paid() && self.has_trial_read_pages != Some(true)
     }
 
     #[must_use]
-    pub fn is_preview(&self) -> bool {
+    pub(crate) fn is_preview(&self) -> bool {
         self.is_paid() && self.has_trial_read_pages == Some(true)
     }
 
     #[expect(
+        clippy::as_conversions,
         clippy::cast_precision_loss,
         reason = "chapter numbers are small whole numbers, exact in f32"
     )]
     #[must_use]
-    pub fn to_schapter(&self, series_code: &str, kind: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, series_code: &str, kind: &str) -> SChapter {
         let lock = if self.is_locked() { "🔒 " } else { "" };
         let preview = if self.is_preview() {
             "🔒 (Preview) "
@@ -222,14 +223,14 @@ impl ChapterItem {
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     pub pages: Vec<ViewerPage>,
     #[serde(rename = "session_key")]
     pub session_key: String,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerPage {
+pub(crate) struct ViewerPage {
     #[serde(rename = "image_url")]
     pub image_url: String,
     pub iv: String,

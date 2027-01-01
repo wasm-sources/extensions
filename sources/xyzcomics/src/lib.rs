@@ -355,7 +355,7 @@ impl Source for XyzComics {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -414,10 +414,10 @@ mod tests {
             .filter_map(|post| pop_manga(post, &base))
             .collect();
         assert_eq!(mangas.len(), 1);
-        assert_eq!(mangas[0].url, "/one/");
-        assert_eq!(mangas[0].title.as_deref(), Some("One"));
+        assert_eq!(mangas.first().unwrap().url, "/one/");
+        assert_eq!(mangas.first().unwrap().title.as_deref(), Some("One"));
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://x.test/one.webp")
         );
     }

@@ -196,8 +196,8 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && let (Some(high), Some(low)) = (
                 bytes.get(index + 1).copied().and_then(hex_value),
                 bytes.get(index + 2).copied().and_then(hex_value),
@@ -206,7 +206,7 @@ fn percent_decode(value: &str) -> String {
             out.push(high * 16 + low);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
@@ -541,7 +541,7 @@ impl Source for HentaiYaoi {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -579,13 +579,13 @@ mod tests {
     fn filters_join_labels_with_their_slugs() {
         let (labels, urls) = option_pairs(&CATEGORIES);
         assert_eq!(labels.len(), 8);
-        assert_eq!(labels[1], "Cartoon Pornô");
-        assert_eq!(urls[1], Some("cartoon-porno"));
-        assert_eq!(urls[0], None);
+        assert_eq!(*labels.get(1).unwrap(), "Cartoon Pornô");
+        assert_eq!(*urls.get(1).unwrap(), Some("cartoon-porno"));
+        assert_eq!(*urls.first().unwrap(), None);
         let (tag_labels, tag_urls) = option_pairs(&TAGS);
         assert_eq!(tag_labels.len(), 42);
-        assert_eq!(tag_urls[29], Some("massagem-na-prostata"));
-        assert_eq!(tag_urls[30], Some("masturbacao"));
+        assert_eq!(*tag_urls.get(29).unwrap(), Some("massagem-na-prostata"));
+        assert_eq!(*tag_urls.get(30).unwrap(), Some("masturbacao"));
     }
 
     #[test]

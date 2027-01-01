@@ -2,7 +2,7 @@ use serde::Deserialize;
 use serde_json::Value;
 
 #[derive(Deserialize)]
-pub struct ApiResponse {
+pub(crate) struct ApiResponse {
     #[serde(default)]
     pub error: bool,
     pub message: Option<String>,
@@ -10,7 +10,7 @@ pub struct ApiResponse {
 }
 
 #[derive(Deserialize, Clone, Default)]
-pub struct Illust {
+pub(crate) struct Illust {
     pub author_details: Option<AuthorDetails>,
     pub comment: Option<String>,
     pub id: Option<String>,
@@ -25,14 +25,14 @@ pub struct Illust {
 }
 
 #[derive(Deserialize, Clone)]
-pub struct AuthorDetails {
+pub(crate) struct AuthorDetails {
     pub user_id: Option<String>,
     pub user_name: Option<String>,
 }
 
 #[derive(Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchSeries {
+pub(crate) struct SearchSeries {
     pub cover_image: Option<Value>,
     pub id: Option<String>,
     pub title: Option<String>,
@@ -40,39 +40,39 @@ pub struct SearchSeries {
 }
 
 #[derive(Deserialize)]
-pub struct IllustDetails {
+pub(crate) struct IllustDetails {
     pub illust_details: Option<Illust>,
 }
 
 #[derive(Deserialize)]
-pub struct IllustsDetails {
+pub(crate) struct IllustsDetails {
     pub illust_details: Option<Vec<Illust>>,
 }
 
 #[derive(Deserialize)]
-pub struct Results {
+pub(crate) struct Results {
     pub illusts: Option<Vec<Illust>>,
 }
 
 #[derive(Deserialize)]
-pub struct Rankings {
+pub(crate) struct Rankings {
     pub ranking: Option<Vec<RankingEntry>>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RankingEntry {
+pub(crate) struct RankingEntry {
     pub illust_id: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetails {
+pub(crate) struct SeriesDetails {
     pub series: Option<Series>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Series {
+pub(crate) struct Series {
     pub caption: Option<String>,
     pub cover_image: Option<Value>,
     pub id: Option<String>,
@@ -81,17 +81,17 @@ pub struct Series {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesContents {
+pub(crate) struct SeriesContents {
     pub series_contents: Option<Vec<Illust>>,
 }
 
 #[derive(Deserialize)]
-pub struct IllustPages {
+pub(crate) struct IllustPages {
     pub urls: Option<PageUrls>,
 }
 
 #[derive(Deserialize)]
-pub struct PageUrls {
+pub(crate) struct PageUrls {
     pub thumb_mini: Option<String>,
     pub small: Option<String>,
     pub regular: Option<String>,
@@ -100,39 +100,39 @@ pub struct PageUrls {
 
 #[derive(Deserialize, Clone)]
 #[serde(rename_all = "camelCase")]
-pub struct UserInfo {
+pub(crate) struct UserInfo {
     pub name: String,
     pub image_big: Option<String>,
     pub comment: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct NextData {
+pub(crate) struct NextData {
     pub props: NextDataProps,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct NextDataProps {
+pub(crate) struct NextDataProps {
     pub page_props: PageProps,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageProps {
+pub(crate) struct PageProps {
     #[serde(default)]
     pub user_ids: Vec<i64>,
     pub user_data: Option<UserData>,
 }
 
 #[derive(Deserialize)]
-pub struct UserData {
+pub(crate) struct UserData {
     #[serde(default)]
     pub users: std::collections::HashMap<String, UserInfo>,
 }
 
 #[must_use]
-pub fn string_of(value: Option<&Value>) -> Option<String> {
+pub(crate) fn string_of(value: Option<&Value>) -> Option<String> {
     match value {
         Some(Value::String(text)) => Some(text.clone()),
         Some(Value::Number(number)) => Some(number.to_string()),

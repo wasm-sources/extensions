@@ -2,30 +2,30 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn texts<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> Vec<String> {
+pub(crate) fn texts<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> Vec<String> {
     els.map(jsoup_text)
         .filter(|text| !text.is_empty())
         .collect()
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => resolve(base, value),
         _ => String::new(),
     }
 }
 
-pub fn resolve(base: &Url, value: &str) -> String {
+pub(crate) fn resolve(base: &Url, value: &str) -> String {
     if value.contains("://") {
         value.to_owned()
     } else {
@@ -33,7 +33,7 @@ pub fn resolve(base: &Url, value: &str) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     let Some((_, rest)) = raw_url.split_once("://") else {
         return raw_url.to_owned();
     };
@@ -47,24 +47,24 @@ fn percent_decode(raw: &str) -> String {
     let bytes = raw.as_bytes();
     let mut out: Vec<u8> = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && bytes[index + 1].is_ascii_hexdigit()
-            && bytes[index + 2].is_ascii_hexdigit()
+            && bytes.get(index + 1).is_some_and(u8::is_ascii_hexdigit)
+            && bytes.get(index + 2).is_some_and(u8::is_ascii_hexdigit)
             && let Ok(byte) = u8::from_str_radix(&raw[index + 1..index + 3], 16)
         {
             out.push(byte);
             index += 3;
         } else {
-            out.push(bytes[index]);
+            out.push(byte);
             index += 1;
         }
     }
     String::from_utf8_lossy(&out).into_owned()
 }
 
-pub fn absolute(base_url: &str, raw_url: &str) -> String {
+pub(crate) fn absolute(base_url: &str, raw_url: &str) -> String {
     if raw_url.starts_with("http") {
         raw_url.to_owned()
     } else {

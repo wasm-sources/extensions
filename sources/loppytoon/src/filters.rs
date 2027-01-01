@@ -1,12 +1,12 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[("Mới nhất", "newest"), ("Xem nhiều nhất", "views")];
+pub(crate) const SORTS: &[(&str, &str)] = &[("Mới nhất", "newest"), ("Xem nhiều nhất", "views")];
 
-pub const SORT_POSITION: i32 = 0;
-pub const EXCLUDE_ADULT_POSITION: i32 = 1;
+pub(crate) const SORT_POSITION: i32 = 0;
+pub(crate) const EXCLUDE_ADULT_POSITION: i32 = 1;
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Sắp xếp theo".to_owned(),
@@ -27,7 +27,7 @@ pub fn filter_list() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn sort_part(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn sort_part(changes: &[FilterChange]) -> &'static str {
     changes
         .iter()
         .filter(|change| change.position == SORT_POSITION)
@@ -38,7 +38,7 @@ pub fn sort_part(changes: &[FilterChange]) -> &'static str {
 }
 
 #[must_use]
-pub fn exclude_adult(changes: &[FilterChange]) -> bool {
+pub(crate) fn exclude_adult(changes: &[FilterChange]) -> bool {
     changes
         .iter()
         .filter(|change| change.position == EXCLUDE_ADULT_POSITION)

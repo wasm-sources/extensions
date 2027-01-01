@@ -76,7 +76,7 @@ const K: [u32; 64] = [
 ];
 
 #[derive(Clone)]
-pub struct SiteKey {
+pub(crate) struct SiteKey {
     id: String,
     inner: [u32; 8],
     outer: [u32; 8],
@@ -86,14 +86,14 @@ pub struct SiteKey {
 
 impl SiteKey {
     #[must_use]
-    pub fn of(id: String, material: &[u8], legacy: bool) -> Option<Self> {
+    pub(crate) fn of(id: String, material: &[u8], legacy: bool) -> Option<Self> {
         if material.len() < MATERIAL_SIZE {
             return None;
         }
         let inner = read_words(material, 0)?;
         let outer = read_words(material, 32)?;
         let mut mask = [0u8; MASK_SIZE];
-        mask.copy_from_slice(&material[64..MATERIAL_SIZE]);
+        mask.copy_from_slice(material.get(64..MATERIAL_SIZE)?);
         Some(Self {
             id,
             inner,
@@ -104,7 +104,7 @@ impl SiteKey {
     }
 
     #[must_use]
-    pub fn sign(&self, url: &Url) -> String {
+    pub(crate) fn sign(&self, url: &Url) -> String {
         let canonical_url = canonical(url);
         let (prefix, separator) = if self.legacy { ("", '.') } else { ("z|", '~') };
         let inner_digest = compress(self.inner, format!("{prefix}{canonical_url}").as_bytes());
@@ -113,15 +113,30 @@ impl SiteKey {
         format!("{}{separator}{encoded}", self.id)
     }
 
-    pub fn decrypt(&self, data: &[u8]) -> Result<String, SourceError> {
+    #[expect(
+        clippy::indexing_slicing,
+        reason = "The mask has MASK_SIZE bytes and rotation wraps modulo MASK_SIZE"
+    )]
+    pub(crate) fn decrypt(&self, data: &[u8]) -> Result<String, SourceError> {
         if data.len() < 2 {
             return Err(SourceError::Other(
                 "Encrypted response is too short".to_owned(),
             ));
         }
-        let start = (usize::from(data[0]) << 8) | usize::from(data[1]);
+        let start = (usize::from(
+            *data
+                .first()
+                .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?,
+        ) << 8)
+            | usize::from(
+                *data
+                    .get(1)
+                    .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?,
+            );
         let rotation = start % MASK_SIZE;
-        let deflated: Vec<u8> = data[2..]
+        let deflated: Vec<u8> = data
+            .get(2..)
+            .ok_or_else(|| SourceError::Other("invalid data index".to_owned()))?
             .iter()
             .enumerate()
             .map(|(index, byte)| byte ^ self.mask[(rotation + index) % MASK_SIZE])
@@ -146,8 +161,11 @@ fn read_words(bytes: &[u8], from: usize) -> Option<[u32; 8]> {
     Some(words)
 }
 
-pub fn canonical(url: &Url) -> String {
-    let path = url.path().strip_prefix("/api/v1").unwrap_or(url.path());
+pub(crate) fn canonical(url: &Url) -> String {
+    let path = url
+        .path()
+        .strip_prefix("/api/v1")
+        .unwrap_or_else(|| url.path());
     let mut indexes: HashMap<String, usize> = HashMap::new();
     let mut params: Vec<(String, String, usize, String)> = url
         .query_pairs()
@@ -176,12 +194,12 @@ pub fn canonical(url: &Url) -> String {
 
 fn compress(iv: [u32; 8], message: &[u8]) -> [u8; 32] {
     let blocks = (message.len() + 8) / 64 + 1;
-    let mut padded = vec![0u8; blocks * 64];
-    padded[..message.len()].copy_from_slice(message);
-    padded[message.len()] = 0x80;
-    let bit_length = (message.len() as u64 + 64) * 8;
-    let len_offset = padded.len() - 8;
-    padded[len_offset..].copy_from_slice(&bit_length.to_be_bytes());
+    let mut padded = Vec::with_capacity(blocks * 64);
+    padded.extend_from_slice(message);
+    padded.push(0x80);
+    padded.resize(blocks * 64 - 8, 0);
+    let bit_length = (u64::try_from(message.len()).unwrap_or(u64::MAX) + 64) * 8;
+    padded.extend_from_slice(&bit_length.to_be_bytes());
 
     let mut h = iv;
     for chunk in padded.as_chunks::<64>().0 {
@@ -189,8 +207,8 @@ fn compress(iv: [u32; 8], message: &[u8]) -> [u8; 32] {
     }
 
     let mut out = [0u8; 32];
-    for (index, word) in h.iter().enumerate() {
-        out[index * 4..(index + 1) * 4].copy_from_slice(&word.to_be_bytes());
+    for (dest, word) in out.as_chunks_mut::<4>().0.iter_mut().zip(h) {
+        *dest = word.to_be_bytes();
     }
     out
 }
@@ -198,6 +216,10 @@ fn compress(iv: [u32; 8], message: &[u8]) -> [u8; 32] {
 #[expect(
     clippy::many_single_char_names,
     reason = "SHA-256 working variables follow FIPS 180-4 notation"
+)]
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The fixed schedule expands words 16 through 63 from earlier words of a 64-byte block"
 )]
 fn compress_block(state: &mut [u32; 8], block: &[u8; 64]) {
     let mut schedule = [0u32; 64];
@@ -281,16 +303,16 @@ mod tests {
     #[test]
     fn decrypt_unmasks_rotated_payload() {
         let mut material = vec![0u8; MATERIAL_SIZE];
-        for (i, byte) in material[64..].iter_mut().enumerate() {
+        for (i, byte) in material.get_mut(64..).unwrap().iter_mut().enumerate() {
             *byte = u8::try_from(i % 251).unwrap();
         }
         let key = SiteKey::of("kid1".to_owned(), &material, false).unwrap();
         let plain = miniz_oxide::deflate::compress_to_vec(b"{\"ok\":true}", 6);
         let start: u16 = 1030;
         let rotation = usize::from(start) % MASK_SIZE;
-        let mut payload = vec![(start >> 8) as u8, (start & 0xff) as u8];
+        let mut payload = start.to_be_bytes().to_vec();
         for (i, byte) in plain.iter().enumerate() {
-            payload.push(byte ^ material[64 + (rotation + i) % MASK_SIZE]);
+            payload.push(byte ^ *material.get(64 + (rotation + i) % MASK_SIZE).unwrap());
         }
         assert_eq!(key.decrypt(&payload).unwrap(), "{\"ok\":true}");
     }

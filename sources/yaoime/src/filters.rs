@@ -4,8 +4,8 @@ use url::form_urlencoded;
 use crate::BASE_URL;
 use crate::dto::{FilterDataDto, ValueDto};
 
-pub const POPULAR_SORT: i32 = 2;
-pub const LATEST_SORT: i32 = 0;
+pub(crate) const POPULAR_SORT: i32 = 2;
+pub(crate) const LATEST_SORT: i32 = 0;
 
 const SORTS: &[(&str, &str)] = &[
     ("Update time", "update"),
@@ -69,7 +69,7 @@ fn tri_state_group(name: &str, options: &[crate::dto::NamedDto]) -> Filter {
     }
 }
 
-pub fn build(lang: &str, data: Option<&FilterDataDto>) -> Vec<Filter> {
+pub(crate) fn build(lang: &str, data: Option<&FilterDataDto>) -> Vec<Filter> {
     let sort = Filter::Sort {
         name: "Sort by".to_owned(),
         values: SORTS.iter().map(|(label, _)| (*label).to_owned()).collect(),
@@ -100,7 +100,7 @@ pub fn build(lang: &str, data: Option<&FilterDataDto>) -> Vec<Filter> {
     filters
 }
 
-pub fn sort_from(changes: &[FilterChange], default: i32) -> (i32, bool) {
+pub(crate) fn sort_from(changes: &[FilterChange], default: i32) -> (i32, bool) {
     let sort = changes
         .iter()
         .rev()
@@ -162,7 +162,7 @@ fn list_pair(key: &str, values: &[String]) -> Option<String> {
     })
 }
 
-pub fn search_url(
+pub(crate) fn search_url(
     lang: &str,
     page: i32,
     query: &str,

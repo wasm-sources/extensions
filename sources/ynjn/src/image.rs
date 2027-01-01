@@ -3,7 +3,7 @@ use image::codecs::jpeg::JpegEncoder;
 use image::{GenericImage, GenericImageView, RgbImage};
 use percent_encoding::percent_decode_str;
 
-pub fn split_url(url: &str) -> (&str, bool) {
+pub(crate) fn split_url(url: &str) -> (&str, bool) {
     let Some((path, fragment)) = url.split_once('#') else {
         return (url, false);
     };
@@ -13,7 +13,7 @@ pub fn split_url(url: &str) -> (&str, bool) {
     )
 }
 
-pub fn decode(bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn decode(bytes: &[u8]) -> Result<Vec<u8>, SourceError> {
     let image = image::load_from_memory(bytes)
         .map_err(|error| SourceError::Other(format!("failed to decode image: {error}")))?
         .to_rgb8();

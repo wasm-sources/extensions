@@ -455,7 +455,7 @@ fn find_links(element: &Value) -> Vec<(String, Option<String>)> {
             }
         }
         Value::Array(items) => items.iter().flat_map(find_links).collect(),
-        _ => Vec::new(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Vec::new(),
     }
 }
 
@@ -551,7 +551,7 @@ impl Source for Toonkotsu {
         if let Some(tags) = self.cached_tags() {
             return Ok(build_filter_list(Some(&tags)));
         }
-        let _ = self.load_tags().await;
+        let _preload = self.load_tags().await;
         Ok(build_filter_list(None))
     }
 
@@ -665,7 +665,7 @@ impl Source for Toonkotsu {
             response.into_fetched()
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

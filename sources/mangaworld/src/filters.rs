@@ -82,7 +82,7 @@ fn checkbox_group(name: &str, items: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn build_filter_list() -> Vec<Filter> {
+pub(crate) fn build_filter_list() -> Vec<Filter> {
     vec![
         Filter::Text {
             name: "Anno di uscita".to_owned(),
@@ -111,7 +111,7 @@ fn apply_bool_group(target: &mut [bool], inner: &FilterChange) {
     }
 }
 
-pub fn apply_filters(changes: &[FilterChange], url: &mut Url) {
+pub(crate) fn apply_filters(changes: &[FilterChange], url: &mut Url) {
     let mut year = String::new();
     let mut sort_index: usize = 0;
     let mut statuses = vec![false; STATUSES.len()];

@@ -2,7 +2,7 @@ use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ApiResponseDto<T> {
+pub(crate) struct ApiResponseDto<T> {
     pub data: T,
     #[serde(default)]
     pub meta: Option<PaginationMetaDto>,
@@ -10,7 +10,7 @@ pub struct ApiResponseDto<T> {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PaginationMetaDto {
+pub(crate) struct PaginationMetaDto {
     #[serde(default = "one")]
     pub page: i32,
     #[serde(default = "twenty")]
@@ -28,14 +28,14 @@ fn twenty() -> i32 {
 }
 
 impl PaginationMetaDto {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.page * self.per_page < self.total
     }
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchMediaDto {
+pub(crate) struct SearchMediaDto {
     pub id: String,
     #[serde(default)]
     pub titles: Vec<String>,
@@ -46,13 +46,13 @@ pub struct SearchMediaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MainTitleDto {
+pub(crate) struct MainTitleDto {
     pub title: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MediaDetailsDto {
+pub(crate) struct MediaDetailsDto {
     pub id: String,
     #[serde(default)]
     pub synopsis: Option<std::collections::HashMap<String, Option<String>>>,
@@ -70,7 +70,7 @@ pub struct MediaDetailsDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MediaTagDto {
+pub(crate) struct MediaTagDto {
     pub key: String,
     #[serde(default)]
     pub is_spoiler: bool,
@@ -78,7 +78,7 @@ pub struct MediaTagDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MediaTitleDto {
+pub(crate) struct MediaTitleDto {
     pub title: String,
     #[serde(default)]
     pub language: String,
@@ -90,14 +90,14 @@ pub struct MediaTitleDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MediaCoverDto {
+pub(crate) struct MediaCoverDto {
     pub url: String,
     #[serde(default)]
     pub is_main_cover: bool,
 }
 
 #[derive(Deserialize)]
-pub struct MediaStaffDto {
+pub(crate) struct MediaStaffDto {
     pub name: String,
     #[serde(default)]
     pub role: String,
@@ -105,7 +105,7 @@ pub struct MediaStaffDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: f64,
     #[serde(default)]
@@ -129,13 +129,13 @@ fn default_language() -> String {
 }
 
 #[derive(Deserialize)]
-pub struct ScanGroupDto {
+pub(crate) struct ScanGroupDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct UploaderDto {
+pub(crate) struct UploaderDto {
     #[serde(default)]
     pub username: Option<String>,
     #[serde(default)]
@@ -143,7 +143,7 @@ pub struct UploaderDto {
 }
 
 impl UploaderDto {
-    pub fn best_name(&self) -> Option<String> {
+    pub(crate) fn best_name(&self) -> Option<String> {
         non_blank(self.display_username.as_deref()).or_else(|| {
             self.username
                 .as_deref()
@@ -167,7 +167,7 @@ fn non_blank(value: Option<&str>) -> Option<String> {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct LatestChapterDto {
+pub(crate) struct LatestChapterDto {
     pub media_id: String,
     pub media_title: String,
     #[serde(default)]
@@ -177,12 +177,12 @@ pub struct LatestChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetailsDto {
+pub(crate) struct ChapterDetailsDto {
     #[serde(default)]
     pub pages: Vec<ChapterPageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     pub url: String,
 }

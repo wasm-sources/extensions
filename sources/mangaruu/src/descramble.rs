@@ -32,27 +32,32 @@ impl Mulberry32 {
         f64::from(t ^ (t >> 14)) / 4_294_967_296.0
     }
 
-    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "Preserve the upstream numeric rounding and conversion rules"
+    )]
     fn next_usize(&mut self, bound: usize) -> usize {
         (self.next_f64() * f64::from(u32::try_from(bound).unwrap_or(0))) as usize
     }
 }
 
-pub fn descramble_image(bytes: &[u8], chapter_id: &str) -> Result<Vec<u8>, SourceError> {
+pub(crate) fn descramble_image(bytes: &[u8], chapter_id: &str) -> Result<Vec<u8>, SourceError> {
     let decoded = image::load_from_memory(bytes)
         .map_err(|error| SourceError::Other(format!("Failed to decode image: {error}")))?
         .to_rgb8();
     let width = usize::try_from(decoded.width())
-        .map_err(|_| SourceError::Other("image width overflow".to_owned()))?;
+        .map_err(|_error| SourceError::Other("image width overflow".to_owned()))?;
     let height = usize::try_from(decoded.height())
-        .map_err(|_| SourceError::Other("image height overflow".to_owned()))?;
+        .map_err(|_error| SourceError::Other("image height overflow".to_owned()))?;
     let src = decoded.into_raw();
     let out = descramble_rgb(&src, width, height, chapter_id);
 
-    let out_w =
-        u32::try_from(width).map_err(|_| SourceError::Other("image width overflow".to_owned()))?;
+    let out_w = u32::try_from(width)
+        .map_err(|_error| SourceError::Other("image width overflow".to_owned()))?;
     let out_h = u32::try_from(height)
-        .map_err(|_| SourceError::Other("image height overflow".to_owned()))?;
+        .map_err(|_error| SourceError::Other("image height overflow".to_owned()))?;
     let rgb = RgbImage::from_raw(out_w, out_h, out)
         .ok_or_else(|| SourceError::Other("failed to construct output image".to_owned()))?;
 
@@ -67,7 +72,11 @@ pub fn descramble_image(bytes: &[u8], chapter_id: &str) -> Result<Vec<u8>, Sourc
 fn descramble_rgb(pixels: &[u8], width: usize, height: usize, chapter_id: &str) -> Vec<u8> {
     let h1 = sha256_hex(&format!("{chapter_id}{SALT}"));
     let h2 = Sha256::digest(format!("{h1}:nxn:{GRID}:{width}x{height}").as_bytes());
-    let seed = u32::from_be_bytes([h2[0], h2[1], h2[2], h2[3]]);
+    let mut seed_bytes = [0; 4];
+    for (dest, byte) in seed_bytes.iter_mut().zip(h2) {
+        *dest = byte;
+    }
+    let seed = u32::from_be_bytes(seed_bytes);
     let mut rng = Mulberry32::new(seed);
 
     let tiles = build_tiles(width, height);
@@ -173,7 +182,7 @@ fn sha256_hex(input: &str) -> String {
     let digest = Sha256::digest(input.as_bytes());
     let mut out = String::with_capacity(digest.len() * 2);
     for byte in digest {
-        let _ = write!(out, "{byte:02x}");
+        let _formatted = write!(out, "{byte:02x}");
     }
     out
 }

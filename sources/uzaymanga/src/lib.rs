@@ -189,10 +189,13 @@ impl UzayManga {
                 &self.config.base_url,
                 self.config.cdn_url.as_deref(),
             )
-            .map_or(manga.clone(), |mut parsed| {
-                parsed.url.clone_from(&manga.url);
-                parsed
-            });
+            .map_or_else(
+                || manga.clone(),
+                |mut parsed| {
+                    parsed.url.clone_from(&manga.url);
+                    parsed
+                },
+            );
         updated_manga.initialized = true;
         let updated_chapters = svelte.parse_chapter_list(series_obj);
 
@@ -211,11 +214,11 @@ impl UzayManga {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|iter| iter.filter(|s| !s.is_empty()).collect());
-        if segments.len() < 2 || segments[0] != "manga" {
+        if segments.len() < 2 || *segments.first().ok_or(SourceError::NotFound)? != "manga" {
             return Ok(None);
         }
         let manga = SManga {
-            url: format!("/manga/{}", segments[1]),
+            url: format!("/manga/{}", *segments.get(1).ok_or(SourceError::NotFound)?),
             ..SManga::default()
         };
         let updated = self.fetch_update(manga, Vec::new()).await?.manga;
@@ -368,7 +371,7 @@ impl Source for UzayManga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -403,7 +406,11 @@ mod tests {
     fn urls_match_the_theme() -> Result<(), SourceError> {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
-        let source = UzayManga::new(sites::site("uzaymanga").unwrap(), net, clock);
+        let source = UzayManga::new(
+            sites::site("uzaymanga").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             source.latest_url(2)?.as_str(),
             "https://uzaymanga.com/__data.json?page=2"

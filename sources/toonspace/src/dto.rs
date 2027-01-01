@@ -5,17 +5,17 @@ use serde::Deserialize;
 use crate::filters::genre_name;
 use crate::markdown;
 
-pub const LOCK: &str = "🔒";
+pub(crate) const LOCK: &str = "🔒";
 
 #[derive(Deserialize)]
-pub struct ListDto<T> {
+pub(crate) struct ListDto<T> {
     pub data: Vec<T>,
     meta: MetaDto,
 }
 
 impl<T> ListDto<T> {
     #[must_use]
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.meta.pagination.page < self.meta.pagination.page_count
     }
 }
@@ -34,13 +34,13 @@ struct PaginationDto {
 }
 
 #[derive(Deserialize)]
-pub struct DataDto<T> {
+pub(crate) struct DataDto<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ToonDto {
+pub(crate) struct ToonDto {
     title: String,
     url_slug: String,
     description: Option<String>,
@@ -53,7 +53,7 @@ pub struct ToonDto {
 
 impl ToonDto {
     #[must_use]
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         let genre = self.genres.as_ref().map(|genres| {
             genres
                 .iter()
@@ -87,24 +87,24 @@ impl ToonDto {
 }
 
 #[derive(Deserialize)]
-pub struct ImageDto {
+pub(crate) struct ImageDto {
     url: String,
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     #[serde(rename = "type")]
     kind: String,
 }
 
 #[derive(Deserialize)]
-pub struct LatestEpisodeDto {
+pub(crate) struct LatestEpisodeDto {
     pub toon: Option<ToonDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeDto {
+pub(crate) struct EpisodeDto {
     document_id: String,
     index: i32,
     title: String,
@@ -115,7 +115,7 @@ pub struct EpisodeDto {
 
 impl EpisodeDto {
     #[must_use]
-    pub fn to_s_chapter(&self) -> SChapter {
+    pub(crate) fn to_s_chapter(&self) -> SChapter {
         let prefix = format!("{} - ", self.toon.title);
         let episode = self.title.strip_prefix(&prefix).unwrap_or(&self.title);
         let name = if self.pages.is_empty() {
@@ -144,18 +144,18 @@ impl EpisodeDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EpisodeToonDto {
+pub(crate) struct EpisodeToonDto {
     pub document_id: String,
     title: String,
 }
 
 #[derive(Deserialize)]
-pub struct EpisodePagesDto {
+pub(crate) struct EpisodePagesDto {
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub url: String,
 }
 

@@ -10,29 +10,29 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct Envelope<T> {
+pub(crate) struct Envelope<T> {
     pub result: TrpcResult<T>,
 }
 
 #[derive(Deserialize)]
-pub struct TrpcResult<T> {
+pub(crate) struct TrpcResult<T> {
     pub data: TrpcData<T>,
 }
 
 #[derive(Deserialize)]
-pub struct TrpcData<T> {
+pub(crate) struct TrpcData<T> {
     pub json: T,
 }
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub results: Vec<MangaSeries>,
     #[serde(rename = "hasMore")]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct MangaSeries {
+pub(crate) struct MangaSeries {
     id: String,
     title: String,
     slug: String,
@@ -43,7 +43,7 @@ pub struct MangaSeries {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     title: String,
     #[serde(rename = "coverUrl")]
     cover_url: String,
@@ -58,17 +58,17 @@ pub struct SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersDto {
+pub(crate) struct ChaptersDto {
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub number: Value,
     #[serde(default)]
     pub title: Option<String>,
@@ -77,7 +77,7 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     pub pages: Vec<String>,
     #[serde(rename = "isUnlocked")]
     pub is_unlocked: bool,
@@ -87,7 +87,7 @@ pub struct PagesDto {
 }
 
 impl MangaSeries {
-    pub fn to_smanga(&self, to_image: &dyn Fn(&str) -> String) -> SManga {
+    pub(crate) fn to_smanga(&self, to_image: &dyn Fn(&str) -> String) -> SManga {
         let mut memo = Map::new();
         memo.insert("id".to_owned(), Value::String(self.id.clone()));
         memo.insert("slug".to_owned(), Value::String(self.slug.clone()));
@@ -110,7 +110,7 @@ impl MangaSeries {
 }
 
 impl SeriesDto {
-    pub fn to_smanga(&self, to_image: &dyn Fn(&str) -> String) -> SManga {
+    pub(crate) fn to_smanga(&self, to_image: &dyn Fn(&str) -> String) -> SManga {
         let mut genres: Vec<&str> = self.genres.as_ref().map_or_else(Vec::new, |genres| {
             genres.iter().map(|genre| genre.name.as_str()).collect()
         });
@@ -139,7 +139,7 @@ impl SeriesDto {
 }
 
 impl Chapter {
-    pub fn to_schapter(&self, manga_path: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_path: &str) -> SChapter {
         let number = primitive(&self.number);
         let name = match self.title.as_deref() {
             Some(title) if !title.trim().is_empty() => {
@@ -167,15 +167,17 @@ impl Chapter {
     }
 }
 
-pub fn primitive(value: &Value) -> String {
+pub(crate) fn primitive(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),
         Value::Null => "null".to_owned(),
-        other => other.to_string(),
+        other @ (Value::Bool(_) | Value::Number(_) | Value::Array(_) | Value::Object(_)) => {
+            other.to_string()
+        }
     }
 }
 
-pub fn status_code(status: Option<&str>) -> i32 {
+pub(crate) fn status_code(status: Option<&str>) -> i32 {
     match status.map(str::to_lowercase).as_deref() {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
@@ -191,7 +193,7 @@ fn parse_instant(value: &str) -> Option<i64> {
         .map(|date| date.timestamp_millis())
 }
 
-pub fn decode<T: DeserializeOwned>(body: &[u8]) -> Result<T, SourceError> {
+pub(crate) fn decode<T: DeserializeOwned>(body: &[u8]) -> Result<T, SourceError> {
     let envelope: Vec<Envelope<T>> = serde_json::from_slice(body)
         .map_err(|error| SourceError::Other(format!("invalid trpc json: {error}")))?;
     envelope

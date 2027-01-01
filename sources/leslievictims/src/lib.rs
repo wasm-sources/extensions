@@ -337,7 +337,7 @@ impl Source for LeslieAndVictims {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -383,9 +383,12 @@ mod tests {
             .map(|chapter| chapter.chapter_number)
             .collect();
         assert_eq!(numbers, [92.0, 34.5, 1.0]);
-        assert_eq!(chapters[0].name, "Chapter 92 (Content Warning)");
         assert_eq!(
-            chapters[0].url,
+            chapters.first().unwrap().name,
+            "Chapter 92 (Content Warning)"
+        );
+        assert_eq!(
+            chapters.first().unwrap().url,
             "/?series=Series&ch=92%20%28Content%20Warning%29"
         );
     }
@@ -399,7 +402,7 @@ mod tests {
         };
         let pages = chapter_pages(&root).unwrap();
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://pub.example/Series/10/02.webp")
         );
     }

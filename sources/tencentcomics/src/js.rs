@@ -41,7 +41,7 @@ fn strip_quoted(text: &str) -> &str {
     text.strip_suffix('\'').unwrap_or(text)
 }
 
-pub fn decode_data(html: &str) -> Result<String, SourceError> {
+pub(crate) fn decode_data(html: &str) -> Result<String, SourceError> {
     let nonce = before(after_last(after_last(html, "window["), "] = "), "</script>").trim();
     let raw = strip_quoted(before(after_last(html, "var DATA ="), "PRELOAD_NUM").trim());
     if nonce.is_empty() || raw.is_empty() {

@@ -55,7 +55,11 @@ impl MiMi {
                 .iter()
                 .map(|v| manga(v, false))
                 .collect(),
-            has_next_page: data["has_next"].as_bool().unwrap_or(false),
+            has_next_page: data
+                .pointer("/has_next")
+                .unwrap_or(&serde_json::Value::Null)
+                .as_bool()
+                .unwrap_or(false),
         })
     }
 }
@@ -87,17 +91,18 @@ fn manga(v: &Value, details: bool) -> SManga {
                     if key == "alt_names" {
                         x.as_str().unwrap_or_default().to_owned()
                     } else if key == "authors" {
-                        x.get("id").map_or("null".into(), ToString::to_string)
+                        x.get("id")
+                            .map_or_else(|| "null".into(), ToString::to_string)
                     } else {
                         string(x, "name").trim().to_owned()
                     }
                 })
                 .collect();
             if !values.is_empty() {
-                let _ = write!(desc, "{label}: {}\n\n", values.join(", "));
+                let _formatted = write!(desc, "{label}: {}\n\n", values.join(", "));
             }
         }
-        let _ = write!(
+        let _formatted = write!(
             desc,
             "Code manga: {id}\n\n{}",
             v["description"].as_str().unwrap_or("null")
@@ -173,7 +178,7 @@ impl Source for MiMi {
     ) -> Result<Fetched, SourceError> {
         let result = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(result)
     }

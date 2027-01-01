@@ -9,7 +9,7 @@ static DTEXT_LINK: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#""([^"]+)":(https?://\S+)"#).ok());
 static DTEXT_WIKI: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\[\[([^\]]+)]]").ok());
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let syntax = escape_syntax(text);
     escape_backticks(&syntax)
 }
@@ -97,7 +97,7 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub fn dtext_to_markdown(text: &str) -> String {
+pub(crate) fn dtext_to_markdown(text: &str) -> String {
     let without_wiki = DTEXT_WIKI.as_ref().map_or_else(
         || text.to_owned(),
         |regex| regex.replace_all(text, "$1").into_owned(),
@@ -125,13 +125,13 @@ pub fn dtext_to_markdown(text: &str) -> String {
     out
 }
 
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     last_is_inline: bool,
 }
 
 impl Description {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -167,7 +167,7 @@ impl Description {
         self.last_is_inline = true;
     }
 
-    pub fn info<'a>(&mut self, facts: impl IntoIterator<Item = Option<&'a str>>) {
+    pub(crate) fn info<'a>(&mut self, facts: impl IntoIterator<Item = Option<&'a str>>) {
         let joined = facts
             .into_iter()
             .flatten()
@@ -181,11 +181,11 @@ impl Description {
         }
     }
 
-    pub fn markdown(&mut self, text: Option<&str>) {
+    pub(crate) fn markdown(&mut self, text: Option<&str>) {
         self.add(text.map(|text| text.trim().to_owned()));
     }
 
-    pub fn field(&mut self, label: &str, value: Option<&str>) {
+    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
             return;
         };
@@ -196,7 +196,7 @@ impl Description {
         )));
     }
 
-    pub fn alt_titles(&mut self, titles: &[String]) {
+    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
         let mut seen = Vec::new();
         for title in titles {
             let title = title.trim();
@@ -218,7 +218,7 @@ impl Description {
         )));
     }
 
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             return None;
         }

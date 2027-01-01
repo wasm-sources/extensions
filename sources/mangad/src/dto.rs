@@ -5,25 +5,25 @@ use serde_json::{Map, Value};
 use crate::parse::{chapter_from_dto, series_path};
 
 #[derive(Deserialize)]
-pub struct CategoryDto {
+pub(crate) struct CategoryDto {
     pub id: i64,
     pub name: String,
     pub description: String,
 }
 
 #[derive(Deserialize)]
-pub struct PostLinkDto {
+pub(crate) struct PostLinkDto {
     link: String,
 }
 
 impl PostLinkDto {
-    pub fn series_url(&self) -> String {
+    pub(crate) fn series_url(&self) -> String {
         series_path(&self.link)
     }
 }
 
 #[derive(Deserialize)]
-pub struct PostDto {
+pub(crate) struct PostDto {
     #[serde(rename = "date_gmt")]
     date_gmt: String,
     title: RenderedDto,
@@ -31,17 +31,17 @@ pub struct PostDto {
 }
 
 impl PostDto {
-    pub fn to_s_chapter(&self) -> SChapter {
+    pub(crate) fn to_s_chapter(&self) -> SChapter {
         chapter_from_dto(&self.date_gmt, &self.title.rendered, &self.link)
     }
 }
 
 #[derive(Deserialize)]
-pub struct RenderedDto {
+pub(crate) struct RenderedDto {
     rendered: String,
 }
 
-pub fn details_from_category(manga: &SManga, category: &CategoryDto) -> SManga {
+pub(crate) fn details_from_category(manga: &SManga, category: &CategoryDto) -> SManga {
     let mut memo = Map::new();
     memo.insert("id".to_owned(), Value::from(category.id));
     SManga {

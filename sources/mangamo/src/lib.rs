@@ -206,6 +206,7 @@ impl Mangamo {
         }
         let session = self.log_in(&user_id).await?;
         *guard = Some(session.clone());
+        drop(guard);
         Ok(session)
     }
 
@@ -430,7 +431,7 @@ fn url_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-' | b'*' | b'_') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -819,7 +820,7 @@ impl Source for Mangamo {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

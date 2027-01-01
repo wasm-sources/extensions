@@ -2,17 +2,17 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn elements_text<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> String {
     els.map(jsoup_text).collect::<Vec<_>>().join(" ")
 }
 
@@ -23,7 +23,7 @@ fn origin(url: &str) -> Option<&str> {
     Some(&url[..scheme_end + 3 + host_end])
 }
 
-pub fn resolve_href(base: &str, href: &str) -> String {
+pub(crate) fn resolve_href(base: &str, href: &str) -> String {
     let href = href.trim();
     if href.is_empty() {
         return String::new();
@@ -60,7 +60,7 @@ pub fn resolve_href(base: &str, href: &str) -> String {
     format!("{head}{href}")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<String, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<String, SourceError> {
     if Url::parse(response_url).is_err() {
         return Err(SourceError::Other(format!("invalid url {response_url}")));
     }
@@ -74,14 +74,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<String, SourceErro
     Ok(response_url.to_owned())
 }
 
-pub fn abs_url(base: &str, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &str, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => resolve_href(base, value),
         _ => String::new(),
     }
 }
 
-pub fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
+pub(crate) fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
     let value = el.attr(attr)?.trim();
     if value.is_empty() {
         None
@@ -90,7 +90,7 @@ pub fn attr_or_null(el: ElementRef<'_>, attr: &str) -> Option<String> {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     let Some((_, rest)) = raw_url.split_once("://") else {
         return raw_url.to_owned();
     };
@@ -100,7 +100,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     }
 }
 
-pub fn url_encode(value: &str) -> String {
+pub(crate) fn url_encode(value: &str) -> String {
     let mut out = String::new();
     for byte in value.bytes() {
         match byte {

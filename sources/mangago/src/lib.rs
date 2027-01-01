@@ -119,9 +119,10 @@ impl Mangago {
         let mut manga = empty_manga();
         if let Some(title) = doc.select(&selector(".w-title h1")?).next().map(jsoup_text) {
             manga.title = Some(if remove_version {
-                TITLE_VERSION.as_ref().map_or(title.clone(), |regex| {
-                    regex.replace_all(&title, "").into_owned()
-                })
+                TITLE_VERSION.as_ref().map_or_else(
+                    || title.clone(),
+                    |regex| regex.replace_all(&title, "").into_owned(),
+                )
             } else {
                 title
             });
@@ -238,7 +239,7 @@ impl Mangago {
             let prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             (prefs.remove_raw, prefs.blacklist())
         };
         let rows = selector(
@@ -395,7 +396,7 @@ fn stable_chapter_id(date: i64, name: &str, scanlator: Option<&str>) -> String {
     digest.update(format!("{date}:{name}:{}", scanlator.unwrap_or_default()));
     let mut hex = String::with_capacity(32);
     for byte in digest.finalize() {
-        let _ = std::fmt::Write::write_fmt(&mut hex, format_args!("{byte:02x}"));
+        let _formatted = std::fmt::Write::write_fmt(&mut hex, format_args!("{byte:02x}"));
     }
     hex.chars()
         .rev()
@@ -606,7 +607,7 @@ impl Source for Mangago {
         let prefs = self
             .prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
         Ok(vec![
             Preference::SwitchPreference {
                 key: Some(PREF_REMOVE_RAW.to_owned()),
@@ -656,7 +657,7 @@ impl Source for Mangago {
             let mut prefs = self
                 .prefs
                 .lock()
-                .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))?;
+                .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))?;
             match (position, value) {
                 (0, PrefValue::Bool(value)) => prefs.remove_raw = value,
                 (1, PrefValue::Bool(value)) => prefs.remove_title_version = value,
@@ -788,7 +789,7 @@ impl Source for Mangago {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

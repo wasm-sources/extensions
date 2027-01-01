@@ -123,7 +123,11 @@ fn append_children(el: ElementRef<'_>, bold: bool, out: &mut String) {
                     append_element(child, bold, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -204,7 +208,7 @@ fn append_inline_element(el: ElementRef<'_>, bold: bool, out: &mut String) {
                 .replace('(', "%28")
                 .replace(')', "%29")
                 .replace('`', "%60");
-            let _ = write!(out, "[{value}]({encoded})");
+            let _formatted = write!(out, "[{value}]({encoded})");
         } else {
             out.push_str(value);
         }
@@ -223,7 +227,7 @@ fn append_inline_element(el: ElementRef<'_>, bold: bool, out: &mut String) {
         let opens = !(out.ends_with(char::is_alphanumeric) && value.starts_with(punctuation));
         let closes = !(after.is_some_and(char::is_alphanumeric) && value.ends_with(punctuation));
         if opens && closes && !value.contains('\n') {
-            let _ = write!(out, "{mark}{value}{mark}");
+            let _formatted = write!(out, "{mark}{value}{mark}");
         } else {
             out.push_str(value);
         }
@@ -245,7 +249,12 @@ fn append_list(el: ElementRef<'_>, bold: bool, out: &mut String) {
                     out.push_str("\n\n");
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     for (index, li) in el
@@ -265,7 +274,7 @@ fn append_list(el: ElementRef<'_>, bold: bool, out: &mut String) {
             "- ".to_owned()
         };
         let indent = format!("\n{}", " ".repeat(marker.len()));
-        let _ = writeln!(
+        let _formatted = writeln!(
             out,
             "{marker}{}",
             item.lines()

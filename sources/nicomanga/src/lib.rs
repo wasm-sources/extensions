@@ -360,6 +360,7 @@ fn decode_xor_stream(encoded: &str, key: &str) -> String {
             let shifted = i64::from(u32::from(character)).wrapping_sub(19968);
             let key_byte = key_bytes.get(index % key_bytes.len()).copied().unwrap_or(0);
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_possible_truncation,
                 clippy::cast_sign_loss,
                 reason = "the original keeps only the low byte"
@@ -407,10 +408,8 @@ fn query_component(value: &str) -> String {
 }
 
 fn push_encoded(out: &mut String, byte: u8) {
-    const HEX: &[u8; 16] = b"0123456789ABCDEF";
     out.push('%');
-    out.push(char::from(HEX[usize::from(byte >> 4)]));
-    out.push(char::from(HEX[usize::from(byte & 0x0f)]));
+    let _formatted = std::fmt::Write::write_fmt(out, format_args!("{byte:02X}"));
 }
 
 #[async_trait]
@@ -585,7 +584,7 @@ impl Source for Nicomanga {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }
@@ -615,7 +614,7 @@ mod tests {
             .bytes()
             .enumerate()
             .map(|(index, byte)| {
-                let key_byte = key.as_bytes()[index % key.len()];
+                let key_byte = *key.as_bytes().get(index % key.len()).unwrap();
                 char::from_u32(u32::from(byte ^ key_byte) + 19968).unwrap_or('\u{fffd}')
             })
             .collect();

@@ -1,23 +1,23 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ComicsResponse {
+pub(crate) struct ComicsResponse {
     #[serde(default)]
     pub comics: Vec<CatalogComic>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicResponse {
+pub(crate) struct ComicResponse {
     pub comic: Comic,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub chapter: ChapterImages,
 }
 
 #[derive(Deserialize)]
-pub struct CatalogComic {
+pub(crate) struct CatalogComic {
     #[serde(default)]
     pub slug: String,
     #[serde(default)]
@@ -41,7 +41,7 @@ pub struct CatalogComic {
 }
 
 #[derive(Deserialize)]
-pub struct Comic {
+pub(crate) struct Comic {
     #[serde(default)]
     pub slug: String,
     #[serde(default)]
@@ -63,7 +63,7 @@ pub struct Comic {
 }
 
 impl Comic {
-    pub fn alt_titles(&self) -> Vec<String> {
+    pub(crate) fn alt_titles(&self) -> Vec<String> {
         parse_alt_titles(self.other_names.as_deref())
     }
 }
@@ -76,7 +76,7 @@ fn parse_alt_titles(other_names: Option<&str>) -> Vec<String> {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(default, rename = "chapter_number")]
     pub number_snake: Option<f64>,
     #[serde(default, rename = "chapterNumber")]
@@ -94,17 +94,17 @@ pub struct Chapter {
 }
 
 impl Chapter {
-    pub fn number(&self) -> Option<f64> {
+    pub(crate) fn number(&self) -> Option<f64> {
         self.number_snake.or(self.number_camel)
     }
 
-    pub fn created(&self) -> Option<&str> {
+    pub(crate) fn created(&self) -> Option<&str> {
         self.created_at
             .as_deref()
             .or(self.created_at_camel.as_deref())
     }
 
-    pub fn updated(&self) -> Option<&str> {
+    pub(crate) fn updated(&self) -> Option<&str> {
         self.updated_at
             .as_deref()
             .or(self.updated_at_camel.as_deref())
@@ -112,7 +112,7 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterImages {
+pub(crate) struct ChapterImages {
     #[serde(default)]
     pub images: Vec<String>,
 }

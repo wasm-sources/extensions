@@ -7,16 +7,17 @@ static PARAGRAPH_GAP: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\s
 
 static LINE_BREAK: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(?i)<br\s*/?>").ok());
 
-pub fn whole_text(html: &str) -> String {
+pub(crate) fn whole_text(html: &str) -> String {
     let prepared = html.replace("\r\n", "&#13;&#10;").replace('\r', "&#13;");
-    let prepared = LINE_BREAK.as_ref().map_or(prepared.clone(), |re| {
-        re.replace_all(&prepared, "&#10;").into_owned()
-    });
+    let prepared = LINE_BREAK.as_ref().map_or_else(
+        || prepared.clone(),
+        |re| re.replace_all(&prepared, "&#10;").into_owned(),
+    );
     let fragment = Html::parse_fragment(&prepared);
     fragment.root_element().text().collect()
 }
 
-pub fn paragraph_gap(text: &str) -> String {
+pub(crate) fn paragraph_gap(text: &str) -> String {
     PARAGRAPH_GAP
         .as_ref()
         .map_or_else(
@@ -27,7 +28,7 @@ pub fn paragraph_gap(text: &str) -> String {
         .to_owned()
 }
 
-pub fn resolve_image(base_url: &str, src: &str) -> String {
+pub(crate) fn resolve_image(base_url: &str, src: &str) -> String {
     if src.starts_with("http") {
         src.to_owned()
     } else if src.starts_with('/') {
@@ -37,7 +38,7 @@ pub fn resolve_image(base_url: &str, src: &str) -> String {
     }
 }
 
-pub fn uppercase_first(value: &str) -> String {
+pub(crate) fn uppercase_first(value: &str) -> String {
     let mut chars = value.chars();
     let Some(first) = chars.next() else {
         return String::new();

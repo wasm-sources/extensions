@@ -21,7 +21,7 @@ pub type Clock = std::sync::Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://ahri-gallery.com";
 const SOURCE_NAME: &str = "Ahri Gallery";
 
-const LANGS: &[(&str, i64)] = &[
+const LANGS: &[(&str, i64); 16] = &[
     ("all", 6_328_598_225_352_606_131),
     ("de", 4_412_688_559_575_210_949),
     ("en", 4_258_304_358_617_590_905),
@@ -79,7 +79,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -158,7 +163,7 @@ fn strip_domain(url: &str) -> String {
 fn percent_encode(out: &mut String, ch: char) {
     let mut buffer = [0u8; 4];
     for byte in ch.encode_utf8(&mut buffer).as_bytes() {
-        let _ = std::fmt::Write::write_fmt(out, format_args!("%{byte:02X}"));
+        let _formatted = std::fmt::Write::write_fmt(out, format_args!("%{byte:02X}"));
     }
 }
 
@@ -167,7 +172,7 @@ fn query_encode(value: &str) -> String {
     for ch in value.chars() {
         match ch {
             '"' | '#' | '<' | '>' | '&' | '=' | '%' => percent_encode(&mut out, ch),
-            ch if ch.is_whitespace() || (ch as u32) < 0x20 || ch == '\u{7f}' => {
+            ch if ch.is_whitespace() || (u32::from(ch)) < 0x20 || ch == '\u{7f}' => {
                 percent_encode(&mut out, ch);
             }
             ch => out.push(ch),
@@ -323,18 +328,14 @@ fn reader_images(doc: &Html, base_url: &Url) -> Result<Vec<Page>, SourceError> {
         .ok_or_else(|| SourceError::Other("image server missing".to_owned()))?;
     Ok(images
         .iter()
+        .zip(server.iter().cycle())
         .enumerate()
-        .map(|(index, image)| Page {
+        .map(|(index, (image, host))| Page {
             index: i32::try_from(index).unwrap_or(i32::MAX),
             url: String::new(),
             image_url: Some(resolve_url(
                 base_url,
-                &format!(
-                    "{}{folder}{}.{}",
-                    server[index % server.len()],
-                    image.sort,
-                    image.file_extension()
-                ),
+                &format!("{host}{folder}{}.{}", image.sort, image.file_extension()),
             )),
             music_key: None,
         })
@@ -471,7 +472,7 @@ impl Source for AhriGallery {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

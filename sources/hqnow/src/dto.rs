@@ -1,49 +1,49 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Envelope<T> {
+pub(crate) struct Envelope<T> {
     pub data: Option<T>,
     #[serde(default)]
     pub errors: Option<Vec<GraphQlError>>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQlError {
+pub(crate) struct GraphQlError {
     pub message: String,
 }
 
 #[derive(Deserialize)]
-pub struct HqsByFiltersDto {
+pub(crate) struct HqsByFiltersDto {
     #[serde(rename = "getHqsByFilters")]
     pub items: Vec<ComicBookDto>,
 }
 
 #[derive(Deserialize)]
-pub struct RecentlyUpdatedHqsDto {
+pub(crate) struct RecentlyUpdatedHqsDto {
     #[serde(rename = "getRecentlyUpdatedHqs")]
     pub items: Vec<ComicBookDto>,
 }
 
 #[derive(Deserialize)]
-pub struct HqsByNameDto {
+pub(crate) struct HqsByNameDto {
     #[serde(rename = "getHqsByName")]
     pub items: Vec<ComicBookDto>,
 }
 
 #[derive(Deserialize)]
-pub struct HqsByIdDto {
+pub(crate) struct HqsByIdDto {
     #[serde(rename = "getHqsById")]
     pub items: Vec<ComicBookDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterByIdDto {
+pub(crate) struct ChapterByIdDto {
     #[serde(rename = "getChapterById")]
     pub chapter: ChapterDto,
 }
 
 #[derive(Deserialize)]
-pub struct ComicBookDto {
+pub(crate) struct ComicBookDto {
     #[serde(rename = "capitulos", default)]
     pub chapters: Vec<ChapterDto>,
     #[serde(rename = "hqCover", default, deserialize_with = "null_as_empty")]
@@ -59,7 +59,7 @@ pub struct ComicBookDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(default)]
     pub id: i32,
     pub name: String,
@@ -69,7 +69,7 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "pictureUrl")]
     pub picture_url: String,
 }
@@ -108,6 +108,6 @@ mod tests {
         .unwrap();
         assert_eq!(dto.cover, "http://x/1.jpg");
         assert_eq!(dto.chapters.len(), 1);
-        assert_eq!(dto.chapters[0].id, 0);
+        assert_eq!(dto.chapters.first().unwrap().id, 0);
     }
 }

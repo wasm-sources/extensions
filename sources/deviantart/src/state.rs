@@ -7,7 +7,7 @@ use serde_json::Value;
 
 use crate::html::parse_selector;
 
-pub fn unescape_json_string(literal: &str) -> Option<String> {
+pub(crate) fn unescape_json_string(literal: &str) -> Option<String> {
     let inner = literal.strip_prefix('"')?.strip_suffix('"')?;
     let mut chars = inner.chars();
     let mut out = String::with_capacity(inner.len());
@@ -35,7 +35,7 @@ pub fn unescape_json_string(literal: &str) -> Option<String> {
     Some(out)
 }
 
-pub fn script_json(doc: &Html, regex: &regex::Regex) -> Option<Value> {
+pub(crate) fn script_json(doc: &Html, regex: &regex::Regex) -> Option<Value> {
     let selector = parse_selector("script").ok()?;
     for script in doc.select(&selector) {
         let data: String = script.text().collect();
@@ -49,13 +49,13 @@ pub fn script_json(doc: &Html, regex: &regex::Regex) -> Option<Value> {
 }
 
 #[derive(Deserialize)]
-pub struct StateContent {
+pub(crate) struct StateContent {
     #[serde(rename = "@@entities")]
     pub entities: StateEntities,
 }
 
 #[derive(Deserialize)]
-pub struct StateEntities {
+pub(crate) struct StateEntities {
     #[serde(default)]
     pub user: HashMap<String, Value>,
     #[serde(default)]
@@ -63,7 +63,7 @@ pub struct StateEntities {
 }
 
 #[derive(Deserialize)]
-pub struct DeviationState {
+pub(crate) struct DeviationState {
     pub url: String,
     pub title: String,
     #[serde(default)]
@@ -75,13 +75,13 @@ pub struct DeviationState {
 }
 
 #[derive(Deserialize)]
-pub struct Author {
+pub(crate) struct Author {
     pub username: String,
 }
 
 #[derive(Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct DeviationMedia {
+pub(crate) struct DeviationMedia {
     base_uri: Option<String>,
     pretty_name: Option<String>,
     token: Option<Vec<String>>,
@@ -89,7 +89,7 @@ pub struct DeviationMedia {
 }
 
 #[derive(Deserialize)]
-pub struct DeviationMediaType {
+pub(crate) struct DeviationMediaType {
     t: String,
     c: Option<String>,
     #[serde(default)]
@@ -158,7 +158,7 @@ impl DeviationMedia {
     }
 
     #[must_use]
-    pub fn cover_url(&self) -> Option<String> {
+    pub(crate) fn cover_url(&self) -> Option<String> {
         let uri = self.base_uri.as_deref()?;
         let Some(cover) = self.cover_type() else {
             return Some(uri.to_owned());
@@ -170,7 +170,7 @@ impl DeviationMedia {
     }
 
     #[must_use]
-    pub fn full_view_url(&self) -> Option<String> {
+    pub(crate) fn full_view_url(&self) -> Option<String> {
         let uri = self.base_uri.as_deref()?;
         let Some(full_view) = self.full_view_or_biggest() else {
             return Some(uri.to_owned());
@@ -182,7 +182,7 @@ impl DeviationMedia {
     }
 
     #[must_use]
-    pub fn original_url(&self) -> Option<String> {
+    pub(crate) fn original_url(&self) -> Option<String> {
         let Some(uri) = self.base_uri.as_deref() else {
             return self.full_view_url();
         };
@@ -197,7 +197,7 @@ impl DeviationMedia {
     }
 
     #[must_use]
-    pub fn video_url(&self) -> Option<String> {
+    pub(crate) fn video_url(&self) -> Option<String> {
         self.types()
             .iter()
             .filter(|media| media.t == "video" && media.b.is_some())
@@ -219,31 +219,31 @@ impl DeviationMediaType {
 }
 
 #[derive(Deserialize)]
-pub struct InitialState {
+pub(crate) struct InitialState {
     #[serde(rename = "@@entities")]
     pub entities: InitialEntities,
 }
 
 #[derive(Deserialize)]
-pub struct InitialEntities {
+pub(crate) struct InitialEntities {
     #[serde(default, rename = "deviationExtended")]
     pub deviation_extended: HashMap<String, ExtendedDeviation>,
 }
 
 #[derive(Deserialize)]
-pub struct ExtendedDeviation {
+pub(crate) struct ExtendedDeviation {
     #[serde(default, rename = "additionalMedia")]
     pub additional_media: Vec<AdditionalMedia>,
 }
 
 #[derive(Deserialize)]
-pub struct AdditionalMedia {
+pub(crate) struct AdditionalMedia {
     pub media: AdditionalMediaLink,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AdditionalMediaLink {
+pub(crate) struct AdditionalMediaLink {
     base_uri: String,
     pretty_name: String,
     types: Vec<AdditionalMediaType>,
@@ -252,7 +252,7 @@ pub struct AdditionalMediaLink {
 }
 
 #[derive(Deserialize)]
-pub struct AdditionalMediaType {
+pub(crate) struct AdditionalMediaType {
     t: String,
     c: Option<String>,
     #[serde(default)]
@@ -260,7 +260,7 @@ pub struct AdditionalMediaType {
 }
 
 impl AdditionalMediaLink {
-    pub fn image_url(&self) -> Result<String, SourceError> {
+    pub(crate) fn image_url(&self) -> Result<String, SourceError> {
         let fullview = self
             .types
             .iter()
@@ -343,6 +343,6 @@ mod tests {
         let regex = regex::Regex::new(r#"window\.__INITIAL_STATE__ = JSON\.parse\(("\{.+?\}")\);"#)
             .unwrap();
         let value = script_json(&doc, &regex).unwrap();
-        assert_eq!(value["a"], "b");
+        assert_eq!(*value.get("a").unwrap(), "b");
     }
 }

@@ -32,7 +32,7 @@ struct AjaxResponse {
     data: Option<String>,
 }
 
-pub fn cards(doc: &Html, base: &Url, css: &str) -> Vec<SManga> {
+pub(crate) fn cards(doc: &Html, base: &Url, css: &str) -> Vec<SManga> {
     select_all(doc.root_element(), css)
         .into_iter()
         .filter_map(|card| card_manga(card, base))
@@ -40,7 +40,7 @@ pub fn cards(doc: &Html, base: &Url, css: &str) -> Vec<SManga> {
         .collect()
 }
 
-pub fn latest_cards(doc: &Html, base: &Url) -> Vec<SManga> {
+pub(crate) fn latest_cards(doc: &Html, base: &Url) -> Vec<SManga> {
     select_all(doc.root_element(), "div.manga-cover")
         .into_iter()
         .filter_map(|cover| latest_manga(cover, base))
@@ -107,7 +107,7 @@ fn lazy_src(base: &Url, img: Option<ElementRef<'_>>) -> Option<String> {
     (!src.is_empty() && !src.starts_with("data:")).then_some(src)
 }
 
-pub fn apply_details(doc: &Html, base: &Url, manga: &mut SManga) {
+pub(crate) fn apply_details(doc: &Html, base: &Url, manga: &mut SManga) {
     let root = doc.root_element();
     if let Some(title) = select_first(root, "h1.manga-title") {
         manga.title = Some(jsoup_text(title));
@@ -162,7 +162,7 @@ fn status_code(status: &str) -> i32 {
     }
 }
 
-pub fn ajax_params(doc: &Html) -> Option<(String, String)> {
+pub(crate) fn ajax_params(doc: &Html) -> Option<(String, String)> {
     let container = select_first(doc.root_element(), "#secure-chapters-container")?;
     let manga_id = container.value().attr("data-manga-id").unwrap_or_default();
     let nonce = container.value().attr("data-nonce").unwrap_or_default();
@@ -170,14 +170,14 @@ pub fn ajax_params(doc: &Html) -> Option<(String, String)> {
         .then(|| (manga_id.to_owned(), nonce.to_owned()))
 }
 
-pub fn ajax_html(body: &str) -> String {
+pub(crate) fn ajax_html(body: &str) -> String {
     serde_json::from_str::<AjaxResponse>(body)
         .ok()
         .and_then(|response| response.data)
         .unwrap_or_else(|| body.to_owned())
 }
 
-pub fn chapters(html: &str, base: &Url) -> Vec<SChapter> {
+pub(crate) fn chapters(html: &str, base: &Url) -> Vec<SChapter> {
     let fragment = Html::parse_fragment(html);
     select_all(fragment.root_element(), "h4")
         .into_iter()
@@ -216,7 +216,7 @@ fn scanlator_of(ancestor: ElementRef<'_>) -> Option<String> {
     element_sibling_before(solo).map(jsoup_text)
 }
 
-pub fn parse_list_date(text: Option<&str>) -> i64 {
+pub(crate) fn parse_list_date(text: Option<&str>) -> i64 {
     let Some(text) = text else {
         return 0;
     };
@@ -227,7 +227,7 @@ pub fn parse_list_date(text: Option<&str>) -> i64 {
         .map_or(0, |instant| instant.timestamp_millis())
 }
 
-pub fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
     let Some(array) = IMAGE_ARRAY.as_ref().and_then(|regex| regex.captures(body)) else {
         return Ok(Vec::new());
     };
@@ -274,7 +274,7 @@ mod tests {
         let pages = pages(&body).unwrap();
         assert_eq!(pages.len(), 1);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("pbew.1/aaaaaaaaaaaaaaaaaaaa/tset.x//:sptth")
         );
     }

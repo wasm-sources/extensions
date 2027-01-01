@@ -11,7 +11,7 @@ const fn default_page() -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct MangaPaginatedResponse {
+pub(crate) struct MangaPaginatedResponse {
     #[serde(default)]
     pub data: Vec<MangaDto>,
     #[serde(rename = "totalPages", default = "default_page")]
@@ -19,7 +19,7 @@ pub struct MangaPaginatedResponse {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     id: i32,
     title: String,
     slug: String,
@@ -44,25 +44,25 @@ pub struct MangaDto {
 }
 
 impl MangaDto {
-    pub fn views(&self) -> i32 {
+    pub(crate) fn views(&self) -> i32 {
         self.views.unwrap_or(0)
     }
 
-    pub fn rating(&self) -> f32 {
+    pub(crate) fn rating(&self) -> f32 {
         self.rating.unwrap_or(0.0)
     }
 
-    pub fn title(&self) -> &str {
+    pub(crate) fn title(&self) -> &str {
         &self.title
     }
 
-    pub fn is_novel(&self) -> bool {
+    pub(crate) fn is_novel(&self) -> bool {
         self.kind
             .as_deref()
             .is_some_and(|kind| kind.to_lowercase().contains("novel"))
     }
 
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             title: Some(self.title.clone()),
             url: format!("{}|{}", self.id, self.slug),
@@ -106,7 +106,7 @@ fn status_code(status: Option<&str>) -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPaginatedResponse {
+pub(crate) struct ChapterPaginatedResponse {
     #[serde(default)]
     pub chapters: Vec<ChapterDto>,
     #[serde(rename = "totalPages", default = "default_page")]
@@ -114,7 +114,7 @@ pub struct ChapterPaginatedResponse {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i32,
     #[serde(default)]
     pub number: Option<f32>,
@@ -125,7 +125,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self) -> SChapter {
+    pub(crate) fn to_schapter(&self) -> SChapter {
         let mut name = String::new();
         if let Some(number) = self.number {
             name.push_str("Capítulo ");
@@ -155,10 +155,11 @@ impl ChapterDto {
 
 fn number_label(number: f32) -> String {
     let text = number.to_string();
-    text.strip_suffix(".0").map_or(text.clone(), str::to_owned)
+    text.strip_suffix(".0")
+        .map_or_else(|| text.clone(), str::to_owned)
 }
 
-pub fn instant_ms(value: Option<&str>) -> i64 {
+pub(crate) fn instant_ms(value: Option<&str>) -> i64 {
     let Some(value) = value else {
         return 0;
     };
@@ -166,7 +167,7 @@ pub fn instant_ms(value: Option<&str>) -> i64 {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     #[serde(rename = "image_url")]
     pub image_url: String,
 }

@@ -213,7 +213,9 @@ impl Madara {
             .success()?;
         let result: serde_json::Value =
             serde_json::from_slice(&response.body).map_err(|err| error(err.to_string()))?;
-        result["data"]["html"]
+        result
+            .pointer("/data/html")
+            .unwrap_or(&serde_json::Value::Null)
             .as_str()
             .filter(|html| !html.trim().is_empty())
             .map(str::to_owned)

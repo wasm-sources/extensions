@@ -421,7 +421,7 @@ impl Source for JagoDibuja {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -469,15 +469,15 @@ fn largest_image(base: &Url, image: ElementRef<'_>) -> String {
     let mut best: Option<(i32, &str)> = None;
     for candidate in srcset.split(',') {
         let parts: Vec<&str> = candidate.trim().split(' ').collect();
-        if parts.len() != 2 {
+        let [url, size] = parts.as_slice() else {
             continue;
-        }
-        let width = parts[1]
+        };
+        let width = size
             .strip_suffix('w')
             .and_then(|value| value.parse::<i32>().ok())
             .unwrap_or(0);
         if best.is_none_or(|(current, _)| width > current) {
-            best = Some((width, parts[0]));
+            best = Some((width, *url));
         }
     }
     if let Some((_, url)) = best

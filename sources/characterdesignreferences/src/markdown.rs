@@ -30,16 +30,21 @@ fn escape_markdown_syntax(input: &str) -> String {
     let s = MARKDOWN_BLOCK_START
         .as_ref()
         .map_or_else(|| s.clone(), |re| re.replace_all(&s, r"\$0").into_owned());
-    MARKDOWN_ORDERED_LIST
-        .as_ref()
-        .map_or(s.clone(), |re| re.replace_all(&s, r"$1\$2$3").into_owned())
+    MARKDOWN_ORDERED_LIST.as_ref().map_or_else(
+        || s.clone(),
+        |re| re.replace_all(&s, r"$1\$2$3").into_owned(),
+    )
 }
 
 fn escape_backticks(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
     for (idx, ch) in input.char_indices() {
-        if ch == '`' && bytes[idx + 1..].contains(&b'`') {
+        if ch == '`'
+            && bytes
+                .get(idx + 1..)
+                .is_some_and(|rest| rest.contains(&b'`'))
+        {
             out.push('\\');
         }
         out.push(ch);
@@ -47,7 +52,7 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_markdown_syntax(input))
 }
 
@@ -75,7 +80,7 @@ fn markdown_list(label: &str, items: &[String]) -> Option<String> {
 }
 
 #[derive(Default)]
-pub struct MarkdownDescription {
+pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -118,7 +123,7 @@ impl MarkdownDescription {
         self.last_is_rating = false;
     }
 
-    pub fn info(&mut self, facts: &[String]) -> &mut Self {
+    pub(crate) fn info(&mut self, facts: &[String]) -> &mut Self {
         let text = facts
             .iter()
             .map(|fact| fact.trim())
@@ -130,12 +135,16 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn description_html(&mut self, element: Option<ElementRef<'_>>, base: &Url) -> &mut Self {
+    pub(crate) fn description_html(
+        &mut self,
+        element: Option<ElementRef<'_>>,
+        base: &Url,
+    ) -> &mut Self {
         self.add(element.map(|element| element_to_markdown(element, base)));
         self
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -148,12 +157,12 @@ impl MarkdownDescription {
         self
     }
 
-    pub fn build(&self) -> Option<String> {
+    pub(crate) fn build(&self) -> Option<String> {
         (!self.sections.is_empty()).then(|| self.sections.join("\n\n"))
     }
 }
 
-pub fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(element: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_markdown_children(&mut raw, element, false, base);
     let cleaned = normalise_markdown_lines(&raw);
@@ -229,7 +238,11 @@ fn append_markdown_children(out: &mut String, parent: ElementRef<'_>, bold: bool
                     append_markdown_element(out, element, bold, base);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -297,7 +310,12 @@ fn append_markdown_emphasis(
         .next_sibling()
         .and_then(|sibling| match sibling.value() {
             Node::Text(text) => normalise_whitespace(&text.text).chars().next(),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         });
     let prev = out.chars().last();
     let first = text.chars().next();
@@ -370,7 +388,11 @@ fn append_markdown_list(
                         append_markdown_element(out, element, bold, base);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }

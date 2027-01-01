@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 #[derive(Serialize)]
-pub struct UpdateBody<'a> {
+pub(crate) struct UpdateBody<'a> {
     #[serde(rename = "_token")]
     token: &'a str,
     components: Vec<ComponentUpdate<'a>>,
@@ -37,7 +37,7 @@ struct Island<'a> {
     mode: &'a str,
 }
 
-pub enum CallKind<'a> {
+pub(crate) enum CallKind<'a> {
     Grid {
         method: &'a str,
         params: Vec<&'a str>,
@@ -45,7 +45,7 @@ pub enum CallKind<'a> {
     Island(&'a str),
 }
 
-pub fn update_body(
+pub(crate) fn update_body(
     token: &str,
     snapshot: &str,
     call: CallKind<'_>,
@@ -78,18 +78,18 @@ pub fn update_body(
 }
 
 #[derive(Deserialize)]
-pub struct UpdateResult {
+pub(crate) struct UpdateResult {
     pub components: Vec<ComponentResult>,
 }
 
 #[derive(Deserialize)]
-pub struct ComponentResult {
+pub(crate) struct ComponentResult {
     pub snapshot: String,
     pub effects: Effects,
 }
 
 #[derive(Deserialize)]
-pub struct Effects {
+pub(crate) struct Effects {
     #[serde(default)]
     pub dispatches: Vec<Dispatch>,
     #[serde(default, rename = "islandFragments")]
@@ -97,7 +97,7 @@ pub struct Effects {
 }
 
 #[derive(Deserialize)]
-pub struct Dispatch {
+pub(crate) struct Dispatch {
     pub name: String,
     pub params: Value,
 }
@@ -113,22 +113,22 @@ struct Toast {
 }
 
 #[derive(Deserialize)]
-pub struct Post {
+pub(crate) struct Post {
     slug: String,
     name: String,
     cover: Option<String>,
 }
 
-pub fn posts_of(dispatch: &Dispatch) -> Result<Vec<Post>, serde_json::Error> {
+pub(crate) fn posts_of(dispatch: &Dispatch) -> Result<Vec<Post>, serde_json::Error> {
     serde_json::from_value::<Posts>(dispatch.params.clone()).map(|posts| posts.items)
 }
 
-pub fn toast_of(dispatch: &Dispatch) -> Result<String, serde_json::Error> {
+pub(crate) fn toast_of(dispatch: &Dispatch) -> Result<String, serde_json::Error> {
     serde_json::from_value::<Toast>(dispatch.params.clone()).map(|toast| toast.message)
 }
 
 impl Post {
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         SManga {
             url: format!("/g/{}", self.slug),
             title: Some(self.name),
@@ -149,7 +149,7 @@ struct GridData {
     has_more: bool,
 }
 
-pub fn snapshot_has_more(snapshot: &str) -> Result<bool, serde_json::Error> {
+pub(crate) fn snapshot_has_more(snapshot: &str) -> Result<bool, serde_json::Error> {
     serde_json::from_str::<GridSnapshot>(snapshot).map(|snapshot| snapshot.data.has_more)
 }
 
@@ -168,7 +168,7 @@ struct IslandName {
     name: String,
 }
 
-pub fn first_island(snapshot: &str) -> Result<String, serde_json::Error> {
+pub(crate) fn first_island(snapshot: &str) -> Result<String, serde_json::Error> {
     let snapshot = serde_json::from_str::<PageSnapshot>(snapshot)?;
     snapshot
         .memo
@@ -180,7 +180,7 @@ pub fn first_island(snapshot: &str) -> Result<String, serde_json::Error> {
 }
 
 #[derive(Deserialize)]
-pub struct Page {
+pub(crate) struct Page {
     pub src: String,
 }
 

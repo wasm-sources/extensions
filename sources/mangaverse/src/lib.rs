@@ -285,7 +285,7 @@ impl Source for Mangaverse {
         let url = self.image_url(page).await?;
         let fetched = self.send(Request::get(url)).await?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

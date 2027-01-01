@@ -4,7 +4,7 @@ use crate::sites::Site;
 
 const SORTS: [&str; 4] = ["title", "views", "latest_upload", "chapter_count"];
 
-pub struct FilterQuery {
+pub(crate) struct FilterQuery {
     pub author: String,
     pub artist: String,
     pub status: String,
@@ -13,7 +13,7 @@ pub struct FilterQuery {
 }
 
 #[must_use]
-pub fn build_filters(site: &Site) -> Vec<Filter> {
+pub(crate) fn build_filters(site: &Site) -> Vec<Filter> {
     let category_filters = site
         .categories
         .iter()
@@ -49,7 +49,7 @@ pub fn build_filters(site: &Site) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn parse_filter_changes(site: &Site, changes: &[FilterChange]) -> FilterQuery {
+pub(crate) fn parse_filter_changes(site: &Site, changes: &[FilterChange]) -> FilterQuery {
     let mut author = String::new();
     let mut artist = String::new();
     let mut status_index = 0usize;

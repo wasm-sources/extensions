@@ -47,7 +47,7 @@ fn layer(array: &str) -> Option<String> {
         .step_by(2)
         .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).ok())
         .collect::<Option<Vec<_>>>()?;
-    Some(xor(&bytes[32..], &bytes[..32]))
+    Some(xor(bytes.get(32..)?, bytes.get(..32)?))
 }
 
 struct Viewer {
@@ -92,7 +92,10 @@ fn component(html: &str) -> Option<Value> {
     doc.select(&Selector::parse(r"[wire\:initial-data]").ok()?)
         .filter_map(|e| serde_json::from_str::<Value>(e.attr("wire:initial-data")?).ok())
         .find(|c| {
-            c["fingerprint"]["name"] == "chapter-viewer-images" && c["serverMemo"].is_object()
+            *c.pointer("/fingerprint/name")
+                .unwrap_or(&serde_json::Value::Null)
+                == "chapter-viewer-images"
+                && c["serverMemo"].is_object()
         })
 }
 
@@ -118,16 +121,30 @@ fn token(r: &Response, key: &str) -> Result<Option<String>, SourceError> {
         return Ok(None);
     }
     let data: Value = serde_json::from_slice(&r.body).map_err(|e| json_error(&e))?;
-    if data["is_bot"] != false {
+    if *data.pointer("/is_bot").unwrap_or(&serde_json::Value::Null) != false {
         return Ok(None);
     }
-    if let Some(t) = data["action_token"].as_str().filter(|s| !s.is_empty()) {
+    if let Some(t) = data
+        .pointer("/action_token")
+        .unwrap_or(&serde_json::Value::Null)
+        .as_str()
+        .filter(|s| !s.is_empty())
+    {
         return Ok(Some(t.into()));
     }
-    let Some(e) = data["e"].as_str() else {
+    let Some(e) = data
+        .pointer("/e")
+        .unwrap_or(&serde_json::Value::Null)
+        .as_str()
+    else {
         return Ok(None);
     };
-    Ok(decoded(e, key)?.and_then(|v| v["at"].as_str().map(str::to_owned)))
+    Ok(decoded(e, key)?.and_then(|v| {
+        v.pointer("/at")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+            .map(str::to_owned)
+    }))
 }
 
 fn xhr(req: Request, chapter: &str, csrf: &str, base: &str, livewire: bool) -> Request {
@@ -163,8 +180,13 @@ fn chunk(images: &mut Vec<String>, manifest: &Value) -> Option<String> {
     if manifest["m"] != 1 {
         images.clear();
     }
+    let flags = manifest.get("f");
     for (i, url) in urls.iter().take(count).enumerate() {
-        if manifest["f"][i].as_i64().unwrap_or_default() & 1 == 0
+        let flag = flags
+            .and_then(|values| values.get(i))
+            .and_then(Value::as_i64)
+            .unwrap_or(0);
+        if flag & 1 == 0
             && let Some(url) = url.as_str()
         {
             images.push(url.into());
@@ -254,10 +276,16 @@ impl LXManga {
                 .await?
                 .success()?;
             let data: Value = serde_json::from_slice(&r.body).map_err(|e| json_error(&e))?;
-            let Some(payload) = data["effects"]["dispatches"]
+            let Some(payload) = data
+                .pointer("/effects/dispatches")
+                .unwrap_or(&serde_json::Value::Null)
                 .as_array()
                 .and_then(|ds| ds.iter().find(|d| d["event"] == "lx:srcs"))
-                .and_then(|d| d["data"]["data"].as_str())
+                .and_then(|d| {
+                    d.pointer("/data/data")
+                        .unwrap_or(&serde_json::Value::Null)
+                        .as_str()
+                })
             else {
                 break;
             };
@@ -285,7 +313,9 @@ impl LXManga {
                 &csrf,
                 &self.site(&html),
                 &viewer,
-                c["serverMemo"]["data"]["manifestKid"].as_str(),
+                c.pointer("/serverMemo/data/manifestKid")
+                    .unwrap_or(&serde_json::Value::Null)
+                    .as_str(),
             )
             .await?;
         let images = self

@@ -653,7 +653,7 @@ impl Source for Catharsis {
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let mut out = Self::base_filters();
         let Some(data) = self.cached_filter_data() else {
-            let _ = self.load_filter_data().await;
+            let _preload = self.load_filter_data().await;
             out.push(Filter::Separator {
                 name: String::new(),
             });
@@ -828,7 +828,7 @@ impl Source for Catharsis {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -849,7 +849,7 @@ mod tests {
         let cw = Catharsis::new(
             sites::site("catharsisworld").unwrap(),
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         let aedex = Catharsis::new(sites::site("aedex").unwrap(), net, clock);
         let cw_chapter = SChapter {
@@ -913,19 +913,34 @@ mod tests {
         let cw = Catharsis::new(
             sites::site("catharsisworld").unwrap(),
             recorded_net("catharsisworld"),
-            clock.clone(),
+            Arc::clone(&clock),
         );
         let page = cw
             .search(1, "https://newcatharsis.dig-it.info/manga/83", &[])
             .await?;
         assert!(!page.has_next_page);
         assert_eq!(page.mangas.len(), 1);
-        assert_eq!(page.mangas[0].url, "83");
         assert_eq!(
-            page.mangas[0].title.as_deref(),
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .url,
+            "83"
+        );
+        assert_eq!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .title
+                .as_deref(),
             Some("Lágrimas entre Flores Marchitas")
         );
-        assert!(page.mangas[0].initialized);
+        assert!(
+            page.mangas
+                .first()
+                .expect("expected test fixture entry")
+                .initialized
+        );
 
         let elsewhere = cw.search(1, "https://example.org/manga/83", &[]).await?;
         assert!(elsewhere.mangas.is_empty() && !elsewhere.has_next_page);
@@ -948,13 +963,13 @@ mod tests {
             .set_preference(0, PrefValue::Text("not a url".to_owned()))
             .await?;
         assert!(matches!(
-            &updated[0],
+            updated.first().expect("expected test fixture entry"),
             Preference::EditTextPreference { current_value: Some(v), .. }
                 if v == "https://newcatharsis.dig-it.info"
         ));
         let updated = cw.set_preference(0, PrefValue::Text(String::new())).await?;
         assert!(matches!(
-            &updated[0],
+            updated.first().expect("expected test fixture entry"),
             Preference::EditTextPreference { current_value: Some(v), .. }
                 if v == "https://newcatharsis.dig-it.info"
         ));
@@ -970,14 +985,14 @@ mod tests {
             .set_preference(0, PrefValue::Text("https://mirror.example/".to_owned()))
             .await?;
         assert!(matches!(
-            &updated[0],
+            updated.first().expect("expected test fixture entry"),
             Preference::EditTextPreference { current_value: Some(v), .. } if v == "https://mirror.example"
         ));
         let updated = cw
             .set_preference(1, PrefValue::Text("sd".to_owned()))
             .await?;
         assert!(matches!(
-            &updated[1],
+            updated.get(1).expect("expected test fixture entry"),
             Preference::ListPreference { current_value: Some(v), .. } if v == "sd"
         ));
         Ok(())

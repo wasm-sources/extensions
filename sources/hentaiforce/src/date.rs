@@ -6,7 +6,7 @@ use regex::Regex;
 static POSTED_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^(\d+) (second|minute|hour|day|week|month|year)s? ago\z").ok());
 
-pub fn parse_posted(posted: Option<&str>, now_ms: i64) -> i64 {
+pub(crate) fn parse_posted(posted: Option<&str>, now_ms: i64) -> i64 {
     let Some(text) = posted else {
         return 0;
     };

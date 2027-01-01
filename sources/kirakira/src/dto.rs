@@ -3,7 +3,7 @@ use serde::Deserialize;
 use serde_json::Map;
 
 #[derive(Deserialize)]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     #[serde(default)]
     pub comics: Vec<ComicDto>,
     #[serde(rename = "current_page", default = "one")]
@@ -17,7 +17,7 @@ const fn one() -> i32 {
 }
 
 impl ComicListDto {
-    pub fn to_mangas_page(&self) -> MangasPage {
+    pub(crate) fn to_mangas_page(&self) -> MangasPage {
         let mangas: Vec<SManga> = self
             .comics
             .iter()
@@ -32,7 +32,7 @@ impl ComicListDto {
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub id: Option<String>,
     pub title: String,
     pub thumbnail: Option<String>,
@@ -65,12 +65,12 @@ impl ComicDto {
     }
 }
 
-pub fn non_blank(value: Option<&str>) -> Option<String> {
+pub(crate) fn non_blank(value: Option<&str>) -> Option<String> {
     value.filter(|text| !text.is_empty()).map(str::to_owned)
 }
 
 #[derive(Deserialize)]
-pub struct ComicDetailsDto {
+pub(crate) struct ComicDetailsDto {
     pub title: String,
     pub thumbnail: Option<String>,
     #[serde(rename = "banner_image_url")]
@@ -85,14 +85,14 @@ pub struct ComicDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     #[expect(dead_code, reason = "the original DTO parses it without using it")]
     pub id: Option<String>,
     pub name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: Option<i64>,
     pub name: Option<String>,
     #[serde(rename = "coinPrice")]
@@ -102,7 +102,7 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPagesDto {
+pub(crate) struct ChapterPagesDto {
     #[serde(default)]
     pub images: Vec<PageImageDto>,
     #[serde(rename = "coinPrice")]
@@ -112,11 +112,11 @@ pub struct ChapterPagesDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageImageDto {
+pub(crate) struct PageImageDto {
     pub src: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct ApiErrorDto {
+pub(crate) struct ApiErrorDto {
     pub message: Option<String>,
 }

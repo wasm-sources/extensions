@@ -194,15 +194,17 @@ impl LazyMonkiScans {
             .image_urls()
             .into_iter()
             .map(|page| {
-                page.strip_prefix(STORED_IMAGE_PREFIX)
-                    .map_or(page.clone(), |id| {
+                page.strip_prefix(STORED_IMAGE_PREFIX).map_or_else(
+                    || page.clone(),
+                    |id| {
                         firestore::document_url(
                             PROJECT,
                             &format!("{DATA_PATH}/images/{id}"),
                             API_KEY,
                             &["data"],
                         )
-                    })
+                    },
+                )
             })
             .collect())
     }
@@ -326,7 +328,7 @@ impl Source for LazyMonkiScans {
         for (_, chapter) in &chapters {
             let entry = last_update
                 .entry(chapter.manga_id.clone())
-                .or_insert(chapter.created_at_millis());
+                .or_insert_with(|| chapter.created_at_millis());
             *entry = (*entry).max(chapter.created_at_millis());
         }
         let mut mangas = self.fetch_mangas(MANGA_LIST_FIELDS).await?;
@@ -437,7 +439,7 @@ impl Source for LazyMonkiScans {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

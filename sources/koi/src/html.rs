@@ -5,39 +5,44 @@ use regex::Regex;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub const COVER_FALLBACK_PREFIX: &str = "fallback-url:";
+pub(crate) const COVER_FALLBACK_PREFIX: &str = "fallback-url:";
 
 static THUMBNAIL_SIZE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"-[0-9]+x[0-9]+(\.[a-zA-Z]+)$").ok());
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn text_or_none(el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_none(el: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(el);
     (!text.is_empty()).then_some(text)
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -51,7 +56,7 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => {
             if value.starts_with("http://") || value.starts_with("https://") {
@@ -64,7 +69,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -82,7 +87,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn plain_image_url(el: ElementRef<'_>, base: &Url) -> Option<String> {
+pub(crate) fn plain_image_url(el: ElementRef<'_>, base: &Url) -> Option<String> {
     for attr in ["data-lazy-src", "data-src", "src"] {
         let url = abs_url(base, el, attr);
         if !url.is_empty() {
@@ -92,11 +97,11 @@ pub fn plain_image_url(el: ElementRef<'_>, base: &Url) -> Option<String> {
     None
 }
 
-pub fn cover_url(el: ElementRef<'_>, base: &Url) -> Option<String> {
+pub(crate) fn cover_url(el: ElementRef<'_>, base: &Url) -> Option<String> {
     plain_image_url(el, base).map(|url| to_cover_url(&url))
 }
 
-pub fn to_cover_url(raw: &str) -> String {
+pub(crate) fn to_cover_url(raw: &str) -> String {
     let Some(re) = THUMBNAIL_SIZE_RE.as_ref() else {
         return raw.to_owned();
     };
@@ -111,7 +116,7 @@ pub fn to_cover_url(raw: &str) -> String {
     format!("{parsed}#{COVER_FALLBACK_PREFIX}{raw}")
 }
 
-pub fn fallback_cover_urls(url: &str) -> Vec<String> {
+pub(crate) fn fallback_cover_urls(url: &str) -> Vec<String> {
     let Ok(parsed) = Url::parse(url) else {
         return Vec::new();
     };
@@ -126,7 +131,7 @@ pub fn fallback_cover_urls(url: &str) -> Vec<String> {
         |re| re.replace(thumbnail, "-720x970$1").into_owned(),
     );
     let mut out = vec![medium];
-    if out[0] != thumbnail {
+    if out.first().is_some_and(|first| first != thumbnail) {
         out.push(thumbnail.to_owned());
     }
     out

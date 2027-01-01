@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
-pub const GENRES: [&str; 39] = [
+pub(crate) const GENRES: [&str; 39] = [
     "Action",
     "18+",
     "Adult",
@@ -44,7 +44,7 @@ pub const GENRES: [&str; 39] = [
 
 const STATUS_VALUES: [&str; 3] = ["", "1", "2"];
 
-pub struct SearchParams {
+pub(crate) struct SearchParams {
     pub author: String,
     pub group: String,
     pub status: &'static str,
@@ -69,7 +69,7 @@ impl Default for SearchParams {
 }
 
 #[must_use]
-pub fn build_filters() -> Vec<Filter> {
+pub(crate) fn build_filters() -> Vec<Filter> {
     let genres = GENRES
         .iter()
         .map(|name| Filter::TriState {
@@ -115,7 +115,7 @@ pub fn build_filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn parse_filter_changes(changes: &[FilterChange]) -> SearchParams {
+pub(crate) fn parse_filter_changes(changes: &[FilterChange]) -> SearchParams {
     let mut params = SearchParams::default();
     let mut genre_states = [TriState::Ignore; GENRES.len()];
     for change in changes {
@@ -161,8 +161,12 @@ pub fn parse_filter_changes(changes: &[FilterChange]) -> SearchParams {
     }
     for (idx, state) in genre_states.iter().enumerate() {
         match state {
-            TriState::Include => params.included_genres.push(GENRES[idx]),
-            TriState::Exclude => params.excluded_genres.push(GENRES[idx]),
+            TriState::Include => params
+                .included_genres
+                .push(*GENRES.get(idx).unwrap_or(&GENRES[0])),
+            TriState::Exclude => params
+                .excluded_genres
+                .push(*GENRES.get(idx).unwrap_or(&GENRES[0])),
             TriState::Ignore => {}
         }
     }

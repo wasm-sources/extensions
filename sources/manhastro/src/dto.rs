@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
     #[serde(default)]
     meta: Option<Meta>,
@@ -9,7 +9,7 @@ pub struct ApiResponse<T> {
 
 impl<T> ApiResponse<T> {
     #[must_use]
-    pub fn has_more(&self) -> bool {
+    pub(crate) fn has_more(&self) -> bool {
         self.meta.as_ref().is_some_and(|meta| meta.has_more)
     }
 }
@@ -21,7 +21,7 @@ struct Meta {
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     #[serde(rename = "manga_id")]
     id: i32,
     #[serde(default)]
@@ -42,12 +42,12 @@ pub struct Manga {
 
 impl Manga {
     #[must_use]
-    pub fn manga_id(&self) -> i32 {
+    pub(crate) fn manga_id(&self) -> i32 {
         self.id
     }
 
     #[must_use]
-    pub fn title(&self, english: bool) -> String {
+    pub(crate) fn title(&self, english: bool) -> String {
         if english {
             let english = self.titulo.trim();
             if !english.is_empty() {
@@ -65,7 +65,7 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn description(&self) -> Option<String> {
+    pub(crate) fn description(&self) -> Option<String> {
         match filled(self.descricao_brasil.as_deref()) {
             Some(text) => Some(text.to_owned()),
             None => self.descricao.clone(),
@@ -73,7 +73,7 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn thumbnail(&self) -> Option<String> {
+    pub(crate) fn thumbnail(&self) -> Option<String> {
         self.imagem.as_deref().map(|image| {
             if image.starts_with("http") {
                 image.to_owned()
@@ -84,12 +84,12 @@ impl Manga {
     }
 
     #[must_use]
-    pub fn genres(&self) -> String {
+    pub(crate) fn genres(&self) -> String {
         self.generos.join(", ")
     }
 
     #[must_use]
-    pub fn status_code(&self) -> i32 {
+    pub(crate) fn status_code(&self) -> i32 {
         match self.status.as_deref() {
             Some("on-going") => 1,
             Some("end") => 2,
@@ -103,7 +103,7 @@ fn filled(value: Option<&str>) -> Option<&str> {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(rename = "capitulo_id")]
     id: i32,
     #[serde(rename = "capitulo_nome")]
@@ -114,34 +114,34 @@ pub struct Chapter {
 
 impl Chapter {
     #[must_use]
-    pub fn id(&self) -> i32 {
+    pub(crate) fn id(&self) -> i32 {
         self.id
     }
 
     #[must_use]
-    pub fn name(&self) -> &str {
+    pub(crate) fn name(&self) -> &str {
         &self.name
     }
 
     #[must_use]
-    pub fn date(&self) -> &str {
+    pub(crate) fn date(&self) -> &str {
         &self.date
     }
 }
 
 #[derive(Deserialize)]
-pub struct PagesResponse {
+pub(crate) struct PagesResponse {
     pub data: PageData,
 }
 
 #[derive(Deserialize)]
-pub struct PageData {
+pub(crate) struct PageData {
     #[serde(default)]
     pub chapter: Option<ChapterData>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     #[serde(rename = "baseUrl")]
     pub base_url: String,
     pub hash: String,

@@ -80,7 +80,7 @@ impl HentaiLek {
         } else {
             format!("{BASE_URL}/search?q={}", encode_query_value(query))
         };
-        let _ = write!(url, "&page={page}");
+        let _formatted = write!(url, "&page={page}");
         let (doc, base) = self.get_doc(&url).await?;
         let next = parse_selector("a[rel=next]")?;
         Ok(MangasPage {
@@ -94,7 +94,7 @@ impl HentaiLek {
             return Ok(None);
         }
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.len() != 2 || segments[0] != "manga" {
+        if segments.len() != 2 || *segments.first().ok_or(SourceError::NotFound)? != "manga" {
             return Ok(None);
         }
         let (doc, base) = self.get_doc(url.as_str()).await?;
@@ -119,7 +119,7 @@ fn encode_query_value(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -136,7 +136,7 @@ fn parse_manga_list(doc: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> 
             continue;
         };
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.len() != 2 || segments[0] != "manga" {
+        if segments.len() != 2 || *segments.first().ok_or(SourceError::NotFound)? != "manga" {
             continue;
         }
         let title = element
@@ -299,7 +299,13 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
             continue;
         };
         let segments: Vec<&str> = url.path_segments().map_or_default(Iterator::collect);
-        if segments.len() != 3 || segments[0] != "manga" || !segments[2].starts_with("chapter-") {
+        if segments.len() != 3
+            || *segments.first().ok_or(SourceError::NotFound)? != "manga"
+            || !segments
+                .get(2)
+                .ok_or(SourceError::NotFound)?
+                .starts_with("chapter-")
+        {
             continue;
         }
         let name = element
@@ -453,7 +459,7 @@ impl Source for HentaiLek {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

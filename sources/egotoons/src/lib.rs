@@ -502,7 +502,7 @@ impl Source for EgoToons {
         };
         let fetched = self.fetch_to_file(&url, &referer).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

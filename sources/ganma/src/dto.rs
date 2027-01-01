@@ -2,7 +2,7 @@ use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct PageInfo {
+pub(crate) struct PageInfo {
     #[serde(rename = "hasNextPage")]
     pub has_next_page: bool,
     #[serde(default, rename = "endCursor")]
@@ -10,18 +10,18 @@ pub struct PageInfo {
 }
 
 #[derive(Deserialize)]
-pub struct HomeDto {
+pub(crate) struct HomeDto {
     pub ranking: RankingDto,
 }
 
 #[derive(Deserialize)]
-pub struct RankingDto {
+pub(crate) struct RankingDto {
     #[serde(rename = "totalRanking")]
     pub total_ranking: Vec<MangaItemDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MangaItemDto {
+pub(crate) struct MangaItemDto {
     alias: String,
     title: String,
     #[serde(default, rename = "todaysJacketImageURL")]
@@ -32,7 +32,7 @@ pub struct MangaItemDto {
 
 impl MangaItemDto {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.alias.clone(),
             title: Some(self.title.clone()),
@@ -46,75 +46,75 @@ impl MangaItemDto {
 }
 
 #[derive(Deserialize)]
-pub struct LatestResponse {
+pub(crate) struct LatestResponse {
     #[serde(rename = "serialPerDayOfWeek")]
     pub serial_per_day_of_week: SerialPanel,
 }
 
 #[derive(Deserialize)]
-pub struct SerialPanel {
+pub(crate) struct SerialPanel {
     pub panels: SerialConnection,
 }
 
 #[derive(Deserialize)]
-pub struct SerialConnection {
+pub(crate) struct SerialConnection {
     pub edges: Vec<SerialEdge>,
     #[serde(rename = "pageInfo")]
     pub page_info: PageInfo,
 }
 
 #[derive(Deserialize)]
-pub struct SerialEdge {
+pub(crate) struct SerialEdge {
     pub node: SerialNode,
 }
 
 #[derive(Deserialize)]
-pub struct SerialNode {
+pub(crate) struct SerialNode {
     #[serde(rename = "storyInfo")]
     pub story_info: StoryInfoRef,
 }
 
 #[derive(Deserialize)]
-pub struct StoryInfoRef {
+pub(crate) struct StoryInfoRef {
     pub magazine: MangaItemDto,
 }
 
 #[derive(Deserialize)]
-pub struct FinishedResponseDto {
+pub(crate) struct FinishedResponseDto {
     #[serde(rename = "magazinesByCategory")]
     pub magazines_by_category: FinishedCategoryDto,
 }
 
 #[derive(Deserialize)]
-pub struct FinishedCategoryDto {
+pub(crate) struct FinishedCategoryDto {
     pub magazines: SearchConnection,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     #[serde(rename = "searchComic")]
     pub search_comic: SearchConnection,
 }
 
 #[derive(Deserialize)]
-pub struct SearchConnection {
+pub(crate) struct SearchConnection {
     pub edges: Vec<SearchEdge>,
     #[serde(rename = "pageInfo")]
     pub page_info: PageInfo,
 }
 
 #[derive(Deserialize)]
-pub struct SearchEdge {
+pub(crate) struct SearchEdge {
     pub node: MangaItemDto,
 }
 
 #[derive(Deserialize)]
-pub struct DetailsResponse {
+pub(crate) struct DetailsResponse {
     pub magazine: Details,
 }
 
 #[derive(Deserialize)]
-pub struct Details {
+pub(crate) struct Details {
     title: String,
     #[serde(default, rename = "authorName")]
     author_name: Option<String>,
@@ -132,7 +132,7 @@ pub struct Details {
 
 impl Details {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             title: Some(self.title.clone()),
             author: self.author_name.clone(),
@@ -151,33 +151,33 @@ impl Details {
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub magazine: ChapterInfos,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterInfos {
+pub(crate) struct ChapterInfos {
     #[serde(rename = "storyInfos")]
     pub story_infos: ChapterEdge,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterEdge {
+pub(crate) struct ChapterEdge {
     pub edges: Vec<StoryInfoEdge>,
 }
 
 #[derive(Deserialize)]
-pub struct StoryInfoEdge {
+pub(crate) struct StoryInfoEdge {
     pub node: Chapters,
 }
 
 #[derive(Deserialize)]
-pub struct Chapters {
+pub(crate) struct Chapters {
     #[serde(rename = "storyId")]
     story_id: String,
     title: String,
@@ -195,7 +195,7 @@ pub struct Chapters {
 
 impl Chapters {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         if self.is_purchased != Some(false) {
             return false;
         }
@@ -214,7 +214,7 @@ impl Chapters {
     }
 
     #[must_use]
-    pub fn to_schapter(&self, alias: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, alias: &str) -> SChapter {
         let lock = if self.is_locked() { "🪙 " } else { "" };
         let name = match &self.subtitle {
             Some(subtitle) if !subtitle.is_empty() => format!("{} {subtitle}", self.title),
@@ -240,13 +240,13 @@ impl Chapters {
 }
 
 #[derive(Deserialize)]
-pub struct StoryContents {
+pub(crate) struct StoryContents {
     #[serde(rename = "__typename")]
     pub typename: String,
 }
 
 #[derive(Deserialize)]
-pub struct ContentsAccessCondition {
+pub(crate) struct ContentsAccessCondition {
     #[serde(rename = "__typename")]
     pub typename: String,
     #[serde(default)]
@@ -254,24 +254,24 @@ pub struct ContentsAccessCondition {
 }
 
 #[derive(Deserialize)]
-pub struct PurchaseInfo {
+pub(crate) struct PurchaseInfo {
     #[serde(default)]
     pub coins: Option<i32>,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     pub magazine: ViewerContent,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerContent {
+pub(crate) struct ViewerContent {
     #[serde(rename = "storyContents")]
     pub story_contents: ViewerInfo,
 }
 
 #[derive(Deserialize)]
-pub struct ViewerInfo {
+pub(crate) struct ViewerInfo {
     #[serde(default, rename = "pageImages")]
     pub page_images: Option<ViewerImages>,
     #[serde(default)]
@@ -281,7 +281,7 @@ pub struct ViewerInfo {
 }
 
 #[derive(Deserialize)]
-pub struct ViewerImages {
+pub(crate) struct ViewerImages {
     #[serde(rename = "pageCount")]
     pub count: i32,
     #[serde(rename = "pageImageBaseURL")]
@@ -291,18 +291,18 @@ pub struct ViewerImages {
 }
 
 #[derive(Deserialize)]
-pub struct Afterword {
+pub(crate) struct Afterword {
     #[serde(default, rename = "imageURL")]
     pub image_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQLError {
+pub(crate) struct GraphQLError {
     pub message: String,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQLEnvelope<T> {
+pub(crate) struct GraphQLEnvelope<T> {
     pub data: Option<T>,
     pub errors: Option<Vec<GraphQLError>>,
 }

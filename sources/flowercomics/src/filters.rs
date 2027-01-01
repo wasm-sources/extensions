@@ -1,4 +1,4 @@
-pub const CATEGORIES: &[(&str, &str, &str)] = &[
+pub(crate) const CATEGORIES: &[(&str, &str, &str); 204] = &[
     ("月", "day", "mon"),
     ("火", "day", "tue"),
     ("水", "day", "wed"),

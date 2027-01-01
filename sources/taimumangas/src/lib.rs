@@ -376,7 +376,7 @@ impl Source for TaimuMangas {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -578,11 +578,14 @@ impl ChapterSummary {
         let number_text = match &self.number {
             Value::String(value) => value.clone(),
             Value::Null => String::new(),
-            other => other.to_string(),
+            other @ (Value::Bool(_) | Value::Number(_) | Value::Array(_) | Value::Object(_)) => {
+                other.to_string()
+            }
         };
         let chapter_number = match &self.number {
             Value::Number(number) => number.as_f64().map_or(-1.0, |number| {
                 #[expect(
+                    clippy::as_conversions,
                     clippy::cast_possible_truncation,
                     reason = "SChapter.chapter_number is f32 (ADR-010)"
                 )]
@@ -591,7 +594,7 @@ impl ChapterSummary {
                 }
             }),
             Value::String(value) => value.parse::<f32>().unwrap_or(-1.0),
-            _ => -1.0,
+            Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => -1.0,
         };
         SChapter {
             url: self.identifier.clone(),
@@ -779,8 +782,8 @@ mod tests {
     #[test]
     fn genre_state_collects_included_slugs() {
         let mut state = FilterState::new();
-        state.genres[0] = true;
-        state.genres[2] = true;
+        *state.genres.first_mut().unwrap() = true;
+        *state.genres.get_mut(2).unwrap() = true;
         assert_eq!(state.included_genres(), vec!["acao", "apocaliptico"]);
     }
 }

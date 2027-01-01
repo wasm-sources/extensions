@@ -66,9 +66,10 @@ fn join_ids(ids: &[i32]) -> String {
 
 fn source_id(lang: &str) -> i64 {
     let digest = Md5::digest(format!("manga million/{lang}/1").as_bytes());
-    let bytes = [
-        digest[0], digest[1], digest[2], digest[3], digest[4], digest[5], digest[6], digest[7],
-    ];
+    let mut bytes = [0; 8];
+    for (dest, byte) in bytes.iter_mut().zip(digest) {
+        *dest = byte;
+    }
     i64::from_be_bytes(bytes) & i64::MAX
 }
 
@@ -232,7 +233,7 @@ impl Source for Mangamillion {
         if let Some(parameters) = self.cached_parameters() {
             return Ok(filters::build(&parameters));
         }
-        let _ = self.load_parameters().await;
+        let _preload = self.load_parameters().await;
         Ok(vec![Filter::Header {
             name: filters::FILTER_HINT.to_owned(),
         }])
@@ -365,7 +366,7 @@ impl Source for Mangamillion {
             response.body = image::decrypt(&response.body, &cipher)?;
         }
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(response.into_fetched())
     }

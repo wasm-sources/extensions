@@ -21,11 +21,11 @@ fn lenient_i32<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<i32,
             .and_then(|value| i32::try_from(value).ok())
             .unwrap_or(1),
         Value::String(text) => text.trim().parse().unwrap_or(1),
-        _ => 1,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => 1,
     })
 }
 
-pub fn parse_instant(text: Option<&str>) -> i64 {
+pub(crate) fn parse_instant(text: Option<&str>) -> i64 {
     text.and_then(|value| DateTime::parse_from_rfc3339(value).ok())
         .map_or(0, |date| date.timestamp_millis())
 }
@@ -36,28 +36,28 @@ fn memo_with_slug(slug: &str) -> Map<String, Value> {
     memo
 }
 
-pub fn memo_string<'a>(memo: &'a Map<String, Value>, key: &str) -> Option<&'a str> {
+pub(crate) fn memo_string<'a>(memo: &'a Map<String, Value>, key: &str) -> Option<&'a str> {
     memo.get(key).and_then(Value::as_str)
 }
 
 #[derive(Deserialize)]
-pub struct BootstrapResponse {
+pub(crate) struct BootstrapResponse {
     pub data: BootstrapData,
 }
 
 #[derive(Deserialize)]
-pub struct BootstrapData {
+pub(crate) struct BootstrapData {
     #[serde(rename = "endpoint_api")]
     pub endpoint_api: String,
 }
 
 #[derive(Deserialize)]
-pub struct ListResponse {
+pub(crate) struct ListResponse {
     pub data: ListData,
 }
 
 #[derive(Deserialize)]
-pub struct ListData {
+pub(crate) struct ListData {
     #[serde(default)]
     pub comics: Vec<ComicDto>,
     #[serde(default = "one", deserialize_with = "lenient_i32")]
@@ -67,7 +67,7 @@ pub struct ListData {
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     #[serde(rename = "mangaId")]
     pub manga_id: i64,
     #[serde(rename = "mangaName")]
@@ -77,7 +77,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.manga_id.to_string(),
             title: Some(self.manga_name.clone()),
@@ -96,12 +96,12 @@ impl ComicDto {
 }
 
 #[derive(Deserialize)]
-pub struct DetailResponse {
+pub(crate) struct DetailResponse {
     pub data: DetailDto,
 }
 
 #[derive(Deserialize)]
-pub struct DetailDto {
+pub(crate) struct DetailDto {
     #[serde(rename = "mangaId")]
     pub manga_id: i64,
     #[serde(rename = "mangaName")]
@@ -121,13 +121,13 @@ pub struct DetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     #[serde(rename = "tag_name")]
     pub tag_name: String,
 }
 
 impl DetailDto {
-    pub fn to_smanga(&self, url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, url: &str) -> SManga {
         let mut genre = self
             .full_tags
             .iter()
@@ -158,12 +158,12 @@ impl DetailDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     pub data: ChapterListData,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListData {
+pub(crate) struct ChapterListData {
     #[serde(default)]
     pub comics: Vec<ChapterDto>,
     #[serde(default = "one", rename = "totalPage")]
@@ -171,7 +171,7 @@ pub struct ChapterListData {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     #[serde(rename = "chapterId")]
     pub chapter_id: i64,
     #[serde(default, rename = "chapterTitle")]
@@ -183,7 +183,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let number = self
             .chapter_number
             .as_deref()
@@ -213,12 +213,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     pub data: ChapterDataDto,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDataDto {
+pub(crate) struct ChapterDataDto {
     #[serde(default, rename = "image_urls")]
     pub image_urls: Vec<String>,
     #[serde(default, rename = "encrypted_images")]
@@ -226,7 +226,7 @@ pub struct ChapterDataDto {
 }
 
 #[derive(Deserialize)]
-pub struct EncryptedDto {
+pub(crate) struct EncryptedDto {
     pub iv: String,
     #[serde(rename = "encrypted_data")]
     pub encrypted_data: String,

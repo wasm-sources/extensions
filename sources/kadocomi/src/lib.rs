@@ -40,7 +40,7 @@ impl SeriesResponse {
         offset + limit
             < self
                 .total
-                .or(self.pagination.as_ref().map(|page| page.total))
+                .or_else(|| self.pagination.as_ref().map(|page| page.total))
                 .unwrap_or(0)
     }
 }
@@ -358,7 +358,11 @@ fn sort_value(filters: &[FilterChange]) -> &'static str {
         .unwrap_or(SORTS[0].1)
 }
 
-#[expect(clippy::cast_precision_loss, reason = "SChapter.chapter_number is f32")]
+#[expect(
+    clippy::as_conversions,
+    clippy::cast_precision_loss,
+    reason = "SChapter.chapter_number is f32"
+)]
 fn episode_number(number: i32) -> f32 {
     number as f32
 }
@@ -394,8 +398,8 @@ fn decode_hex(text: &str) -> Option<Vec<u8>> {
 fn xor(bytes: &[u8], key: &[u8]) -> Vec<u8> {
     bytes
         .iter()
-        .enumerate()
-        .map(|(index, byte)| byte ^ key[index % key.len()])
+        .zip(key.iter().cycle())
+        .map(|(byte, mask)| byte ^ mask)
         .collect()
 }
 
@@ -546,7 +550,7 @@ impl Source for Kadocomi {
             fetched.body = xor(&fetched.body, &key);
         }
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

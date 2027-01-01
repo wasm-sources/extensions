@@ -18,14 +18,14 @@ pub(crate) struct Feed {
 }
 
 impl Feed {
-    pub fn total(&self) -> usize {
+    pub(crate) fn total(&self) -> usize {
         self.total_results
             .as_ref()
             .and_then(|value| value.text.parse().ok())
             .unwrap_or_default()
     }
 
-    pub fn entries(self) -> Vec<Entry> {
+    pub(crate) fn entries(self) -> Vec<Entry> {
         self.entry.unwrap_or_default()
     }
 }
@@ -65,21 +65,21 @@ struct Thumbnail {
 }
 
 impl Entry {
-    pub fn labels(&self) -> impl Iterator<Item = &str> {
+    pub(crate) fn labels(&self) -> impl Iterator<Item = &str> {
         self.category
             .iter()
             .flatten()
             .map(|label| label.term.as_str())
     }
 
-    pub fn title(&self) -> Result<&str, SourceError> {
+    pub(crate) fn title(&self) -> Result<&str, SourceError> {
         required(
             self.title.as_ref().map(|value| value.text.as_str()),
             "post title",
         )
     }
 
-    pub fn content(&self) -> Result<&str, SourceError> {
+    pub(crate) fn content(&self) -> Result<&str, SourceError> {
         required(
             self.content.as_ref().map(|value| value.text.as_str()),
             "post content",
@@ -101,7 +101,7 @@ impl Entry {
             .to_owned())
     }
 
-    pub fn manga(&self, base: &str) -> Result<SManga, SourceError> {
+    pub(crate) fn manga(&self, base: &str) -> Result<SManga, SourceError> {
         let thumbnail = if let Some(thumb) = &self.thumbnail {
             cover_thumbnail(&thumb.url)?
         } else {
@@ -119,7 +119,11 @@ impl Entry {
         })
     }
 
-    pub fn chapter(&self, base: &str, prefer_updated: bool) -> Result<SChapter, SourceError> {
+    pub(crate) fn chapter(
+        &self,
+        base: &str,
+        prefer_updated: bool,
+    ) -> Result<SChapter, SourceError> {
         let (first, second) = if prefer_updated {
             (&self.updated, &self.published)
         } else {

@@ -59,7 +59,7 @@ impl Ikanmh {
 
     fn base_url(&self) -> String {
         let index = self.mirror_index().min(MIRRORS.len() - 1);
-        MIRRORS[index].1.to_owned()
+        MIRRORS.get(index).unwrap_or(&MIRRORS[0]).1.to_owned()
     }
 
     async fn get_doc(&self, url: String) -> Result<(Html, Url), SourceError> {
@@ -232,7 +232,7 @@ impl Source for Ikanmh {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

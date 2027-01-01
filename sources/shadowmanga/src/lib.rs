@@ -140,7 +140,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -171,7 +171,7 @@ impl Source for ShadowManga {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let Some(tags) = self.cached_tags() else {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             return Ok(filter_list(None));
         };
         Ok(filter_list(Some(&tags)))
@@ -346,7 +346,7 @@ impl Source for ShadowManga {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_file(&self.image_url(page).await?).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

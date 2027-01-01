@@ -1,4 +1,4 @@
-pub struct Texts {
+pub(crate) struct Texts {
     pub chapter_expired: &'static str,
     pub image_quality: &'static str,
     pub image_quality_high: &'static str,
@@ -58,7 +58,7 @@ static VI: Texts = Texts {
     unknown_error: "Đã xảy ra lỗi không xác định.",
 };
 
-pub fn texts(lang: &str) -> &'static Texts {
+pub(crate) fn texts(lang: &str) -> &'static Texts {
     match lang {
         "pt-BR" => &PT_BR,
         "vi" => &VI,
@@ -66,7 +66,7 @@ pub fn texts(lang: &str) -> &'static Texts {
     }
 }
 
-pub fn filter_hint(lang: &str) -> &'static str {
+pub(crate) fn filter_hint(lang: &str) -> &'static str {
     match lang {
         "de" => "Tippe auf „Zurücksetzen“, um die Filter zu laden",
         "es" => "Pulse 'Restablecer' para cargar los filtros",

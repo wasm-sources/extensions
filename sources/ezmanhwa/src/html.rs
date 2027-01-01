@@ -57,7 +57,11 @@ fn collect_text(el: ElementRef<'_>, out: &mut String) {
                     collect_text(child_el, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     if is_block_tag(tag) && !out.ends_with(' ') {
@@ -66,7 +70,7 @@ fn collect_text(el: ElementRef<'_>, out: &mut String) {
 }
 
 #[must_use]
-pub fn jsoup_doc_text(html: &str) -> String {
+pub(crate) fn jsoup_doc_text(html: &str) -> String {
     let doc = Html::parse_document(html);
     let mut raw = String::new();
     collect_text(doc.root_element(), &mut raw);

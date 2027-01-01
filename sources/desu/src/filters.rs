@@ -1,16 +1,16 @@
 use ext_common::api::{Filter, FilterChange, TriState};
 
-pub const ORDER_LABELS: &[&str] = &[
+pub(crate) const ORDER_LABELS: &[&str] = &[
     "По добавлению",
     "По алфавиту",
     "По популярности",
     "По обновлению",
 ];
-pub const ORDER_VALUES: &[&str] = &["id", "name", "popular", "updated"];
-pub const ORDER_POPULAR: usize = 2;
-pub const ORDER_UPDATED: usize = 3;
+pub(crate) const ORDER_VALUES: &[&str] = &["id", "name", "popular", "updated"];
+pub(crate) const ORDER_POPULAR: usize = 2;
+pub(crate) const ORDER_UPDATED: usize = 3;
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Манга", "manga"),
     ("Манхва", "manhwa"),
     ("Маньхуа", "manhua"),
@@ -18,7 +18,7 @@ pub const TYPES: &[(&str, &str)] = &[
     ("Комикс", "comics"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Выходит", "ongoing"),
     ("Издано", "released"),
     ("Переводится", "continued"),
@@ -26,11 +26,11 @@ pub const STATUSES: &[(&str, &str)] = &[
     ("Без 18+", "no18plus"),
 ];
 
-pub const POS_ORDER: usize = 0;
-pub const POS_TYPES: usize = 1;
-pub const POS_STATUSES: usize = 2;
-pub const POS_GENRES: usize = 3;
-pub const POS_TAGS: usize = 4;
+pub(crate) const POS_ORDER: usize = 0;
+pub(crate) const POS_TYPES: usize = 1;
+pub(crate) const POS_STATUSES: usize = 2;
+pub(crate) const POS_GENRES: usize = 3;
+pub(crate) const POS_TAGS: usize = 4;
 
 fn select(name: &str, labels: &[&str], default: usize) -> Filter {
     Filter::Select {
@@ -67,7 +67,7 @@ fn tri_state_group(name: &str, options: &[(&str, i64, &str)]) -> Filter {
 }
 
 #[must_use]
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Сортировка", ORDER_LABELS, ORDER_POPULAR),
         check_box_group("Тип", TYPES),
@@ -77,7 +77,7 @@ pub fn filter_list() -> Vec<Filter> {
     ]
 }
 
-pub struct SearchState {
+pub(crate) struct SearchState {
     pub order: usize,
     pub types: Vec<bool>,
     pub statuses: Vec<bool>,
@@ -98,7 +98,7 @@ impl Default for SearchState {
 }
 
 impl SearchState {
-    pub fn apply(&mut self, change: &FilterChange) {
+    pub(crate) fn apply(&mut self, change: &FilterChange) {
         let Ok(position) = usize::try_from(change.position) else {
             return;
         };
@@ -121,7 +121,7 @@ impl SearchState {
     }
 
     #[must_use]
-    pub fn params(&self) -> Vec<(String, String)> {
+    pub(crate) fn params(&self) -> Vec<(String, String)> {
         let mut params = Vec::new();
         let statuses = checked_values(&self.statuses, STATUSES);
         if !statuses.is_empty() {
@@ -160,8 +160,10 @@ fn apply_checks(target: &mut [bool], change: &FilterChange, options: &[(&str, &s
     if position >= options.len() {
         return;
     }
-    if let Some(value) = child.check_box_state {
-        target[position] = value;
+    if let Some(value) = child.check_box_state
+        && let Some(slot) = target.get_mut(position)
+    {
+        *slot = value;
     }
 }
 
@@ -175,8 +177,10 @@ fn apply_tri_states(target: &mut [TriState], change: &FilterChange, options: &[(
     if position >= options.len() {
         return;
     }
-    if let Some(state) = child.tri_state {
-        target[position] = state;
+    if let Some(state) = child.tri_state
+        && let Some(slot) = target.get_mut(position)
+    {
+        *slot = state;
     }
 }
 

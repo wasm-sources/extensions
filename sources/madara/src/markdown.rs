@@ -106,7 +106,7 @@ fn inline_element(doc: &Document, el: ElementRef<'_>, bold: bool, out: &mut Stri
             .replace('(', "%28")
             .replace(')', "%29")
             .replace(char::from(96), "%60");
-        let _ = write!(out, "[{value}]({url})");
+        let _formatted = write!(out, "[{value}]({url})");
     } else {
         let mark = if strong && !bold {
             "**"
@@ -122,7 +122,7 @@ fn inline_element(doc: &Document, el: ElementRef<'_>, bold: bool, out: &mut Stri
         let opens = !(out.ends_with(char::is_alphanumeric) && value.starts_with(punctuation));
         let closes = !(after.is_some_and(char::is_alphanumeric) && value.ends_with(punctuation));
         if opens && closes && !value.contains('\n') {
-            let _ = write!(out, "{mark}{value}{mark}");
+            let _formatted = write!(out, "{mark}{value}{mark}");
         } else {
             out.push_str(value);
         }
@@ -149,7 +149,7 @@ fn append_list(doc: &Document, el: ElementRef<'_>, bold: bool, out: &mut String)
             "- ".to_owned()
         };
         let indent = format!("\n{}", " ".repeat(marker.len()));
-        let _ = writeln!(
+        let _formatted = writeln!(
             out,
             "{marker}{}",
             item.lines()
@@ -191,7 +191,11 @@ fn append_children(doc: &Document, el: ElementRef<'_>, bold: bool, out: &mut Str
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

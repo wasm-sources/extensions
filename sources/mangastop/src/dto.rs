@@ -11,7 +11,7 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     mangas: Vec<MangaDto>,
     paginacao: Option<PaginacaoDto>,
     pagina: Option<i32>,
@@ -19,7 +19,7 @@ pub struct MangaListDto {
 }
 
 impl MangaListDto {
-    pub fn into_page(self) -> MangasPage {
+    pub(crate) fn into_page(self) -> MangasPage {
         let has_next_page = match self.paginacao {
             Some(paginacao) => paginacao.tem_proxima,
             None => self.pagina.unwrap_or(0) < self.total_paginas.unwrap_or(0),
@@ -32,18 +32,18 @@ impl MangaListDto {
 }
 
 #[derive(Deserialize)]
-pub struct PaginacaoDto {
+pub(crate) struct PaginacaoDto {
     tem_proxima: bool,
 }
 
 #[derive(Deserialize)]
-pub struct BuscaDto {
+pub(crate) struct BuscaDto {
     pagina: i32,
     obras: BuscaObrasDto,
 }
 
 impl BuscaDto {
-    pub fn into_page(self) -> MangasPage {
+    pub(crate) fn into_page(self) -> MangasPage {
         MangasPage {
             has_next_page: self.pagina < self.obras.total_paginas,
             mangas: self
@@ -81,7 +81,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct ObraDto {
+pub(crate) struct ObraDto {
     id: i32,
     titulo: String,
     alternativo: Option<String>,
@@ -102,7 +102,7 @@ pub struct ObraDto {
 }
 
 impl ObraDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let genres: Vec<&str> = self
             .generos
             .iter()
@@ -127,7 +127,7 @@ impl ObraDto {
         }
     }
 
-    pub fn to_chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self) -> Vec<SChapter> {
         let mut chapters: Vec<SChapter> = self
             .capitulos
             .iter()
@@ -193,19 +193,19 @@ impl CapituloDto {
 }
 
 #[derive(Deserialize)]
-pub struct LeitorDto {
+pub(crate) struct LeitorDto {
     #[serde(rename = "manga_id")]
     pub manga_id: i32,
     pub imagens: Vec<ImagemDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ImagemDto {
+pub(crate) struct ImagemDto {
     pub url: String,
 }
 
 #[derive(Deserialize)]
-pub struct PostIdDto {
+pub(crate) struct PostIdDto {
     pub id: i32,
 }
 

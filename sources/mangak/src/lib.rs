@@ -154,7 +154,7 @@ impl MangaK {
     async fn filter_list(&self) -> Vec<Filter> {
         let cached = self.cached_genres();
         if cached.is_none() {
-            let _ = self.load_genres().await;
+            let _preload = self.load_genres().await;
         }
         filters::filter_list(cached.as_deref(), &self.excluded_genres())
     }
@@ -364,7 +364,7 @@ impl Source for MangaK {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_retrying(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

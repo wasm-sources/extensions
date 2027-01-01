@@ -5,7 +5,7 @@ use url::Url;
 const SALT: &str = "hhhasda";
 const INITIAL_HASH: i32 = -1_640_531_527;
 
-pub fn sign(query: &str, timestamp: &str) -> Result<String, SourceError> {
+pub(crate) fn sign(query: &str, timestamp: &str) -> Result<String, SourceError> {
     let url = Url::parse(&format!("https://api.invalid/?{query}"))
         .map_err(|error| SourceError::Other(format!("sign url: {error}")))?;
     let mut pairs: Vec<(String, String)> = Vec::new();
@@ -36,8 +36,8 @@ fn hash(data: &str, timestamp: &str) -> String {
         hash = (hash ^ i32::from(*byte)).rotate_left(7);
     }
     let message = format!("{data}{timestamp}{SALT}");
-    for (index, byte) in message.bytes().enumerate() {
-        let k = i32::from(key[index % key.len()]);
+    for (index, (byte, &mask)) in message.bytes().zip(key.iter().cycle()).enumerate() {
+        let k = i32::from(mask);
         let mix = if index % 2 == 0 { k * 8 } else { k >> 1 };
         hash = (hash ^ i32::from(byte)).rotate_left(5) ^ mix;
     }

@@ -16,7 +16,7 @@ const LANGUAGE_TAGS: &[&str] = &[
 ];
 
 #[derive(Default)]
-pub struct FilterCache {
+pub(crate) struct FilterCache {
     data: Option<FilterData>,
     fetched_at: i64,
     attempts: u8,
@@ -65,6 +65,7 @@ impl YaoiMangaOnline {
             FilterData::list,
         );
         self.refresh_filters(&mut cache).await;
+        drop(cache);
         visible
     }
 
@@ -81,7 +82,9 @@ impl YaoiMangaOnline {
             tags.extend(data.selected_tags(changes));
             data.selected_category(changes)
         });
-        search_url(page, query, category, tags)
+        let url = search_url(page, query, category, tags);
+        drop(cache);
+        url
     }
 }
 
@@ -177,13 +180,13 @@ impl FilterData {
     }
 }
 
-pub fn popular_url(tag: Option<&str>, page: i32) -> String {
+pub(crate) fn popular_url(tag: Option<&str>, page: i32) -> String {
     let mut url = ROOT.to_owned();
     if let Some(tag) = tag {
-        let _ = write!(url, "tag/{tag}/");
+        let _formatted = write!(url, "tag/{tag}/");
     }
     if page > 1 {
-        let _ = write!(url, "page/{page}/");
+        let _formatted = write!(url, "page/{page}/");
     }
     url
 }
@@ -196,11 +199,11 @@ fn search_url<'a>(
 ) -> String {
     let mut url = site_url(&format!("/page/{page}/?s={}", query_param(query)));
     if let Some(category) = category {
-        let _ = write!(url, "&cat={}", query_param(category));
+        let _formatted = write!(url, "&cat={}", query_param(category));
     }
     let tags = tags.into_iter().collect::<Vec<_>>().join("+");
     if !tags.is_empty() {
-        let _ = write!(url, "&tag={}", query_param(&tags));
+        let _formatted = write!(url, "&tag={}", query_param(&tags));
     }
     url
 }

@@ -94,29 +94,29 @@ fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> String {
         "{BASE_URL}/manga-list.html?&name={}&page={page}",
         encode_component(query)
     );
-    let _ = write!(
+    let _formatted = write!(
         url,
         "&sort={}&sort_type={}",
         state.sort_value(),
         state.sort_type()
     );
     for slug in state.included_genres() {
-        let _ = write!(url, "&include_genres[]={slug}");
+        let _formatted = write!(url, "&include_genres[]={slug}");
     }
     for slug in state.excluded_genres() {
-        let _ = write!(url, "&exclude_genres[]={slug}");
+        let _formatted = write!(url, "&exclude_genres[]={slug}");
     }
     if let Some(status) = STATUS_VALUES
         .get(state.status)
         .filter(|status| !status.is_empty())
     {
-        let _ = write!(url, "&m_status={status}");
+        let _formatted = write!(url, "&m_status={status}");
     }
     if !state.author.trim().is_empty() {
-        let _ = write!(url, "&author={}", encode_component(state.author.trim()));
+        let _formatted = write!(url, "&author={}", encode_component(state.author.trim()));
     }
     if !state.group.trim().is_empty() {
-        let _ = write!(url, "&group={}", encode_component(state.group.trim()));
+        let _formatted = write!(url, "&group={}", encode_component(state.group.trim()));
     }
     url
 }
@@ -129,7 +129,7 @@ fn encode_component(input: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -460,7 +460,7 @@ impl Source for Jestful {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

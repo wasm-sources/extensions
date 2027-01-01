@@ -7,18 +7,18 @@ use url::Url;
 use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
-pub struct ResponseDto<T> {
+pub(crate) struct ResponseDto<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     pub data: Vec<ComicDto>,
     meta: MetaDto,
 }
 
 impl ComicListDto {
-    pub const fn has_next_page(&self) -> bool {
+    pub(crate) const fn has_next_page(&self) -> bool {
         self.meta.page < self.meta.total_pages
     }
 }
@@ -32,7 +32,7 @@ struct MetaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     pub slug: String,
     title: String,
     cover: Option<String>,
@@ -52,7 +52,7 @@ pub struct ComicDto {
 }
 
 impl ComicDto {
-    pub fn to_smanga(&self, cdn_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, cdn_url: &str) -> SManga {
         let mut md = MarkdownDescription::default();
         md.description(self.description.as_deref());
         let year_str = self.year.map(|year| year.to_string());
@@ -101,14 +101,14 @@ impl ComicDto {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
     pub slug: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct GenresDto {
+pub(crate) struct GenresDto {
     #[expect(
         dead_code,
         reason = "present in Next.js payload schema for type matching"
@@ -119,7 +119,7 @@ pub struct GenresDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub number: String,
     title: Option<String>,
@@ -129,7 +129,7 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, chapter_url: String) -> SChapter {
+    pub(crate) fn to_schapter(&self, chapter_url: String) -> SChapter {
         let mut name = String::new();
         if self.is_locked {
             name.push_str("🔒 ");
@@ -167,19 +167,19 @@ impl ChapterDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ReaderPropsDto {
+pub(crate) struct ReaderPropsDto {
     pub reader_ticket: String,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderDto {
+pub(crate) struct ReaderDto {
     pub locked: bool,
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub order: i32,
     pub token: String,
     pub scramble_seed: Option<String>,
@@ -195,7 +195,7 @@ fn capitalize_first(input: &str) -> String {
     out
 }
 
-pub fn cdn_cover_url(cdn_url: &str, cover: &str) -> Option<String> {
+pub(crate) fn cdn_cover_url(cdn_url: &str, cover: &str) -> Option<String> {
     let mut url = Url::parse(cdn_url).ok()?;
     {
         let mut segments = url.path_segments_mut().ok()?;

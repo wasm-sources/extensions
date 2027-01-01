@@ -167,7 +167,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -207,7 +212,7 @@ fn encode(part: &str) -> String {
                 out.push(char::from(byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -293,7 +298,8 @@ fn parse_browse(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
                 data_src
             }
         });
-        let url = Url::parse(&href).map_or(href.clone(), |parsed| parsed.path().to_owned());
+        let url =
+            Url::parse(&href).map_or_else(|_| href.clone(), |parsed| parsed.path().to_owned());
         mangas.push(SManga {
             url,
             title: Some(title),
@@ -404,7 +410,7 @@ fn parse_chapter_options(
             continue;
         }
         let url = format!("{base_chapter_path}{value}.html");
-        let path = Url::parse(&url).map_or(url.clone(), |parsed| parsed.path().to_owned());
+        let path = Url::parse(&url).map_or_else(|_| url.clone(), |parsed| parsed.path().to_owned());
         if chapters.iter().any(|chapter| chapter.url == path) {
             continue;
         }
@@ -538,7 +544,7 @@ impl Source for Dilib {
         let updated = if fetch_chapters && !read_url.is_empty() {
             let base_chapter_path = read_url
                 .split_once("-chap-")
-                .map_or(read_url.clone(), |(head, _)| head.to_owned());
+                .map_or_else(|| read_url.clone(), |(head, _)| head.to_owned());
             let chapter_doc = self.get_doc(read_url).await?;
             parse_chapter_options(&chapter_doc, &base_chapter_path)?
         } else {
@@ -617,7 +623,7 @@ impl Source for Dilib {
         };
         let fetched = self.fetch_to_file(&url, Some(&page.url)).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

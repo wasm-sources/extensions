@@ -5,13 +5,13 @@ use serde::Deserialize;
 const STATUS_ONGOING: i32 = 1;
 
 #[derive(Deserialize)]
-pub struct ComicResults {
+pub(crate) struct ComicResults {
     #[serde(default)]
     pub comicseries: Vec<Comic>,
 }
 
 #[derive(Deserialize)]
-pub struct Comic {
+pub(crate) struct Comic {
     #[serde(default = "default_name")]
     pub name: String,
     pub url: String,
@@ -28,7 +28,7 @@ pub struct Comic {
 }
 
 #[derive(Deserialize)]
-pub struct CoverImage {
+pub(crate) struct CoverImage {
     #[serde(default, rename = "base_url")]
     base_url: Option<String>,
     #[serde(default, rename = "cover_sm")]
@@ -36,13 +36,13 @@ pub struct CoverImage {
 }
 
 #[derive(Deserialize)]
-pub struct Creator {
+pub(crate) struct Creator {
     #[serde(default)]
     name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub identifier: String,
     pub name: String,
     #[serde(rename = "datePublished")]
@@ -52,20 +52,20 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Story {
+pub(crate) struct Story {
     #[serde(default, rename = "storyImage")]
     pub story_image: Option<StoryImage>,
 }
 
 #[derive(Deserialize)]
-pub struct StoryImage {
+pub(crate) struct StoryImage {
     #[serde(default, rename = "base_url")]
     base_url: Option<String>,
     #[serde(default)]
     story: Option<String>,
 }
 
-pub const GENRE_PAIRS: &[(&str, &str)] = &[
+pub(crate) const GENRE_PAIRS: &[(&str, &str)] = &[
     ("", ""),
     ("Action", "COMICSERIES_ACTION"),
     ("Comedy", "COMICSERIES_COMEDY"),
@@ -100,7 +100,7 @@ fn default_name() -> String {
 
 impl Comic {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let genre = self
             .genres
             .as_deref()
@@ -142,7 +142,7 @@ impl Comic {
 
 impl Story {
     #[must_use]
-    pub fn image_url(&self) -> String {
+    pub(crate) fn image_url(&self) -> String {
         self.story_image.as_ref().map_or_else(
             || "nullnull".to_owned(),
             |image| {
@@ -157,7 +157,7 @@ impl Story {
 }
 
 #[must_use]
-pub fn genre_label(value: &str) -> Option<&'static str> {
+pub(crate) fn genre_label(value: &str) -> Option<&'static str> {
     GENRE_PAIRS
         .iter()
         .find(|(_, key)| *key == value)
@@ -165,7 +165,7 @@ pub fn genre_label(value: &str) -> Option<&'static str> {
 }
 
 #[must_use]
-pub fn parse_date(value: &str) -> i64 {
+pub(crate) fn parse_date(value: &str) -> i64 {
     DateTime::parse_from_rfc3339(value).map_or(0, |date| date.timestamp_millis())
 }
 

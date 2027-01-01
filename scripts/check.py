@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 import argparse
+import os
 import pathlib
 import shutil
 import string
 import subprocess
 import sys
+import tokenize
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 IDENT_CHARS = frozenset(string.ascii_letters + string.digits + "_")
@@ -95,8 +97,24 @@ def scan_rs(path: pathlib.Path) -> list[str]:
     return out
 
 
+def scan_python(path: pathlib.Path) -> list[str]:
+    with path.open("rb") as source:
+        return [
+            f"{path}:{token.start[0]}: forbidden comment"
+            for token in tokenize.tokenize(source.readline)
+            if token.type == tokenize.COMMENT
+            and not (token.start == (1, 0) and token.string.startswith("#!"))
+        ]
+
+
 def check_comments() -> None:
     failures: list[str] = []
+    skip = {".git", ".venv", "venv", "node_modules", "target", "__pycache__"}
+    for root, dirs, files in os.walk(REPO_ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in skip)
+        for name in sorted(files):
+            if name.endswith(".py"):
+                failures.extend(scan_python(pathlib.Path(root) / name))
     for crate in sorted((REPO_ROOT / "sources").glob("*/Cargo.toml")):
         for path in sorted(crate.parent.rglob("*.rs")):
             if {"node_modules", "target"}.isdisjoint(
@@ -172,6 +190,13 @@ def main() -> None:
         "-D",
         "warnings",
     )
+    wasm = ("cargo", "clippy", "--locked", "--target", "wasm32-wasip2", "--lib")
+    for args_wasm in (
+        ("--workspace", "--exclude", "store"),
+        ("-p", "ext-common", "--no-default-features"),
+        ("-p", "roxinha", "--features", "webview"),
+    ):
+        run(*wasm, *args_wasm, "--", "-D", "warnings")
     workspace_tests()
     print("All checks passed.")
 

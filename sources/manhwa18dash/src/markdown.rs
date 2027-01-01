@@ -39,7 +39,7 @@ fn normalize_jsoup_text_node(input: &str) -> String {
     out
 }
 
-pub struct MarkdownBuilder {
+pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -47,7 +47,7 @@ pub struct MarkdownBuilder {
 
 impl MarkdownBuilder {
     #[must_use]
-    pub const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
             last_is_inline: false,
@@ -85,7 +85,12 @@ impl MarkdownBuilder {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, max: i32, votes: Option<i32>) -> &mut Self {
+    pub(crate) fn rating(
+        &mut self,
+        rating: Option<f64>,
+        max: i32,
+        votes: Option<i32>,
+    ) -> &mut Self {
         let Some(value) = rating.filter(|v| v.is_finite()) else {
             return self;
         };
@@ -97,7 +102,7 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn info(&mut self, fact: Option<&str>) -> &mut Self {
+    pub(crate) fn info(&mut self, fact: Option<&str>) -> &mut Self {
         let text = fact
             .map(str::trim)
             .filter(|s| !s.is_empty())
@@ -106,13 +111,17 @@ impl MarkdownBuilder {
         self
     }
 
-    pub fn description_html(&mut self, element: Option<ElementRef<'_>>, base: &Url) -> &mut Self {
+    pub(crate) fn description_html(
+        &mut self,
+        element: Option<ElementRef<'_>>,
+        base: &Url,
+    ) -> &mut Self {
         let markdown = element.map(|element| element_to_markdown(element, base));
         self.add(markdown);
         self
     }
 
-    pub fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
+    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) -> &mut Self {
         let mut seen = HashSet::new();
         let items: Vec<String> = titles
             .iter()
@@ -134,7 +143,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {
@@ -144,8 +153,9 @@ impl MarkdownBuilder {
 }
 
 #[must_use]
-pub fn rating_stars(rating: f64, max: i32) -> String {
+pub(crate) fn rating_stars(rating: f64, max: i32) -> String {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "clamped to 0.0..=10.0"
@@ -167,6 +177,7 @@ pub fn rating_stars(rating: f64, max: i32) -> String {
 fn format_rating(value: f64) -> String {
     let neg = value.is_sign_negative() && value != 0.0;
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
         reason = "ratings are small finite numbers"
@@ -185,7 +196,7 @@ fn format_rating(value: f64) -> String {
 }
 
 #[must_use]
-pub fn escape_markdown(input: &str) -> String {
+pub(crate) fn escape_markdown(input: &str) -> String {
     let syntax = escape_markdown_syntax(input);
     escape_markdown_backticks(&syntax)
 }
@@ -338,13 +349,14 @@ fn is_block_tag(tag: &str) -> bool {
     )
 }
 
-pub fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
+pub(crate) fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_markdown_children(el, false, base, &mut raw);
     let cleaned_lines = clean_markdown_lines(&raw);
-    let collapsed = BLANK_LINES_RE.as_ref().map_or(cleaned_lines.clone(), |re| {
-        re.replace_all(&cleaned_lines, "\n\n").into_owned()
-    });
+    let collapsed = BLANK_LINES_RE.as_ref().map_or_else(
+        || cleaned_lines.clone(),
+        |re| re.replace_all(&cleaned_lines, "\n\n").into_owned(),
+    );
     escape_markdown_backticks(collapsed.trim())
 }
 
@@ -404,7 +416,11 @@ fn append_markdown_children(parent: ElementRef<'_>, bold: bool, base: &Url, out:
                     append_markdown_element(el, bold, base, out);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -473,7 +489,12 @@ fn append_markdown_emphasis(
     out.push_str(&leading);
     let after = el.next_sibling().and_then(|sib| match sib.value() {
         Node::Text(t) => normalize_jsoup_text_node(t.text.as_ref()).chars().next(),
-        _ => None,
+        Node::Document
+        | Node::Fragment
+        | Node::Doctype(_)
+        | Node::Comment(_)
+        | Node::Element(_)
+        | Node::ProcessingInstruction(_) => None,
     });
     let first_is_punct = text.chars().next().is_some_and(is_punctuation);
     let last_is_punct = text.chars().last().is_some_and(is_punctuation);
@@ -552,7 +573,11 @@ fn append_markdown_list(
                         append_markdown_element(child_el, bold, base, out);
                     }
                 }
-                _ => {}
+                Node::Document
+                | Node::Fragment
+                | Node::Doctype(_)
+                | Node::Comment(_)
+                | Node::ProcessingInstruction(_) => {}
             }
             out.push_str("\n\n");
         }

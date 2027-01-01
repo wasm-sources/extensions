@@ -9,7 +9,7 @@ static TITLE_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
     .ok()
 });
 
-pub fn clean_title(title: &str, custom_regex: &str, remove_version: bool) -> String {
+pub(crate) fn clean_title(title: &str, custom_regex: &str, remove_version: bool) -> String {
     let mut temp = title.to_owned();
     if !custom_regex.is_empty()
         && let Ok(re) = Regex::new(custom_regex)
@@ -22,7 +22,7 @@ pub fn clean_title(title: &str, custom_regex: &str, remove_version: bool) -> Str
     temp.trim().to_owned()
 }
 
-pub fn is_valid_regex(pattern: &str) -> bool {
+pub(crate) fn is_valid_regex(pattern: &str) -> bool {
     Regex::new(pattern).is_ok()
 }
 

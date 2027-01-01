@@ -26,7 +26,7 @@ use crate::nextjs::Reader;
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://hentairun.com";
-const SORT_OPTIONS: &[(&str, &str)] = &[
+const SORT_OPTIONS: &[(&str, &str); 4] = &[
     ("Latest", "latest"),
     ("Popular", "popular"),
     ("Top rated", "top-rated"),
@@ -283,7 +283,10 @@ impl Source for HentaiRun {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        let sort = SORT_OPTIONS[POPULAR_SORT].1;
+        let sort = SORT_OPTIONS
+            .get(POPULAR_SORT)
+            .ok_or_else(|| SourceError::Other("invalid SORT_OPTIONS index".to_owned()))?
+            .1;
         self.fetch_list(&self.search_url(page, "", sort, "")).await
     }
 
@@ -402,7 +405,7 @@ impl Source for HentaiRun {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -446,7 +449,7 @@ fn encode_query_component(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || b"-._~!$'()*+,;:@/?".contains(&byte) {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out

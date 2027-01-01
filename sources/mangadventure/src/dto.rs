@@ -11,24 +11,24 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct Results<T> {
+pub(crate) struct Results<T> {
     pub results: Vec<T>,
 }
 
 #[derive(Deserialize)]
-pub struct Paginator<T> {
+pub(crate) struct Paginator<T> {
     pub last: bool,
     pub results: Vec<T>,
 }
 
 #[derive(Deserialize)]
-pub struct MaPage {
+pub(crate) struct MaPage {
     pub image: String,
     pub number: i32,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i32,
     pub number: f32,
     pub published: String,
@@ -39,7 +39,7 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     pub slug: String,
     pub title: String,
     pub cover: String,
@@ -61,12 +61,12 @@ pub struct Series {
 
 impl Series {
     #[must_use]
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         let mut description = self.description.unwrap_or_default();
         if let Some(aliases) = self.aliases
             && !aliases.is_empty()
         {
-            let _ = write!(
+            let _formatted = write!(
                 description,
                 "\n\nAlternative titles:\n{}",
                 aliases.join("\n")
@@ -98,7 +98,7 @@ impl Series {
 }
 
 impl Chapter {
-    pub fn into_chapter(self) -> Result<SChapter, SourceError> {
+    pub(crate) fn into_chapter(self) -> Result<SChapter, SourceError> {
         let date_upload = self.published.parse::<i64>().map_err(|error| {
             SourceError::Other(format!(
                 "invalid chapter timestamp '{}': {error}",
@@ -123,7 +123,7 @@ impl Chapter {
 
 impl MaPage {
     #[must_use]
-    pub fn into_page(self) -> Page {
+    pub(crate) fn into_page(self) -> Page {
         Page {
             index: self.number,
             url: String::new(),
@@ -133,7 +133,7 @@ impl MaPage {
     }
 }
 
-pub fn parse_mangas_page(body: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_mangas_page(body: &str) -> Result<MangasPage, SourceError> {
     let paginator: Paginator<Series> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid series paginator json: {error}")))?;
     Ok(MangasPage {
@@ -146,13 +146,13 @@ pub fn parse_mangas_page(body: &str) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn parse_series(body: &str) -> Result<SManga, SourceError> {
+pub(crate) fn parse_series(body: &str) -> Result<SManga, SourceError> {
     let series: Series = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid series json: {error}")))?;
     Ok(series.into_manga())
 }
 
-pub fn parse_chapters(body: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(body: &str) -> Result<Vec<SChapter>, SourceError> {
     let wrapper: Results<Chapter> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid chapters json: {error}")))?;
     wrapper
@@ -162,7 +162,7 @@ pub fn parse_chapters(body: &str) -> Result<Vec<SChapter>, SourceError> {
         .collect()
 }
 
-pub fn parse_pages(body: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(body: &str) -> Result<Vec<Page>, SourceError> {
     let wrapper: Results<MaPage> = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid pages json: {error}")))?;
     Ok(wrapper.results.into_iter().map(MaPage::into_page).collect())
@@ -223,9 +223,12 @@ mod tests {
         }]}"#;
         let chapters = parse_chapters(json).unwrap();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "42");
-        assert_eq!(chapters[0].name, "Ch. 10.5: Finale [END]");
-        assert_eq!(chapters[0].date_upload, 1_574_871_689_000);
-        assert_eq!(chapters[0].scanlator.as_deref(), Some("G1, G2"));
+        assert_eq!(chapters.first().unwrap().url, "42");
+        assert_eq!(chapters.first().unwrap().name, "Ch. 10.5: Finale [END]");
+        assert_eq!(chapters.first().unwrap().date_upload, 1_574_871_689_000);
+        assert_eq!(
+            chapters.first().unwrap().scanlator.as_deref(),
+            Some("G1, G2")
+        );
     }
 }

@@ -65,7 +65,7 @@ fn separator() -> Filter {
 }
 
 #[must_use]
-pub fn default_mode_index(mode: &str) -> usize {
+pub(crate) fn default_mode_index(mode: &str) -> usize {
     match mode {
         "tags" => 1,
         _ => 0,
@@ -73,7 +73,7 @@ pub fn default_mode_index(mode: &str) -> usize {
 }
 
 #[must_use]
-pub fn default_category_index(category: &str) -> usize {
+pub(crate) fn default_category_index(category: &str) -> usize {
     match category {
         "series" => 1,
         "collection" => 2,
@@ -82,7 +82,7 @@ pub fn default_category_index(category: &str) -> usize {
 }
 
 #[must_use]
-pub fn default_order_index(order: &str) -> usize {
+pub(crate) fn default_order_index(order: &str) -> usize {
     match order {
         "post_count" => 1,
         "name" => 2,
@@ -96,7 +96,7 @@ fn value_of(values: &'static [(&'static str, &'static str)], index: usize) -> &'
 }
 
 #[must_use]
-pub fn build_filter_list(category_pref: &str) -> Vec<Filter> {
+pub(crate) fn build_filter_list(category_pref: &str) -> Vec<Filter> {
     let category = if category_pref.is_empty() {
         DEFAULT_CATEGORY
     } else {
@@ -154,7 +154,7 @@ pub fn build_filter_list(category_pref: &str) -> Vec<Filter> {
 }
 
 #[derive(Debug, Clone)]
-pub struct Selection {
+pub(crate) struct Selection {
     pub mode: usize,
     pub category: usize,
     pub order: usize,
@@ -239,7 +239,7 @@ impl Selection {
     }
 
     #[must_use]
-    pub fn from_changes(changes: &[FilterChange], category_pref: &str) -> Self {
+    pub(crate) fn from_changes(changes: &[FilterChange], category_pref: &str) -> Self {
         let mut selection = Self {
             mode: 0,
             category: default_category_index(category_pref),
@@ -259,7 +259,7 @@ impl Selection {
     }
 
     #[must_use]
-    pub fn popular(prefs: &Prefs) -> Self {
+    pub(crate) fn popular(prefs: &Prefs) -> Self {
         Self {
             mode: default_mode_index(prefs.search_mode()),
             category: default_category_index(&prefs.category),
@@ -275,7 +275,7 @@ impl Selection {
     }
 
     #[must_use]
-    pub fn latest(prefs: &Prefs) -> Self {
+    pub(crate) fn latest(prefs: &Prefs) -> Self {
         Self {
             mode: default_mode_index(prefs.search_mode()),
             category: default_category_index(&prefs.category),
@@ -291,27 +291,27 @@ impl Selection {
     }
 
     #[must_use]
-    pub fn mode_path(&self) -> &'static str {
+    pub(crate) fn mode_path(&self) -> &'static str {
         value_of(&MODES, self.mode)
     }
 
     #[must_use]
-    pub fn category_value(&self) -> &'static str {
+    pub(crate) fn category_value(&self) -> &'static str {
         value_of(&CATEGORIES, self.category)
     }
 
     #[must_use]
-    pub fn order_value(&self) -> &'static str {
+    pub(crate) fn order_value(&self) -> &'static str {
         value_of(&ORDERS, self.order)
     }
 
     #[must_use]
-    pub fn order_tag_value(&self) -> &'static str {
+    pub(crate) fn order_tag_value(&self) -> &'static str {
         value_of(&ORDER_TAGS, self.order_tag)
     }
 
     #[must_use]
-    pub fn date_value(&self) -> &'static str {
+    pub(crate) fn date_value(&self) -> &'static str {
         value_of(&DATES, self.date)
     }
 }

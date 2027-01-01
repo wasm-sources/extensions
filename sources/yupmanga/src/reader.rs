@@ -80,12 +80,12 @@ fn ticket_request(ticket: &Ticket) -> Request {
         ("chapter", &ticket.chapter),
         ("nonce", &ticket.nonce),
     ] {
-        let _ = write!(
+        let _formatted = write!(
             body,
             "--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n"
         );
     }
-    let _ = write!(body, "--{boundary}--\r\n");
+    let _formatted = write!(body, "--{boundary}--\r\n");
     Request::post(
         format!("{BASE}/ajax/complete_ad_interstitial.php"),
         body.into_bytes(),

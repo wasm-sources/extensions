@@ -130,7 +130,12 @@ fn whole_text(element: ElementRef<'_>) -> String {
             scraper::node::Node::Element(el) if el.name().eq_ignore_ascii_case("br") => {
                 out.push('\n');
             }
-            _ => {}
+            scraper::node::Node::Document
+            | scraper::node::Node::Fragment
+            | scraper::node::Node::Doctype(_)
+            | scraper::node::Node::Comment(_)
+            | scraper::node::Node::Element(_)
+            | scraper::node::Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
@@ -496,10 +501,11 @@ impl TruyenQQ {
         let segments: Vec<&str> = url
             .path_segments()
             .map_or_default(|segs| segs.filter(|s| !s.is_empty()).collect());
-        if segments.len() != 2 || segments[0] != "truyen-tranh" {
+        if segments.len() != 2 || *segments.first().ok_or(SourceError::NotFound)? != "truyen-tranh"
+        {
             return Ok(None);
         }
-        let slug = segments[1];
+        let slug = *segments.get(1).ok_or(SourceError::NotFound)?;
         let manga_slug = chapter_slug_regex()
             .captures(slug)
             .and_then(|caps| caps.get(1))
@@ -722,7 +728,7 @@ impl Source for TruyenQQ {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

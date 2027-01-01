@@ -55,7 +55,7 @@ const TYPES: &[&str] = &[
     "Misc",
 ];
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 8] = &[
     ("Public Date", "public_date"),
     ("Posted Date", "posted"),
     ("Title", "title"),
@@ -369,7 +369,7 @@ fn encode_query(value: &str) -> String {
         } else {
             let mut buffer = [0u8; 4];
             for byte in c.encode_utf8(&mut buffer).as_bytes() {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -614,7 +614,7 @@ impl Source for PandaChaika {
                 .into_fetched()
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -7,9 +7,9 @@ use url::Url;
 
 use crate::html::{absolute, first, first_in, select_all, strip_domain, text};
 
-pub const ITEMS_PER_PAGE: usize = 12;
+pub(crate) const ITEMS_PER_PAGE: usize = 12;
 
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: String,
     pub path: String,
 }
@@ -37,7 +37,7 @@ fn album(url: String, title: String, thumbnail_url: Option<String>) -> SManga {
     }
 }
 
-pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let mut seen = HashSet::new();
     let mut mangas = Vec::new();
     for link in select_all(doc, ".list-albums .item a[href]")? {
@@ -76,7 +76,7 @@ pub fn listing(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn tags(doc: &Html, base: &Url) -> Result<Vec<Tag>, SourceError> {
+pub(crate) fn tags(doc: &Html, base: &Url) -> Result<Vec<Tag>, SourceError> {
     let mut tags = Vec::new();
     for anchor in select_all(doc, ".info-content a")? {
         let name = text(anchor);
@@ -96,16 +96,16 @@ pub fn tags(doc: &Html, base: &Url) -> Result<Vec<Tag>, SourceError> {
     Ok(tags)
 }
 
-pub fn entry_title(doc: &Html) -> Result<Option<String>, SourceError> {
+pub(crate) fn entry_title(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(first(doc, ".entry-title")?.map(text))
 }
 
-pub fn meta_content(doc: &Html, property: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn meta_content(doc: &Html, property: &str) -> Result<Option<String>, SourceError> {
     let css = format!("meta[property='{property}']");
     Ok(first(doc, &css)?.map(|meta| meta.value().attr("content").unwrap_or_default().to_owned()))
 }
 
-pub fn images(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
+pub(crate) fn images(doc: &Html, base: &Url) -> Result<Vec<String>, SourceError> {
     let mut urls: Vec<String> = Vec::new();
     for anchor in select_all(doc, "a.item[href], a[href*='/get_image/']")? {
         let url = absolute(base, anchor.value().attr("href"));

@@ -2,25 +2,25 @@ use ext_common::api::SourceError;
 use scraper::{Element, ElementRef, Html, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
     elements.map(jsoup_text).collect::<Vec<_>>().join(" ")
 }
 
-pub fn parse(body: &str) -> Html {
+pub(crate) fn parse(body: &str) -> Html {
     Html::parse_document(body)
 }
 
-pub fn base_url(html: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url(html: &Html, response_url: &str) -> Result<Url, SourceError> {
     let href = selector("base[href]")
         .ok()
         .and_then(|sel| html.select(&sel).next())
@@ -34,7 +34,7 @@ pub fn base_url(html: &Html, response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn abs_attr(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_attr(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el.attr(attr) else {
         return String::new();
     };
@@ -45,12 +45,16 @@ pub fn abs_attr(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     base.join(value).map_or_else(|_| String::new(), Into::into)
 }
 
-pub fn without_domain(base_url: &str, url: &str) -> String {
+pub(crate) fn without_domain(base_url: &str, url: &str) -> String {
     url.strip_prefix(base_url)
         .map_or_else(|| url.to_owned(), str::to_owned)
 }
 
-pub fn first_child_matching<'a>(doc: &'a Html, css: &str, needle: &str) -> Option<ElementRef<'a>> {
+pub(crate) fn first_child_matching<'a>(
+    doc: &'a Html,
+    css: &str,
+    needle: &str,
+) -> Option<ElementRef<'a>> {
     let sel = selector(css).ok()?;
     let needle = needle.to_lowercase();
     doc.select(&sel).find(|el| {
@@ -58,7 +62,7 @@ pub fn first_child_matching<'a>(doc: &'a Html, css: &str, needle: &str) -> Optio
     })
 }
 
-pub fn following_small(el: ElementRef<'_>) -> Option<String> {
+pub(crate) fn following_small(el: ElementRef<'_>) -> Option<String> {
     el.next_sibling_element()
         .filter(|sibling| sibling.value().name() == "small")
         .map(jsoup_text)

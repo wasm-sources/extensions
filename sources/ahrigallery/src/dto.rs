@@ -10,7 +10,7 @@ const GENRE_TYPES: &[&str] = &["female", "male", "mixed", "other"];
 const DATE_FORMAT: &str = "%Y-%m-%d %H:%M:%S";
 
 #[derive(Deserialize)]
-pub struct ComicData {
+pub(crate) struct ComicData {
     title: String,
     title_jp: Option<String>,
     num_fav: Option<String>,
@@ -24,29 +24,29 @@ pub struct ComicData {
 }
 
 #[derive(Deserialize)]
-pub struct ComicImage {}
+pub(crate) struct ComicImage {}
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     #[serde(rename = "type")]
     kind: String,
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Name {
+pub(crate) struct Name {
     name: String,
 }
 
 #[derive(Deserialize)]
-pub struct ReaderImage {
+pub(crate) struct ReaderImage {
     pub sort: String,
     extension: String,
 }
 
 impl ReaderImage {
     #[must_use]
-    pub fn file_extension(&self) -> String {
+    pub(crate) fn file_extension(&self) -> String {
         let lower = self.extension.to_lowercase();
         match lower.as_str() {
             "gif" | "webp" | "avif" => lower,
@@ -71,7 +71,7 @@ impl ComicData {
         grouped
     }
 
-    pub fn to_smanga(&self, manga: &mut SManga, cover: Option<String>) {
+    pub(crate) fn to_smanga(&self, manga: &mut SManga, cover: Option<String>) {
         let tag_names = self.tag_names();
         let votes = self
             .turnout
@@ -131,7 +131,7 @@ impl ComicData {
         builder.build()
     }
 
-    pub fn to_chapter(&self, url: String) -> SChapter {
+    pub(crate) fn to_chapter(&self, url: String) -> SChapter {
         SChapter {
             url,
             name: "Gallery".to_owned(),
@@ -149,7 +149,7 @@ fn parse_post_date(raw: &str) -> i64 {
         .map_or(0, |date| date.and_utc().timestamp_millis())
 }
 
-pub fn unescape_entities(input: &str) -> String {
+pub(crate) fn unescape_entities(input: &str) -> String {
     if !input.contains('&') {
         return input.to_owned();
     }

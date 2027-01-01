@@ -71,7 +71,11 @@ fn walk_element(el: ElementRef<'_>, out: &mut String, last_was_space: &mut bool)
                     walk_element(child_el, out, last_was_space);
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     if block && !*last_was_space && !out.is_empty() {
@@ -81,7 +85,7 @@ fn walk_element(el: ElementRef<'_>, out: &mut String, last_was_space: &mut bool)
 }
 
 #[must_use]
-pub fn jsoup_fragment_text(html: &str) -> String {
+pub(crate) fn jsoup_fragment_text(html: &str) -> String {
     let fragment = Html::parse_fragment(html);
     let mut out = String::new();
     let mut last_was_space = false;

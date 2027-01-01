@@ -6,7 +6,7 @@ fn one() -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct ListResponseDto {
+pub(crate) struct ListResponseDto {
     #[serde(default)]
     pub data: Vec<ItemDto>,
     #[serde(default)]
@@ -14,7 +14,7 @@ pub struct ListResponseDto {
 }
 
 #[derive(Deserialize, Default)]
-pub struct ItemDto {
+pub(crate) struct ItemDto {
     title: Option<String>,
     slug: Option<String>,
     detail_link: Option<String>,
@@ -25,7 +25,7 @@ pub struct ItemDto {
 }
 
 #[derive(Deserialize)]
-pub struct MetaDto {
+pub(crate) struct MetaDto {
     #[serde(rename = "currentPage", default = "one")]
     pub current_page: i32,
     #[serde(rename = "totalPages", default = "one")]
@@ -33,7 +33,7 @@ pub struct MetaDto {
 }
 
 impl ItemDto {
-    pub fn to_smanga(&self, default_source: &str) -> Option<SManga> {
+    pub(crate) fn to_smanga(&self, default_source: &str) -> Option<SManga> {
         let slug = self
             .slug
             .as_deref()

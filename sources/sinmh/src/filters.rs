@@ -15,13 +15,13 @@ const CATEGORY_HEADER: &str = "分类筛选（搜索文本时无效）";
 const UNLOADED_HINT: &str = "Tap 'Reset' to load filters";
 
 #[derive(Clone, Debug)]
-pub struct Category {
+pub(crate) struct Category {
     pub name: String,
     pub values: Vec<String>,
     pub uri_parts: Vec<String>,
 }
 
-pub fn unloaded() -> Vec<Filter> {
+pub(crate) fn unloaded() -> Vec<Filter> {
     vec![
         sort_filter(),
         Filter::Separator {
@@ -33,7 +33,7 @@ pub fn unloaded() -> Vec<Filter> {
     ]
 }
 
-pub fn loaded(categories: &[Category]) -> Vec<Filter> {
+pub(crate) fn loaded(categories: &[Category]) -> Vec<Filter> {
     let mut filters = vec![Filter::Header {
         name: CATEGORY_HEADER.into(),
     }];
@@ -54,7 +54,7 @@ fn sort_filter() -> Filter {
     }
 }
 
-pub fn list_path(categories: &[Category], changes: &[FilterChange], page: i32) -> String {
+pub(crate) fn list_path(categories: &[Category], changes: &[FilterChange], page: i32) -> String {
     let parts: Vec<String> = categories
         .iter()
         .enumerate()

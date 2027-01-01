@@ -49,7 +49,7 @@ fn parts(chapter: &SChapter) -> (&str, &str) {
         .rsplit_once('#')
         .unwrap_or((&chapter.url, &chapter.url))
 }
-pub fn chapter_url(chapter: &SChapter) -> Result<String> {
+pub(crate) fn chapter_url(chapter: &SChapter) -> Result<String> {
     let (path, id) = parts(chapter);
     let mut url = Url::parse(&format!("{BASE}/reader")).map_err(error)?;
     url.path_segments_mut()

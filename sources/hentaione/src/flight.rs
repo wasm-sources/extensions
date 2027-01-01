@@ -14,7 +14,7 @@ struct Slide {
     src: String,
 }
 
-pub fn document_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn document_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let mut stream = Vec::new();
     let selector = Selector::parse("script:not([src])")
         .map_err(|error| SourceError::Other(error.to_string()))?;
@@ -61,7 +61,7 @@ pub fn document_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
     make_pages(resolve(slides, &empty, 0))
 }
 
-pub fn stream_pages(stream: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn stream_pages(stream: &str) -> Result<Vec<Page>, SourceError> {
     pages_from_rows(&read_rows(stream))
 }
 
@@ -132,7 +132,7 @@ fn find_slides(value: &Value) -> Option<&Value> {
             .get("slides")
             .or_else(|| fields.values().find_map(find_slides)),
         Value::Array(values) => values.iter().find_map(find_slides),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -156,7 +156,7 @@ fn resolve(value: &Value, rows: &HashMap<&str, &Row<'_>>, depth: usize) -> Value
         Value::String(value) => {
             resolve_string(value, rows, depth).unwrap_or_else(|| Value::String(value.clone()))
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) => value.clone(),
     }
 }
 
@@ -192,7 +192,11 @@ fn resolve_string(value: &str, rows: &HashMap<&str, &Row<'_>>, depth: usize) -> 
                 };
                 items.get(index)?
             }
-            _ => target.get(segment)?,
+            Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Object(_) => target.get(segment)?,
         };
     }
     Some(resolve(target, rows, depth + 1))
@@ -229,7 +233,7 @@ mod tests {
         ));
         let pages = document_pages(&doc).unwrap();
         assert_eq!(pages.len(), 1);
-        assert_eq!(pages[0].image_url.as_deref(), Some("café"));
+        assert_eq!(pages.first().unwrap().image_url.as_deref(), Some("café"));
     }
 
     #[test]

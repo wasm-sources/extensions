@@ -117,7 +117,7 @@ impl Deviantart {
     fn prefs(&self) -> Result<std::sync::MutexGuard<'_, Prefs>, SourceError> {
         self.prefs
             .lock()
-            .map_err(|_| SourceError::Other("prefs lock poisoned".to_owned()))
+            .map_err(|_error| SourceError::Other("prefs lock poisoned".to_owned()))
     }
 
     fn artist_in_title(&self) -> String {
@@ -141,7 +141,7 @@ impl Deviantart {
     fn query_url(page: i32) -> String {
         let mut url = format!("{BACKEND_BASE_URL}/rss.xml?type=deviation");
         if page > 1 {
-            let _ = write!(url, "&offset={}", (page - 1) * PAGE_SIZE);
+            let _formatted = write!(url, "&offset={}", (page - 1) * PAGE_SIZE);
         }
         url
     }
@@ -414,7 +414,7 @@ impl Deviantart {
             let path = url
                 .path()
                 .split_once("/v1/")
-                .map_or(url.path(), |(path, _)| path)
+                .map_or_else(|| url.path(), |(path, _)| path)
                 .to_owned();
             url.set_path(&path);
             url.to_string()
@@ -576,6 +576,7 @@ fn order_chapters(chapters: &mut [SChapter]) {
     let total = chapters.len();
     for (index, chapter) in chapters.iter_mut().enumerate() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             reason = "chapter_number is f32 (ADR-010)"
         )]
@@ -776,7 +777,7 @@ impl Source for Deviantart {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

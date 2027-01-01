@@ -3,19 +3,19 @@ use serde::Deserialize;
 use url::Url;
 
 #[derive(Deserialize)]
-pub struct ApiTitlesResponse {
+pub(crate) struct ApiTitlesResponse {
     pub data: Vec<ApiTitle>,
 }
 
 #[derive(Deserialize)]
-pub struct ApiTitle {
+pub(crate) struct ApiTitle {
     name: String,
     url: String,
     thumbnail: String,
 }
 
 impl ApiTitle {
-    pub fn to_s_manga(&self) -> SManga {
+    pub(crate) fn to_s_manga(&self) -> SManga {
         let path =
             Url::parse(&self.url).map_or_else(|_| self.url.clone(), |url| url.path().to_owned());
         SManga {

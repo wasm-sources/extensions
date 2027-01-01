@@ -36,7 +36,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
         .iter()
         .fold(String::new(), |mut out, byte| {
             use std::fmt::Write as _;
-            let _ = write!(out, "{byte:02x}");
+            let _formatted = write!(out, "{byte:02x}");
             out
         })
 }
@@ -132,7 +132,10 @@ fn entry(
         "engine": ENGINE,
     });
     if let Some(descriptor) = descriptor {
-        entry["descriptor"] = descriptor.clone();
+        entry
+            .as_object_mut()
+            .ok_or("invalid store entry")?
+            .insert("descriptor".to_owned(), descriptor.clone());
     }
     Ok(entry)
 }
@@ -159,8 +162,8 @@ fn crate_entries(paths: &Paths, krate: &Path) -> Result<Vec<Value>> {
         let file = read_json(&standalone)?;
         return Ok(vec![entry(
             paths,
-            &file["package"],
-            &file["sources"],
+            file.pointer("/package").unwrap_or(&serde_json::Value::Null),
+            file.pointer("/sources").unwrap_or(&serde_json::Value::Null),
             &wasm,
             None,
         )?]);
@@ -176,8 +179,12 @@ fn crate_entries(paths: &Paths, krate: &Path) -> Result<Vec<Value>> {
             let descriptor = read_json(path)?;
             entry(
                 paths,
-                &descriptor["package"],
-                &descriptor["sites"],
+                descriptor
+                    .pointer("/package")
+                    .unwrap_or(&serde_json::Value::Null),
+                descriptor
+                    .pointer("/sites")
+                    .unwrap_or(&serde_json::Value::Null),
                 &wasm,
                 Some(&descriptor),
             )
@@ -187,7 +194,7 @@ fn crate_entries(paths: &Paths, krate: &Path) -> Result<Vec<Value>> {
 
 fn signing_key() -> Result<SigningKey> {
     let seed = std::env::var("STORE_SIGNING_KEY")
-        .map_err(|_| "STORE_SIGNING_KEY is not set (base64 of a 32-byte Ed25519 seed)")?;
+        .map_err(|_error| "STORE_SIGNING_KEY is not set (base64 of a 32-byte Ed25519 seed)")?;
     let bytes: [u8; 32] = STANDARD
         .decode(seed.trim())
         .ok()
@@ -240,7 +247,9 @@ fn run(args: &[String]) -> Result<usize> {
     let signature = STANDARD.encode(key.sign(&bytes).to_bytes());
     std::fs::write(paths.out.join("index.json.sig"), signature).map_err(fail)?;
     let index: Value = serde_json::from_slice(&bytes).map_err(fail)?;
-    let count = index["extensionList"]["extensions"]
+    let count = index
+        .pointer("/extensionList/extensions")
+        .unwrap_or(&serde_json::Value::Null)
         .as_array()
         .map_or(0, Vec::len);
     let html = LANDING_HTML
@@ -295,8 +304,7 @@ mod tests {
         component.finish()
     }
 
-    #[test]
-    fn index_keeps_64_bit_ids_and_verifies() {
+    fn test_paths() -> Paths {
         let out = std::env::temp_dir().join(format!("store-test-{}", std::process::id()));
         std::fs::create_dir_all(&out).unwrap();
         let wasm = out.join("in");
@@ -308,12 +316,18 @@ mod tests {
                 std::fs::write(wasm.join(format!("{name}.wasm")), component(&name)).unwrap();
             }
         }
-        let paths = Paths {
+        Paths {
             rust,
             wasm,
-            out: out.clone(),
+            out,
             base_url: "https://example.org/store".to_owned(),
-        };
+        }
+    }
+
+    #[test]
+    fn index_keeps_64_bit_ids_and_verifies() {
+        let paths = test_paths();
+        let out = &paths.out;
         let key = SigningKey::from_bytes(&[5; 32]);
         let bytes = build_index(&paths, &key, 42).unwrap();
         let signature = Signature::from_bytes(&key.sign(&bytes).to_bytes());
@@ -324,7 +338,11 @@ mod tests {
             "manhwaddict id lost precision"
         );
         let index: Value = serde_json::from_str(&text).unwrap();
-        let entries = index["extensionList"]["extensions"].as_array().unwrap();
+        let entries = index
+            .pointer("/extensionList/extensions")
+            .unwrap()
+            .as_array()
+            .unwrap();
         let pilot = sha256_hex(&component("mangarawbest"));
         let published = entries
             .iter()
@@ -353,7 +371,7 @@ mod tests {
                 .find(|entry| entry["packageName"] == pkg)
                 .unwrap_or_else(|| panic!("missing verified package {pkg}"));
             assert_eq!(
-                found["resources"]["iconUrl"],
+                *found.pointer("/resources/iconUrl").unwrap(),
                 format!("https://example.org/store/icon/{pkg}.png")
             );
         }
@@ -371,7 +389,7 @@ mod tests {
             .find(|e| e["packageName"] == "eu.kanade.tachiyomi.extension.en.manhwaddict")
             .unwrap();
         assert_eq!(
-            manhwaddict["descriptor"]["sites"][0]["id"],
+            *manhwaddict.pointer("/descriptor/sites/0/id").unwrap(),
             json!(562_792_527_363_909_585_i64)
         );
         assert_eq!(manhwaddict["sha256"], sha256_hex(&component("yiimanga")));
@@ -380,7 +398,11 @@ mod tests {
                 .is_file()
         );
         for entry in entries {
-            let url = entry["resources"]["iconUrl"].as_str().unwrap();
+            let url = entry
+                .pointer("/resources/iconUrl")
+                .unwrap()
+                .as_str()
+                .unwrap();
             let rel = url.strip_prefix("https://example.org/store/").unwrap();
             assert!(out.join(rel).is_file(), "missing published icon {rel}");
         }
@@ -392,6 +414,6 @@ mod tests {
         pkgs.sort_by_key(ToString::to_string);
         pkgs.dedup();
         assert_eq!(pkgs.len(), entries.len(), "duplicate package");
-        std::fs::remove_dir_all(&out).unwrap();
+        std::fs::remove_dir_all(out).unwrap();
     }
 }

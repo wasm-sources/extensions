@@ -1,13 +1,13 @@
 use ext_common::api::{Filter, FilterChange};
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Son Güncellenen", "latest"),
     ("En Popüler", "popular"),
     ("En Yüksek Puan", "rating"),
     ("A-Z", "title"),
 ];
 
-pub const TYPES: &[(&str, &str)] = &[
+pub(crate) const TYPES: &[(&str, &str)] = &[
     ("Tümü", ""),
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
@@ -15,14 +15,14 @@ pub const TYPES: &[(&str, &str)] = &[
     ("Çizgi Roman", "comic"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("Tümü", ""),
     ("Devam Ediyor", "ongoing"),
     ("Tamamlandı", "completed"),
     ("Ara Verildi", "hiatus"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Aksiyon", "Action"),
     ("Macera", "Adventure"),
     ("Komedi", "Comedy"),
@@ -67,7 +67,7 @@ fn select(name: &str, values: &[(&str, &str)]) -> Filter {
     }
 }
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         select("Sıralama", SORTS),
         select("Tür", TYPES),
@@ -96,19 +96,19 @@ fn select_value(changes: &[FilterChange], position: i32, values: &[(&str, &str)]
         .map_or_else(|| fallback.to_owned(), |(_, value)| (*value).to_owned())
 }
 
-pub fn sort_value(changes: &[FilterChange]) -> String {
+pub(crate) fn sort_value(changes: &[FilterChange]) -> String {
     select_value(changes, 0, SORTS)
 }
 
-pub fn type_value(changes: &[FilterChange]) -> String {
+pub(crate) fn type_value(changes: &[FilterChange]) -> String {
     select_value(changes, 1, TYPES)
 }
 
-pub fn status_value(changes: &[FilterChange]) -> String {
+pub(crate) fn status_value(changes: &[FilterChange]) -> String {
     select_value(changes, 2, STATUSES)
 }
 
-pub fn genre_value(changes: &[FilterChange]) -> String {
+pub(crate) fn genre_value(changes: &[FilterChange]) -> String {
     let mut state = vec![false; GENRES.len()];
     for change in changes.iter().filter(|change| change.position == 3) {
         if let Some(inner) = change.group_change.as_deref()

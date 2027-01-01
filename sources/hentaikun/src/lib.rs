@@ -219,7 +219,7 @@ impl Source for HentaiKun {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -255,7 +255,7 @@ fn chapter_cookie(url: &str) -> Option<String> {
     if segments.first().copied() != Some("manga") || segments.len() < 4 {
         return None;
     }
-    Some(format!("{}/{}=2", segments[2], segments[3]))
+    Some(format!("{}/{}=2", *segments.get(2)?, *segments.get(3)?))
 }
 
 fn parse_table_listing(document: &Html, base: &Url) -> Result<Vec<SManga>, SourceError> {
@@ -414,16 +414,21 @@ fn first_number(text: &str) -> Option<f32> {
     let chars: Vec<char> = text.chars().collect();
     let start = chars.iter().position(char::is_ascii_digit)?;
     let mut end = start;
-    while end < chars.len() && chars[end].is_ascii_digit() {
+    while end < chars.len() && chars.get(end)?.is_ascii_digit() {
         end += 1;
     }
-    if end + 1 < chars.len() && chars[end] == '.' && chars[end + 1].is_ascii_digit() {
+    if end + 1 < chars.len() && *chars.get(end)? == '.' && chars.get(end + 1)?.is_ascii_digit() {
         end += 1;
-        while end < chars.len() && chars[end].is_ascii_digit() {
+        while end < chars.len() && chars.get(end)?.is_ascii_digit() {
             end += 1;
         }
     }
-    chars[start..end].iter().collect::<String>().parse().ok()
+    chars
+        .get(start..end)?
+        .iter()
+        .collect::<String>()
+        .parse()
+        .ok()
 }
 
 fn parse_date(text: &str) -> i64 {
@@ -478,10 +483,10 @@ fn encode_path(value: &str) -> String {
             | b'='
             | b':'
             | b'@' => {
-                out.push(*byte as char);
+                out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }

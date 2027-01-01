@@ -17,7 +17,7 @@ static COMIC_KEY: LazyLock<Option<Regex>> =
 static PAGE_NUMBER: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"/img_comic_(\d+)\.").ok());
 
-pub struct Work {
+pub(crate) struct Work {
     pub manga: SManga,
     pub chapters: Vec<SChapter>,
 }
@@ -41,7 +41,7 @@ fn chapter_from_link(link: ElementRef<'_>, base: &Url) -> SChapter {
     }
 }
 
-pub fn comic_works(doc: &Html, base: &Url, path: &str) -> Result<Vec<Work>, SourceError> {
+pub(crate) fn comic_works(doc: &Html, base: &Url, path: &str) -> Result<Vec<Work>, SourceError> {
     let wraps = parse_selector("div.pg-works__wrap")?;
     let marker = parse_selector("div.pg-works__kv")?;
     let episodes = parse_selector("ul.pg-ep_list a")?;
@@ -102,7 +102,7 @@ fn after_paren(credit: Option<&str>) -> Option<String> {
     Some(rest.strip_suffix('）').unwrap_or(rest).to_owned())
 }
 
-pub fn dreamers_work(doc: &Html, base: &Url, path: &str) -> Result<Work, SourceError> {
+pub(crate) fn dreamers_work(doc: &Html, base: &Url, path: &str) -> Result<Work, SourceError> {
     let artist = text_of(
         doc.select(&parse_selector(".pg-tit__explanation--author dd")?)
             .next(),
@@ -154,7 +154,7 @@ pub fn dreamers_work(doc: &Html, base: &Url, path: &str) -> Result<Work, SourceE
     })
 }
 
-pub fn award_works(doc: &Html, base: &Url) -> Result<Vec<Work>, SourceError> {
+pub(crate) fn award_works(doc: &Html, base: &Url) -> Result<Vec<Work>, SourceError> {
     let items = parse_selector("li.pg-awardList__item")?;
     let marker = parse_selector("div.pg-awardList__kv a")?;
     let title_selector = parse_selector("div.pg-awardList__tit--01 h5")?;
@@ -205,7 +205,7 @@ pub fn award_works(doc: &Html, base: &Url) -> Result<Vec<Work>, SourceError> {
     Ok(works)
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let images = parse_selector("img[src*=\"/img_comic_\"]")?;
     let mut pages: Vec<(i32, String)> = Vec::new();
     for image in doc.select(&images) {
@@ -266,7 +266,7 @@ mod tests {
         let base = Url::parse("https://digimon.net/digimoncomic/").unwrap();
         let works = comic_works(&doc, &base, "/digimoncomic/").unwrap();
         assert_eq!(works.len(), 1);
-        let work = &works[0];
+        let work = works.first().unwrap();
         assert_eq!(work.manga.url, "/digimoncomic/comic/paradox/");
         assert_eq!(work.manga.title.as_deref(), Some("デジモンパラドクス"));
         assert_eq!(work.manga.author.as_deref(), Some("みなと歩"));
@@ -279,8 +279,11 @@ mod tests {
             Some("https://digimon.net/digimoncomic/images/img_mv_paradox.jpg?d=1")
         );
         assert_eq!(work.chapters.len(), 2);
-        assert_eq!(work.chapters[0].url, "/digimoncomic/comic/paradox/ep_004/");
-        assert_eq!(work.chapters[0].name, "4話");
+        assert_eq!(
+            work.chapters.first().unwrap().url,
+            "/digimoncomic/comic/paradox/ep_004/"
+        );
+        assert_eq!(work.chapters.first().unwrap().name, "4話");
     }
 
     #[test]
@@ -305,11 +308,11 @@ mod tests {
         let pages = parse_page_list(&doc, &base).unwrap();
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages.first().unwrap().image_url.as_deref(),
             Some("https://digimon.net/x/img_comic_001.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages.get(1).unwrap().image_url.as_deref(),
             Some("https://digimon.net/x/img_comic_003.jpg?d=1")
         );
     }

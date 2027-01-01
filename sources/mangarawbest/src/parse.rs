@@ -117,7 +117,7 @@ fn document(response: &Response) -> Result<(Html, Url), SourceError> {
     Ok((Html::parse_document(&response.text()), base))
 }
 
-pub fn list(response: &Response) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(response: &Response) -> Result<MangasPage, SourceError> {
     let (doc, base) = document(response)?;
     let mut mangas = Vec::new();
     for item in doc.select(&css(".manga-vertical")?) {
@@ -196,7 +196,7 @@ fn description(doc: &Html, title: &str, aliases: &str) -> Result<Option<String>,
     Ok(builder.build())
 }
 
-pub fn update(
+pub(crate) fn update(
     mut manga: SManga,
     response: &Response,
     now: i64,

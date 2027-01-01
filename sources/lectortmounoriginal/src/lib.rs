@@ -104,7 +104,12 @@ fn whole_text(element: ElementRef<'_>) -> String {
         match child.value() {
             scraper::Node::Text(text) => out.push_str(text),
             scraper::Node::Element(element) if element.name() == "br" => out.push('\n'),
-            _ => {
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => {
                 if let Some(child) = ElementRef::wrap(child) {
                     out.push_str(&whole_text(child));
                 }
@@ -757,7 +762,7 @@ impl Source for LectorTmoUnoriginal {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -776,9 +781,9 @@ mod tests {
         let filters = build_filters(None);
         assert_eq!(filters.len(), 4);
         assert!(
-            matches!(&filters[0], Filter::Select { name, default: 1, .. } if name == "Ordenar por")
+            matches!(filters.first().unwrap(), Filter::Select { name, default: 1, .. } if name == "Ordenar por")
         );
-        assert!(matches!(&filters[3], Filter::Select { name, .. } if name == "Estado"));
+        assert!(matches!(filters.get(3).unwrap(), Filter::Select { name, .. } if name == "Estado"));
     }
 
     #[test]
@@ -790,7 +795,7 @@ mod tests {
         let filters = build_filters(Some(&genres));
         assert_eq!(filters.len(), 5);
         assert!(
-            matches!(&filters[2], Filter::Select { name, values, .. } if name == "Género" && values[0] == "Todos")
+            matches!(filters.get(2).unwrap(), Filter::Select { name, values, .. } if name == "Género" && *values.first().unwrap() == "Todos")
         );
     }
 

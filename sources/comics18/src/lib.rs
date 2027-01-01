@@ -19,7 +19,7 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://comics18.org";
 const SOURCE_ID: i64 = 264_249_399_620_309_998;
 const VIP_DESCRIPTION: &str = "Cómic VIP: solo se muestra la vista previa gratuita.";
-const CATEGORIES: &[(&str, Option<&str>)] = &[
+const CATEGORIES: &[(&str, Option<&str>); 11] = &[
     ("Todas", None),
     ("3D", Some("3d")),
     ("Dibujos", Some("dibujos")),
@@ -258,7 +258,7 @@ impl Source for Comics18 {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

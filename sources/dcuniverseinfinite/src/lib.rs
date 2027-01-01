@@ -875,7 +875,9 @@ impl Source for DCUniverseInfinite {
                 has_next_page: false,
             });
         }
-        let selected = &SORTS[Self::selected_sort(filters)];
+        let selected = SORTS
+            .get(Self::selected_sort(filters))
+            .ok_or_else(|| SourceError::Other("invalid SORTS index".to_owned()))?;
         let sort = if selected.field.is_none() && query.trim().is_empty() {
             &SORT_NEWEST
         } else {
@@ -1051,7 +1053,7 @@ impl Source for DCUniverseInfinite {
         let bare = url.split('#').next().unwrap_or_default();
         let fetched = self.fetch_to_file(bare).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -1096,7 +1098,7 @@ mod tests {
 
     #[test]
     fn builds_a_query_search_body_with_the_default_relevance_sort() {
-        let body = search_body(2, Some("love"), &SORTS[0], &[]);
+        let body = search_body(2, Some("love"), SORTS.first().unwrap(), &[]);
         assert_eq!(
             body,
             r#"{"page":2,"per_page":20,"document_types":["comicseries"],"q":"love","filters":{"comicseries":{}},"apply_transform":true}"#

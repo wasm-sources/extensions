@@ -306,7 +306,9 @@ impl MMRCMS {
                 "fromIndex({start}) > toIndex({end})"
             )));
         }
-        let slice = &suggestions[start..end];
+        let slice = suggestions
+            .get(start..end)
+            .ok_or_else(|| SourceError::Other("invalid suggestions index".to_owned()))?;
         let scanvf = self.config.has_quirk(Quirk::ScanVfDirectoryUrls);
         let mangas = slice
             .iter()
@@ -694,7 +696,10 @@ impl Source for MMRCMS {
         )
     }
 
-    #[allow(clippy::too_many_lines)]
+    #[expect(
+        clippy::too_many_lines,
+        reason = "Keep the site-specific parsing branches together"
+    )]
     async fn search(
         &self,
         page: i32,
@@ -708,8 +713,19 @@ impl Source for MMRCMS {
                 == base.host_str().map(|h| h.trim_start_matches("www."))
         {
             let segs: Vec<&str> = parsed.path_segments().map_or_default(Iterator::collect);
-            if segs.len() >= 2 && segs[0] == self.config.item_path {
-                let manga_url = format!("/{}/{}", self.config.item_path, segs[1]);
+            if segs.len() >= 2
+                && *segs
+                    .first()
+                    .ok_or_else(|| SourceError::Other("invalid segs index".to_owned()))?
+                    == self.config.item_path
+            {
+                let manga_url = format!(
+                    "/{}/{}",
+                    self.config.item_path,
+                    *segs
+                        .get(1)
+                        .ok_or_else(|| SourceError::Other("invalid segs index".to_owned()))?
+                );
                 let manga = SManga {
                     url: manga_url.clone(),
                     ..SManga::default()
@@ -839,7 +855,7 @@ impl Source for MMRCMS {
         let cached = self.filter_data.lock().ok().and_then(|g| g.clone());
         let fetched = cached.is_some();
         if !fetched && self.config.fetch_filter_options {
-            let _ = self.ensure_filter_data().await;
+            let _preload = self.ensure_filter_data().await;
         }
 
         let mut out = vec![
@@ -1008,7 +1024,7 @@ impl Source for MMRCMS {
         let req = Request::get(url).header("Referer", format!("{}/", self.base_url()));
         let fetched = self.net.send(req).await?.success()?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -1174,7 +1190,12 @@ fn own_text(el: ElementRef<'_>) -> String {
     el.children()
         .filter_map(|c| match c.value() {
             Node::Text(t) => Some(t.text.as_ref()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split_whitespace()
@@ -1263,9 +1284,10 @@ fn well_description(el: ElementRef<'_>) -> String {
             }
         }
     }
-    let collapsed = BLANK_LINES_RE.as_ref().map_or(cleaned.clone(), |re| {
-        re.replace_all(&cleaned, "\n\n").into_owned()
-    });
+    let collapsed = BLANK_LINES_RE.as_ref().map_or_else(
+        || cleaned.clone(),
+        |re| re.replace_all(&cleaned, "\n\n").into_owned(),
+    );
     collapsed.trim().to_owned()
 }
 
@@ -1300,7 +1322,11 @@ fn append_well_children(parent: ElementRef<'_>, out: &mut String) {
                     }
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

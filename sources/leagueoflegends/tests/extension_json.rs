@@ -7,11 +7,13 @@ use leagueoflegends::LOLUniverse;
 #[test]
 fn extension_json_lists_the_built_sources() {
     let file: serde_json::Value = serde_json::from_str(include_str!("../extension.json")).unwrap();
-    let listed: Vec<i64> = file["sources"]
+    let listed: Vec<i64> = file
+        .get("sources")
+        .unwrap()
         .as_array()
         .unwrap()
         .iter()
-        .map(|source| source["id"].as_i64().unwrap())
+        .map(|source| source.get("id").unwrap().as_i64().unwrap())
         .collect();
     let built: Vec<i64> = [
         "cs", "de", "el", "en", "es", "es-419", "fr", "hu", "it", "ja", "ko", "pl", "pt-BR", "ro",

@@ -24,7 +24,7 @@ static PERMUTATION_REGEX: LazyLock<Regex> = LazyLock::new(|| {
 });
 
 #[derive(Clone)]
-pub struct SelectDef {
+pub(crate) struct SelectDef {
     pub param: String,
     pub label: String,
     pub options: Vec<(String, String)>,
@@ -51,7 +51,7 @@ fn manga(url: String, title: Option<String>, thumbnail_url: Option<String>) -> S
     }
 }
 
-pub fn series_list(doc: &Html, base: &Url, lang: &str) -> Result<MangasPage, SourceError> {
+pub(crate) fn series_list(doc: &Html, base: &Url, lang: &str) -> Result<MangasPage, SourceError> {
     let mut mangas = Vec::new();
     for card in select_all(doc, "a[data-series-card]")? {
         let kind = card.value().attr("data-tipo").unwrap_or_default();
@@ -69,7 +69,7 @@ pub fn series_list(doc: &Html, base: &Url, lang: &str) -> Result<MangasPage, Sou
     })
 }
 
-pub fn select_defs(doc: &Html) -> Result<Vec<SelectDef>, SourceError> {
+pub(crate) fn select_defs(doc: &Html) -> Result<Vec<SelectDef>, SourceError> {
     let mut defs = Vec::new();
     for select in select_all(doc, "form#filtros select:not([name=idioma])")? {
         let mut options = Vec::new();
@@ -121,7 +121,7 @@ fn description(doc: &Html, base: &Url, title: &str) -> Result<Option<String>, So
     Ok(markdown.build())
 }
 
-pub fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = first_text(doc, "h1")?.ok_or_else(|| missing("h1"))?;
     let genres: Vec<String> = select_all(doc, "a.chip[href*='genero=']")?
         .into_iter()
@@ -146,7 +146,7 @@ pub fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for link in select_all(doc, "#grid-caps a[data-num]")? {
         let name = match first_in(link, "span")? {
@@ -178,7 +178,7 @@ fn capture(regex: &Regex, haystack: &str) -> Option<String> {
         .map(|group| group.as_str().to_owned())
 }
 
-pub fn page_list(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn page_list(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let reader = select_all(doc, "script:not([src])")?
         .into_iter()
         .map(raw_text)

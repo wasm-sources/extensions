@@ -275,7 +275,7 @@ impl Source for OrckuMangas {
                 },
             );
         } else {
-            let _ = self.genres.get_or_try_init(|| self.load_genres()).await;
+            let _preload = self.genres.get_or_try_init(|| self.load_genres()).await;
             out.extend([
                 Filter::Separator {
                     name: String::new(),
@@ -329,7 +329,7 @@ impl Source for OrckuMangas {
                 has_next_page: false,
             });
         }
-        let _ = self.genres.get_or_try_init(|| self.load_genres()).await;
+        let _preload = self.genres.get_or_try_init(|| self.load_genres()).await;
         self.list(&self.search_url(page, query, filters, false)?, false)
             .await
     }
@@ -478,7 +478,7 @@ impl Source for OrckuMangas {
     ) -> Result<ext_common::api::Fetched, SourceError> {
         let f = self.fetch_thumbnail(&self.image_url(p).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(f)
     }
@@ -501,6 +501,6 @@ async fn genres_appear_on_reset() {
     ));
     let filters = source.filters().await.unwrap();
     assert!(
-        matches!(&filters[1], Filter::Select {name,values,..} if name=="Género" && values.len()>1)
+        matches!(filters.get(1).unwrap(), Filter::Select {name,values,..} if name=="Género" && values.len()>1)
     );
 }

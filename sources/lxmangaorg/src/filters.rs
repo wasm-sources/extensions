@@ -6,7 +6,7 @@ const HEADER: &str = "Bộ lọc bị bỏ qua khi nhập từ khóa tìm kiếm
 const ALL: &str = "Tất cả";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub enum Group {
+pub(crate) enum Group {
     Classification,
     Genre,
     Doujinshi,
@@ -14,7 +14,7 @@ pub enum Group {
 }
 
 #[must_use]
-pub fn groups(data: &FilterData) -> Vec<(Group, &Vec<FilterOption>)> {
+pub(crate) fn groups(data: &FilterData) -> Vec<(Group, &Vec<FilterOption>)> {
     let mut groups = Vec::new();
     for (group, options) in [
         (Group::Classification, &data.classifications),
@@ -40,7 +40,7 @@ fn select(name: &str, options: &[FilterOption]) -> Filter {
 }
 
 #[must_use]
-pub fn build_filters(data: &FilterData) -> Vec<Filter> {
+pub(crate) fn build_filters(data: &FilterData) -> Vec<Filter> {
     let mut filters = vec![Filter::Header {
         name: HEADER.to_owned(),
     }];
@@ -57,7 +57,7 @@ pub fn build_filters(data: &FilterData) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected_path(data: &FilterData, changes: &[FilterChange]) -> Option<String> {
+pub(crate) fn selected_path(data: &FilterData, changes: &[FilterChange]) -> Option<String> {
     for (index, (_, options)) in groups(data).into_iter().enumerate() {
         let position = i32::try_from(index).unwrap_or(i32::MAX) + 1;
         let Some(change) = changes.iter().find(|change| change.position == position) else {
@@ -109,7 +109,7 @@ mod tests {
     fn filters_skip_empty_groups_and_keep_the_all_option() {
         let filters = build_filters(&data());
         assert_eq!(filters.len(), 4);
-        match &filters[2] {
+        match filters.get(2).unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Thể loại");
                 assert_eq!(
@@ -117,7 +117,13 @@ mod tests {
                     &vec![ALL.to_owned(), "Adult".to_owned(), "Fantasy".to_owned()]
                 );
             }
-            _ => panic!("expected a select"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("expected a select"),
         }
     }
 

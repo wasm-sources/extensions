@@ -303,7 +303,7 @@ impl Source for MangaDenizi {
             _ => self.fetch_to_file(&url).await?,
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -411,7 +411,11 @@ impl ChapterDto {
     fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let number = match &self.number {
             Value::String(value) => value.clone(),
-            other => other.to_string(),
+            other @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::Array(_)
+            | Value::Object(_)) => other.to_string(),
         };
         let mut name = format!("Bölüm {number}");
         if let Some(title) = self

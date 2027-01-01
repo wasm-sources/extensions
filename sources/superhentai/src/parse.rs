@@ -12,7 +12,7 @@ static BACKGROUND_IMAGE_RE: LazyLock<Option<regex::Regex>> =
 static DATE_PUBLISHED_RE: LazyLock<Option<regex::Regex>> =
     LazyLock::new(|| regex::Regex::new(r#""datePublished":"([^"]+)""#).ok());
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let item_sel = parse_selector("div.thumb > a[href][title]")?;
     let image_sel = parse_selector(".image")?;
     let host = base.host_str().unwrap_or("");
@@ -56,7 +56,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, url: String) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, url: String) -> Result<SManga, SourceError> {
     let article_sel = parse_selector("#cn-article")?;
     let article = doc
         .select(&article_sel)
@@ -92,7 +92,7 @@ pub fn parse_details(doc: &Html, url: String) -> Result<SManga, SourceError> {
     })
 }
 
-pub fn parse_chapter_date(doc: &Html) -> i64 {
+pub(crate) fn parse_chapter_date(doc: &Html) -> i64 {
     let Ok(sel) = parse_selector("script.yoast-schema-graph") else {
         return 0;
     };
@@ -109,7 +109,7 @@ pub fn parse_chapter_date(doc: &Html) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let img_sel = parse_selector("#cn-article .description .gallery img")?;
     Ok(doc
         .select(&img_sel)
@@ -123,7 +123,7 @@ pub fn parse_page_list(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError>
         .collect())
 }
 
-pub fn chapter_of(manga: &SManga, date_upload: i64) -> SChapter {
+pub(crate) fn chapter_of(manga: &SManga, date_upload: i64) -> SChapter {
     SChapter {
         url: manga.url.clone(),
         name: "Capítulo único".to_owned(),

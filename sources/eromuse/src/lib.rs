@@ -248,7 +248,7 @@ impl Source for EroMuse {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -285,7 +285,7 @@ mod tests {
         let filters = source.filters().await?;
         assert_eq!(filters.len(), 4);
         assert!(matches!(
-            &filters[2],
+            filters.get(2).expect("expected test fixture entry"),
             Filter::Select { name, values, .. } if name == "Album" && values.len() == 73
         ));
         Ok(())

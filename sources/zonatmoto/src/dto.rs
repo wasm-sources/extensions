@@ -5,62 +5,62 @@ use serde::Deserialize;
 const HOST_OFFSET_SECONDS: i32 = 7 * 3600;
 
 #[derive(Deserialize)]
-pub struct ListingResponse {
+pub(crate) struct ListingResponse {
     #[serde(default)]
     pub data: Option<ListingData>,
 }
 
 #[derive(Deserialize)]
-pub struct ListingData {
+pub(crate) struct ListingData {
     pub items: Vec<Manga>,
     #[serde(default)]
     pub pagination: Option<Pagination>,
 }
 
 #[derive(Deserialize)]
-pub struct TopViewsResponse {
+pub(crate) struct TopViewsResponse {
     #[serde(default)]
     pub data: Option<TopViewsData>,
 }
 
 #[derive(Deserialize)]
-pub struct TopViewsData {
+pub(crate) struct TopViewsData {
     pub items: Vec<Manga>,
 }
 
 #[derive(Deserialize)]
-pub struct SingleMangaResponse {
+pub(crate) struct SingleMangaResponse {
     #[serde(default)]
     pub data: Option<Manga>,
 }
 
 #[derive(Deserialize)]
-pub struct SingleChapterResponse {
+pub(crate) struct SingleChapterResponse {
     #[serde(default)]
     pub data: Option<SingleData>,
 }
 
 #[derive(Deserialize)]
-pub struct SingleData {
+pub(crate) struct SingleData {
     #[serde(default)]
     pub chapter: Option<ChapterDetails>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListResponse {
+pub(crate) struct ChapterListResponse {
     #[serde(default)]
     pub data: Option<ChapterListData>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListData {
+pub(crate) struct ChapterListData {
     pub items: Vec<ChapterItem>,
     #[serde(default)]
     pub pagination: Option<Pagination>,
 }
 
 #[derive(Deserialize)]
-pub struct Pagination {
+pub(crate) struct Pagination {
     #[serde(default)]
     has_next: bool,
     #[serde(default)]
@@ -69,18 +69,18 @@ pub struct Pagination {
 
 impl Pagination {
     #[must_use]
-    pub fn has_next(&self) -> bool {
+    pub(crate) fn has_next(&self) -> bool {
         self.has_next
     }
 
     #[must_use]
-    pub fn total_pages(&self) -> i32 {
+    pub(crate) fn total_pages(&self) -> i32 {
         self.total_pages
     }
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     slug: String,
     title: String,
     #[serde(default)]
@@ -102,7 +102,7 @@ struct Author {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     pub id: i64,
     chapter_number: String,
     title: String,
@@ -113,7 +113,7 @@ pub struct ChapterItem {
 
 impl ChapterItem {
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let clean_title = self.title.trim();
         let mut name = format!("#{}", self.chapter_number);
         if !clean_title.is_empty() {
@@ -131,19 +131,19 @@ impl ChapterItem {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDetails {
+pub(crate) struct ChapterDetails {
     jit: String,
     images: Vec<ChapterImage>,
 }
 
 impl ChapterDetails {
     #[must_use]
-    pub fn jit(&self) -> &str {
+    pub(crate) fn jit(&self) -> &str {
         &self.jit
     }
 
     #[must_use]
-    pub fn images_sorted(&self) -> Vec<String> {
+    pub(crate) fn images_sorted(&self) -> Vec<String> {
         let mut images: Vec<&ChapterImage> = self.images.iter().collect();
         images.sort_by_key(|image| image.page_number);
         images.iter().map(|image| image.image_url.clone()).collect()
@@ -163,7 +163,7 @@ const CANCELLED: i32 = 198;
 
 impl Manga {
     #[must_use]
-    pub fn to_smanga(&self, genres: &[(&str, &str)], uploads_url: &str) -> Option<SManga> {
+    pub(crate) fn to_smanga(&self, genres: &[(&str, &str)], uploads_url: &str) -> Option<SManga> {
         let slug = self.slug.trim();
         if slug.is_empty() {
             return None;
@@ -235,7 +235,7 @@ fn parse_status(status: Option<&[i32]>) -> i32 {
 }
 
 #[must_use]
-pub fn thumbnail(cover: Option<&str>, uploads_url: &str) -> Option<String> {
+pub(crate) fn thumbnail(cover: Option<&str>, uploads_url: &str) -> Option<String> {
     let path = cover.map_or("", str::trim);
     if path.is_empty() {
         return None;
@@ -247,7 +247,7 @@ pub fn thumbnail(cover: Option<&str>, uploads_url: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn release_millis(raw: Option<&str>) -> i64 {
+pub(crate) fn release_millis(raw: Option<&str>) -> i64 {
     let Some(raw) = raw else {
         return 0;
     };

@@ -1,7 +1,7 @@
 const INLINE_CHARS: &[char] = &['\\', '*', '_', '[', ']', '<'];
 const SETEXT_CHARS: &[char] = &['-', '=', ':', '|', '~'];
 
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let syntax = escape_syntax(text);
     escape_backticks(&syntax)
 }

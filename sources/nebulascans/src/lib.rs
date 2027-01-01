@@ -232,10 +232,11 @@ impl ChapterDto {
         let cleaned_title = self.titre.as_deref().map(|t| {
             let stripped = TITLE_NUM_RE
                 .as_ref()
-                .map_or(t.to_owned(), |re| re.replace(t, "").into_owned());
-            let collapsed = SPACES_RE.as_ref().map_or(stripped.clone(), |re| {
-                re.replace_all(&stripped, " ").into_owned()
-            });
+                .map_or_else(|| t.to_owned(), |re| re.replace(t, "").into_owned());
+            let collapsed = SPACES_RE.as_ref().map_or_else(
+                || stripped.clone(),
+                |re| re.replace_all(&stripped, " ").into_owned(),
+            );
             collapsed.trim().to_owned()
         });
         let name = match cleaned_title.as_deref().filter(|t| !t.is_empty()) {

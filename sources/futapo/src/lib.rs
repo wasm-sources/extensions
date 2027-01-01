@@ -69,8 +69,13 @@ impl Futapo {
         };
         let response = self.net.send(request).await?;
         if response.code == 403
-            && String::from_utf8_lossy(&response.body[..response.body.len().min(8192)])
-                .contains("lsrecaptcha-form")
+            && String::from_utf8_lossy(
+                response
+                    .body
+                    .get(..response.body.len().min(8192))
+                    .ok_or_else(|| SourceError::Other("invalid body index".to_owned()))?,
+            )
+            .contains("lsrecaptcha-form")
         {
             return Err(other(
                 "Open in WebView from Browse to pass the site's bot check",

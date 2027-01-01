@@ -6,7 +6,7 @@ use scraper::Html;
 
 use crate::html::parse_selector;
 
-pub fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let scripts = parse_selector("script")?;
     let script = doc
         .select(&scripts)
@@ -54,8 +54,14 @@ mod tests {
         );
         let pages = parse_pages(&doc).expect("pages");
         assert_eq!(pages.len(), 2);
-        assert_eq!(pages[0].image_url.as_deref(), Some("https://cdn/1.jpg"));
-        assert_eq!(pages[1].image_url.as_deref(), Some("https://cdn/2.jpg"));
+        assert_eq!(
+            pages.first().unwrap().image_url.as_deref(),
+            Some("https://cdn/1.jpg")
+        );
+        assert_eq!(
+            pages.get(1).unwrap().image_url.as_deref(),
+            Some("https://cdn/2.jpg")
+        );
     }
 
     #[test]

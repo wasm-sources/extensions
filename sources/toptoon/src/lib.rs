@@ -69,7 +69,11 @@ impl ComicDto {
     fn thumbnail_url(&self) -> Option<String> {
         let value = match &self.thumbnail.standard {
             Value::Array(values) => values.first()?,
-            value => value,
+            value @ (Value::Null
+            | Value::Bool(_)
+            | Value::Number(_)
+            | Value::String(_)
+            | Value::Object(_)) => value,
         };
         let path = value.as_str()?;
         Url::parse(IMAGE_HOST).ok()?.join(path).ok().map(Into::into)
@@ -520,7 +524,7 @@ impl Source for Toptoon {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -563,8 +567,8 @@ mod tests {
             .map(|comic| comic.id.as_str())
             .collect::<Vec<_>>();
         assert_eq!(ids, ["1", "2"]);
-        assert_eq!(catalog.0[0].pub_date(), "0");
-        assert_eq!(catalog.0[1].pub_date(), "2026-01-01 00:00:00");
+        assert_eq!(catalog.0.first().unwrap().pub_date(), "0");
+        assert_eq!(catalog.0.get(1).unwrap().pub_date(), "2026-01-01 00:00:00");
     }
 
     #[test]

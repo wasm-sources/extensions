@@ -442,7 +442,7 @@ impl Source for ComplexBowler {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -500,8 +500,8 @@ mod tests {
             r#"<ul class="chapter-list"><li><a href="/tsubasa/rsf1">Ch. 1</a></li><li><a href="https://other.example/ch/2">Ch. 2</a></li></ul>"#,
         );
         let chapters = chapter_list(&document).unwrap();
-        assert_eq!(chapters[0].url, "/tsubasa/rsf1");
-        assert_eq!(chapters[1].url, "https://other.example/ch/2");
-        assert_eq!(chapters[0].name, "Ch. 1");
+        assert_eq!(chapters.first().unwrap().url, "/tsubasa/rsf1");
+        assert_eq!(chapters.get(1).unwrap().url, "https://other.example/ch/2");
+        assert_eq!(chapters.first().unwrap().name, "Ch. 1");
     }
 }

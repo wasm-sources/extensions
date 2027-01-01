@@ -1,13 +1,13 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct FoldersDto {
+pub(crate) struct FoldersDto {
     pub folders: Vec<FolderDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct FolderDto {
+pub(crate) struct FolderDto {
     pub link: String,
     pub name: String,
     pub artist_list: String,
@@ -17,6 +17,6 @@ pub struct FolderDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagDto {
+pub(crate) struct TagDto {
     pub tag: String,
 }

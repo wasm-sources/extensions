@@ -1,22 +1,22 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ApiResponse {
+pub(crate) struct ApiResponse {
     pub data: ApiData,
 }
 
 #[derive(Deserialize)]
-pub struct ApiData {
+pub(crate) struct ApiData {
     pub chapter: Vec<ApiPageData>,
 }
 
 #[derive(Deserialize)]
-pub struct ApiPageData {
+pub(crate) struct ApiPageData {
     pub images: Vec<ApiImage>,
 }
 
 #[derive(Deserialize)]
-pub struct ApiImage {
+pub(crate) struct ApiImage {
     pub path: String,
     pub key: String,
 }

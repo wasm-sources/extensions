@@ -39,7 +39,7 @@ fn document(r: &Response) -> Result<(Html, Url), SourceError> {
     ))
 }
 
-pub fn list(r: &Response) -> Result<MangasPage, SourceError> {
+pub(crate) fn list(r: &Response) -> Result<MangasPage, SourceError> {
     let (doc, base) = document(r)?;
     let a = css("a")?;
     let img = css("img")?;
@@ -71,7 +71,7 @@ pub fn list(r: &Response) -> Result<MangasPage, SourceError> {
     })
 }
 
-pub fn update(manga: SManga, r: &Response, show: bool) -> Result<MangaUpdate, SourceError> {
+pub(crate) fn update(manga: SManga, r: &Response, show: bool) -> Result<MangaUpdate, SourceError> {
     let (doc, base) = document(r)?;
     let card = doc
         .select(&css("#main .card-body")?)
@@ -285,7 +285,11 @@ fn chapters(doc: &Html, slug: Option<&str>, show: bool) -> Result<Vec<SChapter>,
         .collect::<Vec<_>>();
     if nums.len() >= 3 {
         nums.sort_by(f32::total_cmp);
-        let ceiling = nums[nums.len() / 2] * 10. + 100.;
+        let ceiling = *nums
+            .get(nums.len() / 2)
+            .ok_or_else(|| SourceError::Other("invalid nums index".to_owned()))?
+            * 10.
+            + 100.;
         chapters.retain(|c| c.chapter_number <= ceiling);
     }
     Ok(chapters)

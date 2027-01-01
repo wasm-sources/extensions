@@ -17,7 +17,7 @@ static NEXT_DATA_SEL: LazyLock<Option<Selector>> =
     LazyLock::new(|| Selector::parse("script#__NEXT_DATA__").ok());
 
 #[must_use]
-pub fn extract_next_js(html: &str, keys: &[&str]) -> Option<Value> {
+pub(crate) fn extract_next_js(html: &str, keys: &[&str]) -> Option<Value> {
     let doc = Html::parse_document(html);
     let mut chunk_cache = HashMap::new();
     let mut model_cache = HashMap::new();
@@ -43,7 +43,7 @@ fn find_object(value: &Value, keys: &[&str]) -> Option<Value> {
             map.values().find_map(|child| find_object(child, keys))
         }
         Value::Array(items) => items.iter().find_map(|child| find_object(child, keys)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -133,7 +133,7 @@ fn extract_rsc_payloads(
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             pos += 1;
             let Some(rel_comma) = body[pos..].find(',') else {
                 break;
@@ -248,7 +248,7 @@ fn resolve_refs(
             resolve_string_ref(s, chunk_cache, model_cache, resolving)
                 .unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
     }
 }
 
@@ -319,7 +319,7 @@ fn walk_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                 segment.parse::<usize>().ok().and_then(|idx| items.get(idx))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -338,13 +338,13 @@ fn resolve_map_ref(
     let mut out = Map::new();
     for entry in entries {
         let resolved = resolve_refs(entry, chunk_cache, model_cache, &guard);
-        let Some(pair) = resolved.as_array().filter(|p| p.len() == 2) else {
+        let Some([raw_key, value]) = resolved.as_array().map(Vec::as_slice) else {
             continue;
         };
-        let key = pair[0]
+        let key = raw_key
             .as_str()
-            .map_or_else(|| pair[0].to_string(), str::to_owned);
-        out.insert(key, pair[1].clone());
+            .map_or_else(|| raw_key.to_string(), str::to_owned);
+        out.insert(key, value.clone());
     }
     Some(Value::Object(out))
 }
@@ -372,15 +372,27 @@ mod tests {
     fn extracts_the_first_object_with_the_required_keys() {
         let html = r#"<html><body><script>self.__next_f.push([1,"1:T5,hello2:{\"slug\":\"demo\",\"url\":\"$1\",\"chapters\":[{\"numero\":1}]}"])</script></body></html>"#;
         let found = extract_next_js(html, &["url", "chapters"]).unwrap();
-        assert_eq!(found["url"], "hello");
-        assert_eq!(found["chapters"][0]["numero"], 1);
+        assert_eq!(*found.get("url").unwrap(), "hello");
+        assert_eq!(
+            *found
+                .get("chapters")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("numero")
+                .unwrap(),
+            1
+        );
     }
 
     #[test]
     fn extracts_from_the_pages_router_payload() {
         let html = r#"<html><body><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"initialPages":["https://x/1.jpg"]}}}</script></body></html>"#;
         let found = extract_next_js(html, &["initialPages"]).unwrap();
-        assert_eq!(found["initialPages"][0], "https://x/1.jpg");
+        assert_eq!(
+            *found.get("initialPages").unwrap().get(0).unwrap(),
+            "https://x/1.jpg"
+        );
     }
 
     #[test]

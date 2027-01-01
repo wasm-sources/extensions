@@ -18,7 +18,7 @@ const ARTIST_LABEL: &str = "الرسام";
 const CHAPTER_PREFIX: &str = "الفصل ";
 const BASE_URL: &str = "https://mangadar.com";
 
-pub fn listing(body: &str, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn listing(body: &str, base: &Url) -> Result<MangasPage, SourceError> {
     let doc = Html::parse_document(body);
     let anchors = selector(r#"a[href*="/manga/"]"#)?;
     let mut seen = HashSet::new();
@@ -80,7 +80,7 @@ fn image_url(root: ElementRef, base: &Url) -> Option<String> {
         .map(String::from)
 }
 
-pub fn details(body: &str) -> Result<SManga, SourceError> {
+pub(crate) fn details(body: &str) -> Result<SManga, SourceError> {
     let doc = Html::parse_document(body);
     let root = doc.root_element();
     let description = first_content(root, r#"meta[name="description"]"#)?;
@@ -143,7 +143,7 @@ fn info_rows(root: ElementRef) -> Result<(Option<String>, Option<String>), Sourc
     Ok((author, artist))
 }
 
-pub fn chapters(body: &str) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn chapters(body: &str) -> Result<Vec<SChapter>, SourceError> {
     let doc = Html::parse_document(body);
     let containers = selector("div[x-data]")?;
     for container in doc.select(&containers) {
@@ -221,7 +221,7 @@ fn primitive_text(value: &Value) -> Option<String> {
     }
 }
 
-pub fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
     let doc = Html::parse_document(body);
     let images = selector(".reader-page img")?;
     Ok(doc
@@ -244,7 +244,7 @@ pub fn pages(body: &str) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn search_results(body: &[u8]) -> Result<MangasPage, SourceError> {
+pub(crate) fn search_results(body: &[u8]) -> Result<MangasPage, SourceError> {
     let result: SearchResponse = serde_json::from_slice(body)
         .map_err(|error| SourceError::Other(format!("invalid search JSON: {error}")))?;
     let mangas = result
@@ -311,7 +311,13 @@ fn visible_text(root: ElementRef) -> String {
     root.descendants()
         .filter_map(|node| match node.value() {
             Node::Text(text) if !inside_raw_text(node) => Some(text.to_string()),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Text(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<Vec<_>>()
         .join(" ")
@@ -344,9 +350,9 @@ mod tests {
             r#"[[1, "12", "https://mangadar.com/x/", 1700000000, 1], [2, "13", "", 1, 1], [3]]"#;
         let chapters = parse_rows(rows).unwrap_or_default();
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].url, "/x/");
-        assert_eq!(chapters[0].name, "الفصل 12");
-        assert_eq!(chapters[0].chapter_number, 12.0);
-        assert_eq!(chapters[0].date_upload, 1_700_000_000_000);
+        assert_eq!(chapters.first().unwrap().url, "/x/");
+        assert_eq!(chapters.first().unwrap().name, "الفصل 12");
+        assert_eq!(chapters.first().unwrap().chapter_number, 12.0);
+        assert_eq!(chapters.first().unwrap().date_upload, 1_700_000_000_000);
     }
 }

@@ -371,7 +371,7 @@ impl Source for ImperioManhwa {
         Ok(Url::parse(input).is_ok_and(|u| self.path(&u).is_some()))
     }
     async fn resolve(&self, input: &str) -> Result<ResolvedResource> {
-        let target = Url::parse(input).map_err(|_| SourceError::NotFound)?;
+        let target = Url::parse(input).map_err(|_error| SourceError::NotFound)?;
         Ok(ResolvedResource::Manga {
             manga: self.by_url(&target).await?.ok_or(SourceError::NotFound)?,
             chapter: None,
@@ -386,7 +386,7 @@ impl Source for ImperioManhwa {
     async fn fetch_image(&self, page: &Page, progress: Option<ProgressTx>) -> Result<Fetched> {
         let image = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

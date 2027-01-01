@@ -15,21 +15,21 @@ const TAG_LANGUAGE: i32 = 21;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
-pub const CONTENT_RATINGS: &[(&str, &str)] = &[("s", "G"), ("q", "R15+"), ("e", "R18+")];
+pub(crate) const CONTENT_RATINGS: &[(&str, &str)] = &[("s", "G"), ("q", "R15+"), ("e", "R18+")];
 
 #[derive(Deserialize)]
-pub struct BookList {
+pub(crate) struct BookList {
     pub pools: Page<Pool>,
     pub series: Page<Series>,
 }
 
 #[derive(Deserialize)]
-pub struct Page<T> {
+pub(crate) struct Page<T> {
     pub data: Vec<T>,
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     id: String,
     name: String,
     #[serde(rename = "sample_url", default)]
@@ -39,18 +39,18 @@ pub struct Series {
 }
 
 #[derive(Deserialize)]
-pub struct GraphQlResponse<T> {
+pub(crate) struct GraphQlResponse<T> {
     pub data: Option<T>,
     pub errors: Option<Vec<GraphQlError>>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQlError {
+pub(crate) struct GraphQlError {
     pub message: String,
 }
 
 #[derive(Serialize)]
-pub struct GraphQlRequest<'a, V> {
+pub(crate) struct GraphQlRequest<'a, V> {
     #[serde(rename = "operationName")]
     pub operation_name: &'a str,
     pub query: &'a str,
@@ -58,19 +58,19 @@ pub struct GraphQlRequest<'a, V> {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesData {
+pub(crate) struct SeriesData {
     #[serde(rename = "seriesV2")]
     pub series: Option<SeriesDetails>,
 }
 
 #[derive(Serialize)]
-pub struct SeriesVariables<'a> {
+pub(crate) struct SeriesVariables<'a> {
     #[serde(rename = "seriesId")]
     pub series_id: &'a str,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesDetails {
+pub(crate) struct SeriesDetails {
     name: String,
     #[serde(rename = "nameJa", default)]
     name_ja: Option<String>,
@@ -90,19 +90,19 @@ pub struct SeriesDetails {
 }
 
 #[derive(Deserialize)]
-pub struct CoverPool {
+pub(crate) struct CoverPool {
     #[serde(rename = "coverPost", default)]
     cover_post: Option<CoverPost>,
 }
 
 #[derive(Deserialize)]
-pub struct CoverPost {
+pub(crate) struct CoverPost {
     #[serde(rename = "previewUrl", default)]
     preview_url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPool {
+pub(crate) struct SeriesPool {
     id: String,
     #[serde(rename = "nameEn", default)]
     name_en: Option<String>,
@@ -120,7 +120,7 @@ pub struct SeriesPool {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesTag {
+pub(crate) struct SeriesTag {
     #[serde(rename = "tagType")]
     kind: i32,
     #[serde(rename = "nameEn", default)]
@@ -137,7 +137,7 @@ impl SeriesTag {
 }
 
 #[derive(Deserialize)]
-pub struct Pool {
+pub(crate) struct Pool {
     id: String,
     name: Option<String>,
     #[serde(rename = "name_ja", default)]
@@ -167,7 +167,7 @@ pub struct Pool {
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     #[serde(rename = "type")]
     kind: i32,
     #[serde(rename = "name_en", default)]
@@ -185,7 +185,7 @@ impl Tag {
 }
 
 #[derive(Deserialize)]
-pub struct Post {
+pub(crate) struct Post {
     #[serde(default)]
     pub sequence: Option<i32>,
     #[serde(rename = "file_url", default)]
@@ -221,7 +221,7 @@ fn markdown_text(text: Option<&str>) -> Option<String> {
 }
 
 impl Series {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/series/{}", self.id),
             title: Some(self.name.clone()),
@@ -237,14 +237,14 @@ impl Series {
 }
 
 impl SeriesDetails {
-    pub fn books(&self) -> Vec<&SeriesPool> {
+    pub(crate) fn books(&self) -> Vec<&SeriesPool> {
         self.pools
             .iter()
             .filter(|pool| pool.status != "deleted" && !pool.is_blacklisted)
             .collect()
     }
 
-    pub fn to_details(&self, manga: &SManga, logged_in: bool) -> SManga {
+    pub(crate) fn to_details(&self, manga: &SManga, logged_in: bool) -> SManga {
         let visible = self.books();
         let mut tags: Vec<(i32, String)> = self
             .tags
@@ -306,7 +306,7 @@ impl SeriesDetails {
             .and_then(|post| post.preview_url.clone())
     }
 
-    pub fn to_s_chapter_list(&self) -> Vec<SChapter> {
+    pub(crate) fn to_s_chapter_list(&self) -> Vec<SChapter> {
         let mut books = self.books();
         books.sort_by_key(|pool| std::cmp::Reverse(pool.sequence));
         books.iter().map(|pool| pool.to_s_chapter()).collect()
@@ -334,6 +334,7 @@ impl SeriesPool {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 (ADR-010)"
 )]
@@ -342,7 +343,7 @@ fn sequence_number(sequence: i32) -> f32 {
 }
 
 impl Pool {
-    pub fn to_smanga(&self) -> Option<SManga> {
+    pub(crate) fn to_smanga(&self) -> Option<SManga> {
         self.name.as_ref().map(|name| SManga {
             url: format!("/books/{}", self.id),
             title: Some(name.clone()),
@@ -352,7 +353,7 @@ impl Pool {
         })
     }
 
-    pub fn to_details(&self, manga: &SManga) -> Result<SManga, SourceError> {
+    pub(crate) fn to_details(&self, manga: &SManga) -> Result<SManga, SourceError> {
         let title = self
             .name
             .clone()
@@ -405,7 +406,7 @@ impl Pool {
                 .collect::<Vec<_>>(),
         );
         Ok(SManga {
-            title: Some(title.clone()),
+            title: Some(title),
             thumbnail_url: self
                 .sample_url
                 .clone()
@@ -419,7 +420,7 @@ impl Pool {
         })
     }
 
-    pub fn to_s_chapter(&self) -> SChapter {
+    pub(crate) fn to_s_chapter(&self) -> SChapter {
         SChapter {
             url: format!("/books/{}", self.id),
             name: "Book".to_owned(),

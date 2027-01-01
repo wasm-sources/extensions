@@ -264,12 +264,14 @@ impl Siimanga {
         if cached.key != key {
             return None;
         }
-        cached
+        let result = cached
             .urls
             .iter()
             .find(|url| url.path() == expired.path())
             .filter(|url| url.query() != expired.query() && is_signed(url, (self.now)()))
-            .cloned()
+            .cloned();
+        drop(guard);
+        result
     }
 }
 
@@ -467,7 +469,7 @@ fn selected(
         .and_then(|state| usize::try_from(state).ok())
         .filter(|state| *state < pairs.len())
         .unwrap_or(default);
-    pairs[state].1
+    pairs.get(state).map_or("", |pair| pair.1)
 }
 
 #[async_trait]
@@ -631,7 +633,7 @@ impl Source for Siimanga {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_signed(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

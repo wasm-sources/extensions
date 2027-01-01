@@ -162,7 +162,8 @@ fn select_value<'a>(
         .and_then(|change| change.select_state)
         .and_then(|state| usize::try_from(state).ok())
         .and_then(|index| values.get(index))
-        .map_or(values[0].1, |(_, value)| *value)
+        .or_else(|| values.first())
+        .map_or("", |(_, value)| *value)
 }
 
 fn select_filter(name: &str, values: &[(&str, &str)]) -> Filter {
@@ -367,7 +368,7 @@ impl Source for Kuaikanmanhua {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

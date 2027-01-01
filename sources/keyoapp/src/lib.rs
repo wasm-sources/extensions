@@ -594,7 +594,7 @@ impl Source for Keyoapp {
                 FilterCache::V2Groups(groups) => Self::v2_filters(&groups),
             });
         }
-        let _ = self.load_filters().await;
+        let _preload = self.load_filters().await;
         let mut list = match self.config.variant {
             Variant::V1 | Variant::Livewire => Self::v1_base_filters(None),
             Variant::V2 => Vec::new(),
@@ -671,7 +671,7 @@ impl Source for Keyoapp {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -7,7 +7,7 @@ const PREF_PASSWORD: &str = "toonbr_password";
 const WARNING: &str =
     "⚠️ Os dados inseridos nessa seção serão usados somente para realizar o login na fonte";
 
-pub struct Settings {
+pub(crate) struct Settings {
     email: Mutex<String>,
     password: Mutex<String>,
 }
@@ -29,14 +29,14 @@ fn edit_text(key: &str, title: &str, summary: &str, message: &str, current: &str
 
 impl Settings {
     #[must_use]
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             email: Mutex::new(String::new()),
             password: Mutex::new(String::new()),
         }
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let PrefValue::Text(text) = value else {
             return;
         };
@@ -56,7 +56,7 @@ impl Settings {
     }
 
     #[must_use]
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let email = self
             .email
             .lock()
@@ -96,11 +96,11 @@ mod tests {
         settings.set(1, PrefValue::Text("secret".to_owned()));
         let preferences = settings.preferences();
         assert!(matches!(
-            &preferences[0],
+            preferences.first().unwrap(),
             Preference::EditTextPreference { current_value: Some(value), .. } if value == "a@b.c"
         ));
         assert!(matches!(
-            &preferences[1],
+            preferences.get(1).unwrap(),
             Preference::EditTextPreference { current_value: Some(value), .. } if value == "secret"
         ));
     }

@@ -409,7 +409,7 @@ impl Source for SanyTeam {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -442,22 +442,35 @@ impl SanyTeam {
                 has_next_page: false,
             });
         };
-        if path.len() == 2 && path[0] == "genre" {
+        if path.len() == 2 && *path.first().ok_or(SourceError::NotFound)? == "genre" {
             return self
-                .manga_list(&format!("genre/{}", path[1]), page, &[])
+                .manga_list(
+                    &format!("genre/{}", *path.get(1).ok_or(SourceError::NotFound)?),
+                    page,
+                    &[],
+                )
                 .await;
         }
-        let series_path = if path.len() == 2 && path[0] == "manga" {
-            Some(format!("/manga/{}/", path[1]))
-        } else if path.len() == 1 {
-            let (doc, base) = self.get_doc(format!("{BASE_URL}/{}/", path[0])).await?;
-            let link_sel = parse_selector(".sbdbti a[href*=/manga/]")?;
-            doc.select(&link_sel)
-                .next()
-                .map(|link| strip_domain(&abs_url(&base, link, "href")))
-        } else {
-            None
-        };
+        let series_path =
+            if path.len() == 2 && *path.first().ok_or(SourceError::NotFound)? == "manga" {
+                Some(format!(
+                    "/manga/{}/",
+                    *path.get(1).ok_or(SourceError::NotFound)?
+                ))
+            } else if path.len() == 1 {
+                let (doc, base) = self
+                    .get_doc(format!(
+                        "{BASE_URL}/{}/",
+                        *path.first().ok_or(SourceError::NotFound)?
+                    ))
+                    .await?;
+                let link_sel = parse_selector(".sbdbti a[href*=/manga/]")?;
+                doc.select(&link_sel)
+                    .next()
+                    .map(|link| strip_domain(&abs_url(&base, link, "href")))
+            } else {
+                None
+            };
         let Some(series_path) = series_path else {
             return Ok(MangasPage {
                 mangas: Vec::new(),

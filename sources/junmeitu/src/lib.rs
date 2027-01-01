@@ -20,13 +20,13 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://meijuntu.com";
 const SOURCE_ID: i64 = 4_721_197_766_605_490_540;
 
-const CATEGORIES: &[(&str, &str)] = &[
+const CATEGORIES: &[(&str, &str); 4] = &[
     ("beauty", "6"),
     ("handsome", "5"),
     ("news", "30"),
     ("street", "32"),
 ];
-const SORTS: &[(&str, &str)] = &[("default", "index"), ("hot", "hot")];
+const SORTS: &[(&str, &str); 2] = &[("default", "index"), ("hot", "hot")];
 
 #[derive(Deserialize)]
 struct Dto {
@@ -76,11 +76,11 @@ impl SearchState {
     }
 
     fn category(&self) -> (&'static str, &'static str) {
-        CATEGORIES[self.category]
+        *CATEGORIES.get(self.category).unwrap_or(&CATEGORIES[0])
     }
 
     fn sort(&self) -> (&'static str, &'static str) {
-        SORTS[self.sort]
+        *SORTS.get(self.sort).unwrap_or(&SORTS[0])
     }
 }
 
@@ -396,7 +396,7 @@ impl Source for Junmeitu {
         };
         let fetched = self.fetch_bytes(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -560,7 +560,7 @@ fn parse_chapter(doc: &Html, base: &Url, request_url: &str) -> Result<SChapter, 
     );
     let date_text = date_text
         .split_once("日期:")
-        .map_or(date_text.trim(), |(_, rest)| rest.trim());
+        .map_or_else(|| date_text.trim(), |(_, rest)| rest.trim());
 
     Ok(SChapter {
         url,
@@ -619,7 +619,10 @@ fn replace_segment(url: &Url, index: usize, value: &str) -> Result<Url, SourceEr
         )));
     }
     let mut next = segments;
-    value.clone_into(&mut next[index]);
+    value.clone_into(
+        next.get_mut(index)
+            .ok_or_else(|| SourceError::Other("invalid next index".to_owned()))?,
+    );
     let mut out = url.clone();
     {
         let mut path = out

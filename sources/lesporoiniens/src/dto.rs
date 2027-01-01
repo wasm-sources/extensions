@@ -4,13 +4,13 @@ use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 
 #[derive(Deserialize)]
-pub struct ConfigResponse {
+pub(crate) struct ConfigResponse {
     #[serde(rename = "LOCAL_SERIES_FILES")]
     pub local_series_files: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesData {
+pub(crate) struct SeriesData {
     pub title: String,
     pub description: Option<String>,
     pub artist: Option<String>,
@@ -25,7 +25,7 @@ pub struct SeriesData {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterData {
+pub(crate) struct ChapterData {
     pub title: Option<String>,
     pub volume: Option<String>,
     #[serde(rename = "last_updated", default, deserialize_with = "safe_long")]
@@ -36,17 +36,17 @@ pub struct ChapterData {
 }
 
 #[derive(Deserialize)]
-pub struct LocalReaderData {
+pub(crate) struct LocalReaderData {
     pub series: LocalSeriesData,
 }
 
 #[derive(Deserialize)]
-pub struct LocalSeriesData {
+pub(crate) struct LocalSeriesData {
     pub chapters: Option<Value>,
 }
 
 #[derive(Deserialize)]
-pub struct PageData {
+pub(crate) struct PageData {
     pub link: String,
 }
 
@@ -58,11 +58,13 @@ where
     Ok(match value {
         Value::Number(number) => number.as_i64().unwrap_or(0),
         Value::String(text) => text.parse::<i64>().unwrap_or(0),
-        _ => 0,
+        Value::Null | Value::Bool(_) | Value::Array(_) | Value::Object(_) => 0,
     })
 }
 
-pub fn chapter_map(value: Option<&Value>) -> Result<Vec<(String, ChapterData)>, serde_json::Error> {
+pub(crate) fn chapter_map(
+    value: Option<&Value>,
+) -> Result<Vec<(String, ChapterData)>, serde_json::Error> {
     let Some(value) = value else {
         return Ok(Vec::new());
     };
@@ -81,15 +83,15 @@ pub fn chapter_map(value: Option<&Value>) -> Result<Vec<(String, ChapterData)>, 
                 ))
             })
             .collect(),
-        _ => Ok(Vec::new()),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Ok(Vec::new()),
     }
 }
 
-pub fn manga_url(series: &SeriesData) -> String {
+pub(crate) fn manga_url(series: &SeriesData) -> String {
     format!("/{}", to_slug(Some(&series.title)))
 }
 
-pub fn to_smanga(series: &SeriesData) -> SManga {
+pub(crate) fn to_smanga(series: &SeriesData) -> SManga {
     SManga {
         url: manga_url(series),
         title: Some(series.title.clone()),
@@ -104,7 +106,7 @@ pub fn to_smanga(series: &SeriesData) -> SManga {
     }
 }
 
-pub fn to_detailed_smanga(series: &SeriesData) -> SManga {
+pub(crate) fn to_detailed_smanga(series: &SeriesData) -> SManga {
     let base_description = series
         .description
         .clone()
@@ -144,7 +146,7 @@ pub fn to_detailed_smanga(series: &SeriesData) -> SManga {
     }
 }
 
-pub fn to_slug(input: Option<&str>) -> String {
+pub(crate) fn to_slug(input: Option<&str>) -> String {
     let Some(input) = input else {
         return String::new();
     };
@@ -198,12 +200,12 @@ mod tests {
             serde_json::from_str(r#"{"1":{"title":"A"},"2":{"title":"B"}}"#).unwrap();
         let map = chapter_map(Some(&object)).unwrap();
         assert_eq!(map.len(), 2);
-        assert_eq!(map[1].1.title.as_deref(), Some("B"));
+        assert_eq!(map.get(1).unwrap().1.title.as_deref(), Some("B"));
 
         let array: Value = serde_json::from_str(r#"[{"title":"A"},{"title":"B"}]"#).unwrap();
         let map = chapter_map(Some(&array)).unwrap();
-        assert_eq!(map[0].1.title.as_deref(), Some("A"));
-        assert_eq!(map[1].1.title.as_deref(), Some("B"));
+        assert_eq!(map.first().unwrap().1.title.as_deref(), Some("A"));
+        assert_eq!(map.get(1).unwrap().1.title.as_deref(), Some("B"));
 
         assert!(chapter_map(None).unwrap().is_empty());
     }

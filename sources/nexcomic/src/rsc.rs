@@ -4,7 +4,7 @@ use ext_common::api::SourceError;
 use serde::de::DeserializeOwned;
 use serde_json::{Map, Value};
 
-pub struct Rsc {
+pub(crate) struct Rsc {
     chunks: HashMap<String, String>,
     models: HashMap<String, Value>,
 }
@@ -19,11 +19,16 @@ impl Rsc {
         let bytes = body.as_bytes();
         let mut pos = 0;
         while pos < bytes.len() {
-            let Some(offset) = bytes[pos..].iter().position(|byte| *byte == b':') else {
+            let Some(offset) = bytes
+                .get(pos..)
+                .and_then(|rest| rest.iter().position(|byte| *byte == b':'))
+            else {
                 break;
             };
             let colon = pos + offset;
-            let id = &bytes[pos..colon];
+            let Some(id) = bytes.get(pos..colon) else {
+                break;
+            };
             if id.is_empty() || !id.iter().all(u8::is_ascii_hexdigit) {
                 pos += 1;
                 continue;
@@ -33,7 +38,7 @@ impl Rsc {
             if pos >= bytes.len() {
                 break;
             }
-            if bytes[pos] == b'T' {
+            if bytes.get(pos) == Some(&b'T') {
                 match binary_chunk(body, pos + 1) {
                     Some((content, end)) => {
                         if let Ok(value) = serde_json::from_str::<Value>(content) {
@@ -72,7 +77,7 @@ impl Rsc {
                     .collect(),
             ),
             Value::String(text) => self.resolve_string(text, element, resolving),
-            other => other.clone(),
+            other @ (Value::Null | Value::Bool(_) | Value::Number(_)) => other.clone(),
         }
     }
 
@@ -148,13 +153,17 @@ impl Rsc {
         let mut map = Map::new();
         for pair in pairs {
             if let Value::Array(items) = pair
-                && items.len() == 2
+                && let [key_value, map_value] = items.as_slice()
             {
-                let key = match &items[0] {
+                let key = match &key_value {
                     Value::String(key) => key.clone(),
-                    other => other.to_string(),
+                    other @ (Value::Null
+                    | Value::Bool(_)
+                    | Value::Number(_)
+                    | Value::Array(_)
+                    | Value::Object(_)) => other.to_string(),
                 };
-                map.insert(key, items[1].clone());
+                map.insert(key, map_value.clone());
             }
         }
         Some(Value::Object(map))
@@ -210,7 +219,7 @@ fn walk(value: &Value, segment: &str) -> Option<Value> {
             };
             index.and_then(|index| items.get(index).cloned())
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -224,14 +233,14 @@ fn find_value<'a>(value: &'a Value, predicate: &dyn Fn(&Value) -> bool) -> Optio
     let children: Vec<&Value> = match value {
         Value::Object(map) => map.values().collect(),
         Value::Array(items) => items.iter().collect(),
-        _ => Vec::new(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Vec::new(),
     };
     children
         .into_iter()
         .find_map(|child| find_value(child, predicate))
 }
 
-pub fn extract<T: DeserializeOwned>(
+pub(crate) fn extract<T: DeserializeOwned>(
     body: &str,
     predicate: &dyn Fn(&Value) -> bool,
 ) -> Result<T, SourceError> {
@@ -264,8 +273,26 @@ mod tests {
             "1:{\"series\":[{\"slug\":\"one\"}],\"chapters\":[{\"id\":\"one:c1\"}]}\n",
         );
         let catalog: Value = extract(body, &catalog_predicate).expect("catalog");
-        assert_eq!(catalog["series"][0]["slug"], Value::from("one"));
-        assert_eq!(catalog["chapters"][0]["id"], Value::from("one:c1"));
+        assert_eq!(
+            *catalog
+                .get("series")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("slug")
+                .unwrap(),
+            Value::from("one")
+        );
+        assert_eq!(
+            *catalog
+                .get("chapters")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("id")
+                .unwrap(),
+            Value::from("one:c1")
+        );
     }
 
     #[test]
@@ -273,19 +300,22 @@ mod tests {
         let body = "0:{\"price\":\"$$\",\"map\":\"$Q2\",\"set\":\"$W3\"}\n2:[[\"a\",1],[\"b\",\"$L3\"]]\n3:[7,8]\n";
         let resolved = {
             let (rsc, payloads) = Rsc::parse(body);
-            rsc.resolve(&payloads[0], &BTreeSet::new())
+            rsc.resolve(payloads.first().unwrap(), &BTreeSet::new())
         };
-        assert_eq!(resolved["price"], Value::from("$"));
-        assert_eq!(resolved["map"]["b"], serde_json::json!([7, 8]));
-        assert_eq!(resolved["set"], serde_json::json!([7, 8]));
+        assert_eq!(*resolved.get("price").unwrap(), Value::from("$"));
+        assert_eq!(
+            *resolved.get("map").unwrap().get("b").unwrap(),
+            serde_json::json!([7, 8])
+        );
+        assert_eq!(*resolved.get("set").unwrap(), serde_json::json!([7, 8]));
     }
 
     #[test]
     fn walks_react_element_tuples() {
         let body = "0:\"$1:props\"\n1:[\"$\",\"div\",null,{\"children\":\"hi\"}]\n";
         let (rsc, payloads) = Rsc::parse(body);
-        let resolved = rsc.resolve(&payloads[0], &BTreeSet::new());
-        assert_eq!(resolved["children"], Value::from("hi"));
+        let resolved = rsc.resolve(payloads.first().unwrap(), &BTreeSet::new());
+        assert_eq!(*resolved.get("children").unwrap(), Value::from("hi"));
     }
 
     #[test]

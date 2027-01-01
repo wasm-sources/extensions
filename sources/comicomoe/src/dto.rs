@@ -15,14 +15,14 @@ const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     pub items: Vec<MangaDto>,
     pub total: i64,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     pub id: String,
     pub title: String,
     pub cover_url: Option<String>,
@@ -49,7 +49,7 @@ pub struct MangaDto {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MetadataDto {
+pub(crate) struct MetadataDto {
     pub provider_name: String,
     pub url: Option<String>,
     pub description: Option<String>,
@@ -70,49 +70,49 @@ pub struct MetadataDto {
 }
 
 #[derive(Deserialize)]
-pub struct NameDto {
+pub(crate) struct NameDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct TitleDto {
+pub(crate) struct TitleDto {
     pub title: String,
 }
 
 #[derive(Deserialize)]
-pub struct AuthorDto {
+pub(crate) struct AuthorDto {
     pub name: String,
     pub role: String,
 }
 
 #[derive(Deserialize)]
-pub struct LinkDto {
+pub(crate) struct LinkDto {
     pub label: String,
     pub url: String,
 }
 
 #[derive(Deserialize)]
-pub struct AuthorTitlesDto {
+pub(crate) struct AuthorTitlesDto {
     pub titles: Vec<MangaDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ProviderDto {
+pub(crate) struct ProviderDto {
     pub source_id: String,
     pub name: String,
     pub readable_chapter_count: i64,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     pub items: Vec<ChapterDto>,
     pub total: i64,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub title: Option<String>,
     pub volume: Option<String>,
@@ -122,24 +122,24 @@ pub struct ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterInfoDto {
+pub(crate) struct ChapterInfoDto {
     pub chapter: ChapterMangaDto,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterMangaDto {
+pub(crate) struct ChapterMangaDto {
     pub manga_id: String,
 }
 
 #[derive(Deserialize)]
-pub struct AccessDto {
+pub(crate) struct AccessDto {
     pub token: String,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct OpenBody<'a> {
+pub(crate) struct OpenBody<'a> {
     pub proxy_method: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reader_source_id: Option<&'a str>,
@@ -147,7 +147,7 @@ pub struct OpenBody<'a> {
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SessionDto {
+pub(crate) struct SessionDto {
     pub session_id: String,
     pub reader_source_id: String,
     pub pages: Vec<String>,
@@ -155,7 +155,7 @@ pub struct SessionDto {
 }
 
 impl MangaDto {
-    pub fn to_smanga(&self, base: &Url, metadata: Option<&MetadataDto>) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &Url, metadata: Option<&MetadataDto>) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -186,7 +186,7 @@ impl MangaDto {
         let demographic = self
             .demographic
             .as_deref()
-            .or(metadata.and_then(|meta| meta.demographic.as_deref()));
+            .or_else(|| metadata.and_then(|meta| meta.demographic.as_deref()));
         let tags = names_or(&self.tags, metadata.map(|meta| meta.genres.as_slice()));
         let extra = if self.comick_tags.is_empty() {
             metadata.map_or_else(Vec::new, |meta| names(&meta.tags))
@@ -271,7 +271,7 @@ impl MangaDto {
 }
 
 impl ChapterDto {
-    pub fn to_schapter(&self, provider: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, provider: &str) -> SChapter {
         SChapter {
             url: self.id.clone(),
             name: self.chapter_name(),

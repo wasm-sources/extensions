@@ -9,7 +9,7 @@ const MINUTE: i64 = 60_000;
 const HOUR: i64 = 60 * MINUTE;
 const DAY: i64 = 24 * HOUR;
 
-const UNITS: &[(&str, i64)] = &[
+const UNITS: &[(&str, i64); 6] = &[
     ("y", 365 * DAY),
     ("mo", 30 * DAY),
     ("w", 7 * DAY),
@@ -19,7 +19,7 @@ const UNITS: &[(&str, i64)] = &[
 ];
 
 #[must_use]
-pub fn parse_time_ago(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_time_ago(raw: &str, now_ms: i64) -> i64 {
     if raw == "just now" {
         return now_ms;
     }
@@ -42,7 +42,7 @@ pub fn parse_time_ago(raw: &str, now_ms: i64) -> i64 {
     else {
         return 0;
     };
-    let unit = UNITS[index].1;
+    let unit = UNITS.get(index).unwrap_or(&UNITS[0]).1;
     let upper = std::cmp::min(
         unit.saturating_mul(count + 1),
         UNITS

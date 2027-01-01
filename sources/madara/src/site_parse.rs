@@ -591,7 +591,12 @@ pub(crate) fn seo_description(
                 match node.value() {
                     scraper::Node::Text(text) => raw.push_str(&text.text),
                     scraper::Node::Element(element) if element.name() == "br" => raw.push('\n'),
-                    _ => {}
+                    scraper::Node::Document
+                    | scraper::Node::Fragment
+                    | scraper::Node::Doctype(_)
+                    | scraper::Node::Comment(_)
+                    | scraper::Node::Element(_)
+                    | scraper::Node::ProcessingInstruction(_) => {}
                 }
             }
             raw.trim()

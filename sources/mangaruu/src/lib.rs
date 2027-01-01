@@ -112,12 +112,12 @@ impl Mangaruu {
     }
 
     async fn get_api_image(&self) -> Result<String, SourceError> {
-        if let Some(cached) = self
+        let cached = self
             .api_image
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .clone()
-        {
+            .clone();
+        if let Some(cached) = cached {
             return Ok(cached);
         }
         let response = self
@@ -294,7 +294,7 @@ impl Source for Mangaruu {
         if let Some(genres) = self.cached_genres() {
             return Ok(build_filter_list(Some(&genres)));
         }
-        let _ = self.load_genres().await;
+        let _preload = self.load_genres().await;
         Ok(build_filter_list(None))
     }
 
@@ -458,7 +458,7 @@ impl Source for Mangaruu {
             response.into_fetched()
         };
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -513,8 +513,8 @@ fn xor_in_place(data: &mut [u8], key: &[u8]) {
     if key.is_empty() {
         return;
     }
-    for (idx, byte) in data.iter_mut().enumerate() {
-        *byte ^= key[idx % key.len()];
+    for (byte, &mask) in data.iter_mut().zip(key.iter().cycle()) {
+        *byte ^= mask;
     }
 }
 

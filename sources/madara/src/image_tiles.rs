@@ -90,6 +90,7 @@ fn radix62(word: &str) -> Option<usize> {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "validated pixel coordinates mirror Kotlin's integer conversion"

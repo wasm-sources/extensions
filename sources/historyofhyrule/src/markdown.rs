@@ -18,7 +18,7 @@ fn line_is_block(line: &str) -> Option<usize> {
     if first == b'>' {
         return Some(0);
     }
-    if matches!(first, b'-' | b'+') && (bytes.len() == 1 || bytes[1].is_ascii_whitespace()) {
+    if matches!(first, b'-' | b'+') && (bytes.len() == 1 || bytes.get(1)?.is_ascii_whitespace()) {
         return Some(0);
     }
     if first == b'#' {
@@ -71,7 +71,9 @@ fn escape_backticks(text: &str) -> String {
     if positions.len() < 2 {
         return text.to_owned();
     }
-    let last = positions[positions.len() - 1];
+    let Some(&last) = positions.last() else {
+        return text.to_owned();
+    };
     let mut out = String::with_capacity(text.len() + positions.len());
     for (index, ch) in text.char_indices() {
         if ch == '`' && index < last {
@@ -83,7 +85,7 @@ fn escape_backticks(text: &str) -> String {
 }
 
 #[must_use]
-pub fn escape_markdown(text: &str) -> String {
+pub(crate) fn escape_markdown(text: &str) -> String {
     let without_indent = MARKDOWN_INDENT.as_ref().map_or_else(
         || text.to_owned(),
         |re| re.replace_all(text, "").into_owned(),
@@ -97,7 +99,7 @@ pub fn escape_markdown(text: &str) -> String {
 }
 
 #[derive(Default)]
-pub struct MarkdownBuilder {
+pub(crate) struct MarkdownBuilder {
     sections: Vec<String>,
     last_inline: bool,
 }
@@ -122,7 +124,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn info(mut self, fact: Option<&str>) -> Self {
+    pub(crate) fn info(mut self, fact: Option<&str>) -> Self {
         let text = fact
             .map(str::trim)
             .filter(|fact| !fact.is_empty())
@@ -132,7 +134,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn field(mut self, label: &str, value: &str) -> Self {
+    pub(crate) fn field(mut self, label: &str, value: &str) -> Self {
         let value = value.trim();
         let text = if value.is_empty() {
             None
@@ -148,7 +150,7 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
         } else {

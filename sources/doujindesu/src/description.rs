@@ -7,7 +7,7 @@ use regex::Regex;
 use crate::dto::{MangaItem, or_unknown};
 use crate::html::{document_text, inner_html, unescape_entities};
 
-pub static ASCII_WHITESPACE: LazyLock<Option<Regex>> =
+pub(crate) static ASCII_WHITESPACE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[\t\n\x0B\f\r ]+").ok());
 static BREAK: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(?i)<br[\t\n\x0B\f\r]*/?>").ok());
@@ -17,20 +17,23 @@ static SYNOPSIS: LazyLock<Option<Regex>> = LazyLock::new(|| {
 static CHAPTER_LIST: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"^[0-9]+(?:-[0-9]+)?\.[\t\n\x0B\f\r ]*.+$").ok());
 
-pub fn split_whitespace(value: &str) -> Vec<&str> {
+pub(crate) fn split_whitespace(value: &str) -> Vec<&str> {
     ASCII_WHITESPACE.as_ref().map_or_else(
         || value.split_ascii_whitespace().collect(),
         |re| re.split(value).collect(),
     )
 }
 
-pub fn build_description(item: &MangaItem, term_map: &BTreeMap<String, Vec<String>>) -> String {
+pub(crate) fn build_description(
+    item: &MangaItem,
+    term_map: &BTreeMap<String, Vec<String>>,
+) -> String {
     let mut out = String::new();
     match cleaned_lines(item.description.as_deref()) {
         Some(lines) => {
             let is_chapter_list = CHAPTER_LIST
                 .as_ref()
-                .is_some_and(|re| re.is_match(&lines[0]));
+                .is_some_and(|re| lines.first().is_some_and(|line| re.is_match(line)));
             out.push_str(if is_chapter_list {
                 "\n\n**Daftar Chapter:**\n"
             } else {
@@ -48,16 +51,16 @@ pub fn build_description(item: &MangaItem, term_map: &BTreeMap<String, Vec<Strin
                 .any(|name| name.eq_ignore_ascii_case("Manhwa"))
         });
     if !is_manhwa {
-        let _ = writeln!(out, "**Tipe:** {}", capitalize(&item.kind));
-        let _ = writeln!(out, "**Group:** {}", or_unknown(term_map.get("group")));
-        let _ = writeln!(
+        let _formatted = writeln!(out, "**Tipe:** {}", capitalize(&item.kind));
+        let _formatted = writeln!(out, "**Group:** {}", or_unknown(term_map.get("group")));
+        let _formatted = writeln!(
             out,
             "**Karakter:** {}",
             or_unknown(term_map.get("character"))
         );
     }
     if let Some(series) = term_map.get("series") {
-        let _ = writeln!(out, "**Seri:** {}", series.join(", "));
+        let _formatted = writeln!(out, "**Seri:** {}", series.join(", "));
     }
     if let Some(alts) = item
         .alt_titles
@@ -69,7 +72,7 @@ pub fn build_description(item: &MangaItem, term_map: &BTreeMap<String, Vec<Strin
             .map(str::trim)
             .filter(|alt| !alt.is_empty())
             .collect();
-        let _ = write!(out, "**Judul Alternatif:** {}", formatted.join(", "));
+        let _formatted = write!(out, "**Judul Alternatif:** {}", formatted.join(", "));
     }
     out.trim().to_owned()
 }
@@ -78,9 +81,9 @@ fn cleaned_lines(description: Option<&str>) -> Option<Vec<String>> {
     let raw = description.filter(|text| !text.trim().is_empty())?;
     let markup = unescape_entities(raw);
     let html = inner_html(&markup, ".rich-text-content");
-    let with_breaks = BREAK.as_ref().map_or(markup.clone(), |re| {
-        re.replace_all(&html, "%%BR%%").into_owned()
-    });
+    let with_breaks = BREAK
+        .as_ref()
+        .map_or(markup, |re| re.replace_all(&html, "%%BR%%").into_owned());
     let text = document_text(&with_breaks);
     let mut lines: Vec<String> = Vec::new();
     for line in text.split("%%BR%%") {

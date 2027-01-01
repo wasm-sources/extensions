@@ -158,7 +158,7 @@ impl KomikIndo {
 
     async fn build_filters(&self) -> Vec<Filter> {
         if self.cached_filters().is_none() {
-            let _ = self.load_filters().await;
+            let _preload = self.load_filters().await;
             return vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }];
@@ -330,7 +330,7 @@ impl Source for KomikIndo {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -365,11 +365,15 @@ mod tests {
         let net = Net::Tape("unused".into());
         let clock: Clock = Arc::new(|| 0);
         let komikindo = KomikIndo::new(
-            sites::site("komikindoid").unwrap(),
+            sites::site("komikindoid").map_err(SourceError::Other)?,
             net.clone(),
-            clock.clone(),
+            Arc::clone(&clock),
         );
-        let bacakomik = KomikIndo::new(sites::site("bacakomik").unwrap(), net, clock);
+        let bacakomik = KomikIndo::new(
+            sites::site("bacakomik").map_err(SourceError::Other)?,
+            net,
+            clock,
+        );
         assert_eq!(
             komikindo.list_url(1)?.as_str(),
             "https://komikindo.sh/daftar-manga/"

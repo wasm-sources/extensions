@@ -217,7 +217,7 @@ impl Source for HentaiCosplayXxx {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         if self.cached_tags().is_none() {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             return Ok(vec![Filter::Header {
                 name: FILTER_HINT.to_owned(),
             }]);
@@ -308,7 +308,7 @@ impl Source for HentaiCosplayXxx {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

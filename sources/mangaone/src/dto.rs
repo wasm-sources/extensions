@@ -1,12 +1,12 @@
 use crate::proto::{self, Fields};
 
-pub struct Entry {
+pub(crate) struct Entry {
     pub id: i64,
     pub name: String,
     pub cover: Option<String>,
 }
 
-pub fn ranking_entry(entry: &Fields<'_>) -> Option<Entry> {
+pub(crate) fn ranking_entry(entry: &Fields<'_>) -> Option<Entry> {
     Some(Entry {
         id: proto::int(entry, 1)?,
         name: proto::string(entry, 2)?.to_owned(),
@@ -14,7 +14,7 @@ pub fn ranking_entry(entry: &Fields<'_>) -> Option<Entry> {
     })
 }
 
-pub fn latest_entry(entry: &Fields<'_>) -> Option<Entry> {
+pub(crate) fn latest_entry(entry: &Fields<'_>) -> Option<Entry> {
     Some(Entry {
         id: proto::int(entry, 1)?,
         name: proto::string(entry, 2)?.to_owned(),
@@ -24,14 +24,14 @@ pub fn latest_entry(entry: &Fields<'_>) -> Option<Entry> {
     })
 }
 
-pub fn ranking_lists<'a>(fields: &Fields<'a>) -> Vec<Fields<'a>> {
+pub(crate) fn ranking_lists<'a>(fields: &Fields<'a>) -> Vec<Fields<'a>> {
     proto::messages(fields, 1)
         .iter()
         .flat_map(|category| proto::messages(category, 3))
         .collect()
 }
 
-pub fn ranking_titles(list: &Fields<'_>) -> Vec<Entry> {
+pub(crate) fn ranking_titles(list: &Fields<'_>) -> Vec<Entry> {
     proto::messages(list, 3)
         .iter()
         .filter_map(|title| proto::message(title, 1))
@@ -39,7 +39,7 @@ pub fn ranking_titles(list: &Fields<'_>) -> Vec<Entry> {
         .collect()
 }
 
-pub fn response_list_titles(list: &Fields<'_>) -> Vec<Entry> {
+pub(crate) fn response_list_titles(list: &Fields<'_>) -> Vec<Entry> {
     proto::messages(list, 3)
         .iter()
         .filter_map(|wrapper| proto::message(wrapper, 1))
@@ -48,14 +48,14 @@ pub fn response_list_titles(list: &Fields<'_>) -> Vec<Entry> {
         .collect()
 }
 
-pub struct Details {
+pub(crate) struct Details {
     pub name: String,
     pub info_text: Option<String>,
     pub authors: Option<String>,
     pub thumbnail: Option<String>,
 }
 
-pub fn details(fields: &Fields<'_>) -> Option<Details> {
+pub(crate) fn details(fields: &Fields<'_>) -> Option<Details> {
     let detail_entry = proto::message(fields, 5)?;
     let details = proto::message(&detail_entry, 1)?;
     Some(Details {
@@ -67,7 +67,7 @@ pub fn details(fields: &Fields<'_>) -> Option<Details> {
     })
 }
 
-pub struct Chapters {
+pub(crate) struct Chapters {
     pub id: i64,
     pub title: String,
     pub sub_name: Option<String>,
@@ -75,19 +75,19 @@ pub struct Chapters {
     pub points: Option<Points>,
 }
 
-pub struct Points {
+pub(crate) struct Points {
     pub shortage: Option<i64>,
     pub life: Option<i64>,
     pub coin: Option<i64>,
 }
 
 impl Points {
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.shortage.is_some() || self.life.is_some() || self.coin.is_some()
     }
 }
 
-pub fn chapters(fields: &Fields<'_>) -> Vec<Chapters> {
+pub(crate) fn chapters(fields: &Fields<'_>) -> Vec<Chapters> {
     let Some(list) = proto::message(fields, 1) else {
         return Vec::new();
     };
@@ -111,13 +111,13 @@ pub fn chapters(fields: &Fields<'_>) -> Vec<Chapters> {
         .collect()
 }
 
-pub struct Viewer {
+pub(crate) struct Viewer {
     pub pages: Vec<String>,
     pub key: String,
     pub iv: String,
 }
 
-pub fn viewer(fields: &Fields<'_>) -> Viewer {
+pub(crate) fn viewer(fields: &Fields<'_>) -> Viewer {
     Viewer {
         pages: proto::messages(fields, 1)
             .iter()

@@ -21,7 +21,7 @@ const THUMBNAIL_SELECTOR: &str = ".gallery-thumb img";
 static READER_PAGES_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"readerPages\s*=\s*JSON\.parse\(atob\("([^"]+)"#).ok());
 
-pub fn parse_gallery_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_gallery_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let gallery_selector = parse_selector(GALLERY_SELECTOR)?;
     let mut mangas = Vec::new();
     for element in doc.select(&gallery_selector) {
@@ -37,7 +37,7 @@ pub fn parse_gallery_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceEr
     })
 }
 
-pub fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let info_selector = parse_selector("#gallery-main-info")?;
     let info = doc
         .select(&info_selector)
@@ -81,7 +81,7 @@ pub fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError
     })
 }
 
-pub fn reader_payload(doc: &Html) -> Result<String, SourceError> {
+pub(crate) fn reader_payload(doc: &Html) -> Result<String, SourceError> {
     let script_selector = parse_selector("script")?;
     let Some(regex) = READER_PAGES_RE.as_ref() else {
         return Err(SourceError::Other("invalid reader regex".to_owned()));
@@ -97,7 +97,7 @@ pub fn reader_payload(doc: &Html) -> Result<String, SourceError> {
     Err(SourceError::Other("missing reader pages".to_owned()))
 }
 
-pub fn parse_reader_pages(encoded: &str) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_reader_pages(encoded: &str) -> Result<Vec<Page>, SourceError> {
     let decoded = decode_base64(encoded)?;
     let dto: ReaderDto = serde_json::from_str(&decoded)
         .map_err(|error| SourceError::Other(format!("invalid reader pages: {error}")))?;
@@ -224,7 +224,7 @@ fn description(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     Ok(description.build())
 }
 
-pub fn posted(doc: &Html) -> Result<Option<String>, SourceError> {
+pub(crate) fn posted(doc: &Html) -> Result<Option<String>, SourceError> {
     let info_selector = parse_selector("#gallery-main-info")?;
     let Some(info) = doc.select(&info_selector).next() else {
         return Ok(None);

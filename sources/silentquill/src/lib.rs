@@ -106,7 +106,7 @@ fn find<'a>(v: &'a Value, predicate: &dyn Fn(&Value) -> bool) -> Option<&'a Valu
     match v {
         Value::Object(m) => m.values().find_map(|x| find(x, predicate)),
         Value::Array(a) => a.iter().find_map(|x| find(x, predicate)),
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 fn popular_container(v: &Value) -> bool {
@@ -154,8 +154,16 @@ fn select(doc: &Html, selector: &str) -> Vec<String> {
 fn chapter_url(c: &SChapter) -> String {
     format!(
         "{BASE}/series/{}/{}/",
-        c.memo["mangaSlug"].as_str().unwrap_or_default(),
-        c.memo["slug"].as_str().unwrap_or_default()
+        c.memo
+            .get("mangaSlug")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+            .unwrap_or_default(),
+        c.memo
+            .get("slug")
+            .unwrap_or(&serde_json::Value::Null)
+            .as_str()
+            .unwrap_or_default()
     )
 }
 fn chapter(v: &Value, manga: &str, now: i64) -> SChapter {

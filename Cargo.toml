@@ -8,18 +8,52 @@ edition = "2024"
 publish = false
 
 [workspace.lints.rust]
+unused_must_use = "deny"
+unused_lifetimes = "deny"
+redundant_lifetimes = "deny"
+unit_bindings = "deny"
+trivial_numeric_casts = "deny"
+unreachable_pub = "deny"
 unsafe_code = "forbid"
 
 [workspace.lints.clippy]
+unused_result_ok = "deny"
+mutex_atomic = "deny"
+mutex_integer = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+map_err_ignore = "deny"
+significant_drop_tightening = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "deny"
+as_conversions = "deny"
+dbg_macro = "deny"
+exit = "deny"
+unwrap_in_result = "deny"
+wildcard_enum_match_arm = "deny"
 unwrap_used = "deny"
 expect_used = "deny"
 todo = "deny"
-unreachable = "deny"
 unimplemented = "deny"
 panic = "deny"
+unreachable = "deny"
+str_to_string = "warn"
+use_self = "warn"
+derive_partial_eq_without_eq = "warn"
+clone_on_ref_ptr = "warn"
+branches_sharing_code = "warn"
+or_fun_call = "warn"
+significant_drop_in_scrutinee = "warn"
+unused_peekable = "warn"
+redundant_clone = "warn"
 pedantic = { level = "warn", priority = -1 }
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
 
 [profile.dev]
 debug = "line-tables-only"
@@ -27,3 +61,19 @@ incremental = true
 
 [profile.dev.package."*"]
 debug = 0
+
+[profile.dbg]
+inherits = "dev"
+debug = "full"
+
+[profile.dbg.package."*"]
+debug = "full"
+
+[profile.release-fast]
+inherits = "release"
+lto = "off"
+codegen-units = 256
+incremental = true
+
+[profile.release-fast.build-override]
+incremental = false

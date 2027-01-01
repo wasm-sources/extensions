@@ -11,7 +11,7 @@ use crate::markdown::MarkdownDescription;
 const R2_ORIGIN: &str = "https://pub-3a1dddd315de495ba2d6c9a173eba726.r2.dev";
 
 #[derive(Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: String,
     pub title: String,
     #[serde(default)]
@@ -39,7 +39,7 @@ pub struct SeriesDto {
 }
 
 impl SeriesDto {
-    pub fn to_manga(&self, image_origin: &str) -> SManga {
+    pub(crate) fn to_manga(&self, image_origin: &str) -> SManga {
         let title = unescape_entities(&self.title).trim().to_owned();
         let author = dedup_join(
             self.author
@@ -121,7 +121,7 @@ impl SeriesDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub id: String,
     pub series_id: String,
     pub number: f64,
@@ -133,12 +133,12 @@ pub struct ChapterDto {
 }
 
 impl ChapterDto {
-    pub fn date(&self) -> i64 {
+    pub(crate) fn date(&self) -> i64 {
         let raw = self.publish_at.as_deref().unwrap_or(&self.created_at);
         DateTime::parse_from_rfc3339(raw).map_or(0, |dt| dt.timestamp_millis())
     }
 
-    pub fn to_chapter(&self, volume: Option<i32>) -> SChapter {
+    pub(crate) fn to_chapter(&self, volume: Option<i32>) -> SChapter {
         let display_number = format_number(self.number);
         let mut memo = Map::new();
         memo.insert(
@@ -148,14 +148,15 @@ impl ChapterDto {
         let title = self.title.as_deref().unwrap_or_default();
         let mut name = String::new();
         if let Some(vol) = volume {
-            let _ = write!(name, "Vol. {vol} · ");
+            let _formatted = write!(name, "Vol. {vol} · ");
         }
         if title.trim().is_empty() {
-            let _ = write!(name, "Capítulo {display_number}");
+            let _formatted = write!(name, "Capítulo {display_number}");
         } else {
             name.push_str(title);
         }
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "chapter numbers fit in f32 matching SChapter"
         )]
@@ -173,12 +174,12 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub image_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct EditorialDto {
+pub(crate) struct EditorialDto {
     #[serde(default)]
     pub profile: Option<EditorialProfileDto>,
     #[serde(default)]
@@ -186,7 +187,7 @@ pub struct EditorialDto {
 }
 
 impl EditorialDto {
-    pub fn volume_for(&self, chapter: f64) -> Option<i32> {
+    pub(crate) fn volume_for(&self, chapter: f64) -> Option<i32> {
         let mut seen = HashSet::new();
         let mut ordered: Vec<&VolumeDto> = self
             .volumes
@@ -205,13 +206,13 @@ impl EditorialDto {
 }
 
 #[derive(Deserialize)]
-pub struct EditorialProfileDto {
+pub(crate) struct EditorialProfileDto {
     #[serde(default)]
     pub publisher: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct VolumeDto {
+pub(crate) struct VolumeDto {
     pub number: i32,
     #[serde(default, rename = "chapterNumbers")]
     pub chapter_numbers: Vec<f64>,
@@ -232,7 +233,7 @@ impl VolumeDto {
     }
 }
 
-pub fn to_media_url(url: &str, image_origin: &str) -> String {
+pub(crate) fn to_media_url(url: &str, image_origin: &str) -> String {
     if let Some(rest) = url.strip_prefix(R2_ORIGIN)
         && rest.starts_with('/')
     {
@@ -273,7 +274,7 @@ fn capitalize_first(input: &str) -> String {
     out
 }
 
-pub fn unescape_entities(input: &str) -> String {
+pub(crate) fn unescape_entities(input: &str) -> String {
     if !input.contains('&') {
         return input.to_owned();
     }

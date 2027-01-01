@@ -1,26 +1,26 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct ApiResponse<T> {
+pub(crate) struct ApiResponse<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct PagedResponse<T> {
+pub(crate) struct PagedResponse<T> {
     pub data: Vec<T>,
     pub meta: PageMeta,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageMeta {
+pub(crate) struct PageMeta {
     pub page: i32,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaItem {
+pub(crate) struct MangaItem {
     pub id: String,
     pub title: String,
     pub slug: String,
@@ -30,7 +30,7 @@ pub struct MangaItem {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MangaDetails {
+pub(crate) struct MangaDetails {
     pub id: String,
     pub title: String,
     pub slug: String,
@@ -51,13 +51,13 @@ pub struct MangaDetails {
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub name: String,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     pub chapter_number: f64,
     pub title: Option<String>,
     pub published_at: Option<String>,
@@ -65,12 +65,12 @@ pub struct ChapterItem {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPages {
+pub(crate) struct ChapterPages {
     pub pages: Vec<PageImage>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PageImage {
+pub(crate) struct PageImage {
     pub image_url: String,
 }

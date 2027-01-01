@@ -516,14 +516,14 @@ fn escape_block_start(line: &str) -> String {
     }
     let bytes = line.as_bytes();
     let mut prefix = 0;
-    while prefix < bytes.len() && bytes[prefix] == b'#' {
+    while bytes.get(prefix) == Some(&b'#') {
         prefix += 1;
     }
     if (1..=6).contains(&prefix) && bytes.get(prefix).is_none_or(u8::is_ascii_whitespace) {
         return format!("\\{}", &line[..prefix]) + &line[prefix..];
     }
     let mut digits = 0;
-    while digits < bytes.len() && bytes[digits].is_ascii_digit() {
+    while bytes.get(digits).is_some_and(u8::is_ascii_digit) {
         digits += 1;
     }
     if (1..=9).contains(&digits)
@@ -832,7 +832,7 @@ impl Source for Mangauno {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -946,7 +946,7 @@ mod tests {
         let page = page_of(&data, true);
         assert!(page.has_next_page);
         assert_eq!(
-            page.mangas[0].thumbnail_url.as_deref(),
+            page.mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://xz7.fstr-cdn.com/covers/x.webp")
         );
     }

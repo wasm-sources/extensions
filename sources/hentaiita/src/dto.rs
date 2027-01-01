@@ -4,7 +4,7 @@ use serde_json::Value;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct PostDto {
+pub(crate) struct PostDto {
     pub slug: String,
     link: String,
     title: RenderedDto,
@@ -18,11 +18,11 @@ pub struct PostDto {
 }
 
 impl PostDto {
-    pub fn plain_title(&self) -> String {
+    pub(crate) fn plain_title(&self) -> String {
         unescape_entities(&self.title.rendered)
     }
 
-    pub fn content_text(&self) -> String {
+    pub(crate) fn content_text(&self) -> String {
         let Some(rendered) = self
             .content
             .as_ref()
@@ -39,12 +39,12 @@ impl PostDto {
             .map_or_else(String::new, |body| body.text().collect())
     }
 
-    pub fn path(&self) -> String {
+    pub(crate) fn path(&self) -> String {
         url::Url::parse(&self.link)
             .map_or_else(|_| format!("/{}/", self.slug), |url| url.path().to_owned())
     }
 
-    pub fn class_list(&self) -> Vec<String> {
+    pub(crate) fn class_list(&self) -> Vec<String> {
         match &self.class_list_json {
             Some(Value::Array(items)) => items
                 .iter()
@@ -60,13 +60,13 @@ impl PostDto {
         }
     }
 
-    pub fn terms(&self) -> Vec<&TermDto> {
+    pub(crate) fn terms(&self) -> Vec<&TermDto> {
         self.embedded.as_ref().map_or_else(Vec::new, |embedded| {
             embedded.terms.iter().flatten().collect()
         })
     }
 
-    pub fn thumbnail(&self) -> Option<String> {
+    pub(crate) fn thumbnail(&self) -> Option<String> {
         let media = self.embedded.as_ref()?.media.first()?;
         let sizes = media
             .details
@@ -86,12 +86,12 @@ impl PostDto {
 }
 
 #[derive(Deserialize)]
-pub struct RenderedDto {
+pub(crate) struct RenderedDto {
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct EmbeddedDto {
+pub(crate) struct EmbeddedDto {
     #[serde(rename = "wp:featuredmedia", default)]
     media: Vec<MediaDto>,
     #[serde(rename = "wp:term", default)]
@@ -99,7 +99,7 @@ pub struct EmbeddedDto {
 }
 
 #[derive(Deserialize)]
-pub struct MediaDto {
+pub(crate) struct MediaDto {
     #[serde(rename = "source_url")]
     source_url: Option<String>,
     #[serde(rename = "media_details")]
@@ -107,29 +107,29 @@ pub struct MediaDto {
 }
 
 #[derive(Deserialize)]
-pub struct TermDto {
+pub(crate) struct TermDto {
     pub slug: String,
     name: String,
 }
 
 impl TermDto {
-    pub fn plain_name(&self) -> String {
+    pub(crate) fn plain_name(&self) -> String {
         unescape_entities(&self.name)
     }
 }
 
 #[derive(Deserialize)]
-pub struct GalleryDto {
+pub(crate) struct GalleryDto {
     #[serde(default)]
     pub images: Vec<GalleryImageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct GalleryImageDto {
+pub(crate) struct GalleryImageDto {
     pub url: String,
 }
 
-pub fn unescape_entities(value: &str) -> String {
+pub(crate) fn unescape_entities(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     let mut rest = value;
     while let Some(index) = rest.find('&') {

@@ -69,7 +69,11 @@ async fn signed_out_reader_requires_webview_login() {
             ],
         }],
     }));
-    let source = Roxinha::with_webview("pt-BR", Net::Tape("unused".into()), view.clone());
+    let source = Roxinha::with_webview(
+        "pt-BR",
+        Net::Tape("unused".into()),
+        Arc::<TapeWebView>::clone(&view),
+    );
     let error = source.page_list(&SChapter::default()).await.unwrap_err();
     assert_eq!(
         error,
@@ -90,7 +94,10 @@ async fn http_reader_keeps_account_preferences() {
         .into_iter()
         .filter_map(|preference| match preference {
             Preference::EditTextPreference { key, .. } => key,
-            _ => None,
+            Preference::SwitchPreference { .. }
+            | Preference::CheckBoxPreference { .. }
+            | Preference::ListPreference { .. }
+            | Preference::MultiSelectListPreference { .. } => None,
         })
         .collect::<Vec<_>>();
     assert_eq!(keys, ["email", "password"]);

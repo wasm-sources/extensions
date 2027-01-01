@@ -23,7 +23,7 @@ const TYPES: [&str; 4] = ["", "manga", "manhua", "manhwa"];
 const STATUS: [&str; 5] = ["الكل", "مستمر", "مكتمل", "متوقف", "متوقف من الراو"];
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     en: String,
     ar: Option<String>,
 }
@@ -98,7 +98,7 @@ impl ProComic {
                     name: "اضغط على 'إعادة تعيين' لتحميل الفلاتر".into(),
                 },
             ]);
-            let _ = self.genres().await;
+            let _preload = self.genres().await;
         }
         result
     }
@@ -186,6 +186,7 @@ impl ProComic {
                 .map(super::dto::Content::details)
                 .collect();
             if !mangas.is_empty() || !has_next_page {
+                drop(cursor);
                 return Ok(MangasPage {
                     mangas,
                     has_next_page,

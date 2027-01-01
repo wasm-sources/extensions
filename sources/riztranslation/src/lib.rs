@@ -146,7 +146,7 @@ impl ChapterDto {
     fn to_schapter(&self) -> SChapter {
         let mut name = String::new();
         if let Some(number) = self.chapter {
-            let _ = write!(name, "Chapter {}", number_text(number));
+            let _formatted = write!(name, "Chapter {}", number_text(number));
         }
         if let Some(chapter_name) = self.nama.as_deref().filter(|name| !name.trim().is_empty()) {
             if !name.is_empty() {
@@ -547,7 +547,7 @@ impl Source for Riztranslation {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

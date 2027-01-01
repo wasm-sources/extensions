@@ -21,11 +21,11 @@ static IMAGE_URL_RE: LazyLock<Option<Regex>> =
 static JS_REDIRECT_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r#"window\.location\.href\s*=\s*["']([^"']+)["']"#).ok());
 
-pub fn missing(what: &str) -> SourceError {
+pub(crate) fn missing(what: &str) -> SourceError {
     SourceError::Other(format!("missing {what}"))
 }
 
-pub fn blank_manga(url: String) -> SManga {
+pub(crate) fn blank_manga(url: String) -> SManga {
     SManga {
         url,
         title: None,
@@ -50,7 +50,7 @@ fn first_attr(scope: ElementRef<'_>, css: &str, name: &str) -> Result<String, So
     Ok(select_first(scope, css)?.map_or_else(String::new, |el| attr_or_empty(el, name)))
 }
 
-pub fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_mangas_page(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let root = doc.root_element();
     let mut mangas = Vec::new();
     for item in select_all(root, ".book-list .book-item")? {
@@ -84,7 +84,11 @@ fn image_attr(base: &Url, img: ElementRef<'_>) -> String {
     }
 }
 
-pub fn parse_details(manga_url: &str, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(
+    manga_url: &str,
+    doc: &Html,
+    base: &Url,
+) -> Result<SManga, SourceError> {
     let root = doc.root_element();
     let title = select_first(root, "h1.bookinfo-title")?.ok_or_else(|| missing("title"))?;
     let description = select_first(root, "div.bk-summary-txt")?.map(jsoup_text);
@@ -128,7 +132,7 @@ fn status(root: ElementRef<'_>, base: &Url) -> Result<i32, SourceError> {
     )
 }
 
-pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let mut chapters = Vec::new();
     for item in select_all(doc.root_element(), ".chapter-item-list a")? {
         let date_text = select_all(item, ".chapter-item-time")?
@@ -149,7 +153,7 @@ pub fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     Ok(chapters)
 }
 
-pub fn parse_date(text: &str) -> i64 {
+pub(crate) fn parse_date(text: &str) -> i64 {
     let Ok(date) = NaiveDate::parse_from_str(text.trim(), DATE_FORMAT) else {
         return 0;
     };
@@ -161,7 +165,7 @@ pub fn parse_date(text: &str) -> i64 {
         .map_or(0, |local| local.with_timezone(&Utc).timestamp_millis())
 }
 
-pub fn single_page_options(doc: &Html) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn single_page_options(doc: &Html) -> Result<Vec<Page>, SourceError> {
     let Some(nav) = select_first(doc.root_element(), ".mangaread-pagenav > .sl-page")? else {
         return Ok(Vec::new());
     };
@@ -177,14 +181,14 @@ pub fn single_page_options(doc: &Html) -> Result<Vec<Page>, SourceError> {
         .collect())
 }
 
-pub fn script_containing(doc: &Html, marker: &str) -> Result<Option<String>, SourceError> {
+pub(crate) fn script_containing(doc: &Html, marker: &str) -> Result<Option<String>, SourceError> {
     Ok(select_all(doc.root_element(), "script")?
         .into_iter()
         .map(raw_text)
         .find(|text| text.contains(marker)))
 }
 
-pub fn image_urls(script: &str) -> Vec<String> {
+pub(crate) fn image_urls(script: &str) -> Vec<String> {
     let array = before(after(script, IMAGES_MARKER), "]");
     let Some(re) = IMAGE_URL_RE.as_ref() else {
         return Vec::new();
@@ -195,7 +199,7 @@ pub fn image_urls(script: &str) -> Vec<String> {
         .collect()
 }
 
-pub fn redirect_target(script: &str) -> Option<String> {
+pub(crate) fn redirect_target(script: &str) -> Option<String> {
     JS_REDIRECT_RE
         .as_ref()?
         .captures(script)?
@@ -212,7 +216,7 @@ fn before<'a>(text: &'a str, marker: &str) -> &'a str {
     text.find(marker).map_or(text, |index| &text[..index])
 }
 
-pub fn image_page(index: usize, url: String) -> Page {
+pub(crate) fn image_page(index: usize, url: String) -> Page {
     Page {
         index: i32::try_from(index).unwrap_or(i32::MAX),
         url: String::new(),

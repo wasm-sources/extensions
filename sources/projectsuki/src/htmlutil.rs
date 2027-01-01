@@ -4,12 +4,12 @@ use regex::Regex;
 use scraper::{ElementRef, Node, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Selector {
+pub(crate) fn selector(css: &str) -> Selector {
     #[expect(clippy::expect_used, reason = "constant valid selector")]
     Selector::parse(css).expect("static selector")
 }
 
-pub fn display_none_regex() -> &'static Regex {
+pub(crate) fn display_none_regex() -> &'static Regex {
     static REGEX: LazyLock<Regex> = LazyLock::new(|| {
         #[expect(clippy::expect_used, reason = "constant valid display:none regex")]
         Regex::new(r"(?i)display: ?none;?").expect("static display:none regex")
@@ -17,7 +17,7 @@ pub fn display_none_regex() -> &'static Regex {
     &REGEX
 }
 
-pub fn jsoup_abs(base: &Url, value: &str) -> Option<Url> {
+pub(crate) fn jsoup_abs(base: &Url, value: &str) -> Option<Url> {
     let value = value.trim();
     if value.is_empty() {
         return None;
@@ -38,7 +38,7 @@ pub fn jsoup_abs(base: &Url, value: &str) -> Option<Url> {
     base.join(value).ok()
 }
 
-pub fn attr_abs(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<Url> {
+pub(crate) fn attr_abs(base: &Url, element: ElementRef<'_>, attribute: &str) -> Option<Url> {
     element
         .attr(attribute)
         .and_then(|value| jsoup_abs(base, value))
@@ -65,7 +65,7 @@ fn push_space(out: &mut String) {
     }
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let mut raw = String::new();
     for node in element.descendants() {
         match node.value() {
@@ -73,7 +73,12 @@ pub fn jsoup_text(element: ElementRef<'_>) -> String {
             Node::Element(inner) if inner.name() == "br" || is_block(inner.name()) => {
                 push_space(&mut raw);
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.trim().to_owned()
@@ -113,30 +118,35 @@ fn is_block(name: &str) -> bool {
     )
 }
 
-pub fn own_text(element: ElementRef<'_>) -> String {
+pub(crate) fn own_text(element: ElementRef<'_>) -> String {
     let mut raw = String::new();
     for child in element.children() {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(inner) if inner.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn whole_text(element: ElementRef<'_>) -> String {
+pub(crate) fn whole_text(element: ElementRef<'_>) -> String {
     jsoup_text(element)
 }
 
-pub fn has_class(element: ElementRef<'_>, class: &str) -> bool {
+pub(crate) fn has_class(element: ElementRef<'_>, class: &str) -> bool {
     element
         .value()
         .attr("class")
         .is_some_and(|classes| classes.split_whitespace().any(|name| name == class))
 }
 
-pub fn attribute_contains_display_none(element: ElementRef<'_>) -> bool {
+pub(crate) fn attribute_contains_display_none(element: ElementRef<'_>) -> bool {
     element
         .attr("style")
         .is_some_and(|style| display_none_regex().is_match(style))

@@ -1,12 +1,12 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct BloggerDto {
+pub(crate) struct BloggerDto {
     pub feed: BloggerFeedDto,
 }
 
 #[derive(Deserialize)]
-pub struct BloggerFeedDto {
+pub(crate) struct BloggerFeedDto {
     #[serde(default)]
     pub category: Vec<BloggerCategoryDto>,
     #[serde(default)]
@@ -14,7 +14,7 @@ pub struct BloggerFeedDto {
 }
 
 #[derive(Deserialize)]
-pub struct BloggerFeedEntryDto {
+pub(crate) struct BloggerFeedEntryDto {
     pub published: BloggerTextDto,
     #[serde(default)]
     pub category: Vec<BloggerCategoryDto>,
@@ -24,18 +24,18 @@ pub struct BloggerFeedEntryDto {
 }
 
 #[derive(Deserialize)]
-pub struct BloggerLinkDto {
+pub(crate) struct BloggerLinkDto {
     pub rel: String,
     pub href: String,
 }
 
 #[derive(Clone, Deserialize)]
-pub struct BloggerCategoryDto {
+pub(crate) struct BloggerCategoryDto {
     pub term: String,
 }
 
 #[derive(Deserialize)]
-pub struct BloggerTextDto {
+pub(crate) struct BloggerTextDto {
     #[serde(rename = "$t")]
     pub t: String,
 }

@@ -142,7 +142,8 @@ impl LuvEvaLand {
 
 fn unlock_script(response: &Response) -> bool {
     let limit = response.body.len().min(1024);
-    String::from_utf8_lossy(&response.body[..limit]).contains("window.location.href")
+    String::from_utf8_lossy(response.body.get(..limit).unwrap_or(&response.body))
+        .contains("window.location.href")
 }
 
 fn first_segment(url: &Url) -> String {
@@ -479,7 +480,7 @@ fn encode_query_component(raw: &str) -> String {
         if keep {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -670,7 +671,7 @@ impl Source for LuvEvaLand {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

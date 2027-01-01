@@ -5,7 +5,7 @@ use ext_common::api::SourceError;
 use serde_json::{Map, Value};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum SerovalValue {
+pub(crate) enum SerovalValue {
     Bool(bool),
     Int(i64),
     String(String),
@@ -13,7 +13,7 @@ pub enum SerovalValue {
     Object(Vec<(String, Self)>),
 }
 
-pub fn seroval_payload(data: &SerovalValue) -> String {
+pub(crate) fn seroval_payload(data: &SerovalValue) -> String {
     let wrapped = SerovalValue::Object(vec![("data".to_owned(), data.clone())]);
     let mut next_id = 0usize;
     let mut out = String::new();
@@ -28,7 +28,7 @@ fn write_node(value: &SerovalValue, next_id: &mut usize, out: &mut String) {
         SerovalValue::Object(entries) => {
             let id = *next_id;
             *next_id += 1;
-            let _ = write!(out, "{{\"t\":10,\"i\":{id},\"p\":{{\"k\":[");
+            let _formatted = write!(out, "{{\"t\":10,\"i\":{id},\"p\":{{\"k\":[");
             for (idx, (key, _)) in entries.iter().enumerate() {
                 if idx > 0 {
                     out.push(',');
@@ -47,7 +47,7 @@ fn write_node(value: &SerovalValue, next_id: &mut usize, out: &mut String) {
         SerovalValue::Array(items) => {
             let id = *next_id;
             *next_id += 1;
-            let _ = write!(out, "{{\"t\":9,\"i\":{id},\"a\":[");
+            let _formatted = write!(out, "{{\"t\":9,\"i\":{id},\"a\":[");
             for (idx, item) in items.iter().enumerate() {
                 if idx > 0 {
                     out.push(',');
@@ -58,10 +58,10 @@ fn write_node(value: &SerovalValue, next_id: &mut usize, out: &mut String) {
         }
         SerovalValue::Bool(flag) => {
             let code = if *flag { 2 } else { 3 };
-            let _ = write!(out, "{{\"t\":2,\"s\":{code}}}");
+            let _formatted = write!(out, "{{\"t\":2,\"s\":{code}}}");
         }
         SerovalValue::Int(num) => {
-            let _ = write!(out, "{{\"t\":0,\"s\":{num}}}");
+            let _formatted = write!(out, "{{\"t\":0,\"s\":{num}}}");
         }
         SerovalValue::String(text) => {
             out.push_str("{\"t\":1,\"s\":");
@@ -77,7 +77,7 @@ fn push_json_string(value: &str, out: &mut String) {
     }
 }
 
-pub fn server_fn_result(root: &Value) -> Result<Option<Value>, SourceError> {
+pub(crate) fn server_fn_result(root: &Value) -> Result<Option<Value>, SourceError> {
     let props = root
         .get("p")
         .and_then(Value::as_object)

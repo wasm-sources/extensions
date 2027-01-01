@@ -220,7 +220,7 @@ impl Source for SinMh {
         let url = self.image_url(page).await?;
         let fetched = self.send(Request::get(url)).await?.into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -237,7 +237,11 @@ async fn categories_are_available_on_reset() {
     for name in ["jiuermanhua", "manhuadui"] {
         let descriptor = sites::descriptor(&root.join(format!("sites/{name}.json"))).unwrap();
         let tape = root.join(format!("../record/{name}/zh/tape"));
-        let source = SinMh::new(descriptor.sites[0].clone(), Net::Tape(tape), Arc::new(|| 0));
+        let source = SinMh::new(
+            descriptor.sites.first().unwrap().clone(),
+            Net::Tape(tape),
+            Arc::new(|| 0),
+        );
         assert!(matches!(
             source.filters().await.unwrap().last(),
             Some(Filter::Header { .. })

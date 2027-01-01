@@ -232,7 +232,11 @@ impl Source for Manhwalike {
                 return Ok(MangasPage::default());
             }
             let manga = SManga {
-                url: format!("/manhwa/{}", seg[1]),
+                url: format!(
+                    "/manhwa/{}",
+                    *seg.get(1)
+                        .ok_or_else(|| SourceError::Other("invalid seg index".to_owned()))?
+                ),
                 ..SManga::default()
             };
             let m = self.update(manga).await?.manga;
@@ -314,7 +318,7 @@ impl Source for Manhwalike {
             .await?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(response)
     }

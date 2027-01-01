@@ -177,7 +177,7 @@ impl Source for Kiutaku {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -353,9 +353,9 @@ mod tests {
         let chapters = parse_chapters(&html, &base).expect("chapters");
         let names: Vec<_> = chapters.iter().map(|c| c.name.as_str()).collect();
         assert_eq!(names, ["Page 2", "Page 1"]);
-        assert_eq!(chapters[0].chapter_number, 2.0);
-        assert_eq!(chapters[0].url, "/7514?page=2");
-        assert_eq!(chapters[1].url, "/7514");
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.first().unwrap().url, "/7514?page=2");
+        assert_eq!(chapters.get(1).unwrap().url, "/7514");
     }
 
     #[test]
@@ -363,8 +363,8 @@ mod tests {
         let html = document(r#"<nav class="pagination"><a href="/1">Next</a></nav>"#);
         let base = Url::parse("https://kiutaku.com/1").expect("base");
         let chapters = parse_chapters(&html, &base).expect("chapters");
-        assert_eq!(chapters[0].name, "Page Next");
-        assert_eq!(chapters[0].chapter_number, 1.0);
+        assert_eq!(chapters.first().unwrap().name, "Page Next");
+        assert_eq!(chapters.first().unwrap().chapter_number, 1.0);
     }
 
     #[test]

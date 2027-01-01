@@ -182,7 +182,7 @@ fn append_query(url: &mut Url, name: &str, value: Option<&str>) {
     let mut query = format!("{}&{name}", url.query().unwrap_or_default());
     if let Some(value) = value {
         let value = utf8_percent_encode(value, QUERY_COMPONENT);
-        let _ = write!(query, "={value}");
+        let _formatted = write!(query, "={value}");
     }
     url.set_query(Some(&query));
 }
@@ -338,7 +338,7 @@ impl Source for OtakuAngel {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_file(&self.image_url(page).await?).await?;
         if let Some(progress) = progress {
-            let _ = progress.send(100).await;
+            let _progress_sent = progress.send(100).await;
         }
         Ok(fetched)
     }

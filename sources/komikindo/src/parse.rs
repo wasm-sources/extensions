@@ -15,13 +15,13 @@ const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct FilterGroup {
+pub(crate) struct FilterGroup {
     pub name: String,
     pub param: String,
     pub options: Vec<(String, String)>,
 }
 
-pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
+pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     let sel_post = parse_selector("div.animepost")?;
     let sel_link = parse_selector("div.animposx > a")?;
     let sel_title = parse_selector(".tt")?;
@@ -56,7 +56,7 @@ pub fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, SourceErro
     })
 }
 
-pub fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let sel_title = parse_selector("h1.entry-title")?;
     let sel_thumb = parse_selector(".thumb img")?;
     let sel_desc_p = parse_selector("div.desc > .entry-content-single p")?;
@@ -165,7 +165,7 @@ fn is_genre_link(link: ElementRef<'_>) -> bool {
 }
 
 #[must_use]
-pub fn parse_status(raw: Option<&str>) -> i32 {
+pub(crate) fn parse_status(raw: Option<&str>) -> i32 {
     let Some(value) = raw else {
         return STATUS_UNKNOWN;
     };
@@ -181,7 +181,11 @@ pub fn parse_status(raw: Option<&str>) -> i32 {
     }
 }
 
-pub fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapter>, SourceError> {
+pub(crate) fn parse_chapters(
+    doc: &Html,
+    base: &Url,
+    now_ms: i64,
+) -> Result<Vec<SChapter>, SourceError> {
     let sel_items = parse_selector("#chapter_list li")?;
     let sel_link = parse_selector(".lchx a")?;
     let sel_date = parse_selector(".dt a")?;
@@ -206,7 +210,7 @@ pub fn parse_chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapte
     Ok(chapters)
 }
 
-pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+pub(crate) fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     let sel_div = parse_selector("div")?;
     let mut pages = Vec::new();
     for div in doc.select(&sel_div) {
@@ -228,7 +232,7 @@ pub fn parse_pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
     Ok(pages)
 }
 
-pub fn parse_filter_groups(doc: &Html) -> Result<Vec<FilterGroup>, SourceError> {
+pub(crate) fn parse_filter_groups(doc: &Html) -> Result<Vec<FilterGroup>, SourceError> {
     let sel_group = parse_selector("form.filters div.filter.dropdown")?;
     let sel_input = parse_selector("input")?;
     let sel_li = parse_selector("li")?;
@@ -343,11 +347,19 @@ mod tests {
         let pages = parse_pages(&html, &base)?;
         assert_eq!(pages.len(), 2);
         assert_eq!(
-            pages[0].image_url.as_deref(),
+            pages
+                .first()
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.example/1.jpg")
         );
         assert_eq!(
-            pages[1].image_url.as_deref(),
+            pages
+                .get(1)
+                .expect("expected test fixture entry")
+                .image_url
+                .as_deref(),
             Some("https://cdn.example/2.jpg")
         );
         Ok(())
@@ -377,19 +389,31 @@ mod tests {
         );
         let groups = parse_filter_groups(&html)?;
         assert_eq!(groups.len(), 2);
-        assert_eq!(groups[0].name, "Genre");
-        assert_eq!(groups[0].param, "genre[]");
         assert_eq!(
-            groups[0].options,
+            groups.first().expect("expected test fixture entry").name,
+            "Genre"
+        );
+        assert_eq!(
+            groups.first().expect("expected test fixture entry").param,
+            "genre[]"
+        );
+        assert_eq!(
+            groups.first().expect("expected test fixture entry").options,
             vec![
                 ("Action".to_owned(), "action".to_owned()),
                 ("Drama".to_owned(), "drama".to_owned()),
             ]
         );
-        assert_eq!(groups[1].name, "Order");
-        assert_eq!(groups[1].param, "order");
         assert_eq!(
-            groups[1].options,
+            groups.get(1).expect("expected test fixture entry").name,
+            "Order"
+        );
+        assert_eq!(
+            groups.get(1).expect("expected test fixture entry").param,
+            "order"
+        );
+        assert_eq!(
+            groups.get(1).expect("expected test fixture entry").options,
             vec![
                 ("Default".to_owned(), String::new()),
                 ("Popular".to_owned(), "popular".to_owned()),

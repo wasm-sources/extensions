@@ -27,12 +27,12 @@ const DOCUMENT_ACCEPT: &str = "text/html,application/xhtml+xml,application/xml;q
 const IMAGE_ACCEPT: &str = "image/avif,image/webp,image/png,image/svg+xml,image/*,*/*;q=0.8";
 const RATE_WINDOW: Duration = Duration::from_secs(1);
 const QUERY_COMPONENT: &AsciiSet = &{
-    let bytes = b" !\"#$%&'()+,/:;<=>?@[\\]^`{|}~";
-    let mut set = CONTROLS.add(bytes[0]);
-    let mut index = 1;
-    while index < bytes.len() {
-        set = set.add(bytes[index]);
-        index += 1;
+    let bytes = b"!\"#$%&'()+,/:;<=>?@[\\]^`{|}~";
+    let mut set = CONTROLS.add(b' ');
+    let mut remaining = bytes.as_slice();
+    while let Some((&byte, rest)) = remaining.split_first() {
+        set = set.add(byte);
+        remaining = rest;
     }
     set
 };
@@ -311,7 +311,7 @@ impl Source for HentaiOne {
         let url = page.image_url.as_deref().ok_or(SourceError::Unsupported)?;
         let fetched = self.fetch_thumbnail(url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -424,7 +424,12 @@ fn text(el: ElementRef<'_>) -> String {
         .filter_map(|node| match node.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(el) if el.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect::<String>()
         .split([' ', '\t', '\n', '\r', '\u{c}', '\u{a0}'])
@@ -532,7 +537,7 @@ fn description(pages: usize, parodies: &[String], characters: &[String]) -> Stri
             .collect::<Vec<_>>()
             .join(", ");
         if !value.is_empty() {
-            let _ = write!(description, " · **{label}:** {}", escape_markdown(&value));
+            let _formatted = write!(description, " · **{label}:** {}", escape_markdown(&value));
         }
     }
     description

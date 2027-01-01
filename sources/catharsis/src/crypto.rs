@@ -88,9 +88,12 @@ impl ReaderSigner {
         }
         let key = sha256_bytes(format!("{}:h", self.secret).as_bytes());
         let cipher = Aes256Gcm::new_from_slice(&key).map_err(|error| error.to_string())?;
-        let nonce = Nonce::from_slice(&bytes[..IV_SIZE]);
+        let (iv, payload) = bytes
+            .split_at_checked(IV_SIZE)
+            .ok_or("missing image nonce")?;
+        let nonce = Nonce::from_slice(iv);
         let plain = cipher
-            .decrypt(nonce, &bytes[IV_SIZE..])
+            .decrypt(nonce, payload)
             .map_err(|error| error.to_string())?;
         String::from_utf8(plain).map_err(|error| error.to_string())
     }
@@ -121,9 +124,10 @@ fn boundaries<F: FnMut() -> f64>(random: &mut F, total: usize) -> [usize; GRID +
     bounds[GRID] = total;
     let base = total / GRID;
     let mut position = 0;
-    for i in 0..(GRID - 1) {
+    for (i, bound) in bounds.iter_mut().skip(1).take(GRID - 1).enumerate() {
         let max = total.saturating_sub(position + (GRID - 1 - i) * MIN_TILE);
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             clippy::cast_possible_truncation,
             reason = "image dimensions fit in f64/isize"
@@ -133,7 +137,7 @@ fn boundaries<F: FnMut() -> f64>(random: &mut F, total: usize) -> [usize; GRID +
             .saturating_add_signed(delta)
             .clamp(MIN_TILE, MIN_TILE.max(max));
         position += step;
-        bounds[i + 1] = position;
+        *bound = position;
     }
     bounds
 }
@@ -142,6 +146,7 @@ fn permutation<F: FnMut() -> f64>(random: &mut F) -> [usize; GRID] {
     let mut order = [0, 1, 2, 3, 4, 5, 6, 7];
     for i in (1..GRID).rev() {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_precision_loss,
             clippy::cast_possible_truncation,
             clippy::cast_sign_loss,
@@ -153,6 +158,10 @@ fn permutation<F: FnMut() -> f64>(random: &mut F) -> [usize; GRID] {
     order
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The order is a permutation of the GRID tiles with GRID + 1 boundaries"
+)]
 fn offsets(bounds: &[usize; GRID + 1], order: &[usize; GRID]) -> [usize; GRID + 1] {
     let mut out = [0; GRID + 1];
     for i in 0..GRID {
@@ -161,6 +170,10 @@ fn offsets(bounds: &[usize; GRID + 1], order: &[usize; GRID]) -> [usize; GRID + 
     out
 }
 
+#[expect(
+    clippy::indexing_slicing,
+    reason = "The tile plan contains GRID entries and GRID + 1 boundary coordinates per axis"
+)]
 pub fn descramble_webp<F>(bytes: &[u8], gutter: usize, plan: F) -> Result<Vec<u8>, String>
 where
     F: FnOnce(usize, usize) -> TilePlan,
@@ -168,8 +181,8 @@ where
     let img = image::load_from_memory(bytes)
         .map_err(|error| error.to_string())?
         .to_rgba8();
-    let src_w = img.width() as usize;
-    let src_h = img.height() as usize;
+    let src_w = usize::try_from(img.width()).map_err(|error| error.to_string())?;
+    let src_h = usize::try_from(img.height()).map_err(|error| error.to_string())?;
     let tile_gutter = if src_w.min(src_h).saturating_sub(2 * GRID * gutter) >= MIN_GUTTERED_SIZE {
         gutter
     } else {
@@ -236,15 +249,15 @@ pub fn parse_page_keys(body: &[u8]) -> Option<PageKeys> {
         return None;
     }
     let trailer_start = body.len() - CW_TRAILER_SIZE;
-    if body[trailer_start..trailer_start + 4] != CW_TRAILER_MAGIC {
+    if *body.get(trailer_start..trailer_start + 4)? != CW_TRAILER_MAGIC {
         return None;
     }
     let length = usize::from(u16::from_be_bytes([
-        body[body.len() - 2],
-        body[body.len() - 1],
+        *body.get(body.len() - 2)?,
+        *body.last()?,
     ]));
     let start = trailer_start.checked_sub(length)?;
-    let masked = &body[start..trailer_start];
+    let masked = body.get(start..trailer_start)?;
     for mask in 0..=u8::MAX {
         let decoded: Vec<u8> = masked.iter().map(|&b| b ^ mask).collect();
         let Ok(text) = String::from_utf8(decoded) else {
@@ -331,8 +344,8 @@ pub fn parse_page_trailer(body: &[u8], token: &str, handle: &str) -> Option<Page
         return None;
     }
     let length = usize::from(u16::from_be_bytes([
-        body[body.len() - 2],
-        body[body.len() - 1],
+        *body.get(body.len() - 2)?,
+        *body.last()?,
     ]));
     let mut mask = Vec::with_capacity(64);
     mask.extend_from_slice(&sha256_bytes(format!("{token}:m0:{handle}").as_bytes()));
@@ -341,23 +354,24 @@ pub fn parse_page_trailer(body: &[u8], token: &str, handle: &str) -> Option<Page
         return None;
     }
     let start = body.len() - 2 - length;
-    let data: Vec<u8> = body[start..body.len() - 2]
+    let data: Vec<u8> = body
+        .get(start..body.len() - 2)?
         .iter()
         .zip(&mask)
         .map(|(&b, &m)| b ^ m)
         .collect();
-    if data[..4] != AEDEX_TRAILER_MAGIC {
+    if *data.get(..4)? != AEDEX_TRAILER_MAGIC {
         return None;
     }
-    let key_len = usize::from(data[6]);
+    let key_len = usize::from(*data.get(6)?);
     if 7 + key_len > length {
         return None;
     }
-    let key = String::from_utf8(data[7..7 + key_len].to_vec()).ok()?;
+    let key = String::from_utf8(data.get(7..7 + key_len)?.to_vec()).ok()?;
     Some(PageTrailer {
         key,
-        xor_key: data[4],
-        gutter: usize::from(data[5]),
+        xor_key: *data.get(4)?,
+        gutter: usize::from(*data.get(5)?),
     })
 }
 
@@ -386,7 +400,7 @@ fn cap_prng(seed: &str, length: usize) -> String {
         state ^= state << 13;
         state ^= state >> 17;
         state ^= state << 5;
-        let _ = write!(out, "{state:08x}");
+        let _formatted = write!(out, "{state:08x}");
     }
     out.truncate(length);
     out
@@ -404,13 +418,15 @@ fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
     if key.len() > 64 {
         block[..32].copy_from_slice(&sha256_bytes(key));
     } else {
-        block[..key.len()].copy_from_slice(key);
+        for (dest, &byte) in block.iter_mut().zip(key) {
+            *dest = byte;
+        }
     }
     let mut ipad = [0x36_u8; 64];
     let mut opad = [0x5C_u8; 64];
-    for i in 0..64 {
-        ipad[i] ^= block[i];
-        opad[i] ^= block[i];
+    for ((inner, outer), byte) in ipad.iter_mut().zip(&mut opad).zip(block) {
+        *inner ^= byte;
+        *outer ^= byte;
     }
     let mut inner = Sha256::new();
     inner.update(ipad);
@@ -429,7 +445,7 @@ fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
 fn hex_lower(bytes: &[u8]) -> String {
     let mut out = String::with_capacity(bytes.len() * 2);
     for byte in bytes {
-        let _ = write!(out, "{byte:02x}");
+        let _formatted = write!(out, "{byte:02x}");
     }
     out
 }
@@ -473,7 +489,9 @@ mod tests {
         assert_eq!(solutions.len(), 1);
         let salt = cap_prng("test-token1", 8);
         let target = cap_prng("test-token1d", 2);
-        let digest = hex_lower(&sha256_bytes(format!("{salt}{}", solutions[0]).as_bytes()));
+        let digest = hex_lower(&sha256_bytes(
+            format!("{salt}{}", *solutions.first().unwrap()).as_bytes(),
+        ));
         assert!(digest.starts_with(&target));
     }
 

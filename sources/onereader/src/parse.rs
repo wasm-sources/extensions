@@ -17,7 +17,7 @@ fn format_of(work: &Work) -> Option<&str> {
         .filter(|value| !value.is_empty())
 }
 
-pub fn to_smanga(work: &Work) -> SManga {
+pub(crate) fn to_smanga(work: &Work) -> SManga {
     let mut genres: Vec<&str> = Vec::new();
     if let Some(format) = format_of(work) {
         genres.push(format);
@@ -126,7 +126,7 @@ fn display_number(number: f64) -> String {
     number.to_string()
 }
 
-pub fn posted_at_millis(posted_at: Option<&str>) -> i64 {
+pub(crate) fn posted_at_millis(posted_at: Option<&str>) -> i64 {
     let Some(text) = posted_at else {
         return 0;
     };
@@ -140,7 +140,7 @@ pub fn posted_at_millis(posted_at: Option<&str>) -> i64 {
         .map_or(0, |date| date.timestamp_millis())
 }
 
-pub fn to_schapter(chapter: &Chapter, manga_key: &str) -> SChapter {
+pub(crate) fn to_schapter(chapter: &Chapter, manga_key: &str) -> SChapter {
     let number = display_number(chapter.number);
     let chapter_name = format!("Capítulo {number}");
     let mut name = String::new();
@@ -163,6 +163,7 @@ pub fn to_schapter(chapter: &Chapter, manga_key: &str) -> SChapter {
         url: format!("{manga_key}/{number}"),
         name,
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
             reason = "SChapter.chapter_number is f32 (ADR-010)"
         )]

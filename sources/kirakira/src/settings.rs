@@ -3,28 +3,28 @@ use std::sync::Mutex;
 use ext_common::api::{PrefValue, Preference};
 use url::Url;
 
-pub const PREF_KEY: &str = "overrideBaseUrl";
+pub(crate) const PREF_KEY: &str = "overrideBaseUrl";
 
-pub struct Settings {
+pub(crate) struct Settings {
     default_base_url: String,
     custom_base_url: Mutex<String>,
 }
 
 impl Settings {
-    pub fn new(default_base_url: &str) -> Self {
+    pub(crate) fn new(default_base_url: &str) -> Self {
         Self {
             default_base_url: default_base_url.to_owned(),
             custom_base_url: Mutex::new(default_base_url.to_owned()),
         }
     }
 
-    pub fn base_url(&self) -> String {
+    pub(crate) fn base_url(&self) -> String {
         self.custom_base_url
             .lock()
             .map_or_else(|_| self.default_base_url.clone(), |url| url.clone())
     }
 
-    pub fn set(&self, position: usize, value: PrefValue) {
+    pub(crate) fn set(&self, position: usize, value: PrefValue) {
         let (0, PrefValue::Text(text)) = (position, value) else {
             return;
         };
@@ -40,7 +40,7 @@ impl Settings {
         }
     }
 
-    pub fn preferences(&self) -> Vec<Preference> {
+    pub(crate) fn preferences(&self) -> Vec<Preference> {
         let current = self.base_url();
         vec![Preference::EditTextPreference {
             key: Some(PREF_KEY.to_owned()),

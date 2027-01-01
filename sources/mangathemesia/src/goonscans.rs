@@ -24,7 +24,11 @@ struct LiveSearchData {
     html: String,
 }
 
-pub fn title_list_url(base: &str, page: i32, order: Option<&str>) -> Result<String, SourceError> {
+pub(crate) fn title_list_url(
+    base: &str,
+    page: i32,
+    order: Option<&str>,
+) -> Result<String, SourceError> {
     let mut url = Url::parse(base).map_err(|err| error(err.to_string()))?;
     {
         let mut path = url
@@ -47,7 +51,10 @@ pub fn title_list_url(base: &str, page: i32, order: Option<&str>) -> Result<Stri
     Ok(url.into())
 }
 
-pub async fn live_search(source: &MangaThemesia, term: &str) -> Result<MangasPage, SourceError> {
+pub(crate) async fn live_search(
+    source: &MangaThemesia,
+    term: &str,
+) -> Result<MangasPage, SourceError> {
     let term = term.trim();
     if term.chars().count() < 2 {
         return Ok(MangasPage {
@@ -116,12 +123,12 @@ fn result_entry(el: ElementRef<'_>, base: &Url, site: &Site) -> Result<SManga, S
 fn multipart(parts: &[(&str, &str)]) -> (String, Vec<u8>) {
     let mut body = String::new();
     for (name, value) in parts {
-        let _ = write!(
+        let _formatted = write!(
             body,
             "--{BOUNDARY}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n"
         );
     }
-    let _ = write!(body, "--{BOUNDARY}--\r\n");
+    let _formatted = write!(body, "--{BOUNDARY}--\r\n");
     (
         format!("multipart/form-data; boundary={BOUNDARY}"),
         body.into_bytes(),

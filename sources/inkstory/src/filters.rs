@@ -2,7 +2,7 @@ use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
 use crate::dto::{COUNTRIES, CatalogueInput, FORMATS};
 
-pub const FILTER_FETCH_HINT_RU: &str = "Нажмите «Сбросить», чтобы загрузить фильтры";
+pub(crate) const FILTER_FETCH_HINT_RU: &str = "Нажмите «Сбросить», чтобы загрузить фильтры";
 
 const SORTS: &[(&str, &str)] = &[
     ("Просмотрам", "viewsCount"),
@@ -29,7 +29,7 @@ const CONTENT_STATUSES: &[(&str, &str)] = &[
 ];
 
 #[derive(Clone, Debug, Default)]
-pub struct FilterLabels {
+pub(crate) struct FilterLabels {
     pub genres: Vec<(String, String)>,
     pub tags: Vec<(String, String)>,
 }
@@ -80,7 +80,7 @@ impl FilterLayout {
     }
 }
 
-pub fn build_filters(labels: Option<&FilterLabels>) -> Vec<Filter> {
+pub(crate) fn build_filters(labels: Option<&FilterLabels>) -> Vec<Filter> {
     let mut list = vec![Filter::Sort {
         name: "Сортировать по".to_owned(),
         values: SORTS.iter().map(|(name, _)| (*name).to_owned()).collect(),
@@ -174,7 +174,7 @@ fn range_group(name: &str) -> Filter {
     }
 }
 
-pub fn apply_filters(
+pub(crate) fn apply_filters(
     input: &mut CatalogueInput,
     changes: &[FilterChange],
     labels: Option<&FilterLabels>,

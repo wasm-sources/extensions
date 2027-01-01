@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange};
 
-const SORT_OPTIONS: &[(&str, &str, &str)] = &[
+const SORT_OPTIONS: &[(&str, &str, &str); 4] = &[
     ("Mais Popular", "views", "desc"),
     ("Últimas Atualizações", "ultimo_capitulo", "desc"),
     ("Mais Recente", "data", "desc"),
@@ -146,9 +146,9 @@ const GENRES: &[(&str, &str)] = &[
     ("shonen ai", "shonen ai"),
 ];
 
-pub const SORT_POSITION: usize = 0;
-pub const TYPE_POSITION: usize = 3;
-pub const GENRE_POSITION: usize = 6;
+pub(crate) const SORT_POSITION: usize = 0;
+pub(crate) const TYPE_POSITION: usize = 3;
+pub(crate) const GENRE_POSITION: usize = 6;
 
 fn check_boxes(table: &[(&str, &str)]) -> Vec<Filter> {
     table
@@ -161,7 +161,7 @@ fn check_boxes(table: &[(&str, &str)]) -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Ordenar por".to_owned(),
@@ -195,7 +195,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn sort_value(index: usize) -> (&'static str, &'static str) {
+pub(crate) fn sort_value(index: usize) -> (&'static str, &'static str) {
     match SORT_OPTIONS.get(index) {
         Some((_, sort, order)) => (sort, order),
         None => (SORT_OPTIONS[0].1, SORT_OPTIONS[0].2),
@@ -231,12 +231,12 @@ fn checked_values(
 }
 
 #[must_use]
-pub fn type_values(changes: &[FilterChange]) -> Vec<&'static str> {
+pub(crate) fn type_values(changes: &[FilterChange]) -> Vec<&'static str> {
     checked_values(changes, TYPE_POSITION, TYPES)
 }
 
 #[must_use]
-pub fn genre_values(changes: &[FilterChange]) -> Vec<&'static str> {
+pub(crate) fn genre_values(changes: &[FilterChange]) -> Vec<&'static str> {
     checked_values(changes, GENRE_POSITION, GENRES)
 }
 
@@ -277,12 +277,14 @@ mod tests {
     fn the_filter_list_matches_the_original_layout() {
         let list = filters();
         assert_eq!(list.len(), 7);
-        assert!(matches!(&list[0], Filter::Select { name, .. } if name == "Ordenar por"));
         assert!(
-            matches!(&list[3], Filter::Group { name, filters } if name == "Tipos" && filters.len() == 5)
+            matches!(list.first().unwrap(), Filter::Select { name, .. } if name == "Ordenar por")
         );
         assert!(
-            matches!(&list[6], Filter::Group { name, filters } if name == "Gêneros" && filters.len() == GENRES.len())
+            matches!(list.get(3).unwrap(), Filter::Group { name, filters } if name == "Tipos" && filters.len() == 5)
+        );
+        assert!(
+            matches!(list.get(6).unwrap(), Filter::Group { name, filters } if name == "Gêneros" && filters.len() == GENRES.len())
         );
     }
 }

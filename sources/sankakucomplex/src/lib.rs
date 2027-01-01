@@ -28,7 +28,7 @@ const PAGE_SIZE: i32 = 40;
 const LOGIN_MESSAGE: &str = "Log in via WebView to read this book";
 const BLACKLIST_MESSAGE: &str = "Every book in this series is hidden by your Sankaku blacklist";
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 7] = &[
     ("Popularity", "order:popularity"),
     ("Date", "order:date"),
     ("Quality", "order:quality"),
@@ -38,14 +38,14 @@ const SORTS: &[(&str, &str)] = &[
     ("Random", "order:random"),
 ];
 
-const RATINGS: &[(&str, Option<&str>)] = &[
+const RATINGS: &[(&str, Option<&str>); 4] = &[
     ("All", None),
     ("G", Some("rating:s")),
     ("R15+", Some("rating:q")),
     ("R18+", Some("rating:e")),
 ];
 
-const LANGUAGES: &[(&str, Option<&str>)] = &[
+const LANGUAGES: &[(&str, Option<&str>); 12] = &[
     ("All", None),
     ("English", Some("english_language")),
     ("Japanese", Some("japanese_language")),
@@ -435,7 +435,7 @@ impl Source for SankakuComplex {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

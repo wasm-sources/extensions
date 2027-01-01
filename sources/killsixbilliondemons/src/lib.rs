@@ -228,7 +228,11 @@ impl Killsixbilliondemons {
                 } else {
                     format!("{chapter_title} - {title}")
                 };
-                #[expect(clippy::cast_precision_loss, reason = "SChapter.chapter_number is f32")]
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_precision_loss,
+                    reason = "SChapter.chapter_number is f32"
+                )]
                 let page_offset = page_number as f32 / 1000.0;
                 entries.push(SChapter {
                     url: strip_domain(&abs_url(&document_base, link, "href")),
@@ -486,7 +490,7 @@ impl Source for Killsixbilliondemons {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -518,9 +522,9 @@ mod tests {
         );
         let options = chapter_options(&doc).unwrap();
         assert_eq!(options.len(), 3);
-        assert!(!is_valid_option(options[0]));
-        assert!(is_book_option(options[1]));
-        assert!(!is_book_option(options[2]));
+        assert!(!is_valid_option(*options.first().unwrap()));
+        assert!(is_book_option(*options.get(1).unwrap()));
+        assert!(!is_book_option(*options.get(2).unwrap()));
     }
 
     #[test]

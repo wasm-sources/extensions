@@ -24,7 +24,7 @@ const SORT_OPTIONS: &[(&str, &str)] = &[
     ("Popular", "popular"),
     ("Relevant", "relevant"),
 ];
-const CATEGORY_OPTIONS: &[(&str, &str)] = &[
+const CATEGORY_OPTIONS: &[(&str, &str); 7] = &[
     ("Popular", "popular"),
     ("Rising", "rising"),
     ("Latest", "language/english"),
@@ -33,7 +33,7 @@ const CATEGORY_OPTIONS: &[(&str, &str)] = &[
     ("Comic", "category/comic-hentai"),
     ("CG", "category/cg-hentai"),
 ];
-const TAG_FILTERS: &[(&str, &str, &str)] = &[
+const TAG_FILTERS: &[(&str, &str, &str); 4] = &[
     ("Genre", "genre", "drunk female"),
     ("Parody", "parody", "fate grand order"),
     ("Character", "character", "raiden shogun"),
@@ -189,7 +189,12 @@ fn own_text(element: ElementRef<'_>) -> String {
         match child.value() {
             Node::Text(text) => raw.push_str(&text.text),
             Node::Element(tag) if tag.name() == "br" => raw.push(' '),
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -447,7 +452,7 @@ impl Source for HentaiPill {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -476,9 +481,9 @@ mod tests {
 
     #[test]
     fn filter_options_match_the_site() {
-        assert_eq!(SORT_OPTIONS[0].1, "");
-        assert_eq!(CATEGORY_OPTIONS[0].1, "popular");
-        assert_eq!(CATEGORY_OPTIONS[2].1, "language/english");
+        assert_eq!(SORT_OPTIONS.first().unwrap().1, "");
+        assert_eq!(CATEGORY_OPTIONS.first().unwrap().1, "popular");
+        assert_eq!(CATEGORY_OPTIONS.get(2).unwrap().1, "language/english");
     }
 }
 

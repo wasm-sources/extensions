@@ -372,7 +372,7 @@ impl Source for Kodokustudio {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -442,7 +442,7 @@ mod tests {
             .map(|page| page.image_url.clone().unwrap_or_default())
             .collect();
         assert_eq!(urls, ["a", "b", "c"]);
-        assert_eq!(pages[2].index, 2);
+        assert_eq!(pages.get(2).unwrap().index, 2);
     }
 
     #[test]

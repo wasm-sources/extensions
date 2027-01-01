@@ -16,7 +16,7 @@ static SCRIPT_INLINE_SEL: LazyLock<Option<Selector>> =
 static NEXT_DATA_SEL: LazyLock<Option<Selector>> =
     LazyLock::new(|| Selector::parse("script#__NEXT_DATA__").ok());
 
-pub fn extract_from_html<T: serde::de::DeserializeOwned>(
+pub(crate) fn extract_from_html<T: serde::de::DeserializeOwned>(
     html: &str,
     predicate: impl Fn(&Value) -> bool,
 ) -> Option<T> {
@@ -36,7 +36,7 @@ pub fn extract_from_html<T: serde::de::DeserializeOwned>(
     None
 }
 
-pub fn extract_from_rsc<T: serde::de::DeserializeOwned>(
+pub(crate) fn extract_from_rsc<T: serde::de::DeserializeOwned>(
     body: &str,
     predicate: impl Fn(&Value) -> bool,
 ) -> Option<T> {
@@ -65,10 +65,10 @@ fn find_value<T: serde::de::DeserializeOwned>(
             match value {
                 Value::Object(map) => map.values().find_map(|child| find_value(child, predicate)),
                 Value::Array(items) => items.iter().find_map(|child| find_value(child, predicate)),
-                _ => None,
+                Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -159,7 +159,7 @@ fn extract_rsc_payloads(
         if pos >= bytes.len() {
             break;
         }
-        if bytes[pos] == b'T' {
+        if bytes.get(pos) == Some(&b'T') {
             pos += 1;
             let Some(rel_comma) = body[pos..].find(',') else {
                 break;
@@ -274,7 +274,7 @@ fn resolve_refs(
             resolve_string_ref(s, chunk_cache, model_cache, resolving)
                 .unwrap_or_else(|| value.clone())
         }
-        _ => value.clone(),
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => value.clone(),
     }
 }
 
@@ -345,7 +345,7 @@ fn walk_segment<'a>(value: &'a Value, segment: &str) -> Option<&'a Value> {
                 segment.parse::<usize>().ok().and_then(|idx| items.get(idx))
             }
         }
-        _ => None,
+        Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => None,
     }
 }
 
@@ -364,13 +364,13 @@ fn resolve_map_ref(
     let mut out = Map::new();
     for entry in entries {
         let resolved = resolve_refs(entry, chunk_cache, model_cache, &guard);
-        let Some(pair) = resolved.as_array().filter(|p| p.len() == 2) else {
+        let Some([raw_key, value]) = resolved.as_array().map(Vec::as_slice) else {
             continue;
         };
-        let key = pair[0]
+        let key = raw_key
             .as_str()
-            .map_or_else(|| pair[0].to_string(), str::to_owned);
-        out.insert(key, pair[1].clone());
+            .map_or_else(|| raw_key.to_string(), str::to_owned);
+        out.insert(key, value.clone());
     }
     Some(Value::Object(out))
 }
@@ -402,29 +402,56 @@ mod tests {
     fn extracts_a_value_from_an_app_router_html_payload() {
         let html = r#"<html><body><script>self.__next_f.push([1,"1:T5,hello2:{\"rankingTypeName\":\"demo\",\"titles\":[{\"id\":1}]}\n"])</script></body></html>"#;
         let found: Value = extract_from_html(html, has_key("rankingTypeName")).unwrap();
-        assert_eq!(found["rankingTypeName"], "demo");
-        assert_eq!(found["titles"][0]["id"], 1);
+        assert_eq!(*found.get("rankingTypeName").unwrap(), "demo");
+        assert_eq!(
+            *found
+                .get("titles")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("id")
+                .unwrap(),
+            1
+        );
     }
 
     #[test]
     fn extracts_a_value_from_a_pages_router_payload() {
         let html = r#"<html><body><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"weekdays":{"mon":[]}}}}</script></body></html>"#;
         let found: Value = extract_from_html(html, has_key("weekdays")).unwrap();
-        assert!(found["weekdays"]["mon"].is_array());
+        assert!(
+            found
+                .get("weekdays")
+                .unwrap()
+                .get("mon")
+                .unwrap()
+                .is_array()
+        );
     }
 
     #[test]
     fn extracts_a_value_from_a_raw_rsc_body() {
         let body = r#"1:{"weekdays":{"mon":[{"id":7,"name":"x"}]}}"#;
         let found: Value = extract_from_rsc(body, has_key("weekdays")).unwrap();
-        assert_eq!(found["weekdays"]["mon"][0]["name"], "x");
+        assert_eq!(
+            *found
+                .get("weekdays")
+                .unwrap()
+                .get("mon")
+                .unwrap()
+                .get(0)
+                .unwrap()
+                .get("name")
+                .unwrap(),
+            "x"
+        );
     }
 
     #[test]
     fn resolves_rsc_references_to_chunks_and_models() {
         let body = "1:{\"name\":\"$a:b\"}\na:{\"b\":\"deep\"}";
         let found: Value = extract_from_rsc(body, has_key("name")).unwrap();
-        assert_eq!(found["name"], "deep");
+        assert_eq!(*found.get("name").unwrap(), "deep");
     }
 
     #[test]

@@ -297,7 +297,7 @@ impl Lezhincomics {
             .await?;
         if response.code == 400 {
             let error: dto::Error = serde_json::from_str(&response.text())
-                .map_err(|_| SourceError::Other("not_purchased".to_owned()))?;
+                .map_err(|_error| SourceError::Other("not_purchased".to_owned()))?;
             if error.message == "not_purchased" {
                 return Ok(Vec::new());
             }
@@ -369,7 +369,7 @@ fn encode_path_segment(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || KEEP.contains(&byte) {
             out.push(char::from(byte));
         } else {
-            let _ = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
         }
     }
     out
@@ -500,7 +500,7 @@ impl Source for Lezhincomics {
             .success()?
             .into_fetched();
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

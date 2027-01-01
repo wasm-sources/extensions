@@ -308,7 +308,7 @@ impl Source for Mangack {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -602,10 +602,10 @@ fn parse_chapter_date(raw: Option<&str>, now_ms: i64) -> i64 {
 
 fn parse_absolute_date(raw: &str) -> i64 {
     let parts: Vec<&str> = raw.split_whitespace().collect();
-    if parts.len() != 3 {
+    let [first, second, third] = parts.as_slice() else {
         return 0;
-    }
-    let month = match parts[0].to_lowercase().as_str() {
+    };
+    let month = match first.to_lowercase().as_str() {
         "january" => 1,
         "february" => 2,
         "march" => 3,
@@ -620,8 +620,8 @@ fn parse_absolute_date(raw: &str) -> i64 {
         "december" => 12,
         _ => return 0,
     };
-    let day = parts[1].trim_end_matches(',').parse::<u32>().unwrap_or(0);
-    let year = parts[2].parse::<i32>().unwrap_or(0);
+    let day = second.trim_end_matches(',').parse::<u32>().unwrap_or(0);
+    let year = third.parse::<i32>().unwrap_or(0);
     Utc.with_ymd_and_hms(year, month, day, 0, 0, 0)
         .single()
         .map_or(0, |date| date.timestamp_millis())
@@ -665,7 +665,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             scraper::Node::Text(node) => Some(node.text.as_ref()),
             scraper::Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::Element(_)
+            | scraper::Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")

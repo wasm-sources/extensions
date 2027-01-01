@@ -262,7 +262,7 @@ impl Ninegrid {
                 summary: Some("Для трекинга прогресса".to_owned()),
                 visible: true,
                 enabled: true,
-                current_value: Some(api_key.clone()),
+                current_value: Some(api_key),
                 default: Some(String::new()),
                 dialog_title: None,
                 dialog_message: None,
@@ -547,7 +547,7 @@ impl Source for Ninegrid {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -599,7 +599,7 @@ mod tests {
                 created_at: None,
             },
         ];
-        let chapter = chapter_from(&issue, &issue.translations[0]);
+        let chapter = chapter_from(&issue, issue.translations.first().unwrap());
         assert_eq!(chapter.name, "#7 — Title [A, B]");
         assert_eq!(chapter.scanlator.as_deref(), Some("A, B"));
         assert_eq!(chapter.date_upload, 1_767_323_045_000);

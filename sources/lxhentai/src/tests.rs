@@ -90,19 +90,37 @@ async fn turnstile_unlocks_paginated_manifest_and_forwards_token() -> Result<(),
         dispatch(&json!({"u":["https://cdn.example/b"],"m":1})),
         "image".into(),
     ]);
-    let s = LXManga::new(Net::Host(http.clone()), Arc::new(view.clone()));
+    let s = LXManga::new(Net::Host(Arc::<Mock>::clone(&http)), Arc::new(view.clone()));
     let pages = s.pages("/truyen/book/1").await?;
     assert_eq!(pages.len(), 2);
-    assert_eq!(pages[1].image_url.as_deref(), Some("https://cdn.example/b"));
-    assert_eq!(s.fetch_image(&pages[0], None).await?.body, b"image");
-    let requests = http.requests.lock().unwrap();
-    assert_eq!(requests[1].url, format!("{BASE}/get_token?kid=key-id"));
     assert_eq!(
-        body(&requests[2]).unwrap(),
+        pages
+            .get(1)
+            .expect("expected test fixture entry")
+            .image_url
+            .as_deref(),
+        Some("https://cdn.example/b")
+    );
+    assert_eq!(
+        s.fetch_image(pages.first().expect("expected test fixture entry"), None)
+            .await?
+            .body,
+        b"image"
+    );
+    let requests = http.requests.lock().unwrap();
+    assert_eq!(
+        requests.get(1).expect("expected test fixture entry").url,
+        format!("{BASE}/get_token?kid=key-id")
+    );
+    assert_eq!(
+        body(requests.get(2).expect("expected test fixture entry")).unwrap(),
         json!({"cf-turnstile-response":"solved"})
     );
     assert_eq!(
-        body(&requests[4]).unwrap()["updates"][0]["payload"]["params"],
+        *body(requests.get(4).expect("expected test fixture entry"))
+            .unwrap()
+            .pointer("/updates/0/payload/params")
+            .expect("action params"),
         json!(["action", "next", "v2"])
     );
     for (k, v) in [
@@ -110,8 +128,15 @@ async fn turnstile_unlocks_paginated_manifest_and_forwards_token() -> Result<(),
         ("Origin", BASE),
         ("Sec-Fetch-Dest", "image"),
     ] {
-        assert!(requests[5].headers.contains(&(k.into(), v.into())));
+        assert!(
+            requests
+                .get(5)
+                .expect("expected test fixture entry")
+                .headers
+                .contains(&(k.into(), v.into()))
+        );
     }
+    drop(requests);
     view.verify()
 }
 
@@ -167,7 +192,7 @@ async fn genre_reset_custom_domain_and_group_changes() -> Result<(), SourceError
     use ext_common::api::{Filter, FilterChange, PrefValue};
     let http=Mock::new(vec![r#"<label @click="toggleGenre('one')">One</label><label @click="toggleGenre('two')">Two</label>"#.into(),String::new()]);
     let view = TapeWebView::new(WebViewTape::default());
-    let s = LXManga::new(Net::Host(http.clone()), Arc::new(view.clone()));
+    let s = LXManga::new(Net::Host(Arc::<Mock>::clone(&http)), Arc::new(view.clone()));
     s.set_preference(0, PrefValue::Text("https://mirror.example/".into()))
         .await?;
     assert!(
@@ -189,7 +214,12 @@ async fn genre_reset_custom_domain_and_group_changes() -> Result<(), SourceError
     .unwrap();
     s.search(2, "a b", &filters).await?;
     assert_eq!(
-        http.requests.lock().unwrap()[1].url,
+        http.requests
+            .lock()
+            .unwrap()
+            .get(1)
+            .expect("expected test fixture entry")
+            .url,
         concat!(
             "https://mirror.example/tim-kiem?sort=name&page=2&filter%5Bartist%5D=a%20b",
             "&filter%5Bstatus%5D=ongoing%2Cpaused&filter%5Baccept_genres%5D=one&filter%5Breject_genres%5D=two"

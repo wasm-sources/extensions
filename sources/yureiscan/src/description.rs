@@ -3,7 +3,7 @@ use ext_common::markdown::{escape_markdown, html_to_markdown};
 const SEPARATOR: &str = " · ";
 
 #[derive(Default)]
-pub struct Description {
+pub(crate) struct Description {
     sections: Vec<String>,
     last_is_inline: bool,
     last_is_rating: bool,
@@ -40,7 +40,7 @@ impl Description {
         self.last_is_rating = false;
     }
 
-    pub fn rating(&mut self, rating: Option<f64>, max: u32, votes: Option<i32>) {
+    pub(crate) fn rating(&mut self, rating: Option<f64>, max: u32, votes: Option<i32>) {
         let Some(value) = rating.filter(|value| value.is_finite()) else {
             return;
         };
@@ -53,7 +53,7 @@ impl Description {
         self.last_is_rating = true;
     }
 
-    pub fn info(&mut self, facts: &[Option<&str>]) {
+    pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
         let text = facts
             .iter()
             .flatten()
@@ -65,12 +65,12 @@ impl Description {
         self.add_inline(Some(text));
     }
 
-    pub fn description_html(&mut self, html: &str, base_url: &str) {
+    pub(crate) fn description_html(&mut self, html: &str, base_url: &str) {
         self.add(Some(html_to_markdown(html, base_url, false)));
     }
 
     #[must_use]
-    pub fn build(self) -> Option<String> {
+    pub(crate) fn build(self) -> Option<String> {
         (!self.sections.is_empty()).then(|| self.sections.join("\n\n"))
     }
 }
@@ -82,6 +82,7 @@ fn rating_number(rating: f64) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "the value is clamped to 0..=10 before the cast"

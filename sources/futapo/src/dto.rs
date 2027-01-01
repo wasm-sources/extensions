@@ -1,7 +1,7 @@
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Entry {
+pub(crate) struct Entry {
     pub link: String,
     pub title: Rendered,
     #[serde(flatten)]
@@ -9,7 +9,7 @@ pub struct Entry {
 }
 
 #[derive(Deserialize)]
-pub struct SearchResult {
+pub(crate) struct SearchResult {
     pub id: i32,
     pub title: String,
     pub url: String,
@@ -18,13 +18,13 @@ pub struct SearchResult {
 
 #[derive(Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Subtype {
+pub(crate) enum Subtype {
     Page,
     Post,
 }
 
 impl Subtype {
-    pub fn endpoint(self) -> &'static str {
+    pub(crate) fn endpoint(self) -> &'static str {
         match self {
             Self::Page => "pages",
             Self::Post => "posts",
@@ -33,14 +33,14 @@ impl Subtype {
 }
 
 #[derive(Deserialize)]
-pub struct Cover {
+pub(crate) struct Cover {
     pub id: i32,
     #[serde(flatten)]
     pub media: Media,
 }
 
 #[derive(Deserialize)]
-pub struct Details {
+pub(crate) struct Details {
     pub date_gmt: String,
     pub title: Rendered,
     #[serde(flatten)]
@@ -48,18 +48,18 @@ pub struct Details {
 }
 
 #[derive(Deserialize)]
-pub struct Rendered {
+pub(crate) struct Rendered {
     pub rendered: String,
 }
 
 #[derive(Deserialize)]
-pub struct Media {
+pub(crate) struct Media {
     #[serde(rename = "_embedded")]
     embedded: Option<Embedded>,
 }
 
 impl Media {
-    pub fn cover(self) -> Option<String> {
+    pub(crate) fn cover(self) -> Option<String> {
         let first = self.embedded?.featured?.into_iter().next()?;
         first
             .details
@@ -98,7 +98,7 @@ struct Size {
 }
 
 #[derive(Deserialize)]
-pub struct Tag {
+pub(crate) struct Tag {
     pub id: i32,
     pub name: String,
 }

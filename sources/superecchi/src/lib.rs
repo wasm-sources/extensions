@@ -283,6 +283,7 @@ fn chapters(doc: &Html) -> Vec<SChapter> {
                 .parse()
                 .ok()?;
             #[expect(
+                clippy::as_conversions,
                 clippy::cast_possible_truncation,
                 reason = "Kotlin formats chapter_number.toInt() in the name"
             )]
@@ -504,7 +505,7 @@ impl Source for SuperEcchi {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -564,8 +565,8 @@ mod tests {
         );
         let list = chapters(&html);
         assert_eq!(list.len(), 2);
-        assert_eq!(list[0].name, "Capítulo 2");
-        assert_eq!(list[0].chapter_number, 2.0);
-        assert_eq!(list[1].chapter_number, 1.0);
+        assert_eq!(list.first().unwrap().name, "Capítulo 2");
+        assert_eq!(list.first().unwrap().chapter_number, 2.0);
+        assert_eq!(list.get(1).unwrap().chapter_number, 1.0);
     }
 }

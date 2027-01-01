@@ -75,7 +75,9 @@ impl Settings {
                     .parse::<usize>()
                     .unwrap_or(0)
                     .min(site.mirrors.len() - 1);
-                self.base_url.clone_from(&site.mirrors[self.mirror]);
+                if let Some(mirror) = site.mirrors.get(self.mirror) {
+                    self.base_url.clone_from(mirror);
+                }
             }
             (position, PrefValue::Bool(value))
                 if position == usize::from(site.custom_base_url || site.mirrors.len() > 1)

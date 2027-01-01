@@ -6,14 +6,14 @@ use ext_common::{
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-pub struct Listing {
+pub(crate) struct Listing {
     pub items: Vec<Series>,
     pub total: i64,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Series {
+pub(crate) struct Series {
     pub id: String,
     slug: String,
     title: String,
@@ -40,7 +40,7 @@ pub struct Series {
 }
 
 #[derive(Deserialize)]
-pub struct Group {
+pub(crate) struct Group {
     pub name: String,
 }
 
@@ -81,7 +81,7 @@ impl Series {
         md.build()
     }
 
-    pub fn manga(self) -> SManga {
+    pub(crate) fn manga(self) -> SManga {
         let description = self.description();
         let mut genres = Vec::new();
         for genre in self
@@ -116,14 +116,14 @@ impl Series {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapters {
+pub(crate) struct Chapters {
     pub items: Vec<Chapter>,
     pub total_pages: i32,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(rename = "chapterKey")]
     key: String,
     #[serde(rename = "chapterNo")]
@@ -156,7 +156,7 @@ fn chapter_number(label: &str) -> Option<f32> {
 }
 
 impl Chapter {
-    pub fn convert(self, slug: &str, group: Option<&Group>) -> SChapter {
+    pub(crate) fn convert(self, slug: &str, group: Option<&Group>) -> SChapter {
         let label = self
             .publisher_label
             .unwrap_or_else(|| format!("Chapter {}", self.label));

@@ -24,6 +24,7 @@ impl Http for MockHttp {
         } else {
             (200, "resolved")
         };
+        drop(log);
         Ok(Response {
             url,
             code,
@@ -71,7 +72,10 @@ fn setup(tape: WebViewTape) -> (SpyFakku, Arc<MockHttp>, Arc<TapeWebView>) {
     let http = Arc::new(MockHttp::default());
     let view = Arc::new(TapeWebView::new(tape));
     (
-        SpyFakku::new(Net::Host(http.clone()), view.clone()),
+        SpyFakku::new(
+            Net::Host(Arc::<MockHttp>::clone(&http)),
+            Arc::<TapeWebView>::clone(&view),
+        ),
         http,
         view,
     )
@@ -116,7 +120,10 @@ async fn other_mirror_passes_through_and_rewrites_image_host() {
     view.verify().unwrap();
     let requests = http.0.lock().unwrap();
     assert_eq!(requests.len(), 1);
-    assert_eq!(requests[0].url, "https://fakku.cc/image/abc/1?type=cover");
+    assert_eq!(
+        requests.first().unwrap().url,
+        "https://fakku.cc/image/abc/1?type=cover"
+    );
 }
 
 #[test]
@@ -193,7 +200,10 @@ impl Http for LegacyArchive {
 #[tokio::test]
 async fn legacy_link_falls_back_to_indexed_data_and_full_title() {
     let view = Arc::new(TapeWebView::new(WebViewTape::default()));
-    let source = SpyFakku::new(Net::Host(Arc::new(LegacyArchive)), view.clone());
+    let source = SpyFakku::new(
+        Net::Host(Arc::new(LegacyArchive)),
+        Arc::<TapeWebView>::clone(&view),
+    );
     source
         .set_preference(1, PrefValue::Bool(true))
         .await

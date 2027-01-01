@@ -41,16 +41,16 @@ fn parse_radix62(word: &str) -> u32 {
     let mut result = 0_u32;
     for ch in word.chars() {
         let value = match ch {
-            '0'..='9' => ch as u32 - '0' as u32,
-            'a'..='z' => ch as u32 - ('a' as u32 - 10),
-            _ => ch as u32 - ('A' as u32 - 36),
+            '0'..='9' => u32::from(ch) - u32::from('0'),
+            'a'..='z' => u32::from(ch) - (u32::from('a') - 10),
+            _ => u32::from(ch) - (u32::from('A') - 36),
         };
         result = result.saturating_mul(62).saturating_add(value);
     }
     result
 }
 
-pub fn unpack(script: &str) -> String {
+pub(crate) fn unpack(script: &str) -> String {
     let packed = Extractor::new(script)
         .substring_between("}('", ".split('|'),0,{}))")
         .replace("\\'", "\"");
@@ -68,7 +68,7 @@ pub fn unpack(script: &str) -> String {
             let key = word.get(0).map_or("", |found| found.as_str());
             let index = parse_radix62(key);
             dictionary
-                .get(index as usize)
+                .get(usize::try_from(index).unwrap_or(usize::MAX))
                 .filter(|replacement| !replacement.is_empty())
                 .map_or_else(|| key.to_owned(), |replacement| (*replacement).to_owned())
         })

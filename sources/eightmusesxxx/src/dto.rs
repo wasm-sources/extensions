@@ -4,17 +4,17 @@ use serde::Deserialize;
 use serde_json::Map;
 
 #[derive(Deserialize)]
-pub struct ComicListDto {
+pub(crate) struct ComicListDto {
     pub items: Vec<ComicDto>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicPageDto {
+pub(crate) struct ComicPageDto {
     pub comic: ComicDto,
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     slug: String,
     name: String,
     #[serde(default)]
@@ -29,20 +29,20 @@ pub struct ComicDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub label: String,
     #[serde(rename = "image_url")]
     pub image_url: String,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     slug: String,
     name: String,
 }
 
 impl ComicDto {
-    pub fn to_manga(&self) -> SManga {
+    pub(crate) fn to_manga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
         description.description_text(self.description.as_deref());
         description.field(
@@ -67,7 +67,7 @@ impl ComicDto {
         }
     }
 
-    pub fn to_chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self) -> Vec<SChapter> {
         self.chapters
             .iter()
             .rev()

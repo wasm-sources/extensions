@@ -16,14 +16,14 @@ static NUMBER_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"[0-9]+(?:\.[0-9]+)?").ok());
 
 #[derive(Serialize)]
-pub struct ListRequest<'a> {
+pub(crate) struct ListRequest<'a> {
     action: &'static str,
     items: ListItems<'a>,
 }
 
 impl<'a> ListRequest<'a> {
     #[must_use]
-    pub fn get(href: &'a str) -> Self {
+    pub(crate) fn get(href: &'a str) -> Self {
         Self {
             action: "get",
             items: ListItems { href, what: 1 },
@@ -38,13 +38,13 @@ struct ListItems<'a> {
 }
 
 #[derive(Deserialize)]
-pub struct ListDto {
+pub(crate) struct ListDto {
     pub items: Vec<ItemDto>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ItemDto {
+pub(crate) struct ItemDto {
     pub href: String,
     pub last_modified: i64,
     pub time: i64,
@@ -55,7 +55,7 @@ pub struct ItemDto {
 }
 
 #[derive(Deserialize)]
-pub struct TagsDto {
+pub(crate) struct TagsDto {
     #[serde(rename = "type", default)]
     pub kind: Option<String>,
     #[serde(default)]
@@ -70,11 +70,11 @@ pub struct TagsDto {
 
 impl ItemDto {
     #[must_use]
-    pub fn is_folder(&self) -> bool {
+    pub(crate) fn is_folder(&self) -> bool {
         self.href.ends_with('/')
     }
 
-    pub fn name(&self, base_url: &str) -> Result<String, SourceError> {
+    pub(crate) fn name(&self, base_url: &str) -> Result<String, SourceError> {
         let url = Url::parse(&format!("{base_url}{}", self.href))
             .map_err(|error| SourceError::Other(error.to_string()))?;
         let last = url
@@ -84,7 +84,7 @@ impl ItemDto {
         Ok(percent_decode_str(last).decode_utf8_lossy().into_owned())
     }
 
-    pub fn number(&self, base_url: &str) -> Result<Option<f32>, SourceError> {
+    pub(crate) fn number(&self, base_url: &str) -> Result<Option<f32>, SourceError> {
         let name = self.name(base_url)?;
         Ok(NUMBER_RE
             .as_ref()
@@ -92,7 +92,7 @@ impl ItemDto {
             .and_then(|found| found.as_str().parse::<f32>().ok()))
     }
 
-    pub fn to_smanga(&self, base_url: &str) -> Result<SManga, SourceError> {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> Result<SManga, SourceError> {
         let tags = self.tags.as_ref();
         Ok(SManga {
             url: self.href.clone(),
@@ -121,7 +121,7 @@ impl ItemDto {
         })
     }
 
-    pub fn to_schapter(&self, base_url: &str) -> Result<SChapter, SourceError> {
+    pub(crate) fn to_schapter(&self, base_url: &str) -> Result<SChapter, SourceError> {
         Ok(SChapter {
             url: self.href.clone(),
             name: self.name(base_url)?,
@@ -149,7 +149,11 @@ fn names(value: &Value) -> Result<String, SourceError> {
             .map(primitive_text)
             .collect::<Result<Vec<_>, _>>()?
             .join(", ")),
-        other => primitive_text(other),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::String(_)
+        | Value::Object(_)) => primitive_text(other),
     }
 }
 

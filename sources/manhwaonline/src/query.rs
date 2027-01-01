@@ -6,11 +6,11 @@ use std::fmt::Write;
 const ENCODED: &[u8] = b" !\"#$&'(),/:;<=>?@[]\\^`{|}~";
 
 #[must_use]
-pub fn query_component(value: &str) -> String {
+pub(crate) fn query_component(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
         if byte <= 0x20 || byte >= 0x7f || ENCODED.contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -19,10 +19,10 @@ pub fn query_component(value: &str) -> String {
 }
 
 #[must_use]
-pub fn list_url(page: i32, query: &str, state: &SearchState) -> String {
+pub(crate) fn list_url(page: i32, query: &str, state: &SearchState) -> String {
     let mut url = format!("{BASE_URL}/manga/");
     if page > 1 {
-        let _ = write!(url, "page/{page}/");
+        let _formatted = write!(url, "page/{page}/");
     }
     let mut pairs: Vec<(&str, &str)> = Vec::new();
     let query = query.trim();

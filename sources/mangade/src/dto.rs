@@ -3,12 +3,12 @@ use serde::Deserialize;
 use ext_common::api::{SManga, SourceError, UpdateStrategy};
 
 #[derive(Deserialize)]
-pub struct Payload<T> {
+pub(crate) struct Payload<T> {
     pub data: T,
 }
 
 #[derive(Deserialize)]
-pub struct MangaListPage {
+pub(crate) struct MangaListPage {
     list: Vec<Manga>,
     #[serde(rename = "totalPage")]
     total_page: i32,
@@ -16,7 +16,7 @@ pub struct MangaListPage {
 }
 
 impl MangaListPage {
-    pub fn to_mangas_page(&self) -> Result<(Vec<SManga>, bool), SourceError> {
+    pub(crate) fn to_mangas_page(&self) -> Result<(Vec<SManga>, bool), SourceError> {
         let page = self
             .page
             .parse::<i32>()
@@ -27,7 +27,7 @@ impl MangaListPage {
 }
 
 #[derive(Deserialize)]
-pub struct Manga {
+pub(crate) struct Manga {
     id: String,
     name: String,
     slug: Option<String>,
@@ -41,7 +41,7 @@ pub struct Manga {
 }
 
 impl Manga {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!(
                 "/{}?mid={}",
@@ -65,7 +65,7 @@ impl Manga {
         }
     }
 
-    pub fn to_schapter_list(&self) -> Vec<ext_common::api::SChapter> {
+    pub(crate) fn to_schapter_list(&self) -> Vec<ext_common::api::SChapter> {
         self.news_chapters
             .iter()
             .map(|chapter| chapter.to_schapter(self.id.as_str(), self.slug.as_deref()))
@@ -83,7 +83,7 @@ fn status_code(status: Option<&str>) -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     id: String,
     name: String,
     slug: Option<String>,
@@ -117,7 +117,7 @@ impl Chapter {
         }
     }
 
-    pub fn to_page_list(&self) -> Vec<ext_common::api::Page> {
+    pub(crate) fn to_page_list(&self) -> Vec<ext_common::api::Page> {
         self.images
             .iter()
             .enumerate()

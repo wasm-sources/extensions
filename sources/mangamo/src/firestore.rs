@@ -7,30 +7,30 @@ use url::Url;
 const REST_URL: &str = "https://firestore.googleapis.com/v1";
 const PROJECT: &str = "mangamoapp1";
 
-pub struct Document {
+pub(crate) struct Document {
     pub fields: Map<String, Value>,
 }
 
 impl Document {
-    pub fn fields_as<T: DeserializeOwned>(&self) -> Result<T, SourceError> {
+    pub(crate) fn fields_as<T: DeserializeOwned>(&self) -> Result<T, SourceError> {
         serde_json::from_value(Value::Object(self.fields.clone()))
             .map_err(|error| SourceError::Other(format!("invalid document: {error}")))
     }
 }
 
-pub fn json_string(value: &str) -> String {
+pub(crate) fn json_string(value: &str) -> String {
     serde_json::to_string(value).unwrap_or_default()
 }
 
-pub fn typed_bool(value: bool) -> String {
+pub(crate) fn typed_bool(value: bool) -> String {
     format!("{{\"booleanValue\":{value}}}")
 }
 
-pub fn typed_string(value: &str) -> String {
+pub(crate) fn typed_string(value: &str) -> String {
     format!("{{\"stringValue\":{}}}", json_string(value))
 }
 
-pub fn field_filter(path: &str, op: &str, value: &str) -> String {
+pub(crate) fn field_filter(path: &str, op: &str, value: &str) -> String {
     format!(
         "{{\"fieldFilter\":{{\"field\":{{\"fieldPath\":{}}},\"op\":{},\"value\":{value}}}}}",
         json_string(path),
@@ -38,14 +38,14 @@ pub fn field_filter(path: &str, op: &str, value: &str) -> String {
     )
 }
 
-pub fn and_filter(filters: &[String]) -> String {
+pub(crate) fn and_filter(filters: &[String]) -> String {
     format!(
         "{{\"compositeFilter\":{{\"op\":\"AND\",\"filters\":[{}]}}}}",
         filters.join(",")
     )
 }
 
-pub struct Query {
+pub(crate) struct Query {
     pub select: Vec<String>,
     pub collection: String,
     pub where_filter: Option<String>,
@@ -55,7 +55,7 @@ pub struct Query {
 }
 
 impl Query {
-    pub fn body(&self) -> String {
+    pub(crate) fn body(&self) -> String {
         let fields: Vec<String> = self
             .select
             .iter()
@@ -134,7 +134,11 @@ fn check(response: &Response) -> Result<(), SourceError> {
     let parsed: Value = serde_json::from_slice(&response.body).unwrap_or(Value::Null);
     let body = match &parsed {
         Value::Array(items) => items.first().cloned().unwrap_or(Value::Null),
-        other => other.clone(),
+        other @ (Value::Null
+        | Value::Bool(_)
+        | Value::Number(_)
+        | Value::String(_)
+        | Value::Object(_)) => other.clone(),
     };
     let status = body
         .get("error")
@@ -152,7 +156,7 @@ fn check(response: &Response) -> Result<(), SourceError> {
     })
 }
 
-pub async fn get_document(
+pub(crate) async fn get_document(
     net: &Net,
     path: &str,
     mask: &[&str],
@@ -170,7 +174,7 @@ pub async fn get_document(
     Ok(to_document(&value))
 }
 
-pub async fn run_query(
+pub(crate) async fn run_query(
     net: &Net,
     parent: &str,
     query: &Query,

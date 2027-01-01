@@ -11,7 +11,7 @@ use url::Url;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Listing {
+pub(crate) struct Listing {
     #[serde(alias = "rows", alias = "topSeries")]
     series: Vec<Series>,
     #[serde(default)]
@@ -26,7 +26,7 @@ pub struct Listing {
     total: i64,
 }
 impl Listing {
-    pub fn page(self) -> MangasPage {
+    pub(crate) fn page(self) -> MangasPage {
         MangasPage {
             mangas: self
                 .series
@@ -56,7 +56,7 @@ struct Kind {
 }
 
 #[derive(Deserialize)]
-pub struct Series {
+pub(crate) struct Series {
     id: String,
     title: String,
     cover: Option<String>,
@@ -119,7 +119,7 @@ fn joined<'a>(names: impl Iterator<Item = &'a Name>) -> Option<String> {
 }
 
 impl Series {
-    pub fn novel(&self) -> bool {
+    pub(crate) fn novel(&self) -> bool {
         self.kind.as_ref().is_some_and(|k| k.id == "99")
     }
     fn staff(&self, role: &str) -> Option<String> {
@@ -158,7 +158,7 @@ impl Series {
         md.alt_titles(&alt, "Alternative Names");
         md.build()
     }
-    pub fn manga(self, initialized: bool) -> SManga {
+    pub(crate) fn manga(self, initialized: bool) -> SManga {
         SManga {
             url: format!("{}/{}", self.id, self.title),
             author: self.staff("Author"),
@@ -187,7 +187,7 @@ impl Series {
 }
 
 #[derive(Deserialize)]
-pub struct Chapters {
+pub(crate) struct Chapters {
     chapters: Vec<ChapterReleases>,
 }
 #[derive(Deserialize)]
@@ -212,7 +212,7 @@ struct Thumbnail {
 }
 
 impl Chapters {
-    pub fn flatten(self, manga: &str) -> Result<Vec<SChapter>> {
+    pub(crate) fn flatten(self, manga: &str) -> Result<Vec<SChapter>> {
         let base = Url::parse(BASE).map_err(error)?;
         let mut out = vec![];
         for chapter in self.chapters {

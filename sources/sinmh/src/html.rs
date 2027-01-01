@@ -2,19 +2,19 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Selector};
 use url::Url;
 
-pub fn css(selector: &str) -> Result<Selector, SourceError> {
+pub(crate) fn css(selector: &str) -> Result<Selector, SourceError> {
     Selector::parse(selector).map_err(|error| SourceError::Other(error.to_string()))
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     normalize(&element.text().collect::<String>())
 }
 
-pub fn normalize(raw: &str) -> String {
+pub(crate) fn normalize(raw: &str) -> String {
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn abs_attr(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_attr(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     element
         .value()
         .attr(attr)
@@ -24,7 +24,7 @@ pub fn abs_attr(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
         .map_or_else(String::new, |url| url.to_string())
 }
 
-pub fn path_and_query(absolute: &str) -> String {
+pub(crate) fn path_and_query(absolute: &str) -> String {
     Url::parse(absolute).map_or_else(
         |_| String::new(),
         |url| match url.query() {

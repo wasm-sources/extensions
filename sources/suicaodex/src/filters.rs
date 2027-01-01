@@ -7,7 +7,7 @@ const FILTER_HINT: &str = "Tap 'Reset' to load filters";
 
 const SORT_NAMES: &[&str] = &["Chương mới nhất", "Ngày phát hành", "Tên truyện", "Năm"];
 
-const SORT_VALUES: &[&str] = &["latestChapter", "publishedAt", "title", "year"];
+const SORT_VALUES: &[&str; 4] = &["latestChapter", "publishedAt", "title", "year"];
 
 const STATUSES: &[&str] = &[
     "Tất cả",
@@ -19,12 +19,12 @@ const STATUSES: &[&str] = &[
 
 const HAS_CHAPTERS: &[&str] = &["Tất cả", "Có chương", "Chưa có chương"];
 
-pub const SORT_POSITION: usize = 0;
-pub const STATUS_POSITION: usize = 1;
-pub const HAS_CHAPTER_POSITION: usize = 2;
-pub const YEAR_POSITION: usize = 3;
-pub const AUTHOR_POSITION: usize = 4;
-pub const ARTIST_POSITION: usize = 5;
+pub(crate) const SORT_POSITION: usize = 0;
+pub(crate) const STATUS_POSITION: usize = 1;
+pub(crate) const HAS_CHAPTER_POSITION: usize = 2;
+pub(crate) const YEAR_POSITION: usize = 3;
+pub(crate) const AUTHOR_POSITION: usize = 4;
+pub(crate) const ARTIST_POSITION: usize = 5;
 
 static UUID_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
     Regex::new(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
@@ -41,7 +41,7 @@ fn select(name: &str, values: &[&str], default: i32) -> Filter {
 }
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Sắp xếp theo".to_owned(),
@@ -81,7 +81,7 @@ fn change(changes: &[FilterChange], position: usize) -> Option<&FilterChange> {
 }
 
 #[must_use]
-pub fn sort(changes: &[FilterChange]) -> (&'static str, &'static str) {
+pub(crate) fn sort(changes: &[FilterChange]) -> (&'static str, &'static str) {
     let selection = change(changes, SORT_POSITION)
         .and_then(|change| change.sort_state)
         .unwrap_or(SortSelection {
@@ -96,7 +96,7 @@ pub fn sort(changes: &[FilterChange]) -> (&'static str, &'static str) {
 }
 
 #[must_use]
-pub fn status(changes: &[FilterChange]) -> Option<&'static str> {
+pub(crate) fn status(changes: &[FilterChange]) -> Option<&'static str> {
     let state = change(changes, STATUS_POSITION).and_then(|change| change.select_state);
     match state {
         Some(1) => Some("ongoing"),
@@ -108,7 +108,7 @@ pub fn status(changes: &[FilterChange]) -> Option<&'static str> {
 }
 
 #[must_use]
-pub fn has_chapter(changes: &[FilterChange]) -> &'static str {
+pub(crate) fn has_chapter(changes: &[FilterChange]) -> &'static str {
     let state = change(changes, HAS_CHAPTER_POSITION)
         .and_then(|change| change.select_state)
         .unwrap_or(1);
@@ -120,7 +120,7 @@ pub fn has_chapter(changes: &[FilterChange]) -> &'static str {
 }
 
 #[must_use]
-pub fn year(changes: &[FilterChange]) -> Option<String> {
+pub(crate) fn year(changes: &[FilterChange]) -> Option<String> {
     let text = change(changes, YEAR_POSITION)?.text_state.as_deref()?;
     let trimmed = text.trim();
     YEAR_RE
@@ -130,7 +130,7 @@ pub fn year(changes: &[FilterChange]) -> Option<String> {
 }
 
 #[must_use]
-pub fn uuids(changes: &[FilterChange], position: usize) -> Vec<String> {
+pub(crate) fn uuids(changes: &[FilterChange], position: usize) -> Vec<String> {
     let Some(text) = change(changes, position).and_then(|change| change.text_state.as_deref())
     else {
         return Vec::new();
@@ -221,11 +221,11 @@ mod tests {
         let list = filters();
         assert_eq!(list.len(), 8);
         assert!(
-            matches!(&list[0], Filter::Sort { default: Some(selection), .. } if selection.index == 0 && !selection.ascending)
+            matches!(list.first().unwrap(), Filter::Sort { default: Some(selection), .. } if selection.index == 0 && !selection.ascending)
         );
         assert!(
-            matches!(&list[2], Filter::Select { name, default, .. } if name == "Chương" && *default == 1)
+            matches!(list.get(2).unwrap(), Filter::Select { name, default, .. } if name == "Chương" && *default == 1)
         );
-        assert!(matches!(&list[7], Filter::Header { name } if name == FILTER_HINT));
+        assert!(matches!(list.get(7).unwrap(), Filter::Header { name } if name == FILTER_HINT));
     }
 }

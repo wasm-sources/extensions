@@ -127,7 +127,7 @@ fn checkbox_group(name: &str, genres: &[(String, String)]) -> Filter {
     }
 }
 
-pub fn build_filters(site: &Site, genres: Option<&[(String, String)]>) -> Vec<Filter> {
+pub(crate) fn build_filters(site: &Site, genres: Option<&[(String, String)]>) -> Vec<Filter> {
     let Some(genres) = genres else {
         let mut out = build_static_filters(site);
         out.push(Filter::Header {
@@ -248,7 +248,11 @@ fn selected_group_values<'a>(
 
 type SelectSpec = (i32, &'static str, &'static [(&'static str, &'static str)]);
 
-pub fn apply_mgread_filters(url: &mut Url, changes: &[FilterChange], genres: &[(String, String)]) {
+pub(crate) fn apply_mgread_filters(
+    url: &mut Url,
+    changes: &[FilterChange],
+    genres: &[(String, String)],
+) {
     let selects: &[SelectSpec] = &[
         (1, "type", MGREAD_TYPES),
         (2, "status", MGREAD_STATUS),
@@ -270,7 +274,11 @@ pub fn apply_mgread_filters(url: &mut Url, changes: &[FilterChange], genres: &[(
     }
 }
 
-pub fn apply_meosss_filters(url: &mut Url, changes: &[FilterChange], genres: &[(String, String)]) {
+pub(crate) fn apply_meosss_filters(
+    url: &mut Url,
+    changes: &[FilterChange],
+    genres: &[(String, String)],
+) {
     let offset = i32::from(!genres.is_empty());
     let mut pairs = url.query_pairs_mut();
     if !genres.is_empty() {
@@ -293,7 +301,7 @@ pub fn apply_meosss_filters(url: &mut Url, changes: &[FilterChange], genres: &[(
     }
 }
 
-pub fn apply_sangchanh_filters(
+pub(crate) fn apply_sangchanh_filters(
     url: &mut Url,
     changes: &[FilterChange],
     genres: &[(String, String)],
@@ -324,7 +332,10 @@ pub fn apply_sangchanh_filters(
     pairs.append_pair("sort", sort_val);
 }
 
-pub fn default_genre_path(changes: &[FilterChange], genres: &[(String, String)]) -> Option<String> {
+pub(crate) fn default_genre_path(
+    changes: &[FilterChange],
+    genres: &[(String, String)],
+) -> Option<String> {
     let idx = select_index(changes, 0);
     if idx == 0 {
         return None;

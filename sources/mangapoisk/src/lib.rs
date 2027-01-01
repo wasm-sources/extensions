@@ -28,7 +28,7 @@ const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 6] = &[
     ("Год", "year"),
     ("Популярность", "popular"),
     ("Алфавит", "name"),
@@ -106,7 +106,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -153,7 +153,7 @@ fn sanitized_base_url(value: &str, default: &str) -> String {
     };
     let mut out = format!("{}://{host}", url.scheme());
     if let Some(port) = url.port() {
-        let _ = write!(out, ":{port}");
+        let _formatted = write!(out, ":{port}");
     }
     out
 }
@@ -538,7 +538,7 @@ impl MangaPoisk {
         let mut url = format!("{}/manga", self.base_url());
         for (index, (key, value)) in params.iter().enumerate() {
             url.push(if index == 0 { '?' } else { '&' });
-            let _ = write!(url, "{}={}", query_encode(key), query_encode(value));
+            let _formatted = write!(url, "{}={}", query_encode(key), query_encode(value));
         }
         url
     }
@@ -652,7 +652,7 @@ fn sort_value(sort: SortSelection) -> String {
     let index = usize::try_from(sort.index)
         .unwrap_or(0)
         .min(SORTS.len() - 1);
-    let (_, key) = SORTS[index];
+    let (_, key) = *SORTS.get(index).unwrap_or(&SORTS[0]);
     let prefix = if matches!(key, "name" | "popular") {
         if sort.ascending { "-" } else { "" }
     } else if sort.ascending {
@@ -834,7 +834,7 @@ impl Source for MangaPoisk {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

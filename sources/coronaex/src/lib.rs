@@ -27,7 +27,7 @@ const HIDE_LOCKED_PREF: &str = "hide_locked";
 const EMAIL_PREF: &str = "email_pref";
 const PASSWORD_PREF: &str = "password_pref";
 const TOKEN_TTL_MS: i64 = 3_600_000;
-const GENRES: &[(&str, &str)] = &[
+const GENRES: &[(&str, &str); 23] = &[
     ("少女マンガ", "41114554925057"),
     ("青年マンガ", "41114574733314"),
     ("少年マンガ", "41114587152387"),
@@ -330,7 +330,7 @@ fn query_encode(value: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
+            let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("%{byte:02X}"));
         }
     }
     out
@@ -556,7 +556,7 @@ impl Source for Coronaex {
             None => fetched,
         };
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -640,6 +640,9 @@ mod tests {
     #[test]
     fn the_genre_filter_lists_every_option() {
         assert_eq!(GENRES.len(), 23);
-        assert_eq!(GENRES[22], ("バトル・アクション", "236305616191542"));
+        assert_eq!(
+            *GENRES.get(22).unwrap(),
+            ("バトル・アクション", "236305616191542")
+        );
     }
 }

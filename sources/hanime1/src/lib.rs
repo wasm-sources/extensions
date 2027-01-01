@@ -47,7 +47,12 @@ fn own_text(el: ElementRef<'_>) -> String {
         .filter_map(|child| match child.value() {
             Node::Text(text) => Some(text.text.as_ref()),
             Node::Element(element) if element.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -80,7 +85,7 @@ fn encode_query(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for byte in value.bytes() {
         if !(0x20..0x7f).contains(&byte) || b" \"'<>#&=".contains(&byte) {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         } else {
             out.push(char::from(byte));
         }
@@ -257,7 +262,7 @@ impl Hanime1 {
     async fn get_doc(&self, url: &str) -> Result<(Html, Url, String), SourceError> {
         let response = self.net.send(Request::get(url)).await?.success()?;
         let doc = Html::parse_document(&response.text());
-        let final_url = response.url.clone();
+        let final_url = response.url;
         let base = Url::parse(&final_url)
             .map_err(|error| SourceError::Other(format!("invalid url {final_url}: {error}")))?;
         Ok((doc, base, final_url))
@@ -479,7 +484,7 @@ impl Source for Hanime1 {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

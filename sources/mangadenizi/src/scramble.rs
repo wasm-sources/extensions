@@ -78,7 +78,11 @@ fn map_slices(slices: &[Slice], indices: &[usize]) -> Vec<Slice> {
         .collect()
 }
 
-pub fn descramble(bytes: &[u8], grid: u32, seed: i64) -> Vec<u8> {
+#[expect(
+    clippy::indexing_slicing,
+    reason = "Row and column permutations are built from the same grid dimensions as the mapped coordinates"
+)]
+pub(crate) fn descramble(bytes: &[u8], grid: u32, seed: i64) -> Vec<u8> {
     let Ok(reader) = ImageReader::new(Cursor::new(bytes)).with_guessed_format() else {
         return Vec::new();
     };
@@ -134,7 +138,7 @@ fn nonzero(value: u64) -> u64 {
     if value != 0 { value } else { TA }
 }
 
-pub fn clean_url(raw: &str) -> Result<String, SourceError> {
+pub(crate) fn clean_url(raw: &str) -> Result<String, SourceError> {
     let mut url = url::Url::parse(raw).map_err(|error| SourceError::Other(error.to_string()))?;
     let pairs: Vec<(String, String)> = url
         .query_pairs()
@@ -159,10 +163,16 @@ mod tests {
     fn slices_cover_the_whole_range() {
         let slices = create_slices(100, 10);
         assert_eq!(slices.len(), 10);
-        assert_eq!(slices[0].offset, 0);
-        assert_eq!(slices[9].offset + slices[9].length, 100);
+        assert_eq!(slices.first().unwrap().offset, 0);
+        assert_eq!(
+            slices.get(9).unwrap().offset + slices.get(9).unwrap().length,
+            100
+        );
         for pair in slices.windows(2) {
-            assert_eq!(pair[0].offset + pair[0].length, pair[1].offset);
+            assert_eq!(
+                pair.first().unwrap().offset + pair.first().unwrap().length,
+                pair.get(1).unwrap().offset
+            );
         }
     }
 
@@ -173,7 +183,7 @@ mod tests {
         let c = shuffle(10, 12346);
         assert_eq!(a, b);
         assert_ne!(a, c);
-        let mut sorted = a.clone();
+        let mut sorted = a;
         sorted.sort_unstable();
         assert_eq!(sorted, (0..10).collect::<Vec<_>>());
     }

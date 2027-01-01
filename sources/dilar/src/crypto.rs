@@ -16,7 +16,7 @@ use sha2::{Digest, Sha256};
 const LABEL: &str = "dilar.response.ecies.v17";
 
 #[derive(Deserialize)]
-pub struct Envelope {
+pub(crate) struct Envelope {
     v: i32,
     e: i32,
     epk: String,
@@ -25,7 +25,7 @@ pub struct Envelope {
     tag: String,
 }
 #[derive(Deserialize)]
-pub struct EncryptedAssets {
+pub(crate) struct EncryptedAssets {
     e: i32,
     s: String,
     iv: String,
@@ -54,7 +54,9 @@ fn hkdf<const N: usize>(secret: &[u8], salt: &[u8], info: &[u8]) -> Result<[u8; 
         previous.extend_from_slice(info);
         previous.push(u8::try_from(index + 1).map_err(error)?);
         previous = mac(&prk, &previous)?.to_vec();
-        chunk.copy_from_slice(&previous[..chunk.len()]);
+        for (dest, &byte) in chunk.iter_mut().zip(&previous) {
+            *dest = byte;
+        }
     }
     Ok(output)
 }
@@ -91,15 +93,15 @@ fn material(
     hkdf(shared.raw_secret_bytes(), &salt, info.as_bytes())
 }
 
-pub struct ResponseCrypto(pub SecretKey);
+pub(crate) struct ResponseCrypto(pub SecretKey);
 impl ResponseCrypto {
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self(SecretKey::random(&mut rand::rngs::OsRng))
     }
-    pub fn public_key(&self) -> String {
+    pub(crate) fn public_key(&self) -> String {
         URL_SAFE_NO_PAD.encode(self.0.public_key().to_encoded_point(false))
     }
-    pub fn decrypt(&self, env: &Envelope) -> Result<Vec<u8>> {
+    pub(crate) fn decrypt(&self, env: &Envelope) -> Result<Vec<u8>> {
         if env.v != 17 {
             return Err(error(format!(
                 "إصدار تشفير غير مدعوم ({})، حدّث الإضافة",
@@ -128,7 +130,11 @@ impl ResponseCrypto {
             .map_err(error)
     }
 }
-pub fn decrypt_assets(assets: &EncryptedAssets, token: &str, media: &str) -> Result<Vec<u8>> {
+pub(crate) fn decrypt_assets(
+    assets: &EncryptedAssets,
+    token: &str,
+    media: &str,
+) -> Result<Vec<u8>> {
     let key = hkdf::<32>(
         format!("{token}|{media}").as_bytes(),
         &decode(&assets.s)?,
@@ -136,7 +142,7 @@ pub fn decrypt_assets(assets: &EncryptedAssets, token: &str, media: &str) -> Res
     )?;
     let iv: [u8; 12] = decode(&assets.iv)?
         .try_into()
-        .map_err(|_| error("Invalid media nonce"))?;
+        .map_err(|_error| error("Invalid media nonce"))?;
     let tag = decode(&assets.tag)?;
     if tag.len() != 16 {
         return Err(error("Invalid media tag"));

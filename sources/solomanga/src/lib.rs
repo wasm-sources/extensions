@@ -97,6 +97,7 @@ impl SoloManga {
                 "getMangaUpdate must not be called concurrently for same manga".to_owned(),
             ));
         }
+        drop(updates);
         Ok(UpdateGuard {
             updates: &self.updates,
             url,
@@ -234,7 +235,7 @@ impl Source for SoloManga {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch(self.image_request(url)).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

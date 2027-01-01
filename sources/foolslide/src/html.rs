@@ -2,12 +2,15 @@ use ext_common::api::SourceError;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
-pub fn selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn required<'a>(root: ElementRef<'a>, css: &Selector) -> Result<ElementRef<'a>, SourceError> {
+pub(crate) fn required<'a>(
+    root: ElementRef<'a>,
+    css: &Selector,
+) -> Result<ElementRef<'a>, SourceError> {
     root.select(css)
         .next()
         .ok_or_else(|| SourceError::Other(format!("missing element: {css:?}")))
@@ -50,7 +53,7 @@ fn is_block(tag: &str) -> bool {
     )
 }
 
-pub fn text(element: ElementRef<'_>) -> String {
+pub(crate) fn text(element: ElementRef<'_>) -> String {
     let mut raw = String::new();
     append_text(element, &mut raw);
     normalize_text(&raw)
@@ -74,18 +77,28 @@ fn append_text(element: ElementRef<'_>, raw: &mut String) {
                     raw.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }
 
-pub fn own_text(element: ElementRef<'_>) -> String {
+pub(crate) fn own_text(element: ElementRef<'_>) -> String {
     let raw: String = element
         .children()
         .filter_map(|node| match node.value() {
             Node::Text(text) => Some(text.as_ref()),
             Node::Element(tag) if tag.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     normalize_text(&raw)
@@ -98,7 +111,7 @@ fn normalize_text(raw: &str) -> String {
         .join(" ")
 }
 
-pub fn doc_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let base = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid document URL: {error}")))?;
     let base_href = selector("base[href]")?;
@@ -109,7 +122,7 @@ pub fn doc_base(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
         .unwrap_or(base))
 }
 
-pub fn resolve(base: &Url, raw: &str) -> String {
+pub(crate) fn resolve(base: &Url, raw: &str) -> String {
     let raw = raw.trim();
     if raw.is_empty() {
         return String::new();
@@ -128,7 +141,7 @@ pub fn resolve(base: &Url, raw: &str) -> String {
         .map_or_else(|_| String::new(), |url| url.as_str().replace(&marker, " "))
 }
 
-pub fn strip_domain(raw: &str) -> String {
+pub(crate) fn strip_domain(raw: &str) -> String {
     let Ok(url) = Url::parse(raw) else {
         return raw.to_owned();
     };

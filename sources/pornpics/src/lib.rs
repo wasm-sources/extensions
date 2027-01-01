@@ -76,7 +76,8 @@ fn get(url: &Url) -> Request {
 }
 
 fn css(selector: &str) -> Result<Selector, SourceError> {
-    Selector::parse(selector).map_err(|_| SourceError::Other(format!("bad selector {selector}")))
+    Selector::parse(selector)
+        .map_err(|_error| SourceError::Other(format!("bad selector {selector}")))
 }
 
 fn missing() -> SourceError {
@@ -380,7 +381,7 @@ impl Source for PornPics {
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
         let result = filters::list(self.zh(), self.data.get());
-        let _ = self.filter_data().await;
+        let _preload = self.filter_data().await;
         Ok(result)
     }
 
@@ -469,7 +470,7 @@ impl Source for PornPics {
     ) -> Result<Fetched, SourceError> {
         let fetched = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

@@ -3,34 +3,37 @@ use percent_encoding::percent_decode_str;
 use scraper::{ElementRef, Html, Node, Selector};
 use url::{Position, Url};
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css:?}: {error:?}")))
 }
 
-pub fn select_first<'a>(root: &'a Html, css: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+pub(crate) fn select_first<'a>(
+    root: &'a Html,
+    css: &str,
+) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(root.select(&parse_selector(css)?).next())
 }
 
-pub fn select_first_in<'a>(
+pub(crate) fn select_first_in<'a>(
     element: ElementRef<'a>,
     css: &str,
 ) -> Result<Option<ElementRef<'a>>, SourceError> {
     Ok(element.select(&parse_selector(css)?).next())
 }
 
-pub fn jsoup_text(element: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     let mut raw = String::new();
     append_text(element, &mut raw);
     normalize_text(&raw)
 }
 
-pub fn text_or_null(element: ElementRef<'_>) -> Option<String> {
+pub(crate) fn text_or_null(element: ElementRef<'_>) -> Option<String> {
     let text = jsoup_text(element);
     if text.is_empty() { None } else { Some(text) }
 }
 
-pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     match element.attr(attr).map(str::trim) {
         Some(value) if !value.is_empty() => {
             base.join(value).map_or_else(|_| String::new(), Into::into)
@@ -39,7 +42,7 @@ pub fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> String {
     }
 }
 
-pub fn without_domain(url: &str) -> String {
+pub(crate) fn without_domain(url: &str) -> String {
     let Ok(parsed) = Url::parse(url) else {
         return url.to_owned();
     };
@@ -128,7 +131,12 @@ fn append_text(element: ElementRef<'_>, text: &mut String) {
                     text.push(' ');
                 }
             }
-            _ => {}
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => {}
         }
     }
 }

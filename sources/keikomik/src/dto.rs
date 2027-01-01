@@ -5,14 +5,14 @@ use serde_json::Map;
 use crate::markdown;
 
 #[derive(Deserialize)]
-pub struct ListDto {
+pub(crate) struct ListDto {
     pub data: Vec<ComicDto>,
     #[serde(rename = "hasNextPage")]
     pub has_next_page: bool,
 }
 
 #[derive(Deserialize)]
-pub struct ComicDto {
+pub(crate) struct ComicDto {
     slug: String,
     name: String,
     image: Option<String>,
@@ -20,7 +20,7 @@ pub struct ComicDto {
 
 impl ComicDto {
     #[must_use]
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         SManga {
             url: format!("/komik/{}", self.slug),
             title: Some(self.name),
@@ -39,7 +39,7 @@ impl ComicDto {
 }
 
 #[derive(Deserialize)]
-pub struct SeriesPageDto {
+pub(crate) struct SeriesPageDto {
     item: SeriesDto,
     #[serde(rename = "komikList")]
     komik_list: Vec<ChapterDto>,
@@ -47,12 +47,12 @@ pub struct SeriesPageDto {
 
 impl SeriesPageDto {
     #[must_use]
-    pub fn into_manga(self) -> SManga {
+    pub(crate) fn into_manga(self) -> SManga {
         self.item.into_manga()
     }
 
     #[must_use]
-    pub fn to_chapters(&self) -> Vec<SChapter> {
+    pub(crate) fn to_chapters(&self) -> Vec<SChapter> {
         self.komik_list
             .iter()
             .map(|chapter| chapter.to_chapter(&self.item.slug))
@@ -142,6 +142,7 @@ struct ChapterDto {
 
 impl ChapterDto {
     #[expect(
+        clippy::as_conversions,
         clippy::cast_possible_truncation,
         reason = "SChapter.chapter_number is f32"
     )]
@@ -161,7 +162,7 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterPageDto {
+pub(crate) struct ChapterPageDto {
     #[serde(rename = "subItem")]
     sub_item: ChapterImagesDto,
 }
@@ -174,7 +175,7 @@ struct ChapterImagesDto {
 
 impl ChapterPageDto {
     #[must_use]
-    pub fn images(&self) -> &[String] {
+    pub(crate) fn images(&self) -> &[String] {
         &self.sub_item.img
     }
 }
@@ -182,7 +183,7 @@ impl ChapterPageDto {
 fn chapter_number_text(id: f64) -> String {
     let text = format!("{id}");
     text.strip_suffix(".0")
-        .map_or(text.clone(), ToOwned::to_owned)
+        .map_or_else(|| text.clone(), ToOwned::to_owned)
 }
 
 #[cfg(test)]

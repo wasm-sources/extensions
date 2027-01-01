@@ -330,7 +330,7 @@ impl Source for MyAdultComics {
             url.push_str(&search_type);
             url.push('&');
         }
-        let _ = write!(url, "page={page}");
+        let _formatted = write!(url, "page={page}");
         let (doc, base) = self.get_doc(&url).await?;
         parse_manga_list(&doc, &base)
     }
@@ -412,7 +412,7 @@ impl Source for MyAdultComics {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -433,7 +433,7 @@ fn encode_query_component(input: &str) -> String {
         if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
             out.push(char::from(byte));
         } else {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
         out
     })
@@ -478,12 +478,18 @@ mod tests {
     fn filters_list_the_search_types() {
         let filters = filter_list();
         assert_eq!(filters.len(), 2);
-        match &filters[1] {
+        match filters.get(1).unwrap() {
             Filter::Select { name, values, .. } => {
                 assert_eq!(name, "Search Type");
                 assert_eq!(values.len(), 5);
             }
-            _ => panic!("expected select"),
+            Filter::Header { .. }
+            | Filter::Separator { .. }
+            | Filter::Text { .. }
+            | Filter::CheckBox { .. }
+            | Filter::TriState { .. }
+            | Filter::Sort { .. }
+            | Filter::Group { .. } => panic!("expected select"),
         }
     }
 

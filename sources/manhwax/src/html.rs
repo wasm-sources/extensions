@@ -75,7 +75,7 @@ const BLOCK_TAGS: &[&str] = &[
 
 const DATA_TAGS: &[&str] = &["script", "style"];
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
@@ -103,7 +103,7 @@ fn append_normalised(out: &mut String, text: &str) {
     }
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let mut out = String::new();
     for node in el.descendants() {
         match node.value() {
@@ -122,13 +122,13 @@ pub fn jsoup_text(el: ElementRef<'_>) -> String {
             {
                 out.push(' ');
             }
-            _ => {}
+            Node::Document | Node::Fragment | Node::Doctype(_) | Node::Comment(_) | Node::Element(_) | Node::ProcessingInstruction(_) => {}
         }
     }
     out.trim().to_owned()
 }
 
-pub fn text_node_text(text: &str) -> String {
+pub(crate) fn text_node_text(text: &str) -> String {
     let mut out = String::new();
     let mut last_was_white = false;
     for ch in text.chars() {
@@ -145,7 +145,7 @@ pub fn text_node_text(text: &str) -> String {
     out
 }
 
-pub fn strip_domain(url: &str) -> String {
+pub(crate) fn strip_domain(url: &str) -> String {
     static DOMAIN_RE: std::sync::LazyLock<Option<regex::Regex>> =
         std::sync::LazyLock::new(|| regex::Regex::new(r"^https?://[^/]+").ok());
     DOMAIN_RE
@@ -153,7 +153,7 @@ pub fn strip_domain(url: &str) -> String {
         .map_or_else(|| url.to_owned(), |re| re.replace(url, "").into_owned())
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     let Some(value) = el
         .attr(attr)
         .map(str::trim)
@@ -167,7 +167,7 @@ pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     base.join(value).map_or_else(|_| String::new(), Into::into)
 }
 
-pub fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn base_url_of(response_url: &str) -> Result<Url, SourceError> {
     Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))
 }

@@ -236,7 +236,7 @@ impl Source for DBNewHope {
             .ok_or_else(|| SourceError::Other("missing image URL".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -377,7 +377,11 @@ fn append_text(node: ElementRef<'_>, out: &mut String) {
                     append_text(child_element, out);
                 }
             }
-            _ => {}
+            scraper::Node::Document
+            | scraper::Node::Fragment
+            | scraper::Node::Doctype(_)
+            | scraper::Node::Comment(_)
+            | scraper::Node::ProcessingInstruction(_) => {}
         }
     }
 }
@@ -488,9 +492,12 @@ mod tests {
         let base = Url::parse("https://dbnewhope.com/english/chapters.php").expect("base");
         let chapters = parse_chapter_list(&html, &base);
         assert_eq!(chapters.len(), 1);
-        assert_eq!(chapters[0].name, "Chapter 1: Dark Defeat");
-        assert_eq!(chapters[0].chapter_number, 1.0);
-        assert_eq!(chapters[0].url, "https://dbnewhope.com/english/1/01.php");
+        assert_eq!(chapters.first().unwrap().name, "Chapter 1: Dark Defeat");
+        assert_eq!(chapters.first().unwrap().chapter_number, 1.0);
+        assert_eq!(
+            chapters.first().unwrap().url,
+            "https://dbnewhope.com/english/1/01.php"
+        );
     }
 
     #[test]

@@ -289,7 +289,7 @@ impl Source for Megatokyo {
         let url = self.image_url(page).await?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -330,11 +330,11 @@ mod tests {
         );
         let chapters = parse_chapters(&doc).expect("chapters");
         assert_eq!(chapters.len(), 2);
-        assert_eq!(chapters[0].url, "/comic/");
-        assert_eq!(chapters[0].chapter_number, -1.0);
-        assert_eq!(chapters[1].url, "/comic/1234");
-        assert_eq!(chapters[1].chapter_number, 1234.0);
-        assert_eq!(chapters[1].name, "Chapter 1234");
+        assert_eq!(chapters.first().unwrap().url, "/comic/");
+        assert_eq!(chapters.first().unwrap().chapter_number, -1.0);
+        assert_eq!(chapters.get(1).unwrap().url, "/comic/1234");
+        assert_eq!(chapters.get(1).unwrap().chapter_number, 1234.0);
+        assert_eq!(chapters.get(1).unwrap().name, "Chapter 1234");
     }
 
     #[test]

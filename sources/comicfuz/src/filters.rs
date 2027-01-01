@@ -58,10 +58,10 @@ const TAGS: &[(i64, &str)] = &[
     (1175, "価格改定対象作品"),
 ];
 
-pub const TAG_POSITION: usize = 0;
+pub(crate) const TAG_POSITION: usize = 0;
 
 #[must_use]
-pub fn filters() -> Vec<Filter> {
+pub(crate) fn filters() -> Vec<Filter> {
     vec![
         Filter::Select {
             name: "Tags".to_owned(),
@@ -78,7 +78,7 @@ pub fn filters() -> Vec<Filter> {
 }
 
 #[must_use]
-pub fn selected_tag(changes: &[ext_common::api::FilterChange]) -> Option<i64> {
+pub(crate) fn selected_tag(changes: &[ext_common::api::FilterChange]) -> Option<i64> {
     let state = changes
         .iter()
         .find(|change| usize::try_from(change.position).ok() == Some(TAG_POSITION))?
@@ -118,7 +118,7 @@ mod tests {
         let list = filters();
         assert_eq!(list.len(), 3);
         assert!(
-            matches!(&list[0], Filter::Select { name, values, .. } if name == "Tags" && values.len() == 53)
+            matches!(list.first().unwrap(), Filter::Select { name, values, .. } if name == "Tags" && values.len() == 53)
         );
     }
 }

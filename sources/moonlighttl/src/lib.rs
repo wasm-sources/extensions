@@ -313,7 +313,7 @@ impl Source for MoonlightTl {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }
@@ -360,7 +360,7 @@ mod tests {
                 {"name": "Gamma", "slug": "gamma", "state_id": 4}
             ]"#,
         )
-        .unwrap();
+        .map_err(|error| SourceError::Other(error.to_string()))?;
         let filters = vec![
             FilterChange {
                 position: 0,

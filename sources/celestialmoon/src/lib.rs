@@ -371,10 +371,13 @@ impl CelestialMoon {
         if !known_host || segments.len() < 2 {
             return Ok(None);
         }
-        if !matches!(segments[0], "obra" | "leer") {
+        if !matches!(
+            *segments.first().ok_or(SourceError::NotFound)?,
+            "obra" | "leer"
+        ) {
             return Ok(None);
         }
-        let id = segments[1];
+        let id = *segments.get(1).ok_or(SourceError::NotFound)?;
         let state = self.fetch_catalog().await?;
         Ok(state
             .published_books()
@@ -523,6 +526,7 @@ fn number_text(number: f64) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "SChapter.chapter_number is f32"
 )]
@@ -558,7 +562,7 @@ impl Source for CelestialMoon {
         let cached = self.cached_genres();
         let mut filters = build_filters(cached.as_deref());
         if cached.is_none() {
-            let _ = self.fetch_catalog().await;
+            let _preload = self.fetch_catalog().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -649,12 +653,13 @@ impl Source for CelestialMoon {
             .join(&chapter.url)
             .map_err(|error| SourceError::Other(format!("invalid chapter url: {error}")))?;
         let segments = path_segments(&url);
-        if segments.len() != 3 || segments[0] != "leer" {
+        if segments.len() != 3 || *segments.first().ok_or(SourceError::NotFound)? != "leer" {
             return Err(SourceError::Other("Refresh the chapter list".to_owned()));
         }
         let api = format!(
             "{BASE_URL}/api/index.php?action=chapter&book={}&number={}",
-            segments[1], segments[2]
+            *segments.get(1).ok_or(SourceError::NotFound)?,
+            *segments.get(2).ok_or(SourceError::NotFound)?
         );
         let response = self.net.send(Request::get(api)).await?.success()?;
         let reader: Reader = serde_json::from_slice(&response.body)
@@ -692,7 +697,7 @@ impl Source for CelestialMoon {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

@@ -2,14 +2,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CatalogResponse {
+pub(crate) struct CatalogResponse {
     pub data: Vec<ResponseData>,
     #[serde(default)]
     pub cursor_next: Option<serde_json::Value>,
 }
 
 impl CatalogResponse {
-    pub fn has_next_page(&self) -> bool {
+    pub(crate) fn has_next_page(&self) -> bool {
         self.cursor_next
             .as_ref()
             .is_some_and(|cursor| cursor.as_object().is_some_and(|map| !map.is_empty()))
@@ -18,7 +18,7 @@ impl CatalogResponse {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ResponseData {
+pub(crate) struct ResponseData {
     pub id: String,
     pub poster_id: String,
     pub title: String,
@@ -31,7 +31,7 @@ pub struct ResponseData {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct CompleteManga {
+pub(crate) struct CompleteManga {
     pub id: String,
     pub poster_id: String,
     pub title: String,
@@ -52,7 +52,7 @@ pub struct CompleteManga {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterResponse {
+pub(crate) struct ChapterResponse {
     #[serde(default)]
     pub data: Vec<ChapterItem>,
     #[serde(default)]
@@ -61,7 +61,7 @@ pub struct ChapterResponse {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ChapterItem {
+pub(crate) struct ChapterItem {
     pub id: String,
     pub volume: i32,
     pub chapter_num: i32,
@@ -77,13 +77,13 @@ pub struct ChapterItem {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Frame {
+pub(crate) struct Frame {
     pub frame_index: i32,
     pub data_url: String,
 }
 
 #[derive(Serialize)]
-pub struct SearchRequestBody {
+pub(crate) struct SearchRequestBody {
     pub page: i32,
     #[serde(rename = "pageSize")]
     pub page_size: i32,
@@ -94,14 +94,14 @@ pub struct SearchRequestBody {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchSort {
+pub(crate) struct SearchSort {
     pub sort_by: String,
     pub sort_order: String,
 }
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SearchFilter {
+pub(crate) struct SearchFilter {
     #[serde(rename = "filterBy")]
     pub by: String,
     #[serde(rename = "filterOperator")]

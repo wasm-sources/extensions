@@ -15,7 +15,7 @@ const fn default_none<T>() -> Option<T> {
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemeResponse<T> {
+pub(crate) struct MangoThemeResponse<T> {
     #[serde(
         default = "default_none",
         alias = "dados",
@@ -34,20 +34,20 @@ pub struct MangoThemeResponse<T> {
 }
 
 impl<T> MangoThemeResponse<T> {
-    pub fn into_items(self) -> Result<T, SourceError> {
+    pub(crate) fn into_items(self) -> Result<T, SourceError> {
         self.payload
             .ok_or_else(|| SourceError::Other("Response payload not found".to_owned()))
     }
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemePaginationDto {
+pub(crate) struct MangoThemePaginationDto {
     #[serde(default, rename = "hasNextPage")]
     pub has_next_page: bool,
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemeMangaDto {
+pub(crate) struct MangoThemeMangaDto {
     #[serde(default)]
     pub id: Option<i64>,
     #[serde(alias = "nome")]
@@ -71,7 +71,7 @@ pub struct MangoThemeMangaDto {
 }
 
 impl MangoThemeMangaDto {
-    pub fn to_smanga(
+    pub(crate) fn to_smanga(
         &self,
         cdn_url: &str,
         fallback_slug: Option<&str>,
@@ -111,13 +111,13 @@ impl MangoThemeMangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemeTagDto {
+pub(crate) struct MangoThemeTagDto {
     #[serde(alias = "nome")]
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemeChapterDto {
+pub(crate) struct MangoThemeChapterDto {
     #[serde(rename = "mangaId", alias = "obra_id")]
     pub manga_id: i64,
     #[serde(
@@ -134,7 +134,7 @@ pub struct MangoThemeChapterDto {
 
 impl MangoThemeChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: Option<&str>) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: Option<&str>) -> SChapter {
         let formatted = format_chapter_number(&self.number);
         SChapter {
             url: build_internal_chapter_url(self.manga_id, &formatted, manga_slug),
@@ -147,13 +147,13 @@ impl MangoThemeChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemePageChapterDto {
+pub(crate) struct MangoThemePageChapterDto {
     #[serde(default, rename = "pages", alias = "paginas")]
     pub pages: Vec<MangoThemePageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemePageDto {
+pub(crate) struct MangoThemePageDto {
     #[serde(rename = "number", alias = "numero")]
     pub number: i32,
     #[serde(
@@ -171,13 +171,13 @@ pub struct MangoThemePageDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangoThemeLoginResponseDto {
+pub(crate) struct MangoThemeLoginResponseDto {
     #[serde(default, alias = "access_token")]
     pub token: Option<String>,
 }
 
 #[derive(Serialize)]
-pub struct MangoThemeAuthRequestDto<'a> {
+pub(crate) struct MangoThemeAuthRequestDto<'a> {
     pub email: &'a str,
     #[serde(rename = "senha")]
     pub password: &'a str,
@@ -192,12 +192,12 @@ where
         Value::String(text) => Ok(text),
         Value::Number(num) => Ok(num.to_string()),
         Value::Bool(flag) => Ok(flag.to_string()),
-        other => Ok(other.to_string()),
+        other @ (Value::Null | Value::Array(_) | Value::Object(_)) => Ok(other.to_string()),
     }
 }
 
 #[must_use]
-pub fn format_chapter_number(raw: &str) -> String {
+pub(crate) fn format_chapter_number(raw: &str) -> String {
     raw.parse::<f32>().ok().map_or_else(
         || raw.to_owned(),
         |num| {
@@ -211,7 +211,7 @@ pub fn format_chapter_number(raw: &str) -> String {
 }
 
 #[must_use]
-pub fn build_internal_manga_url(manga_id: i64, manga_slug: Option<&str>) -> String {
+pub(crate) fn build_internal_manga_url(manga_id: i64, manga_slug: Option<&str>) -> String {
     let mut url = format!("/obra/{manga_id}");
     if let Some(slug) = manga_slug.and_then(to_stored_slug) {
         url.push_str("?slug=");
@@ -221,7 +221,7 @@ pub fn build_internal_manga_url(manga_id: i64, manga_slug: Option<&str>) -> Stri
 }
 
 #[must_use]
-pub fn build_internal_chapter_url(
+pub(crate) fn build_internal_chapter_url(
     manga_id: i64,
     chapter_number: &str,
     manga_slug: Option<&str>,
@@ -235,7 +235,7 @@ pub fn build_internal_chapter_url(
 }
 
 #[must_use]
-pub fn to_stored_slug(raw: &str) -> Option<String> {
+pub(crate) fn to_stored_slug(raw: &str) -> Option<String> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return None;
@@ -247,7 +247,7 @@ pub fn to_stored_slug(raw: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn to_absolute_url(image_url: &str, base_url: &str) -> Option<String> {
+pub(crate) fn to_absolute_url(image_url: &str, base_url: &str) -> Option<String> {
     if image_url.trim().is_empty() {
         return None;
     }
@@ -258,7 +258,7 @@ pub fn to_absolute_url(image_url: &str, base_url: &str) -> Option<String> {
 }
 
 #[must_use]
-pub fn parse_api_date(date_string: Option<&str>) -> i64 {
+pub(crate) fn parse_api_date(date_string: Option<&str>) -> i64 {
     let Some(trimmed) = date_string.map(str::trim).filter(|value| !value.is_empty()) else {
         return 0;
     };
@@ -294,7 +294,7 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[must_use]
-pub fn parse_status(status_name: Option<&str>, status_id: Option<i32>) -> i32 {
+pub(crate) fn parse_status(status_name: Option<&str>, status_id: Option<i32>) -> i32 {
     match status_name.map(str::trim) {
         Some("Ativo" | "Em Andamento") => STATUS_ONGOING,
         Some("Concluído") => STATUS_COMPLETED,
@@ -311,7 +311,7 @@ pub fn parse_status(status_name: Option<&str>, status_id: Option<i32>) -> i32 {
 }
 
 #[must_use]
-pub fn extract_manga_id(url: &str) -> &str {
+pub(crate) fn extract_manga_id(url: &str) -> &str {
     let after_slash = url.rsplit('/').next().unwrap_or(url);
     let before_query = after_slash.split('?').next().unwrap_or(after_slash);
     let before_hash = before_query.split('#').next().unwrap_or(before_query);
@@ -319,26 +319,26 @@ pub fn extract_manga_id(url: &str) -> &str {
 }
 
 #[must_use]
-pub fn extract_chapter_manga_id(url: &str) -> &str {
+pub(crate) fn extract_chapter_manga_id(url: &str) -> &str {
     let after_obra = url.split_once("/obra/").map_or(url, |(_, rest)| rest);
     after_obra.split('/').next().unwrap_or(after_obra)
 }
 
 #[must_use]
-pub fn extract_chapter_number(url: &str) -> &str {
+pub(crate) fn extract_chapter_number(url: &str) -> &str {
     let after_slash = url.rsplit('/').next().unwrap_or(url);
     let before_query = after_slash.split('?').next().unwrap_or(after_slash);
     before_query.split('#').next().unwrap_or(before_query)
 }
 
 #[must_use]
-pub fn extract_stored_slug(url: &str) -> &str {
+pub(crate) fn extract_stored_slug(url: &str) -> &str {
     url.split_once("?slug=")
         .map_or("", |(_, rest)| rest.split('&').next().unwrap_or(rest))
 }
 
 #[must_use]
-pub fn create_timed_web_url_hash(
+pub(crate) fn create_timed_web_url_hash(
     manga_id: &str,
     salt: &str,
     now_ms: i64,
@@ -364,7 +364,9 @@ fn radix36(mut value: u64) -> String {
     let mut buf = Vec::new();
     while value > 0 {
         let rem = usize::try_from(value % 36).unwrap_or(0);
-        buf.push(DIGITS[rem]);
+        if let Some(&digit) = DIGITS.get(rem) {
+            buf.push(digit);
+        }
         value /= 36;
     }
     buf.reverse();

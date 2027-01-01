@@ -12,11 +12,13 @@ fn normalized_key() -> [u8; 32] {
     let mut key = [b'0'; 32];
     let bytes = ENCRYPTION_KEY.as_bytes();
     let length = bytes.len().min(32);
-    key[..length].copy_from_slice(&bytes[..length]);
+    for (dest, &byte) in key.iter_mut().zip(bytes).take(length) {
+        *dest = byte;
+    }
     key
 }
 
-pub fn decrypt_payload(payload: &str) -> Option<String> {
+pub(crate) fn decrypt_payload(payload: &str) -> Option<String> {
     let combined = STANDARD.decode(payload).ok()?;
     let (iv, encrypted) = combined.split_at_checked(IV_SIZE)?;
     if encrypted.is_empty() {

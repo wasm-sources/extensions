@@ -165,7 +165,7 @@ fn elem_indent(element: ElementRef<'_>) -> i32 {
 }
 
 fn chapter_number(index: usize) -> f32 {
-    u16::try_from(index.saturating_add(1)).map_or(f32::from(u16::MAX), f32::from)
+    u16::try_from(index.saturating_add(1)).map_or_else(|_| f32::from(u16::MAX), f32::from)
 }
 
 fn parse_posted_date(text: Option<&str>) -> i64 {
@@ -335,7 +335,7 @@ impl Source for Transfusions {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

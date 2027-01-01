@@ -45,7 +45,7 @@ const COLLECTIONS: &[(&str, Option<&str>)] = &[
     ("All collections", None),
 ];
 
-const SORTS: &[(&str, &str)] = &[
+const SORTS: &[(&str, &str); 7] = &[
     ("Weekly views", "week"),
     ("All-time views", "downloads"),
     ("Date archived", "addeddate"),
@@ -133,7 +133,7 @@ impl InternetArchive {
             "https://{server}/BookReader/BookReaderJSIA.php?id={}",
             encode_query(identifier)
         );
-        let _ = write!(
+        let _formatted = write!(
             url,
             "&itemPath={}&server={}&format=json&subPrefix={}",
             encode_query(item_path),
@@ -283,9 +283,10 @@ fn sort_parameter(filters: &[FilterChange], default_index: usize) -> String {
         .and_then(|selection| usize::try_from(selection.index).ok())
         .unwrap_or(default_index);
     let ascending = selection.is_some_and(|selection| selection.ascending);
-    let field = SORTS
-        .get(index)
-        .map_or(SORTS[default_index].1, |(_, field)| *field);
+    let field = SORTS.get(index).map_or_else(
+        || SORTS.get(default_index).unwrap_or(&SORTS[0]).1,
+        |(_, field)| *field,
+    );
     format!("{field} {}", if ascending { "asc" } else { "desc" })
 }
 
@@ -295,8 +296,8 @@ fn search_url(terms: &[String], sort: &str, page: i32) -> String {
         encode_query(&terms.join(" AND "))
     );
     url.push_str("&fl%5B%5D=identifier&fl%5B%5D=title");
-    let _ = write!(url, "&sort%5B%5D={}", encode_query(sort));
-    let _ = write!(url, "&rows={PAGE_SIZE}&page={page}&output=json");
+    let _formatted = write!(url, "&sort%5B%5D={}", encode_query(sort));
+    let _formatted = write!(url, "&rows={PAGE_SIZE}&page={page}&output=json");
     url
 }
 
@@ -320,17 +321,19 @@ fn percent_decode(value: &str) -> String {
     let bytes = value.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%'
+    while let Some(&byte) = bytes.get(index) {
+        if byte == b'%'
             && index + 2 < bytes.len()
-            && let (Some(high), Some(low)) =
-                (hex_value(bytes[index + 1]), hex_value(bytes[index + 2]))
+            && let (Some(high), Some(low)) = (
+                bytes.get(index + 1).copied().and_then(hex_value),
+                bytes.get(index + 2).copied().and_then(hex_value),
+            )
         {
             out.push(high * 16 + low);
             index += 3;
             continue;
         }
-        out.push(bytes[index]);
+        out.push(byte);
         index += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
@@ -354,7 +357,7 @@ fn percent_encode(value: &str, safe: impl Fn(char) -> bool) -> String {
         }
         let mut buffer = [0u8; 4];
         for byte in c.encode_utf8(&mut buffer).as_bytes() {
-            let _ = write!(out, "%{byte:02X}");
+            let _formatted = write!(out, "%{byte:02X}");
         }
     }
     out
@@ -524,7 +527,7 @@ impl Source for InternetArchive {
             .success()?
             .into_fetched();
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

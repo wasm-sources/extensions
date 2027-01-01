@@ -3,7 +3,7 @@ use chrono::{FixedOffset, NaiveDateTime, TimeZone};
 const API_OFFSET_SECONDS: i32 = -10 * 60 * 60;
 const DATE_FORMAT: &str = "%Y-%m-%d %H:%M";
 
-pub fn parse_pool_date(text: &str) -> i64 {
+pub(crate) fn parse_pool_date(text: &str) -> i64 {
     let offset = FixedOffset::east_opt(API_OFFSET_SECONDS);
     let parsed = NaiveDateTime::parse_from_str(text, DATE_FORMAT);
     match (offset, parsed) {

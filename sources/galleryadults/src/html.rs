@@ -8,36 +8,41 @@ use url::Url;
 static SHORTEN_TITLE_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\[[^]]*]|[({][^)}]*[)}])").ok());
 
-pub fn parse_selector(css: &str) -> Result<Selector, SourceError> {
+pub(crate) fn parse_selector(css: &str) -> Result<Selector, SourceError> {
     Selector::parse(css)
         .map_err(|error| SourceError::Other(format!("invalid selector {css}: {error}")))
 }
 
-pub fn jsoup_text(el: ElementRef<'_>) -> String {
+pub(crate) fn jsoup_text(el: ElementRef<'_>) -> String {
     let raw: String = el.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn elements_text<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> String {
+pub(crate) fn elements_text<'a>(els: impl Iterator<Item = ElementRef<'a>>) -> String {
     els.map(jsoup_text)
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
         .join(" ")
 }
 
-pub fn own_text(el: ElementRef<'_>) -> String {
+pub(crate) fn own_text(el: ElementRef<'_>) -> String {
     let raw: String = el
         .children()
         .filter_map(|child| match child.value() {
             Node::Text(t) => Some(t.text.as_ref()),
             Node::Element(e) if e.name() == "br" => Some(" "),
-            _ => None,
+            Node::Document
+            | Node::Fragment
+            | Node::Doctype(_)
+            | Node::Comment(_)
+            | Node::Element(_)
+            | Node::ProcessingInstruction(_) => None,
         })
         .collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
+pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;
     if let Ok(sel) = Selector::parse("base[href]")
@@ -51,14 +56,14 @@ pub fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> 
     Ok(parsed)
 }
 
-pub fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
+pub(crate) fn abs_url(base: &Url, el: ElementRef<'_>, attr: &str) -> String {
     match el.attr(attr).map(str::trim) {
         Some(v) if !v.is_empty() => base.join(v).map_or_default(Into::into),
         _ => String::new(),
     }
 }
 
-pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
+pub(crate) fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     if el.attr("data-cfsrc").is_some() {
         abs_url(base, el, "data-cfsrc")
     } else if el.attr("data-src").is_some() {
@@ -77,7 +82,7 @@ pub fn img_attr(base: &Url, el: ElementRef<'_>) -> String {
     }
 }
 
-pub fn strip_domain(raw_url: &str) -> String {
+pub(crate) fn strip_domain(raw_url: &str) -> String {
     Url::parse(raw_url).map_or_else(
         |_| raw_url.to_owned(),
         |parsed| {
@@ -95,7 +100,7 @@ pub fn strip_domain(raw_url: &str) -> String {
     )
 }
 
-pub fn shorten_title(title: &str) -> String {
+pub(crate) fn shorten_title(title: &str) -> String {
     SHORTEN_TITLE_RE
         .as_ref()
         .map_or_else(
@@ -106,12 +111,12 @@ pub fn shorten_title(title: &str) -> String {
         .to_owned()
 }
 
-pub fn thumbnail_to_full(url: &str) -> String {
+pub(crate) fn thumbnail_to_full(url: &str) -> String {
     let ext = url.rsplit('.').next().unwrap_or("");
     url.replace(&format!("t.{ext}"), &format!(".{ext}"))
 }
 
-pub fn unescape_html_entities(input: &str) -> String {
+pub(crate) fn unescape_html_entities(input: &str) -> String {
     if !input.contains('&') {
         return input.to_owned();
     }

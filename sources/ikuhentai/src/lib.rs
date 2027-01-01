@@ -271,7 +271,7 @@ fn encode_component(input: &str) -> String {
                 out.push(char::from(*byte));
             }
             _ => {
-                let _ = write!(out, "%{byte:02X}");
+                let _formatted = write!(out, "%{byte:02X}");
             }
         }
     }
@@ -294,22 +294,22 @@ fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> String {
     } else {
         format!("{BASE_URL}/")
     };
-    let _ = write!(url, "?s={}&post_type=wp-manga", encode_component(query));
+    let _formatted = write!(url, "?s={}&post_type=wp-manga", encode_component(query));
     if !state.author.is_empty() {
-        let _ = write!(url, "&author={}", encode_component(&state.author));
+        let _formatted = write!(url, "&author={}", encode_component(&state.author));
     }
     if !state.release.is_empty() {
-        let _ = write!(url, "&release={}", encode_component(&state.release));
+        let _formatted = write!(url, "&release={}", encode_component(&state.release));
     }
     let order = SORT_LABELS.get(state.sort).map_or("", |(_, value)| *value);
     if !order.is_empty() {
-        let _ = write!(url, "&m_orderby={order}");
+        let _formatted = write!(url, "&m_orderby={order}");
     }
     for status in state.included_statuses() {
-        let _ = write!(url, "&status[]={status}");
+        let _formatted = write!(url, "&status[]={status}");
     }
     for genre in state.included_genres() {
-        let _ = write!(url, "&genre[]={genre}");
+        let _formatted = write!(url, "&genre[]={genre}");
     }
     url
 }
@@ -427,7 +427,7 @@ impl Source for Ikuhentai {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

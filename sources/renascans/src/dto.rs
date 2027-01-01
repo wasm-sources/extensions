@@ -6,7 +6,7 @@ use url::Url;
 
 use crate::markdown::build_description;
 
-pub const MEMO_CHAPTER_ID: &str = "chapterId";
+pub(crate) const MEMO_CHAPTER_ID: &str = "chapterId";
 
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
@@ -15,7 +15,7 @@ const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     title: String,
     slug: String,
     cover: Option<String>,
@@ -28,7 +28,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn into_smanga(self, base: &Url) -> SManga {
+    pub(crate) fn into_smanga(self, base: &Url) -> SManga {
         SManga {
             url: self.slug,
             title: Some(self.title),
@@ -47,7 +47,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     title: String,
     slug: String,
     cover: Option<String>,
@@ -66,7 +66,7 @@ pub struct MangaDetailsDto {
 
 impl MangaDetailsDto {
     #[must_use]
-    pub fn to_smanga(&self, base: &Url) -> SManga {
+    pub(crate) fn to_smanga(&self, base: &Url) -> SManga {
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -89,7 +89,7 @@ impl MangaDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     id: i32,
     chapter_number: f32,
     pub is_locked: bool,
@@ -99,7 +99,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn to_schapter(&self, manga_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
         let number = format_chapter_number(self.chapter_number);
         let date_str = self
             .released_at
@@ -125,13 +125,13 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PagesDto {
+pub(crate) struct PagesDto {
     #[serde(default)]
     pub content: Vec<String>,
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub title: String,
 }
 
@@ -187,7 +187,7 @@ fn status_of(status: Option<&str>) -> i32 {
 }
 
 #[must_use]
-pub fn to_upload_path(path: &str) -> String {
+pub(crate) fn to_upload_path(path: &str) -> String {
     if path.starts_with("http") || path.starts_with('/') {
         path.to_owned()
     } else {
@@ -196,7 +196,7 @@ pub fn to_upload_path(path: &str) -> String {
 }
 
 #[must_use]
-pub fn to_cover_url(cover: &str, base: &Url) -> Option<String> {
+pub(crate) fn to_cover_url(cover: &str, base: &Url) -> Option<String> {
     let url = base.join(&to_upload_path(cover)).ok()?;
     if url.host_str() != Some("images.weserv.nl") {
         return Some(url.into());

@@ -47,7 +47,7 @@ impl PageData {
 
     fn has_next_page(&self) -> bool {
         self.has_more
-            .unwrap_or(self.comics().len() == usize::try_from(PAGE_SIZE).unwrap_or(20))
+            .unwrap_or_else(|| self.comics().len() == usize::try_from(PAGE_SIZE).unwrap_or(20))
     }
 }
 
@@ -353,7 +353,7 @@ impl Source for ComicLand {
             .ok_or_else(|| SourceError::Other("missing image url".to_owned()))?;
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

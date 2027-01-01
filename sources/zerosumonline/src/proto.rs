@@ -1,7 +1,7 @@
 use ext_common::api::SourceError;
 
 #[derive(Default)]
-pub struct ApiTitle {
+pub(crate) struct ApiTitle {
     pub slug: String,
     pub name: String,
     pub alt_title: Option<String>,
@@ -10,7 +10,7 @@ pub struct ApiTitle {
     pub thumbnail: Option<String>,
 }
 
-pub struct ApiChapter {
+pub(crate) struct ApiChapter {
     pub id: i32,
     pub name: String,
     pub published_at: i64,
@@ -50,7 +50,7 @@ impl<'a> Reader<'a> {
     }
 
     fn bytes(&mut self) -> Result<&'a [u8], SourceError> {
-        let len = usize::try_from(self.varint()?).map_err(|_| invalid("length too large"))?;
+        let len = usize::try_from(self.varint()?).map_err(|_error| invalid("length too large"))?;
         let end = self
             .pos
             .checked_add(len)
@@ -58,14 +58,17 @@ impl<'a> Reader<'a> {
         if end > self.buf.len() {
             return Err(invalid("truncated field"));
         }
-        let slice = &self.buf[self.pos..end];
+        let slice = self
+            .buf
+            .get(self.pos..end)
+            .ok_or_else(|| SourceError::Other("invalid buf index".to_owned()))?;
         self.pos = end;
         Ok(slice)
     }
 
     fn string(&mut self) -> Result<String, SourceError> {
         let raw = self.bytes()?;
-        String::from_utf8(raw.to_vec()).map_err(|_| invalid("invalid utf-8"))
+        String::from_utf8(raw.to_vec()).map_err(|_error| invalid("invalid utf-8"))
     }
 
     fn skip(&mut self, wire: u64) -> Result<(), SourceError> {
@@ -101,11 +104,11 @@ impl<'a> Reader<'a> {
     }
 }
 
-pub fn invalid(message: &str) -> SourceError {
+pub(crate) fn invalid(message: &str) -> SourceError {
     SourceError::Other(format!("invalid protobuf: {message}"))
 }
 
-pub fn parse_titles(buf: &[u8]) -> Result<Vec<ApiTitle>, SourceError> {
+pub(crate) fn parse_titles(buf: &[u8]) -> Result<Vec<ApiTitle>, SourceError> {
     let mut reader = Reader::new(buf);
     let mut titles = Vec::new();
     while !reader.done() {
@@ -119,7 +122,7 @@ pub fn parse_titles(buf: &[u8]) -> Result<Vec<ApiTitle>, SourceError> {
     Ok(titles)
 }
 
-pub fn parse_detail(buf: &[u8]) -> Result<(ApiTitle, Vec<ApiChapter>), SourceError> {
+pub(crate) fn parse_detail(buf: &[u8]) -> Result<(ApiTitle, Vec<ApiChapter>), SourceError> {
     let mut reader = Reader::new(buf);
     let mut title: Option<ApiTitle> = None;
     let mut chapters = Vec::new();
@@ -162,11 +165,11 @@ fn parse_chapter(buf: &[u8]) -> Result<ApiChapter, SourceError> {
         let (field, wire) = reader.tag()?;
         match (field, wire) {
             (1, 0) => {
-                id = i32::try_from(reader.varint()?).map_err(|_| invalid("chapter id"))?;
+                id = i32::try_from(reader.varint()?).map_err(|_error| invalid("chapter id"))?;
             }
             (2, 2) => name = reader.string()?,
             (4, 0) => {
-                published_at = i64::try_from(reader.varint()?).map_err(|_| invalid("date"))?;
+                published_at = i64::try_from(reader.varint()?).map_err(|_error| invalid("date"))?;
             }
             _ => reader.skip(wire)?,
         }
@@ -178,7 +181,7 @@ fn parse_chapter(buf: &[u8]) -> Result<ApiChapter, SourceError> {
     })
 }
 
-pub fn parse_pages(buf: &[u8]) -> Result<Vec<String>, SourceError> {
+pub(crate) fn parse_pages(buf: &[u8]) -> Result<Vec<String>, SourceError> {
     let mut reader = Reader::new(buf);
     let mut pages = Vec::new();
     while !reader.done() {
@@ -247,11 +250,11 @@ mod tests {
         list.extend(message(3, &string_field(2, "second")));
         let titles = parse_titles(&list).unwrap();
         assert_eq!(titles.len(), 2);
-        assert_eq!(titles[0].slug, "slug");
-        assert_eq!(titles[0].name, "Name");
-        assert_eq!(titles[0].authors.as_deref(), Some("Author"));
-        assert!(titles[0].alt_title.is_none());
-        assert_eq!(titles[1].slug, "second");
+        assert_eq!(titles.first().unwrap().slug, "slug");
+        assert_eq!(titles.first().unwrap().name, "Name");
+        assert_eq!(titles.first().unwrap().authors.as_deref(), Some("Author"));
+        assert!(titles.first().unwrap().alt_title.is_none());
+        assert_eq!(titles.get(1).unwrap().slug, "second");
     }
 
     #[test]

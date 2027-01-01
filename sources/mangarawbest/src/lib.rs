@@ -20,7 +20,7 @@ use url::Url;
 
 const NAME: &str = "Mangaraw.best";
 const BASE: &str = "https://mangaraw.best";
-const SORT: &[(&str, &str)] = &[
+const SORT: &[(&str, &str); 8] = &[
     ("最多視聴", "-views"),
     ("更新日", "-updated_at"),
     ("作成日", "-created_at"),
@@ -30,7 +30,7 @@ const SORT: &[(&str, &str)] = &[
     ("A-Z", "name"),
     ("Z-A", "-name"),
 ];
-const STATUS: &[(&str, &str)] = &[("すべて", "2,1"), ("進行中", "2"), ("完了", "1")];
+const STATUS: &[(&str, &str); 3] = &[("すべて", "2,1"), ("進行中", "2"), ("完了", "1")];
 
 const PAGES_SCRIPT: &str = "(function () {
     var images = document.querySelectorAll('#chapter-pages img[data-original]');
@@ -56,8 +56,8 @@ fn selection(
         .and_then(|change| change.select_state)
         .and_then(|state| usize::try_from(state).ok())
         .and_then(|state| values.get(state))
-        .unwrap_or(&values[0])
-        .1
+        .or_else(|| values.first())
+        .map_or("", |pair| pair.1)
 }
 
 fn decoded(value: &str) -> std::borrow::Cow<'_, str> {
@@ -250,7 +250,7 @@ impl Source for MangarawBest {
     }
 
     async fn filters(&self) -> Result<Vec<Filter>, SourceError> {
-        Ok([("並び替え", SORT), ("状態", STATUS)]
+        Ok([("並び替え", SORT.as_slice()), ("状態", STATUS)]
             .into_iter()
             .map(|(name, options)| Filter::Select {
                 name: name.into(),
@@ -289,7 +289,7 @@ impl Source for MangarawBest {
     }
 
     async fn resolve(&self, url: &str) -> Result<ResolvedResource, SourceError> {
-        let url = Url::parse(url).map_err(|_| SourceError::NotFound)?;
+        let url = Url::parse(url).map_err(|_error| SourceError::NotFound)?;
         let manga = self.by_url(&url).await?.ok_or(SourceError::NotFound)?;
         Ok(ResolvedResource::Manga {
             manga,
@@ -337,7 +337,7 @@ impl Source for MangarawBest {
     ) -> Result<Fetched, SourceError> {
         let image = self.fetch_thumbnail(&self.image_url(page).await?).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(image)
     }

@@ -1,6 +1,6 @@
 use ext_common::api::{Filter, FilterChange, SortSelection, TriState};
 
-pub const SORT_LABELS: &[&str] = &[
+pub(crate) const SORT_LABELS: &[&str] = &[
     "Relevance",
     "Latest Updated",
     "Most Viewed",
@@ -9,7 +9,7 @@ pub const SORT_LABELS: &[&str] = &[
     "Title",
 ];
 
-pub const SORT_KEYS: &[Option<&str>] = &[
+pub(crate) const SORT_KEYS: &[Option<&str>] = &[
     None,
     Some("lastupdate"),
     Some("views"),
@@ -18,7 +18,7 @@ pub const SORT_KEYS: &[Option<&str>] = &[
     Some("name"),
 ];
 
-pub const TYPE: &[(&str, &str)] = &[
+pub(crate) const TYPE: &[(&str, &str)] = &[
     ("All", ""),
     ("Manga", "manga"),
     ("Manhwa", "manhwa"),
@@ -26,7 +26,7 @@ pub const TYPE: &[(&str, &str)] = &[
     ("Comics", "comics"),
 ];
 
-pub const ORIGINAL_LANGUAGES: &[(&str, &str)] = &[
+pub(crate) const ORIGINAL_LANGUAGES: &[(&str, &str)] = &[
     ("All", ""),
     ("Japanese", "ja"),
     ("Korean", "ko"),
@@ -47,7 +47,7 @@ pub const ORIGINAL_LANGUAGES: &[(&str, &str)] = &[
     ("Vietnamese", "vi"),
 ];
 
-pub const DEMOGRAPHICS: &[(&str, &str)] = &[
+pub(crate) const DEMOGRAPHICS: &[(&str, &str)] = &[
     ("All", ""),
     ("Shounen", "shounen"),
     ("Shoujo", "shoujo"),
@@ -55,7 +55,7 @@ pub const DEMOGRAPHICS: &[(&str, &str)] = &[
     ("Josei", "josei"),
 ];
 
-pub const STATUSES: &[(&str, &str)] = &[
+pub(crate) const STATUSES: &[(&str, &str)] = &[
     ("All", ""),
     ("Ongoing", "ongoing"),
     ("Completed", "completed"),
@@ -63,14 +63,14 @@ pub const STATUSES: &[(&str, &str)] = &[
     ("Cancelled", "cancelled"),
 ];
 
-pub const TAG_MODES: &[(&str, &str)] = &[("AND", "AND"), ("OR", "OR")];
+pub(crate) const TAG_MODES: &[(&str, &str)] = &[("AND", "AND"), ("OR", "OR")];
 
-pub const CONTENT: &[(&str, &str)] = &[
+pub(crate) const CONTENT: &[(&str, &str)] = &[
     ("Gore", "685148d115e8b86aae68e4f3"),
     ("Sexual Violence", "685146c5f3ed681c80f257e7"),
 ];
 
-pub const FORMATS: &[(&str, &str)] = &[
+pub(crate) const FORMATS: &[(&str, &str)] = &[
     ("4-Koma", "685148d115e8b86aae68e4ec"),
     ("Adaptation", "685148cf15e8b86aae68e4de"),
     ("Anthology", "685148e915e8b86aae68e558"),
@@ -85,7 +85,7 @@ pub const FORMATS: &[(&str, &str)] = &[
     ("Web Comic", "685148d715e8b86aae68e50d"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Action", "685146c5f3ed681c80f257e3"),
     ("Adult", "689371f0a943baf927094f03"),
     ("Adventure", "685146c5f3ed681c80f257e6"),
@@ -128,7 +128,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Yuri", "6896a885a943baf927094f66"),
 ];
 
-pub const THEMES: &[(&str, &str)] = &[
+pub(crate) const THEMES: &[(&str, &str)] = &[
     ("3D", "6a0026ba63a8d384c0a4be13"),
     ("Aliens", "6851490d15e8b86aae68e5d5"),
     ("Animals", "685148e715e8b86aae68e54b"),
@@ -173,19 +173,19 @@ pub const THEMES: &[(&str, &str)] = &[
     ("Zombies", "6851490c15e8b86aae68e5d3"),
 ];
 
-pub const POSITION_SORT: i32 = 0;
-pub const POSITION_TRANSLATED_LANGUAGE: i32 = 1;
-pub const POSITION_TYPE: i32 = 2;
-pub const POSITION_ORIGINAL_LANGUAGE: i32 = 3;
-pub const POSITION_DEMOGRAPHIC: i32 = 4;
-pub const POSITION_STATUS: i32 = 5;
-pub const POSITION_TAG_MODE: i32 = 6;
-pub const POSITION_CONTENT: i32 = 7;
-pub const POSITION_FORMAT: i32 = 8;
-pub const POSITION_GENRE: i32 = 9;
-pub const POSITION_THEME: i32 = 10;
+pub(crate) const POSITION_SORT: i32 = 0;
+pub(crate) const POSITION_TRANSLATED_LANGUAGE: i32 = 1;
+pub(crate) const POSITION_TYPE: i32 = 2;
+pub(crate) const POSITION_ORIGINAL_LANGUAGE: i32 = 3;
+pub(crate) const POSITION_DEMOGRAPHIC: i32 = 4;
+pub(crate) const POSITION_STATUS: i32 = 5;
+pub(crate) const POSITION_TAG_MODE: i32 = 6;
+pub(crate) const POSITION_CONTENT: i32 = 7;
+pub(crate) const POSITION_FORMAT: i32 = 8;
+pub(crate) const POSITION_GENRE: i32 = 9;
+pub(crate) const POSITION_THEME: i32 = 10;
 
-pub fn filter_list() -> Vec<Filter> {
+pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
         Filter::Sort {
             name: "Sort By".to_owned(),
@@ -242,23 +242,23 @@ fn change(changes: &[FilterChange], position: i32) -> Option<&FilterChange> {
     changes.iter().find(|change| change.position == position)
 }
 
-pub fn sort_selection(changes: &[FilterChange]) -> Option<SortSelection> {
+pub(crate) fn sort_selection(changes: &[FilterChange]) -> Option<SortSelection> {
     change(changes, POSITION_SORT).and_then(|change| change.sort_state)
 }
 
-pub fn sort_key(index: i32) -> Option<&'static str> {
+pub(crate) fn sort_key(index: i32) -> Option<&'static str> {
     usize::try_from(index)
         .ok()
         .and_then(|index| SORT_KEYS.get(index).copied().flatten())
 }
 
-pub fn check_box(changes: &[FilterChange], position: i32, default: bool) -> bool {
+pub(crate) fn check_box(changes: &[FilterChange], position: i32, default: bool) -> bool {
     change(changes, position)
         .and_then(|change| change.check_box_state)
         .unwrap_or(default)
 }
 
-pub fn select_value(
+pub(crate) fn select_value(
     changes: &[FilterChange],
     position: i32,
     options: &[(&str, &str)],
@@ -273,12 +273,16 @@ pub fn select_value(
         .filter(|value| !value.is_empty())
 }
 
-pub struct TriStates {
+pub(crate) struct TriStates {
     pub included: Vec<String>,
     pub excluded: Vec<String>,
 }
 
-pub fn tri_states(changes: &[FilterChange], position: i32, options: &[(&str, &str)]) -> TriStates {
+pub(crate) fn tri_states(
+    changes: &[FilterChange],
+    position: i32,
+    options: &[(&str, &str)],
+) -> TriStates {
     let mut state = vec![TriState::Ignore; options.len()];
     for change in changes.iter().filter(|change| change.position == position) {
         if let Some(inner) = change.group_change.as_deref()

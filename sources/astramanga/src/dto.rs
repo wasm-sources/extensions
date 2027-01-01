@@ -1,20 +1,20 @@
 use serde::Deserialize;
 
-pub const TYPE_LABELS: &[(&str, &str)] = &[
+pub(crate) const TYPE_LABELS: &[(&str, &str)] = &[
     ("", "Все"),
     ("manga", "Манга"),
     ("manhwa", "Манхва"),
     ("manhua", "Маньхуа"),
 ];
 
-pub const STATUS_LABELS: &[(&str, &str)] = &[
+pub(crate) const STATUS_LABELS: &[(&str, &str)] = &[
     ("", "Любой"),
     ("ongoing", "Онгоинг"),
     ("completed", "Завершён"),
     ("paused", "Приостановлен"),
 ];
 
-pub const SORTS: &[(&str, &str)] = &[
+pub(crate) const SORTS: &[(&str, &str)] = &[
     ("По рейтингу", "rating"),
     ("По популярности", "popularity"),
     ("По просмотрам", "view_count"),
@@ -25,7 +25,7 @@ pub const SORTS: &[(&str, &str)] = &[
     ("По названию", "name"),
 ];
 
-pub const GENRES: &[(&str, &str)] = &[
+pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Аниме", "1"),
     ("Антиутопия", "2"),
     ("Апокалиптический", "3"),
@@ -94,7 +94,7 @@ pub const GENRES: &[(&str, &str)] = &[
     ("Юмор", "65"),
 ];
 
-pub const TAGS: &[(&str, &str)] = &[
+pub(crate) const TAGS: &[(&str, &str)] = &[
     ("Astramanga Verified", "136"),
     ("Азартные игры", "1"),
     ("Алхимия", "2"),
@@ -233,12 +233,12 @@ pub const TAGS: &[(&str, &str)] = &[
 ];
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub data: SearchData,
 }
 
 #[derive(Deserialize)]
-pub struct SearchData {
+pub(crate) struct SearchData {
     #[serde(default)]
     pub titles: Vec<Title>,
     #[serde(default)]
@@ -252,13 +252,13 @@ fn one() -> i32 {
 }
 
 #[derive(Deserialize)]
-pub struct TitleDetailResponse {
+pub(crate) struct TitleDetailResponse {
     pub data: Title,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub struct Title {
+pub(crate) struct Title {
     pub id: i64,
     pub slug: String,
     pub name: String,
@@ -289,7 +289,7 @@ pub struct Title {
 }
 
 #[derive(Deserialize)]
-pub struct CoverVersions {
+pub(crate) struct CoverVersions {
     #[serde(default)]
     pub high: Option<String>,
     #[serde(default)]
@@ -297,24 +297,24 @@ pub struct CoverVersions {
 }
 
 #[derive(Deserialize)]
-pub struct Named {
+pub(crate) struct Named {
     #[serde(default)]
     pub name: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct BranchesResponse {
+pub(crate) struct BranchesResponse {
     pub data: BranchesData,
 }
 
 #[derive(Deserialize)]
-pub struct BranchesData {
+pub(crate) struct BranchesData {
     #[serde(default)]
     pub branches: Vec<Branch>,
 }
 
 #[derive(Deserialize)]
-pub struct Branch {
+pub(crate) struct Branch {
     pub id: i64,
     #[serde(default)]
     pub count_chapters: Option<i64>,
@@ -323,19 +323,19 @@ pub struct Branch {
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersResponse {
+pub(crate) struct ChaptersResponse {
     pub data: ChaptersData,
 }
 
 #[derive(Deserialize)]
-pub struct ChaptersData {
+pub(crate) struct ChaptersData {
     #[serde(default)]
     pub items: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub struct Chapter {
+pub(crate) struct Chapter {
     pub id: i64,
     #[serde(default)]
     pub number: f64,
@@ -348,17 +348,17 @@ pub struct Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct PagesResponse {
+pub(crate) struct PagesResponse {
     pub data: PagesData,
 }
 
 #[derive(Deserialize)]
-pub struct PagesData {
+pub(crate) struct PagesData {
     #[serde(default)]
     pub pages: Vec<PageEntry>,
 }
 
 #[derive(Deserialize)]
-pub struct PageEntry {
+pub(crate) struct PageEntry {
     pub image_url: String,
 }

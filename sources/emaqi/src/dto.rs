@@ -5,43 +5,43 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
 #[derive(Deserialize)]
-pub struct GraphQlEnvelope<T> {
+pub(crate) struct GraphQlEnvelope<T> {
     pub data: Option<T>,
     #[serde(default)]
     pub errors: Option<Vec<GraphQlError>>,
 }
 
 #[derive(Deserialize)]
-pub struct GraphQlError {
+pub(crate) struct GraphQlError {
     pub message: String,
 }
 
 #[derive(Deserialize)]
-pub struct SeriesResponse {
+pub(crate) struct SeriesResponse {
     #[serde(rename = "homeSection")]
     pub home_section: HomeSection,
 }
 
 #[derive(Deserialize)]
-pub struct HomeSection {
+pub(crate) struct HomeSection {
     #[serde(rename = "mangaConn")]
     pub manga_conn: MangaConn,
 }
 
 #[derive(Deserialize)]
-pub struct MangaConn {
+pub(crate) struct MangaConn {
     pub edges: Vec<Edge>,
     #[serde(rename = "pageInfo")]
     pub page_info: PageInfo,
 }
 
 #[derive(Deserialize)]
-pub struct Edge {
+pub(crate) struct Edge {
     pub node: Node,
 }
 
 #[derive(Deserialize)]
-pub struct PageInfo {
+pub(crate) struct PageInfo {
     #[serde(rename = "hasNextPage")]
     pub has_next_page: bool,
     #[serde(rename = "endCursor")]
@@ -49,12 +49,12 @@ pub struct PageInfo {
 }
 
 #[derive(Deserialize)]
-pub struct Node {
+pub(crate) struct Node {
     pub comic: Comic,
 }
 
 #[derive(Deserialize)]
-pub struct Comic {
+pub(crate) struct Comic {
     #[serde(rename = "comicId")]
     id: String,
     slug: String,
@@ -64,7 +64,7 @@ pub struct Comic {
 
 impl Comic {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -76,30 +76,30 @@ impl Comic {
 }
 
 #[derive(Deserialize)]
-pub struct Cover {
+pub(crate) struct Cover {
     pub url: Option<String>,
 }
 
 #[derive(Deserialize)]
-pub struct SearchResponse {
+pub(crate) struct SearchResponse {
     pub search: Vec<Comic>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicDataResponse {
+pub(crate) struct ComicDataResponse {
     #[serde(rename = "comicVolumes")]
     pub comic_volumes: ComicVolumes,
     pub chapters: Vec<Chapter>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicVolumes {
+pub(crate) struct ComicVolumes {
     pub comic: ComicDetails,
     pub volumes: Vec<Volume>,
 }
 
 #[derive(Deserialize)]
-pub struct ComicDetails {
+pub(crate) struct ComicDetails {
     pub slug: String,
     title: String,
     synopsis: Option<String>,
@@ -113,13 +113,13 @@ pub struct ComicDetails {
 
 impl ComicDetails {
     #[must_use]
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = self.synopsis.clone().unwrap_or_default();
         if let Some(publisher) = self.publisher.as_ref().filter(|value| !value.is_empty()) {
-            let _ = write!(description, "\n\nPublisher: {publisher}");
+            let _formatted = write!(description, "\n\nPublisher: {publisher}");
         }
         if let Some(rating) = self.rating {
-            let _ = write!(description, "\n\nAge limit: {rating}+");
+            let _formatted = write!(description, "\n\nAge limit: {rating}+");
         }
         SManga {
             url: String::new(),
@@ -145,12 +145,12 @@ impl ComicDetails {
 }
 
 #[derive(Deserialize)]
-pub struct Genre {
+pub(crate) struct Genre {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct Chapter {
+pub(crate) struct Chapter {
     #[serde(rename = "comicId")]
     comic_id: String,
     #[serde(rename = "chapterNumber")]
@@ -164,12 +164,12 @@ pub struct Chapter {
 
 impl Chapter {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.purchased == Some(false) && self.free == Some(false)
     }
 
     #[must_use]
-    pub fn to_schapter(&self, comic_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, comic_slug: &str) -> SChapter {
         let lock = if self.is_locked() { "\u{1f512} " } else { "" };
         SChapter {
             url: self.number.to_string(),
@@ -188,7 +188,7 @@ impl Chapter {
 }
 
 #[derive(Deserialize)]
-pub struct Volume {
+pub(crate) struct Volume {
     #[serde(rename = "comicId")]
     comic_id: String,
     #[serde(rename = "volumeNumber")]
@@ -206,7 +206,7 @@ pub struct Volume {
 
 impl Volume {
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub(crate) fn is_locked(&self) -> bool {
         self.purchased == Some(false) && self.free == Some(false)
     }
 
@@ -215,7 +215,7 @@ impl Volume {
     }
 
     #[must_use]
-    pub fn to_schapter(&self, comic_slug: &str) -> SChapter {
+    pub(crate) fn to_schapter(&self, comic_slug: &str) -> SChapter {
         let lock = if self.is_locked() { "\u{1f512} " } else { "" };
         let preview = if self.is_preview() { "(Preview) " } else { "" };
         let name = if self.name.is_empty() {
@@ -249,17 +249,18 @@ impl Volume {
 }
 
 #[derive(Deserialize)]
-pub struct ViewerResponse {
+pub(crate) struct ViewerResponse {
     #[serde(alias = "manga")]
     pub chapter: Viewer,
 }
 
 #[derive(Deserialize)]
-pub struct Viewer {
+pub(crate) struct Viewer {
     pub contents: Option<serde_json::Value>,
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "SChapter.chapter_number is f32 and the site sends small integers"
 )]

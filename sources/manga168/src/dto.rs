@@ -6,7 +6,7 @@ const ON_HIATUS: i32 = 6;
 const CANCELLED: i32 = 5;
 
 #[derive(serde::Deserialize)]
-pub struct MangaListDto {
+pub(crate) struct MangaListDto {
     #[serde(default, rename = "pagecount")]
     pagecount: String,
     #[serde(default)]
@@ -14,13 +14,13 @@ pub struct MangaListDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct PopularDto {
+pub(crate) struct PopularDto {
     #[serde(default)]
     pub data: Vec<ApiMangaDto>,
 }
 
 #[derive(serde::Deserialize)]
-pub struct ApiMangaDto {
+pub(crate) struct ApiMangaDto {
     #[serde(rename = "slug")]
     slug: String,
     title: String,
@@ -29,7 +29,7 @@ pub struct ApiMangaDto {
 }
 
 impl ApiMangaDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
@@ -40,7 +40,7 @@ impl ApiMangaDto {
 }
 
 impl MangaListDto {
-    pub fn has_next(&self, page: i32) -> bool {
+    pub(crate) fn has_next(&self, page: i32) -> bool {
         self.pagecount
             .trim()
             .parse::<i32>()
@@ -49,13 +49,13 @@ impl MangaListDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct ImagesDto {
+pub(crate) struct ImagesDto {
     data: Option<Vec<String>>,
     p: Option<String>,
 }
 
 impl ImagesDto {
-    pub fn urls(self, manga_id: &str, chapter: &str) -> Result<Vec<String>, SourceError> {
+    pub(crate) fn urls(self, manga_id: &str, chapter: &str) -> Result<Vec<String>, SourceError> {
         use base64::Engine;
         use base64::engine::general_purpose::STANDARD;
         if let Some(data) = self.data {
@@ -76,13 +76,13 @@ impl ImagesDto {
 }
 
 #[derive(serde::Deserialize)]
-pub struct SeriesPageDto {
+pub(crate) struct SeriesPageDto {
     #[serde(default)]
     pub series: Vec<SeriesDto>,
 }
 
 #[derive(serde::Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub id: String,
     pub slug: String,
     pub title: String,
@@ -105,7 +105,7 @@ pub struct SeriesDto {
 }
 
 impl SeriesDto {
-    pub fn to_smanga(&self) -> SManga {
+    pub(crate) fn to_smanga(&self) -> SManga {
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
@@ -114,7 +114,7 @@ impl SeriesDto {
         }
     }
 
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         let genre = self
             .genres
             .iter()
@@ -140,13 +140,13 @@ impl SeriesDto {
         }
     }
 
-    pub fn updated_millis(&self) -> i64 {
+    pub(crate) fn updated_millis(&self) -> i64 {
         self.updated_at
             .as_deref()
             .map_or(0, crate::date::to_epoch_millis)
     }
 
-    pub fn views_long(&self) -> i64 {
+    pub(crate) fn views_long(&self) -> i64 {
         self.views
             .as_ref()
             .and_then(primitive_content)
@@ -160,12 +160,14 @@ fn primitive_content(value: &serde_json::Value) -> Option<String> {
         serde_json::Value::String(text) => Some(text.clone()),
         serde_json::Value::Number(number) => Some(number.to_string()),
         serde_json::Value::Bool(flag) => Some(flag.to_string()),
-        _ => None,
+        serde_json::Value::Null | serde_json::Value::Array(_) | serde_json::Value::Object(_) => {
+            None
+        }
     }
 }
 
 #[derive(serde::Deserialize)]
-pub struct SeriesChapterDto {
+pub(crate) struct SeriesChapterDto {
     pub id: String,
     #[serde(default)]
     pub title: Option<String>,
@@ -175,7 +177,7 @@ pub struct SeriesChapterDto {
     pub updated_at: Option<String>,
 }
 
-pub fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
+pub(crate) fn parse<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, SourceError> {
     serde_json::from_str(text).map_err(|error| SourceError::Other(error.to_string()))
 }
 

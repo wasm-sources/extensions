@@ -6,7 +6,7 @@ fn jakarta() -> Option<FixedOffset> {
     FixedOffset::east_opt(JAKARTA_OFFSET_SECONDS)
 }
 
-pub fn parse_absolute_date(raw: &str) -> i64 {
+pub(crate) fn parse_absolute_date(raw: &str) -> i64 {
     NaiveDate::parse_from_str(raw.trim(), "%d/%m/%Y")
         .ok()
         .and_then(|date| date.and_hms_opt(0, 0, 0))
@@ -14,7 +14,7 @@ pub fn parse_absolute_date(raw: &str) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-pub fn parse_relative_date(raw: &str, now_ms: i64) -> i64 {
+pub(crate) fn parse_relative_date(raw: &str, now_ms: i64) -> i64 {
     let head = raw.split(" lalu").next().unwrap_or(raw).trim();
     let mut parts = head.split(' ');
     let Some(Ok(amount)) = parts.next().map(str::parse::<i64>) else {

@@ -7,7 +7,7 @@ use serde_json::{Map, Value, json};
 use crate::html::fragment_text;
 
 #[derive(Deserialize)]
-pub struct DataDto<T> {
+pub(crate) struct DataDto<T> {
     #[serde(default)]
     pub data: Option<T>,
     #[serde(default)]
@@ -15,13 +15,13 @@ pub struct DataDto<T> {
 }
 
 #[derive(Deserialize)]
-pub struct MetaDto {
+pub(crate) struct MetaDto {
     #[serde(rename = "has_more", default)]
     pub has_more: bool,
 }
 
 #[derive(Deserialize)]
-pub struct MangaDto {
+pub(crate) struct MangaDto {
     #[serde(rename = "public_url")]
     public_url: String,
     slug: String,
@@ -32,7 +32,7 @@ pub struct MangaDto {
 
 impl MangaDto {
     #[must_use]
-    pub fn to_smanga(&self, base_url: &str) -> SManga {
+    pub(crate) fn to_smanga(&self, base_url: &str) -> SManga {
         SManga {
             url: format!("/series/{}", self.slug),
             title: Some(self.title.clone()),
@@ -47,7 +47,7 @@ impl MangaDto {
 }
 
 #[derive(Deserialize)]
-pub struct MangaDetailsDto {
+pub(crate) struct MangaDetailsDto {
     title: String,
     #[serde(rename = "coverUrl")]
     cover_url: String,
@@ -75,7 +75,7 @@ pub struct MangaDetailsDto {
 
 impl MangaDetailsDto {
     #[must_use]
-    pub fn to_smanga_details(&self) -> SManga {
+    pub(crate) fn to_smanga_details(&self) -> SManga {
         let genres: Vec<String> = self
             .kind
             .as_ref()
@@ -165,12 +165,12 @@ impl MangaDetailsDto {
 }
 
 #[derive(Deserialize)]
-pub struct GenreDto {
+pub(crate) struct GenreDto {
     pub name: String,
 }
 
 #[derive(Deserialize)]
-pub struct MangaUrlDto {
+pub(crate) struct MangaUrlDto {
     #[serde(rename = "publicUrl")]
     pub public_url: String,
     #[serde(rename = "seriesSlug")]
@@ -178,7 +178,7 @@ pub struct MangaUrlDto {
 }
 
 impl MangaUrlDto {
-    pub fn apply(&self, manga: &mut SManga, base_url: &str) {
+    pub(crate) fn apply(&self, manga: &mut SManga, base_url: &str) {
         manga.url = format!("/series/{}", self.series_slug);
         manga.memo = memo([(
             "slug",
@@ -188,13 +188,13 @@ impl MangaUrlDto {
 }
 
 #[derive(Deserialize)]
-pub struct ChapterListDto {
+pub(crate) struct ChapterListDto {
     #[serde(default)]
     pub chapters: Option<Vec<ChapterDto>>,
 }
 
 #[derive(Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     number: f32,
     #[serde(default)]
     title: Option<String>,
@@ -210,7 +210,7 @@ pub struct ChapterDto {
 
 impl ChapterDto {
     #[must_use]
-    pub fn is_locked(&self, now_ms: i64) -> bool {
+    pub(crate) fn is_locked(&self, now_ms: i64) -> bool {
         if self.is_premium {
             return true;
         }
@@ -221,13 +221,13 @@ impl ChapterDto {
     }
 
     #[must_use]
-    pub fn to_schapter(&self, random_manga_slug: &str, now_ms: i64) -> SChapter {
+    pub(crate) fn to_schapter(&self, random_manga_slug: &str, now_ms: i64) -> SChapter {
         let number = number_str(self.number);
         let mut name = String::new();
         if self.is_locked(now_ms) {
             name.push_str("\u{1f512} ");
         }
-        let _ = write!(name, "Chapter {number}");
+        let _formatted = write!(name, "Chapter {number}");
         if let Some(title) = self.title.as_ref() {
             name.push_str(" - ");
             name.push_str(title);
@@ -249,13 +249,13 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
-pub struct PageListDto {
+pub(crate) struct PageListDto {
     #[serde(default)]
     pub pages: Vec<PageDto>,
 }
 
 #[derive(Deserialize)]
-pub struct PageDto {
+pub(crate) struct PageDto {
     pub url: String,
     #[serde(default)]
     pub tiles: Option<Vec<i32>>,
@@ -292,6 +292,7 @@ fn uppercase_first(value: &str) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_possible_truncation,
     reason = "the fraction is checked to be zero before the cast"
 )]
@@ -308,6 +309,7 @@ fn fixed(value: f64, precision: usize) -> String {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "the site's bookmark count is small enough for an exact f64"
 )]

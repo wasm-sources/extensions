@@ -2,7 +2,7 @@ use indexmap::IndexMap;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
-pub struct SeriesDto {
+pub(crate) struct SeriesDto {
     pub slug: String,
     #[serde(default)]
     pub author: Option<String>,
@@ -17,7 +17,7 @@ pub struct SeriesDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct SeriesDetailsDto {
+pub(crate) struct SeriesDetailsDto {
     pub slug: String,
     pub title: String,
     #[serde(default)]
@@ -35,7 +35,7 @@ pub struct SeriesDetailsDto {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct ChapterDto {
+pub(crate) struct ChapterDto {
     pub title: String,
     pub folder: String,
     pub groups: IndexMap<String, Vec<String>>,

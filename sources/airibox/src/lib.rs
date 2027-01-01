@@ -218,10 +218,7 @@ fn encode_query(value: &str) -> String {
             b' ' => out.push('+'),
             b'"' | b'\'' | b'<' | b'>' | b'#' | b'&' | b'=' | b'%' | 0x00..=0x1F | 0x7F..=0xFF => {
                 out.push('%');
-                let high = byte >> 4;
-                let low = byte & 0x0F;
-                out.push(char::from(b"0123456789ABCDEF"[usize::from(high)]));
-                out.push(char::from(b"0123456789ABCDEF"[usize::from(low)]));
+                let _formatted = std::fmt::Write::write_fmt(&mut out, format_args!("{byte:02X}"));
             }
             _ => out.push(char::from(*byte)),
         }
@@ -233,14 +230,14 @@ fn lowercase_escapes(segment: &str) -> String {
     let bytes = segment.as_bytes();
     let mut out = String::with_capacity(segment.len());
     let mut index = 0;
-    while index < bytes.len() {
-        if bytes[index] == b'%' && index + 2 < bytes.len() {
+    while let Some(&byte) = bytes.get(index) {
+        if let Some([b'%', high, low, ..]) = bytes.get(index..) {
             out.push('%');
-            out.push(char::from(bytes[index + 1]).to_ascii_lowercase());
-            out.push(char::from(bytes[index + 2]).to_ascii_lowercase());
+            out.push(char::from(*high).to_ascii_lowercase());
+            out.push(char::from(*low).to_ascii_lowercase());
             index += 3;
         } else {
-            out.push(char::from(bytes[index]));
+            out.push(char::from(byte));
             index += 1;
         }
     }
@@ -257,7 +254,7 @@ fn manga_path(url: &Url) -> Option<String> {
     if segments.len() != 1 {
         return None;
     }
-    Some(format!("/{}/", lowercase_escapes(segments[0])))
+    Some(format!("/{}/", lowercase_escapes(segments.first()?)))
 }
 
 fn canonical_url(path: &str) -> String {
@@ -410,7 +407,7 @@ impl Source for Airibox {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }

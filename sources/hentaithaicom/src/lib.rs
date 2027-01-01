@@ -242,7 +242,7 @@ impl Source for HentaiThaiCom {
                 filters.push(tag_filter(&tags));
             }
         } else {
-            let _ = self.load_tags().await;
+            let _preload = self.load_tags().await;
             filters.push(Filter::Separator {
                 name: String::new(),
             });
@@ -391,7 +391,7 @@ impl Source for HentaiThaiCom {
         let url = self.image_url(page).await?;
         let fetched = fetch_layered_image(&self.net, &url).await?;
         if let Some(sender) = progress {
-            let _ = sender.send(100).await;
+            let _progress_sent = sender.send(100).await;
         }
         Ok(fetched)
     }
@@ -432,15 +432,18 @@ mod tests {
         );
         let mangas = card_list_parse(&doc, &base, "a.doujin-item").unwrap();
         assert_eq!(mangas.len(), 2);
-        assert_eq!(mangas[0].url, "t53664");
-        assert_eq!(mangas[0].title.as_deref(), Some("Layered Title"));
+        assert_eq!(mangas.first().unwrap().url, "t53664");
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().title.as_deref(),
+            Some("Layered Title")
+        );
+        assert_eq!(
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://s2.example/clean/1.webp#https://s2.example/layer/1.png")
         );
-        assert_eq!(mangas[1].url, "t53665");
+        assert_eq!(mangas.get(1).unwrap().url, "t53665");
         assert_eq!(
-            mangas[1].thumbnail_url.as_deref(),
+            mangas.get(1).unwrap().thumbnail_url.as_deref(),
             Some("https://s2.example/plain/2.webp")
         );
     }
@@ -541,14 +544,14 @@ mod tests {
         );
         let mangas = css_card_list_parse(&doc, &base).unwrap();
         assert_eq!(mangas.len(), 2);
-        assert_eq!(mangas[0].url, "t12");
+        assert_eq!(mangas.first().unwrap().url, "t12");
         assert_eq!(
-            mangas[0].thumbnail_url.as_deref(),
+            mangas.first().unwrap().thumbnail_url.as_deref(),
             Some("https://cdn/base.webp#https://cdn/layer.png")
         );
-        assert_eq!(mangas[1].url, "t34");
+        assert_eq!(mangas.get(1).unwrap().url, "t34");
         assert_eq!(
-            mangas[1].thumbnail_url.as_deref(),
+            mangas.get(1).unwrap().thumbnail_url.as_deref(),
             Some("https://cdn/plain.webp")
         );
     }

@@ -278,7 +278,7 @@ impl Source for Senkuro {
         if let Some(labels) = self.cached_labels() {
             return Ok(build_filter_list(&self.config.lang, Some(&labels)));
         }
-        let _ = self.load_labels().await;
+        let _preload = self.load_labels().await;
         Ok(build_filter_list(&self.config.lang, None))
     }
 
@@ -366,7 +366,7 @@ impl Source for Senkuro {
         };
         let fetched = self.fetch_to_file(&url).await?;
         if let Some(tx) = progress {
-            let _ = tx.send(100).await;
+            let _progress_sent = tx.send(100).await;
         }
         Ok(fetched)
     }

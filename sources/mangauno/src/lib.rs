@@ -279,6 +279,25 @@ impl MangaDetailsDto {
                 .as_ref()
                 .map(|cover| format!("{IMG_API_URL}{cover}")),
             description: markdown_description(self.synopsis.as_deref(), &alt_titles, &links),
+            alt_titles,
+            original_language: self
+                .manga_type
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            trackers: ext_common::metadata::parse_trackers(
+                links.iter().filter_map(|(_, url)| url.as_deref()),
+            ),
+            external_links: links
+                .into_iter()
+                .filter_map(|(label, url)| {
+                    url.map(|url| ext_common::api::ExternalLink {
+                        label: label.into(),
+                        url,
+                        language: None,
+                    })
+                })
+                .collect(),
             author: self
                 .author
                 .as_ref()
@@ -288,6 +307,7 @@ impl MangaDetailsDto {
                 .as_ref()
                 .map(|artist| artist.replace(" & ", ", ")),
             genre: Some(genre.join(", ")),
+            genres: genre,
             status: status_of(self.status.as_deref()),
             ..SManga::default()
         }
@@ -346,6 +366,21 @@ impl ChapterDto {
         SChapter {
             url: format!("{manga_slug}/{}", self.id),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number
+                    .as_deref()
+                    .unwrap_or_default()
+                    .parse::<f64>()
+                    .unwrap_or(f64::NAN),
+            )),
+            volume: self.volume.map(|v| v.to_string()),
+            scanlators: self
+                .source_group_name
+                .iter()
+                .chain(self.source.iter())
+                .take(1)
+                .cloned()
+                .collect(),
             scanlator: self
                 .source_group_name
                 .clone()

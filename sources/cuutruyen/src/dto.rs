@@ -53,6 +53,15 @@ pub(crate) struct MangaDetailResponse {
 
 #[derive(Deserialize)]
 pub(crate) struct MangaDetailDto {
+    panorama_url: Option<String>,
+    panorama_mobile_url: Option<String>,
+    #[serde(default)]
+    titles: Vec<AuthorDto>,
+    official_url: Option<String>,
+    views_count: Option<i64>,
+    #[serde(default)]
+    is_nsfw: bool,
+    team: Option<AuthorDto>,
     id: i64,
     name: String,
     #[serde(rename = "cover_url")]
@@ -73,6 +82,8 @@ pub(crate) struct AuthorDto {
 
 #[derive(Deserialize)]
 pub(crate) struct MangaTagDto {
+    #[serde(default)]
+    slug: String,
     name: String,
 }
 
@@ -83,6 +94,8 @@ pub(crate) struct ChapterListResponse {
 
 #[derive(Deserialize)]
 pub(crate) struct ChapterDto {
+    order: Option<i64>,
+    views_count: Option<i64>,
     id: i64,
     number: String,
     #[serde(default)]
@@ -150,6 +163,13 @@ impl MangaListItem {
 }
 
 impl MangaDetailDto {
+    pub(crate) fn teams(&self) -> Vec<String> {
+        self.team
+            .iter()
+            .map(|v| v.name.clone())
+            .filter(|v| !v.trim().is_empty())
+            .collect()
+    }
     pub(crate) fn to_smanga(&self, use_mobile_cover: bool) -> SManga {
         SManga {
             url: self.id.to_string(),
@@ -160,6 +180,59 @@ impl MangaDetailDto {
                 use_mobile_cover,
             )),
             author: self.author.as_ref().map(|author| author.name.clone()),
+            alt_titles: {
+                let mut seen = std::collections::HashSet::new();
+                self.titles
+                    .iter()
+                    .map(|t| t.name.trim())
+                    .filter(|s| {
+                        !s.is_empty()
+                            && s.to_lowercase() != self.name.trim().to_lowercase()
+                            && seen.insert(*s)
+                    })
+                    .map(str::to_owned)
+                    .collect()
+            },
+            banner: self
+                .panorama_mobile_url
+                .as_deref()
+                .filter(|_| use_mobile_cover)
+                .or(self.panorama_url.as_deref())
+                .filter(|s| !s.trim().is_empty())
+                .map(normalize_storage_url),
+            genres: self.tags.iter().map(|t| t.name.clone()).collect(),
+            original_language: self
+                .tags
+                .iter()
+                .find_map(|t| ext_common::metadata::comic_type_language(&t.slug))
+                .map(str::to_owned),
+            content_rating: (self.is_nsfw || self.tags.iter().any(|t| t.slug == "nsfw"))
+                .then_some(ext_common::api::ContentRating::Adults),
+            stats: ext_common::api::MangaStats {
+                views: self.views_count,
+                ..Default::default()
+            },
+            external_links: self
+                .official_url
+                .iter()
+                .filter(|s| s.starts_with("http://") || s.starts_with("https://"))
+                .map(|url| ext_common::api::ExternalLink {
+                    label: "Official".into(),
+                    url: url.clone(),
+                    language: None,
+                })
+                .collect(),
+            extra_info: [("Nhóm dịch", self.teams().pop())]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
             genre: Some(
                 self.tags
                     .iter()
@@ -175,19 +248,27 @@ impl MangaDetailDto {
     }
 
     fn status(&self) -> i32 {
-        let joined = self
-            .tags
-            .iter()
-            .map(|tag| tag.name.as_str())
-            .collect::<Vec<_>>()
-            .join(" ")
-            .to_lowercase();
-        if joined.contains("tạm ngưng") {
-            3
-        } else if joined.contains("hoàn thành") {
+        if self.tags.iter().all(|t| t.slug.is_empty()) {
+            let has_name = |needle: &str| {
+                self.tags
+                    .iter()
+                    .any(|t| t.name.to_lowercase().contains(needle))
+            };
+            return if has_name("tạm ngưng") {
+                3
+            } else if has_name("hoàn thành") {
+                2
+            } else {
+                1
+            };
+        }
+        let has = |slug: &str| self.tags.iter().any(|t| t.slug == slug);
+        if has("tam-ngung") {
+            6
+        } else if has("da-hoan-thanh") || has("oneshot") {
             2
         } else {
-            1
+            i32::from(has("dang-tien-hanh"))
         }
     }
 }
@@ -218,6 +299,9 @@ fn append_whole_text(el: scraper::ElementRef<'_>, out: &mut String) {
 }
 
 impl ChapterDto {
+    pub(crate) fn sort_order(&self) -> i64 {
+        self.order.unwrap_or(self.id)
+    }
     pub(crate) fn to_schapter(&self, manga_id: &str) -> SChapter {
         let mut name = format!("Chương {}", self.number);
         if let Some(suffix) = self.name.as_deref().filter(|name| !name.is_empty()) {
@@ -228,6 +312,13 @@ impl ChapterDto {
         memo.insert("mangaId".to_owned(), Value::String(manga_id.to_owned()));
         SChapter {
             url: self.id.to_string(),
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.number.parse::<f64>().unwrap_or(f64::NAN),
+            )),
+            stats: ext_common::api::ChapterStats {
+                views: self.views_count,
+                likes: None,
+            },
             name,
             memo,
             date_upload: self

@@ -48,6 +48,7 @@ fn escape_backticks(input: &str) -> String {
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
+    #[cfg(test)]
     last_is_inline: bool,
 }
 
@@ -60,9 +61,13 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
+        #[cfg(test)]
+        {
+            self.last_is_inline = false;
+        }
     }
 
+    #[cfg(test)]
     fn add_inline(&mut self, text: Option<String>) {
         let Some(text) = text else {
             return;
@@ -85,6 +90,7 @@ impl MarkdownDescription {
         self.add(text.map(str::trim).map(escape_markdown));
     }
 
+    #[cfg(test)]
     pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
         let formatted = value
             .map(str::trim)

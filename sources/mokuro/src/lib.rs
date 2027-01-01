@@ -396,6 +396,40 @@ fn fill_details(manga: &mut SManga, series: &CatalogSeriesDto, pref: &str, cover
     if cover.is_some() {
         manga.thumbnail_url = cover;
     }
+    manga.genres = series.tag.iter().cloned().collect();
+    let mut seen = std::collections::HashSet::new();
+    manga.alt_titles = series
+        .titles
+        .iter()
+        .flat_map(|t| [&t.english, &t.romaji, &t.native].into_iter().flatten())
+        .chain(&series.synonyms)
+        .filter(|s| Some(*s) != manga.title.as_ref() && seen.insert(*s))
+        .cloned()
+        .collect();
+    let ids = series.external_ids.as_ref();
+    manga.external_links = [
+        (
+            "AniList",
+            ids.and_then(|i| i.anilist)
+                .map(|id| format!("https://anilist.co/manga/{id}")),
+        ),
+        (
+            "MyAnimeList",
+            ids.and_then(|i| i.mal)
+                .map(|id| format!("https://myanimelist.net/manga/{id}")),
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(label, url)| {
+        url.map(|url| ext_common::api::ExternalLink {
+            label: label.into(),
+            url,
+            language: None,
+        })
+    })
+    .collect();
+    manga.trackers =
+        ext_common::metadata::parse_trackers(manga.external_links.iter().map(|l| l.url.as_str()));
     manga.description = description(series, manga.title.as_deref().unwrap_or_default());
 }
 
@@ -438,14 +472,14 @@ fn description(series: &CatalogSeriesDto, title: &str) -> Option<String> {
     }
 }
 
-fn chapter_number(name: &str) -> f32 {
+fn chapter_number(name: &str) -> f64 {
     let Some(regex) = CHAPTER_NUMBER_RE.as_ref() else {
         return -1.0;
     };
     regex
         .find_iter(name)
         .last()
-        .and_then(|found| found.as_str().parse::<f32>().ok())
+        .and_then(|found| found.as_str().parse::<f64>().ok())
         .unwrap_or(-1.0)
 }
 
@@ -453,10 +487,19 @@ static CHAPTER_NUMBER_RE: std::sync::LazyLock<Option<regex::Regex>> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"\d+(\.\d+)?").ok());
 
 fn volume_to_chapter(volume: &VolumeDto, series_title: &str) -> SChapter {
+    let value = chapter_number(&volume.volume_title);
     SChapter {
         url: format!("{series_title}|{}", volume.volume_title),
         name: volume.volume_title.clone(),
-        chapter_number: chapter_number(&volume.volume_title),
+        number: Some(ext_common::metadata::chapter_number_string(
+            if value < 0.0 { f64::NAN } else { value },
+        )),
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "The legacy chapter number is f32"
+        )]
+        chapter_number: value as f32,
         scanlator: None,
         date_upload: volume.mokuro_modified.map_or(0, |value| value * 1_000),
         memo: Map::new(),
@@ -577,6 +620,19 @@ impl Source for Mokuro {
     ) -> Result<MangasPage, SourceError> {
         let catalog = self.get_catalog().await?;
         let pref = self.title_lang();
+        if let Some(title) = linked_series(query.trim()) {
+            let mangas = catalog
+                .series
+                .iter()
+                .find(|s| s.series_title.to_lowercase() == title.to_lowercase())
+                .map(|s| to_smanga(s, &pref, None))
+                .into_iter()
+                .collect();
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
         let state = SearchState::from_changes(filters);
         let mut series: Vec<&CatalogSeriesDto> = catalog
             .series
@@ -787,6 +843,56 @@ impl SearchState {
     }
 }
 
+fn decode_component(raw: &str) -> Option<String> {
+    let mut data = Vec::new();
+    let mut bytes = raw.bytes();
+    while let Some(byte) = bytes.next() {
+        if byte == b'%' {
+            let hi = char::from(bytes.next()?).to_digit(16)?;
+            let lo = char::from(bytes.next()?).to_digit(16)?;
+            data.push(u8::try_from(hi * 16 + lo).ok()?);
+        } else {
+            data.push(byte);
+        }
+    }
+    String::from_utf8(data).ok()
+}
+fn linked_series(url: &str) -> Option<String> {
+    let (path, fragment) = url.split_once('#').unwrap_or((url, ""));
+    let link = if let Some(path) = path.strip_prefix(BASE_URL).filter(|s| s.starts_with('/')) {
+        if !fragment.is_empty() {
+            return decode_component(fragment);
+        }
+        path.to_owned()
+    } else if path
+        .strip_prefix(READER_URL)
+        .is_some_and(|s| s.starts_with('/'))
+    {
+        let query = path.split_once('?').map_or("", |(_, q)| q);
+        let fragment = decode_component(fragment)?;
+        let cbz = fragment
+            .split_once("cbz=")
+            .map(|(_, v)| v.split('&').next().unwrap_or_default().to_owned())
+            .filter(|s| !s.is_empty())
+            .or_else(|| {
+                query
+                    .split('&')
+                    .find_map(|q| decode_component(q.strip_prefix("cbz=")?))
+            })?;
+        let (_, rest) = cbz
+            .strip_prefix("https://")
+            .or_else(|| cbz.strip_prefix("http://"))?
+            .split_once('/')?;
+        format!("/{rest}")
+    } else {
+        return None;
+    };
+    let title = link
+        .strip_prefix("/mokuro-reader/")?
+        .split(['/', '?', '#'])
+        .next()?;
+    decode_component(title).filter(|s| !s.is_empty())
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -842,6 +948,18 @@ mod tests {
         );
     }
 
+    #[test]
+    fn linked_series_decodes_each_url_layer_once() {
+        assert_eq!(
+            linked_series("https://mokuro.moe/catalog#A%2520B").as_deref(),
+            Some("A%20B")
+        );
+        assert_eq!(linked_series("https://reader.mokuro.app/#/upload?cbz=https%3A%2F%2Fmokuro.moe%2Fmokuro-reader%2FA%2520B%2F1.cbz").as_deref(),Some("A B"));
+        assert_eq!(
+            linked_series("https://mokuro.moe/mokuro-reader/A+B/1.cbz").as_deref(),
+            Some("A+B")
+        );
+    }
     #[test]
     fn chapter_numbers_use_the_last_number_in_the_title() {
         assert_eq!(chapter_number("-Zombie-Sagashitemasu-01"), 1.0);

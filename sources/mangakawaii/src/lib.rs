@@ -296,6 +296,10 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         author: (!authors.is_empty()).then(|| authors.join(", ")),
         artist: (!artists.is_empty()).then(|| artists.join(", ")),
         description,
+        alt_titles: info.get(1).map(|p| jsoup_text(*p)).into_iter().collect(),
+        genres: genre
+            .as_deref()
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
         genre,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -359,9 +363,17 @@ fn chapter_from_row(element: ElementRef<'_>, base: &Url, now_ms: i64) -> Option<
         .as_ref()
         .and_then(|re| re.captures(&chapter.name))
         .and_then(|captures| captures.get(1))
-        .and_then(|matched| matched.as_str().parse::<f32>().ok())
+        .and_then(|matched| matched.as_str().parse::<f64>().ok())
     {
-        chapter.chapter_number = number;
+        chapter.number = Some(ext_common::metadata::chapter_number_string(number));
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "The legacy chapter number is f32"
+        )]
+        {
+            chapter.chapter_number = number as f32;
+        }
     }
     let date_text = element
         .select(&parse_selector("p").ok()?)
@@ -647,7 +659,7 @@ mod tests {
                 .unwrap()
                 .captures(name)
                 .and_then(|captures| captures.get(1))
-                .and_then(|matched| matched.as_str().parse::<f32>().ok())
+                .and_then(|matched| matched.as_str().parse::<f64>().ok())
         };
         assert_eq!(number("Ch. 538.6"), Some(538.0));
         assert_eq!(number("Ch.12"), Some(12.0));

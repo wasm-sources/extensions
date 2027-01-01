@@ -25,7 +25,7 @@ const SOURCE_ID: i64 = 5_965_966_687_692_704_047;
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
-const STATUS_CANCELLED: i32 = 5;
+const STATUS_DROPPED: i32 = 7;
 const STATUS_ON_HIATUS: i32 = 6;
 
 const OKHTTP_QUERY_COMPONENT_SET: &AsciiSet = &CONTROLS
@@ -314,7 +314,7 @@ fn status_code(status: Option<&str>) -> i32 {
         Some("devam ediyor") => STATUS_ONGOING,
         Some("tamamlandı") => STATUS_COMPLETED,
         Some("ara verildi") => STATUS_ON_HIATUS,
-        Some("bırakıldı") => STATUS_CANCELLED,
+        Some("bırakıldı") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     }
 }
@@ -343,6 +343,9 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         thumbnail_url,
         author: info_value(doc, "Yazar")?,
         artist: info_value(doc, "Sanatçı")?,
+        genres: genre
+            .as_deref()
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
         genre,
         description,
         status: status_code(info_value(doc, "Durum")?.as_deref()),
@@ -392,6 +395,14 @@ fn chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
         chapters.push(SChapter {
             url,
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                element
+                    .attr("data-chapter")
+                    .unwrap_or_default()
+                    .trim()
+                    .parse::<f64>()
+                    .unwrap_or(f64::NAN),
+            )),
             chapter_number,
             scanlator: None,
             date_upload,
@@ -636,7 +647,7 @@ mod tests {
         assert_eq!(status_code(Some("Devam Ediyor")), STATUS_ONGOING);
         assert_eq!(status_code(Some("Tamamlandı")), STATUS_COMPLETED);
         assert_eq!(status_code(Some("Ara Verildi")), STATUS_ON_HIATUS);
-        assert_eq!(status_code(Some("Bırakıldı")), STATUS_CANCELLED);
+        assert_eq!(status_code(Some("Bırakıldı")), STATUS_DROPPED);
         assert_eq!(status_code(Some("-")), STATUS_UNKNOWN);
         assert_eq!(status_code(None), STATUS_UNKNOWN);
     }

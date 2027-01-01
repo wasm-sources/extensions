@@ -44,6 +44,7 @@ pub(crate) fn to_smanga(title: &Title, media_url: &str) -> SManga {
 }
 
 pub(crate) fn to_smanga_details(title: &Title, media_url: &str) -> SManga {
+    let genres = genres(title);
     SManga {
         url: title.slug.clone(),
         title: Some(title.name.clone()),
@@ -60,7 +61,30 @@ pub(crate) fn to_smanga_details(title: &Title, media_url: &str) -> SManga {
                     .and_then(|publisher| publisher.name.clone())
             }),
         description: Some(description(title)),
-        genre: Some(genre(title)),
+        alt_titles: title
+            .secondary_name
+            .iter()
+            .chain(title.alternative_names.iter().flatten())
+            .cloned()
+            .collect(),
+        original_language: title
+            .kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        extra_info: [("Год выпуска", title.year.map(|v| v.to_string()))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+        genre: Some(genres.join(", ")),
+        genres,
         status: parse_status(title.status.as_deref()),
         initialized: true,
         memo: id_memo(title.id),
@@ -90,7 +114,7 @@ fn description(title: &Title) -> String {
     out.trim().to_owned()
 }
 
-fn genre(title: &Title) -> String {
+fn genres(title: &Title) -> Vec<String> {
     let mut values: Vec<String> = Vec::new();
     if let Some(kind) = title.kind.as_deref() {
         values.push(type_name(kind).to_owned());
@@ -112,7 +136,7 @@ fn genre(title: &Title) -> String {
             distinct.push(trimmed);
         }
     }
-    distinct.join(", ")
+    distinct.into_iter().map(str::to_owned).collect()
 }
 
 fn parse_status(status: Option<&str>) -> i32 {
@@ -135,7 +159,7 @@ fn type_name(kind: &str) -> &str {
     }
 }
 
-pub(crate) fn number_text(number: f32) -> String {
+pub(crate) fn number_text(number: f64) -> String {
     number.to_string()
 }
 
@@ -152,7 +176,7 @@ pub(crate) fn to_schapter(chapter: &Chapter, slug: &str, translator: Option<&str
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
     let number = chapter.number as f32;
-    let text = number_text(number);
+    let text = number_text(chapter.number);
     let mut name = String::new();
     if let Some(volume) = chapter.volume_number {
         let _formatted = write!(name, "Том {volume} ");
@@ -167,6 +191,13 @@ pub(crate) fn to_schapter(chapter: &Chapter, slug: &str, translator: Option<&str
     SChapter {
         url: format!("{slug}/{text}/{}", chapter.id),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+        volume: chapter.volume_number.map(|v| v.to_string()),
+        scanlators: translator
+            .filter(|s| !s.trim().is_empty())
+            .into_iter()
+            .map(str::to_owned)
+            .collect(),
         chapter_number: number,
         scanlator: translator
             .filter(|value| !value.trim().is_empty())
@@ -221,7 +252,7 @@ mod tests {
             "genres": [{"name": "Драма"}, {"name": " "}],
             "tags": [{"name": "Драма"}, {"name": null}],
         }));
-        assert_eq!(genre(&parsed), "Манхва, Драма");
+        assert_eq!(genres(&parsed), ["Манхва", "Драма"]);
         assert_eq!(type_name("comics"), "Комикс");
         assert_eq!(type_name("other"), "other");
     }

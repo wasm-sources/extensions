@@ -267,6 +267,13 @@ pub(crate) fn details(doc: &Html) -> Result<SManga, SourceError> {
         author,
         description: markdown.build(),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        alt_titles,
+        genres,
+        original_language: first(root, r#".zt-hd__kicker > a[href*="type="]"#)?
+            .map(text_of)
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         status: status_code(root)?,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -321,6 +328,7 @@ pub(crate) fn chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
                 name: format!("{CHAPTER_NAME_PREFIX}{number}"),
                 date_upload,
                 chapter_number: -1.0,
+                scanlators: scanlator.iter().cloned().collect(),
                 scanlator,
                 memo: Map::new(),
                 ..Default::default()

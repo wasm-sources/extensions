@@ -162,7 +162,15 @@ impl DropeScan {
             .iter()
             .map(|chapter| chapter.to_schapter(&obra_id))
             .collect();
-        chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
+        let number = |chapter: &SChapter| {
+            chapter
+                .number
+                .as_deref()
+                .and_then(|s| s.parse::<f64>().ok())
+                .filter(|n| n.is_finite())
+                .unwrap_or(f64::NEG_INFINITY)
+        };
+        chapters.sort_by(|left, right| number(right).total_cmp(&number(left)));
         Ok(chapters)
     }
 }
@@ -398,6 +406,8 @@ struct ObraDto {
     other_titles: Option<Vec<OtherTitleDto>>,
     #[serde(rename = "Synopsis")]
     synopsis: Option<String>,
+    #[serde(rename = "OfficialLanguage")]
+    official_language: Option<String>,
     #[serde(rename = "PublicationYear")]
     year: Option<i32>,
     #[serde(rename = "DemographicTarget")]
@@ -453,33 +463,22 @@ impl ObraDto {
                     .join(", ")
             })
             .filter(|artist| !artist.is_empty());
-        let mut genre_names: Vec<&str> = Vec::new();
-        for format in self.formats.as_ref().map_or_else(Vec::new, |formats| {
-            formats.iter().map(|format| format.name.as_str()).collect()
-        }) {
-            genre_names.push(format);
-        }
-        for genre in self.genres.as_ref().map_or_else(Vec::new, |genres| {
-            genres.iter().map(|genre| genre.name.as_str()).collect()
-        }) {
-            genre_names.push(genre);
-        }
-        for theme in self.themes.as_ref().map_or_else(Vec::new, |themes| {
-            themes.iter().map(|theme| theme.name.as_str()).collect()
-        }) {
-            genre_names.push(theme);
-        }
-        let genre = {
-            let joined = genre_names.join(", ");
-            (!joined.is_empty()).then_some(joined)
-        };
+        let genres: Vec<_> = self
+            .formats
+            .iter()
+            .flatten()
+            .map(|v| v.name.clone())
+            .chain(self.genres.iter().flatten().map(|v| v.name.clone()))
+            .chain(self.themes.iter().flatten().map(|v| v.name.clone()))
+            .collect();
+        let genre = (!genres.is_empty()).then(|| genres.join(", "));
         let mut builder = markdown::MarkdownDescription::default();
         let demographic = self
             .demographic
             .as_deref()
             .filter(|demographic| *demographic != "Not Applicable")
             .map(str::to_owned);
-        builder.info(&[self.year.map(|year| year.to_string()), demographic]);
+        builder.info(&[self.year.map(|year| year.to_string()), demographic.clone()]);
         builder.description(self.synopsis.as_deref());
         let titles: Vec<String> = self
             .other_titles
@@ -495,6 +494,26 @@ impl ObraDto {
             artist,
             author,
             description: builder.build(),
+            genres,
+            alt_titles: titles,
+            original_language: self
+                .official_language
+                .as_deref()
+                .and_then(official_language),
+            extra_info: [
+                ("Ano", self.year.map(|v| v.to_string())),
+                ("Demografia", demographic),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
             genre,
             status: status_code(self.status.as_deref()),
             thumbnail_url,
@@ -612,20 +631,20 @@ impl ChapterDto {
                 name.push_str(title);
             }
         }
-        let scanlator = self
+        let scanlators: Vec<_> = self
             .groups
-            .as_ref()
-            .map(|groups| {
-                groups
-                    .iter()
-                    .map(|group| group.name.as_str())
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            })
-            .filter(|scanlator| !scanlator.is_empty());
+            .iter()
+            .flatten()
+            .map(|group| group.name.clone())
+            .collect();
+        let scanlator = (!scanlators.is_empty()).then(|| scanlators.join(", "));
         SChapter {
             url: format!("/obras/{obra_id}/{}/1", self.id),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.number.parse::<f64>().unwrap_or(f64::NAN),
+            )),
+            scanlators,
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             scanlator,
             date_upload: self
@@ -825,6 +844,17 @@ fn apply_checkbox(target: &mut [bool], change: &FilterChange) {
     }
 }
 
+fn official_language(raw: &str) -> Option<String> {
+    let code = raw.to_lowercase();
+    match code.as_str() {
+        "" => None,
+        "hk" => Some("zh-HK".into()),
+        "gb" => Some("en".into()),
+        "br" => Some("pt-BR".into()),
+        "jp" | "kr" | "cn" => ext_common::metadata::country_language(&code).map(str::to_owned),
+        _ => Some(code),
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;

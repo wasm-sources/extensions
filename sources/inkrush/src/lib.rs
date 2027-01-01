@@ -100,7 +100,7 @@ struct Chapters {
 struct Chapter {
     id: String,
     name: String,
-    number: f32,
+    number: f64,
     scanlator: Option<String>,
     uploaded_at: Option<i64>,
 }
@@ -370,6 +370,7 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
         status: status.unwrap_or_default(),
         description: md.build(),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         initialized: true,
         ..SManga::default()
     })
@@ -433,7 +434,14 @@ impl Source for Inkwell {
             .map(|c| SChapter {
                 url: c.id,
                 name: c.name,
-                chapter_number: c.number,
+                number: Some(ext_common::metadata::chapter_number_string(c.number)),
+                scanlators: c.scanlator.iter().cloned().collect(),
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "The legacy chapter number is f32"
+                )]
+                chapter_number: c.number as f32,
                 scanlator: c.scanlator,
                 date_upload: c.uploaded_at.unwrap_or_default(),
                 ..SChapter::default()

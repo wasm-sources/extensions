@@ -254,6 +254,20 @@ impl Sugocomics {
             author,
             artist: None,
             description,
+            extra_info: [("Publisher", info("出版社")), ("Magazine", info("掲載誌"))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
+            genres: genre
+                .as_deref()
+                .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
             genre,
             thumbnail_url: doc
                 .select(&selector("img.product_details-main-content-img")?)
@@ -299,6 +313,11 @@ impl Sugocomics {
                     .ok_or_else(|| SourceError::Other("missing product id".to_owned()))?;
                 chapters.push(SChapter {
                     url: id,
+                    content_access: if is_locked {
+                        ext_common::api::ContentAccess::Locked
+                    } else {
+                        ext_common::api::ContentAccess::Open
+                    },
                     name: if is_locked {
                         format!("🔒 {title}")
                     } else {

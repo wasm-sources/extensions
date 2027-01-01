@@ -138,6 +138,7 @@ impl Episode {
         SChapter {
             url: self.id.to_string(),
             name: self.name(lang),
+            number: Some(self.ord.to_string()),
             chapter_number: to_chapter_number(self.ord),
             date_upload: self.timestamp(),
             ..SChapter::default()
@@ -461,6 +462,7 @@ fn to_details(series: &Series<Details>, lang: &str) -> SManga {
         thumbnail_url: (!cover.is_empty()).then_some(cover),
         description: Some(details.description.as_string()),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         artist: (!artists.is_empty()).then(|| artists.join(", ")),
         author: (!writers.is_empty()).then(|| writers.join(", ")),
         status: if details.is_completed == Some(true) {

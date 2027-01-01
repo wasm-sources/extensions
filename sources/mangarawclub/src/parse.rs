@@ -126,6 +126,14 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         artist: None,
         author,
         description,
+        alt_titles: doc
+            .select(&parse_selector(".alternative-title")?)
+            .next()
+            .and_then(|title| alt_names(&own_text(title)))
+            .unwrap_or_default(),
+        genres: genre
+            .as_deref()
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
         genre,
         status,
         thumbnail_url,

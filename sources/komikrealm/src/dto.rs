@@ -124,9 +124,13 @@ impl Series {
         manga.author = names_for("author").map(|names| names.join(", "));
         manga.artist = names_for("artist").map(|names| names.join(", "));
         manga.genre = Some(genre);
+        manga.genres = manga.effective_genres();
+        manga.alt_titles = self.alter.iter().cloned().collect();
+        manga.original_language =
+            ext_common::metadata::comic_type_language(&self.type_name).map(str::to_owned);
         let mut description = MarkdownDescription::default();
         description.description(self.synopsis.as_deref());
-        description.field("Alternative titles", self.alter.as_deref());
+
         manga.description = description.build();
         manga.status = match self.status.as_deref() {
             Some("on-going") => 1,
@@ -180,6 +184,7 @@ impl Chapter {
         SChapter {
             url: format!("{series_path}chapter-{number}/"),
             name: format!("Chapter {number}"),
+            number: Some(ext_common::metadata::chapter_number_string(self.chapter)),
             chapter_number: chapter_number(self.chapter),
             scanlator: None,
             date_upload: instant_millis(self.created_at.as_deref()),

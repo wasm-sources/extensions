@@ -184,6 +184,16 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     Ok(SManga {
         title: Some(jsoup_text(title)),
         thumbnail_url,
+        alt_titles: doc
+            .select(&selector(".wt-alt[data-full]")?)
+            .next()
+            .and_then(|el| el.attr("data-full"))
+            .map(str::to_owned)
+            .into_iter()
+            .collect(),
+        genres: genre
+            .as_deref()
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
         genre,
         artist,
         author,

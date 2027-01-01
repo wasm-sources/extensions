@@ -78,6 +78,7 @@ pub(crate) struct SeriesMetadata {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct SeriesChapter {
+    pub volume: Option<i32>,
     pub number: Option<f64>,
     pub chapter_num: Option<f64>,
     pub title: Option<String>,
@@ -118,6 +119,7 @@ pub(crate) struct NodeImage {
 }
 
 pub(crate) struct ChapterItem {
+    pub volume: Option<i32>,
     pub number: f64,
     pub title: Option<String>,
     pub updated_at: Option<String>,

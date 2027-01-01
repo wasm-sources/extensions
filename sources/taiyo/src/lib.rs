@@ -373,6 +373,8 @@ impl Taiyo {
             thumbnail_url: thumbnail,
             author,
             artist,
+            alt_titles,
+            genres: genre.split(", ").map(str::to_owned).collect(),
             genre: Some(genre),
             status,
             description: builder.build(),
@@ -395,7 +397,7 @@ impl Taiyo {
                 .iter()
                 .filter(|item| !item.is_external && item.language.eq_ignore_ascii_case("pt_br"))
             {
-                chapters.push(to_chapter(item));
+                chapters.push((item.number, to_chapter(item)));
             }
             let has_next = parsed
                 .meta
@@ -406,8 +408,8 @@ impl Taiyo {
                 break;
             }
         }
-        chapters.sort_by(|left, right| right.chapter_number.total_cmp(&left.chapter_number));
-        Ok(chapters)
+        chapters.sort_by(|left, right| right.0.total_cmp(&left.0));
+        Ok(chapters.into_iter().map(|(_, chapter)| chapter).collect())
     }
 }
 
@@ -579,6 +581,13 @@ fn to_chapter(item: &ChapterDto) -> SChapter {
     SChapter {
         url: format!("/chapter/{}/1", item.id),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(item.number)),
+        volume: item
+            .volume
+            .as_deref()
+            .and_then(|v| v.parse::<i32>().ok())
+            .map(|v| v.to_string()),
+        scanlators: vec![scanlator.clone()],
         chapter_number: chapter_number(item.number),
         scanlator: Some(scanlator),
         date_upload: item

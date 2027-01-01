@@ -301,20 +301,28 @@ impl Source for Khotruyen {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
+        chapters: Vec<SChapter>,
         _fetch_details: bool,
-        _fetch_chapters: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = manga_slug(&manga.url);
         let story = self.fetch_story(&slug).await?;
         let asset_base = self.api_url()?;
-        let chapters = story.chapters.as_ref().map_or_else(Vec::new, |chapters| {
+        let teams = story.translators();
+        let chapters = if fetch_chapters {
+            story.chapters.as_ref().map_or_else(Vec::new, |chapters| {
+                chapters
+                    .iter()
+                    .filter(|chapter| chapter.media_type.as_deref() == Some("image"))
+                    .map(|chapter| SChapter {
+                        scanlators: teams.clone(),
+                        ..chapter.to_schapter(&story.slug)
+                    })
+                    .collect()
+            })
+        } else {
             chapters
-                .iter()
-                .filter(|chapter| chapter.media_type.as_deref() == Some("image"))
-                .map(|chapter| chapter.to_schapter(&story.slug))
-                .collect()
-        });
+        };
         let mut details = story.into_manga(&asset_base);
         details.initialized = true;
         Ok(MangaUpdate {
@@ -408,8 +416,11 @@ struct PageMetaDto {
 
 #[derive(Deserialize)]
 struct StoryDto {
+    views: Option<i64>,
+    rating: Option<f64>,
+    votes: Option<i32>,
     #[serde(rename = "isAdult")]
-    _is_adult: bool,
+    is_adult: bool,
     #[serde(rename = "type")]
     _kind: String,
     slug: String,
@@ -424,7 +435,19 @@ struct StoryDto {
 }
 
 impl StoryDto {
+    fn translators(&self) -> Vec<String> {
+        let mut seen = std::collections::HashSet::new();
+        self.contributors
+            .iter()
+            .flatten()
+            .filter(|c| matches!(c.role.as_str(), "group" | "translator"))
+            .map(|c| c.name.trim())
+            .filter(|s| !s.is_empty() && seen.insert(*s))
+            .map(str::to_owned)
+            .collect()
+    }
     fn into_manga(self, asset_base: &str) -> SManga {
+        let translators = self.translators();
         let contributors = self.contributors.unwrap_or_default();
         let authors: Vec<&str> = contributors
             .iter()
@@ -477,6 +500,36 @@ impl StoryDto {
             artist,
             author,
             description,
+            genres: genres.iter().map(|g| g.name.clone()).collect(),
+            original_language: self
+                .taxonomies
+                .iter()
+                .flatten()
+                .find(|t| t.group == "content-type")
+                .and_then(|t| ext_common::metadata::comic_type_language(&t.name))
+                .map(str::to_owned),
+            content_rating: self
+                .is_adult
+                .then_some(ext_common::api::ContentRating::Adults),
+            rating: self
+                .rating
+                .filter(|v| *v > 0.0 && self.votes.unwrap_or(0) > 0)
+                .and_then(|v| ext_common::metadata::rating_from_scale(v, 5.0, self.votes)),
+            stats: ext_common::api::MangaStats {
+                views: self.views,
+                ..Default::default()
+            },
+            extra_info: [("Nhóm dịch", Some(translators.join(", ")))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
             genre,
             status: status_code(self.status.as_deref()),
             thumbnail_url: self.cover.map(|cover| format!("{asset_base}{cover}")),
@@ -518,6 +571,9 @@ impl ChapterDto {
         SChapter {
             url: format!("/{MANGA_PATH}/{story_slug}/chuong/{}", self.slug),
             name: self.title.clone(),
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.num.unwrap_or(f64::NAN),
+            )),
             chapter_number: self.num.map_or(-1.0, |number| {
                 #[expect(
                     clippy::as_conversions,

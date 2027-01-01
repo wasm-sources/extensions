@@ -142,7 +142,7 @@ impl CinBlue {
     }
 }
 
-fn to_manga(book: &BookDto) -> Result<SManga, SourceError> {
+fn to_manga(book: &BookDto, lang: &str) -> Result<SManga, SourceError> {
     let mut description = Description::default();
     description.field("Parodies", &book.tag_names("parody"));
     description.field("Characters", &book.tag_names("character"));
@@ -157,6 +157,35 @@ fn to_manga(book: &BookDto) -> Result<SManga, SourceError> {
         thumbnail_url: book.thumbnail().map(str::to_owned),
         artist: book.artist(),
         author: book.author(),
+        alt_titles: book.title().others(),
+        genres: book.tag_names("tag"),
+        language: if lang == "all" {
+            ext_common::metadata::to_manga_language(
+                book.tag_names("language")
+                    .iter()
+                    .filter_map(|s| language_tag(s)),
+            )
+        } else {
+            None
+        },
+        extra_info: [
+            ("Parodies", Some(book.tag_names("parody").join(", "))),
+            ("Characters", Some(book.tag_names("character").join(", "))),
+            ("Groups", Some(book.tag_names("group").join(", "))),
+            ("Pages", Some(book.num_pages().to_string())),
+            ("Languages", Some(book.tag_names("language").join(", "))),
+            ("Categories", Some(book.tag_names("category").join(", "))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect(),
         genre: book.genre(),
         description: description.build(),
         status: 2,
@@ -169,6 +198,7 @@ fn to_chapter(book: &BookDto) -> SChapter {
     SChapter {
         url: book.id().to_string(),
         name: "Chapter".to_owned(),
+        scanlators: book.scanlator().into_iter().collect(),
         scanlator: book.scanlator(),
         date_upload: book.date_upload(),
         ..SChapter::default()
@@ -223,6 +253,27 @@ impl Source for CinBlue {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if let Ok(url) = Url::parse(query.trim()) {
+            let mut mangas = Vec::new();
+            let mut segments = url.path_segments().into_iter().flatten();
+            if url.host_str() == Some("cin.blue")
+                && matches!(segments.next(), Some("g" | "v"))
+                && let Some(id) = segments.next().and_then(|s| s.parse::<i32>().ok())
+            {
+                let book = self.get_book(&id.to_string()).await?;
+                if self.language().is_none_or(|lang| {
+                    book.tag_names("language")
+                        .iter()
+                        .any(|s| s.eq_ignore_ascii_case(lang))
+                }) {
+                    mangas.push(to_manga(&book, &self.lang)?);
+                }
+            }
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
         let sort = filters
             .iter()
             .find(|change| change.position == 1)
@@ -241,7 +292,7 @@ impl Source for CinBlue {
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let book = self.get_book(&manga.url).await?;
-        let mut details = to_manga(&book)?;
+        let mut details = to_manga(&book, &self.lang)?;
         details.initialized = true;
         Ok(MangaUpdate {
             manga: details,
@@ -303,6 +354,12 @@ impl Source for CinBlue {
     }
 }
 
+fn language_tag(name: &str) -> Option<&'static str> {
+    include_str!("languages.txt")
+        .lines()
+        .filter_map(|line| line.split_once('='))
+        .find_map(|(label, code)| label.eq_ignore_ascii_case(name.trim()).then_some(code))
+}
 #[cfg(test)]
 mod tests {
     use super::*;

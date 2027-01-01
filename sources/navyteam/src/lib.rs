@@ -218,11 +218,40 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         Some("completed") => COMPLETED,
         _ => 0,
     };
+    let genres: Vec<String> = genre
+        .as_deref()
+        .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect());
     Ok(SManga {
         url: manga_url.to_owned(),
         title: Some(title),
         thumbnail_url,
         author,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        content_rating: genres
+            .iter()
+            .any(|s| matches!(s.as_str(), "18+" | "Adult" | "Smut" | "Hentai" | "NSFW"))
+            .then_some(ext_common::api::ContentRating::Adults),
+        genres,
+        extra_info: [("Nhóm dịch", Some(scanlators(doc)?.join(", ")))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+        stats: ext_common::api::MangaStats {
+            views: find_value(doc, "Lượt xem")?
+                .as_deref()
+                .and_then(parse_count),
+            ..Default::default()
+        },
         genre,
         description,
         status,
@@ -244,6 +273,7 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
     let name_sel = parse_selector("h3")?;
     let date_sel = parse_selector(".chapter-date")?;
     let mut chapters = Vec::new();
+    let teams = scanlators(doc)?;
     for link in doc.select(&link_sel) {
         let name = link
             .select(&name_sel)
@@ -254,6 +284,7 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
             name,
+            scanlators: teams.clone(),
             chapter_number: -1.0,
             date_upload: parse_chapter_date(date.as_deref(), now),
             ..SChapter::default()
@@ -383,6 +414,27 @@ impl Source for NavyTeam {
         query: &str,
         _filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if let Ok(url) = Url::parse(query.trim()) {
+            let base_url = self.base_url();
+            let mut segments = url.path_segments().into_iter().flatten();
+            let mut mangas = Vec::new();
+            if url.host_str()
+                == Url::parse(&base_url)
+                    .ok()
+                    .and_then(|u| u.host_str().map(str::to_owned))
+                    .as_deref()
+                && segments.next() == Some("truyen")
+                && let Some(slug) = segments.next().filter(|s| !s.trim().is_empty())
+            {
+                let path = format!("/truyen/{slug}");
+                let (doc, base) = self.get_doc(&format!("{base_url}{path}")).await?;
+                mangas.push(parse_details(&doc, &base, &path)?);
+            }
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
         if page > 1 || query.trim().is_empty() {
             return Ok(MangasPage {
                 mangas: Vec::new(),
@@ -478,6 +530,42 @@ impl Source for NavyTeam {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = &text[start..];
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let (digits, suffix) = raw.split_at(end);
+    let suffix = suffix
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric() && c != '_')
+        .next()?;
+    let scale = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1000.0,
+        "M" => 1_000_000.0,
+        "B" => 1_000_000_000.0,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * scale;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "Round a scaled site count to the nearest integer"
+    )]
+    Some(value.round() as i64)
+}
+
+fn scanlators(doc: &Html) -> Result<Vec<String>, SourceError> {
+    let raw = find_value(doc, "Nhóm dịch")?.unwrap_or_default();
+    let mut seen = std::collections::HashSet::new();
+    Ok(raw
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && seen.insert(*s))
+        .map(str::to_owned)
+        .collect())
+}
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -56,7 +56,7 @@ pub(crate) struct Genre {
 pub(crate) struct Chapter {
     id: String,
     #[serde(rename = "chapter_number")]
-    number: f32,
+    number: f64,
     title: Option<String>,
     pub coins: i32,
     created_at: Option<String>,
@@ -118,6 +118,12 @@ impl Work {
                 .filter(|name| !name.trim().is_empty() && name != "n/a")
                 .map(|name| name.replace(" / ", ", ")),
             description: description.build(),
+            alt_titles,
+            genres: genre
+                .split(", ")
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect(),
             genre: (!genre.is_empty()).then_some(genre),
             status,
             ..SManga::default()
@@ -133,15 +139,22 @@ impl Chapter {
             let lower = title.to_lowercase();
             !title.is_empty() && lower != number && !title.eq_ignore_ascii_case(&label)
         });
-        let prefix = if self.coins > 0 { "🔒 " } else { "" };
-        let name = title.map_or_else(
-            || format!("{prefix}{label}"),
-            |title| format!("{prefix}{label} — {title}"),
-        );
+        let name = title.map_or_else(|| label.clone(), |title| format!("{label} — {title}"));
         SChapter {
             url: self.id,
             name,
-            chapter_number: self.number,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            content_access: if self.coins > 0 {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter number is f32"
+            )]
+            chapter_number: self.number as f32,
             date_upload: chapter_date(self.created_at.as_deref()),
             ..SChapter::default()
         }
@@ -175,6 +188,9 @@ mod tests {
             created_at: None,
             images: Vec::new(),
         };
-        assert_eq!(chapter.into_chapter().name, "🔒 Chapter 3.5");
+        let item = chapter.into_chapter();
+        assert_eq!(item.name, "Chapter 3.5");
+        assert_eq!(item.content_access, ext_common::api::ContentAccess::Locked);
+        assert_eq!(item.number.as_deref(), Some("3.5"));
     }
 }

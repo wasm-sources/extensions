@@ -379,6 +379,7 @@ fn set_fanfic(
         genres.push("AI-generated".to_owned());
     }
     manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+    manga.genres = genres;
 }
 
 fn to_smanga_card(card: &FanficCardDto) -> SManga {
@@ -400,6 +401,17 @@ fn to_smanga_card(card: &FanficCardDto) -> SManga {
     let mut builder = Builder::default();
     builder.description(card.description.as_deref());
     builder.field("What if", card.what_if.as_deref());
+    manga.extra_info = [("What if", card.what_if.clone())]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect();
     manga.description = builder.build();
     manga
 }
@@ -433,6 +445,28 @@ fn to_smanga_page(page: &FanficPageDto) -> SManga {
     builder.description(fanfic.description.as_deref());
     builder.field("What if", fanfic.what_if.as_deref());
     builder.links(&[("Adapted from", fanfic.adapted_from.as_deref())]);
+    manga.extra_info = [("What if", fanfic.what_if.clone())]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect();
+    manga.stats.views = (views > 0.0).then(|| to_long(views));
+    manga.stats.followers = page.followers.map(i64::from);
+    manga.external_links = fanfic
+        .adapted_from
+        .iter()
+        .map(|url| ext_common::api::ExternalLink {
+            label: "Adapted from".into(),
+            url: url.clone(),
+            language: None,
+        })
+        .collect();
     manga.description = builder.build();
     manga.status = status_of(fanfic.status.as_deref());
     manga
@@ -458,6 +492,9 @@ fn to_schapter(episode: &EpisodeDto, slug: &str) -> SChapter {
     SChapter {
         url: format!("/fanfics/{slug}/episodes/{}", episode.name),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(f64::from(
+            episode.number,
+        ))),
         chapter_number: episode.number.to_string().parse().unwrap_or_default(),
         date_upload: episode.last_released_at.map_or(0, to_long),
         ..SChapter::default()

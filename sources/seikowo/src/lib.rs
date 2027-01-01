@@ -396,7 +396,11 @@ fn max_per_chapter_number(chapters: Vec<ChapterItem>) -> Vec<ChapterItem> {
     let mut order: Vec<String> = Vec::new();
     let mut groups: HashMap<String, Vec<ChapterItem>> = HashMap::new();
     for chapter in chapters {
-        let key = format_chapter_number(chapter.number);
+        let key = format!(
+            "{:?}:{}",
+            chapter.volume,
+            format_chapter_number(chapter.number)
+        );
         if !groups.contains_key(&key) {
             order.push(key.clone());
             groups.insert(key.clone(), Vec::new());
@@ -464,6 +468,14 @@ fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> S
         .map(|title| html::html_text(title))
         .collect();
     description.alt_titles(&alt_titles, "Tên khác");
+
+    let genres: Vec<String> = metadata
+        .tags
+        .iter()
+        .flatten()
+        .filter(|t| !is_internal_label(t))
+        .map(|t| html::html_text(t))
+        .collect();
     SManga {
         url: url.to_owned(),
         title: Some(html::html_text(&metadata.title)),
@@ -473,6 +485,16 @@ fn build_updated_manga(url: &str, metadata: &SeriesMetadata, post_id: &str) -> S
         thumbnail_url: metadata.cover_image.clone(),
         status: parse_status(metadata.status.as_deref()),
         initialized: true,
+        alt_titles,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        content_rating: genres
+            .iter()
+            .any(|s| matches!(s.as_str(), "18+" | "Adult" | "Smut" | "Hentai" | "NSFW"))
+            .then_some(ext_common::api::ContentRating::Adults),
+        genres,
         genre: metadata.tags.as_ref().map(|tags| {
             let joined = tags
                 .iter()
@@ -709,20 +731,16 @@ impl Source for Seikowo {
             .filter_map(|chapter| {
                 let number = chapter.number.or(chapter.chapter_num)?;
                 Some(ChapterItem {
+                    volume: chapter.volume,
                     number,
                     title: chapter.title.or(chapter.chapter_title),
                     updated_at: chapter.updated_at.or(chapter.created_at),
                 })
             })
             .collect();
-        let mut items = max_per_chapter_number(items);
-        items.sort_by(|a, b| {
-            b.number
-                .partial_cmp(&a.number)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        let chapters = items
+        let chapters = max_per_chapter_number(items)
             .into_iter()
+            .rev()
             .map(|item| {
                 let number = format_chapter_number(item.number);
                 let title = item
@@ -738,6 +756,8 @@ impl Source for Seikowo {
                 SChapter {
                     url: Self::chapter_reader_url(&source_path, &series_id, &number),
                     name,
+                    number: Some(ext_common::metadata::chapter_number_string(item.number)),
+                    volume: item.volume.map(|v| v.to_string()),
                     chapter_number: to_f32(item.number),
                     date_upload: parse_date(item.updated_at.as_deref()),
                     ..SChapter::default()
@@ -912,16 +932,19 @@ mod tests {
     fn duplicate_chapter_numbers_keep_the_newest() {
         let chapters = vec![
             ChapterItem {
+                volume: None,
                 number: 1.0,
                 title: Some("old".to_owned()),
                 updated_at: Some("2026-01-01T00:00:00Z".to_owned()),
             },
             ChapterItem {
+                volume: None,
                 number: 2.0,
                 title: None,
                 updated_at: Some("2026-01-02T00:00:00Z".to_owned()),
             },
             ChapterItem {
+                volume: None,
                 number: 1.0,
                 title: Some("new".to_owned()),
                 updated_at: Some("2026-02-01T00:00:00Z".to_owned()),

@@ -442,6 +442,32 @@ impl Comic {
             .collect::<Vec<_>>()
             .join(", ");
         SManga {
+            extra_info: [
+                ("花号", Some(self.hua_code.clone())),
+                ("汉化组", Some(self.translation_teams.join(", "))),
+                ("骑士", creator.map(str::to_owned)),
+                ("语言", Some(langs)),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
+            stats: ext_common::api::MangaStats {
+                views: self.total_reads,
+                likes: self.total_likes,
+                followers: self.total_bookmarks,
+            },
+            genres: genres
+                .split(", ")
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect(),
             url: self.hua_code,
             title: Some(self.title),
             author: Some(self.authors.join(", ")).filter(|s| !s.is_empty()),

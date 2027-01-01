@@ -63,6 +63,9 @@ impl Chapter {
         SChapter {
             url: format!("{slug}/{}", self.number),
             name: self.name.clone(),
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.number.parse::<f64>().unwrap_or(f64::NAN),
+            )),
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             scanlator: None,
             date_upload: self.published_at,
@@ -144,6 +147,22 @@ impl Series {
             artist: None,
             author: (!author.is_empty()).then_some(author),
             description: description.build(),
+            alt_titles: self.alt_titles.clone(),
+            genres: names,
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: (self.rating.avg > 0.0)
+                .then(|| {
+                    ext_common::metadata::rating_from_scale(
+                        self.rating.avg,
+                        5.0,
+                        i32::try_from(self.rating.count).ok().filter(|v| *v > 0),
+                    )
+                })
+                .flatten(),
             genre: Some(genre),
             status: match self.status.to_lowercase().as_str() {
                 "ongoing" => 1,

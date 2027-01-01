@@ -244,6 +244,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
 
     let mut md = MarkdownDescription::default();
     if let Some(r) = rating {
+        manga.rating = ext_common::metadata::rating_from_scale(r.average, 5.0, Some(r.count));
         md.info(&format_rating(r.average, r.count));
     }
     if let Some(desc_el) = doc
@@ -256,6 +257,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
     }
     md.separator();
     let views = aside_value(doc, "ยอดวิว")?;
+    manga.stats.views = views.as_deref().and_then(parse_count);
     md.field("ยอดวิว", views.as_deref());
     manga.description = md.build();
 
@@ -273,6 +275,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
     genre_els.sort_by_key(|(is_type, _)| !*is_type);
     let genres: Vec<String> = genre_els.into_iter().map(|(_, g)| g).collect();
     manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+    manga.genres = genres;
     manga.initialized = true;
     Ok(())
 }
@@ -296,6 +299,13 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
         out.push(SChapter {
             url: path_of(base, card),
             name: text(h4),
+            number: Some(ext_common::metadata::chapter_number_string(
+                card.attr("data-chapter-number")
+                    .unwrap_or_default()
+                    .trim()
+                    .parse::<f64>()
+                    .unwrap_or(f64::NAN),
+            )),
             chapter_number,
             date_upload,
             ..SChapter::default()
@@ -641,4 +651,30 @@ impl Source for MangaBlackCat {
             .success()?
             .into_fetched())
     }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = &text[start..];
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let (digits, suffix) = raw.split_at(end);
+    let suffix = suffix
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric() && c != '_')
+        .next()?;
+    let scale = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1000.0,
+        "M" => 1_000_000.0,
+        "B" => 1_000_000_000.0,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * scale;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "Round a scaled site count to the nearest integer"
+    )]
+    Some(value.round() as i64)
 }

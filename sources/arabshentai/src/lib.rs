@@ -407,6 +407,9 @@ fn parse_details(
     }
     manga.thumbnail_url = first(content, ".sheader .poster img").map(|node| image(node, base));
     if let Some(info) = info {
+        manga.alt_titles = field(info, "أسماء أُخرى")
+            .map(text)
+            .map_or_else(Vec::new, |s| s.split(',').map(str::to_owned).collect());
         manga.description = description(info);
         manga.author = names(info, "الكاتب");
         manga.artist = names(info, "الرسام");
@@ -427,6 +430,7 @@ fn parse_details(
         .collect::<Vec<_>>()
         .join(", ");
     manga.genre = (!genre.is_empty()).then_some(genre);
+    manga.genres = manga.effective_genres();
     manga.initialized = true;
     manga
 }
@@ -474,6 +478,7 @@ fn parse_chapters(
                 url,
                 name,
                 date_upload,
+                scanlators: scanlator.into_iter().map(str::to_owned).collect(),
                 scanlator: scanlator.map(str::to_owned),
                 ..SChapter::default()
             });

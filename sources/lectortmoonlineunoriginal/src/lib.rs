@@ -61,6 +61,11 @@ fn manga(v: &Value) -> SManga {
         author: field(v, "author"),
         artist: field(v, "artist"),
         genre: Some(genres.join(", ")),
+        genres,
+        original_language: v["type"]
+            .as_str()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         status: if status.contains("curso") {
             1
         } else if status.contains("finalizado") {
@@ -80,6 +85,10 @@ fn chapter(v: &Value) -> SChapter {
     SChapter {
         url: field(v, "slug").unwrap_or_default(),
         name: field(v, "title").unwrap_or_else(|| format!("Capítulo {number}")),
+        number: number
+            .parse::<f64>()
+            .ok()
+            .map(ext_common::metadata::chapter_number_string),
         chapter_number: number.parse().unwrap_or(-1.0),
         date_upload: field(v, "published_at")
             .and_then(|s| chrono::DateTime::parse_from_rfc3339(&s).ok())

@@ -194,6 +194,26 @@ impl HentaiLoop {
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             thumbnail_url,
             description: Some(description),
+            alt_titles: text_of(&document, ".manga-subtitle")?.into_iter().collect(),
+            language: ext_common::metadata::to_manga_language(
+                document
+                    .select(&selector(".manga-term-content a[href*='/languages/']")?)
+                    .filter_map(|el| language_tag(&jsoup_text(el))),
+            ),
+            stats: ext_common::api::MangaStats {
+                views: text_of(&document, ".pre-meta .manga-views")?
+                    .as_deref()
+                    .and_then(parse_count),
+                likes: text_of(&document, ".rating-buttons span#dislikes")?
+                    .and_then(|s| s.parse().ok()),
+                followers: None,
+            },
+            extra_info: extra_info(&document)?,
+            genres: genre
+                .split(", ")
+                .filter(|v| !v.is_empty())
+                .map(str::to_owned)
+                .collect(),
             genre: Some(genre),
             ..manga.clone()
         };
@@ -570,6 +590,80 @@ impl Source for HentaiLoop {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = &text[start..];
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let (digits, suffix) = raw.split_at(end);
+    let suffix = suffix
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric() && c != '_')
+        .next()?;
+    let scale = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1000.0,
+        "M" => 1_000_000.0,
+        "B" => 1_000_000_000.0,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * scale;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "Round a scaled site count to the nearest integer"
+    )]
+    Some(value.round() as i64)
+}
+
+fn language_tag(name: &str) -> Option<&'static str> {
+    include_str!("languages.txt")
+        .lines()
+        .filter_map(|line| line.split_once('='))
+        .find_map(|(label, code)| label.eq_ignore_ascii_case(name.trim()).then_some(code))
+}
+fn extra_info(doc: &Html) -> Result<Vec<ext_common::api::ExtraInfo>, SourceError> {
+    use ext_common::api::ExtraInfo;
+    let mut result = Vec::new();
+    for el in doc.select(&selector(".pre-meta .counter, .pre-meta .manga-updated")?) {
+        let text = jsoup_text(el);
+        let (label, value) = text.split_once(':').unwrap_or((&text, &text));
+        result.push(ExtraInfo {
+            label: label.trim().into(),
+            value: value.trim().into(),
+        });
+    }
+    if let Some(value) = text_of(doc, ".rating-buttons span#likes")? {
+        result.push(ExtraInfo {
+            label: "Dislikes".into(),
+            value,
+        });
+    }
+    let link = selector("a")?;
+    let exclude = selector(":scope > a[href*='/tag'],:scope > a[href*='/genres/']")?;
+    for el in doc.select(&selector(".manga-term-content")?) {
+        if el.select(&exclude).next().is_some() {
+            continue;
+        }
+        let Some(label) = el
+            .prev_sibling_element()
+            .filter(|v| v.value().classes().any(|c| c == "manga-term-name"))
+        else {
+            continue;
+        };
+        if let Some(a) = el
+            .select(&link)
+            .next()
+            .filter(|a| !a.attr("href").unwrap_or_default().contains("/languages/"))
+        {
+            result.push(ExtraInfo {
+                label: jsoup_text(label),
+                value: jsoup_text(a),
+            });
+        }
+    }
+    Ok(result)
+}
 #[cfg(test)]
 mod tests {
     use super::link_slug;

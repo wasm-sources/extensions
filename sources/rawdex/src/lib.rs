@@ -202,6 +202,10 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         status,
         author,
         artist,
+        alt_titles: alt_names,
+        genres: genre
+            .as_deref()
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
         genre,
         description,
         ..SManga::default()
@@ -227,9 +231,18 @@ fn parse_chapter_list(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>,
             .next()
             .map(jsoup_text)
             .map_or(0, |date| parse_relative_date(&date, now));
+        let value = chapter_number(&name);
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, element, "href")),
-            chapter_number: chapter_number(&name),
+            number: Some(ext_common::metadata::chapter_number_string(
+                if value < 0.0 { f64::NAN } else { value },
+            )),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter number is f32"
+            )]
+            chapter_number: value as f32,
             name,
             scanlator: None,
             date_upload,
@@ -263,12 +276,12 @@ fn parse_relative_date(date: &str, now: i64) -> i64 {
     now - amount.saturating_mul(unit_millis)
 }
 
-fn chapter_number(name: &str) -> f32 {
+fn chapter_number(name: &str) -> f64 {
     CHAPTER_NUMBER_RE
         .as_ref()
         .and_then(|re| re.captures(name))
         .and_then(|matches| matches.get(1))
-        .and_then(|m| m.as_str().parse::<f32>().ok())
+        .and_then(|m| m.as_str().parse::<f64>().ok())
         .unwrap_or(-1.0)
 }
 

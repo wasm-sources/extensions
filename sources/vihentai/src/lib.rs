@@ -140,11 +140,14 @@ fn parse_date(raw: Option<&str>) -> i64 {
 
 fn status_code(text: &str) -> i32 {
     let text = text.to_lowercase();
-    if text.contains("đã hoàn thành") {
+    if text.contains("hoàn thành") {
         return 2;
     }
-    if text.contains("đang tiến hành") {
+    if text.contains("tiến hành") {
         return 1;
+    }
+    if text.contains("tạm ngưng") || text.contains("tạm dừng") {
+        return 6;
     }
     0
 }
@@ -235,14 +238,14 @@ impl Vihentai {
         let response = self.net.send(Request::get(url)).await?.success()?;
         let body = String::from_utf8_lossy(&response.body).into_owned();
         if body.contains("wire:initial-data") && body.contains("enter-secret") {
-            self.submit_password(&body).await?;
+            self.submit_password(&body, url).await?;
             let retry = self.net.send(Request::get(url)).await?.success()?;
             return Ok(Html::parse_document(&String::from_utf8_lossy(&retry.body)));
         }
         Ok(Html::parse_document(&body))
     }
 
-    async fn submit_password(&self, html: &str) -> Result<(), SourceError> {
+    async fn submit_password(&self, html: &str, page_url: &str) -> Result<(), SourceError> {
         let wire = WIRE_DATA
             .as_ref()
             .and_then(|regex| regex.captures(html))
@@ -281,7 +284,11 @@ impl Vihentai {
         .header("X-CSRF-TOKEN", csrf)
         .header("X-Livewire", "true")
         .header("Accept", "text/html, application/xhtml+xml")
-        .header("Referer", format!("{}/", self.base_url()));
+        .header("Referer", page_url)
+        .header("Origin", self.base_url())
+        .header("Sec-Fetch-Mode", "cors")
+        .header("Sec-Fetch-Dest", "empty")
+        .header("Sec-Fetch-Site", "same-origin");
         self.net.send(request).await?;
         Ok(())
     }
@@ -318,15 +325,45 @@ impl Vihentai {
     }
 
     fn parse_details(doc: &Html, manga: &SManga) -> Result<SManga, SourceError> {
-        let title =
-            text_of(doc, "span.grow.text-lg")?.ok_or_else(|| error("missing manga title"))?;
-        let author = text_of(doc, "a[href*='/tac-gia/']")?;
-        let genre_selector = parse_selector("div.mt-2.flex.flex-wrap.gap-1 a[href*='/the-loai/']")?;
+        let title = text_of(doc, "div.flex.flex-row.line-clamp-1 span.grow.text-lg")?
+            .or(text_of(doc, "span.grow.text-lg")?)
+            .ok_or_else(|| error("missing manga title"))?;
+        let alt_selector = parse_selector(":scope > span:not(.font-semibold)")?;
+        let aliases = info_row(doc, "Tên khác:")?
+            .and_then(|row| row.select(&alt_selector).next())
+            .map_or_default(jsoup_text);
+        let mut seen = std::collections::HashSet::new();
+        let alt_titles = aliases
+            .split('|')
+            .map(str::trim)
+            .filter(|s| !s.is_empty() && *s != title && seen.insert(*s))
+            .map(str::to_owned)
+            .collect();
+        let authors = chip_names(doc, "Tác giả:", "a[href^='/tac-gia/']")?;
+        let author = text_of(doc, "a[href*='/tac-gia/']")?
+            .or_else(|| (!authors.is_empty()).then(|| authors.join(", ")));
+        let genres = chip_names(doc, "Thể loại:", "a[href^='/the-loai/']")?;
         let genre = doc
-            .select(&genre_selector)
+            .select(&parse_selector(
+                "div.mt-2.flex.flex-wrap.gap-1 a[href*='/the-loai/']",
+            )?)
             .map(jsoup_text)
             .collect::<Vec<_>>()
             .join(", ");
+        let views = info_row(doc, "Lượt xem:")?
+            .map(stat_value)
+            .transpose()?
+            .flatten();
+        let followers = doc
+            .select(&parse_selector("span")?)
+            .map(jsoup_text)
+            .find_map(|s| {
+                s.strip_prefix("Theo dõi (")?
+                    .split_once(')')?
+                    .0
+                    .parse()
+                    .ok()
+            });
         let cover_selector = parse_selector("div.cover-frame div.cover, div.cover-frame")?;
         let thumbnail_url = background_image(doc.select(&cover_selector).next());
         let raw_description = raw_text_trim(doc, "div.mg-plot [x-ref='content']")?;
@@ -335,12 +372,21 @@ impl Vihentai {
         } else {
             Some(raw_description)
         };
-        let status = text_of(
-            doc,
-            "a[href*='filter[status]'] span, a[href*='filter%5Bstatus%5D'] span",
-        )?
-        .map_or(0, |text| status_code(&text));
+        let status = info_row(doc, "Tình trạng:")?.map_or(0, |row| status_code(&jsoup_text(row)));
         Ok(SManga {
+            alt_titles,
+            original_language: genres
+                .iter()
+                .find_map(|s| ext_common::metadata::comic_type_language(s))
+                .map(str::to_owned),
+            genres,
+            content_rating: Some(ext_common::api::ContentRating::Adults),
+            stats: ext_common::api::MangaStats {
+                views,
+                followers,
+                likes: None,
+            },
+            extra_info: details_extra(doc)?,
             url: manga.url.clone(),
             title: Some(title),
             author,
@@ -355,15 +401,27 @@ impl Vihentai {
     }
 
     fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> {
-        let row_selector = parse_selector("ul.overflow-y-auto > li")?;
-        let link_selector = parse_selector("a[href*='/truyen/']")?;
-        let name_selector = parse_selector("span.truncate.text-ellipsis")?;
+        let row_selector = parse_selector("ul.overflow-y-auto li")?;
+        let link_selector = parse_selector("a[href^='/truyen/']")?;
+        let team_selector = parse_selector("a[href^='/thanh-vien/']")?;
+        let name_selector = parse_selector("a span.truncate.text-ellipsis")?;
         let date_selector = parse_selector("span.timeago[datetime]")?;
         let mut chapters: Vec<SChapter> = Vec::new();
         for row in doc.select(&row_selector) {
             let Some(link) = row.select(&link_selector).next() else {
                 continue;
             };
+            if link.attr("href").unwrap_or_default().matches('/').count() <= 2
+                || row.select(&date_selector).next().is_none()
+            {
+                continue;
+            }
+            let mut seen = std::collections::HashSet::new();
+            let scanlators = row
+                .select(&team_selector)
+                .map(jsoup_text)
+                .filter(|s| !s.is_empty() && seen.insert(s.clone()))
+                .collect();
             let name = row.select(&name_selector).next().map_or_default(jsoup_text);
             if name.is_empty() {
                 continue;
@@ -377,6 +435,11 @@ impl Vihentai {
                 name,
                 date_upload: parse_date(date),
                 chapter_number: -1.0,
+                scanlators,
+                stats: ext_common::api::ChapterStats {
+                    views: stat_value(row)?,
+                    likes: None,
+                },
                 scanlator: None,
                 memo: Map::new(),
                 ..Default::default()
@@ -447,11 +510,10 @@ impl Vihentai {
             update_strategy: UpdateStrategy::AlwaysUpdate,
             ..SManga::default()
         };
-        Ok(Some(
-            self.manga_update(manga, Vec::new(), true, false)
-                .await?
-                .manga,
-        ))
+        let doc = self
+            .fetch_document(&format!("{}{}", self.base_url(), manga.url))
+            .await?;
+        Ok(Some(Self::parse_details(&doc, &manga)?))
     }
 }
 
@@ -663,6 +725,101 @@ impl Source for Vihentai {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
     }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = &text[start..];
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let (digits, suffix) = raw.split_at(end);
+    let suffix = suffix
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric() && c != '_')
+        .next()?;
+    let scale = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1000.0,
+        "M" => 1_000_000.0,
+        "B" => 1_000_000_000.0,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * scale;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "Round a scaled site count to the nearest integer"
+    )]
+    Some(value.round() as i64)
+}
+
+fn info_row<'a>(doc: &'a Html, label: &str) -> Result<Option<ElementRef<'a>>, SourceError> {
+    let heading = parse_selector(":scope > span.font-semibold")?;
+    Ok(doc
+        .select(&parse_selector("div")?)
+        .find(|row| row.select(&heading).next().map(jsoup_text).as_deref() == Some(label)))
+}
+fn chip_names(doc: &Html, label: &str, css: &str) -> Result<Vec<String>, SourceError> {
+    let Some(row) = info_row(doc, label)? else {
+        return Ok(Vec::new());
+    };
+    let counts = parse_selector(".abbreviation-number")?;
+    Ok(row
+        .select(&parse_selector(css)?)
+        .map(|el| {
+            let mut name = jsoup_text(el);
+            for count in el.select(&counts) {
+                name = name.replace(&jsoup_text(count), "");
+            }
+            name.trim().to_owned()
+        })
+        .filter(|s| !s.is_empty())
+        .collect())
+}
+fn stat_value(row: ElementRef<'_>) -> Result<Option<i64>, SourceError> {
+    if let Some(el) = row.select(&parse_selector(".abbreviation-number")?).next() {
+        return Ok(el
+            .attr("abbreviation")
+            .and_then(|s| s.parse().ok())
+            .or_else(|| parse_count(&jsoup_text(el))));
+    }
+    Ok(row
+        .select(&parse_selector(":scope > span:not(.font-semibold)")?)
+        .next()
+        .and_then(|el| parse_count(&jsoup_text(el))))
+}
+fn details_extra(doc: &Html) -> Result<Vec<ext_common::api::ExtraInfo>, SourceError> {
+    let code = parse_selector("span.font-bold")?;
+    let date = parse_selector(":scope > span.timeago[datetime]")?;
+    Ok([
+        (
+            "Nhóm dịch",
+            Some(chip_names(doc, "Nhóm dịch:", "a[href^='/nhom-dich/']")?.join(", ")),
+        ),
+        (
+            "Code",
+            info_row(doc, "Code:")?
+                .and_then(|row| row.select(&code).next())
+                .map(jsoup_text),
+        ),
+        (
+            "Lần cuối",
+            info_row(doc, "Lần cuối:")?
+                .and_then(|row| row.select(&date).next())
+                .and_then(|el| el.attr("datetime"))
+                .map(str::to_owned),
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(label, value)| {
+        value
+            .filter(|s| !s.trim().is_empty())
+            .map(|value| ext_common::api::ExtraInfo {
+                label: label.into(),
+                value,
+            })
+    })
+    .collect())
 }
 
 #[cfg(test)]

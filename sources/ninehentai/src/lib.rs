@@ -175,23 +175,38 @@ impl NineHentai {
         manga.author = select_text(&info, "div.field-name:contains(Group:) a.tag")?
             .or_else(|| Some("Unknown circle".to_owned()));
         manga.genre = select_text(&info, "div.field-name:contains(Tag:) a.tag")?;
+        manga.genres = manga.effective_genres();
+        manga.extra_info.clear();
         let mut description = String::new();
         if let Some(alternative) = select_text(&info, "h2")? {
+            manga.alt_titles = vec![alternative.clone()];
             description.push_str("Alternative Title: ");
             description.push_str(&alternative);
             description.push_str("\n\n");
         }
         if let Some(pages) = select_text(&info, "div#info > div:contains(pages)")? {
+            manga.extra_info.push(ext_common::api::ExtraInfo {
+                label: "Pages".into(),
+                value: pages.clone(),
+            });
             description.push_str("Pages: ");
             description.push_str(&pages);
             description.push_str("\n\n");
         }
         if let Some(parody) = select_text(&info, "div.field-name:contains(Parody:) a.tag")? {
+            manga.extra_info.push(ext_common::api::ExtraInfo {
+                label: "Parody".into(),
+                value: parody.clone(),
+            });
             description.push_str("Parody: ");
             description.push_str(&parody);
             description.push_str("\n\n");
         }
         if let Some(category) = select_text(&info, "div.field-name:contains(Category:) a.tag")? {
+            manga.extra_info.push(ext_common::api::ExtraInfo {
+                label: "Category".into(),
+                value: category.clone(),
+            });
             description.push_str("Category: ");
             description.push_str(&category);
             description.push_str("\n\n");

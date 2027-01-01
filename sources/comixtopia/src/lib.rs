@@ -110,6 +110,7 @@ impl MangaFull {
         if let Some(original_name) = &self.original_name {
             let _formatted = writeln!(description, "**Оригінальна назва**: {original_name}");
         }
+        let mut rating = None;
         if let Some(ratings) = self.votes.as_ref().filter(|votes| !votes.is_empty()) {
             let count = ratings.len();
             let total: i64 = ratings.iter().map(|vote| i64::from(vote.rating)).sum();
@@ -119,11 +120,14 @@ impl MangaFull {
                 reason = "the rating average is printed with two decimals"
             )]
             let average = total as f64 / count as f64;
+            rating =
+                ext_common::metadata::rating_from_scale(average, 5.0, i32::try_from(count).ok());
             let _formatted = writeln!(
                 description,
                 "**Рейтинг**: {average:.2}/5 (Голосів: {count})"
             );
         }
+
         if let Some(release_year) = &self.release_year {
             let _formatted = writeln!(description, "**Рік випуску**: {release_year}");
         }
@@ -149,6 +153,20 @@ impl MangaFull {
             author: self.authors.as_ref().map(|authors| names(authors)),
             artist: self.publishers.as_ref().map(|publishers| names(publishers)),
             genre: Some(genre.join(", ")),
+            genres: genre,
+            alt_titles: self.original_name.iter().cloned().collect(),
+            rating,
+            extra_info: [("Рік випуску", self.release_year.clone())]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
             status: match self.comic_status.as_str() {
                 "ongoing" => 1,
                 "finished" => 2,
@@ -182,6 +200,13 @@ impl ChapterDto {
         SChapter {
             url: self.id.to_string(),
             name: format!("Розділ #{}", self.issue_no),
+            number: Some(ext_common::metadata::chapter_number_string(f64::from(
+                self.issue_no,
+            ))),
+            scanlators: Some(self.translator.clone())
+                .filter(|s| !s.trim().is_empty())
+                .into_iter()
+                .collect(),
             chapter_number: chapter_number_f32(self.issue_no),
             date_upload: DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
@@ -515,11 +540,17 @@ impl Source for ComixTopia {
         let mut details = data.to_smanga();
         details.initialized = true;
         let mut chapters = data.to_schapters(&manga.url);
+        let number = |chapter: &SChapter| {
+            chapter
+                .number
+                .as_deref()
+                .and_then(|s| s.parse::<f64>().ok())
+                .filter(|n| n.is_finite())
+                .unwrap_or(f64::NEG_INFINITY)
+        };
         chapters.sort_by(|left, right| {
-            right
-                .chapter_number
-                .partial_cmp(&left.chapter_number)
-                .unwrap_or(std::cmp::Ordering::Equal)
+            number(right)
+                .total_cmp(&number(left))
                 .then_with(|| right.date_upload.cmp(&left.date_upload))
         });
         Ok(MangaUpdate {

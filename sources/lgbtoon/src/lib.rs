@@ -126,6 +126,9 @@ fn to_smanga(title: &TitleDto) -> SManga {
         thumbnail_url: title.poster.clone(),
         author: join_names(&title.authors),
         artist: join_names(&title.artists),
+        alt_titles: title.alt_titles.clone(),
+        genres: genre_text(title)
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
         genre: genre_text(title),
         description: markdown.build(),
         status: status_code(title.status.as_deref()),
@@ -137,6 +140,8 @@ fn to_schapter(chapter: &ChapterDto, manga_url: &str) -> SChapter {
     SChapter {
         url: format!("{manga_url}/chapter/{}", chapter.id),
         name: chapter_name(chapter),
+        number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+        scanlators: chapter.source.iter().cloned().collect(),
         chapter_number: chapter_number(chapter.number),
         scanlator: chapter.source.clone(),
         date_upload: chapter_timestamp(&chapter.id),

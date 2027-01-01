@@ -106,7 +106,11 @@ fn status_code(label: Option<&str>) -> i32 {
     }
 }
 
-fn description(doc: &Html, base: &Url, title: &str) -> Result<Option<String>, SourceError> {
+fn description(
+    doc: &Html,
+    base: &Url,
+    title: &str,
+) -> Result<(Option<String>, Vec<String>), SourceError> {
     let mut markdown = MarkdownDescription::default();
     if let Some(synopsis) = first(doc, "#sinopsis")? {
         markdown.description_html(&synopsis.html(), base.as_str(), false);
@@ -118,11 +122,12 @@ fn description(doc: &Html, base: &Url, title: &str) -> Result<Option<String>, So
         .map(str::to_owned)
         .collect();
     markdown.alt_titles(&alt_titles, "Alternative Names");
-    Ok(markdown.build())
+    Ok((markdown.build(), alt_titles))
 }
 
 pub(crate) fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = first_text(doc, "h1")?.ok_or_else(|| missing("h1"))?;
+    let (description, alt_titles) = description(doc, base, &title)?;
     let genres: Vec<String> = select_all(doc, "a.chip[href*='genero=']")?
         .into_iter()
         .map(text)
@@ -132,11 +137,13 @@ pub(crate) fn details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let status_label = first_text(doc, ".chip-active")?;
     Ok(SManga {
         url: String::new(),
-        title: Some(title.clone()),
+        title: Some(title),
         artist: None,
         author: first_text(doc, "h1 + p")?,
-        description: description(doc, base, &title)?,
+        description,
+        alt_titles,
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status: status_code(status_label.as_deref()),
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -158,6 +165,14 @@ pub(crate) fn chapters(doc: &Html, base: &Url, now_ms: i64) -> Result<Vec<SChapt
             url: strip_domain(&absolute(base, link.value().attr("href"))),
             name,
             date_upload: relative_date(uploaded.as_deref(), now_ms),
+            number: Some(ext_common::metadata::chapter_number_string(
+                link.value()
+                    .attr("data-num")
+                    .unwrap_or_default()
+                    .trim()
+                    .parse::<f64>()
+                    .unwrap_or(f64::NAN),
+            )),
             chapter_number: link
                 .value()
                 .attr("data-num")

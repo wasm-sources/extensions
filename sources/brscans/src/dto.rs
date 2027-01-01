@@ -101,6 +101,12 @@ impl ManhwaDto {
         SManga {
             url: format!("/manga/{}", self.id),
             title: Some(self.title.clone()),
+            alt_titles: self
+                .original_title
+                .iter()
+                .filter(|s| !same_text(s, &self.title))
+                .cloned()
+                .collect(),
             description: build_description(
                 self.description.as_deref(),
                 self.original_title.as_deref(),
@@ -127,6 +133,7 @@ impl ChapterDto {
             url: format!("{manga_url}/chapter/{}?variant={}", self.id, variant.key()),
             name: self.title.clone(),
             chapter_number: -1.0,
+            scanlators: vec![variant.label().to_owned()],
             scanlator: Some(variant.label().to_owned()),
             date_upload: self.created_at.as_deref().map_or(0, parse_instant),
             memo: serde_json::Map::new(),

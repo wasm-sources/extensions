@@ -313,6 +313,22 @@ fn parse_manga(doc: &Html, base: &str) -> Result<SManga, SourceError> {
         } else {
             Some(genre.join(", "))
         },
+        genres: genre,
+        extra_info: [
+            ("Paródia", Some(post_item(doc, "Paródia")?.join(", "))),
+            ("Cor", Some(post_item(doc, "Cor")?.join(", "))),
+            ("Tradutor", Some(post_item(doc, "Tradutor")?.join(", "))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect(),
         description: description.build(),
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,

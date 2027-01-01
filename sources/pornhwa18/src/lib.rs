@@ -87,6 +87,12 @@ fn manga(v: &Value, details: bool) -> SManga {
             genres.push(g);
         }
         m.genre = Some(genres.join(", "));
+        m.genres = m.effective_genres();
+        m.original_language = v["type"]
+            .as_str()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
+        m.alt_titles = v["alter"].as_str().map(str::to_owned).into_iter().collect();
         let mut description = string(v, "synopsis");
         let alter = string(v, "alter");
         if !alter.trim().is_empty() {
@@ -123,6 +129,7 @@ fn chapters(v: &Value) -> Vec<SChapter> {
             let mut chapter = SChapter {
                 url: c["id"].to_string(),
                 name: format!("Chapter {number}"),
+                number: Some(ext_common::metadata::chapter_number_string(n)),
                 chapter_number: number.parse().unwrap_or(-1.0),
                 date_upload: date,
                 ..SChapter::default()

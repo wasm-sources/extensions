@@ -159,6 +159,21 @@ impl SeriesDetailsDto {
             author: Some(author),
             artist: Some(artist),
             description: description.build(),
+            alt_titles: self.alt_titles.iter().map(|t| t.text.clone()).collect(),
+            genres: self
+                .genres
+                .iter()
+                .map(|key| titlecase(&key.replace('-', " ")))
+                .collect(),
+            external_links: self
+                .official
+                .iter()
+                .map(|l| ext_common::api::ExternalLink {
+                    label: l.label.clone(),
+                    url: l.url.clone(),
+                    language: None,
+                })
+                .collect(),
             genre: Some(
                 self.genres
                     .iter()
@@ -170,7 +185,7 @@ impl SeriesDetailsDto {
                 "ongoing" => 1,
                 "completed" => 2,
                 "hiatus" => 6,
-                "dropped" => 5,
+                "dropped" => 7,
                 "licensed" => 3,
                 _ => 0,
             },
@@ -221,6 +236,10 @@ impl ChapterDto {
         SChapter {
             url: format!("{slug}/{}", self.number),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.number.parse::<f64>().unwrap_or(f64::NAN),
+            )),
+            scanlators: self.groups.clone(),
             chapter_number,
             scanlator: Some(self.groups.join(", ")),
             date_upload: DateTime::parse_from_rfc3339(&self.published)

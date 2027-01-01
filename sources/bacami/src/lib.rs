@@ -210,6 +210,8 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         thumbnail_url,
         author,
         genre: (!genre.is_empty()).then(|| genre.join(", ")),
+        genres: genre,
+        alt_titles: vec![alt_title],
         description: Some(description),
         status: parse_status(doc)?,
         initialized: true,
@@ -247,7 +249,19 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
             name,
-            chapter_number,
+            number: Some(ext_common::metadata::chapter_number_string(
+                if chapter_number < 0.0 {
+                    f64::NAN
+                } else {
+                    chapter_number
+                },
+            )),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter number is f32"
+            )]
+            chapter_number: chapter_number as f32,
             date_upload: parse_date(&date),
             ..SChapter::default()
         });
@@ -255,14 +269,14 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
     Ok(chapters)
 }
 
-fn chapter_number(name: &str) -> f32 {
+fn chapter_number(name: &str) -> f64 {
     let Ok(regex) = Regex::new(r"(?i)(?:Chapter|Ch\.)\s+([0-9]+(?:\.[0-9]+)?)") else {
         return -1.0;
     };
     regex
         .captures(name)
         .and_then(|captures| captures.get(1))
-        .and_then(|matched| matched.as_str().parse::<f32>().ok())
+        .and_then(|matched| matched.as_str().parse::<f64>().ok())
         .unwrap_or(-1.0)
 }
 
@@ -528,10 +542,10 @@ mod tests {
 
     #[test]
     fn reads_the_chapter_number_from_the_name() {
-        assert!((chapter_number("Chapter 1201") - 1201.0).abs() < f32::EPSILON);
-        assert!((chapter_number("ch. 12.5") - 12.5).abs() < f32::EPSILON);
-        assert!((chapter_number("Chapter 1201 - Lanjut") - 1201.0).abs() < f32::EPSILON);
-        assert!((chapter_number("Prolog") + 1.0).abs() < f32::EPSILON);
+        assert!((chapter_number("Chapter 1201") - 1201.0).abs() < f64::EPSILON);
+        assert!((chapter_number("ch. 12.5") - 12.5).abs() < f64::EPSILON);
+        assert!((chapter_number("Chapter 1201 - Lanjut") - 1201.0).abs() < f64::EPSILON);
+        assert!((chapter_number("Prolog") + 1.0).abs() < f64::EPSILON);
     }
 
     #[test]

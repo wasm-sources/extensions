@@ -201,6 +201,19 @@ impl Manga {
         SManga {
             author,
             description,
+            genres: self.categories.clone(),
+            alt_titles: self.alt_names.clone(),
+            extra_info: [("Yayın yılı", self.release_year.map(|v| v.to_string()))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
             genre: (!genre.is_empty()).then_some(genre),
             status,
             initialized: true,
@@ -289,6 +302,10 @@ impl ChapterDto {
                 },
                 name: name.clone(),
                 date_upload,
+                number: Some(ext_common::metadata::chapter_number_string(
+                    number.parse::<f64>().unwrap_or(f64::NAN),
+                )),
+                scanlators: version.user.iter().map(|u| u.username.clone()).collect(),
                 chapter_number,
                 scanlator: version.user.map(|user| user.username),
                 memo: Map::new(),

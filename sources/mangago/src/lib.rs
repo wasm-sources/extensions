@@ -162,6 +162,26 @@ impl Mangago {
         description.field("Released", released.as_deref());
         description.description(summary.as_deref());
         description.alt_titles(&alt_names);
+        manga.alt_titles = alt_names;
+        manga.genres = manga.effective_genres();
+        manga.rating = rating.and_then(|v| {
+            ext_common::metadata::rating_from_scale(
+                v,
+                10.0,
+                votes.and_then(|n| i32::try_from(n).ok()),
+            )
+        });
+        manga.extra_info = [("Released", released)]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect();
         manga.description = description.build();
         Ok(manga)
     }
@@ -285,6 +305,7 @@ impl Mangago {
                 url: stable_chapter_id(date, &name, scanlator.as_deref()),
                 name,
                 chapter_number: -1.0,
+                scanlators: vec![scanlator.clone().unwrap_or_else(|| "Unknown".to_owned())],
                 scanlator: Some(scanlator.unwrap_or_else(|| "Unknown".to_owned())),
                 date_upload: date,
                 memo,

@@ -96,7 +96,9 @@ impl HentaiBox {
         let (doc, base) = self.get_doc(url.as_str()).await?;
         let mut mangas = Vec::new();
         for card in doc.select(&parse_selector(".cards .card")?) {
-            mangas.push(card_to_smanga(card, &base)?);
+            if let Some(manga) = card_to_smanga(card, &base)? {
+                mangas.push(manga);
+            }
         }
         Ok(MangasPage {
             mangas,
@@ -146,16 +148,18 @@ impl HentaiBox {
 }
 
 fn strip_domain(url: &str) -> String {
-    url.strip_prefix(BASE_URL).unwrap_or(url).to_owned()
+    Url::parse(url).map_or_else(|_| url.to_owned(), |u| u.path().to_owned())
 }
 
-fn card_to_smanga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceError> {
-    let link = card
-        .select(&parse_selector(".card-body h3 a")?)
-        .next()
-        .ok_or_else(|| SourceError::Other("missing card link".to_owned()))?;
-    Ok(SManga {
-        url: strip_domain(&abs_url(base, link, "href")),
+fn card_to_smanga(card: ElementRef<'_>, base: &Url) -> Result<Option<SManga>, SourceError> {
+    let Some(link) = card.select(&parse_selector(".card-body h3 a")?).next() else {
+        return Ok(None);
+    };
+    let Ok(url) = Url::parse(&abs_url(base, link, "href")) else {
+        return Ok(None);
+    };
+    Ok(Some(SManga {
+        url: url.path().to_owned(),
         title: Some(jsoup_text(link)),
         thumbnail_url: card
             .select(&parse_selector(".card-img img")?)
@@ -163,7 +167,7 @@ fn card_to_smanga(card: ElementRef<'_>, base: &Url) -> Result<SManga, SourceErro
             .map(|image| abs_url(base, image, "src")),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         ..SManga::default()
-    })
+    }))
 }
 
 fn fact(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
@@ -194,6 +198,12 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .select(&parse_selector(".detail-cover img")?)
         .next()
         .map(|image| abs_url(base, image, "src"));
+    let mut seen = std::collections::HashSet::new();
+    let genres: Vec<_> = doc
+        .select(&parse_selector(".detail-body a.chip, .detail-head a.chip")?)
+        .map(jsoup_text)
+        .filter(|s| !s.is_empty() && seen.insert(s.clone()))
+        .collect();
     let author = fact(doc, "Tác giả")?.filter(|author| author != UNKNOWN_AUTHOR);
     let genre = {
         let chips: Vec<String> = doc
@@ -225,6 +235,30 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         title: Some(title),
         thumbnail_url,
         author,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        genres,
+        stats: ext_common::api::MangaStats {
+            views: fact(doc, "Lượt xem")?.as_deref().and_then(parse_count),
+            ..Default::default()
+        },
+        content_rating: Some(ext_common::api::ContentRating::Adults),
+        extra_info: [
+            ("Số chương", fact(doc, "Số chương")?),
+            ("Cập nhật", fact(doc, "Cập nhật")?),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.into(),
+                    value,
+                })
+        })
+        .collect(),
         genre,
         description,
         status,
@@ -290,6 +324,13 @@ fn parse_chapters(doc: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>, Sou
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                item.attr("data-n")
+                    .unwrap_or_default()
+                    .trim()
+                    .parse::<f64>()
+                    .unwrap_or(f64::NAN),
+            )),
             chapter_number: item
                 .attr("data-n")
                 .and_then(|number| number.parse::<f32>().ok())
@@ -382,6 +423,27 @@ impl Source for HentaiBox {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if let Ok(url) = Url::parse(query.trim()) {
+            let base_url = BASE_URL;
+            let mut segments = url.path_segments().into_iter().flatten();
+            let mut mangas = Vec::new();
+            if url.host_str()
+                == Url::parse(base_url)
+                    .ok()
+                    .and_then(|u| u.host_str().map(str::to_owned))
+                    .as_deref()
+                && segments.next() == Some("truyen")
+                && let Some(slug) = segments.next().filter(|s| !s.trim().is_empty())
+            {
+                let path = format!("/truyen/{slug}");
+                let (doc, base) = self.get_doc(&format!("{base_url}{path}")).await?;
+                mangas.push(parse_details(&doc, &base, &path)?);
+            }
+            return Ok(MangasPage {
+                mangas,
+                has_next_page: false,
+            });
+        }
         if !query.trim().is_empty() {
             let mut url = Url::parse(&format!("{BASE_URL}/tim-kiem"))
                 .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
@@ -463,6 +525,32 @@ impl Source for HentaiBox {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
     }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = &text[start..];
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let (digits, suffix) = raw.split_at(end);
+    let suffix = suffix
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric() && c != '_')
+        .next()?;
+    let scale = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1000.0,
+        "M" => 1_000_000.0,
+        "B" => 1_000_000_000.0,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * scale;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "Round a scaled site count to the nearest integer"
+    )]
+    Some(value.round() as i64)
 }
 
 #[cfg(test)]

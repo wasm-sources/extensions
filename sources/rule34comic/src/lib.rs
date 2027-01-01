@@ -426,6 +426,20 @@ impl Source for Rule34Comic {
             artist: artist.clone(),
             author: artist,
             description: description.build(),
+            extra_info: [("Categories", Some(categories.join(", ")))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
+            genres: genre
+                .as_deref()
+                .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
             genre,
             status: 2,
             thumbnail_url,

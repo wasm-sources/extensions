@@ -111,7 +111,7 @@ struct ChapterListDto {
 
 #[derive(Deserialize)]
 struct ChapterDto {
-    number: f32,
+    number: f64,
     #[serde(rename = "createdAt")]
     created_at: Option<String>,
 }
@@ -238,7 +238,7 @@ fn detail_manga(detail: &MangaDetailDto) -> SManga {
         .info(type_label.as_deref())
         .separator()
         .description_html(detail.description.as_deref())
-        .alt_titles(alt_titles)
+        .alt_titles(alt_titles.iter().copied())
         .build();
     SManga {
         url: detail.slug.clone(),
@@ -247,6 +247,17 @@ fn detail_manga(detail: &MangaDetailDto) -> SManga {
         description,
         author: metadata.map(|metadata| join(&metadata.author)),
         artist: metadata.map(|metadata| join(&metadata.artist)),
+        alt_titles: alt_titles.into_iter().map(str::to_owned).collect(),
+        original_language: detail
+            .manga_type
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        rating: score.and_then(|v| ext_common::metadata::rating_from_scale(v, 10.0, None)),
+        genres: metadata
+            .into_iter()
+            .flat_map(|m| m.genre.iter().map(|g| g.name.clone()))
+            .collect(),
         genre: metadata.map(|metadata| join(&metadata.genre)),
         status: match detail.status.as_deref() {
             Some("ONGOING") => 1,
@@ -274,7 +285,13 @@ fn chapter_entry(detail: &ChapterDto, manga_slug: &str) -> SChapter {
     SChapter {
         url: format!("/manga/{manga_slug}/chapter-{number}"),
         name: format!("Chapter {number}"),
-        chapter_number: detail.number,
+        number: Some(ext_common::metadata::chapter_number_string(detail.number)),
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "The legacy chapter number is f32"
+        )]
+        chapter_number: detail.number as f32,
         scanlator: None,
         date_upload: detail
             .created_at

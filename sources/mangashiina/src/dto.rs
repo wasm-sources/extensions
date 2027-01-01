@@ -111,6 +111,8 @@ impl DetailsDto {
             thumbnail_url: self.portada.clone(),
             description: (!sections.is_empty()).then(|| sections.join("\n\n")),
             genre: (!genre_names.is_empty()).then(|| genre_names.join(", ")),
+            genres: genre_names,
+            alt_titles: self.titulo_original.iter().cloned().collect(),
             status: match self
                 .status
                 .as_deref()
@@ -138,10 +140,14 @@ impl ChapterDto {
     pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.id.to_string(),
-            name: if self.is_paid {
-                format!("🔒 {}", self.title)
+            name: self.title.clone(),
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number,
+            )),
+            content_access: if self.is_paid {
+                ext_common::api::ContentAccess::Locked
             } else {
-                self.title.clone()
+                ext_common::api::ContentAccess::Open
             },
             chapter_number: self.chapter_number as f32,
             date_upload: self

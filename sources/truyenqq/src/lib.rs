@@ -158,19 +158,8 @@ fn abs_url(base: &Url, element: ElementRef<'_>, attr: &str) -> Option<String> {
 
 fn path_without_domain(raw: &str) -> String {
     Url::parse(raw).map_or_else(
-        |_| raw.to_owned(),
-        |url| {
-            let mut out = url.path().to_owned();
-            if let Some(query) = url.query() {
-                out.push('?');
-                out.push_str(query);
-            }
-            if let Some(fragment) = url.fragment() {
-                out.push('#');
-                out.push_str(fragment);
-            }
-            out
-        },
+        |_| raw.split(['?', '#']).next().unwrap_or(raw).to_owned(),
+        |url| url.path().to_owned(),
     )
 }
 
@@ -326,9 +315,40 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .collect::<Vec<_>>()
         .join(" ");
 
+    let mut seen = std::collections::HashSet::new();
+    let genres: Vec<_> = doc
+        .select(&genre_sel)
+        .map(el_text)
+        .filter(|s| !s.is_empty() && seen.insert(s.clone()))
+        .collect();
+    let alt_titles = alternative_titles(info, &title)?;
     Ok(SManga {
         title: Some(title),
         author: Some(author),
+        alt_titles,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        genres,
+        content_rating: match info_value(doc, "Độ tuổi")?.as_deref() {
+            Some("18+" | "19+") => Some(ext_common::api::ContentRating::Adults),
+            Some("16+" | "13+") => Some(ext_common::api::ContentRating::Teen),
+            Some("All") => Some(ext_common::api::ContentRating::Everyone),
+            _ => None,
+        },
+        stats: ext_common::api::MangaStats {
+            views: info_value(doc, "Lượt xem")?
+                .as_deref()
+                .and_then(parse_count),
+            likes: info_value(doc, "Lượt thích")?
+                .as_deref()
+                .and_then(parse_count),
+            followers: info_value(doc, "Lượt theo dõi")?
+                .as_deref()
+                .and_then(parse_count),
+        },
+        extra_info: extra_info(doc)?,
         genre: Some(genre),
         description: Some(description),
         thumbnail_url,
@@ -343,6 +363,7 @@ fn parse_chapter_list(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
     let anchor_sel = selector("a")?;
     let time_sel = selector(".time-chap")?;
 
+    let teams = scanlators(doc)?;
     let mut chapters = Vec::new();
     for element in doc.select(&item_sel) {
         let Some(anchor) = element.select(&anchor_sel).next() else {
@@ -361,6 +382,7 @@ fn parse_chapter_list(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             .join(" ");
         chapters.push(SChapter {
             url: path_without_domain(href),
+            scanlators: teams.clone(),
             name,
             date_upload: parse_dd_mm_yyyy(&time_text),
             ..SChapter::default()
@@ -666,7 +688,10 @@ impl Source for TruyenQQ {
         let page_url = join_base(&base_url, &manga.url);
         let (doc, base) = self.get_doc(&page_url).await?;
         let manga = if fetch_details {
-            parse_manga_details(&doc, &base)?
+            SManga {
+                memo: manga.memo,
+                ..parse_manga_details(&doc, &base)?
+            }
         } else {
             manga
         };
@@ -736,4 +761,85 @@ impl Source for TruyenQQ {
     async fn fetch_thumbnail(&self, url: &str) -> Result<Fetched, SourceError> {
         self.fetch_to_file(url).await
     }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = &text[start..];
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let (digits, suffix) = raw.split_at(end);
+    let suffix = suffix
+        .trim_start()
+        .split(|c: char| !c.is_alphanumeric() && c != '_')
+        .next()?;
+    let scale = match suffix.to_ascii_uppercase().as_str() {
+        "K" => 1000.0,
+        "M" => 1_000_000.0,
+        "B" => 1_000_000_000.0,
+        _ => return digits.replace([',', '.'], "").parse().ok(),
+    };
+    let value = digits.replace(',', ".").parse::<f64>().ok()? * scale;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "Round a scaled site count to the nearest integer"
+    )]
+    Some(value.round() as i64)
+}
+
+fn scanlators(doc: &Html) -> Result<Vec<String>, SourceError> {
+    let raw = info_value(doc, "Nhóm dịch")?.unwrap_or_default();
+    let mut seen = std::collections::HashSet::new();
+    Ok(raw
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && seen.insert(*s))
+        .map(str::to_owned)
+        .collect())
+}
+fn info_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
+    let names = selector("p.name")?;
+    let values = selector("p:not(.name)")?;
+    Ok(doc
+        .select(&selector(".list-info li")?)
+        .find(|el| el.select(&names).next().map(el_text).as_deref() == Some(label))
+        .and_then(|row| row.select(&values).next())
+        .map(el_text)
+        .filter(|s| !s.is_empty()))
+}
+fn alternative_titles(
+    info: scraper::ElementRef<'_>,
+    title: &str,
+) -> Result<Vec<String>, SourceError> {
+    let other = info
+        .select(&selector("li.othername .other-name")?)
+        .next()
+        .map_or_default(el_text);
+    let mut seen = std::collections::HashSet::new();
+    let title = title.to_lowercase();
+    Ok(other
+        .split([';', ','])
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && s.to_lowercase() != title && seen.insert(*s))
+        .map(str::to_owned)
+        .collect())
+}
+fn extra_info(doc: &Html) -> Result<Vec<ext_common::api::ExtraInfo>, SourceError> {
+    Ok([
+        ("Nhóm dịch", Some(scanlators(doc)?.join(", "))),
+        ("Ngày tạo", info_value(doc, "Ngày tạo")?),
+        ("Tổng số chap", info_value(doc, "Tổng số chap")?),
+    ]
+    .into_iter()
+    .filter_map(|(label, value)| {
+        value
+            .filter(|s| !s.trim().is_empty())
+            .map(|value| ext_common::api::ExtraInfo {
+                label: label.into(),
+                value,
+            })
+    })
+    .collect())
 }

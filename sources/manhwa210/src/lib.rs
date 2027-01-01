@@ -438,12 +438,24 @@ impl Source for Manhwa210 {
             .map(jsoup_text)
             .map_or(0, |text| status_code(&text.to_lowercase()));
         let author = links_text(info_row(&doc, "Artist"));
+        let alt_selector = parse_selector("span:not(.text-gray-500)")?;
         let details = SManga {
             url: manga.url.clone(),
             title: Some(title),
             thumbnail_url: doc.select(&cover_sel).next().and_then(background_image),
             author: author.clone(),
             artist: author,
+            alt_titles: info_row(&doc, "Alt name")
+                .and_then(|row| row.select(&alt_selector).next())
+                .map(jsoup_text)
+                .map_or_else(Vec::new, |s| {
+                    s.split(" / ")
+                        .filter(|v| *v != "N/A")
+                        .map(str::to_owned)
+                        .collect()
+                }),
+            genres: links_text(info_row(&doc, "Genres"))
+                .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
             genre: links_text(info_row(&doc, "Genres")),
             status,
             description: description(&doc)?,

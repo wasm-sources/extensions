@@ -290,11 +290,20 @@ impl Kanman {
     async fn update(&self, manga: &SManga) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.document(&Self::manga_url(manga)).await?;
         let meta = |property: &str| meta_content(&doc, property);
+        let update_selector = parse_selector(".update-date")?;
         let intro = doc.select(&parse_selector("div.mhjj")?).next();
         let title = doc
             .select(&parse_selector("div.description h1.title")?)
             .next()
             .ok_or_else(|| SourceError::Other("Missing manga title".to_owned()))?;
+        let genres: Vec<_> = meta("novel:category")
+            .as_deref()
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
         let details = SManga {
             url: manga.url.clone(),
             title: Some(jsoup_text(title)),
@@ -304,17 +313,19 @@ impl Kanman {
                 .and_then(|element| attr_abs_url(&base, element, "content")),
             artist: None,
             author: meta("novel:author").filter(|author| !author.trim().is_empty()),
-            description: description(intro, &base),
-            genre: meta("novel:category")
-                .map(|categories| {
-                    categories
-                        .split(',')
-                        .map(str::trim)
-                        .filter(|category| !category.is_empty())
-                        .collect::<Vec<_>>()
-                        .join(", ")
+            extra_info: intro
+                .and_then(|el| el.select(&update_selector).next())
+                .map(jsoup_text)
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: "更新".into(),
+                    value,
                 })
-                .filter(|genre| !genre.is_empty()),
+                .into_iter()
+                .collect(),
+            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genres,
+            description: description(intro, &base),
             status: match meta("novel:status").as_deref() {
                 Some("连载") => ONGOING_STATUS,
                 Some("完结") => COMPLETED_STATUS,
@@ -353,6 +364,11 @@ impl Kanman {
             chapters.push(SChapter {
                 url: href.path().to_owned(),
                 name: format!("{prefix}{}", jsoup_text(name)),
+                content_access: if is_locked {
+                    ext_common::api::ContentAccess::Locked
+                } else {
+                    ext_common::api::ContentAccess::Open
+                },
                 chapter_number: -1.0,
                 scanlator: None,
                 date_upload: 0,

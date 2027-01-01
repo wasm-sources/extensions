@@ -230,15 +230,15 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .filter(|value| !value.is_empty());
     let status = parse_status(doc)?;
     let mut description = MarkdownDescription::default();
-    description.rating(
-        doc.select(&parse_selector(".fx-stats [data-rt-score]")?)
-            .next()
-            .and_then(|element| jsoup_text(element).parse::<f64>().ok()),
-        5.0,
-        doc.select(&parse_selector(".fx-stats [data-rt-votes]")?)
-            .next()
-            .and_then(|element| jsoup_text(element).parse::<i64>().ok()),
-    );
+    let score = doc
+        .select(&parse_selector(".fx-stats [data-rt-score]")?)
+        .next()
+        .and_then(|element| jsoup_text(element).parse::<f64>().ok());
+    let votes = doc
+        .select(&parse_selector(".fx-stats [data-rt-votes]")?)
+        .next()
+        .and_then(|element| jsoup_text(element).parse::<i64>().ok());
+    description.rating(score, 5.0, votes);
     let kind = detail_value(doc, "Tipo")?;
     let published = detail_value(doc, "Publicado")?;
     description.info(&[kind.as_deref(), published.as_deref()]);
@@ -264,6 +264,32 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         url: manga_url.to_owned(),
         title: Some(title),
         thumbnail_url,
+        alt_titles: alt,
+        genres: genre
+            .as_deref()
+            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
+        original_language: kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        rating: score.and_then(|s| {
+            ext_common::metadata::rating_from_scale(
+                s,
+                5.0,
+                votes.and_then(|n| i32::try_from(n).ok()),
+            )
+        }),
+        extra_info: [("Publicado", published), ("Scan", Some(scan.join(", ")))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.into(),
+                        value,
+                    })
+            })
+            .collect(),
         genre,
         description: description.build(),
         status,
@@ -281,16 +307,12 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 .split_ascii_whitespace()
                 .any(|class| class == "is-locked")
         });
-        let chapter_name = element
+        let name = element
             .select(&parse_selector(".chapter-copy strong")?)
             .next()
             .map(jsoup_text)
             .ok_or_else(|| SourceError::Other("missing chapter name".to_owned()))?;
-        let name = if locked {
-            format!("🔒 {chapter_name}")
-        } else {
-            chapter_name
-        };
+
         let date_upload = date_from_title(
             element
                 .select(&parse_selector(".chapter-date")?)
@@ -310,6 +332,20 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, element, "href")),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                element
+                    .attr("data-number")
+                    .unwrap_or_default()
+                    .trim()
+                    .parse::<f64>()
+                    .unwrap_or(f64::NAN),
+            )),
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
+            scanlators: scanlator.iter().cloned().collect(),
             chapter_number: element
                 .attr("data-number")
                 .and_then(|number| number.parse::<f32>().ok())

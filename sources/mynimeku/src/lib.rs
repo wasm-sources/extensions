@@ -270,7 +270,12 @@ impl MyNimeku {
         if let Some(comic_type) = table_value(doc, &selectors, "Type") {
             genres.push(comic_type);
         }
+        manga.original_language = table_value(doc, &selectors, "Type")
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
         manga.genre = join_genres(&genres);
+        manga.genres = genres;
         manga.status = match table_value(doc, &selectors, "Status") {
             Some(status) if status.eq_ignore_ascii_case("on-going") => 1,
             Some(status) if status.eq_ignore_ascii_case("completed") => 2,
@@ -281,6 +286,7 @@ impl MyNimeku {
         let mut description = MarkdownDescription::new();
         description.description(doc.select(&selectors.entry).next(), base);
         description.alt_titles(&alt_titles);
+        manga.alt_titles = alt_titles;
         manga.description = description.build();
         Ok(())
     }
@@ -304,6 +310,13 @@ impl MyNimeku {
             chapters.push(SChapter {
                 url: strip_domain(&abs_url(base, link, "href")),
                 name: strip_suffix(&jsoup_text(title), " Bahasa Indonesia"),
+                number: Some(ext_common::metadata::chapter_number_string(
+                    row.attr("data-chapter-number")
+                        .unwrap_or_default()
+                        .trim()
+                        .parse::<f64>()
+                        .unwrap_or(f64::NAN),
+                )),
                 chapter_number: row
                     .attr("data-chapter-number")
                     .and_then(|value| value.trim().parse::<f32>().ok())

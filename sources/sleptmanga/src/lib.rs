@@ -112,6 +112,13 @@ impl SeriesDto {
             thumbnail_url,
             author: self.owner.as_ref().and_then(|owner| owner.username.clone()),
             description: self.description.clone(),
+            genres: self.genres.clone(),
+            original_language: manga
+                .url
+                .split('/')
+                .nth(1)
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
             genre: Some(self.genres.join(", ")),
             status: parse_status(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -145,7 +152,7 @@ struct OwnerDto {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct SeriesChapterDto {
-    number: f32,
+    number: f64,
     chapter_title: Option<String>,
     created_at: Option<String>,
 }
@@ -161,7 +168,13 @@ impl SeriesChapterDto {
         SChapter {
             url: format!("{encoded_path}/{number}"),
             name,
-            chapter_number: self.number,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter number is f32"
+            )]
+            chapter_number: self.number as f32,
             scanlator: None,
             date_upload: parse_instant(
                 self.created_at
@@ -462,7 +475,7 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-fn number_text(number: f32) -> String {
+fn number_text(number: f64) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
 }

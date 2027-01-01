@@ -112,6 +112,18 @@ impl Comic {
             .filter(|alias| !alias.is_empty() && *alias != self.name)
             .collect();
         description.alt_titles(&aliases, "別名");
+        manga.alt_titles = aliases;
+        manga.genres = manga.effective_genres();
+        manga.original_language = self
+            .region
+            .as_ref()
+            .and_then(|r| match r.display.as_str() {
+                "日本" => Some("ja"),
+                "韓國" | "韩国" => Some("ko"),
+                "中國" | "中国" => Some("zh"),
+                _ => None,
+            })
+            .map(str::to_owned);
         manga.description = description.build();
         manga
     }

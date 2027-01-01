@@ -194,10 +194,17 @@ impl AstraManga {
                 );
             }
         }
+        let number = |chapter: &SChapter| {
+            chapter
+                .number
+                .as_deref()
+                .and_then(|s| s.parse::<f64>().ok())
+                .filter(|n| n.is_finite())
+                .unwrap_or(f64::NEG_INFINITY)
+        };
         chapters.sort_by(|left, right| {
-            right
-                .chapter_number
-                .total_cmp(&left.chapter_number)
+            number(right)
+                .total_cmp(&number(left))
                 .then_with(|| right.date_upload.cmp(&left.date_upload))
         });
         Ok(chapters)

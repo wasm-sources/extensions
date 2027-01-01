@@ -295,6 +295,18 @@ impl Xsnvshen {
             title: Some(title),
             thumbnail_url,
             author,
+            genres,
+            extra_info: [("照片", photos.as_ref().map(|v| format!("{v} 张")))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.into(),
+                            value,
+                        })
+                })
+                .collect(),
             genre,
             description,
             status: 2,
@@ -305,6 +317,7 @@ impl Xsnvshen {
         let chapter = SChapter {
             url: String::new(),
             name: photos.map_or_else(|| "图集".to_owned(), |photos| format!("共 {photos} 张")),
+            number: Some("1".into()),
             chapter_number: 1.0,
             date_upload: date.unwrap_or(0),
             scanlator: None,

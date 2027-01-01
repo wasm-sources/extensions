@@ -333,6 +333,7 @@ impl Source for Zazhimi {
         let chapter = SChapter {
             url: format!("/show.php?a={}", item.id),
             name: "全本".to_owned(),
+            number: Some("1".into()),
             chapter_number: 1.0,
             scanlator: None,
             date_upload: 0,

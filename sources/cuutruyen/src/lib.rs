@@ -311,27 +311,31 @@ impl Source for Cuutruyen {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        fetch_details: bool,
+        _fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let base = self.base();
         let manga_id = manga.url.rsplit('/').next().unwrap_or_default().to_owned();
-        let details = if fetch_details {
-            let response: MangaDetailResponse = self
-                .read(&format!("{base}/api/v2/mangas/{manga_id}"))
-                .await?;
-            response.data.to_smanga(self.uses_mobile_cover())
-        } else {
-            manga
-        };
+
+        let response: MangaDetailResponse = self
+            .read(&format!("{base}/api/v2/mangas/{manga_id}"))
+            .await?;
+        let teams = response.data.teams();
+        let details = response.data.to_smanga(self.uses_mobile_cover());
         let chapter_list = if fetch_chapters {
-            let response: ChapterListResponse = self
+            let mut response: ChapterListResponse = self
                 .read(&format!("{base}/api/v2/mangas/{manga_id}/chapters"))
                 .await?;
             response
                 .data
+                .sort_by_key(|item| std::cmp::Reverse(item.sort_order()));
+            response
+                .data
                 .iter()
-                .map(|chapter| chapter.to_schapter(&manga_id))
+                .map(|chapter| SChapter {
+                    scanlators: teams.clone(),
+                    ..chapter.to_schapter(&manga_id)
+                })
                 .collect()
         } else {
             chapters

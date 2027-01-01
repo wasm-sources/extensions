@@ -118,6 +118,11 @@ pub(crate) fn details(doc: &Document) -> Result<SManga, SourceError> {
         author,
         description: Some(description),
         genre: Some(genres.join(", ")),
+        genres,
+        alt_titles: first(doc, "#MainContent_lblOtherName")?
+            .map(text_of)
+            .into_iter()
+            .collect(),
         status,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -223,6 +228,7 @@ pub(crate) fn chapters(doc: &Document) -> Result<Vec<SChapter>, SourceError> {
                 url: id,
                 name,
                 date_upload: parse_date(date_text.as_deref()),
+                number: (chapter_number >= 0.0).then(|| chapter_number.to_string()),
                 chapter_number,
                 scanlator: None,
                 memo: Map::new(),

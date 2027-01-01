@@ -117,6 +117,7 @@ impl MangaDto {
             thumbnail_url: self.cover_image_url.as_deref().map(to_image_url),
             author: trimmed(self.author.as_deref()).map(str::to_owned),
             artist: trimmed(self.artist.as_deref()).map(str::to_owned),
+            alt_titles: self.title_alt.clone().into_iter().collect(),
             description: Some(description),
             genre: Some(join_genres(self.kind.as_deref(), &self.genres)),
             status: status_code(self.status.as_deref()),
@@ -134,6 +135,12 @@ impl ChapterDto {
                 format!("🔒 Chapter {number}")
             } else {
                 format!("Chapter {number}")
+            },
+            number: Some(self.chapter_number.to_string()),
+            content_access: if self.is_premium {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
             },
             chapter_number: self.chapter_number,
             date_upload: parse_instant(&self.created_at),

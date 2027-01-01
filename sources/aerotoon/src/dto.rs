@@ -102,6 +102,16 @@ impl SeriesDto {
             thumbnail_url: self.cover_url.clone(),
             author: clean(self.author.as_deref()),
             artist: clean(self.artist.as_deref()),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self.alt_names.clone().into_iter().collect(),
+            genres,
+            rating: self
+                .rating
+                .and_then(|v| ext_common::metadata::rating_from_scale(v, 5.0, None)),
             description: build_description(
                 self.rating,
                 self.description.as_deref(),
@@ -153,6 +163,7 @@ impl ChapterDto {
         ext_common::api::SChapter {
             url: self.id.to_string(),
             name,
+            number: Some(self.chapter_number.to_string()),
             chapter_number: self.chapter_number,
             scanlator: None,
             date_upload: self.created_at.as_deref().map_or(0, parse_date),

@@ -148,7 +148,34 @@ impl Otakusic {
         manga_list(&doc, &base)
     }
 
-    async fn chapter_list(&self, manga: &SManga) -> Result<Vec<SChapter>, SourceError> {
+    async fn translator_names(
+        &self,
+        mut names: Vec<String>,
+        id: Option<String>,
+    ) -> Result<Vec<String>, SourceError> {
+        if names.is_empty()
+            && let Some(id) = id
+        {
+            let Ok(data) = self
+                .get_json::<Value>(Self::api_request(&format!(
+                    "{}/api/v1/user/translator/{id}",
+                    self.current_base_url()
+                )))
+                .await
+            else {
+                return Ok(names);
+            };
+            if let Some(name) = data.pointer("/data/fullname").and_then(Value::as_str) {
+                names.push(name.to_owned());
+            }
+        }
+        Ok(names)
+    }
+    async fn chapter_list(
+        &self,
+        manga: &SManga,
+        teams: &[String],
+    ) -> Result<Vec<SChapter>, SourceError> {
         let Some(slug) = manga_slug(&self.current_base_url(), &manga.url) else {
             return Ok(Vec::new());
         };
@@ -168,6 +195,12 @@ impl Otakusic {
                     chapter.chapter_original_slug, chapter.chapter_slug
                 ),
                 name: format!("Chương {}", chapter.chapter_name()),
+                scanlators: teams.to_vec(),
+                content_access: if chapter.is_locked {
+                    ext_common::api::ContentAccess::Locked
+                } else {
+                    ext_common::api::ContentAccess::Open
+                },
                 date_upload: parse_date(
                     chapter
                         .public_at
@@ -221,8 +254,12 @@ impl Otakusic {
             url: format!("/chi-tiet/{slug}"),
             ..SManga::default()
         };
-        let (doc, base) = self.get_doc(&self.manga_url(&manga)).await?;
-        let mut details = parse_details(&doc, &base, &manga.url)?;
+        let (mut details, names, id) = {
+            let (doc, base) = self.get_doc(&self.manga_url(&manga)).await?;
+            let (names, id) = translators(&doc)?;
+            (parse_details(&doc, &base, &manga.url)?, names, id)
+        };
+        add_teams(&mut details, &self.translator_names(names, id).await?);
         details.url.clone_from(&manga.url);
         details.initialized = true;
         Ok(Some(details))
@@ -319,12 +356,71 @@ fn manga_card(element: ElementRef<'_>, base: &Url) -> Result<Option<SManga>, Sou
     }))
 }
 
+fn translators(doc: &Html) -> Result<(Vec<String>, Option<String>), SourceError> {
+    let mut names = Vec::new();
+    for name in doc
+        .select(&selector(
+            "a[href*='/dich-gia/'] .font-black, a.font-black[href*='/dich-gia/']",
+        )?)
+        .map(jsoup_text)
+    {
+        if !name.is_empty() && !names.contains(&name) {
+            names.push(name);
+        }
+    }
+    let id = doc
+        .select(&selector("[x-data*='teamCard(']")?)
+        .filter_map(|e| e.attr("x-data"))
+        .find_map(|s| {
+            s.split_once("teamCard(")?
+                .1
+                .split_once(')')
+                .map(|p| p.0.to_owned())
+        })
+        .filter(|v| !v.is_empty() && v.chars().all(|c| c.is_ascii_digit()));
+    Ok((names, id))
+}
+fn add_teams(manga: &mut SManga, teams: &[String]) {
+    if !teams.is_empty() {
+        manga.extra_info.push(ext_common::api::ExtraInfo {
+            label: "Nhóm dịch".to_owned(),
+            value: teams.join(", "),
+        });
+    }
+}
 fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, SourceError> {
     let title = doc
         .select(&selector("h1")?)
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
+    let raw = doc
+        .select(&selector(
+            ".otk-hero-title + a + h2, h1.otk-hero-title ~ h2",
+        )?)
+        .next()
+        .map_or_default(jsoup_text);
+    let mut alt_titles = Vec::new();
+    for t in raw.trim_matches(['(', ')']).split('/').map(str::trim) {
+        if !t.is_empty()
+            && t.to_lowercase() != title.to_lowercase()
+            && !alt_titles.iter().any(|s| s == t)
+        {
+            alt_titles.push(t.to_owned());
+        }
+    }
+    let score = doc
+        .select(&selector(
+            ".otk-hero-author-stat:has(.otk-star-row) > span:first-child",
+        )?)
+        .next()
+        .and_then(|e| jsoup_text(e).replace(',', ".").parse::<f64>().ok());
+    let votes = doc
+        .select(&selector("a.otk-hero-stat-pill")?)
+        .map(jsoup_text)
+        .find(|v| v.contains("đánh giá"))
+        .and_then(|s| parse_count(&s))
+        .and_then(|n| i32::try_from(n).ok());
     let author = parse_author(doc)?;
     let genre_sel = selector("div.flex.flex-wrap.gap-2 a")?;
     let genre: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
@@ -356,6 +452,37 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         title: Some(title),
         author,
         genre: (!genre.is_empty()).then(|| genre.join(", ")),
+        alt_titles,
+        original_language: genre
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        content_rating: genre
+            .iter()
+            .any(|s| matches!(s.as_str(), "18+" | "Adult" | "Smut" | "Hentai" | "NSFW"))
+            .then_some(ext_common::api::ContentRating::Adults),
+        genres: genre,
+        rating: score
+            .filter(|s| *s > 0.0 && votes.unwrap_or(0) > 0)
+            .and_then(|s| ext_common::metadata::rating_from_scale(s, 5.0, votes)),
+        stats: ext_common::api::MangaStats {
+            views: doc
+                .select(&selector(".otk-hero-author-stat:has(i.fa-eye)")?)
+                .next()
+                .and_then(|e| parse_count(&jsoup_text(e))),
+            ..Default::default()
+        },
+        extra_info: doc
+            .select(&selector(".otk-hero-author-stat:has(i.fa-book)")?)
+            .next()
+            .map(jsoup_text)
+            .filter(|s| !s.is_empty())
+            .map(|value| ext_common::api::ExtraInfo {
+                label: "Số chương".to_owned(),
+                value,
+            })
+            .into_iter()
+            .collect(),
         description,
         thumbnail_url,
         status,
@@ -522,17 +649,28 @@ impl Source for Otakusic {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let mut details = if fetch_details {
-            let (doc, base) = self.get_doc(&self.manga_url(&manga)).await?;
-            let mut details = parse_details(&doc, &base, &manga.url)?;
-            details.url.clone_from(&manga.url);
-            details
-        } else {
-            manga.clone()
+        let (mut details, names, id) = match self.get_doc(&self.manga_url(&manga)).await {
+            Ok((doc, base)) => {
+                let (names, id) = translators(&doc)?;
+                let details = if fetch_details {
+                    parse_details(&doc, &base, &manga.url)?
+                } else {
+                    manga.clone()
+                };
+                (details, names, id)
+            }
+            Err(SourceError::Http { code: 404 }) if !fetch_details => {
+                (manga.clone(), Vec::new(), None)
+            }
+            Err(error) => return Err(error),
         };
+        let teams = self.translator_names(names, id).await?;
+        if fetch_details {
+            add_teams(&mut details, &teams);
+        }
         details.initialized = true;
         let chapter_list = if fetch_chapters {
-            self.chapter_list(&manga).await?
+            self.chapter_list(&manga, &teams).await?
         } else {
             chapters
         };
@@ -768,6 +906,8 @@ struct ChaptersResponse {
 
 #[derive(Deserialize)]
 struct ChapterDto {
+    #[serde(default)]
+    is_locked: bool,
     chapter_name: Value,
     chapter_slug: String,
     chapter_original_slug: String,
@@ -813,6 +953,33 @@ struct ChapterImage {
     image_file: String,
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

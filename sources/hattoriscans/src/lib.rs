@@ -242,6 +242,18 @@ fn details_to_smanga(dto: &MangaDetailsDto) -> SManga {
             .map(|cover| format!("{BASE_URL}{cover}")),
         artist: join_people(&dto.artists, dto.artist.as_deref()),
         author: join_people(&dto.authors, dto.author.as_deref()),
+        original_language: dto
+            .manga_type
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        alt_titles: dto.alternative_titles.clone(),
+        rating: dto
+            .rating_average
+            .filter(|_| dto.rating_count != Some(0))
+            .and_then(|v| {
+                ext_common::metadata::rating_from_scale(f64::from(v), 5.0, dto.rating_count)
+            }),
         description: build_description(dto),
         genre,
         status: parse_status(dto.status.as_deref()),
@@ -261,6 +273,7 @@ fn to_schapter(dto: &ChapterDto, manga_slug: &str) -> SChapter {
     SChapter {
         url: dto.slug.clone(),
         name,
+        number: Some(dto.chapter_number.to_string()),
         chapter_number: dto.chapter_number,
         scanlator: None,
         date_upload: parse_iso_ms(dto.release_date.as_deref()),

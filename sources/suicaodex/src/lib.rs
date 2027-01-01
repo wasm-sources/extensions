@@ -181,7 +181,11 @@ impl SuicaoDex {
             let Some(id) = href.strip_prefix("/manga/") else {
                 continue;
             };
-            let id = id.split('/').next().unwrap_or_default();
+            let mut path = id.split(['?', '#']).next().unwrap_or_default().split('/');
+            let Some(id) = path.next().filter(|s| !s.is_empty()) else {
+                continue;
+            };
+            let slug = path.next().filter(|s| !s.is_empty());
             let Some(title) = ranking_title(element)? else {
                 continue;
             };
@@ -192,7 +196,7 @@ impl SuicaoDex {
                     .select(&selector("img")?)
                     .next()
                     .and_then(|image| attr_or_null(image, "src").map(str::to_owned)),
-                memo: slug_memo(href.rsplit('/').next().unwrap_or_default()),
+                memo: slug.map_or_default(slug_memo),
                 ..SManga::default()
             });
         }

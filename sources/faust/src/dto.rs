@@ -61,6 +61,18 @@ pub(crate) struct SMangaDto {
     bookmarks_count: Option<i32>,
     #[serde(rename = "englishName", default)]
     english_name: Option<String>,
+    #[serde(rename = "originalName")]
+    original_name: Option<String>,
+    #[serde(rename = "additionalTitles", default)]
+    additional_titles: Vec<String>,
+    #[serde(rename = "viewsCount")]
+    views_count: Option<i64>,
+    #[serde(rename = "publicationStatus")]
+    publication_status: Option<String>,
+    #[serde(rename = "releasedChaptersCount")]
+    released: Option<i32>,
+    #[serde(rename = "translatedChaptersCount")]
+    translated: Option<i32>,
     #[serde(rename = "votesCount", default)]
     votes_count: Option<i32>,
     #[serde(default)]
@@ -99,10 +111,66 @@ impl SMangaDto {
             thumbnail_url: Some(self.cover_image_url.clone()),
             artist: join_people(self.artists.as_deref()),
             author: join_people(self.authors.as_deref()),
+            alt_titles: self
+                .english_name
+                .iter()
+                .chain(&self.original_name)
+                .chain(&self.additional_titles)
+                .cloned()
+                .collect(),
+            original_language: match self.manga_type.as_deref().map(str::to_lowercase).as_deref() {
+                Some("doujinshi" | "manga") => Some("ja"),
+                Some("manhwa") => Some("ko"),
+                Some("manhua") => Some("zh"),
+                Some("comics") => Some("en"),
+                Some("malyopys") => Some("uk"),
+                _ => None,
+            }
+            .map(str::to_owned),
+            rating: self
+                .average_rating
+                .filter(|_| self.votes_count.unwrap_or(0) > 0)
+                .and_then(|v| {
+                    ext_common::metadata::rating_from_scale(f64::from(v), 5.0, self.votes_count)
+                }),
+            stats: ext_common::api::MangaStats {
+                followers: self.bookmarks_count.map(i64::from),
+                views: self.views_count,
+                likes: None,
+            },
+            content_rating: match self.age_bracket.as_deref() {
+                Some("FitForAll") => Some(ext_common::api::ContentRating::Everyone),
+                Some("ThirteenPlus") => Some(ext_common::api::ContentRating::Teen),
+                Some("SixteenPlus") => Some(ext_common::api::ContentRating::Mature),
+                Some("AdultsOnly") => Some(ext_common::api::ContentRating::Adults),
+                _ => None,
+            },
+            extra_info: vec![
+                ext_common::api::ExtraInfo {
+                    label: "Статус тайтлу".to_owned(),
+                    value: match self.publication_status.as_deref() {
+                        Some("Ongoing") => "Триває",
+                        Some("Paused") => "Призупинено",
+                        Some("Completed") => "Закінчено",
+                        Some("Hiatus") => "Гіатус",
+                        _ => "Невідомо",
+                    }
+                    .to_owned(),
+                },
+                ext_common::api::ExtraInfo {
+                    label: "Прогрес перекладу".to_owned(),
+                    value: format!(
+                        "{}/{}",
+                        self.translated.unwrap_or(0),
+                        self.released.unwrap_or(0)
+                    ),
+                },
+            ],
             description: Some(description),
             genre: Some(genre.join(", ")),
+            genres: genre,
             status: match self.translation_status.as_deref() {
-                Some("Inactive") => 5,
+                Some("Inactive") => 7,
                 Some("Translated") => 2,
                 Some("Active") => 1,
                 _ => 0,
@@ -149,6 +217,10 @@ pub(crate) struct ChaptersListDto {
     slug: String,
     #[serde(rename = "volumeOrder")]
     volume_order: f32,
+    #[serde(rename = "likesCount")]
+    likes: Option<i64>,
+    #[serde(rename = "viewsCount")]
+    views: Option<i64>,
     number: f32,
     #[serde(rename = "updatedDate", default)]
     updated_date: Option<String>,
@@ -176,6 +248,18 @@ impl ChaptersListDto {
         SChapter {
             url: format!("{}/{manga_slug}", self.slug),
             name,
+            volume: Some(self.volume_order.trunc().to_string()),
+            number: Some(chapter),
+            scanlators: self
+                .translation_teams
+                .iter()
+                .flatten()
+                .map(|t| t.name.clone())
+                .collect(),
+            stats: ext_common::api::ChapterStats {
+                views: self.views,
+                likes: self.likes,
+            },
             chapter_number: self.number,
             scanlator: self.translation_teams.as_ref().map(|teams| {
                 teams

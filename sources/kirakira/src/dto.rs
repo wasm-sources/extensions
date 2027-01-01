@@ -71,6 +71,14 @@ pub(crate) fn non_blank(value: Option<&str>) -> Option<String> {
 
 #[derive(Deserialize)]
 pub(crate) struct ComicDetailsDto {
+    #[serde(rename = "type")]
+    pub kind: Option<String>,
+    #[serde(default)]
+    pub other_names: Vec<String>,
+    pub total_views: Option<i64>,
+    pub followers: Option<String>,
+    pub author: Option<Translator>,
+    pub uploader: Option<Translator>,
     pub title: String,
     pub thumbnail: Option<String>,
     #[serde(rename = "banner_image_url")]
@@ -85,6 +93,12 @@ pub(crate) struct ComicDetailsDto {
 }
 
 #[derive(Deserialize)]
+pub(crate) struct Translator {
+    pub name: Option<String>,
+    #[serde(rename = "fullName")]
+    pub full_name: Option<String>,
+}
+#[derive(Deserialize)]
 pub(crate) struct GenreDto {
     #[expect(dead_code, reason = "the original DTO parses it without using it")]
     pub id: Option<String>,
@@ -93,6 +107,7 @@ pub(crate) struct GenreDto {
 
 #[derive(Deserialize)]
 pub(crate) struct ChapterDto {
+    pub views: Option<i64>,
     pub id: Option<i64>,
     pub name: Option<String>,
     #[serde(rename = "coinPrice")]

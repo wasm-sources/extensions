@@ -102,6 +102,12 @@ impl DetailDto {
             artist: self.artist.clone().filter(|name| !is_placeholder(name)),
             genre: non_empty(genre),
             status: parse_status(self.status.as_deref()),
+            alt_titles: self
+                .alternative_names
+                .iter()
+                .filter(|t| *t != &self.title)
+                .cloned()
+                .collect(),
             description: description.build(),
             initialized: true,
             ..ext_common::api::SManga::default()
@@ -127,6 +133,12 @@ pub(crate) struct UploadDto {
 impl UploadDto {
     pub(crate) fn to_s_chapter(&self, chapter: &ChapterDto, label: &str) -> SChapter {
         let mut result = SChapter {
+            number: chapter
+                .number
+                .parse::<f64>()
+                .ok()
+                .filter(|n| n.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
             url: self.id.clone(),
             name: chapter.title.clone(),
             scanlator: Some(label.to_owned()),

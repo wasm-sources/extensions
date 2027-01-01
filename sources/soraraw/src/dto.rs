@@ -163,6 +163,7 @@ impl MangaDetailsDto {
             status,
             genre,
             thumbnail_url,
+            alt_titles: self.names.iter().map(|t| t.name.clone()).collect(),
             description,
             initialized: true,
             ..SManga::default()
@@ -269,6 +270,7 @@ impl ChapterDto {
             .map_or(0, |dt| dt.timestamp_millis());
         SChapter {
             url,
+            number: self.name.map(|n| n.to_string()),
             name: parts.join(" "),
             date_upload,
             ..SChapter::default()

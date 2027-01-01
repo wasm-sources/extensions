@@ -442,6 +442,11 @@ impl TaoSect {
         description.push_str(&info.original_title);
         description.push_str("\nSerialização: ");
         description.push_str(&info.serialization);
+        details.alt_titles = vec![info.original_title.clone()];
+        details.extra_info = vec![ext_common::api::ExtraInfo {
+            label: "Serialização".to_owned(),
+            value: info.serialization.clone(),
+        }];
         details.description = Some(description);
         details.thumbnail_url.clone_from(&project.thumbnail);
         details.initialized = true;

@@ -250,6 +250,15 @@ fn parse_details(
     let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
     let genre = (!genres.is_empty()).then(|| genres.join(", "));
     let status = parse_status(doc)?;
+    let mut extra_info = Vec::new();
+    for label in ["Color", "Censorship", "Origin"] {
+        if let Some(value) = info_value(doc, label)? {
+            extra_info.push(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value,
+            });
+        }
+    }
     let mut builder = MarkdownDescription::default();
     builder.description(description.as_deref());
     builder.field("Origin", info_value(doc, "Origin")?.as_deref());
@@ -271,6 +280,12 @@ fn parse_details(
         artist: info_value(doc, "artist")?,
         genre,
         status,
+        genres,
+        extra_info,
+        original_language: info_value(doc, "Type")?
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         description: builder.build(),
         update_strategy,
         initialized: true,

@@ -79,6 +79,29 @@ impl ItemDto {
 
         let description = strings(&metadata.description).join("<br>");
         let language = joined(&strings(&metadata.language));
+        manga.rating = average.and_then(|v| {
+            ext_common::metadata::rating_from_scale(v, 5.0, i32::try_from(stars.len()).ok())
+        });
+        manga.language = ext_common::metadata::to_manga_language(
+            language
+                .iter()
+                .flat_map(|s| s.split([';', ',']))
+                .filter_map(crate::languages::tag),
+        );
+        manga.extra_info = [
+            ("Date", metadata.date.clone()),
+            ("Publisher", joined(&strings(&metadata.publisher))),
+            ("Contributor", joined(&strings(&metadata.contributor))),
+            ("Notes", joined(&strings(&metadata.notes))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: value?,
+            })
+        })
+        .collect();
         manga.description = MarkdownDescription::default()
             .rating(average, 5, Some(stars.len()))
             .info(&[metadata.date.as_deref(), language.as_deref()])

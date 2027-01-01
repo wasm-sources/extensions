@@ -386,6 +386,7 @@ impl Mangarawink {
             author,
             genre,
             description: markdown_description(Some(&plot), &alt_titles),
+            alt_titles,
             ..SManga::default()
         })
     }

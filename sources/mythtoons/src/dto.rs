@@ -121,6 +121,7 @@ impl DetailsDto {
                 Some("hiatus") => 6,
                 _ => 0,
             },
+            alt_titles: self.alternative_title.clone().into_iter().collect(),
             description: markdown::description(
                 self.description.as_deref(),
                 &self
@@ -153,6 +154,12 @@ impl ChapterDto {
                 format!("🔒 {}", self.title)
             } else {
                 self.title.clone()
+            },
+            number: Some(self.number.to_string()),
+            content_access: if self.is_locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
             },
             chapter_number: self.number,
             scanlator: None,

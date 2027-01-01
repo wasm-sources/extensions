@@ -157,7 +157,8 @@ impl Weebcentral {
 
         let thumbnail_url = source_img(left)?;
         let author = join_texts(&select_links(left, &["author"], "span > a")?);
-        let genre = join_texts(&select_links(left, &["tag", "type"], "a")?);
+        let genres = select_links(left, &["tag", "type"], "a")?;
+        let genre = join_texts(&genres);
         let status = first_status_text(left).map_or(UNKNOWN_STATUS, |text| parse_status(&text));
 
         let title = right
@@ -196,12 +197,21 @@ impl Weebcentral {
                 }
             }
         }
+        let alt_titles = alternate.iter().copied().map(jsoup_text).collect();
         if !alternate.is_empty() {
             description.push_str("\n\nAssociated Name(s):");
             for name in alternate {
                 let _formatted = write!(description, "\n- {}", jsoup_text(name));
             }
         }
+        let external_links: Vec<_> = trackers
+            .iter()
+            .map(|(label, url)| ext_common::api::ExternalLink {
+                label: label.clone(),
+                url: base.join(url).map_or_else(|_| url.clone(), Into::into),
+                language: None,
+            })
+            .collect();
         if !trackers.is_empty() {
             description.push_str("\n\nTracker(s):");
             for (name, href) in trackers {
@@ -217,6 +227,16 @@ impl Weebcentral {
             thumbnail_url,
             author: Some(author),
             genre: Some(genre),
+            genres,
+            alt_titles,
+            original_language: select_links(left, &["type"], "a")?
+                .first()
+                .and_then(|s| ext_common::metadata::comic_type_language(s))
+                .map(str::to_owned),
+            trackers: ext_common::metadata::parse_trackers(
+                external_links.iter().map(|link| link.url.as_str()),
+            ),
+            external_links,
             description: Some(description),
             status,
             initialized: true,
@@ -384,6 +404,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
             name,
             url,
             chapter_number: -1.0,
+            scanlators: vec![if official { "Official" } else { "Unknown" }.to_owned()],
             scanlator: Some(if official { "Official" } else { "Unknown" }.to_owned()),
             date_upload,
             memo: Map::new(),
@@ -395,6 +416,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
         .is_some_and(|re| chapters.iter().any(|c| re.is_match(&c.name)))
     {
         for (index, chapter) in chapters.iter_mut().enumerate() {
+            chapter.number = Some((total - index).to_string());
             chapter.chapter_number = chapter_number(total, index);
         }
     }

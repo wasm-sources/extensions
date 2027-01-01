@@ -229,6 +229,13 @@ fn parse_manga_details(
         .get("เผยแพร่ครั้งแรกปี")
         .map(|vals| vals.join(" "))
         .filter(|y| !y.is_empty() && y != "0");
+    manga.extra_info = year
+        .iter()
+        .map(|v| ext_common::api::ExtraInfo {
+            label: "เผยแพร่ครั้งแรกปี".to_owned(),
+            value: v.clone(),
+        })
+        .collect();
     manga.description = year.map(|y| format!("**เผยแพร่ครั้งแรกปี:** {y}"));
     manga.initialized = true;
     Ok(manga)

@@ -194,6 +194,12 @@ fn to_smanga(dto: &MangaDto, initialized: bool) -> SManga {
         thumbnail_url: Some(dto.cover_url.clone()),
         artist: non_blank(dto.artist.as_deref()),
         author: non_blank(dto.author.as_deref()),
+        original_language: dto
+            .manga_type
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        alt_titles: dto.alt_titles.clone(),
         description,
         genre,
         status: parse_status(dto.status.as_deref()),
@@ -227,6 +233,12 @@ fn to_schapter(dto: &ChapterDto, manga_id: &str, slug: &str) -> SChapter {
     SChapter {
         url: dto.id.clone(),
         name,
+        number: Some(dto.number.to_string()),
+        content_access: if dto.locked {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
         chapter_number: dto.number,
         scanlator: None,
         date_upload,

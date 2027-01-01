@@ -530,6 +530,12 @@ fn series_details(series: &Series) -> SManga {
         title: Some(series.title.clone()),
         artist: series.artist.clone(),
         author: series.author.clone(),
+        original_language: series
+            .kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        alt_titles: series.alt_titles.clone(),
         description: Some(description),
         genre: Some(genres.join(", ")),
         status: status_of(series.status.as_deref()),
@@ -578,6 +584,7 @@ fn series_chapters(series: &Series, lang: &str) -> Vec<SChapter> {
         .map(|chapter| SChapter {
             url: format!("{}/{}", series.slug, chapter.slug),
             name: format!("Chapter {}", chapter_number_text(chapter.number)),
+            number: Some(chapter.number.to_string()),
             chapter_number: chapter.number,
             scanlator: None,
             date_upload: chapter_date(chapter),

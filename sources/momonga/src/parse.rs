@@ -118,6 +118,7 @@ pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, Sou
 }
 
 pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
+    let mut extra_info = Vec::new();
     let mut builder = Description::default();
     let number_sel = parse_selector("#post-number")?;
     let number = doc.select(&number_sel).next().map(jsoup_text);
@@ -141,6 +142,12 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SMang
             "内容" => genre = Some(tags.join(", ")),
             _ => {
                 builder.field(&label, &tags);
+                if !tags.is_empty() {
+                    extra_info.push(ext_common::api::ExtraInfo {
+                        label,
+                        value: tags.join(", "),
+                    });
+                }
             }
         }
     }
@@ -159,6 +166,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SMang
         title: Some(jsoup_text(title)),
         artist,
         author,
+        extra_info,
         description: builder.build(),
         genre,
         status: 2,
@@ -179,6 +187,7 @@ pub(crate) fn parse_chapter(doc: &Html, url: String) -> Result<SChapter, SourceE
     Ok(SChapter {
         url,
         name: "単一章".to_owned(),
+        number: Some("1".to_owned()),
         chapter_number: 1.0,
         date_upload,
         ..SChapter::default()

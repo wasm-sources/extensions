@@ -241,11 +241,18 @@ impl LxMangaOrg {
         let response = self.net.send(request).await?.success()?;
         let parsed: ChapterListResponse = serde_json::from_slice(&response.body)
             .map_err(|error| SourceError::Other(format!("invalid chapter list JSON: {error}")))?;
+        let pattern =
+            Regex::new(r"(?i)(?:^|\s)(?:c|chap(?:ter)?|chương|chuong)\s*([0-9]+(?:\.[0-9]+)?)\b")
+                .map_err(|e| SourceError::Other(e.to_string()))?;
         Ok(parsed
             .data
             .chapters
             .iter()
             .map(|chapter| SChapter {
+                number: pattern
+                    .captures(&chapter.title)
+                    .and_then(|c| c.get(1)?.as_str().parse::<f64>().ok())
+                    .map(ext_common::metadata::chapter_number_string),
                 name: chapter.title.clone(),
                 url: strip_domain(&chapter.link),
                 ..SChapter::default()
@@ -502,6 +509,51 @@ fn detail_links<'a>(doc: &'a Html, label: &str) -> Result<Vec<ElementRef<'a>>, S
     Ok(links.select(&parse_selector("a")?).collect())
 }
 
+fn rating(doc: &Html) -> Result<Option<ext_common::api::MangaRating>, SourceError> {
+    let legend = doc
+        .select(&parse_selector(".kksr-legend")?)
+        .next()
+        .map_or_default(jsoup_text);
+    let pattern =
+        Regex::new(r"([0-9]+(?:[.,][0-9]+)?)\s*/\s*5\s*-\s*\(\s*([0-9.,]+)\s*bình chọn\)")
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+    Ok(pattern.captures(&legend).and_then(|c| {
+        let score = c.get(1)?.as_str().replace(',', ".").parse::<f64>().ok()?;
+        let votes = i32::try_from(parse_count(c.get(2)?.as_str())?).ok()?;
+        if score > 0.0 && votes > 0 {
+            ext_common::metadata::rating_from_scale(score, 5.0, Some(votes))
+        } else {
+            None
+        }
+    }))
+}
+fn follow_count(doc: &Html, label: &str) -> Result<Option<i64>, SourceError> {
+    let count = parse_selector("p.h5")?;
+    Ok(doc
+        .select(&parse_selector("p.small.text-muted.mb-0")?)
+        .find(|e| jsoup_text(*e) == label)
+        .and_then(|e| e.parent())
+        .and_then(ElementRef::wrap)
+        .and_then(|e| e.select(&count).next())
+        .and_then(|e| jsoup_text(e).parse().ok()))
+}
+fn alternative_titles(doc: &Html, title: &str) -> Result<Vec<String>, SourceError> {
+    let raw = doc
+        .select(&parse_selector(".comic-title-container p.text-muted")?)
+        .next()
+        .map_or_default(jsoup_text);
+    let mut alt_titles = Vec::new();
+    for t in raw.split(',').map(str::trim) {
+        if !t.is_empty()
+            && t.to_lowercase() != title.to_lowercase()
+            && !alt_titles.iter().any(|s| s == t)
+        {
+            alt_titles.push(t.to_owned());
+        }
+    }
+    Ok(alt_titles)
+}
+
 fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     let mut metadata: Vec<String> = Vec::new();
     for label in DETAIL_LABELS {
@@ -528,6 +580,12 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         .map(jsoup_text)
         .collect::<Vec<_>>()
         .join(", ");
+    let country = detail_links(doc, "Quốc gia")?
+        .into_iter()
+        .map(jsoup_text)
+        .collect::<Vec<_>>()
+        .join(", ");
+    let alt_titles = alternative_titles(doc, &title)?;
     let genre = metadata.join(", ");
     let thumbnail_url = doc
         .select(&parse_selector("img.img-thumbnail[alt]")?)
@@ -541,6 +599,44 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(title),
+        alt_titles,
+        genres: metadata,
+        original_language: match country.as_str() {
+            "Nhật Bản" => Some("ja"),
+            "Hàn Quốc" => Some("ko"),
+            "Trung Quốc" => Some("zh"),
+            "Việt Nam" => Some("vi"),
+            _ => None,
+        }
+        .map(str::to_owned),
+        content_rating: Some(ext_common::api::ContentRating::Adults),
+        rating: rating(doc)?,
+        stats: ext_common::api::MangaStats {
+            views: doc
+                .select(&parse_selector(
+                    "div.fw-semibold.d-flex.align-items-center",
+                )?)
+                .map(jsoup_text)
+                .find(|s| s.contains("lượt xem"))
+                .and_then(|s| parse_count(&s)),
+            followers: follow_count(doc, "Theo dõi")?,
+            likes: None,
+        },
+        extra_info: [
+            ("Quốc gia", Some(country)),
+            (
+                "Số chương",
+                follow_count(doc, "Chương")?.map(|n| n.to_string()),
+            ),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: value.filter(|v| !v.is_empty())?,
+            })
+        })
+        .collect(),
         author: (!author.is_empty()).then_some(author),
         genre: (!genre.is_empty()).then_some(genre),
         thumbnail_url,
@@ -736,6 +832,33 @@ fn custom_base_url(text: &str) -> String {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

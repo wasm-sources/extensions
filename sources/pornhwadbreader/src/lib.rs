@@ -346,6 +346,7 @@ impl PornhwadbReader {
             desc.push_str("Alternative titles: ");
             desc.push_str(&alt.join(", "));
         }
+        m.alt_titles = alt;
         m.description = (!desc.is_empty()).then_some(desc);
         m.initialized = true;
         Ok(m)
@@ -375,6 +376,11 @@ impl PornhwadbReader {
                 out.push(SChapter {
                     url: path(base, a),
                     name,
+                    number: e
+                        .attr("data-number")
+                        .and_then(|v| v.parse::<f64>().ok())
+                        .map(ext_common::metadata::chapter_number_string),
+                    scanlators: vec![scan.clone()],
                     chapter_number: e
                         .attr("data-number")
                         .and_then(|v| v.parse().ok())

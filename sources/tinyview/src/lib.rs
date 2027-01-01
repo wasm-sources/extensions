@@ -317,6 +317,11 @@ impl Panel {
                 reason = "SChapter.chapter_number is f32"
             )]
             chapter_number: number as f32,
+            content_access: if self.show_to.as_deref() == Some(SUBSCRIBERS_ONLY) {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             date_upload: self.date(),
             ..SChapter::default()
         })
@@ -474,6 +479,17 @@ impl Source for Tinyview {
         let details = SManga {
             url: manga.url.clone(),
             title: Some(comic.title.clone()),
+            external_links: comic
+                .links
+                .0
+                .iter()
+                .filter(|(_, url)| !url.is_empty())
+                .map(|(site, url)| ext_common::api::ExternalLink {
+                    label: capitalize(site),
+                    url: url.clone(),
+                    language: None,
+                })
+                .collect(),
             description: build_description(&comic, &base),
             thumbnail_url,
             initialized: true,

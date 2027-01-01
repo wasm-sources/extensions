@@ -116,6 +116,12 @@ impl ObraDto {
             title: Some(self.titulo.clone()),
             author: join_names(&self.manga_autor, self.autor.as_deref()),
             artist: join_names(&self.manga_artista, self.artista.as_deref()),
+            alt_titles: self.alternativo.clone().into_iter().collect(),
+            original_language: self
+                .tipo
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
             description: self.description(),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
             status: status_code(self.status.as_deref()),
@@ -183,6 +189,7 @@ impl CapituloDto {
         SChapter {
             url: self.id.to_string(),
             name,
+            number: number.map(|v| v.to_string()),
             chapter_number: number.unwrap_or(-1.0),
             scanlator: None,
             date_upload: parse_date(self.data_publicacao.as_deref()),

@@ -295,6 +295,10 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
                     .collect()
             })
     });
+    manga.original_language = badges
+        .first()
+        .and_then(|v| ext_common::metadata::comic_type_language(v))
+        .map(str::to_owned);
     manga.status = badges
         .iter()
         .find_map(|badge| status_code(badge))
@@ -339,6 +343,7 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         }
         description.push_str("Título original: ");
         description.push_str(&original);
+        manga.alt_titles = vec![original];
     }
     manga.description = Some(description).filter(|text| !text.is_empty());
     Ok(manga)

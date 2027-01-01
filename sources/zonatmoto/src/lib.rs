@@ -3,6 +3,7 @@ mod wasm;
 
 mod dto;
 mod filters;
+mod labels;
 mod settings;
 
 use std::sync::Arc;
@@ -258,6 +259,23 @@ impl Source for ZonatmoTo {
         query: &str,
         changes: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
+        if let Ok(url) = Url::parse(query.trim())
+            && url.host_str().is_some_and(|h| {
+                matches!(h.trim_start_matches("www."), "zonatmo.to" | "otakuteca.net")
+            })
+            && let Some(mut path) = url.path_segments()
+            && path.next() == Some("manga")
+            && let Some(slug) = path.next().filter(|s| !s.is_empty())
+        {
+            let mut manga = self
+                .details(&format!("{}/single/manga/{slug}", self.api_url()))
+                .await?;
+            manga.initialized = true;
+            return Ok(MangasPage {
+                mangas: vec![manga],
+                has_next_page: false,
+            });
+        }
         self.search_page(page, query, changes).await
     }
 

@@ -435,6 +435,7 @@ fn parse_details(doc: &Html, base: &Url, old: &SManga) -> Result<SManga, SourceE
         artist,
         genre,
         status,
+        alt_titles: header.select(&alt_sel).map(text).collect(),
         description: description.build(),
         ..SManga::default()
     })

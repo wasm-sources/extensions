@@ -157,11 +157,11 @@ impl HentaiClub {
         let author = tags.first().cloned();
         let genre = tags.join(", ");
         let views = content.map_or_else(String::new, jsoup_text);
-        let description = VIEWS_RE
+        let count = VIEWS_RE
             .as_ref()
             .and_then(|re| re.captures(&views))
-            .and_then(|captures| captures.get(1))
-            .map(|count| format!("浏览量：{}次", count.as_str()));
+            .and_then(|captures| captures.get(1));
+        let description = count.map(|count| format!("浏览量：{}次", count.as_str()));
         let status = if final_url.path().contains("/r18/") {
             2
         } else {
@@ -172,6 +172,11 @@ impl HentaiClub {
             title: Some(title.to_owned()),
             artist: None,
             author,
+            genres: tags,
+            stats: ext_common::api::MangaStats {
+                views: count.and_then(|v| v.as_str().parse().ok()),
+                ..Default::default()
+            },
             description,
             genre: if genre.is_empty() { None } else { Some(genre) },
             status,

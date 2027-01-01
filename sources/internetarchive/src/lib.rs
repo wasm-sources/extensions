@@ -2,6 +2,7 @@
 mod wasm;
 
 mod dto;
+mod languages;
 mod markdown;
 
 use std::fmt::Write as _;

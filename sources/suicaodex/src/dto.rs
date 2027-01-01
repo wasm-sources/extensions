@@ -59,6 +59,14 @@ struct Cover {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct Manga {
+    year: Option<i32>,
+    #[serde(default)]
+    alternative_titles: std::collections::BTreeMap<String, Vec<String>>,
+    statistics: Option<Statistics>,
+    #[serde(default)]
+    groups: Vec<ChapterGroup>,
+    original_language: Option<String>,
+    content_rating: Option<String>,
     id: String,
     slug: String,
     title: String,
@@ -76,6 +84,11 @@ pub(crate) struct Manga {
     artists: Vec<Person>,
 }
 
+#[derive(Deserialize)]
+struct Statistics {
+    views: Option<i64>,
+    follows: Option<i64>,
+}
 impl Manga {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
@@ -83,6 +96,54 @@ impl Manga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover.as_ref().map(|cover| cover.url.clone()),
+            alt_titles: self
+                .alternative_titles
+                .values()
+                .flatten()
+                .cloned()
+                .collect(),
+            genres: self.tags.iter().map(|t| t.name.clone()).collect(),
+            original_language: self
+                .original_language
+                .clone()
+                .filter(|v| !v.trim().is_empty() && v != "und"),
+            content_rating: match self
+                .content_rating
+                .as_deref()
+                .map(str::to_lowercase)
+                .as_deref()
+            {
+                Some("safe") => Some(ext_common::api::ContentRating::Everyone),
+                Some("suggestive") => Some(ext_common::api::ContentRating::Teen),
+                Some("erotica") => Some(ext_common::api::ContentRating::Mature),
+                Some("pornographic") => Some(ext_common::api::ContentRating::Adults),
+                _ => None,
+            },
+            stats: ext_common::api::MangaStats {
+                views: self.statistics.as_ref().and_then(|s| s.views),
+                followers: self.statistics.as_ref().and_then(|s| s.follows),
+                likes: None,
+            },
+            extra_info: {
+                let mut groups = Vec::new();
+                for group in &self.groups {
+                    if !groups.contains(&group.name.as_str()) {
+                        groups.push(group.name.as_str());
+                    }
+                }
+                [
+                    ("Năm phát hành", self.year.map(|y| y.to_string())),
+                    ("Nhóm dịch", (!groups.is_empty()).then(|| groups.join(", "))),
+                ]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    Some(ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value: value?,
+                    })
+                })
+                .collect()
+            },
             description: self.description.clone(),
             author: joined(&self.authors),
             artist: joined(&self.artists),
@@ -139,6 +200,7 @@ impl Named for Tag {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct Chapter {
+    statistics: Option<Statistics>,
     id: String,
     #[serde(default)]
     title: Option<String>,
@@ -193,6 +255,17 @@ impl Chapter {
         SChapter {
             url: self.id.clone(),
             name,
+            number: self
+                .number
+                .as_deref()
+                .and_then(|s| s.parse::<f64>().ok())
+                .map(ext_common::metadata::chapter_number_string),
+            volume: self.volume.clone(),
+            scanlators: self.groups.iter().map(|g| g.name.clone()).collect(),
+            stats: ext_common::api::ChapterStats {
+                views: self.statistics.as_ref().and_then(|s| s.views),
+                likes: None,
+            },
             chapter_number: self
                 .number
                 .as_deref()

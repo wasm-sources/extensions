@@ -255,6 +255,29 @@ fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
         title: Some(title),
         artist: None,
         author: info(doc, "Artist:"),
+        language: match language.as_deref() {
+            Some("English") => Some("en"),
+            Some("Japanese") => Some("ja"),
+            Some("Chinese") => Some("zh"),
+            Some("Korean") => Some("ko"),
+            Some("Spanish") => Some("es"),
+            Some("French") => Some("fr"),
+            Some("German") => Some("de"),
+            Some("Portuguese") => Some("pt"),
+            Some("Italian") => Some("it"),
+            Some("Russian") => Some("ru"),
+            _ => None,
+        }
+        .map(str::to_owned),
+        extra_info: [("Images", &count), ("Language", &language)]
+            .into_iter()
+            .filter_map(|(label, v)| {
+                Some(ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value: v.clone()?,
+                })
+            })
+            .collect(),
         description: markdown_fields(&[("Language", language), ("Images", count)]),
         genre: if genre.is_empty() {
             None

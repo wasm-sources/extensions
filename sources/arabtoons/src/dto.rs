@@ -73,6 +73,7 @@ impl Metadata {
         m.thumbnail_url = self.cover.as_deref().map(cover);
         m.author = self.author;
         m.artist = self.artist;
+        m.alt_titles = self.alternative_title.clone().into_iter().collect();
         let description = self
             .description
             .into_iter()
@@ -117,6 +118,7 @@ impl Chapter {
         SChapter {
             url: format!("{slug}/{}", self.slug),
             name,
+            number: Some(self.number.to_string()),
             chapter_number: self.number,
             date_upload: self
                 .date

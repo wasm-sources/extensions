@@ -166,6 +166,13 @@ impl BudingManhua {
             .find(|line| jsoup_text(*line).contains("地区"))
             .and_then(|line| line.select(&anchor).next())
             .map(jsoup_text);
+        let original_language = match area.as_deref() {
+            Some("日本" | "日漫") => Some("ja"),
+            Some("韩国" | "韩漫") => Some("ko"),
+            Some("国漫" | "国产" | "大陆" | "内地" | "中国" | "港台") => Some("zh"),
+            _ => None,
+        }
+        .map(str::to_owned);
         let mut genres: Vec<String> = area.into_iter().collect();
         genres.extend(
             doc.select(&parse_selector("p.detail-main-info-class a")?)
@@ -184,6 +191,8 @@ impl BudingManhua {
                 .next()
                 .map(|image| abs_url(base, image, "data-original")),
             genre: Some(genres.join(", ")),
+            original_language,
+            genres,
             description: description.build(),
             ..SManga::default()
         })

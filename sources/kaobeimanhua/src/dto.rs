@@ -153,6 +153,14 @@ impl ComicDto {
                 Some(1) => COMPLETED,
                 _ => UNKNOWN,
             },
+            alt_titles,
+            original_language: match self.region.as_ref().map(|r| r.display.as_str()) {
+                Some("日本") => Some("ja"),
+                Some("韓國" | "韩国") => Some("ko"),
+                Some("中國" | "中国") => Some("zh"),
+                _ => None,
+            }
+            .map(str::to_owned),
             description: description.build(),
             ..SManga::default()
         }

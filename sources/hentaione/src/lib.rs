@@ -504,6 +504,15 @@ fn parse_update(doc: &Html, base: &Url, path: &str) -> Result<MangaUpdate, Sourc
     let pages = doc
         .select(&selector("a[href^='/viewer'] > div[role=button]")?)
         .count();
+    for (label, key) in [("原作", "parodies"), ("キャラクター", "characters")] {
+        let value = names(key)?.join(", ");
+        if !value.is_empty() {
+            details.extra_info.push(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value,
+            });
+        }
+    }
     details.description = Some(description(
         pages,
         &names("parodies")?,

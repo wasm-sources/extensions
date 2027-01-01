@@ -321,7 +321,15 @@ impl Source for MangaCherri {
                 .next(),
             &base,
         );
-        description.alt_titles(&alt_titles(details, &title)?);
+        manga.alt_titles = alt_titles(details, &title)?;
+        description.alt_titles(&manga.alt_titles);
+        manga.rating = rating.and_then(|v| {
+            ext_common::metadata::rating_from_scale(
+                v,
+                5.0,
+                votes.and_then(|n| i32::try_from(n).ok()),
+            )
+        });
         manga.description = description.build();
         manga.initialized = true;
 

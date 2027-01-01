@@ -269,6 +269,10 @@ impl ShonenSemanal {
                 SChapter {
                     url: without_domain(&page_url, card),
                     name: format!("{chapter} {title}"),
+                    number: card
+                        .attr("data-sort-order")
+                        .and_then(|v| v.parse::<f64>().ok())
+                        .map(ext_common::metadata::chapter_number_string),
                     chapter_number,
                     scanlator: None,
                     date_upload: 0,

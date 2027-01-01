@@ -111,6 +111,19 @@ impl ComicDetailDto {
             artist: creator(self.artist.as_deref()),
             genre: genre_of(self.comic_type.as_deref(), self.genres.as_deref()),
             status: parse_status(self.status.as_deref()),
+            original_language: self
+                .comic_type
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self
+                .alternative_titles
+                .iter()
+                .flat_map(|s| s.split(" | "))
+                .map(str::to_owned)
+                .collect(),
+            rating: rating
+                .and_then(|v| ext_common::metadata::rating_from_scale(v, 10.0, self.rating_count)),
             description: description.build(),
             ..SManga::default()
         }
@@ -179,6 +192,7 @@ impl ChapterDto {
         SChapter {
             url: self.id.clone(),
             name: format!("Chapter {number}"),
+            number: Some(self.chapter_number.to_string()),
             chapter_number: self.chapter_number,
             scanlator: if raw { Some("Raw".to_owned()) } else { None },
             date_upload: self.created_at.as_deref().map_or(0, parse_local_date_time),

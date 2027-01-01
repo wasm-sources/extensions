@@ -376,6 +376,7 @@ fn series_to_manga(
         thumbnail_url: series.image.clone(),
         author: series.author.as_ref().map(|author| author.name.clone()),
         genre: (!genre.is_empty()).then_some(genre),
+        alt_titles: series.alternate_name.clone(),
         description: markdown_sections(&sections),
         status,
         ..SManga::default()
@@ -390,7 +391,7 @@ fn badge_status(badges: &[String]) -> i32 {
     } else if badges.iter().any(|badge| badge == "Hiatus") {
         5
     } else if badges.iter().any(|badge| badge == "Dropped") {
-        6
+        7
     } else {
         0
     }
@@ -567,6 +568,11 @@ impl Source for Ninkocomics {
                 .next()
                 .and_then(|label| label.attr("title").map(str::to_owned));
             chapter_list.push(SChapter {
+                content_access: if locked {
+                    ext_common::api::ContentAccess::Locked
+                } else {
+                    ext_common::api::ContentAccess::Open
+                },
                 url: strip_domain(&abs_url(&base, link, "href")),
                 name,
                 date_upload: parse_chapter_date(date.as_deref()),
@@ -686,7 +692,7 @@ mod tests {
         );
         assert_eq!(badge_status(&["Completed".to_owned()]), 2);
         assert_eq!(badge_status(&["Hiatus".to_owned()]), 5);
-        assert_eq!(badge_status(&["Dropped".to_owned()]), 6);
+        assert_eq!(badge_status(&["Dropped".to_owned()]), 7);
         assert_eq!(badge_status(&[]), 0);
     }
 

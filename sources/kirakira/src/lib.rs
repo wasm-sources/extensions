@@ -262,34 +262,28 @@ impl Source for Kirakira {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        previous: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = extract_comic_slug(&manga.url)
             .ok_or_else(|| SourceError::Other("Không tìm thấy mã truyện".to_owned()))?;
         let payload: ComicDetailsDto = self
             .get_json(&format!("{}/comics/{slug}", self.api_url()))
             .await?;
-        let genres: Vec<String> = payload
-            .genres
-            .iter()
-            .filter_map(|g| g.name.clone())
-            .collect();
-        let genre = Some(genres.join(", ")).filter(|joined| !joined.is_empty());
-        let details = SManga {
-            url: format!("/comics/{slug}"),
-            title: Some(payload.title.clone()),
-            thumbnail_url: non_blank(payload.thumbnail.as_deref())
-                .or_else(|| non_blank(payload.banner_image_url.as_deref())),
-            author: payload.authors.clone(),
-            description: payload.description.clone(),
-            genre,
-            status: parse_status(payload.status.as_deref()),
-            update_strategy: UpdateStrategy::AlwaysUpdate,
-            initialized: true,
-            memo: Map::default(),
-            ..SManga::default()
+        let mut teams: Vec<_> = [
+            payload.author.as_ref().and_then(|v| v.name.clone()),
+            payload.uploader.as_ref().and_then(|v| v.full_name.clone()),
+        ]
+        .into_iter()
+        .flatten()
+        .filter(|s| !s.trim().is_empty())
+        .collect();
+        teams.dedup();
+        let details = if fetch_details {
+            comic_details(&payload, &slug, &teams)
+        } else {
+            manga
         };
         let mut chapters = Vec::new();
         for chapter in &payload.chapters {
@@ -305,6 +299,30 @@ impl Source for Kirakira {
             chapters.push(SChapter {
                 url,
                 name,
+                scanlators: teams.clone(),
+                content_access: if locked && !self.is_auto_unlock() {
+                    chapter
+                        .unlock_at
+                        .as_deref()
+                        .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
+                        .map_or(ext_common::api::ContentAccess::Locked, |d| {
+                            ext_common::api::ContentAccess::Scheduled {
+                                unlock_at_ms: d.timestamp_millis(),
+                            }
+                        })
+                } else {
+                    ext_common::api::ContentAccess::Open
+                },
+                note: chapter
+                    .unlock_at
+                    .as_deref()
+                    .filter(|_| locked && !self.is_auto_unlock())
+                    .and_then(format_unlock_date)
+                    .map(|s| format!("Mở khóa: {s}")),
+                stats: ext_common::api::ChapterStats {
+                    views: chapter.views,
+                    likes: None,
+                },
                 chapter_number: -1.0,
                 scanlator: None,
                 date_upload: chapter
@@ -317,7 +335,7 @@ impl Source for Kirakira {
         }
         Ok(MangaUpdate {
             manga: details,
-            chapters,
+            chapters: if fetch_chapters { chapters } else { previous },
             related: None,
         })
     }
@@ -464,6 +482,81 @@ fn encode(value: &str) -> String {
     out
 }
 
+fn comic_details(payload: &ComicDetailsDto, slug: &str, teams: &[String]) -> SManga {
+    let genres: Vec<String> = payload
+        .genres
+        .iter()
+        .filter_map(|g| g.name.clone())
+        .collect();
+    let genre = Some(genres.join(", ")).filter(|joined| !joined.is_empty());
+    SManga {
+        url: format!("/comics/{slug}"),
+        title: Some(payload.title.clone()),
+        thumbnail_url: non_blank(payload.thumbnail.as_deref())
+            .or_else(|| non_blank(payload.banner_image_url.as_deref())),
+        author: payload.authors.clone(),
+        alt_titles: payload.other_names.clone(),
+        banner: non_blank(payload.banner_image_url.as_deref()),
+        original_language: payload
+            .kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .or_else(|| {
+                genres
+                    .iter()
+                    .find_map(|g| ext_common::metadata::comic_type_language(g))
+            })
+            .map(str::to_owned),
+        genres,
+        stats: ext_common::api::MangaStats {
+            views: payload.total_views,
+            followers: payload.followers.as_deref().and_then(parse_count),
+            likes: None,
+        },
+        extra_info: (!teams.is_empty())
+            .then(|| ext_common::api::ExtraInfo {
+                label: "Nhóm dịch".to_owned(),
+                value: teams.join(", "),
+            })
+            .into_iter()
+            .collect(),
+        description: payload.description.clone(),
+        genre,
+        status: parse_status(payload.status.as_deref()),
+        update_strategy: UpdateStrategy::AlwaysUpdate,
+        initialized: true,
+        memo: Map::default(),
+        ..SManga::default()
+    }
+}
+
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

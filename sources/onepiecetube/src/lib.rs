@@ -222,6 +222,7 @@ impl EntryDto {
             url: Url::parse(&self.href)
                 .map_or_else(|_| self.href.clone(), |parsed| parsed.path().to_owned()),
             name,
+            number: Some(self.number.to_string()),
             chapter_number,
             date_upload: parse_date(&self.date),
             ..SChapter::default()
@@ -401,6 +402,18 @@ impl Source for OnePieceTube {
         let details = SManga {
             url: manga.url.clone(),
             title: manga.title.clone(),
+            extra_info: data
+                .category
+                .published
+                .as_deref()
+                .map(str::trim)
+                .filter(|v| !v.is_empty())
+                .map(|v| ext_common::api::ExtraInfo {
+                    label: "Erstausgabe".to_owned(),
+                    value: v.to_owned(),
+                })
+                .into_iter()
+                .collect(),
             description: description_markdown(
                 html.as_deref(),
                 data.category.published.as_deref(),

@@ -201,10 +201,9 @@ fn parse_manga_page(document: &Html, base: &Url, page: i32) -> Result<MangasPage
     let cover = selector("div.cover")?;
     let mut mangas = Vec::new();
     for element in document.select(&item) {
-        let link_element = element
-            .select(&link)
-            .next()
-            .ok_or_else(|| SourceError::Other("Manga linki bulunamadı".to_owned()))?;
+        let Some(link_element) = element.select(&link).next() else {
+            continue;
+        };
         mangas.push(SManga {
             url: without_domain(&abs_attr(base, link_element, "href")),
             title: Some(jsoup_text(link_element)),
@@ -218,6 +217,38 @@ fn parse_manga_page(document: &Html, base: &Url, page: i32) -> Result<MangasPage
         mangas,
         has_next_page: document.select(&next).next().is_some(),
     })
+}
+
+fn publication_status(value: &str) -> i32 {
+    let s = value.to_lowercase();
+    if s.contains("hoàn thành") {
+        2
+    } else if s.contains("tiến hành") {
+        1
+    } else if s.contains("tạm ngưng") || s.contains("tạm dừng") {
+        6
+    } else if s.contains("hủy") || s.contains("huỷ") {
+        5
+    } else {
+        0
+    }
+}
+fn view_count(e: ElementRef<'_>) -> Option<i64> {
+    e.attr("abbreviation")
+        .and_then(|s| s.parse().ok())
+        .or_else(|| parse_count(&jsoup_text(e)))
+}
+fn alternative_titles(alt_name: Option<&str>, title: &str) -> Vec<String> {
+    let mut alt_titles = Vec::new();
+    for t in alt_name.unwrap_or_default().split(',').map(str::trim) {
+        if !t.is_empty()
+            && t.to_lowercase() != title.to_lowercase()
+            && !alt_titles.iter().any(|s| s == t)
+        {
+            alt_titles.push(t.to_owned());
+        }
+    }
+    alt_titles
 }
 
 fn parse_details(document: &Html, url: &str) -> Result<SManga, SourceError> {
@@ -242,17 +273,76 @@ fn parse_details(document: &Html, url: &str) -> Result<SManga, SourceError> {
         let link_selector = Selector::parse("a").ok()?;
         row.select(&link_selector).next().map(jsoup_text)
     });
-    let status = match status_text.as_deref() {
-        Some("Đã hoàn thành") => 2,
-        Some("Đang tiến hành") => 1,
-        _ => 0,
+    let label = status_text.as_deref().unwrap_or_default().to_lowercase();
+    let status = match publication_status(&label) {
+        0 if label.contains("dừng") || label.contains("drop") => 7,
+        n => n,
     };
+    let genres: Vec<_> = genre
+        .iter()
+        .flat_map(|s| s.split(", "))
+        .map(str::to_owned)
+        .collect();
+    let views = selector(".abbreviation-number")?;
+    let code = selector("span.font-bold")?;
+    let time = selector("span.timeago[datetime]")?;
+    let alt_titles = alternative_titles(alt_name.as_deref(), &title);
     Ok(SManga {
         url: url.to_owned(),
         title: Some(title),
         author,
         genre,
         thumbnail_url,
+        alt_titles,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        content_rating: genres
+            .iter()
+            .any(|g| {
+                matches!(
+                    g.to_lowercase().as_str(),
+                    "nsfw" | "adult" | "18+" | "smut" | "hentai" | "khỏa thân"
+                )
+            })
+            .then_some(ext_common::api::ContentRating::Adults),
+        genres,
+        stats: ext_common::api::MangaStats {
+            views: info_row(document, "Lượt xem:")
+                .and_then(|r| r.select(&views).next())
+                .and_then(view_count),
+            followers: document
+                .select(&selector("span")?)
+                .map(jsoup_text)
+                .find(|t| t.starts_with("Theo dõi ("))
+                .and_then(|s| parse_count(&s)),
+            likes: None,
+        },
+        extra_info: [
+            ("Nhóm dịch", group),
+            (
+                "Code",
+                info_row(document, "Code:")
+                    .and_then(|r| r.select(&code).next())
+                    .map(jsoup_text),
+            ),
+            (
+                "Lần cuối",
+                info_row(document, "Lần cuối:")
+                    .and_then(|r| r.select(&time).next())
+                    .and_then(|e| e.attr("datetime"))
+                    .map(str::to_owned),
+            ),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: value.filter(|v| !v.is_empty())?,
+            })
+        })
+        .collect(),
         description: description.build(),
         status,
         ..SManga::default()
@@ -265,6 +355,14 @@ fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
     let item = selector("ul.overflow-y-auto a[href*=\"/truyen/\"]")?;
     let name = selector("div.grow span.text-ellipsis, div.grow span.truncate")?;
     let time = selector("span.timeago[datetime]")?;
+    let views = selector(".abbreviation-number")?;
+    let links = selector("a")?;
+    let scanlators: Vec<_> = info_row(document, "Nhóm dịch:")
+        .into_iter()
+        .flat_map(|r| r.select(&links))
+        .map(jsoup_text)
+        .filter(|s| !s.is_empty())
+        .collect();
     let mut chapters: Vec<SChapter> = Vec::new();
     for element in document.select(&item) {
         let chapter_name = element.select(&name).next().map_or_default(jsoup_text);
@@ -281,6 +379,11 @@ fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
             .and_then(|element| element.attr("datetime"));
         chapters.push(SChapter {
             url,
+            scanlators: scanlators.clone(),
+            stats: ext_common::api::ChapterStats {
+                views: element.select(&views).next().and_then(view_count),
+                likes: None,
+            },
             name: chapter_name,
             date_upload: parse_date(date),
             ..SChapter::default()
@@ -587,6 +690,33 @@ impl Source for Cuutruyenmoe {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

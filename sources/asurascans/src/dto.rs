@@ -94,8 +94,37 @@ impl MangaDetailsDto {
             thumbnail_url: Some(self.cover_url.clone()),
             artist: self.artist.clone(),
             author: self.author.clone(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self
+                .alternative_titles
+                .iter()
+                .flat_map(|t| t.split(if t.contains('•') { '•' } else { ',' }))
+                .map(str::trim)
+                .filter(|t| !t.is_empty())
+                .map(str::to_owned)
+                .collect(),
+            rating: self
+                .rating
+                .and_then(|v| ext_common::metadata::rating_from_scale(v, 10.0, None)),
+            stats: ext_common::api::MangaStats {
+                followers: self.bookmark_count,
+                ..Default::default()
+            },
+            extra_info: self
+                .popularity_rank
+                .map(|n| ext_common::api::ExtraInfo {
+                    label: "Rank".to_owned(),
+                    value: format!("#{n}"),
+                })
+                .into_iter()
+                .collect(),
             description: Some(self.parse_description()),
             genre: Some(genres.join(", ")),
+            genres,
             status: self.parse_status(),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -158,7 +187,8 @@ impl MangaDetailsDto {
             Some("ongoing") => 1,
             Some("completed") => 2,
             Some("hiatus") => 6,
-            Some("dropped" | "axed") => 5,
+            Some("dropped") => 7,
+            Some("axed") => 5,
             _ => 0,
         }
     }
@@ -238,6 +268,12 @@ impl ChapterDto {
                 self.series_slug.as_deref().unwrap_or("null")
             ),
             name,
+            number: Some(self.number.to_string()),
+            content_access: if self.is_locked(now_ms) {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             chapter_number: -1.0,
             scanlator: None,
             date_upload: chrono::DateTime::parse_from_rfc3339(&self.created_at)

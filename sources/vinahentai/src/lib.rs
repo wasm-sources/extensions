@@ -25,10 +25,6 @@ const PREF_OVERRIDE_BASE_URL: &str = "overrideBaseUrl";
 const CUSTOM_URL_TITLE: &str = "Tên miền tự chọn";
 const CUSTOM_URL_DIALOG_MESSAGE: &str = "Bỏ trống để sử dụng giá trị mặc định";
 
-const STATUS_UNKNOWN: i32 = 0;
-const STATUS_ONGOING: i32 = 1;
-const STATUS_COMPLETED: i32 = 2;
-
 const SORT_VALUES: &[&str] = &["Mới cập nhật", "Xem nhiều", "Đánh giá cao", "Cũ nhất"];
 const STATUS_VALUES: &[&str] = &["Tất cả", "Đang tiến hành", "Đã hoàn thành"];
 
@@ -276,7 +272,22 @@ impl VinaHentai {
             let chapter = SChapter {
                 url: strip_domain(href),
                 name,
-                date_upload: parse_relative_date(date.as_deref(), now),
+                stats: ext_common::api::ChapterStats {
+                    views: element
+                        .select(&selector("span.text-txt-secondary")?)
+                        .next()
+                        .and_then(|e| parse_count(&jsoup_text(e))),
+                    likes: None,
+                },
+                date_upload: match parse_relative_date(date.as_deref(), now) {
+                    0 => element
+                        .select(&time_sel)
+                        .next()
+                        .and_then(|e| e.attr("datetime"))
+                        .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
+                        .map_or(0, |d| d.timestamp_millis()),
+                    relative => relative,
+                },
                 ..SChapter::default()
             };
             if chapters.iter().any(|existing| existing.url == chapter.url) {
@@ -453,14 +464,21 @@ fn manga_search(doc: &Html, base: &Url) -> Result<MangasPage, SourceError> {
     })
 }
 
-fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
-    let title = doc
-        .select(&selector("h1")?)
-        .next()
-        .map(jsoup_text)
-        .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
-    let author = joined_link_text(doc, "a[href^='/authors/']")?;
-    let genre = joined_link_text(doc, "a[href^='/genres/']")?;
+fn publication_status(value: &str) -> i32 {
+    let s = value.to_lowercase();
+    if s.contains("hoàn thành") {
+        2
+    } else if s.contains("tiến hành") {
+        1
+    } else if s.contains("tạm ngưng") || s.contains("tạm dừng") {
+        6
+    } else if s.contains("hủy") || s.contains("huỷ") {
+        5
+    } else {
+        0
+    }
+}
+fn cover_image(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     let cover = doc
         .select(&selector("img[alt*='Bìa']")?)
         .next()
@@ -471,6 +489,18 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
                 .ok()
                 .and_then(|sel| doc.select(&sel).next().map(|img| abs_url(base, img, "src")))
         });
+    Ok(cover)
+}
+
+fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
+    let title = doc
+        .select(&selector("h1")?)
+        .next()
+        .map(jsoup_text)
+        .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
+    let author = joined_link_text(doc, "a[href^='/authors/']")?;
+    let genre = joined_link_text(doc, "a[href^='/genres/']")?;
+    let cover = cover_image(doc, base)?;
     let description = selector("#manga-description-section .text-txt-secondary")
         .ok()
         .and_then(|sel| doc.select(&sel).next().map(jsoup_text));
@@ -478,17 +508,79 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .select(&selector("body")?)
         .next()
         .map_or_default(jsoup_text);
-    let status = if body_text.contains("Đang tiến hành") {
-        STATUS_ONGOING
-    } else if body_text.contains("Đã hoàn thành") {
-        STATUS_COMPLETED
-    } else {
-        STATUS_UNKNOWN
+    let labels = selector("div.w-28")?;
+    let label = |s: &str| {
+        doc.select(&labels)
+            .find(|e| jsoup_text(*e) == s)
+            .and_then(|e| e.next_siblings().find_map(scraper::ElementRef::wrap))
     };
+    let status = publication_status(&label("Tình trạng:").map_or(body_text, jsoup_text));
+    let count = |css: &str| -> Result<Option<i64>, SourceError> {
+        Ok(doc
+            .select(&selector(css)?)
+            .next()
+            .and_then(|e| parse_count(&jsoup_text(e))))
+    };
+    let genres: Vec<_> = genre
+        .iter()
+        .flat_map(|g| g.split(", "))
+        .map(str::to_owned)
+        .collect();
+    let time = selector("time")?;
+    let alt_titles = doc
+        .select(&selector("h1 + div")?)
+        .next()
+        .map(jsoup_text)
+        .filter(|t| !t.is_empty() && t != &title)
+        .into_iter()
+        .collect();
     Ok(SManga {
         title: Some(title),
         author,
         genre,
+        alt_titles,
+        original_language: genres
+            .iter()
+            .find_map(|s| ext_common::metadata::comic_type_language(s))
+            .map(str::to_owned),
+        genres,
+        content_rating: Some(ext_common::api::ContentRating::Adults),
+        stats: ext_common::api::MangaStats {
+            views: count("span[title='Lượt xem']")?,
+            likes: count("span[title='Tổng lượt thích']")?,
+            followers: doc
+                .select(&selector("span")?)
+                .map(jsoup_text)
+                .find(|t| t.starts_with("Theo dõi ("))
+                .and_then(|s| parse_count(&s)),
+        },
+        extra_info: [
+            (
+                "Cập nhật",
+                label("Cập nhật:")
+                    .and_then(|e| e.select(&time).next())
+                    .and_then(|e| e.attr("title"))
+                    .map(str::to_owned),
+            ),
+            (
+                "Tổng số trang",
+                count("span[title='Tổng số trang']")?.map(|n| n.to_string()),
+            ),
+            (
+                "Mã truyện",
+                doc.select(&selector("button[aria-label^='Copy mã truyện']")?)
+                    .next()
+                    .map(|e| jsoup_text(e).trim_start_matches('#').to_owned()),
+            ),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: value.filter(|v| !v.is_empty())?,
+            })
+        })
+        .collect(),
         thumbnail_url: cover,
         description,
         status,
@@ -770,6 +862,33 @@ fn strip_domain(raw_url: &str) -> String {
     raw_url.to_owned()
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

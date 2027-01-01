@@ -148,21 +148,28 @@ impl Series {
             ));
         }
         md.description_text(self.summary.as_deref().unwrap_or_default());
+        md.alt_titles(&self.alt_titles(), "Alternative Names");
+        md.build()
+    }
+    fn alt_titles(&self) -> Vec<String> {
         let title = self.title.trim().to_lowercase();
-        let alt = self
-            .synonyms
+        self.synonyms
             .iter()
             .filter(|s| s.trim().to_lowercase() != title)
             .cloned()
-            .collect::<Vec<_>>();
-        md.alt_titles(&alt, "Alternative Names");
-        md.build()
+            .collect()
     }
     pub(crate) fn manga(self, initialized: bool) -> SManga {
         SManga {
             url: format!("{}/{}", self.id, self.title),
             author: self.staff("Author"),
             artist: self.staff("Artist"),
+            alt_titles: self.alt_titles(),
+            rating: self
+                .rating
+                .as_deref()
+                .and_then(|v| v.parse().ok())
+                .and_then(|v| ext_common::metadata::rating_from_scale(v, 10.0, self.rates_count)),
             description: self.description(),
             thumbnail_url: self.cover.map(|cover| {
                 let stem = cover.rsplit_once('.').map_or(cover.as_str(), |v| v.0);
@@ -174,7 +181,8 @@ impl Series {
             status: match self.translation_status.as_deref() {
                 Some("ongoing") => api::STATUS_ONGOING,
                 Some("completed") => api::STATUS_COMPLETED,
-                Some("cancelled" | "dropped") => api::STATUS_CANCELLED,
+                Some("dropped") => 7,
+                Some("cancelled") => api::STATUS_CANCELLED,
                 Some("licensed") => api::STATUS_LICENSED,
                 Some("hiatus") => api::STATUS_ON_HIATUS,
                 _ => api::STATUS_UNKNOWN,
@@ -236,6 +244,12 @@ impl Chapters {
                 out.push(SChapter {
                     url: format!("{manga}/{number}#{}", r.id),
                     name: name.clone(),
+                    number: chapter
+                        .chapter
+                        .parse::<f64>()
+                        .ok()
+                        .filter(|n| n.is_finite())
+                        .map(ext_common::metadata::chapter_number_string),
                     chapter_number: chapter.chapter.parse().unwrap_or(-1.),
                     date_upload: r
                         .created_at

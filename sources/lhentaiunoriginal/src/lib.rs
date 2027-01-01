@@ -78,6 +78,10 @@ impl Gallery {
                 .as_ref()
                 .and_then(|cover| base.join(cover).ok())
                 .map(Into::into),
+            extra_info: vec![ext_common::api::ExtraInfo {
+                label: "Páginas".to_owned(),
+                value: self.pages.to_string(),
+            }],
             description: description.build(),
             update_strategy: UpdateStrategy::OnlyFetchOnce,
             initialized: true,

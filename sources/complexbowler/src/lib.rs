@@ -356,6 +356,13 @@ impl Source for ComplexBowler {
         let details = SManga {
             url: manga.url.clone(),
             title: project.title.clone(),
+            alt_titles: section
+                .select(&selector("h2")?)
+                .next()
+                .map(jsoup_text)
+                .filter(|t| Some(t) != project.title.as_ref())
+                .into_iter()
+                .collect(),
             description: project_description(section, &base, project.title.as_deref())?,
             thumbnail_url: project.thumbnail_url.clone(),
             status: project.status,

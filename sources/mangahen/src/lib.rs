@@ -209,9 +209,18 @@ fn chapter_element(element: ElementRef<'_>, doc: &Html) -> Result<SChapter, Sour
     Ok(SChapter {
         url: strip_domain(link.attr("href").unwrap_or_default()),
         name: chapter_name(number, &title),
+        number: Some(number.to_string()),
         chapter_number: number,
         ..SChapter::default()
     })
+}
+
+fn thumbnail(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
+    let thumbnail_url = doc
+        .select(&parse_selector("img[src*='thumbnail'].w-96")?)
+        .next()
+        .map(|image| abs_url(base, image, "src"));
+    Ok(thumbnail_url)
 }
 
 fn manga_details(
@@ -263,16 +272,55 @@ fn manga_details(
         main_series: &main_series,
         show_all,
     });
-    let thumbnail_url = doc
-        .select(&parse_selector("img[src*='thumbnail'].w-96")?)
-        .next()
-        .map(|image| abs_url(base, image, "src"));
+    let thumbnail_url = thumbnail(doc, base)?;
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(title),
         thumbnail_url,
         artist: Some(artists),
         author: Some(author),
+        alt_titles: titles
+            .get(1)
+            .cloned()
+            .into_iter()
+            .chain(Some(altit).filter(|v| !v.is_empty()))
+            .collect(),
+        stats: ext_common::api::MangaStats {
+            views: view_rows
+                .split_whitespace()
+                .next_back()
+                .and_then(parse_count),
+            ..Default::default()
+        },
+        extra_info: [
+            (
+                "Categories",
+                Some(elements_each_text(
+                    doc.select(&parse_selector("a[href*='/categories/']")?),
+                )),
+            ),
+            (
+                "Parodies",
+                Some(elements_each_text(
+                    doc.select(&parse_selector("a[href*='/parodies/']")?),
+                )),
+            ),
+            (
+                "Circles",
+                Some(elements_each_text(
+                    doc.select(&parse_selector("a[href*='/circles/']")?),
+                )),
+            ),
+            ("Main Series", show_all.then_some(main_series)),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            Some(ext_common::api::ExtraInfo {
+                label: label.to_owned(),
+                value: value.filter(|v| !v.is_empty())?,
+            })
+        })
+        .collect(),
         description: Some(description),
         genre: Some(genre),
         status: COMPLETED,
@@ -531,6 +579,7 @@ impl Source for Mangahen {
                 chapters: vec![SChapter {
                     url: strip_domain(&manga.url),
                     name: chapter_name(1.0, &title),
+                    number: Some("1".to_owned()),
                     chapter_number: 1.0,
                     ..SChapter::default()
                 }],
@@ -622,6 +671,33 @@ impl Source for Mangahen {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

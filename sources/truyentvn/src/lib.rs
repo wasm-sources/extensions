@@ -320,6 +320,27 @@ impl TruyenTVN {
             author: parts.author,
             genre: Some(parts.genre),
             status: parts.status,
+            genres: parts.genres,
+            content_rating: parts
+                .adult
+                .then_some(ext_common::api::ContentRating::Adults),
+            original_language: match parts.country.as_str() {
+                "Nhật Bản" => Some("ja"),
+                "Hàn Quốc" => Some("ko"),
+                "Trung Quốc" => Some("zh"),
+                "Việt Nam" => Some("vi"),
+                _ => None,
+            }
+            .map(str::to_owned),
+            extra_info: [("Quốc gia", Some(parts.country))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    Some(ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value: value.filter(|v| !v.is_empty())?,
+                    })
+                })
+                .collect(),
             description: parts.description,
             initialized: true,
             memo,
@@ -329,6 +350,9 @@ impl TruyenTVN {
 }
 
 struct DetailsParts {
+    country: String,
+    adult: bool,
+    genres: Vec<String>,
     title: String,
     genre: String,
     status: i32,
@@ -343,11 +367,21 @@ fn read_details(document: &Html, base: &Url) -> Result<DetailsParts, SourceError
         .next()
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
-    let genre = document
+    let genres = document
         .select(&selector("#genres-tags-container a[href]")?)
         .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
+        .collect::<Vec<_>>();
+    let genre = genres.join(", ");
+    let country = document
+        .select(&selector("a[href*='/country/']")?)
+        .next()
+        .map_or_default(jsoup_text);
+    let adult = document
+        .select(&selector("#genres-tags-container span")?)
+        .any(|s| jsoup_text(s).contains("+18"))
+        || genres
+            .iter()
+            .any(|g| matches!(g.as_str(), "18+" | "Truyện Tranh 18+"));
     let status = parse_status(
         document
             .select(&selector("span:has(i[title='Trạng thái'])")?)
@@ -364,6 +398,9 @@ fn read_details(document: &Html, base: &Url) -> Result<DetailsParts, SourceError
         .next()
         .map(|image| extract_image_url(base, image));
     Ok(DetailsParts {
+        country,
+        adult,
+        genres,
         title,
         genre,
         status,

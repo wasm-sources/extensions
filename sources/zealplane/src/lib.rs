@@ -266,6 +266,30 @@ impl Project {
             title: Some(self.title().into()),
             author: self.author.clone(),
             thumbnail_url: self.thumbnail_image.clone(),
+            extra_info: self
+                .publisher
+                .iter()
+                .map(|v| ext_common::api::ExtraInfo {
+                    label: "Publisher".to_owned(),
+                    value: v.clone(),
+                })
+                .collect(),
+            external_links: [
+                (
+                    self.license.as_deref().unwrap_or("License"),
+                    &self.license_url,
+                ),
+                ("Original source", &self.original_source),
+            ]
+            .into_iter()
+            .filter_map(|(label, url)| {
+                Some(ext_common::api::ExternalLink {
+                    label: label.to_owned(),
+                    url: url.clone().filter(|v| !v.is_empty())?,
+                    language: None,
+                })
+            })
+            .collect(),
             description: desc.build(),
             genre: Some(genre),
             initialized: true,
@@ -301,6 +325,7 @@ impl Project {
             } else {
                 name
             },
+            number: (chapter_number >= 0.0).then(|| chapter_number.to_string()),
             chapter_number,
             date_upload: self.created_at,
             ..SChapter::default()

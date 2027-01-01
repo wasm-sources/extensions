@@ -236,6 +236,7 @@ fn to_schapter(chapter: &ChapterInListDto, slug: &str, attributes: &MangaAttribu
     SChapter {
         url: format!("{slug}#{}#{}", float_text(chapter.chapter), chapter.id),
         name: chapter_name(chapter, attributes.oneshot, &number),
+        number: Some(chapter.chapter.to_string()),
         chapter_number: chapter.chapter,
         date_upload: parse_date(date.as_deref()),
         ..SChapter::default()

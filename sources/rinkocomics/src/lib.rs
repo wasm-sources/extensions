@@ -184,6 +184,7 @@ impl Rinkocomics {
             title: Some(title),
             thumbnail_url,
             description: build_description(synopsis, &alt_titles),
+            alt_titles,
             genre: Some(genres.join(", ")),
             status: parse_status(document_info(doc, "Status")?.as_deref()),
             ..SManga::default()
@@ -564,7 +565,7 @@ fn parse_status(status: Option<&str>) -> i32 {
     match status.map(str::to_lowercase).as_deref() {
         Some("ongoing") => 1,
         Some("completed") => 2,
-        Some("dropped") => 5,
+        Some("dropped") => 7,
         _ => 0,
     }
 }
@@ -604,6 +605,11 @@ fn parse_chapter_elements(
                 format!("{LOCK_PREFIX}{name}")
             } else {
                 name
+            },
+            content_access: if locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
             },
             chapter_number: -1.0,
             scanlator: None,
@@ -819,7 +825,7 @@ mod tests {
     fn statuses_map_to_smanga_codes() {
         assert_eq!(parse_status(Some("Ongoing")), 1);
         assert_eq!(parse_status(Some("Completed")), 2);
-        assert_eq!(parse_status(Some("Dropped")), 5);
+        assert_eq!(parse_status(Some("Dropped")), 7);
         assert_eq!(parse_status(Some("Whatever")), 0);
         assert_eq!(parse_status(None), 0);
     }

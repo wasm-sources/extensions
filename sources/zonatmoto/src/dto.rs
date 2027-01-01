@@ -81,6 +81,13 @@ impl Pagination {
 
 #[derive(Deserialize)]
 pub(crate) struct Manga {
+    subtitle: Option<String>,
+    alt_titles: Option<Vec<String>>,
+    synonyms: Option<Vec<Synonym>>,
+    score: Option<serde_json::Value>,
+    is_erotic: Option<i32>,
+    types: Option<Vec<i32>>,
+    demography: Option<Vec<i32>>,
     slug: String,
     title: String,
     #[serde(default)]
@@ -96,6 +103,10 @@ pub(crate) struct Manga {
 }
 
 #[derive(Deserialize)]
+struct Synonym {
+    text: String,
+}
+#[derive(Clone, Deserialize)]
 struct Author {
     #[serde(default)]
     name: String,
@@ -104,13 +115,25 @@ struct Author {
 #[derive(Clone, Deserialize)]
 pub(crate) struct ChapterItem {
     pub id: i64,
+    #[serde(deserialize_with = "chapter_text")]
     chapter_number: String,
+    group: Option<Author>,
     title: String,
     slug: String,
     #[serde(default)]
     release_date: Option<String>,
 }
 
+fn chapter_text<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    match serde_json::Value::deserialize(d)? {
+        serde_json::Value::String(s) => Ok(s),
+        serde_json::Value::Number(n) => Ok(n.to_string()),
+        serde_json::Value::Bool(_)
+        | serde_json::Value::Null
+        | serde_json::Value::Object(_)
+        | serde_json::Value::Array(_) => Err(serde::de::Error::custom("invalid chapter number")),
+    }
+}
 impl ChapterItem {
     #[must_use]
     pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
@@ -123,6 +146,13 @@ impl ChapterItem {
         SChapter {
             url: format!("{manga_slug}/{}#{}", self.slug, self.id),
             name,
+            number: self
+                .chapter_number
+                .parse::<f64>()
+                .ok()
+                .filter(|n| n.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
+            scanlators: self.group.iter().map(|g| g.name.clone()).collect(),
             chapter_number: self.chapter_number.parse::<f32>().unwrap_or(-1.0),
             date_upload: release_millis(self.release_date.as_deref()),
             ..SChapter::default()
@@ -184,6 +214,20 @@ impl Manga {
                 .collect::<Vec<_>>()
                 .join(", ")
         });
+        let mut labels = Vec::new();
+        for (ids, table) in [
+            (&self.types, crate::labels::TYPES),
+            (&self.demography, crate::labels::DEMOGRAPHIES),
+            (&self.genres, crate::labels::GENRES),
+        ] {
+            for id in ids.iter().flatten() {
+                if let Some((_, name)) = table.iter().find(|(key, _)| key == id)
+                    && !labels.contains(&name.to_string())
+                {
+                    labels.push(name.to_string());
+                }
+            }
+        }
         let authors = self
             .author
             .as_ref()
@@ -208,6 +252,28 @@ impl Manga {
             url: slug.to_owned(),
             title: Some(title.to_owned()),
             thumbnail_url: thumbnail(self.cover.as_deref(), uploads_url),
+            alt_titles: self
+                .alt_titles
+                .iter()
+                .flatten()
+                .cloned()
+                .chain(self.synonyms.iter().flatten().map(|s| s.text.clone()))
+                .chain(self.subtitle.iter().cloned())
+                .filter(|s| !s.trim().is_empty())
+                .collect(),
+            original_language: labels
+                .iter()
+                .find_map(|s| ext_common::metadata::comic_type_language(s))
+                .map(str::to_owned),
+            genres: labels,
+            content_rating: (self.is_erotic == Some(1))
+                .then_some(ext_common::api::ContentRating::Adults),
+            rating: self
+                .score
+                .as_ref()
+                .and_then(|s| s.as_f64().or_else(|| s.as_str()?.parse().ok()))
+                .filter(|s| *s > 0.0)
+                .and_then(|s| ext_common::metadata::rating_from_scale(s, 10.0, None)),
             description,
             genre: genre.filter(|value| !value.is_empty()),
             author: authors,
@@ -221,9 +287,12 @@ fn parse_status(status: Option<&[i32]>) -> i32 {
     let Some(status) = status else {
         return 0;
     };
-    if status.contains(&ONGOING) {
+    if status
+        .iter()
+        .any(|n| matches!(*n, ONGOING | 12856 | 12866 | 12869))
+    {
         1
-    } else if status.contains(&COMPLETED) {
+    } else if status.iter().any(|n| matches!(*n, COMPLETED | 12874)) {
         2
     } else if status.contains(&ON_HIATUS) {
         6

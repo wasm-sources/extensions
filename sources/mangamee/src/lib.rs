@@ -444,6 +444,8 @@ impl Source for Mangamee {
             SManga {
                 title: Some(title.name),
                 author: title.mangaka,
+                alt_titles: title.kana_name.into_iter().collect(),
+                genres: detail.tags,
                 description: Some(description),
                 thumbnail_url: title.thumbnail,
                 genre: Some(genre),
@@ -477,6 +479,11 @@ impl Source for Mangamee {
                     let mut memo = Map::new();
                     memo.insert("titleId".to_owned(), Value::from(manga.url.clone()));
                     SChapter {
+                        content_access: if is_locked(&entry) {
+                            ext_common::api::ContentAccess::Locked
+                        } else {
+                            ext_common::api::ContentAccess::Open
+                        },
                         url: entry.id.to_string(),
                         name: format!("{lock}{}", entry.title),
                         memo,

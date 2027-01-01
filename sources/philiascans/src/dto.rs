@@ -75,6 +75,7 @@ impl DetailsResponse {
             thumbnail_url: resolve(base, self.cover_image_url.as_deref()),
             artist: join_names(self.artists.as_deref()),
             author: join_names(self.authors.as_deref()),
+            alt_titles: self.alternative_titles.clone().unwrap_or_default(),
             description: Some(description),
             genre: join_names(self.genres.as_deref()),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
@@ -186,6 +187,17 @@ impl ChapterItem {
         SChapter {
             url: format!("{manga_slug}/{}", self.slug),
             name: format!("{lock}{valid_title}"),
+            number: self
+                .number
+                .parse::<f64>()
+                .ok()
+                .filter(|n| n.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
+            content_access: if self.is_locked() {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             scanlator: None,
             date_upload: self

@@ -30,7 +30,7 @@ const CHAPTER_PAGE_SIZE: i32 = 500;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_ON_HIATUS: i32 = 3;
-const STATUS_CANCELLED: i32 = 4;
+const STATUS_DROPPED: i32 = 7;
 const STATUS_UNKNOWN: i32 = 0;
 
 static UUID_RE: LazyLock<Option<Regex>> = LazyLock::new(|| {
@@ -274,6 +274,18 @@ impl ReleaseDto {
         Some(SChapter {
             url: self.id.clone(),
             name,
+            number: self
+                .chapter
+                .chapter
+                .parse::<f64>()
+                .ok()
+                .filter(|n| n.is_finite())
+                .map(ext_common::metadata::chapter_number_string),
+            content_access: if is_locked {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             chapter_number: self.chapter.chapter.parse::<f32>().unwrap_or(-1.0),
             date_upload: parse_instant(&self.published_at),
             ..SChapter::default()
@@ -311,7 +323,7 @@ fn status_of(status: Option<&str>) -> i32 {
         Some("ONGOING") => STATUS_ONGOING,
         Some("COMPLETED") => STATUS_COMPLETED,
         Some("HIATUS") => STATUS_ON_HIATUS,
-        Some("DROPPED") => STATUS_CANCELLED,
+        Some("DROPPED") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     }
 }
@@ -405,6 +417,7 @@ impl MangaDetailDto {
                 Some(artist)
             },
             genre: genre_list(self.demographic.as_deref(), &genre_names),
+            alt_titles: self.titles.iter().map(|t| t.title.clone()).collect(),
             description: if description.is_empty() {
                 None
             } else {
@@ -666,7 +679,7 @@ mod tests {
         assert_eq!(status_of(Some("ONGOING")), 1);
         assert_eq!(status_of(Some("COMPLETED")), 2);
         assert_eq!(status_of(Some("HIATUS")), 3);
-        assert_eq!(status_of(Some("DROPPED")), 4);
+        assert_eq!(status_of(Some("DROPPED")), 7);
         assert_eq!(status_of(Some("OTHER")), 0);
         assert_eq!(status_of(None), 0);
     }

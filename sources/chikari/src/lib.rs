@@ -205,19 +205,63 @@ impl SeriesDetailsDto {
             .map(|author| author.name.as_str())
             .collect::<Vec<_>>()
             .join(", ");
-        let genre = self
+        let genres = self
             .kind
             .iter()
             .map(|kind| capitalize(kind))
             .chain(self.genres.iter().map(|genre| genre.name.clone()))
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
+        let genre = genres.join(", ");
         let mut manga = SManga {
             url: format!("/series/{}", self.slug),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover_url.clone(),
             author: Some(author).filter(|value| !value.is_empty()),
             artist: Some(artist).filter(|value| !value.is_empty()),
+            genres,
+            alt_titles: self.alt_titles.clone(),
+            rating: self.rating.and_then(|score| {
+                ext_common::metadata::rating_from_scale(score, 10.0, self.rating_count)
+            }),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            extra_info: [("Year", self.year.map(|v| v.to_string()))]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.to_owned(),
+                            value,
+                        })
+                })
+                .collect(),
+            external_links: series_links(self)
+                .into_iter()
+                .filter_map(|(label, url)| {
+                    url.map(|url| ext_common::api::ExternalLink {
+                        label: label.to_owned(),
+                        url,
+                        language: None,
+                    })
+                })
+                .collect(),
+            trackers: [
+                (ext_common::api::MangaTracker::AniList, self.anilist_id),
+                (ext_common::api::MangaTracker::MyAnimeList, self.mal_id),
+                (
+                    ext_common::api::MangaTracker::MangaUpdates,
+                    self.mangaupdates_id
+                        .as_deref()
+                        .and_then(|s| i64::from_str_radix(s, 36).ok()),
+                ),
+            ]
+            .into_iter()
+            .filter_map(|(key, id)| id.map(|id| (key, id.to_string())))
+            .collect(),
             genre: Some(genre).filter(|value| !value.is_empty()),
             status: match self.status.as_deref() {
                 Some("releasing") => 1,
@@ -397,6 +441,29 @@ impl MarkdownBuilder {
     }
 }
 
+fn series_links(details: &SeriesDetailsDto) -> [(&'static str, Option<String>); 3] {
+    [
+        (
+            "AniList",
+            details
+                .anilist_id
+                .map(|id| format!("https://anilist.co/manga/{id}")),
+        ),
+        (
+            "MyAnimeList",
+            details
+                .mal_id
+                .map(|id| format!("https://myanimelist.net/manga/{id}")),
+        ),
+        (
+            "MangaUpdates",
+            details
+                .mangaupdates_id
+                .as_ref()
+                .map(|id| format!("https://www.mangaupdates.com/series/{id}")),
+        ),
+    ]
+}
 fn description(details: &SeriesDetailsDto) -> Option<String> {
     let mut builder = MarkdownBuilder::default();
     let rating = details
@@ -440,27 +507,7 @@ fn description(details: &SeriesDetailsDto) -> Option<String> {
             .map(|title| escape_markdown(&title))
             .collect(),
     ));
-    let links = [
-        (
-            "AniList",
-            details
-                .anilist_id
-                .map(|id| format!("https://anilist.co/manga/{id}")),
-        ),
-        (
-            "MyAnimeList",
-            details
-                .mal_id
-                .map(|id| format!("https://myanimelist.net/manga/{id}")),
-        ),
-        (
-            "MangaUpdates",
-            details
-                .mangaupdates_id
-                .as_ref()
-                .map(|id| format!("https://www.mangaupdates.com/series/{id}")),
-        ),
-    ];
+    let links = series_links(details);
     builder.add(markdown_list(
         "Links",
         links
@@ -520,6 +567,9 @@ impl ChapterDto {
         let chapter = SChapter {
             url: format!("{series_url}/{token}"),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.number.unwrap_or(f64::NAN),
+            )),
             chapter_number: self.number.map_or(-1.0, chapter_number),
             date_upload: parse_instant(self.created_at.as_deref()),
             ..SChapter::default()
@@ -532,6 +582,8 @@ impl ChapterDto {
             .map(|scan| SChapter {
                 url: format!("{}?scan={}", chapter.url, scan.slug),
                 name: chapter.name.clone(),
+                number: chapter.number.clone(),
+                scanlators: vec![scan.name.clone()],
                 chapter_number: chapter.chapter_number,
                 date_upload: chapter.date_upload,
                 scanlator: Some(scan.name.clone()),

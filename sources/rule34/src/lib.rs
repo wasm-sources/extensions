@@ -177,6 +177,46 @@ impl Rule34 {
         let mut manga = manga.clone();
         manga.title = Some(format!("Post {id}"));
         manga.artist = artist;
+        manga.content_rating = match rating.as_deref().and_then(|s| s.strip_prefix("Rating: ")) {
+            Some("General" | "Safe") => Some(ext_common::api::ContentRating::Everyone),
+            Some("Sensitive") => Some(ext_common::api::ContentRating::Teen),
+            Some("Questionable") => Some(ext_common::api::ContentRating::Mature),
+            Some("Explicit") => Some(ext_common::api::ContentRating::Adults),
+            _ => None,
+        };
+        manga.stats.likes = score.as_deref().and_then(|s| s.parse().ok());
+        manga.external_links = links
+            .into_iter()
+            .filter_map(|(label, url)| {
+                url.map(|url| ext_common::api::ExternalLink {
+                    label,
+                    url,
+                    language: None,
+                })
+            })
+            .collect();
+        manga.extra_info = [
+            ("Size", size.map(str::to_owned)),
+            ("Uploader", uploader),
+            ("Title", title),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value,
+                })
+        })
+        .collect();
+        manga.genres = genre
+            .as_deref()
+            .unwrap_or_default()
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
         manga.genre = genre;
         manga.thumbnail_url = thumbnail_url;
         manga.description = description;

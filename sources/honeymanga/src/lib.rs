@@ -310,6 +310,43 @@ fn complete_to_smanga(manga: &CompleteManga) -> SManga {
         title: Some(manga.title.clone()),
         thumbnail_url: Some(format!("{IMAGE_URL}/{}", manga.poster_id)),
         description: manga.description.clone(),
+        genres: genres.clone(),
+        rating: manga.rate.and_then(|score| {
+            ext_common::metadata::rating_from_scale(
+                score,
+                10.0,
+                manga.votenums.as_ref().and_then(|value| {
+                    value
+                        .as_str()
+                        .and_then(|s| s.parse().ok())
+                        .or_else(|| value.as_i64().and_then(|n| i32::try_from(n).ok()))
+                }),
+            )
+        }),
+        stats: ext_common::api::MangaStats {
+            views: manga.views.as_deref().and_then(|n| n.parse().ok()),
+            likes: manga.likes.as_deref().and_then(|n| n.parse().ok()),
+            followers: manga.bookmarked.as_deref().and_then(|n| n.parse().ok()),
+        },
+        alt_titles: manga
+            .alternative_title
+            .iter()
+            .flat_map(|s| s.split('/'))
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        extra_info: [("Статус перекладу", manga.translation_status.clone())]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value,
+                    })
+            })
+            .collect(),
         genre: Some(genres.join(", ")),
         artist: manga.artists.as_ref().map(|items| items.join(", ")),
         author: manga.authors.as_ref().map(|items| items.join(", ")),
@@ -323,14 +360,13 @@ fn status_of(status: Option<&str>) -> i32 {
     match status.unwrap_or_default() {
         "Онґоїнґ" => 1,
         "Завершено" => 2,
-        "Покинуто" => 5,
+        "Покинуто" => 7,
         "Призупинено" => 6,
         _ => 0,
     }
 }
 
 fn chapter_name(item: &ChapterItem) -> String {
-    let prefix = if item.is_monetized { "🔒 " } else { "" };
     let suffix = if item.sub_chapter_num == 0 {
         String::new()
     } else {
@@ -343,7 +379,7 @@ fn chapter_name(item: &ChapterItem) -> String {
         format!(" {}", item.title)
     };
     format!(
-        "{prefix}Том {} - Розділ {}{suffix}{title_check}",
+        "Том {} - Розділ {}{suffix}{title_check}",
         item.volume, item.chapter_num
     )
 }
@@ -374,6 +410,19 @@ fn to_schapter(item: &ChapterItem, hide_locked: bool) -> Option<SChapter> {
     Some(SChapter {
         url: item.id.clone(),
         name: chapter_name(item),
+        number: Some(ext_common::metadata::chapter_number_string(
+            f64::from(item.chapter_num) + f64::from(item.sub_chapter_num) / 10.0,
+        )),
+        volume: Some(item.volume.to_string()),
+        content_access: if item.is_monetized {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
+        stats: ext_common::api::ChapterStats {
+            views: item.views,
+            likes: item.likes,
+        },
         chapter_number: number,
         date_upload: item
             .last_updated
@@ -677,7 +726,7 @@ mod tests {
         .expect("chapter");
         assert!(to_schapter(&locked, true).is_none());
         let shown = to_schapter(&locked, false).expect("chapter");
-        assert_eq!(shown.name, "🔒 Том 1 - Розділ 12.3 Extra");
+        assert_eq!(shown.name, "Том 1 - Розділ 12.3 Extra");
         assert!((shown.chapter_number - 12.3).abs() < f32::EPSILON);
     }
 
@@ -717,7 +766,7 @@ mod tests {
     fn maps_the_status_titles() {
         assert_eq!(status_of(Some("Онґоїнґ")), 1);
         assert_eq!(status_of(Some("Завершено")), 2);
-        assert_eq!(status_of(Some("Покинуто")), 5);
+        assert_eq!(status_of(Some("Покинуто")), 7);
         assert_eq!(status_of(Some("Призупинено")), 6);
         assert_eq!(status_of(None), 0);
     }

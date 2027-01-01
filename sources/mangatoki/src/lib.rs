@@ -281,13 +281,32 @@ impl MangaDto {
             manga.author = non_empty(&self.tag_values("group"));
         }
         manga.artist = non_empty(&artists);
-        manga.genre = non_empty(
-            &self
-                .tags
-                .iter()
-                .filter_map(|tag| Self::genre_value(tag))
-                .collect::<Vec<_>>(),
-        );
+        manga.genres = self
+            .tags
+            .iter()
+            .filter_map(|tag| Self::genre_value(tag))
+            .collect();
+        manga.genre = non_empty(&manga.genres);
+        manga.extra_info = [
+            ("Series", Some(self.tag_values("series").join(", "))),
+            ("Characters", Some(self.tag_values("character").join(", "))),
+            ("Groups", Some(self.tag_values("group").join(", "))),
+            (
+                "Pages",
+                (!self.images.is_empty()).then(|| self.images.len().to_string()),
+            ),
+            ("Type", Some(self.tag_values("type").join(", "))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value,
+                })
+        })
+        .collect();
         manga.description = self.description();
         manga.status = COMPLETED;
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
@@ -347,6 +366,7 @@ impl MangaDto {
             url: self.id.to_string(),
             name: "Chapter".to_owned(),
             chapter_number: -1.0,
+            scanlators: self.tag_values("group"),
             scanlator: non_empty(&self.tag_values("group")),
             date_upload: parse_date(self.created_at.as_deref()),
             ..SChapter::default()

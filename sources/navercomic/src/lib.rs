@@ -196,6 +196,7 @@ impl MangaChapter {
             } else {
                 self.subtitle.clone()
             },
+            number: Some(self.no.to_string()),
             chapter_number,
             date_upload: parse_chapter_date(&self.service_date_description, now_ms),
             has_music: self.bgm,

@@ -77,7 +77,7 @@ struct TagDto {
 #[serde(rename_all = "camelCase")]
 struct ChapterDto {
     id: String,
-    number: f32,
+    number: f64,
     title: Option<String>,
     created_at: Option<String>,
 }
@@ -99,18 +99,18 @@ pub struct Doujiva {
     net: Net,
 }
 
-fn join_tags(tags: &[TagDto], categories: &[&str]) -> Option<String> {
+fn tag_names(tags: &[TagDto], categories: &[&str]) -> Vec<String> {
     let mut seen = HashSet::new();
     let mut out = Vec::new();
     for tag in tags {
         if categories.contains(&tag.category.as_str()) {
             let trimmed = tag.name.trim();
             if !trimmed.is_empty() && seen.insert(trimmed) {
-                out.push(trimmed);
+                out.push(trimmed.to_owned());
             }
         }
     }
-    (!out.is_empty()).then(|| out.join(", "))
+    out
 }
 
 fn non_blank(value: Option<&str>) -> Option<&str> {
@@ -152,14 +152,18 @@ fn to_smanga(dto: &MangaDto) -> Option<SManga> {
         return None;
     }
     let mut memo = Map::new();
+    let genres = tag_names(&dto.tags, &["TAG", "PARODY"]);
+    let authors = tag_names(&dto.tags, &["ARTIST", "GROUP"]);
     memo.insert("slug".to_owned(), Value::String(dto.slug.clone()));
     Some(SManga {
         url: dto.slug.clone(),
         title: Some(dto.title.clone()),
         thumbnail_url: non_blank(dto.cover_url.as_deref()).map(str::to_owned),
         description: build_description(dto),
-        genre: join_tags(&dto.tags, &["TAG", "PARODY"]),
-        author: join_tags(&dto.tags, &["ARTIST", "GROUP"]),
+        language: dto.language.clone().filter(|s| !s.trim().is_empty()),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
+        author: (!authors.is_empty()).then(|| authors.join(", ")),
         status: parse_status(dto.status.as_deref()),
         memo,
         ..SManga::default()
@@ -172,7 +176,7 @@ fn to_schapter_list(dto: &MangaDto) -> Vec<SChapter> {
         .map(|chapter| {
             let mut memo = Map::new();
             memo.insert("slug".to_owned(), Value::String(dto.slug.clone()));
-            if let Some(num) = Number::from_f64(f64::from(chapter.number)) {
+            if let Some(num) = Number::from_f64(chapter.number) {
                 memo.insert("number".to_owned(), Value::Number(num));
             }
             let num_str = chapter.number.to_string();
@@ -190,7 +194,8 @@ fn to_schapter_list(dto: &MangaDto) -> Vec<SChapter> {
             SChapter {
                 url: chapter.id.clone(),
                 name,
-                chapter_number: chapter.number,
+                number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+                chapter_number: chapter.number.to_string().parse().unwrap_or(-1.0),
                 scanlator: None,
                 date_upload,
                 memo,

@@ -108,8 +108,8 @@ struct LinkDto {
 struct ReadElsewhereDto {
     label: String,
     url: String,
-    from: Option<f32>,
-    to: Option<f32>,
+    from: Option<f64>,
+    to: Option<f64>,
 }
 
 #[derive(Deserialize)]
@@ -125,8 +125,8 @@ struct GenreDto {
 #[derive(Deserialize)]
 struct ChapterDto {
     id: String,
-    chapter_number: f32,
-    volume_number: Option<f32>,
+    chapter_number: f64,
+    volume_number: Option<f64>,
     title: Option<String>,
     published_at: Option<String>,
     created_at: String,
@@ -166,7 +166,7 @@ fn timestamp(raw: &str) -> i64 {
     DateTime::parse_from_rfc3339(raw).map_or(0, |date| date.timestamp_millis())
 }
 
-fn number_text(value: f32) -> String {
+fn number_text(value: f64) -> String {
     value.to_string()
 }
 
@@ -189,7 +189,7 @@ fn status_code(status: Option<&str>) -> i32 {
         Some("ongoing") => 1,
         Some("completed" | "oneshot") => 2,
         Some("hiatus") => 6,
-        Some("dropped") => 5,
+        Some("dropped") => 7,
         _ => 0,
     }
 }
@@ -208,6 +208,45 @@ fn genre_names(genres: &[SeriesGenreDto], title_case: bool) -> Vec<String> {
 }
 
 impl SeriesDetailsDto {
+    fn external_links(&self) -> Vec<ext_common::api::ExternalLink> {
+        let mut links = Vec::new();
+        let mut push = |label: String, url: String| {
+            links.push(ext_common::api::ExternalLink {
+                label,
+                url,
+                language: None,
+            });
+        };
+        if let Some(id) = &self.mangadex_id {
+            push(
+                "MangaDex".to_owned(),
+                format!("https://mangadex.org/title/{id}"),
+            );
+        }
+        if let Some(id) = self.anilist_id {
+            push(
+                "AniList".to_owned(),
+                format!("https://anilist.co/manga/{id}"),
+            );
+        }
+        if let Some(id) = self.mal_id {
+            push(
+                "MyAnimeList".to_owned(),
+                format!("https://myanimelist.net/manga/{id}"),
+            );
+        }
+        for link in self.store_links.iter().flatten() {
+            push(link.label.clone(), link.url.clone());
+        }
+        for link in self.read_elsewhere.iter().flatten() {
+            let mut label = link.label.clone();
+            if let (Some(from), Some(to)) = (link.from, link.to) {
+                label = format!("{label} (Ch. {}–{})", number_text(from), number_text(to));
+            }
+            push(label, link.url.clone());
+        }
+        links
+    }
     fn links(&self) -> Vec<String> {
         let mut links = Vec::new();
         if let Some(id) = &self.mangadex_id {
@@ -280,6 +319,16 @@ impl SeriesDetailsDto {
             thumbnail_url: self.cover_url.clone(),
             author,
             artist,
+            genres: genre_names(&self.series_genres, true),
+            alt_titles: self.alt_titles.clone().unwrap_or_default(),
+            external_links: self.external_links(),
+            trackers: [
+                (ext_common::api::MangaTracker::AniList, self.anilist_id),
+                (ext_common::api::MangaTracker::MyAnimeList, self.mal_id),
+            ]
+            .into_iter()
+            .filter_map(|(key, id)| id.map(|id| (key, id.to_string())))
+            .collect(),
             genre: Some(genre_names(&self.series_genres, true).join(", ")),
             status: status_code(self.status.as_deref()),
             description: Some(description),
@@ -329,11 +378,15 @@ impl ChapterDto {
         SChapter {
             url: self.id.clone(),
             name,
-            chapter_number: self.chapter_number,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number,
+            )),
+            chapter_number: self.chapter_number.to_string().parse().unwrap_or(-1.0),
             date_upload: self
                 .published_at
                 .as_deref()
                 .map_or_else(|| timestamp(&self.created_at), timestamp),
+            volume: self.volume_number.map(|v| v.trunc().to_string()),
             scanlator: None,
             memo: memo(series_slug, is_r18, Some(&number)),
             ..Default::default()
@@ -910,7 +963,7 @@ mod tests {
         assert_eq!(status_code(Some("Ongoing")), 1);
         assert_eq!(status_code(Some("oneshot")), 2);
         assert_eq!(status_code(Some("Hiatus")), 6);
-        assert_eq!(status_code(Some("Dropped")), 5);
+        assert_eq!(status_code(Some("Dropped")), 7);
         assert_eq!(status_code(Some("?")), 0);
     }
 

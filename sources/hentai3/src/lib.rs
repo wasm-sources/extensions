@@ -308,7 +308,12 @@ impl Hentai3 {
             .await?
             .success()?;
         let doc = parse_document(&response);
-        parse_manga_details(&doc, &response.url, self.display_full_title())
+        parse_manga_details(
+            &doc,
+            &response.url,
+            self.display_full_title(),
+            self.show_language_filter(),
+        )
     }
 
     async fn parse_page(&self, url: String) -> Result<MangasPage, SourceError> {
@@ -537,10 +542,49 @@ fn popular_manga(
     }))
 }
 
+fn language_tag(english_name: &str) -> Option<&'static str> {
+    match english_name.trim().to_lowercase().as_str() {
+        "english" => Some("en"),
+        "japanese" => Some("ja"),
+        "chinese" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        "russian" => Some("ru"),
+        "vietnamese" => Some("vi"),
+        "thai" => Some("th"),
+        "indonesian" => Some("id"),
+        "polish" => Some("pl"),
+        "dutch" => Some("nl"),
+        "turkish" => Some("tr"),
+        "arabic" => Some("ar"),
+        "ukrainian" => Some("uk"),
+        "czech" => Some("cs"),
+        "hungarian" => Some("hu"),
+        "romanian" => Some("ro"),
+        "swedish" => Some("sv"),
+        "finnish" => Some("fi"),
+        "danish" => Some("da"),
+        "norwegian" => Some("no"),
+        "greek" => Some("el"),
+        "hebrew" => Some("he"),
+        "hindi" => Some("hi"),
+        "tagalog" => Some("tl"),
+        "malay" => Some("ms"),
+        "catalan" => Some("ca"),
+        "esperanto" => Some("eo"),
+        "latin" => Some("la"),
+        _ => None,
+    }
+}
 fn parse_manga_details(
     doc: &Html,
     response_url: &str,
     full_title: bool,
+    all: bool,
 ) -> Result<SManga, SourceError> {
     let full = select_first(doc, "#main-info h1")?.map_or_default(jsoup_text);
     let authors = tag_names(doc, "groups")?;
@@ -555,6 +599,7 @@ fn parse_manga_details(
     } else {
         Some(artists.join(", "))
     };
+    let genres = get_tags(doc)?;
     let title = shorten_title(&full, full_title);
 
     let mut builder = markdown::Builder::new();
@@ -578,7 +623,43 @@ fn parse_manga_details(
         author: authors.clone().or_else(|| artists.clone()),
         artist: artists.or(authors),
         description: builder.build(),
-        genre: Some(get_tags(doc)?),
+        alt_titles: alt,
+        language: if all {
+            ext_common::metadata::to_manga_language(
+                tag_names(doc, "language")?
+                    .iter()
+                    .filter_map(|s| language_tag(s)),
+            )
+        } else {
+            None
+        },
+        external_links: get_codes(doc)?
+            .into_iter()
+            .map(|(label, url)| ext_common::api::ExternalLink {
+                label,
+                url,
+                language: None,
+            })
+            .collect(),
+        extra_info: [
+            ("Pages", get_num_pages(doc)?),
+            ("Categories", Some(tag_names(doc, "category")?.join(", "))),
+            ("Groups", Some(tag_names(doc, "groups")?.join(", "))),
+            ("Series", Some(tag_names(doc, "series")?.join(", "))),
+            ("Characters", Some(tag_names(doc, "characters")?.join(", "))),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value,
+                })
+        })
+        .collect(),
+        genre: Some(genres.join(", ")),
+        genres,
         thumbnail_url: select_first(doc, "#main-info img")?
             .map(|image| image_url(image, response_url)),
         status: 2,
@@ -605,13 +686,13 @@ fn tag_names(doc: &Html, path: &str) -> Result<Vec<String>, SourceError> {
         .collect())
 }
 
-fn get_tags(doc: &Html) -> Result<String, SourceError> {
+fn get_tags(doc: &Html) -> Result<Vec<String>, SourceError> {
     let mut tags = select_all(doc, "#main-info .tag-tags a.name")?
         .iter()
         .map(|element| clean_tag(&jsoup_text(*element)))
         .collect::<Vec<_>>();
     tags.sort();
-    Ok(tags.join(", "))
+    Ok(tags)
 }
 
 fn get_num_pages(doc: &Html) -> Result<Option<String>, SourceError> {
@@ -986,7 +1067,12 @@ impl Source for Hentai3 {
         let manga_url = format!("{BASE_URL}{}", manga.url);
         let response = self.net.send(Request::get(manga_url)).await?.success()?;
         let doc = parse_document(&response);
-        let details = parse_manga_details(&doc, &response.url, self.display_full_title())?;
+        let details = parse_manga_details(
+            &doc,
+            &response.url,
+            self.display_full_title(),
+            self.show_language_filter(),
+        )?;
         let chapters = parse_chapter_list(&doc, &response.url);
         Ok(MangaUpdate {
             manga: details,

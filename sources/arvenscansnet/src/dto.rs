@@ -103,6 +103,8 @@ impl WorkDto {
                 .filter(|author| !author.trim().is_empty()),
             artist: None,
             description: description.build(),
+            alt_titles: self.alt_titles.clone(),
+            genres: names.clone(),
             genre: (!names.is_empty()).then(|| names.join(", ")),
             status: match self
                 .status
@@ -129,9 +131,6 @@ impl ChapterDto {
         let number = format!("{}", self.number);
         let number = number.strip_suffix(".0").unwrap_or(&number);
         let mut name = String::new();
-        if self.coins > 0 {
-            name.push_str("🔒 ");
-        }
         name.push_str("Chapter ");
         name.push_str(number);
         let title = self.title.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -151,6 +150,12 @@ impl ChapterDto {
         SChapter {
             url: self.id.clone(),
             name: self.chapter_name(),
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            content_access: if self.coins > 0 {
+                ext_common::api::ContentAccess::Locked
+            } else {
+                ext_common::api::ContentAccess::Open
+            },
             chapter_number: self.number as f32,
             date_upload: chrono::DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),

@@ -149,6 +149,22 @@ pub(crate) fn parse_manga_details(
         thumbnail_url,
         author,
         description: Some(description),
+        genres: genre
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        original_language: badges
+            .manga_type
+            .as_deref()
+            .and_then(|s| {
+                let text = s.to_lowercase();
+                ["манга", "манхва", "маньхуа"]
+                    .into_iter()
+                    .find(|kind| text.contains(kind))
+            })
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         genre: Some(genre),
         status,
         initialized: true,
@@ -250,7 +266,7 @@ pub(crate) fn parse_status(raw: Option<&str>) -> i32 {
     {
         3
     } else if text.contains("заброш") {
-        4
+        7
     } else {
         0
     }
@@ -278,12 +294,16 @@ fn parse_chapter(link: ElementRef<'_>, base: &Url, now_ms: i64) -> Option<SChapt
         return None;
     }
     let name = chapter_name(link).ok()?;
+    let value = chapter_number(href);
     let date_text = chapter_date_text(link).ok()?;
     Some(SChapter {
         url: strip_domain(&absolute),
         name,
         date_upload: parse_chapter_date(&date_text, now_ms),
-        chapter_number: chapter_number(href),
+        number: Some(ext_common::metadata::chapter_number_string(
+            if value < 0.0 { f64::NAN } else { value },
+        )),
+        chapter_number: value.to_string().parse().unwrap_or(-1.0),
         ..SChapter::default()
     })
 }
@@ -306,7 +326,7 @@ fn chapter_date_text(link: ElementRef<'_>) -> Result<String, SourceError> {
 fn is_date_candidate(text: &str) -> bool {
     crate::date::is_absolute(text) || crate::date::is_relative(text)
 }
-pub(crate) fn chapter_number(href: &str) -> f32 {
+pub(crate) fn chapter_number(href: &str) -> f64 {
     let Some(index) = href.find("/glava-").or_else(|| href.find("/glava_")) else {
         return -1.0;
     };
@@ -315,7 +335,7 @@ pub(crate) fn chapter_number(href: &str) -> f32 {
         .chars()
         .take_while(|c| c.is_ascii_digit() || *c == ',')
         .collect();
-    digits.replace(',', ".").parse::<f32>().unwrap_or(-1.0)
+    digits.replace(',', ".").parse::<f64>().unwrap_or(-1.0)
 }
 
 #[cfg(test)]
@@ -337,7 +357,7 @@ mod tests {
         assert_eq!(parse_status(Some("• Оригинал выходит")), 0);
         assert_eq!(parse_status(Some("Завершён")), 2);
         assert_eq!(parse_status(Some("Приостановлен")), 3);
-        assert_eq!(parse_status(Some("Заброшен")), 4);
+        assert_eq!(parse_status(Some("Заброшен")), 7);
         assert_eq!(parse_status(Some("Неизвестно")), 0);
     }
 

@@ -147,14 +147,9 @@ impl EpisodeDto {
         reason = "SChapter.chapter_number is f32 (ADR-010)"
     )]
     pub(crate) fn into_episode(self) -> Episode {
-        let guarded = self.is_locked || self.is_member_locked || self.is_mature;
         Episode {
             url: format!("/series/{}/{}", self.comic_id, self.public_id),
-            name: if guarded {
-                format!("🔒 {}", self.title)
-            } else {
-                self.title
-            },
+            name: self.title,
             number: self.position as f32,
             date_upload: self
                 .published_at
@@ -198,7 +193,7 @@ mod tests {
     }
 
     #[test]
-    fn a_guarded_episode_is_prefixed_with_a_lock() {
+    fn guarded_episode_keeps_its_title() {
         let episode = EpisodeDto {
             public_id: "2".to_owned(),
             comic_id: "1".to_owned(),
@@ -211,7 +206,7 @@ mod tests {
         }
         .into_episode();
         assert_eq!(episode.url, "/series/1/2");
-        assert_eq!(episode.name, "🔒 Ep 02");
+        assert_eq!(episode.name, "Ep 02");
         assert_eq!(episode.number, 3.0);
         assert!(episode.locked);
         assert!(!episode.mature);

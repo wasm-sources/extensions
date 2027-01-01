@@ -332,6 +332,41 @@ fn parse_description(doc: &Html) -> Option<String> {
     (!value.is_empty()).then_some(value)
 }
 
+fn detail_block<'a>(doc: &'a Html, label: &str) -> Option<ElementRef<'a>> {
+    let span = selector("span").ok()?;
+    doc.select(&selector(".book__detail-text").ok()?).find(|e| {
+        e.select(&span)
+            .next()
+            .is_some_and(|s| text(s).trim_end_matches(':') == label)
+    })
+}
+fn detail_value(doc: &Html, label: &str) -> Option<String> {
+    text(detail_block(doc, label)?)
+        .split_once(':')
+        .map(|(_, s)| s.trim().to_owned())
+}
+fn manga_stats(doc: &Html) -> Result<ext_common::api::MangaStats, SourceError> {
+    let views = doc
+        .select(&selector(".comic-review-inner")?)
+        .next()
+        .and_then(|e| {
+            text(e)
+                .split_once("views")
+                .and_then(|(s, _)| s.split_whitespace().next_back().and_then(parse_count))
+        });
+    let followers = doc
+        .select(&selector(".comic-follow-icon")?)
+        .find(|e| e.attr("title").is_none_or(str::is_empty))
+        .and_then(|e| e.parent())
+        .and_then(ElementRef::wrap)
+        .and_then(|e| e.select(&selector("strong").ok()?).next())
+        .and_then(|e| parse_count(&text(e)));
+    Ok(ext_common::api::MangaStats {
+        views,
+        followers,
+        likes: None,
+    })
+}
 fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     let containers = selector(".book__detail-container, .book__detail-contain, .comic-info")?;
     let detail = doc.select(&containers).next();
@@ -349,14 +384,63 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
                 .and_then(|sel| doc.select(&sel).next())
         });
 
+    let genre = detail_genre(doc, detail);
+    let genres: Vec<String> = genre
+        .as_deref()
+        .unwrap_or_default()
+        .split(", ")
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
+        .collect();
+    let votes = doc
+        .select(&selector(".star-count")?)
+        .filter_map(|e| parse_count(&text(e)))
+        .sum::<i64>();
+    let score = doc
+        .select(&selector(".comic-score")?)
+        .next()
+        .and_then(|e| text(e).replace(',', ".").parse::<f64>().ok())
+        .filter(|n| *n > 0.0 && votes > 0);
     Ok(SManga {
         url: strip_domain(&manga.url),
         title: Some(text(title_el)),
         thumbnail_url: normalize_thumbnail(image_url(thumbnail, base)),
         author: detail_author(detail),
         artist: None,
+        original_language: genres
+            .iter()
+            .find_map(|g| ext_common::metadata::comic_type_language(g))
+            .map(str::to_owned),
+        content_rating: genres
+            .iter()
+            .any(|g| {
+                matches!(
+                    g.as_str(),
+                    "18+" | "19+" | "Adult" | "Smut" | "Hentai" | "NSFW"
+                )
+            })
+            .then_some(ext_common::api::ContentRating::Adults),
+        genres,
+        rating: score.and_then(|score| {
+            ext_common::metadata::rating_from_scale(score, 5.0, i32::try_from(votes).ok())
+        }),
+        stats: manga_stats(doc)?,
+        extra_info: [
+            ("Nhóm dịch", detail_value(doc, "Chuyển ngữ")),
+            ("Tổng số chương", detail_value(doc, "Tổng số chương")),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value,
+                })
+        })
+        .collect(),
         description: parse_description(doc),
-        genre: detail_genre(doc, detail),
+        genre,
         status: parse_status(detail_status(doc, detail).as_deref()),
         initialized: true,
         ..SManga::default()
@@ -409,9 +493,22 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
         let fallback = selector("table tr")?;
         elements = doc.select(&fallback).collect();
     }
+    let links = selector("a")?;
+    let mut seen = HashSet::new();
+    let scanlators: Vec<String> = detail_block(doc, "Chuyển ngữ")
+        .into_iter()
+        .flat_map(|e| e.select(&links))
+        .map(text)
+        .filter(|s| !s.is_empty() && seen.insert(s.clone()))
+        .collect();
     let mut chapters: Vec<(i32, SChapter)> = Vec::new();
     for row in elements {
-        if let Some(pair) = chapter_from_row(row, base) {
+        if let Some(mut pair) = chapter_from_row(row, base) {
+            pair.1.scanlators.clone_from(&scanlators);
+            pair.1.stats.views = row
+                .select(&selector("td.list-chapter__view")?)
+                .next()
+                .and_then(|e| parse_count(&text(e)));
             chapters.push(pair);
         }
     }
@@ -681,6 +778,33 @@ impl Source for LuvEvaLand {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

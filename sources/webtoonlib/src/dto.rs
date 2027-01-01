@@ -45,6 +45,19 @@ pub(crate) struct Group {
 }
 
 impl Series {
+    fn links(&self) -> Vec<(String, String)> {
+        let mut links = vec![];
+        if let Some(id) = self.manga_baka_id {
+            links.push(("MangaBaka".into(), format!("https://mangabaka.org/{id}")));
+        }
+        if let Some(id) = self.mal_id {
+            links.push((
+                "MyAnimeList".into(),
+                format!("https://myanimelist.net/manga/{id}"),
+            ));
+        }
+        links
+    }
     fn description(&self) -> Option<String> {
         let mut md = MarkdownDescription::default();
         if let Some(score) = self.rating.filter(|r| *r > 0.0) {
@@ -67,21 +80,13 @@ impl Series {
         }
         md.field("Publisher", self.publisher.as_deref());
         md.alt_titles(self.alternative_title.as_slice(), "Alternative Names");
-        let mut links = vec![];
-        if let Some(id) = self.manga_baka_id {
-            links.push(("MangaBaka".into(), format!("https://mangabaka.org/{id}")));
-        }
-        if let Some(id) = self.mal_id {
-            links.push((
-                "MyAnimeList".into(),
-                format!("https://myanimelist.net/manga/{id}"),
-            ));
-        }
+        let links = self.links();
         md.links(&links, "Links");
         md.build()
     }
 
     pub(crate) fn manga(self) -> SManga {
+        let links = self.links();
         let description = self.description();
         let mut genres = Vec::new();
         for genre in self
@@ -101,6 +106,37 @@ impl Series {
             author: self.author,
             artist: self.artist,
             description,
+            rating: self
+                .rating
+                .filter(|r| *r > 0.0)
+                .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None)),
+            alt_titles: self.alternative_title.into_iter().collect(),
+            extra_info: [("Publisher", self.publisher)]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.to_owned(),
+                            value,
+                        })
+                })
+                .collect(),
+            external_links: links
+                .into_iter()
+                .map(|(label, url)| ext_common::api::ExternalLink {
+                    label,
+                    url,
+                    language: None,
+                })
+                .collect(),
+            trackers: [
+                (ext_common::api::MangaTracker::MangaBaka, self.manga_baka_id),
+                (ext_common::api::MangaTracker::MyAnimeList, self.mal_id),
+            ]
+            .into_iter()
+            .filter_map(|(key, id)| id.map(|id| (key, id.to_string())))
+            .collect(),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
             genres,
             status: match self.status.as_deref() {
@@ -127,7 +163,7 @@ pub(crate) struct Chapter {
     #[serde(rename = "chapterKey")]
     key: String,
     #[serde(rename = "chapterNo")]
-    number: f32,
+    number: f64,
     label: String,
     publisher_label: Option<String>,
     episode_title_en: Option<String>,
@@ -140,7 +176,7 @@ struct Translation {
     is_official: bool,
 }
 
-fn chapter_number(label: &str) -> Option<f32> {
+fn chapter_number(label: &str) -> Option<f64> {
     label.match_indices("Chapter").find_map(|(i, _)| {
         let rest = &label[i + "Chapter".len()..];
         let digits = rest.strip_prefix(char::is_whitespace)?.trim_start();
@@ -174,7 +210,8 @@ impl Chapter {
         SChapter {
             url: format!("{slug}/{}", self.key),
             name,
-            chapter_number,
+            number: Some(ext_common::metadata::chapter_number_string(chapter_number)),
+            chapter_number: chapter_number.to_string().parse().unwrap_or(-1.0),
             scanlators: scanlator.iter().cloned().collect(),
             scanlator,
             date_upload: self

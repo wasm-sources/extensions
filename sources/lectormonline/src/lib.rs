@@ -123,7 +123,7 @@ struct ScanGroupDto {
 #[serde(rename_all = "camelCase")]
 struct ChapterDto {
     id: i64,
-    chapter_number: f32,
+    chapter_number: f64,
     release_date: Option<String>,
 }
 
@@ -192,7 +192,7 @@ fn parse_instant(raw: Option<&str>) -> i64 {
         .map_or(0, |dt| dt.timestamp_millis())
 }
 
-fn format_chapter_number(n: f32) -> String {
+fn format_chapter_number(n: f64) -> String {
     let raw = n.to_string();
     raw.strip_suffix(".0").unwrap_or(&raw).to_owned()
 }
@@ -291,9 +291,6 @@ impl ComicDto {
         if let Some(desc) = self.description.as_deref() {
             md.description_text(desc);
         }
-        if let Some(alt) = self.title_alternative.as_deref() {
-            md.alt_titles(&[alt.to_owned()], "Títulos alternativos");
-        }
         let kind_genre = match self.kind.as_str() {
             "manhwa" => "Manhwa",
             "manhua" => "Manhua",
@@ -315,6 +312,8 @@ impl ComicDto {
             author: self.author.clone(),
             artist: self.artist.clone(),
             description: md.build(),
+            genres: genres.clone(),
+            alt_titles: self.title_alternative.iter().cloned().collect(),
             genre: Some(genres.join(", ")),
             status,
             initialized: true,
@@ -323,22 +322,27 @@ impl ComicDto {
     }
 
     fn to_chapters(&self) -> Vec<SChapter> {
-        let mut out: Vec<SChapter> = self
+        let mut chapters: Vec<_> = self
             .comic_scans
             .iter()
-            .flat_map(|scan| {
-                scan.chapters.iter().map(|ch| SChapter {
-                    url: format!("{}/chapters/{}", self.comic_path, ch.id),
-                    name: format!("Capítulo {}", format_chapter_number(ch.chapter_number)),
-                    chapter_number: ch.chapter_number,
-                    scanlator: Some(scan.scan_group.name.clone()),
-                    date_upload: parse_instant(ch.release_date.as_deref()),
-                    ..SChapter::default()
-                })
-            })
+            .flat_map(|scan| scan.chapters.iter().map(move |ch| (scan, ch)))
             .collect();
-        out.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
-        out
+        chapters.sort_by(|(_, a), (_, b)| b.chapter_number.total_cmp(&a.chapter_number));
+        chapters
+            .into_iter()
+            .map(|(scan, ch)| SChapter {
+                url: format!("{}/chapters/{}", self.comic_path, ch.id),
+                name: format!("Capítulo {}", format_chapter_number(ch.chapter_number)),
+                number: Some(ext_common::metadata::chapter_number_string(
+                    ch.chapter_number,
+                )),
+                chapter_number: ch.chapter_number.to_string().parse().unwrap_or(-1.0),
+                scanlators: vec![scan.scan_group.name.clone()],
+                scanlator: Some(scan.scan_group.name.clone()),
+                date_upload: parse_instant(ch.release_date.as_deref()),
+                ..SChapter::default()
+            })
+            .collect()
     }
 }
 

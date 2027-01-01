@@ -80,6 +80,27 @@ impl ComicSeriesDto {
             title: Some(self.name.clone()),
             thumbnail_url: self.image.clone(),
             author: self.author.as_ref().map(|person| person.name.clone()),
+            rating: self
+                .aggregate_rating
+                .as_ref()
+                .map(|r| r.rating_value)
+                .and_then(|score| {
+                    ext_common::metadata::rating_from_scale(
+                        score,
+                        5.0,
+                        self.aggregate_rating
+                            .as_ref()
+                            .and_then(|r| i32::try_from(r.rating_count).ok()),
+                    )
+                }),
+            genres: self
+                .keywords
+                .iter()
+                .flat_map(|s| s.split(','))
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect(),
             genre: self.keywords.clone(),
             status,
             description: builder.build(),

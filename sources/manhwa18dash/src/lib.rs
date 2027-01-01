@@ -246,7 +246,11 @@ impl Manhwa18Dash {
                 .select(&cover_selector)
                 .next()
                 .map(|element| abs_url(base, element, "src")),
+            alt_titles,
+            rating: rating
+                .and_then(|score| ext_common::metadata::rating_from_scale(score, 5.0, Some(votes))),
             description: description.build(),
+            genres: genre_names,
             genre,
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,

@@ -94,6 +94,7 @@ impl Details {
         if let Some(text) = self.ai_description.or(self.description) {
             desc.description_text(&text);
         }
+        let mut alt_titles = Vec::new();
         if let Some(alt) = self.alt_title {
             let titles = alt
                 .replace(" / ", ",")
@@ -101,6 +102,7 @@ impl Details {
                 .map(str::to_owned)
                 .collect::<Vec<_>>();
             desc.alt_titles(&titles, "Alternative Titles");
+            alt_titles = titles;
         }
         let author = self
             .authors
@@ -127,6 +129,16 @@ impl Details {
         manga.description = desc.build();
         manga.status = if self.completed == 1 { 2 } else { 1 };
         manga.author = (!author.is_empty()).then_some(author);
+        manga.alt_titles = alt_titles;
+        manga.rating = self
+            .rating
+            .filter(|r| *r > 0.0)
+            .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None));
+        manga.genres = genres
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
         manga.genre = (!genres.is_empty()).then_some(genres);
         manga.memo.insert("mangaId".into(), json!(id));
         manga.initialized = true;

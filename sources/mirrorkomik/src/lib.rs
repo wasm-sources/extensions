@@ -149,6 +149,12 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .next()
             .and_then(text_or_null),
         author: labelled_span(doc, "Author")?.and_then(text_or_null),
+        genres: genres.clone(),
+        original_language: imptdt_child(doc, "Type", "a")?
+            .and_then(text_or_null)
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         genre: Some(genres.join(", ")),
         status,
         ..SManga::default()

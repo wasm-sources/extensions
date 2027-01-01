@@ -287,16 +287,6 @@ impl Desu {
     }
 
     fn to_smanga(&self, details: &MangaDet) -> SManga {
-        let rating = details
-            .score
-            .as_ref()
-            .and_then(|score| score.value)
-            .unwrap_or(0.0);
-        let votes = details
-            .score
-            .as_ref()
-            .and_then(|score| score.votes)
-            .unwrap_or(0);
         let age = match details.content_rating.as_deref() {
             Some("no") | None => String::new(),
             Some(rating) => rating.replace("_plus", "+"),
@@ -322,35 +312,13 @@ impl Desu {
                 .collect::<Vec<_>>()
                 .join(", ")
         });
-        let alt_names = details
-            .synonyms
-            .as_ref()
-            .map_or_else(String::new, |synonyms| {
-                if synonyms.is_empty() {
-                    String::new()
-                } else {
-                    format!("Альтернативные названия:\n{}\n\n", synonyms.join(" / "))
-                }
-            });
         let russian_first = self.settings.language() == "rus";
         let title = if russian_first {
             details.russian.clone()
         } else {
             details.name.clone()
         };
-        let description = format!(
-            "{}\n{} {} (голосов: {})\n{}{}",
-            if russian_first {
-                &details.name
-            } else {
-                &details.russian
-            },
-            rating_stars(f64::from(rating)),
-            rating,
-            votes,
-            alt_names,
-            details.description.as_deref().unwrap_or("null")
-        );
+        let description = Self::description(details, russian_first);
         let genre = format!("{category}, {age}, {genres}")
             .split(", ")
             .filter(|part| !part.is_empty())
@@ -373,6 +341,39 @@ impl Desu {
             author: authors,
             artist: None,
             description: Some(description),
+            genres: genre
+                .split(", ")
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect(),
+            alt_titles: std::iter::once(if russian_first {
+                details.name.clone()
+            } else {
+                details.russian.clone()
+            })
+            .chain(details.synonyms.iter().flatten().cloned())
+            .collect(),
+            original_language: details
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: details
+                .score
+                .as_ref()
+                .and_then(|s| s.value)
+                .map(f64::from)
+                .and_then(|score| {
+                    ext_common::metadata::rating_from_scale(
+                        score,
+                        10.0,
+                        details
+                            .score
+                            .as_ref()
+                            .and_then(|s| s.votes)
+                            .and_then(|v| i32::try_from(v).ok()),
+                    )
+                }),
             genre: if genre.is_empty() { None } else { Some(genre) },
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -382,6 +383,41 @@ impl Desu {
         }
     }
 
+    fn description(details: &MangaDet, russian_first: bool) -> String {
+        let rating = details
+            .score
+            .as_ref()
+            .and_then(|score| score.value)
+            .unwrap_or(0.0);
+        let votes = details
+            .score
+            .as_ref()
+            .and_then(|score| score.votes)
+            .unwrap_or(0);
+        let alt_names = details
+            .synonyms
+            .as_ref()
+            .map_or_else(String::new, |synonyms| {
+                if synonyms.is_empty() {
+                    String::new()
+                } else {
+                    format!("Альтернативные названия:\n{}\n\n", synonyms.join(" / "))
+                }
+            });
+        format!(
+            "{}\n{} {} (голосов: {})\n{}{}",
+            if russian_first {
+                &details.name
+            } else {
+                &details.russian
+            },
+            rating_stars(f64::from(rating)),
+            rating,
+            votes,
+            alt_names,
+            details.description.as_deref().unwrap_or("null")
+        )
+    }
     async fn search_by_query(&self, page: i32, query: &str) -> Result<MangasPage, SourceError> {
         if page > 1 {
             return Ok(MangasPage {
@@ -650,6 +686,10 @@ impl Source for Desu {
                         SChapter {
                             url: chapter.id.to_string(),
                             name,
+                            volume: chapter.volume.parse::<i32>().ok().map(|v| v.to_string()),
+                            number: Some(ext_common::metadata::chapter_number_string(
+                                chapter.number.parse().ok().unwrap_or(f64::NAN),
+                            )),
                             chapter_number: chapter.number.parse::<f32>().unwrap_or(-1.0),
                             scanlator: None,
                             date_upload: chapter.publish_date.saturating_mul(1000),

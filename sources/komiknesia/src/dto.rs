@@ -56,7 +56,18 @@ impl MangaDto {
             title: Some(self.title.clone()),
             author: self.author.clone(),
             artist: None,
-            description: Some(self.description()),
+            description: self.sinopsis.as_ref().map(|s| {
+                PARAGRAPH_RE
+                    .as_ref()
+                    .map_or_else(|| s.clone(), |r| r.replace_all(s, "").into_owned())
+            }),
+            genres: genres.iter().map(|s| (*s).to_owned()).collect(),
+            alt_titles: self
+                .alternative_name
+                .iter()
+                .flat_map(|s| s.split(','))
+                .map(str::to_owned)
+                .collect(),
             genre: (!genres.is_empty()).then(|| genres.join(", ")),
             status: status_code(self.status.as_deref()),
             thumbnail_url: self.cover.clone(),
@@ -65,36 +76,6 @@ impl MangaDto {
             memo: Map::new(),
             ..Default::default()
         }
-    }
-
-    fn description(&self) -> String {
-        let mut text = String::new();
-        if let Some(sinopsis) = &self.sinopsis {
-            let stripped = PARAGRAPH_RE.as_ref().map_or_else(
-                || sinopsis.clone(),
-                |re| re.replace_all(sinopsis, "").into_owned(),
-            );
-            text.push_str(stripped.trim());
-        }
-        let names = self
-            .alternative_name
-            .as_deref()
-            .filter(|names| !names.trim().is_empty());
-        if let Some(names) = names {
-            if !text.is_empty() {
-                text.push_str("\n\n");
-            }
-            text.push_str("Alternative Names:");
-            for name in names
-                .split(',')
-                .map(str::trim)
-                .filter(|name| !name.is_empty())
-            {
-                text.push('\n');
-                text.push_str(name);
-            }
-        }
-        text
     }
 }
 
@@ -117,6 +98,9 @@ impl ChapterDto {
         SChapter {
             url: self.slug.clone(),
             name: self.title.clone(),
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.number.parse().ok().unwrap_or(f64::NAN),
+            )),
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             scanlator: None,
             date_upload: seconds.wrapping_mul(1000),

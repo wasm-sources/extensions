@@ -134,6 +134,12 @@ impl Lemoon {
                 SChapter {
                     url: episode.url,
                     name: episode.name,
+                    number: Some(episode.number.to_string()),
+                    content_access: if episode.locked || episode.mature {
+                        ext_common::api::ContentAccess::Locked
+                    } else {
+                        ext_common::api::ContentAccess::Open
+                    },
                     chapter_number: episode.number,
                     scanlator: None,
                     date_upload: episode.date_upload,
@@ -188,6 +194,23 @@ fn details_to_manga(dto: &ComicDetailsDto) -> SManga {
         artist: None,
         author: dto.author(),
         description: description.build(),
+        genres: genre
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        language: Some(dto.locale().to_owned()),
+        extra_info: [("Language", Some(language_name(dto.locale())))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value,
+                    })
+            })
+            .collect(),
         genre: if genre.is_empty() { None } else { Some(genre) },
         status,
         update_strategy: if status == 2 {

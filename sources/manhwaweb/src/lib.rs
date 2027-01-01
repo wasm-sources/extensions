@@ -289,6 +289,8 @@ impl ComicDetailsDto {
                 "finalizado" => 2,
                 _ => 0,
             },
+            genres: genre.clone(),
+            alt_titles: self.alternative_name.iter().cloned().collect(),
             genre: Some(genre.join(", ")),
             author: (!authors.is_empty()).then_some(authors),
             artist: (!artists.is_empty()).then_some(artists),
@@ -298,22 +300,16 @@ impl ComicDetailsDto {
     }
 
     fn chapters(&self) -> Vec<SChapter> {
-        let mut chapters: Vec<SChapter> = self
-            .chapters
-            .iter()
+        let mut chapters: Vec<_> = self.chapters.iter().collect();
+        chapters.sort_by(|a, b| b.chapter.total_cmp(&a.chapter));
+        chapters
+            .into_iter()
             .flat_map(|chapter| {
                 chapter.versions.iter().filter_map(|version| {
                     version.to_schapter(chapter.chapter, &self.id, &self.real_id)
                 })
             })
-            .collect();
-        chapters.sort_by(|left, right| {
-            right
-                .chapter_number
-                .partial_cmp(&left.chapter_number)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        chapters
+            .collect()
     }
 }
 
@@ -324,7 +320,7 @@ struct CreatorDto {
 
 #[derive(Deserialize)]
 struct ChapterDto {
-    chapter: f32,
+    chapter: f64,
     versions: Vec<ChapterVersionDto>,
 }
 
@@ -338,7 +334,7 @@ struct ChapterVersionDto {
 }
 
 impl ChapterVersionDto {
-    fn to_schapter(&self, number: f32, id: &str, real_id: &str) -> Option<SChapter> {
+    fn to_schapter(&self, number: f64, id: &str, real_id: &str) -> Option<SChapter> {
         let date_upload = self.create?;
         let names: Vec<String> = self
             .joint
@@ -358,7 +354,13 @@ impl ChapterVersionDto {
             .to_owned();
         Some(SChapter {
             name: format!("Capítulo {number}"),
-            chapter_number: number,
+            number: Some(number.to_string()),
+            scanlators: if names.is_empty() {
+                vec![scanlator.clone()]
+            } else {
+                names
+            },
+            chapter_number: number.to_string().parse().unwrap_or(-1.0),
             date_upload,
             url,
             scanlator: Some(scanlator),

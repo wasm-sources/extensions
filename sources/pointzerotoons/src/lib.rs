@@ -399,7 +399,8 @@ fn parse_manga_details(
         Some("ongoing" | "on-going") => 1,
         Some("completed") => 2,
         Some("hiatus") => 6,
-        Some("dropped" | "canceled") => 5,
+        Some("dropped") => 7,
+        Some("canceled") => 5,
         _ => 0,
     };
     Ok(SManga {
@@ -407,6 +408,11 @@ fn parse_manga_details(
         thumbnail_url,
         description,
         author,
+        original_language: genre
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        genres: genre.iter().cloned().collect(),
         genre,
         status,
         ..manga
@@ -448,6 +454,11 @@ fn chapters(doc: &scraper::Html, base: &Url) -> Result<Vec<SChapter>, SourceErro
         chapters.push(SChapter {
             url: without_domain(&abs_url(base, link, "href")),
             name: jsoup_text(label),
+            number: Some(ext_common::metadata::chapter_number_string(
+                item.attr("data-number")
+                    .and_then(|s| s.parse().ok())
+                    .unwrap_or(f64::NAN),
+            )),
             chapter_number: item
                 .attr("data-number")
                 .and_then(|number| number.trim().parse::<f32>().ok())

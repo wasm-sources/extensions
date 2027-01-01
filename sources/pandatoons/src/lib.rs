@@ -220,6 +220,11 @@ fn parse_details(
         .map(el_text)
         .collect::<Vec<_>>()
         .join(", ");
+    manga.genres = genres
+        .split(", ")
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
+        .collect();
     manga.genre = (!genres.is_empty()).then_some(genres);
     let status_text = fact(detail, "상태")?.map(el_text);
     manga.status = parse_status(status_text.as_deref());
@@ -227,6 +232,22 @@ fn parse_details(
     let mut md = MarkdownBuilder::new();
     let work_type = fact(detail, "유형")?.map(el_text);
     let rating = fact(detail, "등급")?.map(el_text);
+    manga.original_language = work_type
+        .as_deref()
+        .and_then(ext_common::metadata::comic_type_language)
+        .map(str::to_owned);
+    manga.content_rating = rating.as_deref().and_then(|s| {
+        use ext_common::api::ContentRating;
+        if s == "전체" {
+            Some(ContentRating::Everyone)
+        } else if s.contains("12") || s.contains("15") {
+            Some(ContentRating::Teen)
+        } else if s.contains("19") || s.contains("성인") {
+            Some(ContentRating::Adults)
+        } else {
+            None
+        }
+    });
     md.info(&[work_type, rating]);
     md.description_element(detail.select(&synopsis_sel).next(), base, true);
     let alt_titles: Vec<String> = detail
@@ -237,6 +258,7 @@ fn parse_details(
         .into_iter()
         .collect();
     md.alt_titles(&alt_titles, "다른 제목");
+    manga.alt_titles = alt_titles;
     manga.description = md.build();
     manga.initialized = true;
     Ok(manga)

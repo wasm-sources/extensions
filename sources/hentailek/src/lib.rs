@@ -278,6 +278,11 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         artist,
         author,
         description,
+        genres: names.clone(),
+        original_language: info(doc, "النوع")?
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         genre: Some(names.join(", ")),
         status,
         thumbnail_url: thumbnail,

@@ -169,7 +169,8 @@ pub(crate) fn manga_details(
     };
     let year = meta("Released").filter(|year| year.chars().all(char::is_numeric));
     let kind = meta("Direction");
-    let description = description(&document, &base, &title, year.as_deref(), kind.as_deref())?;
+    let alt_titles = alternative_titles(&document, &title)?;
+    let description = description(&document, &base, year.as_deref(), kind.as_deref())?;
     let genre = document
         .select(&selector(".genre-cluster .chip")?)
         .map(text)
@@ -189,6 +190,12 @@ pub(crate) fn manga_details(
             .select(&selector("section.hero img")?)
             .next()
             .map(|el| abs_url(&base, el, "src")),
+        alt_titles,
+        genres: genre
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
         genre: (!genre.is_empty()).then_some(genre),
         author: meta("Author"),
         artist: meta("Artist"),
@@ -200,10 +207,30 @@ pub(crate) fn manga_details(
     })
 }
 
+fn alternative_titles(document: &Html, title: &str) -> Result<Vec<String>, SourceError> {
+    let lead = document
+        .select(&selector("p.page-lead")?)
+        .next()
+        .map_or_else(String::new, text);
+    let mut seen = HashSet::new();
+    let titles = lead
+        .strip_prefix("Alternative title:")
+        .unwrap_or(&lead)
+        .split(',')
+        .map(str::trim)
+        .filter(|name| {
+            !name.is_empty()
+                && name.to_lowercase() != title.to_lowercase()
+                && name.chars().any(|ch| ch != '?')
+        })
+        .filter(|name| seen.insert(*name))
+        .map(str::to_owned)
+        .collect();
+    Ok(titles)
+}
 fn description(
     document: &Html,
     base: &Url,
-    title: &str,
     year: Option<&str>,
     kind: Option<&str>,
 ) -> Result<Option<String>, SourceError> {
@@ -226,30 +253,7 @@ fn description(
         .and_then(|heading| heading.parent().and_then(ElementRef::wrap))
         .and_then(|section| section.child_elements().find(|el| el.value().name() == "p"))
         .map_or_else(String::new, |el| element_to_markdown(el, base));
-    let lead = document
-        .select(&selector("p.page-lead")?)
-        .next()
-        .map_or_else(String::new, text);
-    let mut seen = HashSet::new();
-    let titles = lead
-        .strip_prefix("Alternative title:")
-        .unwrap_or(&lead)
-        .split(',')
-        .map(str::trim)
-        .filter(|name| {
-            !name.is_empty()
-                && name.to_lowercase() != title.to_lowercase()
-                && name.chars().any(|ch| ch != '?')
-        })
-        .filter(|name| seen.insert(*name))
-        .map(|name| format!("- {}", escape_markdown(name)))
-        .collect::<Vec<_>>();
-    let alternatives = if titles.is_empty() {
-        String::new()
-    } else {
-        format!("**Alternative Names:**\n{}", titles.join("\n"))
-    };
-    let description = [facts, overview, alternatives]
+    let description = [facts, overview]
         .into_iter()
         .filter(|part| !part.trim().is_empty())
         .collect::<Vec<_>>()

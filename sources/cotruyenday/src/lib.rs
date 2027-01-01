@@ -239,7 +239,7 @@ impl Source for CoTruyenDay {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let base = self.api_base().await?;
-        let details = if fetch_details {
+        let details = if fetch_details || fetch_chapters {
             let detail: DetailResponse = self
                 .get_json(&format!("{base}/manga/{}", manga.url))
                 .await?;
@@ -251,9 +251,19 @@ impl Source for CoTruyenDay {
             let dtos = self.fetch_all_chapters(&base, &manga.url).await?;
             let slug = memo_string(&details.memo, "mangaSlug")
                 .map_or_else(|| format!("x-{}", manga.url), str::to_owned);
+            let scanlators: Vec<_> = details
+                .extra_info
+                .iter()
+                .filter(|e| e.label == "Nhóm dịch")
+                .map(|e| e.value.clone())
+                .collect();
             let mut list: Vec<SChapter> = dtos
                 .iter()
-                .map(|chapter| chapter.to_schapter(&slug))
+                .map(|chapter| {
+                    let mut item = chapter.to_schapter(&slug);
+                    item.scanlators.clone_from(&scanlators);
+                    item
+                })
                 .collect();
             list.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
             list

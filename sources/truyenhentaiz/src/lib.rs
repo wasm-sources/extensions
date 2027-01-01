@@ -428,9 +428,12 @@ pub fn parse_status(status: Option<&str>) -> i32 {
         return UNKNOWN;
     };
     let status = status.to_lowercase();
-    if status.contains("đang tiến hành") || status.contains("đang cập nhật") {
+    if status.contains("đang tiến hành")
+        || status.contains("đang cập nhật")
+        || status.contains("ongoing")
+    {
         ONGOING
-    } else if status.contains("hoàn thành") {
+    } else if status.contains("hoàn thành") || status.contains("completed") {
         COMPLETED
     } else if status.contains("tạm ngưng") || status.contains("tạm dừng") {
         ON_HIATUS
@@ -439,6 +442,26 @@ pub fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
+fn parsed_rating(document: &Html) -> Option<ext_common::api::MangaRating> {
+    static RATING: std::sync::LazyLock<Option<regex::Regex>> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"([0-9]+(?:[.,][0-9]+)?)\s*/\s*5\s*-\s*\(\s*([0-9.,]+)\s*bình chọn\)")
+            .ok()
+    });
+    let html = document.html();
+    let captures = RATING.as_ref()?.captures(&html)?;
+    let score = captures
+        .get(1)?
+        .as_str()
+        .replace(',', ".")
+        .parse::<f64>()
+        .ok()?;
+    let votes = i32::try_from(parse_count(captures.get(2)?.as_str())?).ok()?;
+    if score > 0.0 && votes > 0 {
+        ext_common::metadata::rating_from_scale(score, 5.0, Some(votes))
+    } else {
+        None
+    }
+}
 fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, SourceError> {
     let title = document
         .select(&sel(".card.mb-3 h3.card-title, .pagetitle h1")?)
@@ -450,6 +473,11 @@ fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         .next()
         .and_then(|image| extract_image_url(base, image));
     let info = document.select(&sel(".card.mb-3 .manga-info")?).next();
+    let country = document
+        .select(&sel("a[href*='/country/']")?)
+        .next()
+        .map(jsoup_text);
+    let mut seen = std::collections::HashSet::new();
     let status = info.and_then(|info| status_text(info).ok().flatten());
     let genre = info.and_then(|info| {
         let links = sel(".categories a").ok()?;
@@ -466,6 +494,38 @@ fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         title: Some(title),
         thumbnail_url,
         description,
+        genres: genre
+            .iter()
+            .flat_map(|s| s.split(", "))
+            .filter(|s| !s.is_empty() && seen.insert(*s))
+            .map(str::to_owned)
+            .collect(),
+        content_rating: Some(ext_common::api::ContentRating::Adults),
+        original_language: match country.as_deref() {
+            Some("Nhật Bản") => Some("ja"),
+            Some("Hàn Quốc") => Some("ko"),
+            Some("Trung Quốc") => Some("zh"),
+            _ => None,
+        }
+        .map(str::to_owned),
+        extra_info: [("Quốc gia", country)]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value,
+                    })
+            })
+            .collect(),
+        stats: ext_common::api::MangaStats {
+            views: info
+                .and_then(|e| e.select(&sel("span:has(i.bi-eye) strong").ok()?).next())
+                .and_then(|e| parse_count(&jsoup_text(e))),
+            ..Default::default()
+        },
+        rating: parsed_rating(document),
         genre,
         status: parse_status(status.as_deref()),
         initialized: true,
@@ -518,6 +578,13 @@ fn parse_chapters(document: &Html, base: &Url, now: i64) -> Result<Vec<SChapter>
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
             name,
+            stats: ext_common::api::ChapterStats {
+                views: item
+                    .select(&sel("span.badge")?)
+                    .next()
+                    .and_then(|e| parse_count(&jsoup_text(e))),
+                likes: None,
+            },
             date_upload: parse_chapter_date(date.as_deref(), now),
             ..SChapter::default()
         });
@@ -813,6 +880,33 @@ impl Source for TruyenHentaiz {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -848,6 +942,14 @@ mod tests {
         assert_eq!(current_page("not a url"), 1);
     }
 
+    #[test]
+    fn ratings_and_view_counts_use_local_separators() {
+        let doc = Html::parse_document("<p>4,5 / 5 - (1.234 bình chọn)</p>");
+        let rating = parsed_rating(&doc).unwrap();
+        assert_eq!(rating.score, 90);
+        assert_eq!(rating.votes, Some(1234));
+        assert_eq!(parse_count("21.8M"), Some(21_800_000));
+    }
     #[test]
     fn status_labels_map_to_manga_statuses() {
         assert_eq!(parse_status(None), UNKNOWN);

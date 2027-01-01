@@ -495,6 +495,11 @@ impl SeriesDetail {
         if let Some(synopsis) = self.synopsis.filter(|synopsis| !synopsis.trim().is_empty()) {
             description.push_str(&synopsis);
         }
+        let original_language = self
+            .kind
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned);
         if let Some(kind) = self.kind.filter(|kind| !kind.trim().is_empty()) {
             if !description.is_empty() {
                 description.push_str("\n\n");
@@ -525,6 +530,8 @@ impl SeriesDetail {
             artist,
             author,
             description: (!description.is_empty()).then_some(description),
+            original_language,
+            genres: self.genres.iter().map(|g| g.name.clone()).collect(),
             genre,
             status: parse_status(self.status.as_deref()),
             thumbnail_url: self.cover,
@@ -599,6 +606,9 @@ impl ChapterSummary {
         SChapter {
             url: self.identifier.clone(),
             name: format!("Capitulo {number_text}"),
+            number: Some(ext_common::metadata::chapter_number_string(
+                number_text.parse().ok().unwrap_or(f64::NAN),
+            )),
             chapter_number,
             scanlator: None,
             date_upload: parse_date(self.published_at.as_deref()),

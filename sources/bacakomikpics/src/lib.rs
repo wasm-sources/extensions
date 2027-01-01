@@ -421,6 +421,11 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .map(jsoup_text)
         .collect::<Vec<_>>()
         .join(", ");
+    manga.genres = genres
+        .split(", ")
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
+        .collect();
     manga.genre = (!genres.is_empty()).then_some(genres);
     manga.author = synopsis.and_then(|synopsis| field(synopsis, "Author"));
     manga.status = match synopsis
@@ -440,6 +445,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .into_iter()
         .collect();
     description.alt_titles(&alternatives);
+    manga.alt_titles = alternatives;
     manga.description = description.build();
     Ok(())
 }
@@ -464,22 +470,28 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
         .map_err(|error| SourceError::Other(format!("chapter json: {error}")))?;
     let mut out: Vec<SChapter> = chapters
         .iter()
-        .map(|chapter| SChapter {
-            url: encoded_path(&chapter.url),
-            name: chapter.title.clone(),
-            chapter_number: chapter_number(&chapter.title),
-            ..SChapter::default()
+        .map(|chapter| {
+            let value = chapter_number(&chapter.title);
+            SChapter {
+                url: encoded_path(&chapter.url),
+                name: chapter.title.clone(),
+                number: Some(ext_common::metadata::chapter_number_string(
+                    if value < 0.0 { f64::NAN } else { value },
+                )),
+                chapter_number: value.to_string().parse().unwrap_or(-1.0),
+                ..SChapter::default()
+            }
         })
         .collect();
     out.reverse();
     Ok(out)
 }
 
-fn chapter_number(title: &str) -> f32 {
+fn chapter_number(title: &str) -> f64 {
     CHAPTER_NUMBER
         .as_ref()
         .and_then(|pattern| pattern.find(title))
-        .and_then(|found| found.as_str().parse::<f32>().ok())
+        .and_then(|found| found.as_str().parse::<f64>().ok())
         .unwrap_or(-1.0)
 }
 

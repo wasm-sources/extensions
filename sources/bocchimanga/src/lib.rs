@@ -244,7 +244,8 @@ fn to_smanga(doc: &Html) -> Result<SManga, SourceError> {
     );
     let alt_raw = own_text_or_none(post_body.select(&alt_selector).next())
         .or_else(|| text_or_none(post_body.select(&alt_fallback_selector).next()));
-    description.alt_titles(&alt_raw.map_or_else(Vec::new, |raw| split_alt_titles(&raw)));
+    let alt_titles = alt_raw.map_or_else(Vec::new, |raw| split_alt_titles(&raw));
+    description.alt_titles(&alt_titles);
 
     let status = match info.attr("data-status") {
         Some("Ongoing") => 1,
@@ -257,6 +258,25 @@ fn to_smanga(doc: &Html) -> Result<SManga, SourceError> {
         thumbnail_url: attr_or_none(Some(info), "data-image").map(|url| full_size_image(&url)),
         author: info_text(post_body.select(&author_selector).next()),
         artist: info_text(post_body.select(&artist_selector).next()),
+        alt_titles,
+        genres: genres.clone(),
+        rating: attr_or_none(Some(info), "data-skor")
+            .and_then(|s| s.parse().ok())
+            .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None)),
+        extra_info: [(
+            "Serialization",
+            info_text(post_body.select(&serial_selector).next()),
+        )]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value,
+                })
+        })
+        .collect(),
         genre: Some(genres.join(", ")),
         status,
         description: description.build(),

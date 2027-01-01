@@ -344,19 +344,32 @@ fn details(v: &Value) -> Result<SManga, SourceError> {
             format!("{}{}", c.to_uppercase(), chars.as_str())
         })
     });
-    let genre = kind
+    let genres = kind
         .into_iter()
         .chain(demographic.as_deref())
         .chain(strings(v, "tags"))
-        .collect::<Vec<_>>()
-        .join(", ");
+        .map(str::to_owned)
+        .collect::<Vec<_>>();
+    let genre = genres.join(", ");
     Ok(SManga {
+        alt_titles: vec![alt.to_owned()],
+        original_language: v["language"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+            .map(|s| if s == "zh-hk" { "zh-HK" } else { s })
+            .map(str::to_owned),
+        external_links: vec![ext_common::api::ExternalLink {
+            label: "MangaDex".to_owned(),
+            url: format!("https://mangadex.org/title/{id}"),
+            language: None,
+        }],
         url: id,
         title: Some(string(v, "title")?),
         thumbnail_url: Some(cover(&string(v, "image")?)?),
         author: joined(v, "author"),
         artist: joined(v, "artist"),
         description: desc.build(),
+        genres,
         genre: (!genre.is_empty()).then_some(genre),
         status: match v["status"].as_str() {
             Some("ongoing") => 1,
@@ -380,7 +393,16 @@ fn chapter(v: &Value) -> Result<SChapter, SourceError> {
     Ok(SChapter {
         url: string(v, "chapter_id")?,
         name,
+        number: Some(ext_common::metadata::chapter_number_string(
+            number.and_then(|s| s.parse().ok()).unwrap_or(f64::NAN),
+        )),
         chapter_number: number.and_then(|s| s.parse().ok()).unwrap_or(-1.0),
+        scanlators: v["scanlator"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .into_iter()
+            .collect(),
         scanlator: v["scanlator"]
             .as_str()
             .filter(|s| !s.is_empty())

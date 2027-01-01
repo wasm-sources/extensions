@@ -177,10 +177,15 @@ impl HentaiVNReal {
         let items = selector(".item-list li.item")?;
         let mut mangas = Vec::new();
         for item in document.select(&items) {
-            let link = item
+            let Some(link) = item
                 .select(&selector(".box-cover a, .box-description a")?)
                 .next()
-                .ok_or_else(|| SourceError::Other("missing item link".to_owned()))?;
+            else {
+                continue;
+            };
+            if link.attr("href").is_none_or(str::is_empty) {
+                continue;
+            }
             let title = item
                 .select(&selector(".box-description p a")?)
                 .next()
@@ -211,6 +216,20 @@ impl HentaiVNReal {
         })
     }
 
+    fn scanlators(document: &Html) -> Result<Vec<String>, SourceError> {
+        let info = document
+            .select(&selector(".page-info")?)
+            .next()
+            .unwrap_or_else(|| document.root_element());
+        let mut seen = std::collections::HashSet::new();
+        let links = selector("a.info-link")?;
+        Ok(paragraph_with(info, "Nhóm dịch")
+            .into_iter()
+            .flat_map(|p| p.select(&links))
+            .map(jsoup_text)
+            .filter(|s| !s.is_empty() && seen.insert(s.clone()))
+            .collect())
+    }
     fn parse_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), SourceError> {
         let info = document
             .select(&selector(".page-info")?)
@@ -227,6 +246,7 @@ impl HentaiVNReal {
         let other_names = paragraph_with(info, "Tên Khác")
             .and_then(|paragraph| paragraph.select(&selector("span:not(.info)").ok()?).next())
             .map(jsoup_text);
+        manga.alt_titles = other_names.iter().cloned().collect();
         let synopsis = paragraph_with(info, "Nội dung")
             .and_then(|paragraph| paragraph.next_sibling_element())
             .map(|paragraph| whole_text(paragraph).trim().to_owned());
@@ -247,6 +267,29 @@ impl HentaiVNReal {
             .map_or_else(Vec::new, |paragraph| {
                 paragraph.select(&tags).map(jsoup_text).collect()
             });
+        manga.genres.clone_from(&genres);
+        manga.original_language = genres
+            .iter()
+            .find_map(|g| ext_common::metadata::comic_type_language(g))
+            .map(str::to_owned);
+        manga.content_rating = Some(ext_common::api::ContentRating::Adults);
+        manga.stats.views = paragraph_with(info, "Lượt xem")
+            .and_then(|p| {
+                p.select(&selector(":scope > span:not(.info):not(.bookmark)").ok()?)
+                    .next()
+            })
+            .and_then(|e| parse_count(&jsoup_text(e)));
+        manga.extra_info = [("Nhóm dịch", Some(Self::scanlators(document)?.join(", ")))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value,
+                    })
+            })
+            .collect();
         manga.genre = Some(genres.join(", "));
         manga.status = match paragraph_with(info, "Tình Trạng").map(jsoup_text) {
             None => 0,
@@ -272,6 +315,7 @@ impl HentaiVNReal {
         base: &Url,
         base_url: &str,
     ) -> Result<Vec<SChapter>, SourceError> {
+        let scanlators = Self::scanlators(document)?;
         let rows = selector("table.listing tr")?;
         let dates = selector("td:last-child")?;
         let mut chapters = Vec::new();
@@ -283,6 +327,7 @@ impl HentaiVNReal {
             chapters.push(SChapter {
                 url: strip_domain(base_url, &abs_url(base, link, "href")),
                 name: jsoup_text(link),
+                scanlators: scanlators.clone(),
                 date_upload: parse_date(date.as_deref()),
                 ..SChapter::default()
             });
@@ -643,6 +688,33 @@ fn selected_value(filters: &[FilterChange], position: i32, options: &[(&str, &st
         .map_or_else(String::new, |(_, value)| (*value).to_owned())
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

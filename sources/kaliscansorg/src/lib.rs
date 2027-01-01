@@ -53,6 +53,8 @@ struct Genre {
 
 #[derive(Deserialize)]
 struct LinkedData {
+    #[serde(rename = "bestRating")]
+    best_rating: Option<f64>,
     #[serde(rename = "@type")]
     kind: Option<String>,
     #[serde(rename = "ratingValue")]
@@ -296,6 +298,7 @@ fn manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         .filter(|text| !text.is_empty())
         .collect();
     if !genres.is_empty() {
+        details.genres.clone_from(&genres);
         details.genre = Some(genres.join(", "));
     }
     details.status = marked_meta(info, &parse_selector("span")?, "Status")
@@ -306,7 +309,7 @@ fn manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
             "hiatus" => ON_HIATUS_STATUS,
             _ => 0,
         });
-    details.description = description(doc, info, details.title.as_deref())?;
+    details.description = description(doc, info, &mut details)?;
     details.initialized = true;
     Ok(details)
 }
@@ -334,8 +337,9 @@ fn marked_meta<'a>(info: ElementRef<'a>, children: &Selector, marker: &str) -> V
 fn description(
     doc: &Html,
     info: ElementRef<'_>,
-    title: Option<&str>,
+    details: &mut SManga,
 ) -> Result<Option<String>, SourceError> {
+    let title = details.title.as_deref();
     let mut facts = Vec::new();
     for script in doc.select(&parse_selector(r#"script[type="application/ld+json"]"#)?) {
         let raw = script.text().collect::<String>();
@@ -344,6 +348,11 @@ fn description(
         if linked.kind.as_deref() == Some("AggregateRating")
             && let Some(rating) = linked.rating_value
         {
+            details.rating = ext_common::metadata::rating_from_scale(
+                rating,
+                linked.best_rating.unwrap_or(5.0),
+                None,
+            );
             facts.push(format!("**Rating:** {}", kotlin_double(rating)));
             break;
         }
@@ -351,6 +360,7 @@ fn description(
     if let Some(views) = marked_meta(info, &parse_selector("span")?, "Views").first() {
         let views = jsoup_text(*views);
         if !views.is_empty() {
+            details.stats.views = parse_count(&views);
             facts.push(format!("**Views:** {views}"));
         }
     }
@@ -382,6 +392,7 @@ fn description(
             })
             .collect();
         if !names.is_empty() {
+            details.alt_titles.clone_from(&names);
             out.push_str("**Alternative titles:** ");
             out.push_str(&names.join(" · "));
         }
@@ -735,6 +746,33 @@ impl Source for KaliScansOrg {
     }
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

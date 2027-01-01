@@ -124,6 +124,21 @@ impl SeriesDetailsDto {
             url: format!("/detay/{}", self.path_key()),
             title: Some(shown.clone()),
             thumbnail_url: self.cover_image.clone(),
+            genres: self.genres.clone(),
+            rating: self
+                .score
+                .and_then(|score| ext_common::metadata::rating_from_scale(score, 100.0, None)),
+            alt_titles: std::iter::once(&self.title)
+                .chain(self.title_tr.iter())
+                .chain(&self.synonyms)
+                .filter(|t| **t != shown)
+                .cloned()
+                .collect(),
+            trackers: self
+                .api_id
+                .map(|id| (ext_common::api::MangaTracker::AniList, id.to_string()))
+                .into_iter()
+                .collect(),
             genre: Some(self.genres.join(", ")).filter(|genre| !genre.is_empty()),
             status: match self.status.as_deref() {
                 Some("RELEASING") => 1,
@@ -181,6 +196,10 @@ impl EpisodeDto {
                 .clone()
                 .unwrap_or_else(|| format!("Bölüm {number}")),
             chapter_number,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.episode_num,
+            )),
+            scanlators: self.translator.iter().cloned().collect(),
             scanlator: self.translator.clone(),
             date_upload: self
                 .created_at

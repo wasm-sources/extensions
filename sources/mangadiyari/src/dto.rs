@@ -58,7 +58,8 @@ impl SeriesDto {
             genre.push(uppercase_first(series_type));
         }
         genre.extend(self.genres.iter().cloned());
-        let genre = genre.join(", ");
+        let genres = genre;
+        let genre = genres.join(", ");
         let mut description = String::new();
         if let Some(raw) = &self.description {
             description.push_str(&paragraph_gap(&whole_text(raw)));
@@ -83,6 +84,13 @@ impl SeriesDto {
                 .map(|url| resolve_image(base_url, url)),
             author: self.author.clone(),
             artist: self.artist.clone(),
+            genres,
+            original_language: self
+                .series_type
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            alt_titles: self.alt_names.iter().cloned().collect(),
             genre: if genre.is_empty() { None } else { Some(genre) },
             status: match self.status.as_deref() {
                 Some("ongoing") => ONGOING,
@@ -105,7 +113,7 @@ impl SeriesDto {
 pub(crate) struct ChapterDto {
     id: i32,
     #[serde(rename = "chapter_number")]
-    pub chapter_number: f32,
+    pub chapter_number: f64,
     #[serde(default)]
     title: Option<String>,
     #[serde(default, rename = "publish_at")]
@@ -130,7 +138,10 @@ impl ChapterDto {
         SChapter {
             url: self.id.to_string(),
             name,
-            chapter_number: self.chapter_number,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number,
+            )),
+            chapter_number: self.chapter_number.to_string().parse().unwrap_or(-1.0),
             date_upload: date.map_or(0, parse_instant),
             memo,
             ..SChapter::default()

@@ -103,7 +103,7 @@ struct MangaDto {
 #[derive(Deserialize)]
 struct ChapterDto {
     id: String,
-    number: f32,
+    number: f64,
     title: Option<String>,
     #[serde(rename = "isPremium", default)]
     is_premium: bool,
@@ -387,7 +387,13 @@ fn chapter_to_schapter(chapter: &ChapterDto, manga_slug: &str) -> SChapter {
     SChapter {
         url: chapter.id.clone(),
         name,
-        chapter_number: chapter.number,
+        number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
+        chapter_number: chapter.number.to_string().parse().unwrap_or(-1.0),
+        content_access: if chapter.is_premium {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
         scanlator: None,
         date_upload: DateTime::parse_from_rfc3339(created_at)
             .map_or(0, |date| date.timestamp_millis()),
@@ -419,6 +425,8 @@ fn details_to_smanga(manga: &MangaDto) -> SManga {
         author: manga.author.clone(),
         artist: manga.artist.clone(),
         status: status_code(manga.status.as_deref()),
+        genres: manga.categories.clone(),
+        alt_titles: manga.alternative_names.iter().cloned().collect(),
         genre: Some(manga.categories.join(", ")),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
@@ -656,8 +664,8 @@ mod tests {
 
     #[test]
     fn strips_the_trailing_zero_of_integral_numbers() {
-        assert_eq!(95.0_f32.to_string().replace(".0", ""), "95");
-        assert_eq!(95.5_f32.to_string().replace(".0", ""), "95.5");
+        assert_eq!(95.0_f64.to_string().replace(".0", ""), "95");
+        assert_eq!(95.5_f64.to_string().replace(".0", ""), "95.5");
     }
 
     #[test]

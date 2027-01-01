@@ -173,6 +173,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga,
         Some(info) => first(info, ".sr-meta")?,
         None => None,
     };
+    let mut alt_titles = Vec::new();
     let mut md = ext_common::markdown::MarkdownDescription::default();
     if let Some(info) = info {
         let stats = texts(info, ".sr-stats .sr-stat")?;
@@ -196,6 +197,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga,
             .collect();
         if !alts.is_empty() {
             md.alt_titles(&alts, "Nombres alternativos");
+            alt_titles = alts;
         }
     }
     let description = md.build();
@@ -222,6 +224,14 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga,
         author: credit(meta, "Autor(es)")?,
         artist: credit(meta, "Artist(s)")?,
         description,
+        genres: genres.clone(),
+        alt_titles,
+        original_language: info
+            .and_then(|i| first(i, ".sr-badge.type").ok().flatten())
+            .map(element_text)
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         genre: (!genres.is_empty()).then(|| genres.join(", ")),
         status: status_code(info)?,
         content_rating,

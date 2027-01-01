@@ -335,6 +335,49 @@ fn details_to_smanga(details: &MangaDetails) -> SManga {
             .map(str::to_owned),
         thumbnail_url: details.cover_url.as_deref().and_then(image_url),
         status: status_of(details.status_id),
+        genres: details_genre(details)
+            .as_deref()
+            .unwrap_or_default()
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        original_language: details
+            .origination_name
+            .as_deref()
+            .and_then(|s| {
+                ext_common::metadata::comic_type_language(s)
+                    .or_else(|| ext_common::metadata::country_language(s))
+            })
+            .map(str::to_owned),
+        rating: (details.rating_count > 0)
+            .then_some(details.rating_avg)
+            .and_then(|score| {
+                ext_common::metadata::rating_from_scale(score, 5.0, Some(details.rating_count))
+            }),
+        alt_titles: details
+            .title_original
+            .iter()
+            .cloned()
+            .chain(
+                details
+                    .title_alt
+                    .iter()
+                    .flat_map(|s| s.split('\n'))
+                    .map(str::to_owned),
+            )
+            .collect(),
+        extra_info: [("Año", details.year_release.map(|v| v.to_string()))]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value,
+                    })
+            })
+            .collect(),
         genre: details_genre(details),
         description: details_description(details),
         memo: memo_id(&details.id),
@@ -365,6 +408,15 @@ fn to_schapter(item: &ChapterItem, slug: &str) -> SChapter {
     SChapter {
         url: format!("{slug}/{number}"),
         name,
+        number: Some(ext_common::metadata::chapter_number_string(
+            item.chapter_number,
+        )),
+        scanlators: item
+            .group_names
+            .iter()
+            .map(|s| s.trim().to_owned())
+            .filter(|s| !s.is_empty())
+            .collect(),
         chapter_number: item.chapter_number.to_string().parse().unwrap_or_default(),
         scanlator: item
             .group_names

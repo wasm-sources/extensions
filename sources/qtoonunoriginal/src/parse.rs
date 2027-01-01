@@ -139,7 +139,7 @@ pub(crate) fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError
         .collect();
     let mut builder = MarkdownBuilder::new();
     builder.description_html(doc.select(&parse_selector("#syn-clamp")?).next(), base);
-    builder.alt_titles(alt, "Alternative Names");
+    builder.alt_titles(alt.clone(), "Alternative Names");
     Ok(SManga {
         title: Some(jsoup_text(title)),
         thumbnail_url: doc
@@ -148,6 +148,20 @@ pub(crate) fn parse_series(doc: &Html, base: &Url) -> Result<SManga, SourceError
             .map(|image| abs_url(base, image, "src"))
             .filter(|src| !src.is_empty()),
         author: join_or_none(&authors),
+        alt_titles: alt,
+        original_language: canonical_url(doc, base)
+            .ok()
+            .as_ref()
+            .and_then(|u| u.path_segments()?.next())
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        genres: join_distinct_or_none(&chips)
+            .as_deref()
+            .unwrap_or_default()
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
         genre: join_distinct_or_none(&chips),
         status,
         description: builder.build(),
@@ -173,6 +187,11 @@ pub(crate) fn parse_chapters(doc: &Html, lang: &str) -> Result<Vec<SChapter>, So
         chapters.push(SChapter {
             url: without_domain(&href),
             name: jsoup_text(chapter_name),
+            number: Some(ext_common::metadata::chapter_number_string(
+                attr_of(Some(row), "data-ep-num")
+                    .and_then(|s| s.parse().ok())
+                    .unwrap_or(f64::NAN),
+            )),
             chapter_number: number,
             date_upload: crate::date::parse_iso_date(text_of(row.select(&time).next()).as_deref()),
             ..SChapter::default()

@@ -107,6 +107,7 @@ fn default_content_rating() -> String {
 
 impl Manga {
     pub(crate) fn to_smanga(&self, base_url: &Url) -> SManga {
+        let genres = self.genre_names();
         let mut desc = MarkdownDescription::default();
         desc.rating((self.rated_avg > 0.0).then_some(self.rated_avg));
         desc.markdown(self.synopsis.as_deref());
@@ -137,7 +138,51 @@ impl Manga {
             artist: self.artists.as_deref().map(join_terms),
             author: self.authors.as_deref().map(join_terms),
             description: desc.build(),
-            genre: Some(self.genres_string()),
+            genre: Some(genres.join(", ")),
+            genres,
+            alt_titles: self.alt_titles.clone(),
+            original_language: self.original_language.clone().filter(|s| !s.is_empty()),
+            rating: (self.rated_avg > 0.0)
+                .then_some(self.rated_avg)
+                .and_then(|score| {
+                    ext_common::metadata::rating_from_scale(
+                        score,
+                        10.0,
+                        i32::try_from(self.rated_count).ok().filter(|v| *v > 0),
+                    )
+                }),
+            stats: ext_common::api::MangaStats {
+                followers: (self.follows_total > 0).then_some(self.follows_total),
+                ..Default::default()
+            },
+            extra_info: [
+                ("Year", year_str),
+                ("Publisher", pub_str),
+                ("Content rating", Some(rating_label)),
+                ("Rank", rank_str),
+            ]
+            .into_iter()
+            .filter_map(|(label, value)| {
+                value
+                    .filter(|s| !s.trim().is_empty())
+                    .map(|value| ext_common::api::ExtraInfo {
+                        label: label.to_owned(),
+                        value,
+                    })
+            })
+            .collect(),
+            external_links: self
+                .tracker_links()
+                .into_iter()
+                .filter_map(|(label, url)| {
+                    url.map(|url| ext_common::api::ExternalLink {
+                        label,
+                        url,
+                        language: None,
+                    })
+                })
+                .collect(),
+
             status: self.parse_status(),
             thumbnail_url: self.poster.as_ref().and_then(|p| p.resolve(base_url)),
             content_rating: self.parse_content_rating(),
@@ -241,7 +286,7 @@ impl Manga {
         out
     }
 
-    fn genres_string(&self) -> String {
+    fn genre_names(&self) -> Vec<String> {
         let mut items: Vec<String> = Vec::new();
         let type_label = match self.kind.as_str() {
             "manhwa" => "Manhwa",
@@ -261,7 +306,7 @@ impl Manga {
         }
         let mut seen = HashSet::new();
         items.retain(|item| seen.insert(item.clone()));
-        items.join(", ")
+        items
     }
 }
 
@@ -411,6 +456,9 @@ impl Chapter {
             url: self.url.strip_prefix('/').unwrap_or(&self.url).to_owned(),
             name,
             date_upload: parse_relative_date(&self.created_at_formatted, now_ms),
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            volume: (self.volume > 0).then(|| self.volume.to_string()),
+            scanlators: vec![scanlator.clone()],
             chapter_number: self.number as f32,
             scanlator: Some(scanlator),
             memo,

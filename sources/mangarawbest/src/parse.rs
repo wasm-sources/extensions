@@ -221,6 +221,13 @@ pub(crate) fn update(
         "完了" => STATUS_COMPLETED,
         _ => STATUS_UNKNOWN,
     };
+    let mut seen = std::collections::HashSet::new();
+    manga.alt_titles = field("別名")
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty() && *s != title && seen.insert(*s))
+        .map(str::to_owned)
+        .collect();
     manga.description = description(&doc, &title, &field("別名"))?;
     manga.title = Some(title);
     manga.thumbnail_url = image(&base, info, "img.cover", "src")?;

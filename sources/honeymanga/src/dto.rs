@@ -32,6 +32,20 @@ pub(crate) struct ResponseData {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct CompleteManga {
+    #[serde(rename = "rate")]
+    pub rate: Option<f64>,
+    #[serde(rename = "votenums")]
+    pub votenums: Option<serde_json::Value>,
+    #[serde(rename = "likes")]
+    pub likes: Option<String>,
+    #[serde(rename = "views")]
+    pub views: Option<String>,
+    #[serde(rename = "bookmarked")]
+    pub bookmarked: Option<String>,
+    #[serde(rename = "alternativeTitle")]
+    pub alternative_title: Option<String>,
+    #[serde(rename = "translationStatus")]
+    pub translation_status: Option<String>,
     pub id: String,
     pub poster_id: String,
     pub title: String,
@@ -62,6 +76,10 @@ pub(crate) struct ChapterResponse {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct ChapterItem {
+    #[serde(rename = "likes")]
+    pub likes: Option<i64>,
+    #[serde(rename = "views")]
+    pub views: Option<i64>,
     pub id: String,
     pub volume: i32,
     pub chapter_num: i32,

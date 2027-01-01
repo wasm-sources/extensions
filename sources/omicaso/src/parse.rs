@@ -69,7 +69,12 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, slug: &str) -> Result<SManga
         title: Some(title),
         artist,
         author,
-        description: Some(description(doc)?),
+        description: first_el(doc, ".synopsis-box p")?.map(text_of),
+        genres: genres.clone(),
+        alt_titles: first_el(doc, ".detail-alt-title")?
+            .map(own_text)
+            .into_iter()
+            .collect(),
         genre: Some(genres.join(", ")),
         status,
         thumbnail_url,
@@ -176,21 +181,6 @@ pub(crate) fn path_without_domain(absolute: &str) -> String {
         out.push_str(fragment);
     }
     out
-}
-
-fn description(doc: &Html) -> Result<String, SourceError> {
-    let mut out = String::new();
-    if let Some(synopsis) = first_el(doc, ".synopsis-box p")? {
-        out.push_str(&text_of(synopsis));
-    }
-    if let Some(alt) = first_el(doc, ".detail-alt-title")? {
-        let own = own_text(alt);
-        if !own.is_empty() {
-            out.push_str("\n\nAlternative Name: ");
-            out.push_str(&own);
-        }
-    }
-    Ok(out.trim().to_owned())
 }
 
 fn stat_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {

@@ -275,9 +275,6 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
     {
         md.description_html(&div.inner_html(), base.as_str(), false);
     }
-    if let Some(alt) = field("other names:") {
-        md.alt_titles(&[alt], "Alternative Names");
-    }
     Ok(SManga {
         url,
         title: Some(text(title)),
@@ -287,6 +284,14 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
             .map(|el| abs(base, el, "src")),
         author: links("author:"),
         artist: links("artis:"),
+        alt_titles: field("other names:").into_iter().collect(),
+        genres: links("genre:")
+            .as_deref()
+            .unwrap_or_default()
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
         genre: links("genre:"),
         description: md.build(),
         status: match field("status:")

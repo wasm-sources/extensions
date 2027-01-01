@@ -99,15 +99,34 @@ impl TitleDto {
             .tags
             .iter()
             .map(|tag| tag.name.clone())
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
+        let genre = genres.join(", ");
         SManga {
             url: self.slug.clone(),
             title: Some(self.name.clone()),
             artist: None,
             author: Some(authors),
             description: self.description_text(),
-            genre: Some(genres),
+            genres,
+            rating: self
+                .ratings
+                .as_ref()
+                .filter(|r| r.total_rating > 0)
+                .map(|r| r.rating_average)
+                .and_then(|score| {
+                    ext_common::metadata::rating_from_scale(
+                        score,
+                        10.0,
+                        self.ratings.as_ref().map(|r| r.total_rating),
+                    )
+                }),
+            alt_titles: self
+                .alternate_name
+                .iter()
+                .filter(|s| s.to_lowercase() != self.name.to_lowercase())
+                .cloned()
+                .collect(),
+            genre: Some(genre),
             status: status_code(self.status.as_deref()),
             thumbnail_url: self.image.as_ref().and_then(ImageDto::url),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -194,9 +213,9 @@ pub(crate) struct ChapterListResponse {
 pub(crate) struct ChapterDto {
     id: String,
     name: Option<String>,
-    number: Option<f32>,
+    number: Option<f64>,
     #[serde(default)]
-    volume: f32,
+    volume: f64,
     lang: String,
     group: Option<NamedDto>,
     created_at: Option<String>,
@@ -229,7 +248,13 @@ impl ChapterDto {
             url: self.id.clone(),
             name,
             date_upload: parse_utc_ms(self.created_at.as_deref()),
-            chapter_number: self.number.unwrap_or(-1.0),
+            number: self.number.map(ext_common::metadata::chapter_number_string),
+            volume: (self.volume > 0.0).then(|| self.volume.trunc().to_string()),
+            scanlators: self.group.iter().map(|g| g.name.clone()).collect(),
+            chapter_number: self
+                .number
+                .and_then(|n| n.to_string().parse().ok())
+                .unwrap_or(-1.0),
             scanlator: self.group.as_ref().map(|group| group.name.clone()),
             memo: Map::new(),
             ..Default::default()
@@ -280,7 +305,7 @@ fn status_code(status: Option<&str>) -> i32 {
     }
 }
 
-fn float_text(value: f32) -> String {
+fn float_text(value: f64) -> String {
     value.to_string().trim_end_matches(".0").to_owned()
 }
 
@@ -297,7 +322,7 @@ fn parse_utc_ms(text: Option<&str>) -> i64 {
 mod tests {
     use super::*;
 
-    fn chapter(name: Option<&str>, number: Option<f32>, volume: f32, lang: &str) -> ChapterDto {
+    fn chapter(name: Option<&str>, number: Option<f64>, volume: f64, lang: &str) -> ChapterDto {
         ChapterDto {
             id: "id".to_owned(),
             name: name.map(str::to_owned),

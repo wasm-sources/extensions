@@ -121,7 +121,7 @@ struct ChapterDto {
     id: String,
     title: Option<String>,
     #[serde(rename = "chapterNumber")]
-    chapter_number: Option<f32>,
+    chapter_number: Option<f64>,
     #[serde(rename = "releaseDate")]
     release_date: Option<String>,
     #[serde(rename = "scanGroup")]
@@ -160,6 +160,7 @@ impl MangaDto {
 
 impl InfoDto {
     fn to_smanga(&self) -> SManga {
+        let genres = self.build_genres();
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
@@ -167,7 +168,26 @@ impl InfoDto {
             artist: Some(self.artists.join(", ")).filter(|value| !value.is_empty()),
             author: Some(self.authors.join(", ")).filter(|value| !value.is_empty()),
             description: self.build_description(),
-            genre: self.build_genres(),
+            original_language: self
+                .kind
+                .as_deref()
+                .and_then(ext_common::metadata::comic_type_language)
+                .map(str::to_owned),
+            rating: self.rating.and_then(|score| {
+                ext_common::metadata::rating_from_scale(
+                    score,
+                    10.0,
+                    self.rating_count.and_then(|v| i32::try_from(v).ok()),
+                )
+            }),
+            alt_titles: self
+                .alt_titles
+                .iter()
+                .filter(|s| **s != self.title)
+                .cloned()
+                .collect(),
+            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genres,
             status: match self.status.as_deref() {
                 Some("releasing" | "ongoing") => ONGOING_STATUS,
                 Some("finished" | "completed") => COMPLETED_STATUS,
@@ -182,7 +202,7 @@ impl InfoDto {
         }
     }
 
-    fn build_genres(&self) -> Option<String> {
+    fn build_genres(&self) -> Vec<String> {
         let mut genres: Vec<String> = Vec::new();
         if let Some(kind) = &self.kind {
             genres.push(kind.clone());
@@ -193,8 +213,7 @@ impl InfoDto {
                 genres.push(formatted);
             }
         }
-        let joined = genres.join(", ");
-        (!joined.is_empty()).then_some(joined)
+        genres
     }
 
     fn build_description(&self) -> Option<String> {
@@ -255,7 +274,14 @@ impl ChapterDto {
         SChapter {
             url: format!("{manga_id}/{}", self.id),
             name,
-            chapter_number: self.chapter_number.unwrap_or(-1.0),
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number.unwrap_or(f64::NAN),
+            )),
+            scanlators: self.scan_group.iter().map(|g| g.name.clone()).collect(),
+            chapter_number: self
+                .chapter_number
+                .and_then(|n| n.to_string().parse().ok())
+                .unwrap_or(-1.0),
             scanlator: self.scan_group.as_ref().map(|group| group.name.clone()),
             date_upload: self.release_date.as_deref().map_or(0, parse_instant),
             memo: Map::new(),
@@ -264,7 +290,7 @@ impl ChapterDto {
     }
 }
 
-fn kotlin_float(number: Option<f32>) -> String {
+fn kotlin_float(number: Option<f64>) -> String {
     match number {
         Some(value) if value.fract() == 0.0 => {
             format!("{value:.1}").trim_end_matches(".0").to_owned()
@@ -724,6 +750,8 @@ mod tests {
         let chapter = chapter.to_schapter("al-105778");
         assert_eq!(chapter.name, "Chapter 232");
         assert_eq!(chapter.url, "al-105778/mkt-chainsaw-man.21890~c232");
+        assert_eq!(chapter.number.as_deref(), Some("232"));
+        assert_eq!(chapter.scanlators, ["MangaKatana"]);
         assert_eq!(chapter.chapter_number, 232.0);
         assert_eq!(chapter.scanlator.as_deref(), Some("MangaKatana"));
         assert_eq!(
@@ -805,6 +833,13 @@ mod tests {
             )
         );
         let manga = info.to_smanga();
+        assert_eq!(manga.original_language.as_deref(), Some("ja"));
+        assert_eq!(manga.alt_titles, ["CSM"]);
+        assert_eq!(manga.genres, ["Manga", "Action", "Award winning"]);
+        assert_eq!(
+            manga.rating.map(|r| (r.score, r.votes)),
+            Some((84, Some(48_540)))
+        );
         assert_eq!(manga.genre.as_deref(), Some("Manga, Action, Award winning"));
         assert_eq!(manga.author.as_deref(), Some("Tatsuki Fujimoto"));
         assert_eq!(manga.artist, None);

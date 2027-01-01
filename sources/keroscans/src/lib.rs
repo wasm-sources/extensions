@@ -296,10 +296,7 @@ fn list_texts(doc: &Html, css: &str) -> Result<Vec<String>, SourceError> {
         .collect())
 }
 
-fn build_genre(
-    doc: &Html,
-    details: &HashMap<String, String>,
-) -> Result<Option<String>, SourceError> {
+fn build_genre(doc: &Html, details: &HashMap<String, String>) -> Result<Vec<String>, SourceError> {
     let mut items: Vec<String> = Vec::new();
     for key in ["Type", "Language", "Demographic"] {
         if let Some(value) = details.get(key) {
@@ -326,7 +323,7 @@ fn build_genre(
             unique.push(item);
         }
     }
-    Ok((!unique.is_empty()).then(|| unique.join(", ")))
+    Ok(unique)
 }
 
 fn alt_titles(doc: &Html, title: &str) -> Result<Vec<String>, SourceError> {
@@ -378,6 +375,7 @@ fn build_description(doc: &Html, details: &HashMap<String, String>, title: &str)
 
 fn get_manga(doc: &Html, base: &Url, slug: &str) -> Result<SManga, SourceError> {
     let details = series_details(doc)?;
+    let genres = build_genre(doc, &details)?;
     let title_sel = parse_selector("#series-title")?;
     let title = doc
         .select(&title_sel)
@@ -391,7 +389,39 @@ fn get_manga(doc: &Html, base: &Url, slug: &str) -> Result<SManga, SourceError> 
         author: details.get("Author").cloned(),
         artist: details.get("Artist").cloned(),
         status: status_of(details.get("Status").map(String::as_str)),
-        genre: build_genre(doc, &details)?,
+        original_language: details
+            .get("Type")
+            .map(String::as_str)
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
+        alt_titles: alt_titles(doc, &title)?,
+        stats: ext_common::api::MangaStats {
+            views: details.get("Views").and_then(|v| parse_count(v)),
+            ..Default::default()
+        },
+        extra_info: [
+            (
+                "Rating",
+                details
+                    .get("Rating")
+                    .filter(|s| s.as_str() != "Not rated yet")
+                    .cloned(),
+            ),
+            ("Released", details.get("Released").cloned()),
+            ("Chapters", details.get("Chapters").cloned()),
+        ]
+        .into_iter()
+        .filter_map(|(label, value)| {
+            value
+                .filter(|s| !s.trim().is_empty())
+                .map(|value| ext_common::api::ExtraInfo {
+                    label: label.to_owned(),
+                    value,
+                })
+        })
+        .collect(),
+        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         description: build_description(doc, &details, &title),
         thumbnail_url: doc
             .select(&cover_sel)
@@ -422,15 +452,16 @@ fn chapter_from_row(
         .unwrap_or_default()
         .to_owned();
     let is_locked = row.attr("data-access") == Some("paid");
-    let mut name = format!("Chapter {number}");
-    if is_locked {
-        name = format!("\u{1F512} {name}");
-    }
+    let name = format!("Chapter {number}");
     let datetime = row
         .select(&time_sel)
         .next()
         .and_then(|time| time.attr("datetime").map(str::to_owned));
     let chapter_number = chapter_number_of(&number)?;
+    let precise = number
+        .parse()
+        .ok()
+        .map(ext_common::metadata::chapter_number_string);
     let url = link.attr("href").unwrap_or_default().to_owned();
     chapters.push(SChapter {
         memo: memo_object(&[
@@ -442,6 +473,12 @@ fn chapter_from_row(
         url,
         name,
         date_upload: parse_instant(datetime.as_deref()),
+        number: precise,
+        content_access: if is_locked {
+            ext_common::api::ContentAccess::Locked
+        } else {
+            ext_common::api::ContentAccess::Open
+        },
         chapter_number,
         scanlator: None,
         ..Default::default()
@@ -649,6 +686,33 @@ fn parse_url(raw: &str) -> Result<Url, SourceError> {
     Url::parse(raw).map_err(|error| SourceError::Other(error.to_string()))
 }
 
+fn parse_count(text: &str) -> Option<i64> {
+    let start = text.find(|c: char| c.is_ascii_digit())?;
+    let raw = text.get(start..)?;
+    let end = raw
+        .find(|c: char| !c.is_ascii_digit() && !matches!(c, ',' | '.'))
+        .unwrap_or(raw.len());
+    let digits = raw.get(..end)?;
+    let scale = match raw
+        .get(end..)?
+        .trim_start()
+        .chars()
+        .next()
+        .unwrap_or(' ')
+        .to_ascii_lowercase()
+    {
+        'k' => 3,
+        'm' => 6,
+        'b' => 9,
+        _ => 0,
+    };
+    if scale == 0 {
+        return digits.replace([',', '.'], "").parse().ok();
+    }
+    let (whole, fraction) = digits.split_once([',', '.']).unwrap_or((digits, ""));
+    let padded = format!("{fraction:0<scale$}");
+    format!("{whole}{}", padded.get(..scale)?).parse().ok()
+}
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -311,6 +311,8 @@ impl MangaDto {
             title: Some(title.to_owned()),
             description: description.build(),
             author: (!author.is_empty()).then_some(author),
+            alt_titles: filtered_alts,
+            genres: distinct_genres.into_iter().map(str::to_owned).collect(),
             genre: (!genre.is_empty()).then_some(genre),
             status: match self.status.as_deref() {
                 Some("ongoing") => 1,
@@ -346,11 +348,93 @@ struct ChapterDto {
     updated_at: Option<String>,
 }
 
+fn chinese_numeral(c: char) -> bool {
+    "零〇一二两兩三四五六七八九十百千".contains(c)
+}
+fn number_prefix(text: &str) -> &str {
+    let digits = text.trim_start_matches(|c: char| c.is_ascii_digit());
+    if digits.len() == text.len() {
+        return &text[..text.len() - text.trim_start_matches(chinese_numeral).len()];
+    }
+    let rest = digits
+        .strip_prefix('.')
+        .filter(|s| s.starts_with(|c: char| c.is_ascii_digit()))
+        .map_or(digits, |s| {
+            s.trim_start_matches(|c: char| c.is_ascii_digit())
+        });
+    &text[..text.len() - rest.len()]
+}
+fn number_token(title: &str) -> Option<&str> {
+    for (i, c) in title.char_indices() {
+        if !c.is_ascii_digit() && !chinese_numeral(c) {
+            continue;
+        }
+        let text = title.get(i..)?;
+        let token = number_prefix(text);
+        if text
+            .get(token.len()..)?
+            .trim_start()
+            .starts_with(['话', '話', '章', '回', '集'])
+        {
+            return Some(token);
+        }
+    }
+    if let Some(value) = title
+        .split('第')
+        .skip(1)
+        .map(|s| number_prefix(s.trim_start()))
+        .find(|s| !s.is_empty())
+    {
+        return Some(value);
+    }
+    let text = title.strip_prefix('[').unwrap_or(title);
+    let token = number_prefix(text);
+    let rest = text.get(token.len()..)?;
+    let valid = if title.starts_with('[') {
+        rest.starts_with(']')
+    } else {
+        rest.is_empty()
+            || rest.starts_with(char::is_whitespace)
+            || rest.starts_with([':', '：', '.', '．', '。'])
+    };
+    (valid && !token.is_empty() && token.chars().all(chinese_numeral)).then_some(token)
+}
+fn chapter_value(title: &str) -> Option<f64> {
+    let token = number_token(title)?;
+    if let Ok(value) = token.parse() {
+        return Some(value);
+    }
+    let normalized = token.replace('〇', "零").replace(['两', '兩'], "二");
+    let mut total = 0.0;
+    let mut digit = 0.0;
+    for c in normalized.chars() {
+        let unit = match c {
+            '十' => 10.0,
+            '百' => 100.0,
+            '千' => 1000.0,
+            _ => {
+                let n = "零一二三四五六七八九".chars().position(|d| d == c)?;
+                digit = digit * 10.0 + f64::from(u8::try_from(n).ok()?);
+                continue;
+            }
+        };
+        total += if c == '十' && digit == 0.0 {
+            10.0
+        } else {
+            digit * unit
+        };
+        digit = 0.0;
+    }
+    Some(total + digit)
+}
 impl ChapterDto {
     fn to_schapter(&self) -> SChapter {
         SChapter {
             url: self.hid.clone(),
             name: self.title.clone(),
+            number: Some(ext_common::metadata::chapter_number_string(
+                chapter_value(&self.title).unwrap_or(f64::NAN),
+            )),
             date_upload: parse_instant(self.updated_at.as_deref()),
             ..SChapter::default()
         }
@@ -736,6 +820,19 @@ mod tests {
         assert_eq!(manga.title.as_deref(), Some("一人之下"));
     }
 
+    #[test]
+    fn reads_chapter_numerals() {
+        for (title, expected) in [
+            ("第十二話", Some(12.0)),
+            ("第 12.5", Some(12.5)),
+            ("二〇二四：序", Some(2024.0)),
+            ("[兩百零一]", Some(201.0)),
+            ("一些", None),
+            ("第2卷 4章", Some(4.0)),
+        ] {
+            assert_eq!(chapter_value(title), expected);
+        }
+    }
     #[test]
     fn round_trips_chapter_ids() {
         let hid = "bToyMzQ3NS1jOjE5NjIxOQ-MjM0NzU6ODQzLjAw";

@@ -577,6 +577,12 @@ fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceErro
         title: Some(title),
         author: (!author.is_empty()).then_some(author),
         description: md.build(),
+        genres: genre
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        alt_titles: alt_names,
         genre: Some(genre),
         status,
         thumbnail_url: parse_thumbnail(doc, base)?,

@@ -357,6 +357,7 @@ impl Source for GalleryEpic {
         let chapter = SChapter {
             url: manga.url.clone(),
             name: "Chapter".to_owned(),
+            number: Some("1".to_owned()),
             chapter_number: 1.0,
             scanlator: None,
             date_upload: parse_instant(gallery.created_at()),

@@ -66,19 +66,23 @@ impl From<Details> for SManga {
             .flat_map(char::to_uppercase)
             .chain(chars)
             .collect();
-        let genre = std::iter::once(kind)
+        let genres = std::iter::once(kind)
             .chain(details.genres.into_iter().map(|genre| genre.name))
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
+        let genre = genres.join(", ");
         let description = description(details.description.as_deref(), &details.alternative_titles);
         let status = match details.status.as_str() {
             "DEVAM_EDIYOR" => 1,
             "TAMAMLANDI" | "SONLANDI" => 2,
             "DURAKLADI" => 6,
-            "BIRAKILDI" => 5,
+            "BIRAKILDI" => 7,
             _ => 0,
         };
         Self {
+            genres,
+            original_language: ext_common::metadata::comic_type_language(&details.kind)
+                .map(str::to_owned),
+            alt_titles: details.alternative_titles,
             genre: Some(genre),
             description,
             status,
@@ -126,7 +130,7 @@ pub(crate) struct ChapterList {
 pub(crate) struct Chapter {
     id: String,
     #[serde(rename = "chapterNumber")]
-    number: f32,
+    number: f64,
     title: Option<String>,
     can_read: bool,
     published_at: String,
@@ -148,7 +152,13 @@ impl Chapter {
         SChapter {
             url: self.id,
             name,
-            chapter_number: self.number,
+            number: Some(ext_common::metadata::chapter_number_string(self.number)),
+            content_access: if self.can_read {
+                ext_common::api::ContentAccess::Open
+            } else {
+                ext_common::api::ContentAccess::Locked
+            },
+            chapter_number: self.number.to_string().parse().unwrap_or(-1.0),
             date_upload: parse_date(&self.published_at),
             memo: Map::from_iter([
                 ("slug".to_owned(), Value::String(slug.to_owned())),

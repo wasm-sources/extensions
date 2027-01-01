@@ -181,6 +181,10 @@ pub(crate) fn parse_details(
         title: Some(jsoup_text(title)),
         author,
         artist,
+        genres,
+        alt_titles,
+        rating: rating(doc)?
+            .and_then(|score| ext_common::metadata::rating_from_scale(score, 5.0, None)),
         genre,
         description: description.build(),
         status: status(doc)?,
@@ -215,10 +219,12 @@ pub(crate) fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, So
             .filter(|title| !title.is_empty());
         let name =
             chapter_title.map_or_else(|| number.clone(), |title| format!("{number}: {title}"));
-        let chapter_number = CHAPTER_NUMBER
+        let token = CHAPTER_NUMBER
             .as_ref()
             .and_then(|regex| regex.find(&number))
-            .and_then(|found| found.as_str().parse::<f32>().ok())
+            .map(|found| found.as_str());
+        let chapter_number = token
+            .and_then(|text| text.parse::<f32>().ok())
             .unwrap_or(-1.0);
         let date_upload = row
             .select(&time_selector)
@@ -234,6 +240,10 @@ pub(crate) fn parse_chapters(doc: &Html, base: &str) -> Result<Vec<SChapter>, So
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, link, "href")),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                token.and_then(|text| text.parse().ok()).unwrap_or(f64::NAN),
+            )),
+            scanlators: scanlator.iter().cloned().collect(),
             chapter_number,
             scanlator,
             date_upload,

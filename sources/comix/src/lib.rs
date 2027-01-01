@@ -891,15 +891,22 @@ fn select_chapters(
     } else {
         filtered
     };
-    final_chapters.sort_by(|a, b| b.chapter_number.total_cmp(&a.chapter_number));
+    final_chapters.sort_by(|a, b| precise_number(b).total_cmp(&precise_number(a)));
     final_chapters
 }
 
+fn precise_number(chapter: &SChapter) -> f64 {
+    chapter
+        .number
+        .as_deref()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or_else(|| f64::from(chapter.chapter_number))
+}
 fn deduplicate_chapters(items: Vec<SChapter>, base_url: &str) -> Vec<SChapter> {
-    let mut order: Vec<u32> = Vec::new();
-    let mut map: HashMap<u32, SChapter> = HashMap::new();
+    let mut order: Vec<u64> = Vec::new();
+    let mut map: HashMap<u64, SChapter> = HashMap::new();
     for ch in items {
-        let key = ch.chapter_number.to_bits();
+        let key = precise_number(&ch).to_bits();
         match map.get(&key) {
             None => {
                 order.push(key);

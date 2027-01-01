@@ -835,6 +835,25 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         artist,
         author,
         description,
+        alt_titles,
+        rating: rating.and_then(|score| {
+            ext_common::metadata::rating_from_scale(
+                score,
+                5.0,
+                votes.and_then(|v| i32::try_from(v).ok()),
+            )
+        }),
+        extra_info: released_value
+            .map(|value| ext_common::api::ExtraInfo { label, value })
+            .into_iter()
+            .collect(),
+        genres: genre
+            .as_deref()
+            .unwrap_or_default()
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect(),
         genre,
         status: parse_status(doc)?,
         thumbnail_url: thumbnail,

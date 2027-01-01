@@ -180,6 +180,21 @@ impl Gallery {
                 }
                 manga.title = Some(title);
                 manga.author = Some(coser.to_owned());
+                manga.extra_info = [
+                    ("Cosplayer", Some(coser.to_owned())),
+                    ("Character", Some(character.to_owned())),
+                    ("Published", Some(published(&dto.created_at).to_owned())),
+                ]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.to_owned(),
+                            value,
+                        })
+                })
+                .collect();
                 manga.genre = join_not_null([parody, Some(character)]);
                 manga.thumbnail_url = Some(cover(&dto.cover));
                 manga.description = MarkdownDescription::default()
@@ -209,6 +224,21 @@ impl Gallery {
                     .filter(|name| *name != "-");
                 manga.title = Some(album_title.clone());
                 manga.author = (!models.is_empty()).then(|| models.join(", "));
+                manga.extra_info = [
+                    ("Model", Some(models.join(", "))),
+                    ("Series", series.map(str::to_owned)),
+                    ("Published", Some(published(&dto.created_at).to_owned())),
+                ]
+                .into_iter()
+                .filter_map(|(label, value)| {
+                    value
+                        .filter(|s| !s.trim().is_empty())
+                        .map(|value| ext_common::api::ExtraInfo {
+                            label: label.to_owned(),
+                            value,
+                        })
+                })
+                .collect();
                 manga.genre = series.map(str::to_owned);
                 manga.thumbnail_url = Some(cover(&dto.cover));
                 manga.description = MarkdownDescription::default()
@@ -220,6 +250,14 @@ impl Gallery {
                 manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
             }
         }
+        manga.genres = manga
+            .genre
+            .as_deref()
+            .unwrap_or_default()
+            .split(", ")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
         Ok(manga)
     }
 }

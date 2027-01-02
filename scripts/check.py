@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import json
 import os
 import pathlib
 import shutil
@@ -7,9 +8,20 @@ import string
 import subprocess
 import sys
 import tokenize
+from dataclasses import dataclass
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 IDENT_CHARS = frozenset(string.ascii_letters + string.digits + "_")
+SHARED_ESCALATION_FILES = frozenset({"Cargo.toml", "clippy.toml"})
+SHARED_ESCALATION_CRATES = frozenset({"ext-common", "ext-webview"})
+
+
+@dataclass
+class CheckPlan:
+    full_workspace: bool
+    crates: list[str]
+    check_python: bool
+    check_js: bool
 
 
 def scan_rs(path: pathlib.Path) -> list[str]:
@@ -107,19 +119,180 @@ def scan_python(path: pathlib.Path) -> list[str]:
         ]
 
 
-def check_comments() -> None:
+def workspace_crates() -> dict[str, pathlib.Path]:
+    return {
+        cargo.parent.name: cargo.parent
+        for cargo in sorted((REPO_ROOT / "sources").glob("*/Cargo.toml"))
+    }
+
+
+def record_owner_map(crates: dict[str, pathlib.Path]) -> dict[str, set[str]]:
+    owners: dict[str, set[str]] = {}
+    for name, crate_dir in crates.items():
+        owners.setdefault(name, set()).add(name)
+        sites_dir = crate_dir / "sites"
+        if sites_dir.is_dir():
+            for site_file in sites_dir.glob("*.json"):
+                owners.setdefault(site_file.stem, set()).add(name)
+                try:
+                    data = json.loads(site_file.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                pkg = (data.get("package") or {}).get("pkg")
+                if isinstance(pkg, str) and "extension." in pkg:
+                    parts = pkg.split(".")
+                    idx = parts.index("extension")
+                    if idx + 2 < len(parts):
+                        owners.setdefault(".".join(parts[idx + 2 :]), set()).add(name)
+    return owners
+
+
+def git_output(*args: str) -> bytes:
+    result = subprocess.run(
+        ["git", *args], cwd=REPO_ROOT, capture_output=True, check=False
+    )
+    if result.returncode:
+        stderr = result.stderr.decode("utf-8", errors="replace").strip()
+        raise SystemExit(stderr or f"git {' '.join(args)} failed")
+    return result.stdout
+
+
+def git_status_paths() -> set[str]:
+    raw = git_output("status", "--porcelain=v1", "-z", "--untracked-files=all")
+    entries = raw.split(b"\0")
+    paths: set[str] = set()
+    i = 0
+    while i < len(entries):
+        entry = entries[i]
+        i += 1
+        if len(entry) < 4:
+            continue
+        status = entry[:2].decode("ascii", errors="replace")
+        path = entry[3:].decode("utf-8", errors="replace")
+        paths.add(path)
+        if status[0] in {"R", "C"} and i < len(entries):
+            old_path = entries[i].decode("utf-8", errors="replace")
+            i += 1
+            if old_path:
+                paths.add(old_path)
+    return paths
+
+
+def git_since_paths(ref: str) -> set[str]:
+    paths: set[str] = set()
+    for raw in (
+        git_output("diff", "--name-only", "-z", ref),
+        git_output("ls-files", "--others", "--exclude-standard", "-z"),
+    ):
+        for item in raw.split(b"\0"):
+            if item:
+                paths.add(item.decode("utf-8", errors="replace"))
+    return paths
+
+
+def build_plan(changed: bool, since: str | None, packages: list[str]) -> CheckPlan:
+    crates = workspace_crates()
+    if not changed and since is None and not packages:
+        return CheckPlan(
+            full_workspace=True,
+            crates=sorted(crates),
+            check_python=True,
+            check_js=True,
+        )
+
+    selected: set[str] = set()
+    if packages:
+        unknown = sorted(set(packages) - set(crates))
+        if unknown:
+            raise SystemExit(f"Unknown workspace crate(s): {', '.join(unknown)}")
+        selected.update(packages)
+
+    changed_paths: set[str] = set()
+    if changed:
+        changed_paths.update(git_status_paths())
+    if since is not None:
+        changed_paths.update(git_since_paths(since))
+
+    owners = record_owner_map(crates) if changed_paths else {}
+    check_python = False
+    check_js = False
+
+    for raw_path in sorted(changed_paths):
+        rel = raw_path.replace("\\", "/").lstrip("./")
+        parts = rel.split("/")
+        if rel in SHARED_ESCALATION_FILES:
+            return CheckPlan(
+                full_workspace=True,
+                crates=sorted(crates),
+                check_python=True,
+                check_js=True,
+            )
+        if parts[0] == "scripts" and rel.endswith(".py"):
+            check_python = True
+            continue
+        if rel.startswith("sources/comix/js/"):
+            check_js = True
+            if "comix" in crates:
+                selected.add("comix")
+            continue
+        if parts[0] == "sources" and len(parts) >= 2:
+            sub = parts[1]
+            if sub == "record":
+                if len(parts) == 3 and parts[2].endswith(".py"):
+                    check_python = True
+                elif len(parts) >= 3:
+                    rec_name = parts[2]
+                    if (
+                        not rec_name.startswith(".")
+                        and rec_name not in {"__pycache__", "ext"}
+                        and not rec_name.endswith(".log")
+                    ):
+                        selected.update(owners.get(rec_name, set()))
+                continue
+            if sub in SHARED_ESCALATION_CRATES:
+                return CheckPlan(
+                    full_workspace=True,
+                    crates=sorted(crates),
+                    check_python=True,
+                    check_js=True,
+                )
+            if sub in crates:
+                selected.add(sub)
+        elif parts[0] == "icons" and len(parts) == 2 and parts[1].endswith(".png"):
+            stem = parts[1][:-4]
+            if "extension." in stem:
+                pkg_parts = stem.split(".")
+                idx = pkg_parts.index("extension")
+                if idx + 2 < len(pkg_parts):
+                    ext_name = ".".join(pkg_parts[idx + 2 :])
+                    selected.update(owners.get(ext_name, set()))
+
+    if "comix" in selected and not changed_paths:
+        check_js = True
+
+    return CheckPlan(
+        full_workspace=False,
+        crates=sorted(selected),
+        check_python=check_python,
+        check_js=check_js,
+    )
+
+
+def check_comments(plan: CheckPlan) -> None:
     failures: list[str] = []
     skip = {".git", ".venv", "venv", "node_modules", "target", "__pycache__"}
-    for root, dirs, files in os.walk(REPO_ROOT):
-        dirs[:] = sorted(d for d in dirs if d not in skip)
-        for name in sorted(files):
-            if name.endswith(".py"):
-                failures.extend(scan_python(pathlib.Path(root) / name))
-    for crate in sorted((REPO_ROOT / "sources").glob("*/Cargo.toml")):
-        for path in sorted(crate.parent.rglob("*.rs")):
-            if {"node_modules", "target"}.isdisjoint(
-                path.relative_to(crate.parent).parts
-            ):
+    if plan.full_workspace or plan.check_python:
+        for root, dirs, files in os.walk(REPO_ROOT):
+            dirs[:] = sorted(d for d in dirs if d not in skip)
+            for name in sorted(files):
+                if name.endswith(".py"):
+                    failures.extend(scan_python(pathlib.Path(root) / name))
+    crates = workspace_crates()
+    crate_names = sorted(crates) if plan.full_workspace else plan.crates
+    for name in crate_names:
+        crate_dir = crates[name]
+        for path in sorted(crate_dir.rglob("*.rs")):
+            if {"node_modules", "target"}.isdisjoint(path.relative_to(crate_dir).parts):
                 failures.extend(scan_rs(path))
     if failures:
         raise SystemExit("\n".join(failures))
@@ -139,8 +312,15 @@ def run(*args: str, cwd: pathlib.Path = REPO_ROOT) -> None:
         sys.exit(result.returncode)
 
 
-def workspace_tests() -> None:
-    args = ["--locked", "--workspace", "--no-fail-fast"]
+def package_args(crates: list[str]) -> list[str]:
+    args: list[str] = []
+    for crate in crates:
+        args.extend(("-p", crate))
+    return args
+
+
+def workspace_tests(scope_args: list[str]) -> None:
+    args = ["--locked", *scope_args, "--no-fail-fast"]
     if shutil.which("cargo-nextest") is not None:
         command = ["cargo", "nextest", "run", *args, "--status-level", "fail"]
     else:
@@ -168,36 +348,108 @@ def workspace_tests() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify the extensions workspace.")
     parser.add_argument("--comments-only", action="store_true")
+    parser.add_argument(
+        "--changed",
+        action="store_true",
+        help="Check only crates and files modified in the git working tree.",
+    )
+    parser.add_argument(
+        "--since",
+        metavar="REF",
+        help="Check only crates and files changed since git REF (plus untracked).",
+    )
+    parser.add_argument(
+        "-p",
+        "--package",
+        action="append",
+        default=[],
+        metavar="CRATE",
+        help="Check a specific workspace crate (repeatable).",
+    )
     parser.add_argument("hook_args", nargs="*", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    check_comments()
+
+    plan = build_plan(args.changed, args.since, args.package)
+    if (
+        not plan.full_workspace
+        and not plan.crates
+        and not plan.check_python
+        and not plan.check_js
+    ):
+        print("No changed targets to check.")
+        return
+
+    if not plan.full_workspace:
+        targets = ", ".join(plan.crates) if plan.crates else "(none)"
+        print(
+            f"Scoped check: crates=[{targets}] "
+            f"python={plan.check_python} js={plan.check_js}",
+            flush=True,
+        )
+
+    check_comments(plan)
     if args.comments_only:
         return
 
     python_dirs = ("scripts", "sources/record")
-    run("ruff", "format", "--check", *python_dirs)
-    run("ruff", "check", *python_dirs)
-    run("ty", "check", *python_dirs)
-    run("bun", "run", "check", cwd=REPO_ROOT / "sources/comix/js")
-    run("cargo", "fmt", "--all", "--check")
-    run(
-        "cargo",
-        "clippy",
-        "--locked",
-        "--workspace",
-        "--all-targets",
-        "--",
-        "-D",
-        "warnings",
-    )
-    wasm = ("cargo", "clippy", "--locked", "--target", "wasm32-wasip2", "--lib")
-    for args_wasm in (
-        ("--workspace", "--exclude", "store"),
-        ("-p", "ext-common", "--no-default-features"),
-        ("-p", "roxinha", "--features", "webview"),
-    ):
-        run(*wasm, *args_wasm, "--", "-D", "warnings")
-    workspace_tests()
+    if plan.full_workspace or plan.check_python:
+        run("ruff", "format", "--check", *python_dirs)
+        run("ruff", "check", *python_dirs)
+        run("ty", "check", *python_dirs)
+    if plan.full_workspace or plan.check_js:
+        run("bun", "run", "check", cwd=REPO_ROOT / "sources/comix/js")
+
+    if plan.full_workspace:
+        run("cargo", "fmt", "--all", "--check")
+        run(
+            "cargo",
+            "clippy",
+            "--locked",
+            "--workspace",
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings",
+        )
+        wasm = ("cargo", "clippy", "--locked", "--target", "wasm32-wasip2", "--lib")
+        for args_wasm in (
+            ("--workspace", "--exclude", "store"),
+            ("-p", "ext-common", "--no-default-features"),
+            ("-p", "roxinha", "--features", "webview"),
+        ):
+            run(*wasm, *args_wasm, "--", "-D", "warnings")
+        workspace_tests(["--workspace"])
+    elif plan.crates:
+        pkg_args = package_args(plan.crates)
+        run("cargo", "fmt", *pkg_args, "--", "--check")
+        run(
+            "cargo",
+            "clippy",
+            "--locked",
+            *pkg_args,
+            "--all-targets",
+            "--",
+            "-D",
+            "warnings",
+        )
+        wasm = ("cargo", "clippy", "--locked", "--target", "wasm32-wasip2", "--lib")
+        wasm_crates = [crate for crate in plan.crates if crate != "store"]
+        if wasm_crates:
+            run(*wasm, *package_args(wasm_crates), "--", "-D", "warnings")
+        if "ext-common" in plan.crates:
+            run(
+                *wasm,
+                "-p",
+                "ext-common",
+                "--no-default-features",
+                "--",
+                "-D",
+                "warnings",
+            )
+        if "roxinha" in plan.crates:
+            run(*wasm, "-p", "roxinha", "--features", "webview", "--", "-D", "warnings")
+        workspace_tests(pkg_args)
+
     print("All checks passed.")
 
 

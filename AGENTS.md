@@ -14,11 +14,17 @@ Check `docs/MAP.md` for porting progress and `docs/UNPORTED.md` for remaining ex
 - The checker uses `cargo nextest` when available and falls back to `cargo test`. Full test output goes to `target/check-tests.log`.
 
 ## Verification Gates (Run After Every Commit)
-Run this command from the repository root unless the post-commit hook already ran it. On Windows, use `py -3 scripts/check.py` or `python scripts/check.py`.
+Run `scripts/check.py` from the repository root unless the post-commit hook already ran it. On Windows, use `py -3 scripts/check.py` or `python scripts/check.py`.
 
 ```sh
+python3 scripts/check.py --changed
+python3 scripts/check.py --since HEAD~1
+python3 scripts/check.py -p <crate>
 python3 scripts/check.py
 ```
+
+- Use `--changed` (working tree), `--since <ref>`, or repeatable `-p <crate>` for fast scoped checks while iterating on individual extensions. Scoped mode resolves `sources/record/<ext>/` and `icons/` back to their owning standalone or theme crate and automatically escalates to the full workspace if `Cargo.toml`, `clippy.toml`, `ext-common`, or `ext-webview` changed.
+- Run bare `python3 scripts/check.py` for full workspace verification before final sweeps or shared-crate changes.
 
 ## Resume Checklist
 1. Run `git status` and confirm the current branch.

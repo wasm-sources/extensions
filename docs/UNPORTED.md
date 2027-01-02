@@ -33,13 +33,20 @@ A login prompt for a paid chapter does not by itself block public chapters. Simi
 
 ## Port log
 
+### 2027-01-02 Standalone 1.7 ports (5 extensions)
+
+Ported 5 newly recorded & replay-verified tachiyomix 1.7 standalone extensions (112 recorded cases total plus PoW and `TapeWebView` unit tests):
+
+- **Pure HTTP v3 (3 crates)**: [de/mangatube](../sources/mangatube) (13 cases, SHA-256 PoW challenge solver), [en/digitalcomicmuseum](../sources/digitalcomicmuseum) (14 cases, multipart search + 36-page reader + image URL), [zh/mhkami](../sources/mhkami) (53 cases, 2 sources `漫神` with 7 mirrors + `野蛮漫画`, 142-page reader + 401 image refresh).
+- **Opt-in WebView per ADR-021 (2 crates, excluded from `VERIFIED_WEBVIEW` pending live CDP verification)**: [vi/damconuong](../sources/damconuong) (20 cases + `TapeWebView` unit tests covering plain/canvas-painted pages and login gate), [vi/dualeotruyen](../sources/dualeotruyen) (12 cases + `TapeWebView` unit tests).
+
 ### 2027-01-01 Upstream sync to `a7ee4751fb` (tachiyomix 1.7)
 
 Synced the workspace from `216ab6d473` to `a7ee4751fb` (427 upstream commits, 854 upstream extension directories touched; 1,842 total upstream extensions vs 1,455 local packages across 770 standalone crates and 685 shared theme-engine sites). See [UPSTREAM-SYNC-a7ee4751fb.md](UPSTREAM-SYNC-a7ee4751fb.md) for the full breakdown:
 
 - Removed 4 discontinued extensions (`dilib`, `hangtruyenonline`, `eromuse/eightmuses`, `mangathemesia/rizzcomic`).
 - Synced 56 theme engines, 70 functional standalone crates, and 320 metadata/chapter standalone crates to tachiyomix 1.7.
-- Live re-recorded and upgraded 112 standalone crates to pure 1.7 recorded cases (27 crates kept on 1.6 tapes due to live Cloudflare/Byparr HTTP 500, empty popular pages, geo/UA blocks, or replay timestamp drift).
+- Live re-recorded and upgraded 124 standalone crates to pure 1.7 recorded cases (112 initial + 12 via `wg_sg`/`wg_zero` + Byparr: `babesrater`, `fokascans`, `hentairead`, `keikomik`, `keroscans`, `manhwaread`, `manhwashot`, `mimi`, `myhentaicomics`, `rule34`, `vietmanhwa`, `vihentai`; 15 crates kept on 1.6 tapes due to upstream/site faults, empty locale catalogs, timeouts, desktop-UA blocks, or replay drift).
 - Full workspace verification passed (`python3 scripts/check.py`: formatting, zero-comment check, ruff/ty/biome/tsc, native and `wasm32-wasip2` Clippy with `-D warnings`, and all 6,758 workspace tests).
 
 ### 2026-12-27 WebView sweep (23 extensions ported across 16 crates)
@@ -355,18 +362,16 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`ar/duskoryvile`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/duskoryvile) | Duskoryvile | Standalone | Check | Session or credential check on request |
 | [`ar/mangatek`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ar/mangatek) | MangaTek | Standalone | Check | Turnstile on protected overlays |
 
-### de (1)
+### de (0)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
-| [`de/mangatube`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/de/mangatube) | Manga Tube | Standalone | Doable | Retry 2026-12-15: HTTP 503 and an unexpected response on popular. |
 
-### en (48)
+### en (47)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`en/atsumaru`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/atsumaru) | Atsumaru | Standalone | Doable | Retry 2026-12-15: 27/28 replayed after loading filters. Random sort generates a fresh shuffle seed. |
-| [`en/digitalcomicmuseum`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/digitalcomicmuseum) | Digital Comic Museum | Standalone | Doable | Retry 2026-12-15: HTTP 403 on popular; no page list. |
 | [`en/gwtb`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/gwtb) | Gone with the Blastwave | Standalone | Doable | Retry 2026-12-15: DNS lookup failed on manga update. |
 | [`en/hentai4free`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/hentai4free) | Hentai4Free | madara | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`en/mangafoxfun`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/en/mangafoxfun) | MangaFox.fun | mangahub | Doable | Retry 2026-12-15: filter results differed and the reader reported an API rate limit. |
@@ -485,7 +490,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
-| [`ja/gaugaumonsterplus`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/gaugaumonsterplus) | Gaugau Monster Plus | Standalone | Doable | Retry 2026-12-15: recording timed out before the full scenario finished. |
+| [`ja/gaugaumonsterplus`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/gaugaumonsterplus) | Gaugau Monster Plus | Standalone | Doable | Recheck 2027-01-02 (`wg_sg`, `skip_select: True`): full recording finishes, but replay misses `12-page-list` due to dynamic `k`/`dmytime` SpeedBinb query parameters. |
 | [`ja/klto9`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/klto9) | Klto9 | Standalone | Doable | Retry 2026-12-15: `10-manga-update` request not found in tape. |
 | [`ja/miuraw`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/miuraw) | RawNaver | Standalone | Doable | Recheck 2026-12-15: HTTP 403 on popular. Replay alone does not establish reading coverage. |
 | [`ja/ohtawebcomic`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/ja/ohtawebcomic) | Ohta Web Comic | Standalone | Doable | Retry 2026-12-15: page-list request parameters changed during replay. |
@@ -617,7 +622,7 @@ Recordings alone do not count as implementations. This inventory measures code c
 |---|---|---|---|---|
 | [`uk/mangarama`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/uk/mangarama) | Mangarama | madara | Limited | Locked, paid or VIP content |
 
-### vi (13)
+### vi (11)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
@@ -628,20 +633,17 @@ Recordings alone do not count as implementations. This inventory measures code c
 | [`vi/truyenqqvn`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/truyenqqvn) | TruyenQQ VN | Standalone | Limited | Restricted titles or chapters |
 | [`vi/tuitruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/tuitruyen) | TuiTruyen | bfang | Limited | Protected chapters may require login or unlock |
 | [`vi/vitruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/vitruyen) | ViTruyen | Standalone | Limited | Browser account state for extra access |
-| [`vi/damconuong`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/damconuong) | DamCoNuong | Standalone | WebView | Blocked 2026-12-27: connection failed during recording. |
-| [`vi/dualeotruyen`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/dualeotruyen) | Dua Leo Truyen | Standalone | WebView | Blocked 2026-12-27: connection failed during recording. |
 | [`vi/goctruyentranhvui`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/goctruyentranhvui) | Goc Truyen Tranh Vui | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
 | [`vi/hv2tcomics`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/hv2tcomics) | Học Viện 2Ten | Standalone | WebView | Blocked 2026-12-27: Cloudflare WAF hard block (`Attention Required!`) even with Byparr. |
 | [`vi/yurigarden`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/yurigarden) | YuriGarden | Standalone | Both | Reader needs browser account token |
 | [`vi/yurineko`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/vi/yurineko) | YuriNeko | Standalone | Both | Reader needs browser account token |
 
-### zh (22)
+### zh (21)
 
 | Upstream path | Extension | Upstream theme | Status | Access constraint or latest recording result |
 |---|---|---|---|---|
 | [`zh/iqiyi`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/iqiyi) | Iqiyi | Standalone | Doable | Retry 2026-12-15: `04-popular-1` request not found in tape. |
 | [`zh/manwamanhua`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/manwamanhua) | Manwa Manhua | Standalone | Doable | Retry 2026-12-15: Popular returned HTTP 405. Replay reproduced the error but there was no page list. |
-| [`zh/mhkami`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/mhkami) | MHkami | Standalone | Doable | Recheck 2026-12-15: HTTP 403 on popular and a replay mismatch on latest. |
 | [`zh/rumanhuaunoriginal`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/rumanhuaunoriginal) | Rumanhua (unoriginal) | Standalone | Doable | Original replay failed on the 2026-12-14 recording at `b33ebd8c`: the replayed requests differ from the recording. |
 | [`zh/bakamh`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/bakamh) | Baka Manhua | madara | Limited | Restricted titles or chapters |
 | [`zh/bilibilimanga`](https://github.com/keiyoushi/extensions-source/tree/b33ebd8cff0d5440163423af8fc7cec31258e18d/src/zh/bilibilimanga) | BILIBILI MANGA | Standalone | Limited | Restricted titles or chapters |

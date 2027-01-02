@@ -11,14 +11,17 @@ Rust updates applied:
 - Functional standalone extensions (`7a84f05c1`): synced 70 standalone crates with upstream functional/domain/parsing changes.
 - Standalone tachiyomix 1.7 metadata & chapter batches (`c74dd0aaa`, `ca6bfdfa8`, `6f2058d9c`, `fd3f32218`, `fd5dc1ab6`, `e91157423`): synced 320 standalone crates across 6 filtered batches.
 - Live 1.7 re-recording & cleanup (`d70a25cb1`): live re-recorded 112 standalone crates against upstream 1.7 JARs (19/20 Priority 1 + 93/117 Priority 2), removed temporary 1.6 compatibility fallbacks (`genre: None`, `scanlator: None`, legacy markdown description blocks, locked-chapter emoji prefixes, `DROPPED = 7`, case-insensitive `alt_titles` filtering, and `fetch_details`/`fetch_chapters` gating), and verified all 6,758 workspace tests plus native and `wasm32-wasip2` Clippy (`-D warnings`).
+- Geo/Byparr 1.7 re-recording pass (`wg_sg` / `wg_zero` + local Byparr): live re-recorded 12 additional standalone crates (`babesrater`, `fokascans`, `hentairead`, `keikomik`, `keroscans`, `manhwaread`, `manhwashot`, `mimi`, `myhentaicomics`, `rule34`, `vietmanhwa`, `vihentai`) to 1.7 recordings (20/20 Priority 1 + 104/117 Priority 2; 124 total), cleaned up remaining 1.6 compatibility fallbacks, and verified all 12 crates with `cargo clippy --tests -- -D warnings` and `cargo test`.
+- New upstream extension porting pass (63 extensions: 17 existing-theme sites across `madara`, `mangathemesia`, `zeistmanga`, `zing`, `zmanga` + 46 new standalone/theme crates) plus 5 newly recorded previously-unported crates (`de/mangatube`, `en/digitalcomicmuseum`, `zh/mhkami`, `vi/damconuong`, `vi/dualeotruyen`): all 68 verified with `cargo fmt --check`, native + `wasm32-wasip2` Clippy (`-D warnings`), and `cargo test`.
 
-Re-recorded 1.7 crates (112)
+Re-recorded 1.7 crates (124)
 
 - ahrigallery
 - animebbg
 - areakomik
 - arvenscansnet
 - babesource
+- babesrater
 - bacakomikpics
 - baramangaonline
 - bocchimanga
@@ -35,11 +38,13 @@ Re-recorded 1.7 crates (112)
 - doujindesu
 - eightmusesxxx
 - eternalmangas
+- fokascans
 - fropi
 - galleryepic
 - hentai18
 - hentai3
 - hentaiforce
+- hentairead
 - hentairun
 - hentaivnreal
 - hmanga
@@ -51,6 +56,8 @@ Re-recorded 1.7 crates (112)
 - jiulingmanhua
 - kaliscansorg
 - kawiimanga
+- keikomik
+- keroscans
 - kodokustudio
 - lazymonkiscans
 - lectormangalat
@@ -74,8 +81,12 @@ Re-recorded 1.7 crates (112)
 - mangatoki
 - manhuaplustop
 - manhuatop
+- manhwaread
+- manhwashot
 - manhwaweb
 - meosua
+- mimi
+- myhentaicomics
 - myhentaigallery
 - nartag
 - navyteam
@@ -96,6 +107,7 @@ Re-recorded 1.7 crates (112)
 - reimanga
 - roumanwu
 - roxinha
+- rule34
 - sanyteam
 - saymanhwa
 - schalescans
@@ -118,6 +130,8 @@ Re-recorded 1.7 crates (112)
 - truyenqq
 - ungtycomics
 - unicomics
+- vietmanhwa
+- vihentai
 - vinahentai
 - wamanga
 - webtoonlib
@@ -127,88 +141,41 @@ Re-recorded 1.7 crates (112)
 - zerosumonline
 - zonatmoto
 
-Crates kept on 1.6 recordings (27)
+Crates kept on 1.6 recordings (15)
 
 Their `sources/record/record.py` JAR entries remain on their last working 1.6 recordings and their Rust implementations retain 1.6 compatibility where needed:
 
-- `vihentai`: Priority 1 — Byparr solver HTTP 500 during live 1.7 capture; jar reverted to v1.6.6
 - `cosmicscansid`: Image session requires private local state; portable recording kept on 1.6
 - `bilimanga`: Live server-side desktop-UA block prevents fresh capture; kept on 1.6
 - `argoscomics`: Priority 2 — `source.mangaUpdate` failed for selected manga during live recording
-- `babesrater`: Priority 2 — Byparr solver HTTP 500
 - `comix`: Priority 2 — `source.popular` timed out after 180s
 - `faichisubs`: Priority 2 — Byparr solver HTTP 500
-- `fokascans`: Priority 2 — `source.popular` page 1 failed or returned no manga
-- `hentairead`: Priority 2 — Byparr solver HTTP 500
-- `keikomik`: Priority 2 — `source.popular` page 1 failed or returned no manga
-- `keroscans`: Priority 2 — `source.popular` page 1 failed or returned no manga
 - `mangaball`: Priority 2 — `source.popular` page 1 failed or returned no manga
 - `mangacloud`: Priority 2 — source did not load language `ar`
 - `mangadex`: Priority 2 — `en/12-page-list` replay mismatch during live capture
 - `mangadiyari`: Priority 2 — `source.popular` page 1 failed or returned no manga
 - `mangaruu`: Priority 2 — Byparr solver HTTP 500
 - `manhwa18dash`: Priority 2 — Byparr solver HTTP 500
-- `manhwaread`: Priority 2 — Byparr solver HTTP 500
-- `manhwashot`: Priority 2 — `source.popular` page 1 failed or returned no manga
-- `mimi`: Priority 2 — Byparr solver HTTP 500
-- `myhentaicomics`: Priority 2 — `source.popular` page 1 failed or returned no manga
 - `niadd`: Priority 2 — `source.popular` page 1 failed or returned no manga
 - `pandachaika`: Priority 2 — `source.popular` page 1 failed or returned no manga
-- `rule34`: Priority 2 — Byparr solver HTTP 500
 - `submanhwa`: Priority 2 — replay tape miss on `GET /biblioteca?search=love&sort=popular&page=1`
-- `vietmanhwa`: Priority 2 — `source.popular` page 1 failed or returned no manga
 - `xipimanhua`: Priority 2 — replay tape miss due to dynamic cache-buster `_=<timestamp>` query parameter
 
-New upstream extensions without Rust crates (99)
+New upstream extensions without Rust crates (36)
 
 - all/bomtoon
-- all/coda
-- all/hotleak
-- all/indianmanga
-- all/karhscans
 - all/mangaplustv
-- all/palscans
 - all/pratilipicomics
-- all/simplycosplay
 - all/twitter
-- ar/iimanga
-- ar/mangarabi
 - en/comicimanga
-- en/cyrisia
-- en/lezhincomics
-- en/likemangas
-- en/mangablaze
-- en/mangamikan
-- en/manhwatoons
-- en/nyraxmanga
-- en/pornhwapro
 - en/spiderscans
-- en/underdogsscans
-- es/capibaracomic
-- es/capibaracomics
 - es/rdmanhua
-- es/tvymanga
-- es/zonatmonet
-- fr/kioon
-- fr/lelscannet
 - fr/mugiwaranostreaming
 - fr/onvatrad
 - fr/toonaki
-- fr/toonkr
-- fr/twatt
-- he/mangashelf
 - hi/indimanga
-- id/komikdex
-- id/yukomik
-- it/beyondtheataraxia
 - ja/beltoon
-- ja/jmangaat
-- ja/spoilerplusac
-- ja/wanpanman
-- ja/yawarakaspirits
-- ka/manraku
 - ko/anytoon
-- ko/comictt
 - ko/goraetoon
 - ko/kakaopage
 - ko/manakor
@@ -219,44 +186,16 @@ New upstream extensions without Rust crates (99)
 - ko/qtoon
 - ko/toomics
 - ko/toptoon
-- pl/boliblog
-- pt/acervoeremita
-- pt/soloscanlator
-- ro/romanga
-- ru/mangalove
-- th/bkkmanga
-- th/comicgo
 - th/doujinb
-- th/haremmanga
-- th/kurotoon
-- th/mangathaiplus
-- th/upmanga
-- tr/adonisfansub
 - tr/astreascans
 - tr/dxdfansub
 - tr/floresscans
-- tr/lethescans
-- tr/merlinshoujo
-- tr/nabimanga
 - tr/nairatoon
-- tr/noxsubs
 - tr/okuscans
 - tr/saficizgi
-- tr/snscoeur
-- tr/turkcemanga
-- uk/mangashelter
-- uk/uamanga
 - vi/mtoon
-- vi/truyentranh3q
-- vi/vivicomi
 - vi/yuriland
-- zh/aymry
-- zh/dingmanhua
-- zh/guoman8
 - zh/laimanhua
 - zh/manmanapp
 - zh/mkzhan
-- zh/mojoin
-- zh/renta
-- zh/wmanhua
 - zh/yibenmanhua

@@ -1,4 +1,3 @@
-mod markdown;
 mod settings;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -20,8 +19,8 @@ use tokio::sync::Mutex as AsyncMutex;
 use tokio::sync::mpsc::Sender;
 use url::{Url, form_urlencoded};
 
-use crate::markdown::MarkdownDescription;
 use crate::settings::Settings;
+use ext_common::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -91,6 +90,9 @@ fn remove_title_suffix(input: &str) -> String {
 fn resolve_url(base: &str, relative: &str) -> String {
     if relative.is_empty() {
         return String::new();
+    }
+    if relative.starts_with("https://") || relative.starts_with("http://") {
+        return relative.to_owned();
     }
     Url::parse(base)
         .and_then(|base_url| base_url.join(relative))
@@ -221,17 +223,19 @@ fn parse_details(document: &Html, base_url: &str) -> Result<SManga, SourceError>
         .map(|src| resolve_url(base_url, src));
     let genre_sel = selector(".genres-wrap a")?;
     let genres: Vec<String> = document.select(&genre_sel).map(element_text).collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+
     let views = extract_views(document)?;
     let content_sel = selector(".content-text")?;
-    let content_text = document.select(&content_sel).next().map(element_text);
+    let content_text = document.select(&content_sel).next().map(|e| e.inner_html());
     let mut md = MarkdownDescription::default();
-    md.field("Views", views.as_deref());
-    md.description(content_text.as_deref());
+
+    if let Some(text) = content_text {
+        md.description_html(&text, base_url, false);
+    }
     Ok(SManga {
         title: Some(title),
         thumbnail_url,
-        genre,
+        genres,
         stats: ext_common::api::MangaStats {
             views: views.as_deref().and_then(parse_count),
             ..Default::default()
@@ -285,12 +289,12 @@ fn manga_from_card(element: ElementRef<'_>, base_url: &str) -> Result<SManga, So
         .and_then(|img| img.attr("src"))
         .map(|src| resolve_url(base_url, src));
     let genres: Vec<String> = element.select(&genre_sel).map(element_text).collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+
     Ok(SManga {
         url: without_domain(base_url, href),
         title: Some(title),
         thumbnail_url,
-        genre,
+        genres,
         ..SManga::default()
     })
 }

@@ -492,7 +492,9 @@ impl Source for Pixivcomic {
         } else {
             manga
         };
-        details.initialized = true;
+        if fetch_details {
+            details.initialized = true;
+        }
         let chapters = if fetch_chapters {
             let hide_locked = self.hides_locked();
             let mut list = self

@@ -135,13 +135,7 @@ impl MangaDetailsDto {
             Some("complete") => 2,
             _ => 0,
         };
-        let genre = (!self.genres.is_empty()).then(|| {
-            self.genres
-                .iter()
-                .map(|item| item.name.as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
+        let genres = self.genres.iter().map(|item| item.name.clone()).collect();
         let description = self.build_description();
         SManga {
             url: self.slug.clone(),
@@ -152,7 +146,7 @@ impl MangaDetailsDto {
                 .filter(|author| *author != "更新中")
                 .map(str::to_owned),
             status,
-            genre,
+            genres,
             thumbnail_url: self
                 .image
                 .as_deref()
@@ -183,17 +177,7 @@ impl MangaDetailsDto {
                 }
             }
         }
-        if !self.names.is_empty() {
-            out.push_str("別名: ");
-            out.push_str(
-                &self
-                    .names
-                    .iter()
-                    .map(|item| item.name.as_str())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            );
-        }
+
         let trimmed = out.trim();
         (!trimmed.is_empty()).then(|| trimmed.to_owned())
     }
@@ -262,6 +246,10 @@ impl ChapterDto {
         SChapter {
             url: self.path.clone(),
             name: parts.join(" "),
+            chapter_number: self
+                .name
+                .and_then(|v| v.to_string().parse().ok())
+                .unwrap_or(-1.0),
             number: self.name.map(ext_common::metadata::chapter_number_string),
             date_upload,
             ..SChapter::default()

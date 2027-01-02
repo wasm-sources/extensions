@@ -298,7 +298,7 @@ fn chapter_to_schapter(item: &TaoSectChapterDto, project_slug: &str) -> SChapter
         url: format!("/leitor-online/projeto/{project_slug}/{}/", item.slug),
         name: item.name.clone(),
         chapter_number: -1.0,
-        scanlator: Some(SOURCE_NAME.to_owned()),
+        scanlators: vec![SOURCE_NAME.to_owned()],
         date_upload: parse_date(&item.date),
         memo: Map::new(),
         ..Default::default()
@@ -429,19 +429,9 @@ impl TaoSect {
         ));
         details.author = Some(info.script.clone());
         details.artist = Some(info.art.clone());
-        details.genre = Some(
-            info.genres
-                .iter()
-                .map(|genre| genre.name.as_str())
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+        details.genres = info.genres.iter().map(|v| v.name.clone()).collect();
         details.status = parse_status(&status.name);
-        let mut description = html_text(&content.rendered);
-        description.push_str("\n\nTítulo original: ");
-        description.push_str(&info.original_title);
-        description.push_str("\nSerialização: ");
-        description.push_str(&info.serialization);
+        let description = html_text(&content.rendered);
         details.alt_titles = vec![info.original_title.clone()];
         details.extra_info = vec![ext_common::api::ExtraInfo {
             label: "Serialização".to_owned(),

@@ -65,7 +65,7 @@ impl MangaDetails {
             description: self.description.clone(),
             author: self.author.clone(),
             artist: self.artist.clone(),
-            genre: Some(genres.join(", ")),
+            genres,
             status: status_value(self.status.as_deref()),
             ..SManga::default()
         }
@@ -100,6 +100,9 @@ impl ChapterDto {
         SChapter {
             url: format!("/manga/{slug}/chapter-{number}"),
             name,
+            number: Some(ext_common::metadata::chapter_number_string(
+                self.chapter_number,
+            )),
             chapter_number: to_f32(self.chapter_number),
             date_upload,
             ..SChapter::default()
@@ -201,10 +204,7 @@ mod tests {
             status: None,
             kind: Some("Manhua".to_owned()),
         };
-        assert_eq!(
-            details.to_smanga("s").genre.as_deref(),
-            Some("Action, Drama, Manhua")
-        );
+        assert_eq!(details.to_smanga("s").genres, ["Action", "Drama", "Manhua"]);
     }
 
     #[test]

@@ -50,7 +50,7 @@ fn manga(v: &Value, detail: bool) -> SManga {
             .map(str::to_owned)
             .collect(),
         description: detail.then_some(description).flatten(),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres: genres.into_iter().map(str::to_owned).collect(),
         initialized: detail,
         ..SManga::default()
     }

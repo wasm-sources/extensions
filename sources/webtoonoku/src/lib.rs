@@ -324,17 +324,10 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
     let thumbnail_url = first(doc, ".manga-cover-img")?.map(|img| abs_url(base, img, "data-src"));
-    let genre = {
-        let genres: Vec<String> = select(doc, ".manga-genres a")?
-            .into_iter()
-            .map(jsoup_text)
-            .collect();
-        if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        }
-    };
+    let genres = select(doc, ".manga-genres a")?
+        .into_iter()
+        .map(jsoup_text)
+        .collect();
     let description = first(doc, ".synopsis-content")?
         .map(|element| element.text().collect::<String>().trim().to_owned())
         .filter(|text| !text.is_empty());
@@ -343,10 +336,8 @@ fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         thumbnail_url,
         author: info_value(doc, "Yazar")?,
         artist: info_value(doc, "Sanatçı")?,
-        genres: genre
-            .as_deref()
-            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-        genre,
+        genres,
+
         description,
         status: status_code(info_value(doc, "Durum")?.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,

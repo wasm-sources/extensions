@@ -100,6 +100,7 @@ impl Manga {
                 .alternative_titles
                 .values()
                 .flatten()
+                .filter(|t| !t.eq_ignore_ascii_case(&self.title))
                 .cloned()
                 .collect(),
             genres: self.tags.iter().map(|t| t.name.clone()).collect(),
@@ -144,10 +145,13 @@ impl Manga {
                 })
                 .collect()
             },
-            description: self.description.clone(),
+            description: self
+                .description
+                .as_deref()
+                .map(ext_common::markdown::escape_markdown),
             author: joined(&self.authors),
             artist: joined(&self.artists),
-            genre: joined(&self.tags),
+
             status: parse_status(self.status.as_deref()),
             memo: self.memo(),
             ..SManga::default()
@@ -247,11 +251,7 @@ impl Chapter {
         if name.is_empty() {
             name.push_str("Chapter");
         }
-        let groups: Vec<&str> = self
-            .groups
-            .iter()
-            .map(|group| group.name.as_str())
-            .collect();
+
         SChapter {
             url: self.id.clone(),
             name,
@@ -272,7 +272,7 @@ impl Chapter {
                 .and_then(|number| number.parse::<f32>().ok())
                 .unwrap_or(-1.0),
             date_upload: instant_millis(self.published_at.as_deref()),
-            scanlator: (!groups.is_empty()).then(|| groups.join(", ")),
+
             ..SChapter::default()
         }
     }
@@ -348,7 +348,7 @@ mod tests {
         let detailed = manga.to_smanga();
         assert_eq!(detailed.status, ONGOING);
         assert_eq!(detailed.author.as_deref(), Some("X"));
-        assert_eq!(detailed.genre.as_deref(), Some("Drama"));
+        assert_eq!(detailed.genres, ["Drama"]);
     }
 
     #[test]
@@ -362,7 +362,7 @@ mod tests {
         .unwrap();
         let chapter = titled.to_schapter();
         assert_eq!(chapter.name, "Ch. 7 - The end");
-        assert_eq!(chapter.scanlator.as_deref(), Some("A, B"));
+        assert_eq!(chapter.scanlators, ["A", "B"]);
         let bare: Chapter = serde_json::from_str(r#"{"id":"c","title":"  "}"#).unwrap();
         let chapter = bare.to_schapter();
         assert_eq!(chapter.name, "Chapter");

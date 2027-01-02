@@ -54,21 +54,6 @@ pub(crate) struct DetailsResponse {
 impl DetailsResponse {
     #[must_use]
     pub(crate) fn to_smanga(&self, base: &Url) -> SManga {
-        let mut description = self.synopsis.clone().unwrap_or_default();
-        if let Some(alternatives) = self
-            .alternative_titles
-            .as_ref()
-            .filter(|titles| !titles.is_empty())
-        {
-            description.push_str("\n\nAlternative Titles:\n");
-            description.push_str(
-                &alternatives
-                    .iter()
-                    .map(|title| format!("- {title}"))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-            );
-        }
         SManga {
             url: String::new(),
             title: Some(self.title.clone()),
@@ -76,8 +61,13 @@ impl DetailsResponse {
             artist: join_names(self.artists.as_deref()),
             author: join_names(self.authors.as_deref()),
             alt_titles: self.alternative_titles.clone().unwrap_or_default(),
-            description: Some(description),
-            genre: join_names(self.genres.as_deref()),
+            description: self.synopsis.clone(),
+            genres: self
+                .genres
+                .iter()
+                .flatten()
+                .map(|g| g.name.clone())
+                .collect(),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
                 Some("on_going") => 1,
                 Some("completed") => 2,
@@ -174,7 +164,6 @@ impl ChapterItem {
 
     #[must_use]
     pub(crate) fn to_schapter(&self, manga_slug: &str) -> SChapter {
-        let lock = if self.is_locked() { "\u{1f512} " } else { "" };
         let valid_title = match self
             .title
             .as_deref()
@@ -186,7 +175,7 @@ impl ChapterItem {
         };
         SChapter {
             url: format!("{manga_slug}/{}", self.slug),
-            name: format!("{lock}{valid_title}"),
+            name: valid_title,
             number: self
                 .number
                 .parse::<f64>()
@@ -254,14 +243,18 @@ mod tests {
     }
 
     #[test]
-    fn chapter_names_and_lock_prefix() {
+    fn chapter_names_and_access() {
         let item: ChapterItem = serde_json::from_str(
             r#"{"number":"9","title":null,"slug":"chapter-9","publishedAt":"2026-11-23T03:14:03.383Z","coinPrice":100,"purchased":false}"#,
         )
         .expect("chapter");
         let chapter = item.to_schapter("manga");
         assert_eq!(chapter.url, "manga/chapter-9");
-        assert_eq!(chapter.name, "\u{1f512} Chapter 9");
+        assert_eq!(chapter.name, "Chapter 9");
+        assert_eq!(
+            chapter.content_access,
+            ext_common::api::ContentAccess::Locked
+        );
         assert_eq!(chapter.chapter_number, 9.0);
         assert_eq!(chapter.date_upload, 1_795_403_643_383);
     }
@@ -283,10 +276,7 @@ mod tests {
         )
         .expect("details");
         let manga = details.to_smanga(&base());
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("S\n\nAlternative Titles:\n- A\n- B")
-        );
+        assert_eq!(manga.description.as_deref(), Some("S"));
         assert_eq!(manga.author.as_deref(), Some("X, Y"));
         assert_eq!(manga.artist, None);
         assert_eq!(manga.status, 2);

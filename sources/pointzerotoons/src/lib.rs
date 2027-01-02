@@ -413,7 +413,7 @@ fn parse_manga_details(
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
         genres: genre.iter().cloned().collect(),
-        genre,
+
         status,
         ..manga
     })

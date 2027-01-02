@@ -431,7 +431,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     );
     let info_selector = selector("div[data-flux-badge] + div")?;
     let mut author = None;
-    let mut genre = None;
+    let mut genres = Vec::new();
     if let Some(info) = card.select(&info_selector).next() {
         let anchor = selector("a")?;
         author = first_child(info)
@@ -443,7 +443,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
             .skip(2)
             .flat_map(|element| element.select(&anchor).map(jsoup_text))
             .collect();
-        genre = Some(texts.join(", "));
+        genres = texts;
     }
     let description_selector = selector("div[data-flux-badge] + div + div div[x-show=show]")?;
     let description = card
@@ -462,7 +462,7 @@ fn parse_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
         title: Some(title),
         thumbnail_url,
         author,
-        genre,
+        genres,
         description,
         status,
         initialized: true,
@@ -509,7 +509,7 @@ fn parse_chapters(document: &Html) -> Result<Vec<SChapter>, SourceError> {
         chapters.extend(parsed.into_iter().map(|dto| SChapter {
             url: format!("/chapters/{}", dto.id),
             name: dto.title,
-            scanlator: Some(scanlator.clone()),
+            scanlators: vec![scanlator.clone()],
             date_upload,
             ..SChapter::default()
         }));

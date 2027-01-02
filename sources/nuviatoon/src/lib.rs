@@ -203,8 +203,8 @@ impl ComicDto {
                 .as_deref()
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
-            description: self.build_description(),
-            genre: self.build_genre(),
+            description: self.description.clone(),
+            genres: self.build_genre(),
             status: parse_status(self.series_status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized,
@@ -212,38 +212,7 @@ impl ComicDto {
         }
     }
 
-    fn build_description(&self) -> Option<String> {
-        let mut description = String::new();
-        if self.rating_count > 0
-            && let Some(avg) = self.rating_avg
-        {
-            description.push_str("Rating: ");
-            description.push_str(&format_rating(avg));
-            description.push_str("/5 (");
-            description.push_str(&self.rating_count.to_string());
-            description.push_str(" ratings)\n\n");
-        }
-        if let Some(text) = &self.description {
-            description.push_str(text);
-        }
-        if let Some(alt_titles) = &self.alt_titles
-            && !alt_titles.is_empty()
-        {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Associated Name(s):\n");
-            for alt_title in alt_titles {
-                description.push_str("- ");
-                description.push_str(alt_title);
-                description.push('\n');
-            }
-        }
-        let trimmed = description.trim().to_owned();
-        (!trimmed.is_empty()).then_some(trimmed)
-    }
-
-    fn build_genre(&self) -> Option<String> {
+    fn build_genre(&self) -> Vec<String> {
         let mut names: Vec<String> = Vec::new();
         if let Some(kind) = &self.kind {
             names.push(kind.to_lowercase());
@@ -251,12 +220,7 @@ impl ComicDto {
         if let Some(genres) = &self.genres {
             names.extend(genres.iter().map(|genre| genre.name.clone()));
         }
-        let joined = names
-            .iter()
-            .map(|name| to_title_case(name))
-            .collect::<Vec<_>>()
-            .join(", ");
-        (!joined.is_empty()).then_some(joined)
+        names.iter().map(|name| to_title_case(name)).collect()
     }
 
     fn to_schapters(&self, hide_locked: bool) -> Vec<SChapter> {
@@ -515,14 +479,6 @@ fn parse_status(status: Option<&str>) -> i32 {
     }
 }
 
-fn format_rating(rating: f64) -> String {
-    let formatted = format!("{rating:.1}");
-    formatted
-        .strip_suffix(".0")
-        .unwrap_or(&formatted)
-        .to_owned()
-}
-
 fn number_text(number: f64) -> String {
     let text = number.to_string();
     text.strip_suffix(".0").unwrap_or(&text).to_owned()
@@ -707,14 +663,6 @@ mod tests {
         assert_eq!(to_title_case("manhwa"), "Manhwa");
         assert_eq!(to_title_case("slice of life"), "Slice Of Life");
         assert_eq!(to_title_case(""), "");
-    }
-
-    #[test]
-    fn rating_drops_a_trailing_zero() {
-        assert_eq!(format_rating(5.0), "5");
-        assert_eq!(format_rating(4.5), "4.5");
-        assert_eq!(format_rating(4.94), "4.9");
-        assert_eq!(format_rating(4.96), "5");
     }
 
     #[test]

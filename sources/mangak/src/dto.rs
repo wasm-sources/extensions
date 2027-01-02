@@ -146,6 +146,7 @@ impl ChapterItem {
             url: format!("/{manga_slug}/{}", self.slug),
             name: self.name.clone(),
             date_upload: self.updated_at.as_deref().map_or(0, parse_instant),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         }
     }
@@ -220,7 +221,8 @@ impl InitialManga {
             thumbnail_url: self.cover.clone(),
             author: joined(self.authors.as_deref()),
             artist: joined(self.artists.as_deref()),
-            genre: self.genre_names(include_tags),
+            genre: None,
+            genres: self.genre_names(include_tags),
             original_language,
             status: status_code(self.status.as_deref()),
             description: self.description(),
@@ -250,7 +252,7 @@ impl InitialManga {
         out
     }
 
-    pub fn genre_names(&self, include_tags: bool) -> Option<String> {
+    pub fn genre_names(&self, include_tags: bool) -> Vec<String> {
         let mut names: Vec<String> = Vec::new();
         if let Some(kind) = self.kind.as_ref().filter(|kind| kind.name != "other") {
             names.push(capitalized(&kind.name));
@@ -273,7 +275,7 @@ impl InitialManga {
             seen.push(key);
             fresh
         });
-        (!names.is_empty()).then(|| names.join(", "))
+        names
     }
 
     pub fn alt_titles(&self) -> Vec<String> {
@@ -287,21 +289,7 @@ impl InitialManga {
 
     fn description(&self) -> Option<String> {
         let mut description = Description::default();
-        let votes = self.ratings_count.filter(|count| *count > 0);
-        description.rating(self.rating.filter(|_| votes.is_some()), 5, votes);
-        description.info(&[
-            self.release_date.clone(),
-            self.content_rating.as_deref().map(capitalized),
-        ]);
         description.markdown(self.summary.as_deref());
-        description.alt_titles(&self.alt_titles(), "Alternative Names");
-        let links: Vec<(String, String)> = self
-            .trackers
-            .iter()
-            .flatten()
-            .map(|tracker| (tracker_name(&tracker.slug), tracker.url.clone()))
-            .collect();
-        description.links(&links, "Links");
         description.build()
     }
 }

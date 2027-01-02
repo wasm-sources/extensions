@@ -130,8 +130,8 @@ impl MangaDetailsDto {
                 .into_iter()
                 .flat_map(|v| v.split('|').map(str::to_owned))
                 .collect(),
-            description: build_description(self.story.as_deref(), self.alternative.as_deref()),
-            genre: Some(genre.join(", ")),
+            description: build_description(self.story.as_deref()),
+            genres: genre.into_iter().map(str::to_owned).collect(),
             author: self.author.as_ref().map(|author| author.name.clone()),
             artist: self.artist.as_ref().map(|artist| artist.name.clone()),
             status: status_code(self.status.as_ref().map(|status| status.id)),
@@ -188,30 +188,11 @@ fn parse_instant(value: &str) -> i64 {
     chrono::DateTime::parse_from_rfc3339(value).map_or(0, |date| date.timestamp_millis())
 }
 
-fn build_description(story: Option<&str>, alternative: Option<&str>) -> Option<String> {
-    let mut sections: Vec<String> = Vec::new();
-    if let Some(text) = story.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(escape_markdown(text));
-    }
-    let mut titles: Vec<String> = Vec::new();
-    for title in alternative.unwrap_or_default().split('|').map(str::trim) {
-        if title.is_empty() {
-            continue;
-        }
-        let escaped = escape_markdown(title);
-        if !titles.contains(&escaped) {
-            titles.push(escaped);
-        }
-    }
-    if !titles.is_empty() {
-        let list = titles
-            .iter()
-            .map(|title| format!("- {title}"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        sections.push(format!("**Alternative Names:**\n{list}"));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+fn build_description(story: Option<&str>) -> Option<String> {
+    story
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(escape_markdown)
 }
 
 #[must_use]
@@ -321,7 +302,7 @@ mod tests {
         )
         .unwrap();
         let manga = details.to_smanga();
-        assert_eq!(manga.genre.as_deref(), Some("مانهوا كوري, خيال"));
+        assert_eq!(manga.genres, ["مانهوا كوري", "خيال"]);
         assert_eq!(manga.author.as_deref(), Some("A"));
         assert_eq!(manga.artist, None);
         assert_eq!(manga.status, STATUS_ON_HIATUS);
@@ -350,12 +331,8 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_escape_markdown_and_list_alternatives() {
-        let description =
-            build_description(Some("Story *with* symbols"), Some("Alt One| Alt Two "));
-        assert_eq!(
-            description.as_deref(),
-            Some("Story \\*with\\* symbols\n\n**Alternative Names:**\n- Alt One\n- Alt Two")
-        );
+    fn descriptions_escape_markdown() {
+        let description = build_description(Some("Story *with* symbols"));
+        assert_eq!(description.as_deref(), Some("Story \\*with\\* symbols"));
     }
 }

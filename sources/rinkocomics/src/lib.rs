@@ -1,5 +1,5 @@
 mod html;
-mod markdown;
+
 mod pages;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -23,7 +23,7 @@ use crate::html::{
     abs_url, document_info, jsoup_text, largest_image, next_element_sibling, own_text,
     parse_selector, strip_domain,
 };
-use crate::markdown::{escape_markdown, to_markdown};
+
 use crate::pages::decode_pages;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -33,7 +33,7 @@ const SOURCE_ID: i64 = 4_915_548_839_286_527_736;
 const SOURCE_NAME: &str = "Rinko Comics";
 const AJAX_PATH: &str = "/wp-admin/admin-ajax.php";
 const PREF_HIDE_LOCKED: &str = "hide_paid_chapters";
-const LOCK_PREFIX: &str = "🔒 ";
+
 const ZONE_OFFSET_SECONDS: i32 = 7 * 3600;
 
 const SORTS: &[(&str, &str); 4] = &[
@@ -178,14 +178,14 @@ impl Rinkocomics {
         let synopsis = doc
             .select(&parse_selector("#cwSynopsis")?)
             .next()
-            .map(to_markdown);
+            .map(|e| ext_common::markdown::html_to_markdown(&e.inner_html(), BASE_URL, false));
         Ok(SManga {
             url: String::new(),
             title: Some(title),
             thumbnail_url,
-            description: build_description(synopsis, &alt_titles),
+            description: synopsis.filter(|s| !s.is_empty()),
             alt_titles,
-            genre: Some(genres.join(", ")),
+            genres,
             status: parse_status(document_info(doc, "Status")?.as_deref()),
             ..SManga::default()
         })
@@ -535,32 +535,6 @@ fn nonce_of(data: &str) -> Option<String> {
     Some(rest[..end].to_owned())
 }
 
-fn build_description(synopsis: Option<String>, alt_titles: &[String]) -> Option<String> {
-    let mut sections: Vec<String> = Vec::new();
-    if let Some(text) = synopsis.filter(|text| !text.trim().is_empty()) {
-        sections.push(text);
-    }
-    let mut titles: Vec<String> = Vec::new();
-    for title in alt_titles.iter().map(|title| title.trim()) {
-        if title.is_empty() {
-            continue;
-        }
-        let escaped = escape_markdown(title);
-        if !titles.contains(&escaped) {
-            titles.push(escaped);
-        }
-    }
-    if !titles.is_empty() {
-        let list = titles
-            .iter()
-            .map(|title| format!("- {title}"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        sections.push(format!("**Alternative Names:**\n{list}"));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
-}
-
 fn parse_status(status: Option<&str>) -> i32 {
     match status.map(str::to_lowercase).as_deref() {
         Some("ongoing") => 1,
@@ -601,11 +575,7 @@ fn parse_chapter_elements(
             .map_or(0, parse_date);
         chapters.push(SChapter {
             url: strip_domain(&link),
-            name: if locked {
-                format!("{LOCK_PREFIX}{name}")
-            } else {
-                name
-            },
+            name,
             content_access: if locked {
                 ext_common::api::ContentAccess::Locked
             } else {

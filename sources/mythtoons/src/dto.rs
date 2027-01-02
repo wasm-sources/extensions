@@ -114,7 +114,7 @@ impl DetailsDto {
             thumbnail_url: resolve(base_url, self.cover.as_deref()),
             author: usable(self.author.as_deref()),
             artist: usable(self.artist.as_deref()),
-            genre: (!self.genres.is_empty()).then(|| self.genres.join(", ")),
+            genres: self.genres.clone(),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
                 Some("ongoing") => 1,
                 Some("completed") => 2,
@@ -122,14 +122,7 @@ impl DetailsDto {
                 _ => 0,
             },
             alt_titles: self.alternative_title.clone().into_iter().collect(),
-            description: markdown::description(
-                self.description.as_deref(),
-                &self
-                    .alternative_title
-                    .as_deref()
-                    .into_iter()
-                    .collect::<Vec<_>>(),
-            ),
+            description: markdown::description(self.description.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
             memo: Map::new(),
@@ -150,11 +143,7 @@ impl ChapterDto {
     pub(crate) fn to_schapter(&self) -> SChapter {
         SChapter {
             url: format!("/read/{}", self.id),
-            name: if self.is_locked {
-                format!("🔒 {}", self.title)
-            } else {
-                self.title.clone()
-            },
+            name: self.title.clone(),
             number: Some(self.number.to_string()),
             content_access: if self.is_locked {
                 ext_common::api::ContentAccess::Locked
@@ -235,7 +224,7 @@ mod tests {
             "isLocked": true
         }))
         .expect("chapter");
-        assert_eq!(locked.to_schapter().name, "🔒 The End");
+        assert_eq!(locked.to_schapter().name, "The End");
     }
 
     #[test]
@@ -259,7 +248,7 @@ mod tests {
         );
         assert_eq!(manga.author, None);
         assert_eq!(manga.artist, None);
-        assert_eq!(manga.genre.as_deref(), Some("BL, Drama"));
+        assert_eq!(manga.genres, ["BL", "Drama"]);
         assert_eq!(manga.status, 6);
     }
 

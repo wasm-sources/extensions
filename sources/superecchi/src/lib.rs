@@ -163,7 +163,7 @@ impl SuperEcchi {
             title: Some(title),
             thumbnail_url: attr_or_null(element.select(&selector(".dj-img1 img")?).next(), "src"),
             author: detail_field(element, "Autor")?,
-            genre: tags(element)?,
+            genres: tags(element)?,
             ..SManga::default()
         })
     }
@@ -231,7 +231,7 @@ fn detail_field(element: ElementRef<'_>, label: &str) -> Result<Option<String>, 
     Ok(text_or_null(row.select(&cell_sel).nth(1)))
 }
 
-fn tags(element: ElementRef<'_>) -> Result<Option<String>, SourceError> {
+fn tags(element: ElementRef<'_>) -> Result<Vec<String>, SourceError> {
     let sel = selector("td.relatedtags a[href^='tag.php']")?;
     let mut kept: Vec<String> = Vec::new();
     for tag in element.select(&sel) {
@@ -240,11 +240,7 @@ fn tags(element: ElementRef<'_>) -> Result<Option<String>, SourceError> {
             kept.push(value);
         }
     }
-    if kept.is_empty() {
-        Ok(None)
-    } else {
-        Ok(Some(kept.join(", ")))
-    }
+    Ok(kept)
 }
 
 fn parse_date(value: Option<String>) -> i64 {
@@ -291,6 +287,7 @@ fn chapters(doc: &Html) -> Vec<SChapter> {
             Some(SChapter {
                 url: href,
                 name: format!("Capítulo {integral}"),
+                number: Some(number.to_string()),
                 chapter_number: number,
                 scanlator: None,
                 date_upload: date,
@@ -331,7 +328,7 @@ fn set_details(document: &Html, manga: &mut SManga) -> Result<(), SourceError> {
         true,
     );
     manga.description = description.build();
-    manga.genre = tags_for_document(document)?;
+    manga.genres = tags_for_document(document)?;
     manga.thumbnail_url = attr_or_null(document.select(&selector(".dj-img1 img")?).next(), "src");
     manga.status = if detail_field_for_document(document, "Tipo")?
         .is_some_and(|kind| kind.to_lowercase().contains("one-shot"))
@@ -348,7 +345,7 @@ fn detail_field_for_document(document: &Html, label: &str) -> Result<Option<Stri
     detail_field(document.root_element(), label)
 }
 
-fn tags_for_document(document: &Html) -> Result<Option<String>, SourceError> {
+fn tags_for_document(document: &Html) -> Result<Vec<String>, SourceError> {
     tags(document.root_element())
 }
 

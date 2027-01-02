@@ -188,8 +188,13 @@ impl BookDetailResponse {
                     .collect::<Vec<_>>()
                     .join(", "),
             ),
-            description: book.description.clone(),
-            genre: Some(genres.join(", ")),
+            description: book
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|text| !text.is_empty())
+                .map(ext_common::markdown::escape_markdown),
+            genre: None,
             original_language: genres
                 .iter()
                 .find_map(|v| ext_common::metadata::comic_type_language(v))

@@ -278,12 +278,8 @@ fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
                 })
             })
             .collect(),
-        description: markdown_fields(&[("Language", language), ("Images", count)]),
-        genre: if genre.is_empty() {
-            None
-        } else {
-            Some(genre.join(", "))
-        },
+        description: None,
+        genres: genre,
         status: 0,
         thumbnail_url: images.first().cloned(),
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -291,24 +287,6 @@ fn parse_details(doc: &Html, base: &Url, path: &str) -> Result<SManga, SourceErr
         memo: Map::new(),
         ..Default::default()
     })
-}
-
-fn markdown_fields(fields: &[(&str, Option<String>)]) -> Option<String> {
-    let parts: Vec<String> = fields
-        .iter()
-        .filter_map(|(label, value)| {
-            let trimmed = value
-                .as_deref()
-                .map(str::trim)
-                .filter(|text| !text.is_empty())?;
-            Some(format!("**{label}:** {trimmed}"))
-        })
-        .collect();
-    if parts.is_empty() {
-        None
-    } else {
-        Some(parts.join(" \u{b7} "))
-    }
 }
 
 struct Query {
@@ -598,22 +576,6 @@ mod tests {
         assert_eq!(parse_date(Some("March 3, 2026, noon")), 1_772_514_000_000);
         assert_eq!(parse_date(None), 0);
         assert_eq!(parse_date(Some("today")), 0);
-    }
-
-    #[test]
-    fn descriptions_join_the_fields_with_dots() {
-        assert_eq!(
-            markdown_fields(&[
-                ("Language", Some("English".to_owned())),
-                ("Images", Some("47".to_owned())),
-            ])
-            .as_deref(),
-            Some("**Language:** English \u{b7} **Images:** 47")
-        );
-        assert_eq!(
-            markdown_fields(&[("Language", Some(String::new())), ("Images", None)]),
-            None
-        );
     }
 
     #[test]

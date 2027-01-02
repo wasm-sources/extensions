@@ -174,49 +174,31 @@ impl NineHentai {
         manga.artist = select_text(&info, "div.field-name:contains(Artist:) a.tag")?;
         manga.author = select_text(&info, "div.field-name:contains(Group:) a.tag")?
             .or_else(|| Some("Unknown circle".to_owned()));
-        manga.genre = select_text(&info, "div.field-name:contains(Tag:) a.tag")?;
-        manga.genres = manga.effective_genres();
+        manga.genres = select_values(&info, "div.field-name:contains(Tag:) a.tag")?;
         manga.extra_info.clear();
-        let mut description = String::new();
         if let Some(alternative) = select_text(&info, "h2")? {
-            manga.alt_titles = vec![alternative.clone()];
-            description.push_str("Alternative Title: ");
-            description.push_str(&alternative);
-            description.push_str("\n\n");
+            manga.alt_titles = vec![alternative];
         }
         if let Some(pages) = select_text(&info, "div#info > div:contains(pages)")? {
             manga.extra_info.push(ext_common::api::ExtraInfo {
                 label: "Pages".into(),
-                value: pages.clone(),
+                value: pages,
             });
-            description.push_str("Pages: ");
-            description.push_str(&pages);
-            description.push_str("\n\n");
         }
         if let Some(parody) = select_text(&info, "div.field-name:contains(Parody:) a.tag")? {
             manga.extra_info.push(ext_common::api::ExtraInfo {
                 label: "Parody".into(),
-                value: parody.clone(),
+                value: parody,
             });
-            description.push_str("Parody: ");
-            description.push_str(&parody);
-            description.push_str("\n\n");
         }
         if let Some(category) = select_text(&info, "div.field-name:contains(Category:) a.tag")? {
             manga.extra_info.push(ext_common::api::ExtraInfo {
                 label: "Category".into(),
-                value: category.clone(),
+                value: category,
             });
-            description.push_str("Category: ");
-            description.push_str(&category);
-            description.push_str("\n\n");
         }
-        if let Some(language) = select_text(&info, "div.field-name:contains(Language:) a.tag")? {
-            description.push_str("Language: ");
-            description.push_str(&language);
-        }
-        let description = description.trim().to_owned();
-        manga.description = Some(description);
+
+        manga.description = None;
         Ok(())
     }
 }
@@ -284,6 +266,10 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
 }
 
 fn select_text(element: &ElementRef<'_>, css: &str) -> Result<Option<String>, SourceError> {
+    let matched = select_values(element, css)?;
+    Ok((!matched.is_empty()).then(|| matched.join(", ")))
+}
+fn select_values(element: &ElementRef<'_>, css: &str) -> Result<Vec<String>, SourceError> {
     let (container, needle, descendant) = match css.split_once(":contains(") {
         None => (css, None, ""),
         Some((container, rest)) => {
@@ -314,11 +300,7 @@ fn select_text(element: &ElementRef<'_>, css: &str) -> Result<Option<String>, So
             })
             .collect()
     };
-    if matched.is_empty() {
-        Ok(None)
-    } else {
-        Ok(Some(matched.join(", ")))
-    }
+    Ok(matched)
 }
 
 fn parse_chapter_date(text: &str, now_ms: i64) -> i64 {

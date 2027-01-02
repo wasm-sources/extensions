@@ -194,13 +194,12 @@ impl SeriesDto {
         };
         manga.author.clone_from(&self.author);
         manga.artist.clone_from(&self.artist);
-        manga.genre = self.genres.as_ref().map(|genres| {
-            genres
-                .iter()
-                .map(|slug| genre_label(slug))
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
+        manga.genres = self
+            .genres
+            .iter()
+            .flatten()
+            .map(|slug| genre_label(slug))
+            .collect();
         manga.initialized = true;
         manga
     }

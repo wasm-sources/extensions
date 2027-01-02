@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::ElementRef;
 use url::Url;
 
@@ -146,23 +144,10 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub(crate) fn markdown_description(plot: Option<&str>, alt_titles: &[String]) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(plot) = plot.map(str::trim).filter(|plot| !plot.is_empty()) {
-        sections.push(escape_markdown(plot));
-    }
-    let mut seen = HashSet::new();
-    let titles: Vec<String> = alt_titles
-        .iter()
-        .map(|title| title.trim())
-        .filter(|title| !title.is_empty())
-        .filter(|title| seen.insert((*title).to_owned()))
-        .map(|title| format!("- {}", escape_markdown(title)))
-        .collect();
-    if !titles.is_empty() {
-        sections.push(format!("**Alternative Names:**\n{}", titles.join("\n")));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+pub(crate) fn markdown_description(plot: Option<&str>) -> Option<String> {
+    plot.map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(escape_markdown)
 }
 
 #[cfg(test)]
@@ -189,16 +174,11 @@ mod tests {
     }
 
     #[test]
-    fn description_lists_alternative_names() {
-        let description = markdown_description(Some("Plot."), &["Kingdom".to_owned()]);
+    fn description_keeps_plot() {
         assert_eq!(
-            description.as_deref(),
-            Some("Plot.\n\n**Alternative Names:**\n- Kingdom")
+            markdown_description(Some(" Plot. ")).as_deref(),
+            Some("Plot.")
         );
-        assert_eq!(markdown_description(None, &[]), None);
-        assert_eq!(
-            markdown_description(None, &["Kingdom".to_owned()]).as_deref(),
-            Some("**Alternative Names:**\n- Kingdom")
-        );
+        assert_eq!(markdown_description(None), None);
     }
 }

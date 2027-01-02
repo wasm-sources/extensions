@@ -162,6 +162,7 @@ fn chapter_from_post(post: &PostDto, number: u16) -> Result<SChapter, SourceErro
         url: path,
         name,
         date_upload: parse_instant(&post.published.t),
+        number: Some(number.to_string()),
         chapter_number: f32::from(number),
         ..SChapter::default()
     })
@@ -296,7 +297,9 @@ impl Source for SinergiaSinControl {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let mut details = if fetch_details { comic() } else { manga };
-        details.initialized = true;
+        if fetch_details {
+            details.initialized = true;
+        }
         if !fetch_chapters {
             return Ok(MangaUpdate {
                 manga: details,

@@ -1,48 +1,7 @@
-use std::collections::HashSet;
-
-pub(crate) fn build_description(
-    description: Option<&str>,
-    alt_names: Option<&str>,
-) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(desc) = description.map(str::trim).filter(|s| !s.is_empty()) {
-        let escaped = escape_markdown(desc);
-        if !escaped.trim().is_empty() {
-            sections.push(escaped);
-        }
-    }
-    if let Some(alt_section) = build_alt_titles(alt_names.unwrap_or_default()) {
-        sections.push(alt_section);
-    }
-    if sections.is_empty() {
-        None
-    } else {
-        Some(sections.join("\n\n"))
-    }
-}
-
-fn build_alt_titles(raw: &str) -> Option<String> {
-    let mut seen = HashSet::new();
-    let mut items = Vec::new();
-    for part in raw.split([',', ';']) {
-        let trimmed = part.trim();
-        if trimmed.is_empty() || !seen.insert(trimmed) {
-            continue;
-        }
-        let escaped = escape_markdown(trimmed);
-        if !escaped.trim().is_empty() {
-            items.push(escaped);
-        }
-    }
-    if items.is_empty() {
-        return None;
-    }
-    let mut out = String::from("**Alternative Names:**");
-    for item in items {
-        out.push_str("\n- ");
-        out.push_str(&item);
-    }
-    Some(out)
+pub(crate) fn build_description(description: Option<&str>) -> Option<String> {
+    let desc = description.map(str::trim).filter(|s| !s.is_empty())?;
+    let escaped = escape_markdown(desc);
+    (!escaped.trim().is_empty()).then_some(escaped)
 }
 
 #[must_use]
@@ -171,13 +130,10 @@ mod tests {
     }
 
     #[test]
-    fn builds_description_and_alt_titles() {
-        let built = build_description(Some("  Synopsis  "), Some("Alt 1, Alt 2; Alt 1, ")).unwrap();
-        assert_eq!(
-            built,
-            "Synopsis\n\n**Alternative Names:**\n- Alt 1\n- Alt 2"
-        );
-        assert_eq!(build_description(None, None), None);
-        assert_eq!(build_description(Some("   "), Some(" , ; ")), None);
+    fn builds_description() {
+        let built = build_description(Some("  Synopsis  ")).unwrap();
+        assert_eq!(built, "Synopsis");
+        assert_eq!(build_description(None), None);
+        assert_eq!(build_description(Some("   ")), None);
     }
 }

@@ -96,13 +96,12 @@ impl SeriesDto {
                 .as_ref()
                 .map(|cover| format!("{base_url}{cover}")),
             description: self.description.clone(),
-            genre: self.genres.as_ref().map(|genres| {
-                genres
-                    .iter()
-                    .filter_map(|genre| genre.genre.as_ref().map(|genre| genre.name.as_str()))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            }),
+            genres: self
+                .genres
+                .iter()
+                .flatten()
+                .filter_map(|g| g.genre.as_ref().map(|v| v.name.clone()))
+                .collect(),
             status: status_code(self.status.as_deref()),
             author: self.author.clone(),
             artist: self.artist.clone(),
@@ -227,7 +226,7 @@ mod tests {
             Some("https://platinumlilyscan.com/uploads/covers/a.jpg")
         );
         assert_eq!(manga.author.as_deref(), Some(" Chise"));
-        assert_eq!(manga.genre.as_deref(), Some("Yuri, Romance"));
+        assert_eq!(manga.genres, ["Yuri", "Romance"]);
         assert_eq!(manga.status, STATUS_ONGOING);
         assert!(manga.initialized);
     }

@@ -361,7 +361,10 @@ async fn backfills_type_and_respects_locked_preference() {
         .await
         .unwrap();
     assert_eq!(update.chapters.len(), 1);
-    assert!(update.chapters.first().unwrap().name.contains('🔒'));
+    assert_eq!(
+        update.chapters.first().unwrap().content_access,
+        ext_common::api::ContentAccess::Locked
+    );
     assert_eq!(
         m.requests.lock().unwrap().get(1).unwrap().url,
         format!("{BASE}/api/public/manga/42/chapters?limit=100&order=desc&page=1")

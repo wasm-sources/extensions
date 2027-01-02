@@ -10,63 +10,6 @@ use crate::html::{abs_url, jsoup_text, parse_selector, strip_domain};
 static INLINE_ESCAPE_RE: LazyLock<Option<regex::Regex>> =
     LazyLock::new(|| regex::Regex::new(r"[\\*_\[\]<]").ok());
 
-#[derive(Default)]
-pub(crate) struct Description {
-    sections: Vec<String>,
-    last_is_inline: bool,
-}
-
-impl Description {
-    pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
-        let text = facts
-            .iter()
-            .flatten()
-            .filter(|fact| !fact.trim().is_empty())
-            .map(|fact| escape(fact.trim()))
-            .collect::<Vec<_>>()
-            .join(" · ");
-        self.inline(&text)
-    }
-
-    pub(crate) fn field(&mut self, label: &str, values: &[String]) -> &mut Self {
-        let joined = values
-            .iter()
-            .filter(|value| !value.trim().is_empty())
-            .map(|value| value.trim())
-            .collect::<Vec<_>>()
-            .join(", ");
-        if joined.is_empty() {
-            return self;
-        }
-        let text = format!("**{}:** {}", escape(label), escape(&joined));
-        self.inline(&text)
-    }
-
-    fn inline(&mut self, text: &str) -> &mut Self {
-        if text.trim().is_empty() {
-            return self;
-        }
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(text);
-            }
-        } else {
-            self.sections.push(text.to_owned());
-        }
-        self.last_is_inline = true;
-        self
-    }
-
-    pub(crate) fn build(self) -> Option<String> {
-        if self.sections.is_empty() {
-            None
-        } else {
-            Some(self.sections.join("\n\n"))
-        }
-    }
-}
-
 fn escape(text: &str) -> String {
     INLINE_ESCAPE_RE.as_ref().map_or_else(
         || text.to_owned(),
@@ -119,13 +62,11 @@ pub(crate) fn parse_manga_list(doc: &Html, base: &Url) -> Result<MangasPage, Sou
 
 pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
     let mut extra_info = Vec::new();
-    let mut builder = Description::default();
     let number_sel = parse_selector("#post-number")?;
     let number = doc.select(&number_sel).next().map(jsoup_text);
-    builder.info(&[number]);
     let mut artist = None;
     let mut author = None;
-    let mut genre = None;
+    let mut genres = Vec::new();
     let table_sel = parse_selector("#post-tag > div.post-tag-table")?;
     let tags_sel = parse_selector("div.post-tags > a")?;
     let label_sel = parse_selector("div.post-tag-title")?;
@@ -139,9 +80,8 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SMang
         match label.as_str() {
             "サークル" => artist = Some(tags.join(", ")),
             "作者" => author = Some(tags.join(", ")),
-            "内容" => genre = Some(tags.join(", ")),
+            "内容" => genres = tags,
             _ => {
-                builder.field(&label, &tags);
                 if !tags.is_empty() {
                     extra_info.push(ext_common::api::ExtraInfo {
                         label,
@@ -167,8 +107,12 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, url: String) -> Result<SMang
         artist,
         author,
         extra_info,
-        description: builder.build(),
-        genre,
+        description: number
+            .as_deref()
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+            .map(escape),
+        genres,
         status: 2,
         thumbnail_url,
         update_strategy: UpdateStrategy::OnlyFetchOnce,

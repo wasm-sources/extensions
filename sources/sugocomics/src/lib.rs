@@ -222,32 +222,14 @@ impl Sugocomics {
                 .collect::<Vec<_>>()
                 .join(", ")
         });
-        let mut parts = Vec::new();
-        if let Some(publisher) = info("出版社") {
-            parts.push(format!("Publisher: {publisher}"));
-        }
-        if let Some(magazine) = info("掲載誌") {
-            parts.push(format!("Magazine: {magazine}"));
-        }
-        if let Some(area) = doc
+        let description = doc
             .select(&selector("p.product_details-area-text")?)
             .next()
-            .and_then(text_or_none)
-        {
-            parts.push(area);
-        }
-        let description = {
-            let joined = parts.join("\n\n");
-            (!joined.is_empty()).then_some(joined)
-        };
-        let genre = {
-            let joined = [info("カテゴリー"), info("ジャンル")]
-                .into_iter()
-                .flatten()
-                .collect::<Vec<_>>()
-                .join(", ");
-            (!joined.is_empty()).then_some(joined)
-        };
+            .and_then(text_or_none);
+        let genres = [info("カテゴリー"), info("ジャンル")]
+            .into_iter()
+            .flatten()
+            .collect();
         Ok(SManga {
             url: manga.url.clone(),
             title: Some(title),
@@ -265,10 +247,8 @@ impl Sugocomics {
                         })
                 })
                 .collect(),
-            genres: genre
-                .as_deref()
-                .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-            genre,
+            genres,
+
             thumbnail_url: doc
                 .select(&selector("img.product_details-main-content-img")?)
                 .next()
@@ -318,11 +298,7 @@ impl Sugocomics {
                     } else {
                         ext_common::api::ContentAccess::Open
                     },
-                    name: if is_locked {
-                        format!("🔒 {title}")
-                    } else {
-                        title
-                    },
+                    name: title,
                     ..SChapter::default()
                 });
             }

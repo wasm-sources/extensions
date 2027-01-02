@@ -357,7 +357,7 @@ impl Webfandom {
         Ok(SManga {
             description: Some(dto.description),
             author: names(dto.authors),
-            genre: names(dto.genres),
+            genres: dto.genres.into_iter().map(|g| g.name).collect(),
             initialized: true,
             status: match dto.publication_status.as_str() {
                 "FINISHED" => 2,

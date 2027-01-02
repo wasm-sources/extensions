@@ -439,13 +439,11 @@ impl TitleDetail {
         if let Some(magazine) = self.magazine() {
             genre.push(magazine);
         }
-        manga.genre = Some(
-            genre
-                .into_iter()
-                .filter(|name| !name.is_empty())
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+        manga.genres = genre
+            .into_iter()
+            .filter(|name| !name.is_empty())
+            .map(str::to_owned)
+            .collect();
         manga.status = self.status();
         manga
     }
@@ -502,9 +500,14 @@ impl Chapter {
         SChapter {
             url: format!("#/viewer/{}", self.id),
             name,
+            number: self
+                .name
+                .split_once('#')
+                .and_then(|(_, v)| v.trim().parse().ok())
+                .map(ext_common::metadata::chapter_number_string),
             chapter_number: chapter_number(&self.name),
             date_upload: timestamp_millis(self.start_timestamp),
-            scanlator: Some("MANGA Plus".to_owned()),
+            scanlators: vec!["MANGA Plus".to_owned()],
             thumbnail: self
                 .thumbnail_url
                 .as_deref()
@@ -557,7 +560,7 @@ mod tests {
         let free = chapter.to_schapter(false);
         assert_eq!(free.url, "#/viewer/7");
         assert_eq!(free.name, "#3 - Chapter 3");
-        assert_eq!(free.scanlator.as_deref(), Some("MANGA Plus"));
+        assert_eq!(free.scanlators, ["MANGA Plus"]);
         assert_eq!(free.date_upload, 1_600_000_000_000);
         let subtitle = chapter.to_schapter(true);
         assert_eq!(subtitle.name, "Chapter 3");

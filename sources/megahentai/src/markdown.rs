@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Node};
 use url::Url;
 
@@ -63,43 +61,11 @@ impl MarkdownBuilder {
         self.add(el.map(|node| to_markdown(node, base, keep_newlines)));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: Vec<String>, label: &str) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .into_iter()
-            .map(|t| t.trim().to_owned())
-            .filter(|t| !t.is_empty() && seen.insert(t.clone()))
-            .map(|t| escape_markdown(&t))
-            .collect();
-        self.add(markdown_list(label, &items));
-    }
-
     #[must_use]
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&str> = items
-        .iter()
-        .map(String::as_str)
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_markdown_backticks(&escape_markdown_syntax(input))
 }
 
 fn escape_markdown_syntax(input: &str) -> String {
@@ -538,25 +504,18 @@ mod tests {
     use super::*;
 
     #[test]
-    fn builds_description_and_alt_titles() {
+    fn builds_description() {
         let base = Url::parse("https://example.org/").unwrap();
         let doc = Html::parse_document("<div><p>Hello <b>world</b></p></div>");
         let el = doc.root_element();
         let mut builder = MarkdownBuilder::new();
         builder.description_html(Some(el), &base, false);
-        builder.alt_titles(
-            vec!["Alt A".to_owned(), "Alt A".to_owned(), String::new()],
-            "Nomes alternativos",
-        );
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Hello **world**\n\n**Nomes alternativos:**\n- Alt A")
-        );
+        assert_eq!(builder.build().as_deref(), Some("Hello **world**"));
     }
 
     #[test]
     fn escapes_markdown_syntax() {
-        assert_eq!(escape_markdown("*a* [b]"), "\\*a\\* \\[b\\]");
-        assert_eq!(escape_markdown("1. item"), "1\\. item");
+        assert_eq!(escape_markdown_syntax("*a* [b]"), "\\*a\\* \\[b\\]");
+        assert_eq!(escape_markdown_syntax("1. item"), "1\\. item");
     }
 }

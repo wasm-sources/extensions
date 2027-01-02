@@ -18,7 +18,6 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://rawdex.net";
 const SOURCE_ID: i64 = 7_981_220_701_421_282_731;
-const ALT_NAME_PREFIX: &str = "Alternative Names:";
 
 static CHAPTER_NUMBER_RE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\d+(?:\.\d+)?)").ok());
@@ -154,12 +153,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     }
 
     let tags_sel = selector(".rdx-manga-tags a")?;
-    let genre = doc
-        .select(&tags_sel)
-        .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
-    let genre = (!genre.is_empty()).then_some(genre);
+    let genres = doc.select(&tags_sel).map(jsoup_text).collect();
 
     let alt_sel = selector(".rdx-manga-alternative")?;
     let alt_names: Vec<String> =
@@ -175,25 +169,11 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             });
 
     let summary_sel = selector(".rdx-manga-summary")?;
-    let mut description = String::new();
-    if let Some(summary) = doc
+    let description = doc
         .select(&summary_sel)
         .next()
         .map(jsoup_text)
-        .filter(|text| !text.is_empty())
-    {
-        description.push_str(&summary);
-    }
-    if !alt_names.is_empty() {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str(ALT_NAME_PREFIX);
-        description.push('\n');
-        let lines: Vec<String> = alt_names.iter().map(|name| format!("- {name}")).collect();
-        description.push_str(&lines.join("\n"));
-    }
-    let description = (!description.is_empty()).then_some(description);
+        .filter(|t| !t.is_empty());
 
     Ok(SManga {
         url: String::new(),
@@ -203,10 +183,8 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         author,
         artist,
         alt_titles: alt_names,
-        genres: genre
-            .as_deref()
-            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-        genre,
+        genres,
+
         description,
         ..SManga::default()
     })

@@ -179,15 +179,23 @@ fn parse_status(status: Option<&str>) -> i32 {
 }
 
 fn to_manga(title: &TitleData) -> SManga {
+    let main_title = title.name.trim().to_lowercase();
+    let mut seen = std::collections::HashSet::new();
     SManga {
         url: format!("{}/{}", title.slug, title.id),
         title: Some(title.name.trim().to_owned()),
         artist: title.artist.clone(),
         author: title.author.clone(),
-        alt_titles: title.alt_names.clone(),
+        alt_titles: title
+            .alt_names
+            .iter()
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty() && s.to_lowercase() != main_title && seen.insert(*s))
+            .map(str::to_owned)
+            .collect(),
         genres: title.genres.clone(),
-        description: Some(title.description()),
-        genre: Some(title.genres.join(", ")),
+        description: Some(title.description.clone()),
+
         status: parse_status(title.status.as_deref()),
         thumbnail_url: Some(title.thumbnail()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -223,7 +231,7 @@ fn to_chapter(chapter: &ChapterData, hide_paid: bool, now_ms: i64) -> Option<SCh
             chapter.chapter_number,
         )),
         chapter_number: to_f32(chapter.chapter_number),
-        scanlator: locked.then(|| LOCKED_SCANLATOR.to_owned()),
+
         scanlators: locked
             .then(|| LOCKED_SCANLATOR.to_owned())
             .into_iter()
@@ -346,7 +354,7 @@ impl Source for Tomilolib {
     ) -> Result<MangaUpdate, SourceError> {
         let title_id = manga.url.rsplit('/').next().unwrap_or_default().to_owned();
         let mut updated = manga.clone();
-        updated.initialized = true;
+
         if fetch_details {
             let url = Self::api_url(&format!("titles/{title_id}"));
             let parsed: ApiResponse<TitleData> = self.get_json(url).await?;
@@ -438,6 +446,15 @@ mod tests {
     use super::*;
 
     #[test]
+    fn alternate_titles_exclude_the_main_title_and_exact_duplicates() {
+        let title: TitleData = serde_json::from_str(
+            r#"{"_id":"42","name":"Заголовок","altNames":["заголовок","Alt","Alt","ALT"]}"#,
+        )
+        .unwrap();
+        assert_eq!(to_manga(&title).alt_titles, ["Alt", "ALT"]);
+    }
+
+    #[test]
     fn statuses_follow_the_original_mapping() {
         assert_eq!(parse_status(Some("ongoing")), ONGOING);
         assert_eq!(parse_status(Some("completed")), COMPLETED);
@@ -487,7 +504,7 @@ mod tests {
         let kept = to_chapter(&chapter, false, 0);
         assert_eq!(
             kept.as_ref()
-                .and_then(|chapter| chapter.scanlator.as_deref()),
+                .and_then(|chapter| chapter.scanlators.first().map(String::as_str)),
             Some(LOCKED_SCANLATOR)
         );
     }

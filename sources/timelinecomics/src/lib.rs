@@ -346,7 +346,7 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         .map(|meta| cover_url(meta.attr("content").unwrap_or_default()))
         .filter(|url| !url.is_empty());
     let labels: Vec<String> = doc.select(&label_sel).map(jsoup_text).collect();
-    let genre = Some(labels.join(", ")).filter(|genre| !genre.is_empty());
+
     let content_rating = labels
         .iter()
         .any(|label| label == "18+")
@@ -360,7 +360,7 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         title: Some(title),
         thumbnail_url,
         content_rating,
-        genre,
+
         genres: labels,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,

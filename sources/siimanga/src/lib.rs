@@ -1,5 +1,4 @@
 mod dto;
-mod markdown;
 
 use std::sync::{Arc, Mutex};
 
@@ -14,7 +13,7 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::dto::{ChapterDto, ComicDto, ComicListDto, ErrorDto, PagesDto};
-use crate::markdown::Builder;
+use ext_common::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -365,7 +364,7 @@ fn cover_url(comic: &ComicDto) -> Result<Option<String>, SourceError> {
     Ok(Some(url.to_string()))
 }
 
-fn genre_of(comic: &ComicDto) -> Option<String> {
+fn genre_of(comic: &ComicDto) -> Vec<String> {
     let mut labels: Vec<String> = comic
         .comic_type
         .as_ref()
@@ -378,11 +377,7 @@ fn genre_of(comic: &ComicDto) -> Option<String> {
         .into_iter()
         .filter(|label| seen.insert(label.clone()))
         .collect();
-    if labels.is_empty() {
-        None
-    } else {
-        Some(labels.join(", "))
-    }
+    labels
 }
 
 fn to_smanga(comic: &ComicDto) -> Result<SManga, SourceError> {
@@ -390,7 +385,12 @@ fn to_smanga(comic: &ComicDto) -> Result<SManga, SourceError> {
         url: format!("/komik/{}/", comic.slug),
         title: Some(comic.title.clone()),
         thumbnail_url: cover_url(comic)?,
-        genre: genre_of(comic),
+        genres: genre_of(comic),
+        original_language: comic
+            .comic_type
+            .as_deref()
+            .and_then(ext_common::metadata::comic_type_language)
+            .map(str::to_owned),
         status: status_of(comic.status.as_deref()),
         ..SManga::default()
     })
@@ -448,17 +448,15 @@ fn to_schapter(chapter: &ChapterDto, manga_path: &str, now: i64) -> SChapter {
 fn apply_details(comic: &ComicDto, manga: &mut SManga) -> Result<(), SourceError> {
     manga.title = Some(comic.title.clone());
     manga.thumbnail_url = cover_url(comic)?;
-    manga.genre = genre_of(comic);
+    manga.genres = genre_of(comic);
     manga.status = status_of(comic.status.as_deref());
     let base = Url::parse(BASE_URL).map_err(|error| SourceError::Other(error.to_string()))?;
-    let mut builder = Builder::default();
-    builder.rating(
-        comic.rating_avg.filter(|_| comic.rating_count > 0),
-        5,
-        comic.rating_count,
-    );
-    builder.description_html(comic.synopsis.as_deref(), &base);
-    builder.alt_titles(&comic.alternative_titles);
+    let mut builder = MarkdownDescription::default();
+
+    if let Some(s) = &comic.synopsis {
+        builder.description_html(s, base.as_str(), false);
+    }
+
     manga.alt_titles.clone_from(&comic.alternative_titles);
     manga.original_language = comic
         .comic_type
@@ -592,7 +590,9 @@ impl Source for Siimanga {
         } else {
             chapters
         };
-        updated_manga.initialized = true;
+        if fetch_details {
+            updated_manga.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,
@@ -732,7 +732,7 @@ mod tests {
             rating_avg: None,
             rating_count: 0,
         };
-        assert_eq!(genre_of(&comic).as_deref(), Some("Manhwa, Romance"));
+        assert_eq!(genre_of(&comic), ["Manhwa", "Romance"]);
         assert_eq!(status_of(comic.status.as_deref()), STATUS_ONGOING);
     }
 

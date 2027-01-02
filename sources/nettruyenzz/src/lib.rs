@@ -168,6 +168,7 @@ impl ChapterDto {
                 str::to_owned,
             );
         SChapter {
+            chapter_number: self.chapter_index.parse().unwrap_or(-1.0),
             number: self
                 .chapter_index
                 .parse::<f64>()
@@ -336,7 +337,6 @@ impl NetTruyenZZ {
             .select(&selector(".genre-tags a.genre-tag")?)
             .map(jsoup_text)
             .collect();
-        manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
         manga.original_language = genres
             .iter()
             .find_map(|v| ext_common::metadata::comic_type_language(v))
@@ -387,6 +387,10 @@ impl NetTruyenZZ {
                 .map(jsoup_text)
                 .ok_or_else(|| SourceError::Other("missing .chapter-title".to_owned()))?;
             chapters.push(SChapter {
+                chapter_number: row
+                    .attr("data-chapter-index")
+                    .and_then(|v| v.parse().ok())
+                    .unwrap_or(-1.0),
                 number: row
                     .attr("data-chapter-index")
                     .and_then(|v| v.parse().ok())

@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::fmt::Write;
 use std::sync::LazyLock;
 
@@ -58,102 +57,9 @@ fn escape_backticks(text: &str) -> String {
     escaped
 }
 
-fn escape(text: &str) -> String {
-    escape_backticks(&escape_syntax(text))
-}
-
-fn rating_text(rating: f64, votes: Option<i32>) -> String {
-    let halves = (rating * 2.0 - 0.5).ceil();
-    let halves = (0..10)
-        .take_while(|value| f64::from(*value) < halves)
-        .count();
-    let stars = format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    );
-    let decimal = rating.to_string();
-    let rounded = decimal.split_once('.').map_or_else(
-        || decimal.clone(),
-        |(whole, fraction)| {
-            let mut digits = fraction.bytes().chain(std::iter::repeat(b'0'));
-            let cents =
-                (digits.next().unwrap_or(b'0') - b'0') * 10 + digits.next().unwrap_or(b'0') - b'0';
-            let cents = cents + u8::from(digits.next().unwrap_or(b'0') >= b'5');
-            if cents == 100 {
-                let integer = whole.parse::<i128>().unwrap_or_default();
-                return (integer + if whole.starts_with('-') { -1 } else { 1 }).to_string();
-            }
-            if cents == 0 {
-                return if whole == "-0" {
-                    "0".to_owned()
-                } else {
-                    whole.to_owned()
-                };
-            }
-            format!("{whole}.{cents:02}")
-                .trim_end_matches('0')
-                .to_owned()
-        },
-    );
-    votes.map_or_else(
-        || format!("{stars} {rounded}"),
-        |votes| format!("{stars} {rounded} ({votes})"),
-    )
-}
-
-pub(crate) fn description(
-    plot: Option<ElementRef<'_>>,
-    base: &Url,
-    rating: Option<f64>,
-    votes: Option<i32>,
-    view: Option<String>,
-    release: Option<String>,
-    alternative: Option<String>,
-) -> Option<String> {
-    let mut sections = Vec::new();
-    let rating = rating.filter(|value| value.is_finite());
-    if let Some(rating) = rating {
-        sections.push(rating_text(rating, votes));
-    }
-    let plot = plot
-        .map(|element| render(element, base))
-        .filter(|plot| !plot.is_empty());
-    if let Some(plot) = &plot {
-        sections.push(plot.clone());
-    }
-    let fields = [("View", view), ("Release", release)]
-        .into_iter()
-        .filter_map(|(label, value)| {
-            value.map(|value| format!("**{label}:** {}", escape(value.trim())))
-        })
-        .collect::<Vec<_>>()
-        .join(" · ");
-    if !fields.is_empty() {
-        if let Some(section) = sections
-            .last_mut()
-            .filter(|_| rating.is_some() && plot.is_none())
-        {
-            section.push('\n');
-            section.push_str(&fields);
-        } else {
-            sections.push(fields);
-        }
-    }
-    if let Some(alternative) = alternative {
-        let mut seen = HashSet::new();
-        let titles = alternative
-            .split([',', ';', '/'])
-            .map(str::trim)
-            .filter(|title| !title.is_empty() && seen.insert(*title))
-            .map(|title| format!("- {}", escape(title)))
-            .collect::<Vec<_>>();
-        if !titles.is_empty() {
-            sections.push(format!("**Alternative Names:**\n{}", titles.join("\n")));
-        }
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+pub(crate) fn description(plot: Option<ElementRef<'_>>, base: &Url) -> Option<String> {
+    plot.map(|element| render(element, base))
+        .filter(|plot| !plot.is_empty())
 }
 
 fn render(element: ElementRef<'_>, base: &Url) -> String {
@@ -323,20 +229,8 @@ mod tests {
         let plot = doc.select(&Selector::parse("div").unwrap()).next();
         let base = Url::parse("https://example.org").unwrap();
         assert_eq!(
-            description(
-                plot,
-                &base,
-                Some(4.245),
-                Some(2),
-                Some("12".into()),
-                Some("2025".into()),
-                Some("Foo / Foo; Bar".into())
-            )
-            .as_deref(),
-            Some(
-                "★★★★☆ 4.25 (2)\n\nA **bold** [link](https://example.org/manga/a)\nnext\n\n**View:** 12 · **Release:** 2025\n\n**Alternative Names:**\n- Foo\n- Bar"
-            ),
+            description(plot, &base).as_deref(),
+            Some("A **bold** [link](https://example.org/manga/a)\nnext"),
         );
-        assert_eq!(rating_text(4.26, None), "★★★★✬ 4.26");
     }
 }

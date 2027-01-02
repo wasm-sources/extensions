@@ -181,12 +181,8 @@ impl Manga {
     }
 
     pub(crate) fn into_details(mut self) -> SManga {
-        let description = description(
-            self.description.as_deref(),
-            self.release_year,
-            &self.alt_names,
-        );
-        let genre = self.categories.join(", ");
+        let description = description(self.description.as_deref());
+
         let status = match self.uploadstatus.as_deref() {
             Some("ongoing") => 1,
             Some("completed") => 2,
@@ -214,7 +210,7 @@ impl Manga {
                         })
                 })
                 .collect(),
-            genre: (!genre.is_empty()).then_some(genre),
+
             status,
             initialized: true,
             ..self.into_manga()
@@ -222,25 +218,10 @@ impl Manga {
     }
 }
 
-fn description(text: Option<&str>, year: Option<i32>, titles: &[String]) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(escape_markdown(text));
-    }
-    if let Some(year) = year {
-        sections.push(format!("**Yayın yılı:** {year}"));
-    }
-    let mut seen = HashSet::new();
-    let titles: Vec<_> = titles
-        .iter()
-        .map(|title| title.trim())
-        .filter(|title| !title.is_empty() && seen.insert(*title))
-        .map(|title| format!("- {}", escape_markdown(title)))
-        .collect();
-    if !titles.is_empty() {
-        sections.push(format!("**Alternatif isimler:**\n{}", titles.join("\n")));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+fn description(text: Option<&str>) -> Option<String> {
+    text.map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(escape_markdown)
 }
 
 fn escape_markdown(input: &str) -> String {
@@ -305,9 +286,9 @@ impl ChapterDto {
                 number: Some(ext_common::metadata::chapter_number_string(
                     number.parse::<f64>().unwrap_or(f64::NAN),
                 )),
-                scanlators: version.user.iter().map(|u| u.username.clone()).collect(),
+                scanlators: version.user.into_iter().map(|u| u.username).collect(),
                 chapter_number,
-                scanlator: version.user.map(|user| user.username),
+
                 memo: Map::new(),
                 ..Default::default()
             })
@@ -393,13 +374,10 @@ mod tests {
     }
 
     #[test]
-    fn escapes_plain_text_and_distinct_alternate_titles() {
-        let titles = [" [title] ", "[title]", " "].map(str::to_owned);
+    fn escapes_plain_text() {
         assert_eq!(
-            description(Some("  *synopsis*\n  2. text"), Some(2001), &titles).as_deref(),
-            Some(
-                "\\*synopsis\\*\n2\\. text\n\n**Yayın yılı:** 2001\n\n**Alternatif isimler:**\n- \\[title\\]"
-            )
+            description(Some("  *synopsis*\n  2. text")).as_deref(),
+            Some("\\*synopsis\\*\n2\\. text")
         );
     }
 }

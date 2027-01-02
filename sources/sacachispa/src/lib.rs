@@ -260,9 +260,7 @@ impl ReleaseDto {
             return None;
         }
         let mut name = String::new();
-        if is_locked {
-            name.push_str("🔒 ");
-        }
+
         name.push_str("Chapter ");
         name.push_str(&self.chapter.chapter);
         if let Some(title) = self.chapter.title.as_deref()
@@ -328,19 +326,14 @@ fn status_of(status: Option<&str>) -> i32 {
     }
 }
 
-fn genre_list(demographic: Option<&str>, genres: &[String]) -> Option<String> {
+fn genre_list(demographic: Option<&str>, genres: &[String]) -> Vec<String> {
     let mut all: Vec<String> = demographic
         .filter(|value| *value != "NONE")
         .map(str::to_owned)
         .into_iter()
         .collect();
     all.extend(genres.iter().cloned());
-    let joined = all.join(", ");
-    if joined.is_empty() {
-        None
-    } else {
-        Some(joined)
-    }
+    all
 }
 
 impl MangaListDto {
@@ -357,7 +350,7 @@ impl MangaListDto {
             } else {
                 Some(author)
             },
-            genre: genre_list(self.demographic.as_deref(), &self.genres),
+            genres: genre_list(self.demographic.as_deref(), &self.genres),
             status: status_of(self.status.as_deref()),
             memo,
             ..SManga::default()
@@ -383,25 +376,15 @@ impl MangaDetailDto {
             .collect::<Vec<_>>()
             .join(", ");
         let genre_names: Vec<String> = self.genres.iter().map(|genre| genre.name.clone()).collect();
-        let mut parts: Vec<String> = Vec::new();
-        if let Some(synopsis) = self.synopses.first() {
-            parts.push(synopsis.synopsis.clone());
-        }
-        let mut alt_titles: Vec<String> = Vec::new();
-        for alt in &self.titles {
-            if alt.title != self.title && !alt_titles.contains(&alt.title) {
-                alt_titles.push(alt.title.clone());
-            }
-        }
-        if !alt_titles.is_empty() {
-            let list = alt_titles
-                .iter()
-                .map(|title| format!("- {title}"))
-                .collect::<Vec<_>>()
-                .join("\n");
-            parts.push(format!("**Alternative titles:**\n{list}"));
-        }
-        let description = parts.join("\n\n");
+        let main_title = self.title.trim().to_lowercase();
+        let mut seen = std::collections::HashSet::new();
+        let alt_titles = self
+            .titles
+            .iter()
+            .map(|t| t.title.trim())
+            .filter(|t| !t.is_empty() && t.to_lowercase() != main_title && seen.insert(*t))
+            .map(str::to_owned)
+            .collect();
         SManga {
             url: stored_url.to_owned(),
             title: Some(self.title.clone()),
@@ -416,13 +399,9 @@ impl MangaDetailDto {
             } else {
                 Some(artist)
             },
-            genre: genre_list(self.demographic.as_deref(), &genre_names),
-            alt_titles: self.titles.iter().map(|t| t.title.clone()).collect(),
-            description: if description.is_empty() {
-                None
-            } else {
-                Some(description)
-            },
+            genres: genre_list(self.demographic.as_deref(), &genre_names),
+            alt_titles,
+            description: self.synopses.first().map(|s| s.synopsis.clone()),
             status: status_of(Some(self.status.as_str())),
             memo,
             ..SManga::default()
@@ -667,11 +646,11 @@ mod tests {
     #[test]
     fn genres_put_the_demographic_first() {
         assert_eq!(
-            genre_list(Some("SEINEN"), &["EROTICA".to_owned()]).as_deref(),
-            Some("SEINEN, EROTICA")
+            genre_list(Some("SEINEN"), &["EROTICA".to_owned()]),
+            ["SEINEN", "EROTICA"]
         );
-        assert_eq!(genre_list(Some("NONE"), &[]), None);
-        assert_eq!(genre_list(None, &[]), None);
+        assert_eq!(genre_list(Some("NONE"), &[]), Vec::<String>::new());
+        assert_eq!(genre_list(None, &[]), Vec::<String>::new());
     }
 
     #[test]
@@ -691,7 +670,7 @@ mod tests {
     }
 
     #[test]
-    fn chapter_names_add_the_lock_marker_and_title() {
+    fn locked_chapters_keep_their_title_and_access() {
         let release = ReleaseDto {
             id: "id".to_owned(),
             chapter: ChapterRefDto {
@@ -713,7 +692,11 @@ mod tests {
             },
         };
         let visible = release.to_schapter(false, 0).unwrap();
-        assert_eq!(visible.name, "🔒 Chapter 2 - The start");
+        assert_eq!(visible.name, "Chapter 2 - The start");
+        assert_eq!(
+            visible.content_access,
+            ext_common::api::ContentAccess::Locked
+        );
         assert_eq!(visible.chapter_number, 2.0);
         assert!(release.to_schapter(true, 0).is_none());
         let free = ReleaseDto {

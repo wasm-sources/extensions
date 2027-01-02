@@ -260,7 +260,7 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
         label(name)
             .and_then(|s| s.parent())
             .and_then(ElementRef::wrap)
-            .map(|el| el.select(&anchors).map(text).collect::<Vec<_>>().join(", "))
+            .map(|el| el.select(&anchors).map(text).collect::<Vec<_>>())
             .filter(|s| !s.is_empty())
     };
     let field = |name: &str| {
@@ -282,17 +282,11 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
             .select(&css(".block-content .col-md-3 > img")?)
             .next()
             .map(|el| abs(base, el, "src")),
-        author: links("author:"),
-        artist: links("artis:"),
+        author: links("author:").map(|v| v.join(", ")),
+        artist: links("artis:").map(|v| v.join(", ")),
         alt_titles: field("other names:").into_iter().collect(),
-        genres: links("genre:")
-            .as_deref()
-            .unwrap_or_default()
-            .split(", ")
-            .filter(|s| !s.is_empty())
-            .map(str::to_owned)
-            .collect(),
-        genre: links("genre:"),
+        genres: links("genre:").unwrap_or_default(),
+
         description: md.build(),
         status: match field("status:")
             .unwrap_or_default()

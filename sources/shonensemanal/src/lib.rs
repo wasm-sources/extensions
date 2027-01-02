@@ -108,8 +108,7 @@ impl MangaDto {
         let genre = std::iter::once(self.genre_name)
             .chain(self.tags)
             .filter(|value| !value.is_empty())
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         let mut md = MarkdownDescription::default();
         md.info(&self.year);
         md.description(self.description.as_deref());
@@ -118,7 +117,7 @@ impl MangaDto {
             title: Some(self.name),
             thumbnail_url: Some(self.card_image),
             author: (!self.author.is_empty()).then_some(self.author),
-            genre: (!genre.is_empty()).then_some(genre),
+            genres: genre,
             description: md.build(),
             initialized: true,
             ..SManga::default()

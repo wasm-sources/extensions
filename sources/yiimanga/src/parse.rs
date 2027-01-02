@@ -87,7 +87,14 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .map(|img| abs_url(base, img, "src"));
     let author = info_names(doc, &["Author(s)", "Author", "Autores"])?;
     let artist = info_names(doc, &["Artist(s)", "Artist", "Artistas"])?;
-    let genre = info_names(doc, &["Genres", "Genre(s)", "Géneros"])?;
+    let genres: Vec<String> =
+        info_names(doc, &["Genres", "Genre(s)", "Géneros"])?.map_or_default(|g| {
+            g.split(',')
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .collect()
+        });
     let status_sel = parse_selector(".manga-detail .info p.type")?;
     let status_text = match info(doc, &["Status", "Estado"])? {
         Some(element) => Some(element),
@@ -114,9 +121,10 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         title: Some(title_text),
         artist,
         author,
-        description: build_description(doc)?,
+        description: synopsis(doc)?,
         alt_titles,
-        genre,
+        genre: None,
+        genres,
         status,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -148,6 +156,7 @@ pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, So
             url: strip_domain(&abs_url(base, link, "href")),
             name,
             date_upload: parse_list_date(date_text.as_deref()),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -191,17 +200,6 @@ pub(crate) fn parse_genres(doc: &Html, base: &Url) -> Result<Vec<(String, String
     }
     genres.sort_by(|left, right| left.0.cmp(&right.0));
     Ok(genres)
-}
-
-fn build_description(doc: &Html) -> Result<Option<String>, SourceError> {
-    let mut parts = Vec::new();
-    if let Some(synopsis) = synopsis(doc)? {
-        parts.push(synopsis);
-    }
-    if let Some(names) = alternative_names(doc)? {
-        parts.push(format!("Alternative names: {names}"));
-    }
-    Ok(non_empty(parts.join("\n\n")))
 }
 
 fn synopsis(doc: &Html) -> Result<Option<String>, SourceError> {
@@ -385,12 +383,10 @@ mod tests {
         assert_eq!(manga.title.as_deref(), Some("Taming My Stepsister"));
         assert_eq!(manga.author.as_deref(), Some("Cocodore"));
         assert_eq!(manga.artist.as_deref(), Some("Cocodore"));
-        assert_eq!(manga.genre.as_deref(), Some("Drama, Mature"));
+        assert_eq!(manga.genre, None);
+        assert_eq!(manga.genres, vec!["Drama", "Mature"]);
         assert_eq!(manga.status, 1);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("One\n\nTwo\n\nAlternative names: A / B")
-        );
+        assert_eq!(manga.description.as_deref(), Some("One\n\nTwo"));
         assert_eq!(
             manga.thumbnail_url.as_deref(),
             Some("https://manhwaddict.com/uploads/x.jpg")

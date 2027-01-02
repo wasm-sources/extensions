@@ -119,7 +119,7 @@ impl SeriesDto {
                 .nth(1)
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
-            genre: Some(self.genres.join(", ")),
+
             status: parse_status(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,

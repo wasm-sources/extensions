@@ -1,5 +1,4 @@
 mod html;
-mod markdown;
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -17,7 +16,6 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::html::{abs_url, doc_base_url, jsoup_text, own_text, selector};
-use crate::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -188,7 +186,7 @@ fn synopsis(doc: &Html) -> Result<Option<String>, SourceError> {
     Ok(None)
 }
 
-fn genre(doc: &Html) -> Result<Option<String>, SourceError> {
+fn genre(doc: &Html) -> Result<Vec<String>, SourceError> {
     let links = selector("article a[href^=\"/genre/\"]")?;
     let mut values: Vec<String> = doc.select(&links).map(jsoup_text).collect();
     if let Some(kind) = info(doc, "Type")? {
@@ -200,8 +198,7 @@ fn genre(doc: &Html) -> Result<Option<String>, SourceError> {
             seen.push(value);
         }
     }
-    let joined = seen.join(", ");
-    Ok((!joined.is_empty()).then_some(joined))
+    Ok(seen)
 }
 
 fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceError> {
@@ -213,10 +210,11 @@ fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceErro
     let alt_title = info(doc, "Alternative Title")?
         .map(|value| remove_surrounding(&value, '(', ')'))
         .filter(|value| !value.to_lowercase().contains(&title.to_lowercase()));
-    let description = MarkdownDescription::builder()
-        .description_text(synopsis(doc)?.as_deref())
-        .alt_titles(alt_title.iter().map(String::as_str))
-        .build();
+    let description = synopsis(doc)?
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(ext_common::markdown::escape_markdown);
     let status = match info(doc, "Status")?.as_deref() {
         Some("on-going") => 1,
         Some("completed") => 2,
@@ -232,7 +230,7 @@ fn parse_details(doc: &Html, base: &Url, url: &str) -> Result<SManga, SourceErro
         author: info(doc, "Author")?,
         artist: info(doc, "Artist")?,
         alt_titles: alt_title.into_iter().collect(),
-        genre: genre(doc)?,
+        genres: genre(doc)?,
         description,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,

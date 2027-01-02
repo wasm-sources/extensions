@@ -182,16 +182,12 @@ fn to_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             .filter(|part| !part.trim().is_empty())
             .collect::<Vec<_>>()
             .join(" - ");
-        let scanlator = item
-            .select(&team_selector)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(" ");
+        let scanlator = item.select(&team_selector).map(jsoup_text).collect();
         chapters.push(SChapter {
             url: strip_domain(url),
             name,
             date_upload: parse_date(&date_text),
-            scanlator: Some(scanlator),
+            scanlators: scanlator,
             ..SChapter::default()
         });
     }

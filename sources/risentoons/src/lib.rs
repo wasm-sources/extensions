@@ -218,36 +218,19 @@ fn manga_status(status: Option<&str>) -> i32 {
 }
 
 fn manga_to_smanga(manga: Manga) -> SManga {
-    let genre = manga.genres.join(", ");
-    let mut description = String::new();
-    if let Some(synopsis) = &manga.synopsis {
-        description.push_str(synopsis);
-    }
-    if !manga.alternative_names.is_empty() {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Nomes alternativos:\n");
-        let names: Vec<String> = manga
-            .alternative_names
-            .iter()
-            .map(|alternative| format!("• {}", alternative.name))
-            .collect();
-        description.push_str(&names.join("\n"));
-    }
     SManga {
         url: manga.slug,
         title: Some(manga.title),
         thumbnail_url: manga.cover_image.map(|cover| format!("{BASE_URL}{cover}")),
         author: manga.author.filter(|author| !author.trim().is_empty()),
         artist: manga.artist.filter(|artist| !artist.trim().is_empty()),
-        genre: Some(genre),
+        genres: manga.genres,
         alt_titles: manga
             .alternative_names
             .iter()
             .map(|v| v.name.clone())
             .collect(),
-        description: Some(description).filter(|text| !text.is_empty()),
+        description: manga.synopsis,
         status: manga_status(manga.status.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         ..SManga::default()

@@ -274,7 +274,6 @@ impl MyNimeku {
             .as_deref()
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned);
-        manga.genre = join_genres(&genres);
         manga.genres = genres;
         manga.status = match table_value(doc, &selectors, "Status") {
             Some(status) if status.eq_ignore_ascii_case("on-going") => 1,
@@ -285,7 +284,6 @@ impl MyNimeku {
         let alt_titles = alternative_titles(doc, &selectors, &title_text);
         let mut description = MarkdownDescription::new();
         description.description(doc.select(&selectors.entry).next(), base);
-        description.alt_titles(&alt_titles);
         manga.alt_titles = alt_titles;
         manga.description = description.build();
         Ok(())
@@ -328,14 +326,6 @@ impl MyNimeku {
             });
         }
         Ok(chapters)
-    }
-}
-
-fn join_genres(genres: &[String]) -> Option<String> {
-    if genres.is_empty() {
-        None
-    } else {
-        Some(genres.join(", "))
     }
 }
 

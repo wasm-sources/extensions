@@ -27,7 +27,7 @@
 <meta name="twitter:title" content="الرئيسية">
 <meta name="twitter:image" content="https://cdn.fareeqx.com/images/TeamX.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="csrf-token" content="Il3lWNd0xVkeR09Cww2BmQOBDyIGG1hSQTVXIveA">
+<meta name="csrf-token" content="0ZpxubinZze1RxqOBzdGf6M8VlIySwbyxYp8r1RF">
 <link rel="shortcut icon" href="https://cdn.fareeqx.com/assets/images/favicon.png">
 
 <link rel="stylesheet" href="https://cdn.fareeqx.com/assets/lib/bootstrap.rtl.min.css">
@@ -76,63 +76,82 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-S18C1WZXWD');
 </script>
 
-<meta content='7647c9fa419df9f7b5aba7797f6ffb5d' name='etoads'/>
-
-<meta name="mnd-ver" content="2msgt59ptj09x0x8z3w" />
-
-<div id="fixedban" style="
-  position: fixed;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(360px, 100vw);
-  max-width: 100vw;
-  max-height: 40vh;
-  text-align: center;
-  z-index: 999999;
-  display: none;
-">
+<div id="fixedban">
   <button
     type="button"
     aria-label="إغلاق الإعلان"
     onclick="document.getElementById('fixedban').style.display='none';"
-    style="
-      position: absolute;
-      top: -34px;
-      right: 0;
-      width: 32px;
-      height: 32px;
-      border: 0;
-      border-radius: 50%;
-      background: #fff;
-      color: #111;
-      font-size: 24px;
-      line-height: 1;
-      cursor: pointer;
-    "
   >×</button>
 
-  <a
-    href="https://fareeqx.com/news/ttbyk-tym-aks-laghz-alandroyd"
-    style="display: block;"
-  >
+  <a href="https://fareeqx.com/plans">
     <img
-      src="https://i.ibb.co/xtf2KhBb/TEAM-X-Android-update-poster-with-dragon-1.png"
-      alt="تطبيق تيم اكس للأندرويد — حمّل التطبيق الآن"
-      style="
-        display: block;
-        width: 100%;
-        max-height: 40vh;
-        object-fit: contain;
-        border: 0;
-      "
+      src="https://i.postimg.cc/GpQFRLxk/5f9cb0c7-b232-44a4-937a-81a826b492e2.png"
+      alt="عرض العضويات المميزة"
     />
   </a>
 </div>
+
+<style>
+  #fixedban {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 0 !important;
+    transform: translateX(-50%) !important;
+    width: min(92vw, 420px, 68vh) !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2147483647;
+    display: none;
+    line-height: 0;
+  }
+
+  #fixedban a {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #fixedban img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  #fixedban button {
+    position: absolute !important;
+    top: -38px !important;
+    right: 0 !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 24px !important;
+    line-height: 34px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    z-index: 10;
+  }
+
+  @media (min-width: 768px) {
+    #fixedban {
+      width: min(420px, 68vh) !important;
+    }
+  }
+</style>
 
 <script type="text/javascript">
 //<![CDATA[
@@ -140,34 +159,13 @@
   var banner = document.getElementById('fixedban');
   if (!banner) return;
 
-  var limit = 3;
   var interval = 6 * 60 * 60 * 1000;
   var now = Date.now();
-  var date = new Date();
-  var today = date.getFullYear() + '-' +
-    String(date.getMonth() + 1).padStart(2, '0') + '-' +
-    String(date.getDate()).padStart(2, '0');
-
-  var dayKey = 'teamx_fixedban_day';
-  var countKey = 'teamx_fixedban_count';
   var lastKey = 'teamx_fixedban_last';
-
-  var savedDay = localStorage.getItem(dayKey);
-  var count = savedDay === today
-    ? parseInt(localStorage.getItem(countKey) || '0', 10)
-    : 0;
   var lastShown = parseInt(localStorage.getItem(lastKey) || '0', 10);
 
-  if (isNaN(count)) count = 0;
-
-  if (savedDay !== today) {
-    localStorage.setItem(dayKey, today);
-    localStorage.setItem(countKey, '0');
-  }
-
-  if (count < limit && now - lastShown >= interval) {
+  if (isNaN(lastShown) || now - lastShown >= interval) {
     banner.style.display = 'block';
-    localStorage.setItem(countKey, String(count + 1));
     localStorage.setItem(lastKey, String(now));
   }
 })();
@@ -388,6 +386,9 @@
                         class="group px-4 py-2.5 text-[#ffd700] hover:text-yellow-300 text-[15px] font-medium flex items-center gap-2.5 transition-colors relative whitespace-nowrap">
                         <i class="fa fa-crown text-[#ffd700] text-base group-hover:scale-110 transition-transform"></i>
                         العضويات المميزة
+                                                    <span class="nav-offer-badge nav-offer-badge--compact" title="يوجد عرض خاص على الباقات">
+                                <i class="fa fa-bolt"></i><span class="nav-offer-text">عرض خاص</span>
+                            </span>
                                                 <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#ffd700] group-hover:w-full transition-all duration-300"></span>
                     </a>
                     
@@ -471,6 +472,9 @@
                 class="flex items-center px-4 py-3 bg-gradient-to-r from-[#e4334d]/10 to-transparent text-[#e4334d] hover:bg-[#222] rounded-xl transition-colors text-sm font-medium">
                 <i class="fa fa-crown ml-3 text-[#ffd700]"></i>
                 العضويات المميزة
+                                    <span class="nav-offer-badge">
+                        <i class="fa fa-bolt"></i>عرض خاص
+                    </span>
                             </a>
             
             <div class="border-t border-[#333] pt-3 mt-3">
@@ -506,24 +510,12 @@
 <script data-cfasync="false" async type="text/javascript" src="//au.teethesmitsvah.com/rGHRMTtPEfLPj/95304"></script>
 
 
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
 
-
-<script>
-(() => {
-  const url = "https://goodpics.net/go/3343952"; // حط رابطك هنا
-  const intervalSeconds = 30; // غيّر المدة بالثواني
-  let lastOpened = 0;
-
-  document.addEventListener("click", (event) => {
-    if (!event.isTrusted) return;
-
-    const now = Date.now();
-    if (now - lastOpened < intervalSeconds * 1000) return;
-
-    lastOpened = now;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }, { capture: true });
-})();
+<script type="text/javascript">
+    aclib.runPop({
+        zoneId: '11977798',
+    });
 </script>
         </div>
     
@@ -766,7 +758,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </h1>
                             <p class="tx-search-sub">
                     عن: <span class="tx-kw">"love"</span>
-                                            <span class="tx-count">— 6 نتيجة</span>
+                                            <span class="tx-count">— 7 نتيجة</span>
                                     </p>
                     </div>
 
@@ -805,17 +797,6 @@ document.addEventListener('DOMContentLoaded', function() {
                                                             <span class="tx-type">مانهوا كورية</span>
                                                     </div>
                     </a>
-                                                        <a href="https://fareeqx.com/series/the-legendary-assassin-reincarnated-as-the-beloved-youngest-daughter" class="tx-card">
-                        <div class="tx-card-poster">
-                            <img src="https://cdn.fareeqx.com/images/manga/thumbnail_600903291186719322.jpg" alt="The Legendary Assassin Reincarnated as the Beloved Youngest Daughter of a Royal Family" loading="lazy"
-                                 onerror="this.src='https://cdn.fareeqx.com/assets/images/logo.png'">
-                            <span class="tx-badge">4 فصل</span>
-                        </div>
-                        <div class="tx-card-body">
-                            <h3 class="tx-card-title">The Legendary Assassin Reincarnated as the Beloved Youngest Daughter of a Royal Family</h3>
-                                                            <span class="tx-type">مانهوا كورية</span>
-                                                    </div>
-                    </a>
                                                         <a href="https://fareeqx.com/series/fated-to-be-loved-by-villains" class="tx-card">
                         <div class="tx-card-poster">
                             <img src="https://cdn.fareeqx.com/images/manga/thumbnail_15384649932115496982.png" alt="Fated to Be Loved by Villains" loading="lazy"
@@ -824,6 +805,17 @@ document.addEventListener('DOMContentLoaded', function() {
                         </div>
                         <div class="tx-card-body">
                             <h3 class="tx-card-title">Fated to Be Loved by Villains</h3>
+                                                            <span class="tx-type">مانهوا كورية</span>
+                                                    </div>
+                    </a>
+                                                        <a href="https://fareeqx.com/series/the-legendary-assassin-reincarnated-as-the-beloved-youngest-daughter" class="tx-card">
+                        <div class="tx-card-poster">
+                            <img src="https://cdn.fareeqx.com/images/manga/thumbnail_600903291186719322.jpg" alt="The Legendary Assassin Reincarnated as the Beloved Youngest Daughter of a Royal Family" loading="lazy"
+                                 onerror="this.src='https://cdn.fareeqx.com/assets/images/logo.png'">
+                            <span class="tx-badge">4 فصل</span>
+                        </div>
+                        <div class="tx-card-body">
+                            <h3 class="tx-card-title">The Legendary Assassin Reincarnated as the Beloved Youngest Daughter of a Royal Family</h3>
                                                             <span class="tx-type">مانهوا كورية</span>
                                                     </div>
                     </a>
@@ -836,6 +828,17 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="tx-card-body">
                             <h3 class="tx-card-title">The Great Sword Hero: The Scrap Loved by God</h3>
                                                             <span class="tx-type">ويب تون يابانية</span>
+                                                    </div>
+                    </a>
+                                                        <a href="https://fareeqx.com/series/hero-of-spear-and-sword-beloved-by-the-gods" class="tx-card">
+                        <div class="tx-card-poster">
+                            <img src="https://cdn.fareeqx.com/images/manga/thumbnail_e142d0b5776b1f99e2e3abf19610ee84.png" alt="Hero of Spear and Sword: Beloved by the Gods" loading="lazy"
+                                 onerror="this.src='https://cdn.fareeqx.com/assets/images/logo.png'">
+                            <span class="tx-badge">0 فصل</span>
+                        </div>
+                        <div class="tx-card-body">
+                            <h3 class="tx-card-title">Hero of Spear and Sword: Beloved by the Gods</h3>
+                                                            <span class="tx-type">مانهوا كورية</span>
                                                     </div>
                     </a>
                             </div>

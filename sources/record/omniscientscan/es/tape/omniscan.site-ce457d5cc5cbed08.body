@@ -1098,6 +1098,11 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
   .chapters .chapter-copy strong{font-size:14px}
   .chapter.is-next .chapter-go{width:34px;padding:0}.chapter.is-next .chapter-go>span{display:none}
 }
+
+/* Visitas de la ficha: total completo + hoy / semana / mes */
+.fx-visits .fx-vper{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:5px;font-size:11px;color:var(--muted)}
+.fx-visits .fx-vper b{font:700 12px/1 Sora,sans-serif;color:var(--text);margin:0;margin-right:3px}
+.fx-visits b[data-count]{font-variant-numeric:tabular-nums}
 </style>
 <style id="fx-mobile-fix">
 /* Botón Biblioteca de la barra lateral */
@@ -1105,6 +1110,18 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
 .sb-lib:hover{box-shadow:0 10px 28px hsl(var(--ot-h,270) 90% 60% / .6)}
 .sb-lib>svg:last-child{margin-left:auto;width:18px;height:18px;opacity:.85}
 .sb:not(.is-open) .sb-lib>svg:last-child{display:none}
+/* barra lateral v2 */
+.sb-work{display:flex;align-items:center;gap:12px;margin:4px 10px 10px;padding:8px;border-radius:16px;text-decoration:none;color:#fff;background:hsl(var(--ot-h,270) 60% 55% / .12);border:1px solid var(--line-strong)}
+.sb-work img{width:40px;height:56px;flex:none;object-fit:cover;border-radius:9px}
+.sb-work span{min-width:0;display:grid;gap:4px}
+.sb-work small{font:500 11px/1 Figtree,sans-serif;color:var(--muted)}
+.sb-work b{font:700 13px/1.3 Sora,Figtree,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sb:not(.is-open) .sb-work{margin:4px 14px 8px;padding:0;border:0;background:none}
+.sb:not(.is-open) .sb-work span{display:none}
+.sb-i{height:40px;margin-block:1px;font-size:13.5px}
+.sb-i.is-cta{height:46px;font-weight:700;margin-bottom:6px}
+.sb.is-open .sb-label span{text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted)}
+.sb-scrim{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 
 /* ===== Ficha en móvil: todo ordenado y sin desbordes ===== */
 @media(max-width:899px){
@@ -1202,8 +1219,10 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
 <link rel="stylesheet" href="/series/comentarios-v3.css?v=6-cartas">
 <link rel="stylesheet" href="/vip-insignia.css?v=2">
 <link rel="stylesheet" href="/series/comentarios-perfil.css?v=6">
+<link rel="stylesheet" href="/series/comentarios-mejorado.css?v=1">
+<script src="/series/notificaciones.js?v=3" defer></script>
 <script src="/series/comentarios-v3.js?v=5-cartas" defer></script>
-<script src="/series/comentarios-perfil.js?v=6" defer></script>
+<script src="/series/comentarios-perfil.js?v=7" defer></script>
 <link rel="stylesheet" href="/navidad/navidad.css?v=1793432100">
 <script>(function(){var d=document.documentElement;d.classList.add('xm-season','xm-page-obra');try{var s=localStorage;if(s.getItem('omni_xmas_deco')!=='0'){d.classList.add('xm-on');if(s.getItem('omni_xmas_snow')!=='0')d.classList.add('xm-snow');}if(s.getItem('omni_xmas_banner')==='0')d.classList.add('xm-nobanner');}catch(e){d.classList.add('xm-on','xm-snow');}window.OMNI_XMAS={"page":"obra","snowMax":55,"snowMobile":22,"snowReader":false,"toggle":true};})();</script>
 <script src="/navidad/navidad.js?v=1793431544" defer></script>
@@ -1216,7 +1235,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
 <div class="sb-tip" id="sbTip" role="tooltip"></div>
 <aside class="sb" id="sb" aria-label="Barra lateral del sitio">
   <div class="sb-head">
-    <a class="sb-logo" href="/" aria-label="Omniscan — ir al inicio" data-tip="Omniscient Scan"><img src="/assets/omniscan-logo.webp" width="96" height="96" alt="Omniscan"><span class="sb-mono" aria-hidden="true">O</span></a>
+    <a class="sb-logo" href="/" aria-label="Omniscan — ir al inicio" data-tip="Omniscient Scan"><img src="/series/omniscan-logo.webp" width="96" height="96" alt="Omniscan"><span class="sb-mono" aria-hidden="true">O</span></a>
     <div class="sb-brand"><b>Omniscan</b><small>Scan · Archive</small></div>
     <button class="sb-toggle" id="sbToggle" type="button" aria-expanded="false" aria-controls="sbBody" aria-label="Abrir barra lateral" data-tip="Abrir menú  [">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>    </button>
@@ -1228,32 +1247,32 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       <kbd class="sb-t" style="--i:1">/</kbd>
     </form>
 
-    <a class="sb-i sb-lib" href="/biblioteca" data-tip="Ir a la biblioteca"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 7h6"/></svg><span class="sb-t" style="--i:2">Ir a la biblioteca</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+
+    <a class="sb-work" href="#top" data-tip="Mi relajante tienda de conveniencia de la academia.">
+      <img src="/uploads/covers/b221d10c5383124d6e1d9dc82dfd5dfa.jpg" alt="">      <span class="sb-t" style="--i:2"><small>Estás viendo</small><b>Mi relajante tienda de conveniencia de la academia.</b></span>
+    </a>
+    <a class="sb-i is-cta" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/28.00" data-tip="Comenzar a leer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="sb-t" style="--i:3">Comenzar a leer</span></a>    <button class="sb-i " type="button" data-save-series data-serie-id="1" aria-pressed="false" data-tip="Guardar historia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.4A4.6 4.6 0 0 1 12 7.5a4.6 4.6 0 0 1 8 2.6c0 5.7-8 10.4-8 10.4z"/></svg><span class="sb-t" style="--i:4" data-save-label>Guardar</span></button>
+    <button class="sb-i" type="button" data-share-series data-tip="Compartir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="sb-t" style="--i:5" data-share-label>Compartir</span></button>
+    <a class="sb-i" href="#capitulos" data-tip="Capítulos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg><span class="sb-t" style="--i:6">Capítulos</span><em class="sb-t" style="--i:7">28</em></a>
+    <a class="sb-i" href="#valoracion" data-tip="Valoración"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span class="sb-t" style="--i:8">Valoración</span></a>
+    <a class="sb-i" href="#comentarios" data-tip="Comentarios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span class="sb-t" style="--i:9">Comentarios</span><em class="sb-t" style="--i:10">141</em></a>
+    <a class="sb-i" href="#top" data-tip="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg><span class="sb-t" style="--i:11">Volver arriba</span></a>
 
     <div class="sb-label"><span>Navegar</span></div>
-    <a class="sb-i" href="/" data-tip="Inicio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="sb-t" style="--i:3">Inicio</span></a>
-    <a class="sb-i" href="/foro" data-tip="Foro"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span class="sb-t" style="--i:4">Foro</span></a>
-    <a class="sb-i" href="/login.php" data-tip="Perfil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="sb-t" style="--i:5">Perfil</span></a>
-    <a class="sb-i" href="https://www.patreon.com/cw/MRdevourr" target="_blank" rel="noopener" data-tip="Patreon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><span class="sb-t" style="--i:6">Patreon</span></a>
-
-    <div class="sb-label"><span>Esta obra · Mi relajante tienda de …</span></div>
-    <a class="sb-i is-cta" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00" data-tip="Comenzar a leer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="sb-t" style="--i:7">Comenzar a leer</span></a>    <button class="sb-i " type="button" data-save-series data-serie-id="1" aria-pressed="false" data-tip="Guardar historia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.4A4.6 4.6 0 0 1 12 7.5a4.6 4.6 0 0 1 8 2.6c0 5.7-8 10.4-8 10.4z"/></svg><span class="sb-t" style="--i:8" data-save-label>Guardar</span></button>
-    <button class="sb-i" type="button" data-share-series data-tip="Compartir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="sb-t" style="--i:9" data-share-label>Compartir</span></button>
-    <a class="sb-i" href="#capitulos" data-tip="Capítulos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg><span class="sb-t" style="--i:10">Capítulos</span><em class="sb-t" style="--i:11">26</em></a>
-    <a class="sb-i" href="#valoracion" data-tip="Valoración"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span class="sb-t" style="--i:12">Valoración</span></a>
-    <a class="sb-i" href="#comentarios" data-tip="Comentarios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span class="sb-t" style="--i:13">Comentarios</span><em class="sb-t" style="--i:14">106</em></a>
-    <a class="sb-i" href="#top" data-tip="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg><span class="sb-t" style="--i:15">Volver arriba</span></a>
+    <a class="sb-i" href="/" data-tip="Inicio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="sb-t" style="--i:12">Inicio</span></a>
+    <a class="sb-i" href="/biblioteca" data-tip="Biblioteca"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 7h6"/></svg><span class="sb-t" style="--i:13">Biblioteca</span></a>
+    <a class="sb-i" href="/login.php" data-tip="Perfil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="sb-t" style="--i:14">Perfil</span></a>
 
     <div class="sb-label"><span>Ajustes rápidos</span></div>
-    <button class="sb-i sb-sw" id="sbLite" type="button" role="switch" aria-checked="false" data-tip="Efectos reducidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span class="sb-t" style="--i:16">Efectos reducidos</span><span class="sb-knob sb-t" style="--i:17"></span></button>
-    <button class="sb-i sb-sw" id="sbStars" type="button" role="switch" aria-checked="true" data-tip="Estrellas de fondo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><span class="sb-t" style="--i:18">Estrellas de fondo</span><span class="sb-knob sb-t" style="--i:19"></span></button>
-    <button class="sb-i sb-sw" id="sbFull" type="button" role="switch" aria-checked="false" data-tip="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="sb-t" style="--i:20">Pantalla completa</span><span class="sb-knob sb-t" style="--i:21"></span></button>
+    <button class="sb-i sb-sw" id="sbLite" type="button" role="switch" aria-checked="false" data-tip="Efectos reducidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><span class="sb-t" style="--i:15">Efectos reducidos</span><span class="sb-knob sb-t" style="--i:16"></span></button>
+    <button class="sb-i sb-sw" id="sbStars" type="button" role="switch" aria-checked="true" data-tip="Estrellas de fondo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><span class="sb-t" style="--i:17">Estrellas de fondo</span><span class="sb-knob sb-t" style="--i:18"></span></button>
+    <button class="sb-i sb-sw" id="sbFull" type="button" role="switch" aria-checked="false" data-tip="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="sb-t" style="--i:19">Pantalla completa</span><span class="sb-knob sb-t" style="--i:20"></span></button>
     <p class="sb-hint"><kbd>[</kbd> abrir/cerrar · <kbd>/</kbd> buscar · <kbd>Esc</kbd> cerrar</p>
   </div>
 
   <div class="sb-foot">
-    <a class="sb-i sb-me" href="/login.php" data-tip="Iniciar sesión"><img src="/assets/logo.webp" alt=""><span class="sb-t" style="--i:22">Iniciar sesión</span></a>
-    <a class="sb-i" href="https://discord.gg/MSTcHrecYQ" target="_blank" rel="noopener" data-tip="Discord"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c3-1.3 7-1.3 10 0l2.3 9.5c-2 1.7-4 2.5-5.3 2.5l-.8-1.5H11l-.8 1.5C8.7 19 6.7 18.2 4.7 16.5z"/><circle cx="9.5" cy="12.5" r="1.1"/><circle cx="14.5" cy="12.5" r="1.1"/></svg><span class="sb-t" style="--i:23">Discord</span></a>
+    <a class="sb-i sb-me" href="/login.php" data-tip="Iniciar sesión"><img src="/assets/logo.webp" alt=""><span class="sb-t" style="--i:21">Iniciar sesión</span></a>
+    <a class="sb-i" href="https://discord.gg/MSTcHrecYQ" target="_blank" rel="noopener" data-tip="Discord"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7c3-1.3 7-1.3 10 0l2.3 9.5c-2 1.7-4 2.5-5.3 2.5l-.8-1.5H11l-.8 1.5C8.7 19 6.7 18.2 4.7 16.5z"/><circle cx="9.5" cy="12.5" r="1.1"/><circle cx="14.5" cy="12.5" r="1.1"/></svg><span class="sb-t" style="--i:22">Discord</span></a>
   </div>
 </aside>
 <div class="fx-shell">
@@ -1266,12 +1285,11 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       <button type="submit" aria-label="Buscar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
     </form>
     <div class="ix-top-r">
-      <a class="ix-pill" href="https://www.patreon.com/cw/MRdevourr" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><span>Patreon</span></a>
       <a class="ix-ib" href="/perfil" aria-label="Notificaciones"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 1 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></a>
       <a class="ix-ib ix-me" href="/login.php" aria-label="Mi perfil"><img src="/assets/logo.webp" alt=""></a>
     </div>
   </div>
-  <div class="obra-mobile-panel"><a href="/">Inicio</a><a href="/biblioteca">Biblioteca</a><a href="/foro">Foro</a><a href="/perfil">Perfil</a><a href="https://discord.gg/MSTcHrecYQ" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/MRdevourr" target="_blank" rel="noopener">Patreon</a></div>
+  <div class="obra-mobile-panel"><a href="/">Inicio</a><a href="/biblioteca">Biblioteca</a><a href="/perfil">Perfil</a><a href="https://discord.gg/MSTcHrecYQ" target="_blank" rel="noopener">Discord</a></div>
 </div>
 <main class="fx-main">
 <div class="breadcrumb"><a href="/biblioteca">BIBLIOTECA</a><i></i><span>ARCHIVO / 1</span></div>
@@ -1289,13 +1307,13 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       <span class="ix-chip"><i></i>Manhwa</span>
       <h1 class="fx-title">Mi relajante tienda de conveniencia de la academia.</h1>
                   <div class="fx-stats">
-        <span><span class="star">★</span> <b data-rt-score>5.0</b>/5 <span>(<span data-rt-votes>31</span> votos)</span></span>
-        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> <b>12.1K</b> vistas</span>
-        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg> <b>26</b> capítulos</span>
+        <span><span class="star">★</span> <b data-rt-score>5.0</b>/5 <span>(<span data-rt-votes>39</span> votos)</span></span>
+        <span title="Visitas totales de esta obra"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> <b>17,912</b> visitas</span>
+        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg> <b>28</b> capítulos</span>
       </div>
       <p class="fx-lead">-Soy Lee Young-jin, veintinueve años, huérfano y maestro dependiente de una tienda de conveniencia. Me mudé a Seúl con solo cinco millones de wones en mi nombre y demostré mi valía trabajando en una tienda de conveniencia en Seongbuk-dong. Entonces, la misma noche en que finalmente iba a convertirme en el dueño de la tienda, fui atropellado por un maldito camión de reparto y morí... O al menos, debería haber muerto. En cambio, desperté dentro del cuerpo del príncipe villano del juego basura con el que había estado obsesionado. Ahora soy Wolfram von Lohengrin, un príncipe, el expresidente del consejo estudiantil que fue expulsado de su cargo y un villano destinado a ser decapitado durante la introducción del juego. ¿Pero morir otra vez justo después de haber muerto ya una vez? No, gracias. El amor y la aventura pueden pertenecer a los protagonistas. De ahora en adelante, mi sueño es simple: convertirme en dueño de una tienda de conveniencia en otro mundo. Armado con las habilidades de un maestro dependiente de tienda de conveniencia y el absurdo conocimiento de juego de un jugador veterano empedernido, pondré mis talentos a trabajar... ¡y vaciaré los bolsillos de todos en la academia!</p>
       <div class="fx-actions">
-        <a class="fx-btn primary" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00"><span>Comenzar a leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>        <button type="button" class="fx-btn fx-fav " data-save-series data-serie-id="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.4A4.6 4.6 0 0 1 12 7.5a4.6 4.6 0 0 1 8 2.6c0 5.7-8 10.4-8 10.4z"/></svg><span data-save-label>Guardar</span></button>
+        <a class="fx-btn primary" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/28.00"><span>Comenzar a leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>        <button type="button" class="fx-btn fx-fav " data-save-series data-serie-id="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.4A4.6 4.6 0 0 1 12 7.5a4.6 4.6 0 0 1 8 2.6c0 5.7-8 10.4-8 10.4z"/></svg><span data-save-label>Guardar</span></button>
         <button type="button" class="fx-btn" data-share-series><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-share-label>Compartir</span></button>
       </div>
     </div>
@@ -1306,25 +1324,30 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       <span class="th gold"><svg class="i fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></span>
       <span class="tx"><small>CALIFICACIÓN</small><b><span data-rt-score>5.0</span><em> / 5</em></b>
         <span class="fx-stars" data-rt-stars aria-label="Promedio de 5 estrellas"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span></span>
-        <span class="vt"><span data-rt-votes>31</span> votos</span></span>
+        <span class="vt"><span data-rt-votes>39</span> votos</span></span>
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>    </a>
+    <div class="fx-mini fx-visits" aria-label="Visitas de la obra">
+      <span class="th"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span class="tx"><small>VISITAS</small><b data-count="17912">17,912</b>
+        <span class="fx-vper"><span><b>216</b> hoy</span><span><b>1,947</b> semana</span><span><b>5,640</b> mes</span></span></span>
+    </div>
     <div class="fx-mini">
       <span class="th"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3c2.3.7 3.5 2.6 3.5 5.7"/></svg></span>
-      <span class="tx"><small>SEGUIDORES</small><b>139</b></span>
+      <span class="tx"><small>SEGUIDORES</small><b>166</b></span>
     </div>
     <a class="fx-mini is-hot" href="#capitulos">
       <span class="th"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg></span>
-      <span class="tx"><small>CAPÍTULOS</small><b>26</b></span>
+      <span class="tx"><small>CAPÍTULOS</small><b>28</b></span>
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>    </a>
   </aside>
 </section>
 
 <nav class="fx-tabs" id="fxTabs" aria-label="Secciones de la ficha">
   <a href="#info" class="is-on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><span>Información</span></a>
-  <a href="#capitulos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg><span>Capítulos</span><em>26</em></a>
+  <a href="#capitulos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg><span>Capítulos</span><em>28</em></a>
   <a href="#scan-credit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3c2.3.7 3.5 2.6 3.5 5.7"/></svg><span>Equipo</span></a>
   <a href="#valoracion"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><span>Valoración</span></a>
-  <a href="#comentarios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span>Comentarios</span><em>106</em></a>
+  <a href="#comentarios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span>Comentarios</span><em>141</em></a>
 </nav>
 
 <div class="ix-layout" id="info">
@@ -1343,16 +1366,16 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
     <dl class="fx-dl">
       <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg><dt>Estado</dt><dd><span class="ok ">En emisión</span></dd></div>
       <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><dt>Tipo</dt><dd>Manhwa</dd></div>
-      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg><dt>Capítulos</dt><dd>26</dd></div>
+      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5C8.5 17.5 5 17.5 2 19z"/><path d="M12 6v13.5"/></svg><dt>Capítulos</dt><dd>28</dd></div>
       <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L17 4a2.1 2.1 0 0 1 3 3L8 19z"/></svg><dt>Autor</dt><dd>omicient</dd></div>      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5l4 4"/><path d="M4 20c2.5 0 4-1.2 4-3.5l8.8-8.8a2.1 2.1 0 0 0-3-3L5 13.5C3.2 15 2.5 17.5 4 20z"/></svg><dt>Dibujante</dt><dd>tu la luz de la oscuridad</dd></div>                  <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg><dt>Actualizado</dt><dd>22/10/2026</dd></div>      <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.5 4 3 7 6.5 8.5M12 5c-.5 4-3 7-7 9"/><path d="M13 20l4-9 4 9M14.4 17h5.2"/></svg><dt>Scan</dt><dd>Omniscient - Scan</dd></div>
     </dl>
   </article>
 
     </div>
   <section class="fx-card" id="capitulos">
-    <div class="fx-card-head"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg></span><h2>Lista de capítulos</h2><span class="more" style="pointer-events:none">26 en total</span></div>
-        <div class="ch-progress" id="chProgress" data-total="26">
-      <div class="ch-progress-txt"><strong id="chProgressNum">0</strong> de 26 capítulos leídos<span id="chProgressPct"></span></div>
+    <div class="fx-card-head"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg></span><h2>Lista de capítulos</h2><span class="more" style="pointer-events:none">28 en total</span></div>
+        <div class="ch-progress" id="chProgress" data-total="28">
+      <div class="ch-progress-txt"><strong id="chProgressNum">0</strong> de 28 capítulos leídos<span id="chProgressPct"></span></div>
       <div class="ch-progress-bar"><i id="chProgressFill" style="width:0%"></i></div>
     </div>
             <div class="fx-chap-tools">
@@ -1367,23 +1390,45 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       <a class="fx-btn cta" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/1.00"><span>Empezar desde el cap. 1</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="chapters" id="chapterList">
-            <a class="chapter new  " data-number="26.00" data-title="continuar historia" data-chapter-id="389" data-series-slug="mi-relajante-tienda-de-conveniencia-de-la-academia" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00" aria-label="Capítulo 26, no leído">
-        <span class="chapter-number"><small>CAP</small><b>26</b><span class="ch-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+            <a class="chapter new  " data-number="28.00" data-title="continuar historia" data-chapter-id="494" data-series-slug="mi-relajante-tienda-de-conveniencia-de-la-academia" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/28.00" aria-label="Capítulo 28, no leído">
+        <span class="chapter-number"><small>CAP</small><b>28</b><span class="ch-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
         <span class="chapter-copy">
-          <strong>Capítulo 26</strong>
+          <strong>Capítulo 28</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="02/12/2026">Hace 4 días</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="20/12/2026">Hace 1 semana</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
                 <em class="badge-new">NEW</em>        <span class="chapter-go"><span>Leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+            <a class="chapter   " data-number="27.00" data-title="continuar historia" data-chapter-id="431" data-series-slug="mi-relajante-tienda-de-conveniencia-de-la-academia" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/27.00" aria-label="Capítulo 27, no leído">
+        <span class="chapter-number"><small>CAP</small><b>27</b><span class="ch-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        <span class="chapter-copy">
+          <strong>Capítulo 27</strong>
+          <span class="chapter-meta">
+            <span class="chapter-date" title="10/12/2026">Hace 3 semanas</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="ch-st ch-st-next">Siguiente</span>
+          </span>
+        </span>
+                        <span class="chapter-go"><span>Leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+            <a class="chapter   " data-number="26.00" data-title="continuar historia" data-chapter-id="389" data-series-slug="mi-relajante-tienda-de-conveniencia-de-la-academia" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00" aria-label="Capítulo 26, no leído">
+        <span class="chapter-number"><small>CAP</small><b>26</b><span class="ch-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        <span class="chapter-copy">
+          <strong>Capítulo 26</strong>
+          <span class="chapter-meta">
+            <span class="chapter-date" title="02/12/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="ch-st ch-st-next">Siguiente</span>
+          </span>
+        </span>
+                        <span class="chapter-go"><span>Leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
       </a>
             <a class="chapter   " data-number="25.00" data-title="continuar historia" data-chapter-id="388" data-series-slug="mi-relajante-tienda-de-conveniencia-de-la-academia" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/25.00" aria-label="Capítulo 25, no leído">
         <span class="chapter-number"><small>CAP</small><b>25</b><span class="ch-check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
         <span class="chapter-copy">
           <strong>Capítulo 25</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="27/11/2026">Hace 1 semana</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="27/11/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1394,7 +1439,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 24</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="18/11/2026">Hace 2 semanas</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="18/11/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1405,7 +1450,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 23</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/11/2026">Hace 3 semanas</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/11/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1416,7 +1461,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 22</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="11/11/2026">Hace 3 semanas</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="11/11/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1427,7 +1472,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 21</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="27/10/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="27/10/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1438,7 +1483,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 20</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="20/10/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="20/10/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1449,7 +1494,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 19</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="13/10/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="13/10/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1460,7 +1505,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 18</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="08/10/2026">Hace 1 mes</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="08/10/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1471,7 +1516,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 17</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="28/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="28/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1482,7 +1527,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 16</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="22/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="22/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1493,7 +1538,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 15</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="14/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="14/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1504,7 +1549,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 14</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1515,7 +1560,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 13</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1526,7 +1571,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 12</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1537,7 +1582,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 11</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1548,7 +1593,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 10</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1559,7 +1604,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 9</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1570,7 +1615,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 8</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1581,7 +1626,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 7</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1592,7 +1637,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 6</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1603,7 +1648,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 5</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1614,7 +1659,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 4</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1625,7 +1670,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 3</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1636,7 +1681,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 2</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1647,7 +1692,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <span class="chapter-copy">
           <strong>Capítulo 1</strong>
           <span class="chapter-meta">
-            <span class="chapter-date" title="12/09/2026">Hace 2 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
+            <span class="chapter-date" title="12/09/2026">Hace 3 meses</span>                        <span class="ch-st ch-st-read">Leído</span>
             <span class="ch-st ch-st-next">Siguiente</span>
           </span>
         </span>
@@ -1663,27 +1708,27 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <div class="fx-card fx-cont">
       <div class="fx-cont-bg" aria-hidden="true" style="background-image:url('/uploads/covers/b221d10c5383124d6e1d9dc82dfd5dfa.jpg')"></div>      <h3>Empieza a leer</h3>
       <p>El capítulo 1.00 te está esperando.</p>
-            <a class="fx-btn primary" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00"><span>Comenzar a leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+            <a class="fx-btn primary" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/28.00"><span>Comenzar a leer</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
     </div>
     
   <article class="fx-card fx-rel">
     <div class="fx-card-head"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></span><h2>Obras relacionadas</h2><a class="more" href="/biblioteca">Ver más <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
         <div class="fx-rel-list">
-            <a class="fx-rel-item is-top" href="/obra/elegido-por-una-mujer-al-borde-de-morir-congelada">
+            <a class="fx-rel-item is-top" href="/obra/el-veterano-de-la-academia-rompe-el-juego">
         <span class="rk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg></span>
-        <img src="/uploads/covers/24a8f7abc00096a2f8b29045.png" alt="" loading="lazy">        <span><strong>Elegido por una mujer al borde de morir congelada</strong><small><b>★ 5.0</b></small><span class="bar"><i style="width:100%"></i></span></span>
+        <img src="/uploads/covers/f8274989526a61fc7f841921.png" alt="" loading="lazy">        <span><strong>El veterano de la academia rompe el juego</strong><small>Sin valoraciones</small><span class="bar"><i style="width:0%"></i></span></span>
       </a>
-            <a class="fx-rel-item " href="/obra/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal">
+            <a class="fx-rel-item " href="/obra/el-regreso-del-ultimo-heroe">
         <span class="rk">2</span>
-        <img src="/uploads/covers/71efa12a1426dc9d25e38030.png" alt="" loading="lazy">        <span><strong>¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!</strong><small><b>★ 5.0</b></small><span class="bar"><i style="width:100%"></i></span></span>
+        <img src="/uploads/covers/c67da3c5fcccab7e8864389d.png" alt="" loading="lazy">        <span><strong>El regreso del último héroe</strong><small>Sin valoraciones</small><span class="bar"><i style="width:0%"></i></span></span>
       </a>
-            <a class="fx-rel-item " href="/obra/bishoujo-shika-inai-seitokai-no-gidai-ga-itsumo-ore-na-ken">
+            <a class="fx-rel-item " href="/obra/el-prodigioso-caballero-oscuro-con-tiempo-limitado">
         <span class="rk">3</span>
-        <img src="/uploads/covers/e09daffec26c6bcd44ac5909.jpg" alt="" loading="lazy">        <span><strong>Bishoujo Shika Inai Seitokai no Gidai ga Itsumo Ore na Ken</strong><small>Sin valoraciones</small><span class="bar"><i style="width:0%"></i></span></span>
+        <img src="/uploads/covers/3b5f97493bbae022b20d2582.jpg" alt="" loading="lazy">        <span><strong>El Prodigioso Caballero Oscuro con Tiempo Limitado</strong><small><b>★ 4.9</b></small><span class="bar"><i style="width:98%"></i></span></span>
       </a>
-            <a class="fx-rel-item " href="/obra/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life">
+            <a class="fx-rel-item " href="/obra/desde-los-ojos-de-un-omnisciente">
         <span class="rk">4</span>
-        <img src="/uploads/covers/4761625ab8ea0f8f4a080fa0.jpg" alt="" loading="lazy">        <span><strong>The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life</strong><small>Sin valoraciones</small><span class="bar"><i style="width:0%"></i></span></span>
+        <img src="/uploads/covers/47cbefbc344ca2125d895220.png" alt="" loading="lazy">        <span><strong>Desde los Ojos de un Omnisciente</strong><small>Sin valoraciones</small><span class="bar"><i style="width:0%"></i></span></span>
       </a>
           </div>
       </article>
@@ -1691,7 +1736,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       <div class="fx-oracle-in">
         <div class="kick">✦ ORÁCULO DE LA OBRA ✦</div>
         <h2>¿Qué tan buena es esta historia?</h2>
-        <p class="sub"><b data-rt-pos>100</b>% de valoraciones positivas · <span data-rt-votes>31</span> votos</p>
+        <p class="sub"><b data-rt-pos>100</b>% de valoraciones positivas · <span data-rt-votes>39</span> votos</p>
         <div class="fx-vote">
           <div class="ranking-panel-head"><span>Tu juicio</span><small>Inicia sesión para votar</small></div>
           <div class="ranking-stars-input" data-current="0" data-serie-id="1" role="radiogroup" aria-label="Valorar obra de 1 a 5 estrellas">
@@ -1713,7 +1758,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
 </div>
 <section class="section scan-credit-section" id="scan-credit">
   <div class="scan-credit-card scan-credit-own">
-    <div class="scan-credit-banner" ></div>
+    <div class="scan-credit-banner" style="background-image:linear-gradient(90deg,rgba(8,7,16,.94),rgba(8,7,16,.42)),url('/uploads/covers/scan-972404245c9223a2683a.png')"></div>
     <div class="scan-credit-main">
       <span class="scan-credit-logo"><img src="/uploads/covers/scan-3928fed206fc821f6522.webp" alt="Logo de Omniscient - Scan" loading="lazy"></span>
       <div class="scan-credit-copy"><small>TRADUCCIÓN · EDICIÓN · PUBLICACIÓN</small><h3>Omniscient - Scan</h3><p class="scan-credit-summary"></p></div>
@@ -1741,11 +1786,13 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
          data-user-avatar="/assets/logo.webp" data-user-avatar-gif=""
          data-max-length="1000">
       <div class="comments-top">
-        <div class="comments-title">Conversación <span class="comments-count" id="commentsCount">(106)</span></div>
+        <div class="comments-title">Conversación <span class="comments-count" id="commentsCount">(141)</span></div>
         <div class="comments-controls">
           <select class="comments-select" id="commentsFilter" aria-label="Filtrar comentarios">
             <option value="todos">Toda la historia</option>
             <option value="general">Solo generales</option>
+                          <option value="cap:494">Cap. 28.00</option>
+                          <option value="cap:431">Cap. 27.00</option>
                           <option value="cap:389">Cap. 26.00</option>
                           <option value="cap:388">Cap. 25.00</option>
                           <option value="cap:363">Cap. 24.00</option>
@@ -1781,25 +1828,66 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       </div>
 
       <div class="comments-body">
-                <div class="comment-login-prompt">
-          <span>Inicia sesión para comentar y reaccionar a esta historia.</span>
-          <a href="/login.php">Iniciar sesión</a>
-        </div>
-        
-        <script>window.CV3_IMGS = {"165":{"u":"/uploads/comentarios/202610/a4db2feb6713c076e78bb075.png","w":640,"h":500},"374":{"u":"/uploads/comentarios/202612/c437ca95ca28b4b01ffea242.jpg","w":706,"h":1617},"387":{"u":"/uploads/comentarios/202612/b664604df7ec0bb7070e0097.jpg","w":1170,"h":2137}}; window.CV3_CARTAS = {"165":{"n":"kang geomma","r":"Secreta","k":"secreta","u":"/juego/admin/uploads/cards/65a4b67dd8c84b083d6c.png"}}; window.CV3_REAC = {"165":{"c":{"aplauso":1},"m":[]},"374":{"c":{"asombro":1},"m":[]},"387":{"c":{"fuego":2},"m":[]}};</script>
+                <form class="comment-form" id="commentForm">
+                    <img class="comentario-avatar gif-avatar" src="/assets/logo.webp" data-gif="" alt="">          <div class="comment-form-body">
+            <textarea id="commentInput" maxlength="1000" placeholder="Comparte tu teoría, tu reacción, o simplemente grita con nosotros..."></textarea>
+            <div class="comment-form-options">
+              <select class="comments-select" id="commentTarget" aria-label="Dónde publicar el comentario">
+                <option value="general">💬 Comentario general</option>
+                                  <option value="cap:494">📖 Cap. 28.00</option>
+                                  <option value="cap:431">📖 Cap. 27.00</option>
+                                  <option value="cap:389">📖 Cap. 26.00</option>
+                                  <option value="cap:388">📖 Cap. 25.00</option>
+                                  <option value="cap:363">📖 Cap. 24.00</option>
+                                  <option value="cap:353">📖 Cap. 23.00</option>
+                                  <option value="cap:352">📖 Cap. 22.00</option>
+                                  <option value="cap:319">📖 Cap. 21.00</option>
+                                  <option value="cap:159">📖 Cap. 20.00</option>
+                                  <option value="cap:154">📖 Cap. 19.00</option>
+                                  <option value="cap:149">📖 Cap. 18.00</option>
+                                  <option value="cap:122">📖 Cap. 17.00</option>
+                                  <option value="cap:119">📖 Cap. 16.00</option>
+                                  <option value="cap:102">📖 Cap. 15.00</option>
+                                  <option value="cap:24">📖 Cap. 14.00</option>
+                                  <option value="cap:23">📖 Cap. 13.00</option>
+                                  <option value="cap:22">📖 Cap. 12.00</option>
+                                  <option value="cap:21">📖 Cap. 11.00</option>
+                                  <option value="cap:20">📖 Cap. 10.00</option>
+                                  <option value="cap:19">📖 Cap. 9.00</option>
+                                  <option value="cap:18">📖 Cap. 8.00</option>
+                                  <option value="cap:17">📖 Cap. 7.00</option>
+                                  <option value="cap:16">📖 Cap. 6.00</option>
+                                  <option value="cap:15">📖 Cap. 5.00</option>
+                                  <option value="cap:14">📖 Cap. 4.00</option>
+                                  <option value="cap:13">📖 Cap. 3.00</option>
+                                  <option value="cap:12">📖 Cap. 2.00</option>
+                                  <option value="cap:11">📖 Cap. 1.00</option>
+                              </select>
+            </div>
+            <div class="comment-form-foot">
+              <span class="comment-counter" id="commentCounter">0 / 1000</span>
+              <button type="submit" class="comment-submit" id="commentSubmit" disabled>Publicar comentario</button>
+            </div>
+          </div>
+        </form>
+    <div class="comment-login-prompt">
+      <span>Comentas como <b>Constelación Caída</b>. Inicia sesión para usar tu nombre, subir imágenes y reaccionar.</span>
+      <a href="/login.php">Iniciar sesión</a>
+    </div>
+    <style>#commentsSection[data-logged-in="0"] .cv3-attach{display:none!important}</style>
+    
+        <script>window.CV3_IMGS = {"165":{"u":"/uploads/comentarios/202610/a4db2feb6713c076e78bb075.png","w":640,"h":500},"659":{"u":"/uploads/comentarios/202612/21eef3bb768af6fb0666174d.jpg","w":318,"h":390},"660":{"u":"/uploads/comentarios/202612/ec4ad437f11a5fd2163cbacb.jpg","w":4094,"h":3284},"661":{"u":"/uploads/comentarios/202612/d9c8a13578f581675d4b79f8.jpg","w":4096,"h":2950},"662":{"u":"/uploads/comentarios/202612/c772cf392d5b4e30f801bf23.jpg","w":719,"h":695},"663":{"u":"/uploads/comentarios/202612/0b8dfebf2304d8434383f160.jpg","w":832,"h":1334},"664":{"u":"/uploads/comentarios/202612/354c77f36eb7dc438e21e016.jpg","w":4096,"h":2950},"666":{"u":"/uploads/comentarios/202612/b37cfd9e5923c5ba88052fcd.jpg","w":4096,"h":2950}}; window.CV3_CARTAS = {"165":{"n":"especial 1","r":"M\u00edtica","k":"mitica","u":"/juego/admin/uploads/cards/4e32236fe9d94abcffa4.webp"}}; window.CV3_REAC = {"165":{"c":{"aplauso":1},"m":[]}};</script>
     <div class="comentarios-lista" id="commentsList"><article class="comentario comentario-con-banner comentario-nombre-owner comentario-fijado"
          data-id="165" id="comentario-165" style="--rank-color:#FF007F;--rank-color-2:#FFD700;--banner-img:url('/uploads/banners/banner_1_29fe458cafc11954.png');--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link has-cm-frame" href="/perfil/1" title="Ver perfil de Mrdevour"><img class="comentario-avatar" src="/uploads/avatars/avatar_1_aec0fb4870175522.webp" alt="" loading="lazy"><img class="cm-frame" src="/uploads/marcos/marco_fad9857abf6f1a477e75.webp" alt="" aria-hidden="true" loading="lazy" style="--fh:0.78;--dx:0;--dy:0"></a>
-  <div class="comentario-cuerpo">
+      <a class="comentario-perfil-link comentario-avatar-link has-cm-frame" href="/perfil/1" title="Ver perfil de Mrdevour"><img class="comentario-avatar" src="/uploads/avatars/avatar_1_aec0fb4870175522.webp" alt="" loading="lazy"><img class="cm-frame" src="/uploads/marcos/marco_fad9857abf6f1a477e75.webp" alt="" aria-hidden="true" loading="lazy" style="--fh:0.78;--dx:0;--dy:0"></a>  <div class="comentario-cuerpo">
     <div class="comentario-identidad-bloque">
       <div class="comentario-cabecera">
         <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/1">Mrdevour</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 6</span>
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/1">Mrdevour</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 8</span>
             <span class="comentario-rango-badge"><b class="comentario-rango-icon">♛</b><strong>OWNER</strong></span>            <span class="comentario-pin">📌 Fijado</span>            <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/19.00#comentario-165" title="Ir al capítulo">Cap. 19.00</a>          </div>
         </div>
-        <span class="comentario-fecha">hace 1 mes</span>
+        <span class="comentario-fecha">hace 2 meses</span>
       </div>
     </div>
     <div class="comentario-texto" data-contenido=""></div>
@@ -1812,69 +1900,45 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
         <div class="comentario-respuestas" data-respuestas></div>  </div>
 </article>
 <article class="comentario comentario-nombre-brillo"
-         data-id="408" id="comentario-408" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/348" title="Ver perfil de Kura"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
+         data-id="666" id="comentario-666" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
     <div class="comentario-identidad-bloque">
       <div class="comentario-cabecera">
         <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/348">Kura</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 2</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-408" title="Ir al capítulo">Cap. 26.00</a>          </div>
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/28.00#comentario-666" title="Ir al capítulo">Cap. 28.00</a>          </div>
         </div>
-        <span class="comentario-fecha">hace 1 día</span>
+        <span class="comentario-fecha">hace 2 días</span>
       </div>
     </div>
-    <div class="comentario-texto" data-contenido="Gracias por el cap">Gracias por el cap</div>
+    <div class="comentario-texto" data-contenido="Nueva escla... Digo ayudante del prota :v">Nueva escla... Digo ayudante del prota :v</div>
             <div class="comentario-acciones">
       <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
         <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
-      </button>
-      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
-    </div>
-        <div class="comentario-respuestas" data-respuestas></div>  </div>
-</article>
-<article class="comentario comentario-con-banner comentario-nombre-brillo"
-         data-id="387" id="comentario-387" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--banner-img:url('/uploads/banners/banner_337_02def7c177e9ec39.jpg');--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/337" title="Ver perfil de Otro_lector"><img class="comentario-avatar" src="/uploads/avatars/avatar_337_e4070e5f1e1692cb.jpg" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
-    <div class="comentario-identidad-bloque">
-      <div class="comentario-cabecera">
-        <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/337">Otro_lector</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 4</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-387" title="Ir al capítulo">Cap. 26.00</a>          </div>
-        </div>
-        <span class="comentario-fecha">hace 3 días</span>
-      </div>
-    </div>
-    <div class="comentario-texto" data-contenido="La peligrosa nunca falta">La peligrosa nunca falta</div>
-            <div class="comentario-acciones">
-      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
-        <span class="ci-corazon">♥</span><span class="comentario-like-count">1</span>
       </button>
       <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
     </div>
         <div class="comentario-respuestas" data-respuestas></div>  </div>
 </article>
 <article class="comentario comentario-nombre-brillo"
-         data-id="386" id="comentario-386" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/330" title="Ver perfil de ShizukaJiku"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
+         data-id="664" id="comentario-664" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
     <div class="comentario-identidad-bloque">
       <div class="comentario-cabecera">
         <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/330">ShizukaJiku</a>
-          <div class="comentario-insignias">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
             <span class="comentario-nivel-badge">NIVEL 3</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-386" title="Ir al capítulo">Cap. 26.00</a>          </div>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/27.00#comentario-664" title="Ir al capítulo">Cap. 27.00</a>          </div>
         </div>
-        <span class="comentario-fecha">hace 4 días</span>
+        <span class="comentario-fecha">hace 2 días</span>
       </div>
     </div>
-    <div class="comentario-texto" data-contenido="Si, ya hacia falta un pechugona pelirosa jajaja, muchas gracias por la traduccion">Si, ya hacia falta un pechugona pelirosa jajaja, muchas gracias por la traduccion</div>
+    <div class="comentario-texto" data-contenido="Chica chicle XD
+
+El prota también cayó XD">Chica chicle XD<br />
+<br />
+El prota también cayó XD</div>
             <div class="comentario-acciones">
       <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
         <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
@@ -1883,22 +1947,20 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
     </div>
         <div class="comentario-respuestas" data-respuestas></div>  </div>
 </article>
-<article class="comentario comentario-con-banner comentario-nombre-brillo"
-         data-id="385" id="comentario-385" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--banner-img:url('/uploads/banners/banner_139_29a290c1c455ba03.jpg');--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/139" title="Ver perfil de Joseph304"><img class="comentario-avatar" src="/uploads/avatars/avatar_139_964e4898b9d749c1.png" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
+<article class="comentario comentario-nombre-brillo"
+         data-id="663" id="comentario-663" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
     <div class="comentario-identidad-bloque">
       <div class="comentario-cabecera">
         <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/139">Joseph304</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 2</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-385" title="Ir al capítulo">Cap. 26.00</a>          </div>
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-663" title="Ir al capítulo">Cap. 26.00</a>          </div>
         </div>
-        <span class="comentario-fecha">hace 4 días</span>
+        <span class="comentario-fecha">hace 2 días</span>
       </div>
     </div>
-    <div class="comentario-texto" data-contenido="Cómo en toda obra no puede faltar la waifu pelirosa">Cómo en toda obra no puede faltar la waifu pelirosa</div>
+    <div class="comentario-texto" data-contenido="Y esa rosadita? 🤔🤨">Y esa rosadita? 🤔🤨</div>
             <div class="comentario-acciones">
       <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
         <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
@@ -1907,118 +1969,132 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
     </div>
         <div class="comentario-respuestas" data-respuestas></div>  </div>
 </article>
-<article class="comentario comentario-con-banner comentario-nombre-aura"
-         data-id="384" id="comentario-384" style="--rank-color:#00F5D4;--rank-color-2:#7B2CBF;--banner-img:url('/uploads/banners/banner_255_971a5b13c58edc55.jpg');--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/255" title="Ver perfil de VANSS"><img class="comentario-avatar" src="/uploads/avatars/avatar_255_fe2f8fa0c49e30ca.jpg" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
+<article class="comentario comentario-nombre-brillo"
+         data-id="662" id="comentario-662" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
     <div class="comentario-identidad-bloque">
       <div class="comentario-cabecera">
         <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/255">VANSS</a>
-          <div class="comentario-insignias">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/25.00#comentario-662" title="Ir al capítulo">Cap. 25.00</a>          </div>
+        </div>
+        <span class="comentario-fecha">hace 2 días</span>
+      </div>
+    </div>
+    <div class="comentario-texto" data-contenido="🤙">🤙</div>
+            <div class="comentario-acciones">
+      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
+        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
+      </button>
+      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
+    </div>
+        <div class="comentario-respuestas" data-respuestas></div>  </div>
+</article>
+<article class="comentario comentario-nombre-brillo"
+         data-id="661" id="comentario-661" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
+    <div class="comentario-identidad-bloque">
+      <div class="comentario-cabecera">
+        <div class="comentario-identidad">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/24.00#comentario-661" title="Ir al capítulo">Cap. 24.00</a>          </div>
+        </div>
+        <span class="comentario-fecha">hace 2 días</span>
+      </div>
+    </div>
+    <div class="comentario-texto" data-contenido="Aunque sea la hermana XD">Aunque sea la hermana XD</div>
+            <div class="comentario-acciones">
+      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
+        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
+      </button>
+      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
+    </div>
+        <div class="comentario-respuestas" data-respuestas></div>  </div>
+</article>
+<article class="comentario comentario-nombre-brillo"
+         data-id="660" id="comentario-660" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
+    <div class="comentario-identidad-bloque">
+      <div class="comentario-cabecera">
+        <div class="comentario-identidad">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/23.00#comentario-660" title="Ir al capítulo">Cap. 23.00</a>          </div>
+        </div>
+        <span class="comentario-fecha">hace 2 días</span>
+      </div>
+    </div>
+    <div class="comentario-texto" data-contenido="El prota entrando sin saber que hacer XD">El prota entrando sin saber que hacer XD</div>
+            <div class="comentario-acciones">
+      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
+        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
+      </button>
+      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
+    </div>
+        <div class="comentario-respuestas" data-respuestas></div>  </div>
+</article>
+<article class="comentario comentario-nombre-brillo"
+         data-id="659" id="comentario-659" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
+    <div class="comentario-identidad-bloque">
+      <div class="comentario-cabecera">
+        <div class="comentario-identidad">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/22.00#comentario-659" title="Ir al capítulo">Cap. 22.00</a>          </div>
+        </div>
+        <span class="comentario-fecha">hace 2 días</span>
+      </div>
+    </div>
+    <div class="comentario-texto" data-contenido="No duró nada...
+Vales pa pura vrg hija de...">No duró nada...<br />
+Vales pa pura vrg hija de...</div>
+            <div class="comentario-acciones">
+      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
+        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
+      </button>
+      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
+    </div>
+        <div class="comentario-respuestas" data-respuestas></div>  </div>
+</article>
+<article class="comentario comentario-nombre-brillo"
+         data-id="658" id="comentario-658" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/421" title="Ver perfil de Deam_blottler"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
+    <div class="comentario-identidad-bloque">
+      <div class="comentario-cabecera">
+        <div class="comentario-identidad">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/421">Deam_blottler</a>          <div class="comentario-insignias">
+            <span class="comentario-nivel-badge">NIVEL 3</span>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/21.00#comentario-658" title="Ir al capítulo">Cap. 21.00</a>          </div>
+        </div>
+        <span class="comentario-fecha">hace 2 días</span>
+      </div>
+    </div>
+    <div class="comentario-texto" data-contenido="Está bien salado xdd">Está bien salado xdd</div>
+            <div class="comentario-acciones">
+      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
+        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
+      </button>
+      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
+    </div>
+        <div class="comentario-respuestas" data-respuestas></div>  </div>
+</article>
+<article class="comentario comentario-nombre-aura"
+         data-id="513" id="comentario-513" style="--rank-color:#00F5D4;--rank-color-2:#7B2CBF;--comment-name-color:#A95CFF;">
+      <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/205" title="Ver perfil de REY ONI"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>  <div class="comentario-cuerpo">
+    <div class="comentario-identidad-bloque">
+      <div class="comentario-cabecera">
+        <div class="comentario-identidad">
+                    <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/205">REY ONI</a>          <div class="comentario-insignias">
             <span class="comentario-nivel-badge">NIVEL 8</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">◈</b><strong>Observador</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-384" title="Ir al capítulo">Cap. 26.00</a>          </div>
+            <span class="comentario-rango-badge"><b class="comentario-rango-icon">◈</b><strong>Observador</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/28.00#comentario-513" title="Ir al capítulo">Cap. 28.00</a>          </div>
         </div>
         <span class="comentario-fecha">hace 4 días</span>
       </div>
     </div>
-    <div class="comentario-texto" data-contenido="Nueva waffle y al parecer con ella vendran nuevos problemas JAJAJA. Pobre el mc al parecer no tendra tranquilidad 😭😭😂">Nueva waffle y al parecer con ella vendran nuevos problemas JAJAJA. Pobre el mc al parecer no tendra tranquilidad 😭😭😂</div>
-            <div class="comentario-acciones">
-      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
-        <span class="ci-corazon">♥</span><span class="comentario-like-count">1</span>
-      </button>
-      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
-    </div>
-        <div class="comentario-respuestas" data-respuestas></div>  </div>
-</article>
-<article class="comentario comentario-nombre-brillo"
-         data-id="383" id="comentario-383" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/335" title="Ver perfil de norius"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
-    <div class="comentario-identidad-bloque">
-      <div class="comentario-cabecera">
-        <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/335">norius</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 3</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/26.00#comentario-383" title="Ir al capítulo">Cap. 26.00</a>          </div>
-        </div>
-        <span class="comentario-fecha">hace 4 días</span>
-      </div>
-    </div>
-    <div class="comentario-texto" data-contenido="Me pido a la de pelo rosado :v">Me pido a la de pelo rosado :v</div>
-            <div class="comentario-acciones">
-      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
-        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
-      </button>
-      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
-    </div>
-        <div class="comentario-respuestas" data-respuestas></div>  </div>
-</article>
-<article class="comentario comentario-con-banner comentario-nombre-brillo"
-         data-id="374" id="comentario-374" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--banner-img:url('/uploads/banners/banner_337_02def7c177e9ec39.jpg');--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/337" title="Ver perfil de Otro_lector"><img class="comentario-avatar" src="/uploads/avatars/avatar_337_e4070e5f1e1692cb.jpg" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
-    <div class="comentario-identidad-bloque">
-      <div class="comentario-cabecera">
-        <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/337">Otro_lector</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 4</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/25.00#comentario-374" title="Ir al capítulo">Cap. 25.00</a>          </div>
-        </div>
-        <span class="comentario-fecha">hace 5 días</span>
-      </div>
-    </div>
-    <div class="comentario-texto" data-contenido="Mala idea">Mala idea</div>
-            <div class="comentario-acciones">
-      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
-        <span class="ci-corazon">♥</span><span class="comentario-like-count">1</span>
-      </button>
-      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
-    </div>
-        <div class="comentario-respuestas" data-respuestas></div>  </div>
-</article>
-<article class="comentario comentario-nombre-brillo"
-         data-id="361" id="comentario-361" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/330" title="Ver perfil de ShizukaJiku"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
-    <div class="comentario-identidad-bloque">
-      <div class="comentario-cabecera">
-        <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/330">ShizukaJiku</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 3</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/25.00#comentario-361" title="Ir al capítulo">Cap. 25.00</a>          </div>
-        </div>
-        <span class="comentario-fecha">hace 6 días</span>
-      </div>
-    </div>
-    <div class="comentario-texto" data-contenido="Como que ya no hay mas caaaaps, noooooooooo">Como que ya no hay mas caaaaps, noooooooooo</div>
-            <div class="comentario-acciones">
-      <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
-        <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
-      </button>
-      <button type="button" class="comentario-btn" data-accion="responder">Responder</button>                              <button type="button" class="comentario-btn comentario-btn-muted" data-accion="copiar" title="Copiar enlace al comentario">Enlace</button>
-    </div>
-        <div class="comentario-respuestas" data-respuestas></div>  </div>
-</article>
-<article class="comentario comentario-nombre-brillo"
-         data-id="357" id="comentario-357" style="--rank-color:#A0AEC0;--rank-color-2:#E2E8F0;--comment-name-color:#A95CFF;">
-    <a class="comentario-perfil-link comentario-avatar-link" href="/perfil/335" title="Ver perfil de norius"><img class="comentario-avatar" src="/assets/logo.webp" alt="" loading="lazy"></a>
-  <div class="comentario-cuerpo">
-    <div class="comentario-identidad-bloque">
-      <div class="comentario-cabecera">
-        <div class="comentario-identidad">
-          <a class="comentario-perfil-link comentario-autor-nombre" href="/perfil/335">norius</a>
-          <div class="comentario-insignias">
-            <span class="comentario-nivel-badge">NIVEL 3</span>
-            <span class="comentario-rango-badge"><b class="comentario-rango-icon">✦</b><strong>Lector del Archivo</strong></span>                        <a class="comentario-contexto" href="/obra/mi-relajante-tienda-de-conveniencia-de-la-academia/capitulo/25.00#comentario-357" title="Ir al capítulo">Cap. 25.00</a>          </div>
-        </div>
-        <span class="comentario-fecha">hace 6 días</span>
-      </div>
-    </div>
-    <div class="comentario-texto" data-contenido="Tocará esperar más migajas :v">Tocará esperar más migajas :v</div>
+    <div class="comentario-texto" data-contenido="Hahaha nueva escla....ayudante">Hahaha nueva escla....ayudante</div>
             <div class="comentario-acciones">
       <button type="button" class="comentario-like" data-accion="like" title="Me gusta" aria-label="Me gusta">
         <span class="ci-corazon">♥</span><span class="comentario-like-count"></span>
@@ -2425,7 +2501,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
   window.cv3Hooks = { params: () => scopePayload(), reload: () => recargar(true) };
 
   const form = document.getElementById('commentForm');
-  if (form && loggedIn) {
+  if (form) {
     const input = document.getElementById('commentInput');
     const counter = document.getElementById('commentCounter');
     const submitBtn = document.getElementById('commentSubmit');
@@ -2484,7 +2560,7 @@ body.sb-lite .sb-scrim{background:rgba(5,2,12,.72)}
       try { await navigator.clipboard.writeText(url.toString()); showToast('Enlace copiado.'); } catch(e) { showToast(url.toString()); } return;
     }
     if (accion === 'responder') {
-      if (!loggedIn) { showToast('Inicia sesión para responder.'); return; }
+      
       const yaAbierto = articulo.querySelector(':scope > .comentario-cuerpo > .comment-reply-form'); if (yaAbierto) { yaAbierto.remove(); return; }
       const cuerpo = articulo.querySelector(':scope > .comentario-cuerpo'); const respuestas = cuerpo.querySelector(':scope > .comentario-respuestas');
       const wrap = document.createElement('div'); wrap.className = 'comment-reply-form';
@@ -2628,7 +2704,7 @@ button.scan-team{font:inherit;text-align:left;width:100%;cursor:pointer}
 <div class="sm-ov" id="smOv" aria-hidden="true"><div class="sm" id="sm" role="dialog" aria-modal="true" aria-labelledby="smName"></div></div>
 <script>
 (function(){
- var DATA=[{"nombre":"Omniscient - Scan","own":true,"logo":"/uploads/covers/scan-3928fed206fc821f6522.webp","banner":"","desc":"","links":{"Sitio web":"","Discord":"","Facebook":"","Instagram":""},"rangos":[],"total":26}]||[];
+ var DATA=[{"nombre":"Omniscient - Scan","own":true,"logo":"/uploads/covers/scan-3928fed206fc821f6522.webp","banner":"/uploads/covers/scan-972404245c9223a2683a.png","desc":"","links":{"Sitio web":"","Discord":"","Facebook":"","Instagram":""},"rangos":[],"total":28}]||[];
  var ov=document.getElementById('smOv'),box=document.getElementById('sm'),last=null;
  if(!ov||!box)return;
  var ICON={
@@ -2668,7 +2744,7 @@ button.scan-team{font:inherit;text-align:left;width:100%;cursor:pointer}
 })();
 </script>
 <script>
-window.OBRA_BUSCADOR = [{"t":"Elegido por una mujer al borde de morir congelada","u":"/obra/elegido-por-una-mujer-al-borde-de-morir-congelada","p":"/uploads/covers/24a8f7abc00096a2f8b29045.png","c":0},{"t":"¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!","u":"/obra/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal","p":"/uploads/covers/71efa12a1426dc9d25e38030.png","c":0},{"t":"Bishoujo Shika Inai Seitokai no Gidai ga Itsumo Ore na Ken","u":"/obra/bishoujo-shika-inai-seitokai-no-gidai-ga-itsumo-ore-na-ken","p":"/uploads/covers/e09daffec26c6bcd44ac5909.jpg","c":0},{"t":"The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life","u":"/obra/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life","p":"/uploads/covers/4761625ab8ea0f8f4a080fa0.jpg","c":0},{"t":"El loco yerno del Gran Duque del Norte","u":"/obra/el-loco-yerno-del-gran-duque-del-norte","p":"/uploads/covers/a0e8ec3a43ee45660cd5e43d.webp","c":0},{"t":"Mi relajante tienda de conveniencia de la academia.","u":"/obra/mi-relajante-tienda-de-conveniencia-de-la-academia","p":"/uploads/covers/b221d10c5383124d6e1d9dc82dfd5dfa.jpg","c":1},{"t":"El Slime Estrella del Streaming","u":"/obra/el-slime-estrella-del-streaming","p":"/uploads/covers/343db6cf8846502484d812f4.webp","c":0},{"t":"El héroe regresa por millonésima vez.","u":"/obra/el-heroe-regresa-por-millonesima-vez","p":"/uploads/covers/bbf8d5e1d32732daebeffef7.png","c":0},{"t":"¡Bienvenidos a Happy Real Estate!","u":"/obra/bienvenidos-a-happy-real-estate","p":"/uploads/covers/a35531ef8fb3e361dd0de70e.png","c":0},{"t":"El villano loco recupera la cordura.","u":"/obra/el-villano-loco-recupera-la-cordura","p":"/uploads/covers/0e7cf2903a9ae0fddbbafe16.png","c":0},{"t":"El Prodigioso Caballero Oscuro con Tiempo Limitado","u":"/obra/el-prodigioso-caballero-oscuro-con-tiempo-limitado","p":"/uploads/covers/60baf30b74fad03373a77e97.jpg","c":0},{"t":"¡Me vi inmerso en un manga desconocido!","u":"/obra/me-vi-inmerso-en-un-manga-desconocido","p":"/uploads/covers/ae5bdbd432cd86cfb57f76a1.png","c":0},{"t":"Tras romper nuestros lazos, todas mis invocaciones se convirtieron en criaturas oscuras.","u":"/obra/tras-romper-nuestros-lazos-todas-mis-invocaciones-se-convirtieron-en-criaturas-oscuras","p":"/uploads/covers/dcb1dab282e76f386bb49133.png","c":0},{"t":"Reencarne como un villano menor en mi mundo de juego favorito!","u":"/obra/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito","p":"/uploads/covers/57650cda20070db4afda06e4.jpg","c":0},{"t":"Rey usurero de Murim","u":"/obra/rey-usurero-de-murim","p":"/uploads/covers/5e660ca7d1d19d074bfd9a92.png","c":0},{"t":"Genio Invocador De La Academia De Nigromantes","u":"/obra/genio-invocador-de-la-academia-de-nigromantes","p":"/uploads/covers/125d0a4c16f00714e14f5ab6.png","c":0},{"t":"Todos los heroes son mis enemigos: El desertor escolar; vence a todos con su habilidad de barrera y se venga.","u":"/obra/todos-los-heroes-son-mis-enemigos-el-desertor-escolar-vence-a-todos-con-su-habilidad-de-barrera-y-se-venga","p":"/uploads/covers/591905d4bce8d5a528447c10.jpg","c":0},{"t":"mi posesión se convirtió en una historia de fantasmas","u":"/obra/mi-posesion-se-convirtio-en-una-historia-de-fantasmas","p":"/uploads/covers/f9c6cc7a498631e3589782dd.jpg","c":0},{"t":"Secuestre a la Hija Menor del Clan Tang de Sichuan","u":"/obra/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan","p":"/uploads/covers/49640f59b98b9ae641411b16.png","c":0},{"t":"Shark","u":"/obra/prueba","p":"/uploads/covers/1e8b0ac90380a17241daf64842f8f1f8.png","c":0},{"t":"¡Mi avatar se esta convirtiendo en el jefe final!!","u":"/obra/mi-avatar-se-esta-convirtiendo-en-el-jefe-final","p":"/uploads/covers/1c8183a459d89811c629fbaa.jpg","c":0}];
+window.OBRA_BUSCADOR = [{"t":"El veterano de la academia rompe el juego","u":"/obra/el-veterano-de-la-academia-rompe-el-juego","p":"/uploads/covers/f8274989526a61fc7f841921.png","c":0},{"t":"El regreso del último héroe","u":"/obra/el-regreso-del-ultimo-heroe","p":"/uploads/covers/c67da3c5fcccab7e8864389d.png","c":0},{"t":"El Prodigioso Caballero Oscuro con Tiempo Limitado","u":"/obra/el-prodigioso-caballero-oscuro-con-tiempo-limitado","p":"/uploads/covers/3b5f97493bbae022b20d2582.jpg","c":0},{"t":"Desde los Ojos de un Omnisciente","u":"/obra/desde-los-ojos-de-un-omnisciente","p":"/uploads/covers/47cbefbc344ca2125d895220.png","c":0},{"t":"Villain To Kill","u":"/obra/villain-to-kill","p":"/uploads/covers/55428366232624fc20d11a68.webp","c":0},{"t":"El maestro de la espada de sashimi de la Academia","u":"/obra/el-maestro-de-la-espada-de-sashimi-de-la-academia","p":"/uploads/covers/568a06648060b50adb4af0f0.png","c":0},{"t":"Un marin espacial con una ventana de estado","u":"/obra/un-marin-espacial-con-una-ventana-de-estado","p":"/uploads/covers/scan-5dea4834a8a3dd83a163.webp","c":0},{"t":"Relaciones Entrelazadas","u":"/obra/relaciones-entrelazadas","p":"/uploads/covers/scan-85396e6fd4d6cb482db1.webp","c":0},{"t":"El abogado que ve a través de las caras","u":"/obra/el-abogado-que-ve-a-traves-de-las-caras","p":"/uploads/covers/de68457e50953497cee4e7d3.jpg","c":0},{"t":"¡¿Me converti en el amo del rey demonio mas debil!?","u":"/obra/me-converti-en-el-amo-del-rey-demonio-mas-debil","p":"/uploads/covers/ff267633cbdb90a3d6e6c569.webp","c":0},{"t":"Caperucita Y El Lobo.","u":"/obra/caperucita-y-el-lobo","p":"/uploads/covers/99698ff7f75286989af5d3a3.png","c":0},{"t":"Supremacía de la Supervivencia","u":"/obra/supremacia-de-la-supervivencia","p":"/uploads/covers/a05b10ec72d9a6894acdbdb1.webp","c":0},{"t":"Elegido por una mujer al borde de morir congelada","u":"/obra/elegido-por-una-mujer-al-borde-de-morir-congelada","p":"/uploads/covers/24a8f7abc00096a2f8b29045.png","c":0},{"t":"¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!","u":"/obra/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal","p":"/uploads/covers/71efa12a1426dc9d25e38030.png","c":0},{"t":"Bishoujo Shika Inai Seitokai no Gidai ga Itsumo Ore na Ken","u":"/obra/bishoujo-shika-inai-seitokai-no-gidai-ga-itsumo-ore-na-ken","p":"/uploads/covers/e09daffec26c6bcd44ac5909.jpg","c":0},{"t":"The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life","u":"/obra/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life","p":"/uploads/covers/4761625ab8ea0f8f4a080fa0.jpg","c":0},{"t":"El loco yerno del Gran Duque del Norte","u":"/obra/el-loco-yerno-del-gran-duque-del-norte","p":"/uploads/covers/a0e8ec3a43ee45660cd5e43d.webp","c":0},{"t":"Mi relajante tienda de conveniencia de la academia.","u":"/obra/mi-relajante-tienda-de-conveniencia-de-la-academia","p":"/uploads/covers/b221d10c5383124d6e1d9dc82dfd5dfa.jpg","c":1},{"t":"El Slime Estrella del Streaming","u":"/obra/el-slime-estrella-del-streaming","p":"/uploads/covers/343db6cf8846502484d812f4.webp","c":0},{"t":"El héroe regresa por millonésima vez.","u":"/obra/el-heroe-regresa-por-millonesima-vez","p":"/uploads/covers/bbf8d5e1d32732daebeffef7.png","c":0},{"t":"¡Bienvenidos a Happy Real Estate!","u":"/obra/bienvenidos-a-happy-real-estate","p":"/uploads/covers/a35531ef8fb3e361dd0de70e.png","c":0},{"t":"El villano loco recupera la cordura.","u":"/obra/el-villano-loco-recupera-la-cordura","p":"/uploads/covers/0e7cf2903a9ae0fddbbafe16.png","c":0},{"t":"¡Me vi inmerso en un manga desconocido!","u":"/obra/me-vi-inmerso-en-un-manga-desconocido","p":"/uploads/covers/ae5bdbd432cd86cfb57f76a1.png","c":0},{"t":"Tras romper nuestros lazos, todas mis invocaciones se convirtieron en criaturas oscuras.","u":"/obra/tras-romper-nuestros-lazos-todas-mis-invocaciones-se-convirtieron-en-criaturas-oscuras","p":"/uploads/covers/dcb1dab282e76f386bb49133.png","c":0},{"t":"Reencarne como un villano menor en mi mundo de juego favorito!","u":"/obra/reencarne-como-un-villano-menor-en-mi-mundo-de-juego-favorito","p":"/uploads/covers/57650cda20070db4afda06e4.jpg","c":0},{"t":"Rey usurero de Murim","u":"/obra/rey-usurero-de-murim","p":"/uploads/covers/5e660ca7d1d19d074bfd9a92.png","c":0},{"t":"Genio Invocador De La Academia De Nigromantes","u":"/obra/genio-invocador-de-la-academia-de-nigromantes","p":"/uploads/covers/125d0a4c16f00714e14f5ab6.png","c":0},{"t":"Todos los heroes son mis enemigos: El desertor escolar; vence a todos con su habilidad de barrera y se venga.","u":"/obra/todos-los-heroes-son-mis-enemigos-el-desertor-escolar-vence-a-todos-con-su-habilidad-de-barrera-y-se-venga","p":"/uploads/covers/591905d4bce8d5a528447c10.jpg","c":0},{"t":"mi posesión se convirtió en una historia de fantasmas","u":"/obra/mi-posesion-se-convirtio-en-una-historia-de-fantasmas","p":"/uploads/covers/f9c6cc7a498631e3589782dd.jpg","c":0},{"t":"Secuestre a la Hija Menor del Clan Tang de Sichuan","u":"/obra/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan","p":"/uploads/covers/49640f59b98b9ae641411b16.png","c":0},{"t":"Shark","u":"/obra/prueba","p":"/uploads/covers/1e8b0ac90380a17241daf64842f8f1f8.png","c":0},{"t":"¡Mi avatar se esta convirtiendo en el jefe final!!","u":"/obra/mi-avatar-se-esta-convirtiendo-en-el-jefe-final","p":"/uploads/covers/1c8183a459d89811c629fbaa.jpg","c":0}];
 (() => {
   const DATA = (window.OBRA_BUSCADOR || []).map(o => Object.assign({ n: norm(o.t) }, o));
   function norm(v){ return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }

@@ -185,39 +185,6 @@ impl Description {
         self.add(text.map(|text| text.trim().to_owned()));
     }
 
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
-            return;
-        };
-        self.add_inline(Some(format!(
-            "**{}:** {}",
-            escape_markdown(label),
-            escape_markdown(value)
-        )));
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if !title.is_empty() && !seen.contains(&title) {
-                seen.push(title);
-            }
-        }
-        if seen.is_empty() {
-            return;
-        }
-        let items = seen
-            .iter()
-            .map(|title| format!("- {}", escape_markdown(title)))
-            .collect::<Vec<_>>()
-            .join("\n");
-        self.add(Some(format!(
-            "**{}:**\n{items}",
-            escape_markdown("Alternative Names")
-        )));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             return None;
@@ -254,15 +221,11 @@ mod tests {
     }
 
     #[test]
-    fn description_joins_info_and_fields_on_one_line() {
+    fn description_joins_info_on_one_line() {
         let mut description = Description::new();
         description.info([Some("3 books"), Some("English")]);
-        description.field("Circle", Some("JMoz"));
-        description.field("Characters", Some("  "));
-        assert_eq!(
-            description.build(),
-            Some("3 books · English · **Circle:** JMoz".to_owned())
-        );
+
+        assert_eq!(description.build(), Some("3 books · English".to_owned()));
     }
 
     #[test]
@@ -271,15 +234,5 @@ mod tests {
         description.info([None, Some(" ")]);
         description.markdown(Some("   "));
         assert!(description.build().is_none());
-    }
-
-    #[test]
-    fn alt_titles_are_a_list_without_repeats() {
-        let mut description = Description::new();
-        description.alt_titles(&["Peach".to_owned(), "Peach".to_owned()]);
-        assert_eq!(
-            description.build(),
-            Some("**Alternative Names:**\n- Peach".to_owned())
-        );
     }
 }

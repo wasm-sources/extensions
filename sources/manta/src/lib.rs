@@ -461,7 +461,7 @@ fn to_details(series: &Series<Details>, lang: &str) -> SManga {
         title: details.title.as_ref().map(|t| t.as_string(lang)),
         thumbnail_url: (!cover.is_empty()).then_some(cover),
         description: Some(details.description.as_string()),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genre: None,
         genres,
         artist: (!artists.is_empty()).then(|| artists.join(", ")),
         author: (!writers.is_empty()).then(|| writers.join(", ")),

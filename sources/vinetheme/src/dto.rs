@@ -7,11 +7,9 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 use url::Url;
 
-use crate::description::{Markdown, html_text};
+use crate::description::Markdown;
 
 const COMIC_TYPES: [&str; 4] = ["MANHWA", "MANHUA", "MANGA", "WEBTOON"];
-const LOCKED_ICON: &str = "\u{1F512}";
-const UNLOCKED_ICON: &str = "\u{1F513}";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -210,7 +208,8 @@ fn status_code(status: &str) -> i32 {
         "ONGOING" => 1,
         "COMPLETED" => 2,
         "HIATUS" => 6,
-        "DROPPED" | "CANCELLED" | "DISCONTINUED" => 5,
+        "DROPPED" => 7,
+        "CANCELLED" | "DISCONTINUED" => 5,
         "UPCOMING" => 8,
         _ => 0,
     }
@@ -331,8 +330,9 @@ impl MangaDto {
                 .and_then(|cover| base.join(cover).ok())
                 .map(|url| url.to_string()),
             author,
-            description: self.description_markdown(),
-            genre: self.genre_text(),
+            description: self.description_markdown(base),
+            genre: None,
+            genres: self.genres_list(),
             original_language,
             alt_titles,
             rating,
@@ -343,7 +343,7 @@ impl MangaDto {
         }
     }
 
-    fn genre_text(&self) -> Option<String> {
+    fn genres_list(&self) -> Vec<String> {
         let mut genres = Vec::new();
         if !self.kind.trim().is_empty() {
             genres.push(to_label(&self.kind));
@@ -358,19 +358,11 @@ impl MangaDto {
         genres.extend(self.tags.iter().map(GenreDto::display_name));
         let mut seen = HashSet::new();
         genres.retain(|genre| seen.insert(genre.clone()));
-        if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        }
+        genres
     }
 
-    fn description_markdown(&self) -> Option<String> {
+    fn description_markdown(&self, base: &Url) -> Option<String> {
         let mut md = Markdown::default();
-        md.rating(
-            (self.rating > 0.0).then_some(self.rating / 2.0),
-            self.rating_count,
-        );
         let mut info = Vec::new();
         if self.is_hot {
             info.push("Featured".to_owned());
@@ -384,21 +376,12 @@ impl MangaDto {
         for text in &info {
             md.info(text);
         }
-        md.field("Type", &to_label(&self.kind));
-        md.field("Origin", &to_label(&self.origin));
         md.separator();
         if let Some(description) = &self.description {
-            md.description(&html_text(description));
+            let rendered =
+                ext_common::markdown::html_to_markdown(description, base.as_str(), false);
+            md.description_raw(&rendered);
         }
-        let title = self.title.to_lowercase();
-        let aliases: Vec<String> = self
-            .original_title
-            .iter()
-            .chain(self.aliases.iter())
-            .filter(|alias| alias.trim().to_lowercase() != title)
-            .cloned()
-            .collect();
-        md.alt_titles(&aliases);
         md.build()
     }
 }
@@ -434,13 +417,7 @@ impl ChapterDto {
         } else {
             ContentAccess::Open
         };
-        let name = if self.is_locked {
-            format!("{LOCKED_ICON} {title}")
-        } else if coin_price != 0 {
-            format!("{UNLOCKED_ICON} {title}")
-        } else {
-            title
-        };
+        let name = title;
         let memo = [
             ("id".to_owned(), Value::String(self.id.clone())),
             ("slug".to_owned(), Value::String(manga_slug.to_owned())),
@@ -455,7 +432,8 @@ impl ChapterDto {
             chapter_number: self.chapter_number(),
             number: Some(chapter_number_string(self.number)),
             content_access,
-            scanlator: team.map(str::to_owned),
+            scanlator: None,
+            scanlators: team.map(str::to_owned).into_iter().collect(),
             date_upload: self
                 .published_at
                 .as_deref()
@@ -497,7 +475,7 @@ mod tests {
     }
 
     #[test]
-    fn locked_chapters_get_a_lock_icon() {
+    fn locked_chapters_set_content_access() {
         let chapter = ChapterDto {
             id: "c1".to_owned(),
             number: 15.0,
@@ -508,7 +486,8 @@ mod tests {
             cover_image: None,
         };
         let converted = chapter.to_schapter("slug", None, "https://example.com");
-        assert_eq!(converted.name, format!("{LOCKED_ICON} Chapter 15"));
+        assert_eq!(converted.name, "Chapter 15");
+        assert_eq!(converted.content_access, ContentAccess::Locked);
         assert_eq!(converted.chapter_number, 15.0);
         assert_eq!(
             converted.memo.get("number"),

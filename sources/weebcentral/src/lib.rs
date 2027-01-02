@@ -158,7 +158,7 @@ impl Weebcentral {
         let thumbnail_url = source_img(left)?;
         let author = join_texts(&select_links(left, &["author"], "span > a")?);
         let genres = select_links(left, &["tag", "type"], "a")?;
-        let genre = join_texts(&genres);
+
         let status = first_status_text(left).map_or(UNKNOWN_STATUS, |text| parse_status(&text));
 
         let title = right
@@ -171,39 +171,25 @@ impl Weebcentral {
         let alternate = inner_items_with_strong(right, &["associated name"])?;
         let trackers = select_trackers(&doc)?;
 
-        let mut description = String::new();
+        let mut description = ext_common::markdown::MarkdownDescription::default();
         if let Some(summary) = list_items_with_strong(right, &["description"])?
             .into_iter()
             .next()
             && let Some(node) = summary.select(&selector("p")?).next()
         {
-            description.push_str(&jsoup_text(node).replace("NOTE: ", "\n\nNOTE: "));
+            description.description_html(&node.inner_html(), base.as_str(), false);
         }
-        if !related.is_empty() {
-            description.push_str("\n\nRelated Series(s):");
-            for series in related {
-                if let Some(link) = series.select(&selector("a")?).next() {
-                    let relation = series
-                        .select(&selector("span")?)
-                        .next()
-                        .map_or_else(String::new, jsoup_text);
-                    let line = format!(
-                        "\n- [{}]({}) {}",
-                        jsoup_text(link),
-                        abs_url(&base, link, "href"),
-                        relation
-                    );
-                    description.push_str(line.trim_end());
-                }
-            }
-        }
+        let anchor = selector("a")?;
+        let links: Vec<_> = related
+            .into_iter()
+            .filter_map(|series| {
+                let link = series.select(&anchor).next()?;
+                Some((jsoup_text(series), abs_url(&base, link, "href")))
+            })
+            .collect();
+        description.links(&links, "Related");
         let alt_titles = alternate.iter().copied().map(jsoup_text).collect();
-        if !alternate.is_empty() {
-            description.push_str("\n\nAssociated Name(s):");
-            for name in alternate {
-                let _formatted = write!(description, "\n- {}", jsoup_text(name));
-            }
-        }
+
         let external_links: Vec<_> = trackers
             .iter()
             .map(|(label, url)| ext_common::api::ExternalLink {
@@ -212,12 +198,6 @@ impl Weebcentral {
                 language: None,
             })
             .collect();
-        if !trackers.is_empty() {
-            description.push_str("\n\nTracker(s):");
-            for (name, href) in trackers {
-                let _formatted = write!(description, "\n- [{name}]({href})");
-            }
-        }
 
         let location = document_location(&doc, &response_url)?;
 
@@ -226,7 +206,7 @@ impl Weebcentral {
             title: Some(title),
             thumbnail_url,
             author: Some(author),
-            genre: Some(genre),
+
             genres,
             alt_titles,
             original_language: select_links(left, &["type"], "a")?
@@ -237,7 +217,7 @@ impl Weebcentral {
                 external_links.iter().map(|link| link.url.as_str()),
             ),
             external_links,
-            description: Some(description),
+            description: description.build(),
             status,
             initialized: true,
             ..SManga::default()
@@ -405,7 +385,7 @@ fn parse_chapter_list(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceErr
             url,
             chapter_number: -1.0,
             scanlators: vec![if official { "Official" } else { "Unknown" }.to_owned()],
-            scanlator: Some(if official { "Official" } else { "Unknown" }.to_owned()),
+
             date_upload,
             memo: Map::new(),
             ..Default::default()
@@ -756,7 +736,9 @@ impl Source for Weebcentral {
         } else {
             manga
         };
-        updated.initialized = true;
+        if fetch_details {
+            updated.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: updated,
             chapters,

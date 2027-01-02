@@ -164,11 +164,7 @@ fn parse_doctruyen3q_details(
         .select(&status_sel)
         .next()
         .map_or(STATUS_UNKNOWN, |el| parse_status(&jsoup_text(el)));
-    let genre = doc
-        .select(&genre_sel)
-        .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
+    let genres = doc.select(&genre_sel).map(jsoup_text).collect();
     let thumbnail_url = doc
         .select(&img_sel)
         .next()
@@ -179,22 +175,16 @@ fn parse_doctruyen3q_details(
         author: Some(author),
         description: Some(description),
         status,
-        genre: Some(genre),
+        genre: None,
+        genres,
         thumbnail_url,
         ..SManga::default()
     })
 }
 
-fn build_description(
-    info: ElementRef<'_>,
-    base: &Url,
-    other_name_label: &str,
-    other_name_css: &str,
-    placeholder: Option<&str>,
-) -> Result<Option<String>, SourceError> {
+fn build_description(info: ElementRef<'_>, base: &Url) -> Result<Option<String>, SourceError> {
     let shortened_sel = parse_selector("div.detail-content div.shortened > *")?;
     let para_sel = parse_selector("div.detail-content p")?;
-    let other_sel = parse_selector(other_name_css)?;
 
     let mut parts: Vec<String> = info
         .select(&shortened_sel)
@@ -207,14 +197,6 @@ fn build_description(
             .map(|el| crate::markdown::to_markdown(el, base, false))
             .filter(|s| !s.trim().is_empty())
             .collect();
-    }
-    let other_name = info
-        .select(&other_sel)
-        .next()
-        .map(jsoup_text)
-        .filter(|s| !s.is_empty() && placeholder.is_none_or(|p| s != p));
-    if let Some(other) = other_name {
-        parts.push(format!("**{other_name_label}:** {other}"));
     }
     if parts.is_empty() {
         Ok(None)
@@ -262,27 +244,25 @@ pub(crate) fn parse_details(
             .collect::<Vec<_>>()
             .join(" ");
         manga.status = parse_status(&status_text);
-        manga.genre = Some(
-            info.select(&genre_sel)
-                .map(jsoup_text)
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+        manga.genre = None;
+        manga.genres = info.select(&genre_sel).map(jsoup_text).collect();
         manga.thumbnail_url = info
             .select(&img_sel)
             .next()
             .and_then(|img| image_or_null(base, img));
-        let strings = i18n::for_lang(&site.lang);
         if site.has_quirk(Quirk::Raw18DetailsAndStatus) {
             apply_raw18_details(doc, &mut manga)?;
         } else if site.has_quirk(Quirk::BlKomikStatusAndSort) {
-            manga.description = build_description(
-                info,
-                base,
-                strings.other_name,
-                "li.othername p.col-xs-8",
-                Some(BLKOMIK_PLACEHOLDER),
-            )?;
+            let other_sel = parse_selector("li.othername p.col-xs-8")?;
+            if let Some(alt) = info
+                .select(&other_sel)
+                .next()
+                .map(jsoup_text)
+                .filter(|s| !s.trim().is_empty() && s != BLKOMIK_PLACEHOLDER)
+            {
+                manga.alt_titles = vec![alt];
+            }
+            manga.description = build_description(info, base)?;
         } else {
             let other_sel = parse_selector("h2.other-name")?;
             if let Some(alt) = info
@@ -293,8 +273,7 @@ pub(crate) fn parse_details(
             {
                 manga.alt_titles = vec![alt];
             }
-            manga.description =
-                build_description(info, base, strings.other_name, "h2.other-name", None)?;
+            manga.description = build_description(info, base)?;
         }
     }
     Ok(manga)
@@ -410,6 +389,7 @@ pub(crate) fn parse_chapters(
             url: strip_domain(href),
             name: jsoup_text(link),
             date_upload: parse_date(&date_text, now_ms, site),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -521,10 +501,6 @@ pub(crate) fn parse_pages(doc: &Html, base: &Url, site: &Site) -> Result<Vec<Pag
     Ok(pages)
 }
 
-#[expect(
-    dead_code,
-    reason = "The genre parser is reserved for sites with genre filters"
-)]
 pub(crate) fn parse_genres(
     doc: &Html,
     site: &Site,

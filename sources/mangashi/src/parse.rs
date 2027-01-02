@@ -165,7 +165,7 @@ pub(crate) fn parse_manga_details(
             })
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
-        genre: Some(genre),
+        genre: None,
         status,
         initialized: true,
         ..SManga::default()

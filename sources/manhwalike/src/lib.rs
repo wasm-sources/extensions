@@ -124,12 +124,10 @@ impl Manhwalike {
             .map(text)
             .map(|s| s.strip_prefix("by").unwrap_or(&s).trim().to_owned())
             .filter(|s| !s.is_empty());
-        manga.genre = Some(
-            doc.select(&css("ul.mt-dhero__genres a")?)
-                .map(text)
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+        manga.genres = doc
+            .select(&css("ul.mt-dhero__genres a")?)
+            .map(text)
+            .collect();
         manga.thumbnail_url = doc
             .select(&css("figure.mt-dhero__cover img")?)
             .next()
@@ -158,7 +156,7 @@ impl Manhwalike {
             desc.push(format!("Alternative names: {}", text(e)));
         }
         manga.initialized = true;
-        manga.description = Some(desc.join("\n\n"));
+        manga.description = (!desc.is_empty()).then(|| desc.join("\n\n"));
         let name = css(".mt-clist__name")?;
         let time = css("time")?;
         let chapters = doc

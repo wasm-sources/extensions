@@ -88,7 +88,7 @@ pub(crate) fn to_smanga(category: &WpCategory, cover: Option<String>) -> SManga 
         artist: None,
         author: None,
         description: None,
-        genre: Some(GENRES.join(", ")),
+        genres: GENRES.iter().map(|v| (*v).to_owned()).collect(),
         status: 0,
         thumbnail_url: cover,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -128,6 +128,7 @@ pub(crate) fn chapters(markers: Vec<WpPostMarker>, category_id: i32) -> Vec<SCha
             SChapter {
                 url: marker.id.to_string(),
                 name: unescape(&marker.title.rendered),
+                number: Some((index + 1).to_string()),
                 chapter_number: chapter_number(index),
                 scanlator: None,
                 date_upload: parse_wp_date(&marker.date),

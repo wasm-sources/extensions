@@ -456,7 +456,7 @@ impl Source for Manhwa210 {
                 }),
             genres: links_text(info_row(&doc, "Genres"))
                 .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-            genre: links_text(info_row(&doc, "Genres")),
+            genre: None,
             status,
             description: description(&doc)?,
             initialized: true,

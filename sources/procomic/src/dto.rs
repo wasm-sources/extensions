@@ -73,13 +73,6 @@ fn capitalized(s: &str) -> String {
         .next()
         .map_or_else(String::new, |c| c.to_uppercase().chain(chars).collect())
 }
-fn count(n: u64) -> String {
-    if n < 1000 {
-        n.to_string()
-    } else {
-        format!("{},{:03}", count(n / 1000), n % 1000)
-    }
-}
 
 impl Content {
     pub(crate) fn readable(&self) -> bool {
@@ -120,9 +113,7 @@ impl Content {
         genres.extend(meta.genres.unwrap_or_default());
         genres.extend(meta.tags.unwrap_or_default());
         let mut description = MarkdownDescription::default();
-        if let Some(n) = self.favorites_count {
-            description.info(&format!("🔖 {}", count(n)));
-        }
+
         description.description_text(
             meta.descriptions
                 .as_ref()
@@ -131,13 +122,19 @@ impl Content {
                 .or(self.description.as_deref())
                 .unwrap_or_default(),
         );
+        let main_title = self.title.trim().to_lowercase();
+        let mut seen = std::collections::HashSet::new();
         let titles = meta
             .original_title
             .into_iter()
             .chain(meta.alt_titles.unwrap_or_default())
-            .filter(|s| !s.trim().eq_ignore_ascii_case(self.title.trim()))
+            .filter(|s| {
+                !s.trim().is_empty()
+                    && s.trim().to_lowercase() != main_title
+                    && seen.insert(s.trim().to_owned())
+            })
             .collect::<Vec<_>>();
-        description.alt_titles(&titles, "Alternative Names");
+
         SManga {
             url: self.id.to_string(),
             title: Some(self.title),
@@ -157,7 +154,7 @@ impl Content {
             author: meta.author.and_then(names),
             artist: meta.artist.and_then(names),
             description: description.build(),
-            genre: Some(genres.join(", ")),
+
             genres,
             status: match self.progress.as_deref().map(str::trim) {
                 Some("مستمر") => 1,
@@ -227,7 +224,7 @@ impl Chapter {
             return None;
         }
         let number = self.number;
-        let mut name = format!("\u{200f}{}الفصل {number}", if locked { "🔒 " } else { "" });
+        let mut name = format!("\u{200f}الفصل {number}");
         if let Some(t) = self.title.filter(|t| !t.trim().is_empty() && t != &number) {
             name.push_str(" \u{200f}- ");
             name.push_str(&t);
@@ -256,7 +253,7 @@ impl Chapter {
                 .and_then(|s| DateTime::parse_from_rfc3339(&s).ok())
                 .map_or(0, |d| d.timestamp_millis()),
             scanlators: self.translator.iter().cloned().collect(),
-            scanlator: self.translator,
+
             memo: [
                 ("slug".into(), slug.into()),
                 ("number".into(), number.into()),

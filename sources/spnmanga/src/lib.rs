@@ -320,10 +320,11 @@ impl SpnManga {
             .map(jsoup_text)
             .map_or_default(|text| {
                 text.split(" · ")
+                    .filter(|alt| !alt.eq_ignore_ascii_case(&title))
                     .map(str::to_owned)
                     .collect::<Vec<String>>()
             });
-        let description = description(synopsis.as_deref(), &alt_titles);
+        let description = description(synopsis.as_deref());
         Ok(SManga {
             title: Some(title),
             thumbnail_url,
@@ -331,7 +332,7 @@ impl SpnManga {
             artist: meta_value(detail, "Art"),
             original_language,
             alt_titles,
-            genre: Some(genres.join(", ")).filter(|genre| !genre.is_empty()),
+
             genres,
             status,
             description,
@@ -633,33 +634,10 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-fn description(text: Option<&str>, alt_titles: &[String]) -> Option<String> {
-    let mut sections: Vec<String> = Vec::new();
-    if let Some(text) = text.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(escape_markdown(text));
-    }
-    let titles: Vec<String> = {
-        let mut seen: Vec<String> = Vec::new();
-        for title in alt_titles {
-            let title = title.trim();
-            if !title.is_empty() && !seen.iter().any(|known| known == title) {
-                seen.push(title.to_owned());
-            }
-        }
-        seen
-    };
-    if !titles.is_empty() {
-        let lines: Vec<String> = titles
-            .iter()
-            .map(|title| format!("- {}", escape_markdown(title)))
-            .collect();
-        sections.push(format!(
-            "**{}:**\n{}",
-            escape_markdown("Alternative Names"),
-            lines.join("\n")
-        ));
-    }
-    Some(sections.join("\n\n")).filter(|description| !description.is_empty())
+fn description(text: Option<&str>) -> Option<String> {
+    text.map(str::trim)
+        .filter(|t| !t.is_empty())
+        .map(escape_markdown)
 }
 
 #[async_trait]
@@ -732,11 +710,18 @@ impl Source for SpnManga {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        previous: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        self.fetch_update(&manga).await
+        let mut update = self.fetch_update(&manga).await?;
+        if !fetch_details {
+            update.manga = manga;
+        }
+        if !fetch_chapters {
+            update.chapters = previous;
+        }
+        Ok(update)
     }
 
     async fn urls(
@@ -852,15 +837,8 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_join_the_synopsis_and_the_alt_titles() {
-        let built = description(
-            Some("  Story  "),
-            &[" A ".to_owned(), "B".to_owned(), "A".to_owned()],
-        );
-        assert_eq!(
-            built.unwrap_or_default(),
-            "Story\n\n**Alternative Names:**\n- A\n- B"
-        );
-        assert_eq!(description(None, &[]), None);
+    fn descriptions_trim_the_synopsis() {
+        assert_eq!(description(Some("  Story  ")).as_deref(), Some("Story"));
+        assert_eq!(description(None), None);
     }
 }

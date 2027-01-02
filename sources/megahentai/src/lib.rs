@@ -213,20 +213,33 @@ impl Source for MegaHentai {
     }
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
-        let (doc, base) = self
-            .get_doc(&format!("{BASE_URL}/ler/{}/", chapter.url))
-            .await?;
-        let img_sel = selector("#content.cap > img")?;
-        Ok(doc
-            .select(&img_sel)
-            .enumerate()
-            .map(|(index, img)| Page {
-                index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: String::new(),
-                image_url: Some(abs_url(&base, img, "src")),
-                music_key: None,
-            })
-            .collect())
+        let chapter_url = format!("{BASE_URL}/ler/{}/", chapter.url);
+        let token = {
+            let (doc, base) = self.get_doc(&chapter_url).await?;
+            let Some(link) = doc
+                .select(&selector("#content.cap > a[href*=token]")?)
+                .next()
+            else {
+                return chapter_images(&doc, &base);
+            };
+            let url = Url::parse(&abs_url(&base, link, "href"))
+                .map_err(|err| SourceError::Other(err.to_string()))?;
+            url.query_pairs()
+                .find(|(key, _)| key == "a")
+                .and_then(|(_, target)| base.join(&target).ok())
+                .and_then(|target| {
+                    target
+                        .query_pairs()
+                        .find(|(key, _)| key == "token")
+                        .map(|(_, token)| token.into_owned())
+                })
+                .ok_or_else(|| SourceError::Other("missing chapter token".into()))?
+        };
+        let mut url =
+            Url::parse(&chapter_url).map_err(|err| SourceError::Other(err.to_string()))?;
+        url.query_pairs_mut().append_pair("token", &token);
+        let (doc, base) = self.get_doc(url.as_str()).await?;
+        chapter_images(&doc, &base)
     }
 
     async fn image_url(&self, _page: &Page) -> Result<String, SourceError> {
@@ -416,14 +429,11 @@ fn parse_details(doc: &Html, base: &Url, old: &SManga) -> Result<SManga, SourceE
         .to_owned();
     let author = data_info_links(header, "Autor")?;
     let artist = data_info_links(header, "Artista")?;
-    let genre = join_texts(header.select(&genre_sel));
+    let genres = header.select(&genre_sel).map(text).collect();
     let status = status_of(header)?;
     let mut description = MarkdownBuilder::new();
     description.description_html(header.select(&sinopse_sel).next(), base, false);
-    description.alt_titles(
-        header.select(&alt_sel).map(text).collect::<Vec<_>>(),
-        "Nomes alternativos",
-    );
+
     Ok(SManga {
         url: old.url.clone(),
         title: Some(title),
@@ -433,7 +443,7 @@ fn parse_details(doc: &Html, base: &Url, old: &SManga) -> Result<SManga, SourceE
             .and_then(|img| image_url(base, img)),
         author,
         artist,
-        genre,
+        genres,
         status,
         alt_titles: header.select(&alt_sel).map(text).collect(),
         description: description.build(),
@@ -525,6 +535,20 @@ fn script_data(doc: &Html) -> Result<Option<String>, SourceError> {
         return Ok(None);
     };
     Ok(graph.graph.into_iter().find_map(|node| node.date_modified))
+}
+
+fn chapter_images(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
+    let img_sel = selector("#content.cap > img")?;
+    Ok(doc
+        .select(&img_sel)
+        .enumerate()
+        .map(|(index, img)| Page {
+            index: i32::try_from(index).unwrap_or(i32::MAX),
+            url: String::new(),
+            image_url: Some(abs_url(base, img, "src")),
+            music_key: None,
+        })
+        .collect())
 }
 
 #[cfg(test)]

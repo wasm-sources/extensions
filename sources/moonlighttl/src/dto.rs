@@ -182,12 +182,11 @@ impl SeriesDto {
                 alt_titles.push(trimmed.to_owned());
             }
         }
-        let genre = self
+        let genres: Vec<String> = self
             .genders
             .iter()
-            .map(|entry| entry.gender.name.as_str())
-            .collect::<Vec<_>>()
-            .join(", ");
+            .map(|entry| entry.gender.name.clone())
+            .collect();
         let author = self
             .authors
             .iter()
@@ -206,7 +205,8 @@ impl SeriesDto {
             thumbnail_url: self.thumbnail.clone(),
             description,
             alt_titles,
-            genre: Some(genre),
+            genre: None,
+            genres,
             author: Some(author),
             artist: Some(artist),
             initialized: true,
@@ -233,6 +233,7 @@ impl ChapterDto {
             url: format!("{series_path}/{series_slug}/{}", self.slug),
             name,
             date_upload: parse_iso_instant(&self.date),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         }
     }
@@ -318,6 +319,6 @@ mod tests {
         assert_eq!(details.alt_titles, vec!["Alt".to_owned()]);
         assert_eq!(details.author.as_deref(), Some(""));
         assert_eq!(details.artist.as_deref(), Some(""));
-        assert_eq!(details.genre.as_deref(), Some(""));
+        assert_eq!(details.genre, None);
     }
 }

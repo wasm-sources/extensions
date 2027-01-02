@@ -17,10 +17,15 @@ struct SvelteResponse {
 
 #[derive(Deserialize)]
 struct SvelteNode {
-    #[serde(rename = "type")]
-    kind: String,
     #[serde(default)]
     data: Option<Vec<Value>>,
+    #[serde(default)]
+    error: Option<SvelteError>,
+}
+
+#[derive(Deserialize)]
+struct SvelteError {
+    message: String,
 }
 
 pub(crate) struct SvelteData {
@@ -102,36 +107,13 @@ impl SvelteData {
             .map_or(0, |dt| dt.timestamp_millis())
     }
 
-    pub(crate) fn to_manga(
-        &self,
-        series_obj: &Map<String, Value>,
-        base_url: &str,
-        cdn_url: Option<&str>,
-    ) -> Option<SManga> {
-        let name = self.resolve_string(series_obj, "name")?;
-        let slug = self.resolve_string(series_obj, "slug")?;
-        let image_path = self.resolve_string(series_obj, "image").unwrap_or_default();
-
-        Some(SManga {
-            url: format!("/manga/{slug}"),
-            title: Some(name),
-            thumbnail_url: Some(resolve_image_url(&image_path, base_url, cdn_url)),
-            ..SManga::default()
-        })
-    }
-
-    pub(crate) fn to_manga_list(
-        &self,
-        indices: &[Value],
-        base_url: &str,
-        cdn_url: Option<&str>,
-    ) -> Vec<SManga> {
+    pub(crate) fn to_manga_list(&self, indices: &[Value], base_url: &str) -> Vec<SManga> {
         indices
             .iter()
             .filter_map(|el| {
                 let idx = value_as_index(el)?;
                 let obj = self.get_object(idx)?;
-                self.to_manga(obj, base_url, cdn_url)
+                self.parse_manga_details(obj, base_url)
             })
             .collect()
     }
@@ -140,10 +122,22 @@ impl SvelteData {
         &self,
         series_obj: &Map<String, Value>,
         base_url: &str,
-        cdn_url: Option<&str>,
     ) -> Option<SManga> {
-        let mut manga = self.to_manga(series_obj, base_url, cdn_url)?;
-        manga.description = self.resolve_string(series_obj, "description");
+        let name = self.resolve_string(series_obj, "name")?;
+        let slug = self.resolve_string(series_obj, "slug")?;
+        let thumbnail_url = self
+            .resolve_string(series_obj, "image")
+            .and_then(|image| resolve_upload_url(&image, base_url));
+        let mut manga = SManga {
+            url: format!("/manga/{slug}"),
+            title: Some(name),
+            thumbnail_url,
+            ..SManga::default()
+        };
+        manga.description = self
+            .resolve_string(series_obj, "description")
+            .map(|d| ext_common::markdown::escape_markdown(d.trim()))
+            .filter(|d| !d.trim().is_empty());
         manga.status = match self.resolve_int(series_obj, "status") {
             Some(1) => STATUS_ONGOING,
             Some(2) => STATUS_COMPLETED,
@@ -152,7 +146,7 @@ impl SvelteData {
         };
 
         if let Some(cat_array) = self.resolve_array(series_obj, "resolvedCategories") {
-            let genres: Vec<String> = cat_array
+            manga.genres = cat_array
                 .iter()
                 .filter_map(|el| {
                     let idx = value_as_index(el)?;
@@ -160,18 +154,16 @@ impl SvelteData {
                     self.resolve_string(obj, "title")
                 })
                 .collect();
-            manga.genre = Some(genres.join(", "));
         }
 
         let title = manga.title.as_deref().unwrap_or_default();
         let mut alt_titles = Vec::new();
         for key in ["nameNative", "nameRomaji"] {
-            if let Some(alt) = self.resolve_string(series_obj, key)
-                && !alt.trim().is_empty()
-                && alt != title
-                && !alt_titles.contains(&alt)
-            {
-                alt_titles.push(alt);
+            if let Some(raw) = self.resolve_string(series_obj, key) {
+                let alt = raw.trim().to_owned();
+                if !alt.is_empty() && alt != title.trim() && !alt_titles.contains(&alt) {
+                    alt_titles.push(alt);
+                }
             }
         }
         manga.alt_titles = alt_titles;
@@ -185,7 +177,12 @@ impl SvelteData {
             .resolve_f64(series_obj, "point")
             .and_then(|point| rating_from_scale(point, 10.0, None));
         let mut extra_info = Vec::new();
-        if let Some(release_date) = self.resolve_string(series_obj, "releaseDate") {
+        let release_date = self.resolve_string(series_obj, "releaseDate").or_else(|| {
+            self.resolve_array(series_obj, "releaseDate")
+                .and_then(|arr| arr.get(1))
+                .and_then(primitive_content)
+        });
+        if let Some(release_date) = release_date {
             let year: String = release_date.chars().take(4).collect();
             if !year.trim().is_empty() {
                 extra_info.push(ExtraInfo {
@@ -236,6 +233,7 @@ impl SvelteData {
                     name.push_str(order);
                 }
                 if let Some(cn) = &chap_name
+                    && !cn.trim().is_empty()
                     && chap_order.as_deref() != Some(cn.as_str())
                 {
                     if !name.is_empty() {
@@ -247,13 +245,20 @@ impl SvelteData {
                     name.push_str("Bölüm");
                 }
 
-                let number = chap_order
+                let order_val = chap_order
                     .as_deref()
-                    .and_then(|order| order.parse::<f64>().ok())
-                    .map(chapter_number_string);
+                    .and_then(|order| order.parse::<f64>().ok());
+                #[expect(
+                    clippy::as_conversions,
+                    clippy::cast_possible_truncation,
+                    reason = "SChapter.chapter_number is f32"
+                )]
+                let chapter_number = order_val.map_or(-1.0, |v| v as f32);
+                let number = order_val.map(chapter_number_string);
                 Some(SChapter {
                     url: format!("/manga/{series_slug}/{slug}"),
                     name,
+                    chapter_number,
                     number,
                     date_upload: self.resolve_date(chap_obj, "createdDate"),
                     ..SChapter::default()
@@ -289,13 +294,16 @@ impl SvelteData {
 pub(crate) fn parse_svelte_root(body: &str) -> Result<Option<SvelteData>, SourceError> {
     let response: SvelteResponse = serde_json::from_str(body)
         .map_err(|error| SourceError::Other(format!("invalid svelte json: {error}")))?;
-    let Some(data) = response.nodes.and_then(|nodes| {
-        nodes
-            .into_iter()
-            .rev()
-            .find(|node| node.kind == "data")
-            .and_then(|node| node.data)
-    }) else {
+    let Some(last) = response
+        .nodes
+        .and_then(|nodes| nodes.into_iter().next_back())
+    else {
+        return Ok(None);
+    };
+    let Some(data) = last.data else {
+        if let Some(err) = last.error {
+            return Err(SourceError::Other(err.message));
+        }
         return Ok(None);
     };
     let svelte = SvelteData { array: data };
@@ -305,11 +313,23 @@ pub(crate) fn parse_svelte_root(body: &str) -> Result<Option<SvelteData>, Source
     Ok(Some(svelte))
 }
 
+fn resolve_upload_url(image_path: &str, base_url: &str) -> Option<String> {
+    let upload_base = format!("{}/upload/", base_url.trim_end_matches('/'));
+    let parsed = url::Url::parse(&upload_base).ok()?;
+    let rel = image_path.strip_prefix('/').unwrap_or(image_path);
+    parsed.join(rel).ok().map(String::from)
+}
+
 pub(crate) fn resolve_image_url(image_path: &str, base_url: &str, cdn_url: Option<&str>) -> String {
+    let base = cdn_url.unwrap_or(base_url);
+    if let Ok(parsed) = url::Url::parse(base)
+        && let Ok(joined) = parsed.join(image_path)
+    {
+        return joined.into();
+    }
     if image_path.starts_with("http") {
         return image_path.to_owned();
     }
-    let base = cdn_url.unwrap_or(base_url);
     let base_img_url = base.strip_suffix('/').unwrap_or(base);
     let path = image_path.strip_prefix('/').unwrap_or(image_path);
     format!("{base_img_url}/{path}")

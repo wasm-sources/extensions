@@ -3,7 +3,6 @@ mod wasm;
 
 mod markdown;
 
-use std::collections::HashSet;
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
@@ -331,26 +330,6 @@ fn markdown_sections(sections: &[String]) -> Option<String> {
     )
 }
 
-fn alt_titles_section(titles: &[String]) -> Option<String> {
-    let mut seen = HashSet::new();
-    let items: Vec<String> = titles
-        .iter()
-        .map(|title| title.trim())
-        .filter(|title| !title.is_empty())
-        .filter(|title| seen.insert((*title).to_owned()))
-        .map(markdown::escape_markdown)
-        .collect();
-    if items.is_empty() {
-        return None;
-    }
-    let mut out = String::from("**Alternative Names:**");
-    for item in &items {
-        out.push_str("\n- ");
-        out.push_str(item);
-    }
-    Some(out)
-}
-
 fn series_to_manga(
     series: &SeriesDto,
     path: &str,
@@ -359,7 +338,6 @@ fn series_to_manga(
     base: &Url,
     status: i32,
 ) -> SManga {
-    let genre = series.genre.join(", ");
     let mut sections = Vec::new();
     if let Some(schedule) = schedule.map(str::trim).filter(|fact| !fact.is_empty()) {
         sections.push(markdown::escape_markdown(schedule));
@@ -367,15 +345,13 @@ fn series_to_manga(
     if let Some(synopsis) = synopsis {
         sections.push(element_to_markdown(synopsis, base));
     }
-    if let Some(titles) = alt_titles_section(&series.alternate_name) {
-        sections.push(titles);
-    }
+
     SManga {
         url: path.to_owned(),
         title: Some(series.name.clone()),
         thumbnail_url: series.image.clone(),
         author: series.author.as_ref().map(|author| author.name.clone()),
-        genre: (!genre.is_empty()).then_some(genre),
+        genres: series.genre.clone(),
         alt_titles: series.alternate_name.clone(),
         description: markdown_sections(&sections),
         status,

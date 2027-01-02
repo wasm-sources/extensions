@@ -16,8 +16,6 @@ use serde::de::{MapAccess, Visitor};
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::markdown::escape_markdown_syntax;
-
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://tinyview.com";
@@ -303,11 +301,7 @@ impl Panel {
             .title
             .clone()
             .ok_or_else(|| SourceError::Other("java.lang.NullPointerException: null".to_owned()))?;
-        let name = if self.show_to.as_deref() == Some(SUBSCRIBERS_ONLY) {
-            format!("🔒 {}", title.trim())
-        } else {
-            title.trim().to_owned()
-        };
+        let name = title.trim().to_owned();
         Ok(SChapter {
             url,
             name,
@@ -317,6 +311,7 @@ impl Panel {
                 reason = "SChapter.chapter_number is f32"
             )]
             chapter_number: number as f32,
+            number: Some(number.to_string()),
             content_access: if self.show_to.as_deref() == Some(SUBSCRIBERS_ONLY) {
                 ext_common::api::ContentAccess::Locked
             } else {
@@ -356,44 +351,12 @@ fn capitalize(value: &str) -> String {
 }
 
 fn build_description(comic: &Comic, base: &Url) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(description) = &comic.description
-        && let Some(rendered) = markdown::render(description, base)
-    {
-        let trimmed = rendered.trim();
-        if !trimmed.is_empty() {
-            sections.push(trimmed.to_owned());
-        }
-    }
-    let items: Vec<(String, String)> = comic
-        .links
-        .0
-        .iter()
-        .map(|(site, link)| (capitalize(site), link.clone()))
-        .filter(|(_, link)| !link.is_empty())
-        .collect();
-    if !items.is_empty() {
-        let lines: Vec<String> = items
-            .iter()
-            .map(|(text, url)| {
-                format!(
-                    "- [{}]({})",
-                    escape_markdown_syntax(text),
-                    markdown::encode_url(url)
-                )
-            })
-            .collect();
-        sections.push(format!(
-            "**{}:**\n{}",
-            escape_markdown_syntax("Links"),
-            lines.join("\n")
-        ));
-    }
-    if sections.is_empty() {
-        None
-    } else {
-        Some(sections.join("\n\n"))
-    }
+    comic
+        .description
+        .as_ref()
+        .and_then(|s| markdown::render(s, base))
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
 }
 
 #[async_trait]

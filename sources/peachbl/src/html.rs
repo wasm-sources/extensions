@@ -29,10 +29,6 @@ pub(crate) fn jsoup_text(element: ElementRef<'_>) -> String {
     normalize_whitespace(&raw)
 }
 
-pub(crate) fn joined_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
-    elements.map(jsoup_text).collect::<Vec<_>>().join(", ")
-}
-
 pub(crate) fn doc_base_url(doc: &Html, response_url: &str) -> Result<Url, SourceError> {
     let parsed = Url::parse(response_url)
         .map_err(|error| SourceError::Other(format!("invalid url {response_url}: {error}")))?;

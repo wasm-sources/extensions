@@ -357,7 +357,7 @@ impl MMRCMS {
 
         let mut author = None;
         let mut artist = None;
-        let mut genre = None;
+        let mut genres = Vec::new();
         let mut status = STATUS_UNKNOWN;
 
         let a_sel = sel("a")?;
@@ -370,13 +370,7 @@ impl MMRCMS {
             } else if DETAIL_ARTIST.contains(&key) {
                 artist = next.map(jsoup_text).filter(|s| !s.is_empty());
             } else if DETAIL_GENRE.contains(&key) {
-                let g: Vec<String> =
-                    next.map_or_default(|dd| dd.select(&a_sel).map(jsoup_text).collect());
-                genre = if g.is_empty() {
-                    None
-                } else {
-                    Some(g.join(", "))
-                };
+                genres = next.map_or_default(|dd| dd.select(&a_sel).map(jsoup_text).collect());
             } else if DETAIL_STATUS.contains(&key) {
                 let st = next.map(|dd| jsoup_text(dd).to_lowercase());
                 status = match st.as_deref() {
@@ -407,12 +401,7 @@ impl MMRCMS {
                         .map(jsoup_text)
                         .filter(|s| !s.is_empty());
                 } else if DETAIL_GENRE.contains(&key) {
-                    let g: Vec<String> = h3.select(&div_a_sel).map(jsoup_text).collect();
-                    genre = if g.is_empty() {
-                        None
-                    } else {
-                        Some(g.join(", "))
-                    };
+                    genres = h3.select(&div_a_sel).map(jsoup_text).collect();
                 } else if DETAIL_STATUS.contains(&key) {
                     let st = h3.select(&div_text_sel).next().map(jsoup_text);
                     status = match st.as_deref() {
@@ -431,7 +420,8 @@ impl MMRCMS {
             author,
             artist,
             description,
-            genre,
+            genre: None,
+            genres,
             status,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -503,7 +493,8 @@ impl MMRCMS {
             author: Some(authors.join(", ")),
             artist: None,
             description,
-            genre: Some(genres.join(", ")),
+            genre: None,
+            genres,
             status,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -534,6 +525,7 @@ impl MMRCMS {
                     name: self.clean_chapter_name(&manga_title, &ch_name),
                     date_upload: parse_mmrcms_date(date_str.as_deref(), true),
                     chapter_number: -1.0,
+                    number: Some("nan".to_owned()),
                     scanlator: None,
                     memo: Map::new(),
                     ..Default::default()
@@ -559,6 +551,7 @@ impl MMRCMS {
                 name: self.clean_chapter_name(&manga_title, &jsoup_text(wrapper)),
                 date_upload: parse_mmrcms_date(date_str.as_deref(), false),
                 chapter_number: -1.0,
+                number: Some("nan".to_owned()),
                 scanlator: None,
                 memo: Map::new(),
                 ..Default::default()

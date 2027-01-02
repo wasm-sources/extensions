@@ -52,37 +52,6 @@ fn escape_syntax(text: &str) -> String {
     out
 }
 
-fn escape_block(line: &str) -> String {
-    let mut chars = line.chars();
-    let Some(first) = chars.next() else {
-        return String::new();
-    };
-    let rest: String = chars.collect();
-    let marker = match first {
-        '>' | '#' | '~' | '=' | '|' | ':' => true,
-        '-' | '+' => rest.is_empty() || rest.starts_with(' ') || rest.starts_with('\t'),
-        _ => false,
-    };
-    if marker {
-        format!("\\{first}{rest}")
-    } else {
-        line.to_owned()
-    }
-}
-
-#[must_use]
-pub(crate) fn escape_markdown(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for (index, line) in text.split('\n').enumerate() {
-        if index > 0 {
-            out.push('\n');
-        }
-        let line = line.trim_start_matches([' ', '\t']);
-        out.push_str(&escape_block(&escape_syntax(line)));
-    }
-    out
-}
-
 fn normalize_text(raw: &str) -> String {
     let mut out = String::with_capacity(raw.len());
     let mut leading = false;
@@ -389,14 +358,5 @@ mod tests {
             to_markdown(element, &base),
             "**bold** [link](https://example.org/x)"
         );
-    }
-
-    #[test]
-    fn escape_markdown_keeps_text_plain() {
-        assert_eq!(
-            escape_markdown("JINX：ジンクス Vận xui"),
-            "JINX：ジンクス Vận xui"
-        );
-        assert_eq!(escape_markdown("## heading"), "\\## heading");
     }
 }

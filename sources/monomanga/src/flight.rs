@@ -48,23 +48,11 @@ fn json_at(stream: &str, start: usize) -> Option<(Value, usize)> {
     None
 }
 
-fn skip_binary_chunk(stream: &str, start: usize) -> usize {
-    let rest = &stream[start + 1..];
-    let Some(comma) = rest.find(',') else {
-        return stream.len();
-    };
-    let Ok(byte_len) = usize::from_str_radix(&rest[..comma], 16) else {
-        return stream.len();
-    };
-    let content_start = start + 1 + comma + 1;
-    let mut consumed = 0usize;
-    for (offset, ch) in stream[content_start..].char_indices() {
-        if consumed >= byte_len {
-            return content_start + offset;
-        }
-        consumed += ch.len_utf8();
-    }
-    stream.len()
+fn text_chunk(stream: &str, start: usize) -> Option<(&str, usize)> {
+    let (header, body) = stream.get(start.checked_add(1)?..)?.split_once(',')?;
+    let size = usize::from_str_radix(header, 16).ok()?;
+    let text = body.get(..size)?;
+    Some((text, stream.len() - body.len() + size))
 }
 
 #[must_use]
@@ -83,7 +71,7 @@ fn parse(stream: &str) -> Payloads {
         let id_end = pos + colon;
         let id = &stream[pos..id_end];
         if id.is_empty() || !id.bytes().all(|byte| byte.is_ascii_hexdigit()) {
-            pos += 1;
+            pos += stream[pos..].chars().next().map_or(1, char::len_utf8);
             continue;
         }
         pos = id_end + 1;
@@ -91,7 +79,11 @@ fn parse(stream: &str) -> Payloads {
             break;
         }
         if bytes.get(pos) == Some(&b'T') {
-            pos = skip_binary_chunk(stream, pos);
+            let Some((text, end)) = text_chunk(stream, pos) else {
+                break;
+            };
+            payloads.chunks.insert(id.to_owned(), text.to_owned());
+            pos = end;
             continue;
         }
         match json_at(stream, pos) {
@@ -100,7 +92,7 @@ fn parse(stream: &str) -> Payloads {
                 payloads.rows.push(value);
                 pos = end;
             }
-            None => pos += 1,
+            None => pos += stream[pos..].chars().next().map_or(1, char::len_utf8),
         }
     }
     payloads
@@ -249,10 +241,17 @@ mod tests {
     }
 
     #[test]
-    fn ignores_binary_chunks() {
+    fn reads_models_after_text_chunks() {
         let body = "0:T4,abcd\n1:{\"k\":1}\n";
         let payloads = from_rsc(body);
         assert!(payloads.find(&|value| value.get("k").is_some()).is_some());
+    }
+
+    #[test]
+    fn resolves_utf8_text_chunks_by_byte_length() {
+        let payloads = from_rsc("0:{\"summary\":\"$4c\"}\n4c:T4,猫!\n");
+        let found = payloads.find(&|value| value.get("summary").is_some());
+        assert_eq!(found, Some(serde_json::json!({"summary":"猫!"})));
     }
 
     #[test]

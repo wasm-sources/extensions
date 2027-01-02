@@ -136,8 +136,6 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
         && !alt.trim().is_empty()
     {
         manga.alt_titles = vec![alt.clone()];
-        description.push('\n');
-        let _formatted = write!(description, "Nom alternatif: {alt}");
     }
     manga.description = Some(description.trim().to_owned());
 
@@ -147,7 +145,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
     {
         genres.push(kind.clone());
     }
-    manga.genre = Some(genres.join(", "));
+    manga.genre = None;
     manga.genres = genres;
 
     manga.status = match infos.get("statut").map(|s| s.to_lowercase()).as_deref() {
@@ -189,6 +187,7 @@ pub(crate) fn parse_chapters(
             url: to_chapter_slug(href, manga_path, legacy_paths),
             name,
             date_upload: parse_chapter_date(date_title, now_ms),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }

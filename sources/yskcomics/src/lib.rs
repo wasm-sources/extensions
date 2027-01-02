@@ -12,7 +12,7 @@ use ext_common::api::{
 };
 use ext_common::metadata::{chapter_number_string, rating_from_scale};
 use ext_common::{Net, Request};
-use scraper::{Html, Node};
+
 use serde::Deserialize;
 use tokio::sync::mpsc::Sender;
 use url::Url;
@@ -151,59 +151,8 @@ fn join_names(entities: &[NamedEntity]) -> String {
         .join(", ")
 }
 
-fn rating_stars(rating: f64, max: u32) -> String {
-    let halves = (rating * 10.0 / f64::from(max) - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10 right after"
-    )]
-    let halves = (halves as i32).clamp(0, 10);
-    let full = halves / 2;
-    let half = halves % 2;
-    let empty = 5 - (halves + 1) / 2;
-    "★".repeat(usize::try_from(full).unwrap_or(0))
-        + &"✬".repeat(usize::try_from(half).unwrap_or(0))
-        + &"☆".repeat(usize::try_from(empty).unwrap_or(0))
-}
-
-fn rating_string(rate: &str, rate_count: i32) -> String {
-    let rating = rate.parse::<f64>().unwrap_or(0.0);
-    if rating <= 0.0 {
-        return String::new();
-    }
-    let mut out = format!("{} {rate}", rating_stars(rating, 5));
-    if rate_count > 0 {
-        let _formatted = write!(out, " ({rate_count})");
-    }
-    out
-}
-
-fn whole_text(html: &str) -> String {
-    let crlf = '\u{E000}';
-    let cr = '\u{E001}';
-    let protected = html
-        .replace("\r\n", &crlf.to_string())
-        .replace('\r', &cr.to_string());
-    let document = Html::parse_fragment(&protected);
-    let mut out = String::new();
-    for node in document.root_element().descendants() {
-        match node.value() {
-            Node::Text(text) => out.push_str(&text.text),
-            Node::Element(element) if element.name() == "br" => out.push('\n'),
-            Node::Document
-            | Node::Fragment
-            | Node::Doctype(_)
-            | Node::Comment(_)
-            | Node::Element(_)
-            | Node::ProcessingInstruction(_) => {}
-        }
-    }
-    out.replace(crlf, "\r\n").replace(cr, "\r")
-}
-
 fn plain_description(html: &str) -> String {
-    whole_text(html).trim().to_owned()
+    ext_common::markdown::html_to_markdown(html, BASE_URL, false)
 }
 
 fn language_name(lang: &str) -> String {
@@ -225,23 +174,13 @@ fn extract_slug(path: &str) -> Result<String, SourceError> {
 
 impl MangaPopularRaw {
     fn to_s_manga(&self, lang: &str) -> SManga {
-        let mut description = String::new();
-        let rating = rating_string(&self.rate, 0);
-        if !rating.is_empty() {
-            description.push_str(&rating);
-            description.push('\n');
-        }
-        description.push_str("Publisher: ");
-        description.push_str(&self.publisher.name);
-        description.push('\n');
-        description.push('\n');
-        description.push_str(&plain_description(&self.description));
+        let description = plain_description(&self.description);
         SManga {
             url: format!("/{lang}/comic/{}", self.slug),
             title: Some(self.full_name.clone()),
             author: Some(self.writer.name.clone()),
             description: Some(description),
-            genre: Some(join_names(&self.genres)),
+
             genres: self.genres.iter().map(|g| g.name.clone()).collect(),
             rating: parse_rating(&self.rate, None),
             extra_info: vec![ExtraInfo {
@@ -257,18 +196,11 @@ impl MangaPopularRaw {
 
 impl MangaLatestRaw {
     fn to_s_manga(&self, lang: &str) -> SManga {
-        let mut description = String::new();
-        let rating = rating_string(&self.rate, self.rate_count);
-        if !rating.is_empty() {
-            description.push_str(&rating);
-            description.push('\n');
-        }
         SManga {
             url: format!("/{lang}/comic/{}", self.slug),
             title: Some(self.full_name.clone()),
             author: Some(self.writer.clone()),
-            description: Some(description),
-            genre: Some(join_names(&self.genres)),
+
             genres: self.genres.iter().map(|g| g.name.clone()).collect(),
             rating: parse_rating(&self.rate, Some(self.rate_count)),
             status: STATUS_UNKNOWN,
@@ -300,18 +232,7 @@ impl DetailsRaw {
                 language_name(lang)
             );
         }
-        let rating = rating_string(&self.rate, self.rate_count);
-        if !rating.is_empty() {
-            description.push_str(&rating);
-            description.push('\n');
-        }
-        description.push_str("Publisher: ");
-        description.push_str(&self.publisher.name);
-        description.push('\n');
-        description.push_str("Published at: ");
-        description.push_str(&self.published_at);
-        description.push('\n');
-        description.push('\n');
+
         description.push_str(&plain_description(&self.description));
         SManga {
             url: format!("/{lang}/comic/{}", self.slug),
@@ -319,7 +240,7 @@ impl DetailsRaw {
             artist: Some(join_names(&self.artists)),
             author: Some(self.writer.name.clone()),
             description: Some(description),
-            genre: Some(join_names(&self.genres)),
+
             genres: self.genres.iter().map(|g| g.name.clone()).collect(),
             rating: parse_rating(&self.rate, Some(self.rate_count)),
             extra_info: vec![
@@ -348,6 +269,7 @@ impl ChapterRaw {
         SChapter {
             url: format!("/{lang}/chapter/{}", self.slug),
             name: format!("#{}", self.rank),
+            chapter_number: self.rank.parse().unwrap_or(-1.0),
             number: self.rank.parse::<f64>().ok().map(chapter_number_string),
             thumbnail: self
                 .image
@@ -475,14 +397,30 @@ impl Source for YSKComics {
 
     async fn search(
         &self,
-        _page: i32,
+        page: i32,
         query: &str,
         _filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if query.trim().chars().count() < 3 {
-            return Err(SourceError::Other(
-                "Search query must be at least 3 characters".to_owned(),
-            ));
+        let query = query.trim();
+        let mut url = Url::parse(&format!("{API_URL}/api/v1/filter/comics"))
+            .map_err(|e| SourceError::Other(e.to_string()))?;
+        url.query_pairs_mut().append_pair("page", &page.to_string());
+        if !query.is_empty() {
+            url.query_pairs_mut().append_pair("comic_name", query);
+        }
+        let dto: LatestDto = self.get(url.as_str()).await?;
+        if page != 1 || !dto.data.data_messages.is_empty() || query.chars().count() < 3 {
+            let language = format!("/{}/", self.info.lang);
+            return Ok(MangasPage {
+                mangas: dto
+                    .data
+                    .data_messages
+                    .iter()
+                    .filter(|m| m.image.contains(&language))
+                    .map(|m| m.to_s_manga(&self.info.lang))
+                    .collect(),
+                has_next_page: dto.data.meta.link_next.is_some(),
+            });
         }
         let mut url = Url::parse(&format!("{API_URL}/api/v1/search-comics-home"))
             .map_err(|error| SourceError::Other(format!("invalid url: {error}")))?;
@@ -515,7 +453,9 @@ impl Source for YSKComics {
         } else {
             chapters
         };
-        manga.initialized = true;
+        if fetch_details {
+            manga.initialized = true;
+        }
         Ok(MangaUpdate {
             manga,
             chapters,
@@ -594,19 +534,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn rating_stars_match_kotlin() {
-        assert_eq!(rating_stars(5.0, 5), "★★★★★");
-        assert_eq!(rating_stars(4.5, 5), "★★★★✬");
-        assert_eq!(rating_stars(0.0, 5), "☆☆☆☆☆");
-        assert_eq!(rating_stars(0.4, 5), "✬☆☆☆☆");
-        assert_eq!(rating_stars(4.0, 5), "★★★★☆");
-    }
-
-    #[test]
-    fn rating_strings_skip_zero_ratings() {
-        assert_eq!(rating_string("0.00", 12), "");
-        assert_eq!(rating_string("4.50", 3), "★★★★✬ 4.50 (3)");
-        assert_eq!(rating_string("not a number", 3), "");
+    fn rating_skips_zero() {
+        assert_eq!(parse_rating("0.00", Some(12)), None);
+        assert_eq!(parse_rating("4.50", Some(3)).map(|v| v.score), Some(90));
     }
 
     #[test]
@@ -622,10 +552,9 @@ mod tests {
     }
 
     #[test]
-    fn whole_text_keeps_crlf_and_joins_breaks() {
-        assert_eq!(whole_text("a\r\n\r\nb").trim(), "a\r\n\r\nb");
-        assert_eq!(whole_text("a<br>b").trim(), "a\nb");
-        assert_eq!(whole_text("a &amp; b").trim(), "a & b");
+    fn renders_html_descriptions() {
+        assert_eq!(plain_description("a\r\nb"), "a b");
+        assert_eq!(plain_description("a &amp; b"), "a & b");
     }
 
     #[test]

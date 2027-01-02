@@ -246,7 +246,10 @@ impl OrckuMangas {
                 SChapter {
                     url: path(base, e),
                     name: e.select(&name).next().map_or_default(text),
-                    scanlator: (!raw.is_empty()).then(|| scan.to_owned()),
+                    scanlators: (!raw.is_empty())
+                        .then(|| scan.to_owned())
+                        .into_iter()
+                        .collect(),
                     date_upload: date(d, (self.now)()),
                     ..SChapter::default()
                 }
@@ -382,7 +385,7 @@ impl Source for OrckuMangas {
                 doc.select(&css("a[href*=\"biblioteca?genre=\"]")?)
                     .map(text),
             );
-            m.genre = Some(genres.join(", "));
+            m.genres = genres;
             m.initialized = true;
         }
         if fetch {

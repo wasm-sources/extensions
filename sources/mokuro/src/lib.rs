@@ -392,7 +392,7 @@ fn to_smanga(series: &CatalogSeriesDto, pref: &str, cover: Option<String>) -> SM
 
 fn fill_details(manga: &mut SManga, series: &CatalogSeriesDto, pref: &str, cover: Option<String>) {
     manga.title = Some(display_title(series, pref));
-    manga.genre.clone_from(&series.tag);
+    manga.genre = None;
     if cover.is_some() {
         manga.thumbnail_url = cover;
     }
@@ -430,46 +430,7 @@ fn fill_details(manga: &mut SManga, series: &CatalogSeriesDto, pref: &str, cover
     .collect();
     manga.trackers =
         ext_common::metadata::parse_trackers(manga.external_links.iter().map(|l| l.url.as_str()));
-    manga.description = description(series, manga.title.as_deref().unwrap_or_default());
-}
-
-fn description(series: &CatalogSeriesDto, title: &str) -> Option<String> {
-    let mut out = String::new();
-    let titles = series.titles.as_ref();
-    for (label, value) in [
-        (
-            "English",
-            titles.and_then(|titles| titles.english.as_deref()),
-        ),
-        ("Romaji", titles.and_then(|titles| titles.romaji.as_deref())),
-        ("Native", titles.and_then(|titles| titles.native.as_deref())),
-    ] {
-        if let Some(value) = value.filter(|value| !value.trim().is_empty() && *value != title) {
-            let _formatted = writeln!(out, "{label}: {value}");
-        }
-    }
-    if !series.synonyms.is_empty() {
-        let _formatted = writeln!(out, "Synonyms: {}", series.synonyms.join(", "));
-    }
-    let some_id = series
-        .external_ids
-        .as_ref()
-        .is_some_and(|ids| ids.anilist.is_some() || ids.mal.is_some());
-    if some_id {
-        out.push('\n');
-        if let Some(anilist) = series.external_ids.as_ref().and_then(|ids| ids.anilist) {
-            let _formatted = writeln!(out, "[AniList](https://anilist.co/manga/{anilist})");
-        }
-        if let Some(mal) = series.external_ids.as_ref().and_then(|ids| ids.mal) {
-            let _formatted = writeln!(out, "[MyAnimeList](https://myanimelist.net/manga/{mal})");
-        }
-    }
-    let trimmed = out.trim();
-    if trimmed.is_empty() {
-        None
-    } else {
-        Some(trimmed.to_owned())
-    }
+    manga.description = None;
 }
 
 fn chapter_number(name: &str) -> f64 {
@@ -968,12 +929,17 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_skip_lines_equal_to_the_title() {
-        let series = catalog_series();
-        let description = description(&series, "#ゾンビさがしてます").unwrap();
+    fn details_keep_alternatives_separate() {
+        let mut manga = SManga::default();
+        fill_details(&mut manga, &catalog_series(), "native", None);
+        assert_eq!(manga.description, None);
         assert_eq!(
-            description,
-            "English: #ImLookingForZombies\nRomaji: #Zombie Sagashitemasu\nSynonyms: #LookingForZombies\n\n[AniList](https://anilist.co/manga/150463)\n[MyAnimeList](https://myanimelist.net/manga/148820)"
+            manga.alt_titles,
+            [
+                "#ImLookingForZombies",
+                "#Zombie Sagashitemasu",
+                "#LookingForZombies"
+            ]
         );
     }
 }

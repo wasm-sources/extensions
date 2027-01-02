@@ -1,14 +1,9 @@
-use std::collections::HashSet;
-
-use scraper::Html;
-
 const SEPARATOR: &str = "---";
 
 #[derive(Default)]
 pub(crate) struct Markdown {
     sections: Vec<String>,
     last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl Markdown {
@@ -18,78 +13,33 @@ impl Markdown {
         }
         self.sections.push(section);
         self.last_is_inline = false;
-        self.last_is_rating = false;
     }
 
     fn add_inline(&mut self, text: String) {
         if text.trim().is_empty() {
             return;
         }
-        let joiner = if self.last_is_rating {
-            Some("\n")
-        } else if self.last_is_inline {
-            Some(" · ")
-        } else {
-            None
-        };
-        if let (Some(joiner), Some(last)) = (joiner, self.sections.last_mut()) {
-            last.push_str(joiner);
+        if self.last_is_inline
+            && let Some(last) = self.sections.last_mut()
+        {
+            last.push_str(" · ");
             last.push_str(&text);
         } else {
             self.sections.push(text);
         }
         self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    pub(crate) fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return;
-        };
-        let text = match votes {
-            Some(votes) => format!("{} {} ({votes})", stars(value), number(value)),
-            None => format!("{} {}", stars(value), number(value)),
-        };
-        self.add(text);
-        self.last_is_rating = true;
     }
 
     pub(crate) fn info(&mut self, text: &str) {
         self.add_inline(escape(text.trim()));
     }
 
-    pub(crate) fn field(&mut self, label: &str, value: &str) {
-        let value = value.trim();
-        if !value.is_empty() {
-            self.add_inline(format!("**{}:** {}", escape(label), escape(value)));
-        }
-    }
-
     pub(crate) fn separator(&mut self) {
         self.add(SEPARATOR.to_owned());
     }
 
-    pub(crate) fn description(&mut self, text: &str) {
-        self.add(escape(text.trim()));
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty() && seen.insert(*title))
-            .map(escape)
-            .collect();
-        if items.is_empty() {
-            return;
-        }
-        let mut list = "**Alternative Names:**".to_owned();
-        for item in &items {
-            list.push_str("\n- ");
-            list.push_str(item);
-        }
-        self.add(list);
+    pub(crate) fn description_raw(&mut self, text: &str) {
+        self.add(text.trim().to_owned());
     }
 
     #[must_use]
@@ -110,45 +60,6 @@ impl Markdown {
             Some(kept.join("\n\n"))
         }
     }
-}
-
-#[must_use]
-pub(crate) fn html_text(html: &str) -> String {
-    let fragment = Html::parse_fragment(html);
-    let text: String = fragment.root_element().text().collect();
-    text.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before the cast"
-)]
-fn stars(out_of_five: f64) -> String {
-    let halves = (out_of_five * 2.0 - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    let full = halves / 2;
-    let half = halves % 2;
-    let empty = 5usize.saturating_sub(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn number(value: f64) -> String {
-    let text = format!("{value}");
-    let (whole, fraction) = text.split_once('.').unwrap_or((text.as_str(), ""));
-    let padded = format!("{fraction}000");
-    let hundredths: u64 = padded[..2].parse().unwrap_or(0);
-    let round_up = u64::from(padded.as_bytes().get(2).is_some_and(|&byte| byte >= b'5'));
-    let total = whole.parse::<u64>().unwrap_or(0) * 100 + hundredths + round_up;
-    format!("{}.{:02}", total / 100, total % 100)
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
 }
 
 fn is_space(c: char) -> bool {
@@ -229,27 +140,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn rating_lines_match_the_site_stars() {
-        let mut md = Markdown::default();
-        md.rating(Some(4.74), Some(29));
-        md.field("Type", "Manhua");
-        assert_eq!(
-            md.build().as_deref(),
-            Some("★★★★✬ 4.74 (29)\n**Type:** Manhua")
-        );
-        assert_eq!(stars(3.71), "★★★✬☆");
-        assert_eq!(number(4.0), "4");
-        assert_eq!(number(4.725), "4.73");
-    }
-
-    #[test]
     fn separators_only_survive_between_content() {
         let mut md = Markdown::default();
         md.separator();
-        md.field("Origin", "Korean");
+        md.info("Featured");
+        md.info("Mature");
         md.separator();
         md.separator();
-        assert_eq!(md.build().as_deref(), Some("**Origin:** Korean"));
+        assert_eq!(md.build().as_deref(), Some("Featured · Mature"));
     }
 
     #[test]

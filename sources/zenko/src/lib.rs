@@ -5,7 +5,6 @@ mod settings;
 mod string_processor;
 mod tables;
 
-use std::fmt::Write as _;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -268,27 +267,7 @@ fn extra(item: &MangaDetails) -> Vec<ext_common::api::ExtraInfo> {
     ]
 }
 fn details_manga(item: &MangaDetails, language: &str) -> SManga {
-    let mut description = String::new();
-    description.push_str(&item.description);
-    description.push('\n');
-    if language == "ua" {
-        description.push_str("\nАльтернативні назви:");
-        if let Some(eng) = &item.eng_name {
-            let _formatted = write!(description, " {eng},");
-        }
-        if let Some(original) = &item.original_name {
-            let _formatted = write!(description, " {original}");
-        }
-    }
-    if let Some(value) = item.likes_count {
-        let _formatted = write!(description, "\nВподобайок: {value} ");
-    }
-    if let Some(value) = item.views_count {
-        let _formatted = write!(description, "\nПереглядів: {value} ");
-    }
-    if let Some(value) = item.bookmarks_count {
-        let _formatted = write!(description, "\nВ закладинках у: {value} ");
-    }
+    let title = selected_title(language, item.eng_name.as_deref(), &item.name);
     let mut genres: Vec<String> = Vec::new();
     if let Some(age) = item.age_limit.filter(|age| *age != 0) {
         genres.push(format!("{age}+"));
@@ -301,11 +280,7 @@ fn details_manga(item: &MangaDetails, language: &str) -> SManga {
     }
     SManga {
         url: format!("/titles/{}", item.id),
-        title: Some(selected_title(
-            language,
-            item.eng_name.as_deref(),
-            &item.name,
-        )),
+        title: Some(title.clone()),
         thumbnail_url: Some(format!("{IMAGE_URL}/{}", item.cover_img)),
         alt_titles: [
             Some(item.name.clone()),
@@ -314,6 +289,7 @@ fn details_manga(item: &MangaDetails, language: &str) -> SManga {
         ]
         .into_iter()
         .flatten()
+        .filter(|s| !s.eq_ignore_ascii_case(&title))
         .collect(),
         stats: ext_common::api::MangaStats {
             views: item.views_count,
@@ -335,8 +311,8 @@ fn details_manga(item: &MangaDetails, language: &str) -> SManga {
                 language: None,
             })
             .collect(),
-        description: Some(description),
-        genre: Some(genres.join(", ")),
+        description: Some(ext_common::markdown::escape_markdown(&item.description)),
+
         genres,
         author: item.writers.as_ref().map(|list| {
             list.iter()
@@ -375,10 +351,7 @@ fn chapter_manga(item: &ChapterResponseItem) -> SChapter {
         },
         chapter_number: string_processor::number(item.name.as_deref()),
         date_upload: item.created_at.map_or(0, |created| created * 1000),
-        scanlator: item
-            .publisher
-            .as_ref()
-            .and_then(|publisher| publisher.name.clone()),
+
         ..SChapter::default()
     }
 }

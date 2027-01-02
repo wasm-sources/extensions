@@ -14,6 +14,7 @@ const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
 const STATUS_CANCELLED: i32 = 5;
 const STATUS_ON_HIATUS: i32 = 6;
+const STATUS_DROPPED: i32 = 7;
 
 #[derive(Deserialize)]
 pub(crate) struct MangaDto {
@@ -37,7 +38,8 @@ impl MangaDto {
             artist: None,
             author: None,
             description: None,
-            genre: genre_of(self.manga_type.as_deref(), &self.genres),
+            genre: None,
+            genres: genres_of(self.manga_type.as_deref(), &self.genres),
             status: status_of(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -74,13 +76,10 @@ impl MangaDetailsDto {
             thumbnail_url: self.cover.as_deref().and_then(|c| to_cover_url(c, base)),
             author: trim_non_empty(self.author.as_deref()),
             artist: trim_non_empty(self.artist.as_deref()),
-            genre: genre_of(self.manga_type.as_deref(), &self.genres),
+            genre: None,
+            genres: genres_of(self.manga_type.as_deref(), &self.genres),
             status: status_of(self.status.as_deref()),
-            description: build_description(
-                self.release_year,
-                self.description.as_deref(),
-                self.alt_titles.as_deref(),
-            ),
+            description: build_description(self.description.as_deref()),
             alt_titles: clean_alt_titles(self.alt_titles.as_deref(), &self.title),
             extra_info: self.release_year.map_or_default(|year| {
                 vec![ExtraInfo {
@@ -192,17 +191,13 @@ fn titlecase_first(text: &str) -> String {
     }
 }
 
-fn genre_of(manga_type: Option<&str>, genres: &[String]) -> Option<String> {
+fn genres_of(manga_type: Option<&str>, genres: &[String]) -> Vec<String> {
     let mut parts = Vec::with_capacity(genres.len() + usize::from(manga_type.is_some()));
     if let Some(t) = manga_type {
         parts.push(titlecase_first(t));
     }
     parts.extend(genres.iter().cloned());
-    if parts.is_empty() {
-        None
-    } else {
-        Some(parts.join(", "))
-    }
+    parts
 }
 
 fn status_of(status: Option<&str>) -> i32 {
@@ -210,7 +205,8 @@ fn status_of(status: Option<&str>) -> i32 {
         Some("ongoing") => STATUS_ONGOING,
         Some("completed") => STATUS_COMPLETED,
         Some("hiatus") => STATUS_ON_HIATUS,
-        Some("cancelled" | "dropped") => STATUS_CANCELLED,
+        Some("cancelled") => STATUS_CANCELLED,
+        Some("dropped") => STATUS_DROPPED,
         _ => STATUS_UNKNOWN,
     }
 }
@@ -273,7 +269,7 @@ mod tests {
         assert_eq!(status_of(Some("ONGOING")), STATUS_ONGOING);
         assert_eq!(status_of(Some("Completed")), STATUS_COMPLETED);
         assert_eq!(status_of(Some("hiatus")), STATUS_ON_HIATUS);
-        assert_eq!(status_of(Some("dropped")), STATUS_CANCELLED);
+        assert_eq!(status_of(Some("dropped")), STATUS_DROPPED);
         assert_eq!(status_of(None), STATUS_UNKNOWN);
     }
 

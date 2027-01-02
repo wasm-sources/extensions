@@ -7,8 +7,6 @@ use url::Url;
 use crate::date::parse_date;
 use crate::html::{abs_url, jsoup_text, lazy_image_url, own_text, parse_selector, strip_domain};
 
-const ALT_NAME: &str = "Alternative Names:";
-
 #[derive(Deserialize)]
 struct BrowseDto {
     results_html: String,
@@ -134,7 +132,7 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         genres: genre
             .as_deref()
             .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-        genre,
+        genre: None,
         status,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -155,20 +153,6 @@ fn build_description(doc: &Html) -> Option<String> {
             text.split_once("Summary is")
                 .map_or(text.as_str(), |(_, rest)| rest),
         );
-    }
-    if let Some(names) = doc
-        .select(&parse_selector(".alternative-title").ok()?)
-        .next()
-        .and_then(|title| alt_names(&own_text(title)))
-    {
-        if !out.is_empty() {
-            out.push_str("\n\n");
-        }
-        out.push_str(ALT_NAME);
-        for name in names {
-            out.push_str("\n- ");
-            out.push_str(&name);
-        }
     }
     Some(out)
 }

@@ -10,18 +10,11 @@
             <meta name="profiton-domain-verification" content="2ea13175c1c16800f665441dce9fef4a5717c68abf69f29c2d387d871d3523cc" />
             <meta name="99f0b733fd350bf8a290daf0555e6d35d3099813" content="99f0b733fd350bf8a290daf0555e6d35d3099813" />
     
-    <link rel="preload" as="image" href="https://www.zettruyen6.com/images/og-image.webp" fetchPriority="high" />
     <link rel="preload" as="image" href="https://www.zettruyen6.com/images/logo.webp" fetchPriority="high" />
-    <link rel="preload" as="image" href="https://www.zettruyen6.com/images/logo-horizontal.webp" fetchPriority="high" />
-    <link rel="preload" as="image" href="https://www.zettruyen6.com/images/thumb-default.webp" fetchPriority="high" />
-    <link rel="preload" as="image" href="https://www.zettruyen6.com/images/thumb-loading.gif" fetchPriority="high" />
     
-    <link rel="stylesheet" href="/css/app.css?id=423dd6b5b36c21db544d0bcfb0b99ab1" />
+    <link rel="stylesheet" href="/css/app.css?id=3555b1214e8a86518e9f25850a7ac961" />
     <link href="/css/owl.carousel.min.css?id=b2752a850d44f50036628eeaef3bfcfa" rel="stylesheet">
     <link href="/css/owl.theme.default.min.css?id=594b81805a98b267e47c70a8fad30d9f" rel="stylesheet">
-    <noscript>
-        <link rel="stylesheet" href="/css/app.css?id=423dd6b5b36c21db544d0bcfb0b99ab1" />
-    </noscript>
 
     <title>Lỗi 404 – Trang không tìm thấy | ZetTruyen</title>
 <meta name="description" content="Trang bạn đang tìm kiếm không tồn tại. Khám phá hàng ngàn tựa manga và manhwa được cập nhật hàng ngày trên ZetTruyen" />
@@ -34,8 +27,8 @@
 <meta property="og:description" content="Trang bạn đang tìm kiếm không tồn tại. Khám phá hàng ngàn tựa manga và manhwa được cập nhật hàng ngày trên ZetTruyen" />
 <meta property="og:url" content="/" />
 <meta property="og:site_name" content="ZetTruyen" />
-<meta property="og:updated_time" content="2026-12-07T02:48:58+07:00" />
-<meta property="og:image" content="/images/og-image.webp" />
+<meta property="og:updated_time" content="2027-01-02T01:16:53+07:00" />
+<meta property="og:image" content="https://www.zettruyen6.com/images/og-image.webp" />
 <meta property="og:image:secure_url" content="https://www.zettruyen6.com/images/og-image.webp" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -44,7 +37,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Lỗi 404 – Trang không tìm thấy | ZetTruyen" />
 <meta name="twitter:description" content="Trang bạn đang tìm kiếm không tồn tại. Khám phá hàng ngàn tựa manga và manhwa được cập nhật hàng ngày trên ZetTruyen" />
-<meta name="twitter:image" content="/images/og-image.webp" />
+<meta name="twitter:image" content="https://www.zettruyen6.com/images/og-image.webp" />
 <meta name="next-size-adjust" />
 <meta name="keywords" content="error 404">
 
@@ -81,6 +74,7 @@
         };
 
         function handleImageError(img) {
+            img.onerror = null; // never retry when the fallback itself fails
             img.src = 'https://www.zettruyen6.com/images/thumb-default.webp?v=1';
         }
     </script>
@@ -96,16 +90,16 @@
         gtag('config', 'G-1NHZQYPTC5');
     </script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <script type="text/javascript" src="/js/auth_storage.js?id=13d2a366aa267af7f3c1d4507ea665dd" id="auth_storage"></script>
-    <script src="https://www.zettruyen6.com/js/comment_db.js?v=1.0.0" type="text/javascript"></script>
-    <script defer type="text/javascript" src="/js/app.js?id=04a872a64873b61bfa38c9475b3fdc34"></script>
+    
+    <script defer type="text/javascript" src="/js/auth_storage.js?id=13d2a366aa267af7f3c1d4507ea665dd" id="auth_storage"></script>
+    <script defer src="https://www.zettruyen6.com/js/comment_db.js?v=1.0.0" type="text/javascript"></script>
+    <script defer type="text/javascript" src="/js/app.js?id=e7a89a37b054e08aabec9d0f65b0d60c"></script>
     <script defer type="text/javascript" src="/js/auth.js?id=c5e51d8323fe5899fc94615075bacf31"></script>
     <script defer type="text/javascript" src="/js/chat.js?id=bdd00d94bc1a46c1ab3b369de9a0f6f5" id="chat"></script>
-    <script src="/js/user_sync.js?id=d6e57eacf042c16e31de3defc2e4bebd"></script>
+    <script defer src="/js/user_sync.js?id=d6e57eacf042c16e31de3defc2e4bebd"></script>
     <script defer type="text/javascript" src="/js/banners.js?id=a6b534f8e4b7f1e4d311348d2ba2068b"></script>
 
-        <script type="text/javascript" src="https://yougetwhatyoupayfor.net/zthomes.js"></script>
+        <script defer type="text/javascript" src="https://yougetwhatyoupayfor.net/zthomes.js"></script>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <!-- Meta Pixel Code -->
@@ -126,7 +120,8 @@
     /></noscript>
     <!-- End Meta Pixel Code -->
 
-    <script async src="https://www.zettruyen6.com/vendor/widget/loader.js?v=1.0"></script>
+    
+    <script defer src="https://www.zettruyen6.com/vendor/widget/loader.js?v=1.1"></script>
 
     </head>
 
@@ -280,7 +275,7 @@
 
 </button>
 
-<script src="/js/search.js?id=3f9173c2710f549b160a11079990d155"></script>
+<script defer src="/js/search.js?id=3f9173c2710f549b160a11079990d155"></script>
             <div class="flex justify-end items-center w-full hidden md:flex relative">
                 <input id="quickSearchInput-desktop" name="name" type="text" data-url="https://www.zettruyen6.com/tim-kiem-nang-cao"
                     value="" oninput="handleQuickSearch(event)" autocomplete="off"
@@ -534,7 +529,7 @@
     </div>
 </div>
 
-<script src="/js/search.js?id=3f9173c2710f549b160a11079990d155"></script>
+<script defer src="/js/search.js?id=3f9173c2710f549b160a11079990d155"></script>
 
     <div id="go-to-top-button" class="fixed bottom-0 right-0 mr-4 mb-4 cursor-pointer z-9999">
         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -561,43 +556,43 @@
         <div class="border-gray-200 h-18 bg-theme-color text-center">
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://www.zettruyen6.com/gioi-thieu"  >
+                    <a href="https://www.zettruyen6.com/gioi-thieu"  >
                         <span class="text-white text-[13px] sm:text-sm">Giới thiệu</span>
                     </a>
                 </div>
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://www.zettruyen6.com/mien-tru-trach-nhiem"  >
+                    <a href="https://www.zettruyen6.com/mien-tru-trach-nhiem"  >
                         <span class="text-white text-[13px] sm:text-sm">Miễn trừ trách nhiệm</span>
                     </a>
                 </div>
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://www.zettruyen6.com/chinh-sach-bao-mat"  >
+                    <a href="https://www.zettruyen6.com/chinh-sach-bao-mat"  >
                         <span class="text-white text-[13px] sm:text-sm">Chính sách bảo mật</span>
                     </a>
                 </div>
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://www.zettruyen6.com/dmca"  >
+                    <a href="https://www.zettruyen6.com/dmca"  >
                         <span class="text-white text-[13px] sm:text-sm">DMCA</span>
                     </a>
                 </div>
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://www.zettruyen6.com/dieu-khoan-su-dung"  >
+                    <a href="https://www.zettruyen6.com/dieu-khoan-su-dung"  >
                         <span class="text-white text-[13px] sm:text-sm">Điều khoản sử dụng</span>
                     </a>
                 </div>
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://forms.gle/JxeMvFPyHGY19wGMA" target=_blank rel=nofollow>
+                    <a href="https://forms.gle/JxeMvFPyHGY19wGMA" target=_blank rel=nofollow>
                         <span class="text-white text-[13px] sm:text-sm">Yêu cầu dịch truyện</span>
                     </a>
                 </div>
                             <div
                     class="inline-block px-3 py-1.5 items-center hover:bg-gray-900 hover:bg-opacity-40 hover:cursor-pointer">
-                    <a rel="nofollow" href="https://t.me/zettruyen" target=_blank rel=nofollow>
+                    <a href="https://t.me/zettruyen" target=_blank rel=nofollow>
                         <span class="text-white text-[13px] sm:text-sm">Liên hệ quảng cáo</span>
                     </a>
                 </div>
@@ -626,12 +621,6 @@
                                     class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Đọc truyện tranh online</a>
                                                             <a href="https://www.zettruyen6.com"
                                     class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Web truyện tranh</a>
-                                                            <a href="https://www.zettruyen6.com"
-                                    class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Manhwa</a>
-                                                            <a href="https://www.zettruyen6.com"
-                                    class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Truyện tranh manhwa</a>
-                                                            <a href="https://www.zettruyen6.com"
-                                    class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Truyện tranh Hàn Quốc</a>
                                                             <a href="https://www.zettruyen6.com/the-loai/ngon-tinh"
                                     class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Truyện tranh ngôn tình</a>
                                                             <a href="https://www.zettruyen6.com/the-loai/ngon-tinh"
@@ -652,7 +641,7 @@
                                     class="text-txt-secondary hover:text-theme-color transition-colors whitespace-nowrap text-opacity-80 p-1 md:px-2 md:py-1.5">Truyện tranh xuyên không về cổ đại</a>
                                                     </div>
                         <div class="flex flex-wrap text-xs md:text-sm h-fit mt-2">
-                            <span class='text-link'><a id="cf6e72b9-42b3-4fcd-ae0f-4e903ebc4365" title="" target="_blank" rel="dofollow" href="https://phongkhamago.com/">xoilac</a></span><span class='text-link'><a id="fee62e0b-f47b-479d-a56c-afd0f247bd0d" title="" target="_blank" rel="dofollow" href="https://anstad.com/">xem bóng đá trực tiếp</a></span><span class='text-link'><a id="af0cf081-fd6e-4889-8f86-0a8faaba7451" title="" target="_blank" rel="dofollow" href="https://kx5official.com/">xem bóng đá trực tuyến</a></span><span class='text-link'><a id="6965bb11-28c1-41f2-9328-e57144ffb8dd" title="" target="_blank" rel="dofollow" href="https://xoilac1.site/">xem bóng đá</a></span><span class='text-link'><a id="0bd0d9a3-92c2-4945-912e-bf3c25fcbf60" title="" target="_blank" rel="dofollow" href="https://cultureandyouth.org/">xem bóng đá xoilac</a></span><span class='text-link'><a id="ba8e02fc-0001-4dc4-abe8-68d7e094716c" title="" target="_blank" rel="dofollow" href="https://xoilactvttbd.com/">xoilac trực tiếp bóng đá</a></span><span class='text-link'><a id="4992dc2e-3f8d-4d40-bfe4-1e1984c5e74a" title="" target="_blank" rel="dofollow" href="https://xoilac.art/">trực tiếp bóng đá xoilac</a></span><span class='text-link'><a id="04c591fb-c6a7-4c3d-9c8e-d9085b4add6f" title="" target="_blank" rel="dofollow" href="https://bachdangco.com/">truc tiep bong da</a></span><span class='text-link'><a id="e5dc0e57-ca03-4ce0-b957-9c22772f5852" title="" target="_blank" rel="dofollow" href="https://greenparkhadong.com/">trực tiếp bóng đá</a></span><span class='text-link'><a id="7a6fb510-b05a-4550-8741-9778d67cf186" title="" target="_blank" rel="dofollow" href="https://myphamtocso1.com/">xoi lac</a></span>
+                            <span class='text-link'><a id="949bbeb7-aee2-4eeb-ad71-1983128e32a0" title="" target="_blank" rel="dofollow" href="https://sunwinmn.com/">https://sunwinmn.com/</a></span><span class='text-link'><a id="9f809281-decc-40c1-a2ae-24f195d6b77d" title="" target="_blank" rel="dofollow" href="https://haywin.poker">haywin</a></span><span class='text-link'><a id="d3525938-0a1d-4869-9111-be23838848ac" title="" target="_blank" rel="dofollow" href="https://phongkhamago.com/">xoilac</a></span><span class='text-link'><a id="6ac5b60b-93b7-4139-b5b6-416c757dfdff" title="" target="_blank" rel="dofollow" href="https://anstad.com/">xem bóng đá trực tiếp</a></span><span class='text-link'><a id="d7e75bf1-e6ed-4cc0-ae6a-5cea8c04dd4c" title="" target="_blank" rel="dofollow" href="https://kx5official.com/">xem bóng đá trực tuyến</a></span><span class='text-link'><a id="87e95d87-3f30-4ea5-a194-c366680a1ae2" title="" target="_blank" rel="dofollow" href="https://xoilac181.net/">xem bóng đá</a></span><span class='text-link'><a id="751dadac-f85d-4146-969d-005786465f7d" title="" target="_blank" rel="dofollow" href="https://cultureandyouth.org/">xem bóng đá xoilac</a></span><span class='text-link'><a id="c99e147c-9ab8-4f75-a2b1-2ba8268da92e" title="" target="_blank" rel="dofollow" href="https://xoilactvttbd.com/">xoilac trực tiếp bóng đá</a></span><span class='text-link'><a id="d93d4b90-bb44-46ab-9178-316c2bf6fe61" title="" target="_blank" rel="dofollow" href="https://xoilac.art/">trực tiếp bóng đá xoilac</a></span><span class='text-link'><a id="20642592-de7e-4098-a930-1d5daeca67ea" title="" target="_blank" rel="dofollow" href="https://xoilac-365.link/">truc tiep bong da</a></span><span class='text-link'><a id="43890e2b-0863-4d53-aa1c-8132c85d779d" title="" target="_blank" rel="dofollow" href="https://greenparkhadong.com/">trực tiếp bóng đá</a></span><span class='text-link'><a id="61d91754-18fd-435c-bd5c-1c0db4bb893e" title="" target="_blank" rel="dofollow" href="https://myphamtocso1.com/">xoi lac</a></span>
                         </div>  
                     </div>
                 </div>
@@ -663,7 +652,7 @@
         <div
             class="flex flex-col justify-center items-center border-gray-200 h-auto bg-card-section-color text-txt-secondary py-2">
             <p class="text-white text-sm md:text-base">
-                Copyrights © 2026 ZetTruyen. All rights reserved.
+                Copyrights © 2027 ZetTruyen. All rights reserved.
             </p>
         </div>
 
@@ -673,7 +662,7 @@
     
     
     <script>
-        $(document).ready(function() {
+        document.addEventListener('DOMContentLoaded', function() {
             // Find all password input fields
             $('input[type="password"]').each(function() {
                 // Find the icon next to each password field
@@ -703,38 +692,46 @@
 
         const container = document.querySelector('.content-container');
         const btn = document.getElementById('toggle-content-container');
-        const fade = container.querySelector('[data-fade]');
-        const COLLAPSED_MAX = 320; // px
-        let expanded = false;
 
-        const setCollapsed = () => {
-            container.style.maxHeight = COLLAPSED_MAX + 'px';
-            btn.textContent = 'Xem thêm';
-            fade?.classList.remove('hidden');
-            expanded = false;
-        };
+        // Only some pages carry the collapsible description block: the home
+        // page, the genre pages and the AdsTool content component. On every
+        // other page — the guest-post pages among them — both lookups come
+        // back null, and reading .querySelector off that threw a TypeError
+        // that took the whole rest of this ready() callback with it.
+        if (container && btn) {
+            const fade = container.querySelector('[data-fade]');
+            const COLLAPSED_MAX = 320; // px
+            let expanded = false;
 
-        const setExpanded = () => {
-            // Use scrollHeight so it always fits full content
-            container.style.maxHeight = container.scrollHeight + 'px';
-            btn.textContent = 'Thu gọn';
-            fade?.classList.add('hidden');
-            expanded = true;
-        };
+            const setCollapsed = () => {
+                container.style.maxHeight = COLLAPSED_MAX + 'px';
+                btn.textContent = 'Xem thêm';
+                fade?.classList.remove('hidden');
+                expanded = false;
+            };
 
-        // Ensure collapsed on first load
-        setCollapsed();
+            const setExpanded = () => {
+                // Use scrollHeight so it always fits full content
+                container.style.maxHeight = container.scrollHeight + 'px';
+                btn.textContent = 'Thu gọn';
+                fade?.classList.add('hidden');
+                expanded = true;
+            };
 
-        btn.addEventListener('click', () => {
-            expanded ? setCollapsed() : setExpanded();
-        });
+            // Ensure collapsed on first load
+            setCollapsed();
 
-        // Recalculate on resize when expanded
-        window.addEventListener('resize', () => {
-            if (expanded) {
-            container.style.maxHeight = container.scrollHeight + 'px';
-            }
-        });
+            btn.addEventListener('click', () => {
+                expanded ? setCollapsed() : setExpanded();
+            });
+
+            // Recalculate on resize when expanded
+            window.addEventListener('resize', () => {
+                if (expanded) {
+                    container.style.maxHeight = container.scrollHeight + 'px';
+                }
+            });
+        }
         });
     </script>
 

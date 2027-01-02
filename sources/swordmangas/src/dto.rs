@@ -61,8 +61,7 @@ impl SeriesDto {
             .iter()
             .chain(self.genres.iter())
             .cloned()
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         SManga {
             url: self.slug.clone(),
             title: Some(title),
@@ -74,7 +73,7 @@ impl SeriesDto {
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
             description,
-            genre: (!genre.is_empty()).then_some(genre),
+            genres: genre,
             status: self.status_code(),
             thumbnail_url: self.cover.clone(),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -247,11 +246,8 @@ mod tests {
         let manga = series.to_smanga(true);
         assert_eq!(manga.title.as_deref(), Some("Title"));
         assert_eq!(manga.description.as_deref(), Some("Sinopsis"));
-        assert_eq!(manga.genre.as_deref(), Some("manhwa, drama"));
+        assert_eq!(manga.genres, ["manhwa", "drama"]);
         assert_eq!(series.to_smanga(false).title.as_deref(), Some("Título"));
-        assert_eq!(
-            series.to_smanga(false).genre.as_deref(),
-            Some("manhwa, drama")
-        );
+        assert_eq!(series.to_smanga(false).genres, ["manhwa", "drama"]);
     }
 }

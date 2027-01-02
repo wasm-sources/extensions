@@ -275,45 +275,20 @@ impl Webtoons {
             .map(jsoup_text)
             .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
 
-        let author = detail
-            .and_then(|element| element.select(&selector(".author:nth-of-type(1)")).next())
-            .map(own_text)
-            .or_else(|| {
-                detail
-                    .and_then(|element| element.select(&selector(".author_area")).next())
-                    .map(own_text)
-            });
-        let artist = detail
-            .and_then(|element| element.select(&selector(".author:nth-of-type(2)")).next())
-            .map(own_text)
-            .or_else(|| {
-                detail
-                    .and_then(|element| element.select(&selector(".author_area")).next())
-                    .map(own_text)
-            })
-            .or_else(|| author.clone());
+        let (author, artist) = creators(&document, detail);
         let genres: Vec<String> = detail.map_or_else(Vec::new, |element| {
             element
                 .select(&selector(".genre"))
                 .map(jsoup_text)
                 .collect()
         });
-        let genre = genres.join(", ");
+
         let description = info
             .and_then(|element| element.select(&selector("p.summary")).next())
             .map(jsoup_text);
-        let day_info = info
-            .and_then(|element| element.select(&selector("p.day_info")).next())
-            .map_or_default(jsoup_text);
-        let status = if day_info.contains("UP")
-            || day_info.contains("EVERY")
-            || day_info.contains("NOUVEAU")
-        {
+        let status = if info.is_some_and(|e| e.select(&selector(".txt_ico_up")).next().is_some()) {
             1
-        } else if day_info.contains("END")
-            || day_info.contains("COMPLETED")
-            || day_info.contains("TERMINÉ")
-        {
+        } else if info.is_some_and(|e| e.select(&selector(".txt_ico_completed")).next().is_some()) {
             2
         } else {
             0
@@ -342,7 +317,7 @@ impl Webtoons {
             artist,
             author,
             description,
-            genre: Some(genre),
+
             genres,
             status,
             thumbnail_url: thumbnail,
@@ -914,21 +889,45 @@ fn is_block(name: &str) -> bool {
     )
 }
 
-fn own_text(element: ElementRef<'_>) -> String {
-    let mut raw = String::new();
-    for child in element.children() {
-        match child.value() {
-            Node::Text(text) => raw.push_str(&text.text),
-            Node::Element(inner) if inner.name() == "br" => raw.push(' '),
-            Node::Document
-            | Node::Fragment
-            | Node::Doctype(_)
-            | Node::Comment(_)
-            | Node::Element(_)
-            | Node::ProcessingInstruction(_) => {}
+fn creators(document: &Html, detail: Option<ElementRef<'_>>) -> (Option<String>, Option<String>) {
+    let mut authors = Vec::new();
+    let mut artists = Vec::new();
+    for role in document.select(&selector(".ly_creator_in > p.by")) {
+        let Some(name) = role
+            .next_siblings()
+            .find_map(ElementRef::wrap)
+            .map(jsoup_text)
+        else {
+            continue;
+        };
+        let list = match jsoup_text(role).as_str() {
+            "Art by" | "Zeichnungen von" | "Dessin par" | "Digambar oleh" | "Arte por"
+            | "ภาพโดย" | "繪圖" => &mut artists,
+            _ => &mut authors,
+        };
+        if !list.contains(&name) {
+            list.push(name);
         }
     }
-    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+    if authors.is_empty()
+        && artists.is_empty()
+        && let Some(detail) = detail
+    {
+        for name in detail
+            .select(&selector(".author_area .author"))
+            .map(jsoup_text)
+        {
+            if !authors.contains(&name) {
+                authors.push(name);
+            }
+        }
+    }
+    let authors = (!authors.is_empty()).then(|| authors.join(", "));
+    let artists = (!artists.is_empty()).then(|| artists.join(", "));
+    (
+        authors.clone().or_else(|| artists.clone()),
+        artists.or(authors),
+    )
 }
 
 fn elements_text<'a>(elements: impl Iterator<Item = ElementRef<'a>>) -> String {
@@ -954,7 +953,7 @@ fn format_number(value: f32) -> String {
     if text.ends_with('.') {
         text.pop();
     }
-    text.replace('.', ",")
+    text
 }
 
 fn is_known(number: f32) -> bool {
@@ -1469,7 +1468,7 @@ fn parse_site_count(raw: &str, lang: &str) -> Option<i64> {
     } else {
         trimmed.to_owned()
     };
-    let compact = normalized.replace(' ', "");
+    let compact = normalized.replace(char::is_whitespace, "");
     let upper = compact.to_ascii_uppercase();
     let (digits, mult) = if let Some(s) = upper.strip_suffix('B') {
         (s, 1_000_000_000.0)
@@ -1480,7 +1479,9 @@ fn parse_site_count(raw: &str, lang: &str) -> Option<i64> {
     } else {
         (upper.as_str(), 1.0)
     };
-    let cleaned = if mult > 1.0 && digits.contains(',') && !digits.contains('.') {
+    let cleaned = if mult < 2.0 {
+        digits.replace([',', '.'], "")
+    } else if digits.contains(',') && !digits.contains('.') {
         digits.replace(',', ".")
     } else {
         digits.replace(',', "")
@@ -1522,9 +1523,9 @@ mod tests {
     #[test]
     fn formats_chapter_numbers_with_the_recorded_decimal_separator() {
         assert_eq!(format_number(121.0), "121");
-        assert_eq!(format_number(60.01), "60,01");
-        assert_eq!(format_number(123.050_01), "123,05");
-        assert_eq!(format_number(0.5), "0,5");
+        assert_eq!(format_number(60.01), "60.01");
+        assert_eq!(format_number(123.050_01), "123.05");
+        assert_eq!(format_number(0.5), "0.5");
     }
 
     #[test]

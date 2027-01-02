@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Html, Node};
 use url::Url;
 
@@ -40,55 +38,15 @@ const BLOCK_TAGS: &[&str] = &[
 ];
 
 #[must_use]
-pub(crate) fn build_description(
-    release_year: Option<i32>,
-    description_html: Option<&str>,
-    alt_titles: Option<&str>,
-) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(year) = release_year {
-        sections.push(format!("**Released:** {year}"));
-    }
-    if let Some(html) = description_html {
-        let fragment = Html::parse_fragment(html);
-        let md = to_markdown(fragment.root_element());
-        if !md.trim().is_empty() {
-            sections.push(md);
-        }
-    }
-    if let Some(alt) = alt_titles
-        && let Some(section) = format_alt_titles(&[alt])
-    {
-        sections.push(section);
-    }
-    if sections.is_empty() {
-        None
-    } else {
-        Some(sections.join("\n\n"))
-    }
+pub(crate) fn build_description(description_html: Option<&str>) -> Option<String> {
+    let html = description_html?;
+    let fragment = Html::parse_fragment(html);
+    let md = to_markdown(fragment.root_element());
+    if md.trim().is_empty() { None } else { Some(md) }
 }
 
-fn format_alt_titles(titles: &[&str]) -> Option<String> {
-    let mut seen = HashSet::new();
-    let mut lines = Vec::new();
-    for raw in titles {
-        let trimmed = raw.trim();
-        if trimmed.is_empty() || !seen.insert(trimmed) {
-            continue;
-        }
-        let escaped = escape_markdown(trimmed);
-        if !escaped.trim().is_empty() {
-            lines.push(format!("- {escaped}"));
-        }
-    }
-    if lines.is_empty() {
-        return None;
-    }
-    Some(format!("**Alternative Names:**\n{}", lines.join("\n")))
-}
-
-#[must_use]
-pub(crate) fn escape_markdown(text: &str) -> String {
+#[cfg(test)]
+fn escape_markdown(text: &str) -> String {
     escape_markdown_backticks(&escape_markdown_syntax(text))
 }
 
@@ -468,18 +426,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn builds_released_description_and_alt_titles() {
-        let result = build_description(
-            Some(2024),
-            Some("<p>Hello <strong>world</strong>!<br>Next line</p>"),
-            Some("Alt One"),
-        );
-        assert_eq!(
-            result.as_deref(),
-            Some(
-                "**Released:** 2024\n\nHello **world**!\nNext line\n\n**Alternative Names:**\n- Alt One"
-            )
-        );
+    fn builds_description_markdown() {
+        let result = build_description(Some("<p>Hello <strong>world</strong>!<br>Next line</p>"));
+        assert_eq!(result.as_deref(), Some("Hello **world**!\nNext line"));
     }
 
     #[test]
@@ -492,6 +441,6 @@ mod tests {
 
     #[test]
     fn returns_none_when_all_fields_empty() {
-        assert_eq!(build_description(None, Some("   "), Some("  ")), None);
+        assert_eq!(build_description(Some("   ")), None);
     }
 }

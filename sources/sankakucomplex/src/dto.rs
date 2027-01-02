@@ -204,7 +204,7 @@ fn names_of(tags: &[(i32, String)], kind: i32) -> Option<String> {
     (!names.is_empty()).then(|| names.join(", "))
 }
 
-fn genres(tags: &[(i32, String)]) -> Option<String> {
+fn genres(tags: &[(i32, String)]) -> Vec<String> {
     let mut names: Vec<&str> = Vec::new();
     for kind in [TAG_MEDIUM, TAG_GENRE, TAG_COPYRIGHT] {
         for (tag_kind, name) in tags {
@@ -213,7 +213,7 @@ fn genres(tags: &[(i32, String)]) -> Option<String> {
             }
         }
     }
-    (!names.is_empty()).then(|| names.join(", "))
+    names.into_iter().map(str::to_owned).collect()
 }
 
 fn markdown_text(text: Option<&str>) -> Option<String> {
@@ -275,20 +275,13 @@ impl SeriesDetails {
         let mut description = Description::new();
         description.info([Some(count.as_str()), language.as_deref()]);
         description.markdown(markdown_text(text).as_deref());
-        description.alt_titles(
-            &self
-                .name_ja
-                .iter()
-                .filter(|name_ja| **name_ja != self.name)
-                .cloned()
-                .collect::<Vec<_>>(),
-        );
+
         SManga {
             title: Some(self.name.clone()),
             thumbnail_url: manga.thumbnail_url.clone().or_else(|| self.cover_preview()),
             author: names_of(&tags, TAG_ARTIST),
             artist: names_of(&tags, TAG_ARTIST),
-            genre: genres(&tags),
+            genres: genres(&tags),
             status: if self.is_completed {
                 STATUS_COMPLETED
             } else {
@@ -389,29 +382,12 @@ impl Pool {
             .as_deref()
             .and_then(|rating| CONTENT_RATINGS.iter().find(|(key, _)| *key == rating))
             .map(|(_, label)| *label);
-        let favorites = self
-            .fav_count
-            .filter(|count| *count > 0)
-            .map(|count| format!("♥ {count}"));
+
         let language = names_of(&tags, TAG_LANGUAGE);
         let mut description = Description::new();
-        description.info([
-            Some(pages.as_str()),
-            rating,
-            language.as_deref(),
-            favorites.as_deref(),
-        ]);
+        description.info([Some(pages.as_str()), rating, language.as_deref()]);
         description.markdown(markdown_text(text).as_deref());
-        description.field("Circle", names_of(&tags, TAG_STUDIO).as_deref());
-        description.field("Characters", names_of(&tags, TAG_CHARACTER).as_deref());
-        description.alt_titles(
-            &self
-                .name_ja
-                .iter()
-                .filter(|name_ja| **name_ja != title)
-                .cloned()
-                .collect::<Vec<_>>(),
-        );
+
         let alt_titles = self
             .name_ja
             .iter()
@@ -426,7 +402,7 @@ impl Pool {
                 .or_else(|| manga.thumbnail_url.clone()),
             author: names_of(&tags, TAG_ARTIST),
             artist: names_of(&tags, TAG_ARTIST),
-            genre: genres(&tags),
+            genres: genres(&tags),
             alt_titles,
             content_rating: match self.rating.as_deref() {
                 Some("s") => Some(ext_common::api::ContentRating::Everyone),

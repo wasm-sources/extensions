@@ -284,7 +284,7 @@ impl Source for VineTheme {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        _fetch_details: bool,
+        fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = memo_text(&manga.memo, "slug").unwrap_or("");
@@ -292,15 +292,21 @@ impl Source for VineTheme {
             .rsc(&format!("{}?sort=desc", self.series_url(slug)))
             .await?;
         let details = extract::<DetailDto>(&response, dto::detail_predicate)?;
-        let updated = match &details {
-            Some(details) => {
-                let base = self.base()?;
-                let author = author(&response)?;
-                details
-                    .series
-                    .to_smanga(&base, memo_text(&manga.memo, "slug"), "", author)
-            }
-            None => manga.clone(),
+        let updated = if fetch_details {
+            let mut next = match &details {
+                Some(details) => {
+                    let base = self.base()?;
+                    let author = author(&response)?;
+                    details
+                        .series
+                        .to_smanga(&base, memo_text(&manga.memo, "slug"), "", author)
+                }
+                None => manga.clone(),
+            };
+            next.initialized = true;
+            next
+        } else {
+            manga.clone()
         };
         let chapters = if fetch_chapters {
             self.all_chapters(&manga, details.as_ref(), chapters)
@@ -309,10 +315,7 @@ impl Source for VineTheme {
             chapters
         };
         Ok(MangaUpdate {
-            manga: SManga {
-                initialized: true,
-                ..updated
-            },
+            manga: updated,
             chapters,
             related: None,
         })

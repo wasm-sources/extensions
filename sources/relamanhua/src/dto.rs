@@ -2,7 +2,7 @@ use serde::Deserialize;
 
 use ext_common::api::SManga;
 
-use crate::markdown::MarkdownDescription;
+use ext_common::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
 pub(crate) struct Response<T> {
@@ -82,27 +82,33 @@ impl Comic {
         let mut manga = self.to_smanga();
         let author = join_names(&self.author);
         manga.author = (!author.is_empty()).then_some(author);
-        let terms: Vec<&Tag> = self
+        manga.genres = self
             .theme
             .iter()
             .chain(self.females.iter())
             .chain(self.males.iter())
+            .map(|tag| tag.name.clone())
             .collect();
-        let genre = join_tags(&terms);
-        manga.genre = (!genre.is_empty()).then_some(genre);
         manga.status = match self.status.as_ref().map(|status| status.value) {
             Some(0) => 1,
             Some(1) => 2,
             _ => 0,
         };
         let mut description = MarkdownDescription::default();
-        description.info(&[
+        for fact in [
             self.region.as_ref().map(|region| region.display.as_str()),
             self.restrict
                 .as_ref()
                 .map(|restrict| restrict.display.as_str()),
-        ]);
-        description.description(self.brief.as_deref());
+        ]
+        .into_iter()
+        .flatten()
+        {
+            description.info(fact);
+        }
+        if let Some(text) = &self.brief {
+            description.description_text(text);
+        }
         let aliases: Vec<String> = self
             .alias
             .as_deref()
@@ -111,9 +117,9 @@ impl Comic {
             .map(|alias| alias.trim().to_owned())
             .filter(|alias| !alias.is_empty() && *alias != self.name)
             .collect();
-        description.alt_titles(&aliases, "別名");
+
         manga.alt_titles = aliases;
-        manga.genres = manga.effective_genres();
+
         manga.original_language = self
             .region
             .as_ref()
@@ -130,13 +136,6 @@ impl Comic {
 }
 
 fn join_names(tags: &[Tag]) -> String {
-    tags.iter()
-        .map(|tag| tag.name.as_str())
-        .collect::<Vec<_>>()
-        .join(", ")
-}
-
-fn join_tags(tags: &[&Tag]) -> String {
     tags.iter()
         .map(|tag| tag.name.as_str())
         .collect::<Vec<_>>()

@@ -233,20 +233,7 @@ impl Project {
         if let Some(s) = &self.description {
             desc.description_html(s, BASE_URL, false);
         }
-        desc.field("Publisher", self.publisher.as_deref());
-        desc.links(
-            &[
-                (
-                    self.license.clone().unwrap_or_else(|| "License".into()),
-                    self.license_url.clone().unwrap_or_default(),
-                ),
-                (
-                    "Original source".into(),
-                    self.original_source.clone().unwrap_or_default(),
-                ),
-            ],
-            "Links",
-        );
+
         let mut seen = std::collections::HashSet::new();
         let genre = self
             .tags
@@ -259,8 +246,7 @@ impl Project {
             }))
             .filter(|s| seen.insert(s.to_lowercase()))
             .cloned()
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         SManga {
             url: format!("/details/{}", self.id),
             title: Some(self.title().into()),
@@ -291,7 +277,7 @@ impl Project {
             })
             .collect(),
             description: desc.build(),
-            genre: Some(genre),
+            genres: genre,
             initialized: true,
             ..SManga::default()
         }

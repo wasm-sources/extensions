@@ -278,7 +278,7 @@ impl MangaDetailsDto {
                 .cover
                 .as_ref()
                 .map(|cover| format!("{IMG_API_URL}{cover}")),
-            description: markdown_description(self.synopsis.as_deref(), &alt_titles, &links),
+            description: markdown_description(self.synopsis.as_deref()),
             alt_titles,
             original_language: self
                 .manga_type
@@ -306,7 +306,7 @@ impl MangaDetailsDto {
                 .artist
                 .as_ref()
                 .map(|artist| artist.replace(" & ", ", ")),
-            genre: Some(genre.join(", ")),
+            genre: None,
             genres: genre,
             status: status_of(self.status.as_deref()),
             ..SManga::default()
@@ -366,6 +366,11 @@ impl ChapterDto {
         SChapter {
             url: format!("{manga_slug}/{}", self.id),
             name,
+            chapter_number: self
+                .chapter_number
+                .as_deref()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(-1.0),
             number: Some(ext_common::metadata::chapter_number_string(
                 self.chapter_number
                     .as_deref()
@@ -381,10 +386,7 @@ impl ChapterDto {
                 .take(1)
                 .cloned()
                 .collect(),
-            scanlator: self
-                .source_group_name
-                .clone()
-                .or_else(|| self.source.clone()),
+
             date_upload: parse_instant(self.published_at.as_deref()),
             ..SChapter::default()
         }
@@ -450,77 +452,11 @@ fn entity_at(tail: &str) -> Option<(String, usize)> {
     Some((decoded, end + 1))
 }
 
-fn markdown_description(
-    synopsis: Option<&str>,
-    alt_titles: &[String],
-    links: &[(&str, Option<String>)],
-) -> Option<String> {
-    let mut sections: Vec<String> = Vec::new();
-    if let Some(text) = synopsis
+fn markdown_description(synopsis: Option<&str>) -> Option<String> {
+    synopsis
         .map(str::trim)
-        .filter(|text| !text.is_empty())
+        .filter(|v| !v.is_empty())
         .map(escape_markdown)
-        .filter(|text| !text.trim().is_empty())
-    {
-        sections.push(text);
-    }
-    if let Some(list) = markdown_list(
-        "Alternative Names",
-        &alt_titles
-            .iter()
-            .map(|title| title.trim().to_owned())
-            .filter(|title| !title.is_empty())
-            .map(|title| escape_markdown(&title))
-            .collect::<Vec<_>>(),
-    ) {
-        sections.push(list);
-    }
-    let link_items: Vec<String> = links
-        .iter()
-        .filter_map(|(text, url)| {
-            let url = url.as_ref().filter(|url| !url.trim().is_empty())?;
-            Some(format!(
-                "[{}]({})",
-                escape_markdown(text),
-                encode_markdown_url(url)
-            ))
-        })
-        .collect();
-    if let Some(list) = markdown_list("Links", &link_items) {
-        sections.push(list);
-    }
-    let joined = sections.join("\n\n");
-    if joined.is_empty() {
-        None
-    } else {
-        Some(joined)
-    }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let mut lines: Vec<String> = Vec::new();
-    for item in items {
-        if item.trim().is_empty() || lines.contains(item) {
-            continue;
-        }
-        lines.push(item.clone());
-    }
-    if lines.is_empty() {
-        return None;
-    }
-    let body = lines
-        .iter()
-        .map(|line| format!("- {line}"))
-        .collect::<Vec<_>>()
-        .join("\n");
-    Some(format!("**{}:**\n{body}", escape_markdown(label)))
-}
-
-fn encode_markdown_url(url: &str) -> String {
-    url.replace(' ', "%20")
-        .replace('(', "%28")
-        .replace(')', "%29")
-        .replace('`', "%60")
 }
 
 fn escape_markdown(raw: &str) -> String {
@@ -909,7 +845,7 @@ mod tests {
         let parsed = chapter.to_schapter("chainsaw-man");
         assert_eq!(parsed.name, "Ch. 232 — Thank You, Chainsaw Man");
         assert_eq!(parsed.url, "chainsaw-man/818128");
-        assert_eq!(parsed.scanlator.as_deref(), Some("mangafire"));
+        assert_eq!(parsed.scanlators, ["mangafire"]);
         assert_eq!(parsed.date_upload, 1_774_396_800_000);
         let bare = ChapterDto {
             chapter_number: None,
@@ -933,18 +869,9 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_gain_alt_titles_and_links() {
-        let links = vec![
-            ("AniList", Some("https://anilist.co/manga/1".to_owned())),
-            ("MyAnimeList", None),
-        ];
-        let description =
-            markdown_description(Some("Sin"), &["Japanese".to_owned()], &links).unwrap();
-        assert_eq!(
-            description,
-            "Sin\n\n**Alternative Names:**\n- Japanese\n\n**Links:**\n- [AniList](https://anilist.co/manga/1)"
-        );
-        assert_eq!(markdown_description(None, &[], &[]), None);
+    fn descriptions_contain_only_synopsis() {
+        assert_eq!(markdown_description(Some("Sin")).as_deref(), Some("Sin"));
+        assert_eq!(markdown_description(None), None);
     }
 
     #[test]
@@ -1023,13 +950,10 @@ mod tests {
         let manga = details.to_manga(true);
         assert_eq!(manga.title.as_deref(), Some("Chainsaw Man"));
         assert_eq!(manga.author.as_deref(), Some("A, B"));
-        assert_eq!(manga.genre.as_deref(), Some("Manga, Action, Gore"));
+        assert_eq!(manga.genres, ["Manga", "Action", "Gore"]);
         assert_eq!(manga.status, 2);
         assert_eq!(manga.artist, None);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Synopsis\n\n**Alternative Names:**\n- チェンソーマン")
-        );
+        assert_eq!(manga.description.as_deref(), Some("Synopsis"));
     }
 
     #[test]

@@ -1,7 +1,7 @@
 mod dto;
 mod filters;
 mod html;
-mod markdown;
+
 mod query;
 
 use std::sync::{Arc, LazyLock};
@@ -25,7 +25,7 @@ use crate::filters::{build_filters, selected_categories, selected_language, type
 use crate::html::{
     abs_url, doc_base_url, first_named, is_tag, jsoup_text, own_text, parse_selector, strip_domain,
 };
-use crate::markdown::MarkdownDescription;
+
 use crate::query::append_query;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
@@ -481,10 +481,6 @@ impl Source for Naisho {
                 genres.push(format!("{}:{name}", namespace.to_lowercase()));
             }
         }
-        let mut description = MarkdownDescription::default();
-        description.field_values("Category", &tag_names(&tags, "Category"));
-        description.field_values("Language", &tag_names(&tags, "Language"));
-        description.field("Pages", pages_text(article)?.as_deref());
         let alternative = article
             .select(&parse_selector("header span")?)
             .next()
@@ -492,7 +488,6 @@ impl Source for Naisho {
             .filter(|span| *span != gallery_title)
             .into_iter()
             .collect::<Vec<_>>();
-        description.alt_titles(&alternative);
         let thumbnail_url = article
             .select(&parse_selector("section img")?)
             .next()
@@ -522,8 +517,8 @@ impl Source for Naisho {
                 })
             })
             .collect(),
-            description: description.build(),
-            genre: joined(&genres),
+            description: None,
+            genre: None,
             genres,
             status: 2,
             update_strategy: UpdateStrategy::OnlyFetchOnce,

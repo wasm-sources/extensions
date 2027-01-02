@@ -407,6 +407,7 @@ impl Peppercarrot {
                         .trim_start_matches(BASE_URL)
                         .to_owned(),
                     name: name.to_owned(),
+                    number: Some((total - index).to_string()),
                     chapter_number: chapter_number(total - index),
                     scanlator: None,
                     date_upload,

@@ -23,6 +23,7 @@ impl ChapterDto {
         SChapter {
             url: format!("{manga_id}/{}", self.chapterid),
             name: self.chaptername,
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         }
     }
@@ -174,7 +175,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
 
     let mut author = None;
     let mut updated = None;
-    let mut genre = None;
+    let mut genres = Vec::new();
     let mut status = 0;
 
     for span in container.select(&sel_span) {
@@ -188,7 +189,13 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         match key.as_str() {
             "作 者：" => author = Some(value.to_owned()),
             "更新时间" => updated = Some(value.strip_prefix('：').unwrap_or(value).to_owned()),
-            "标 签：" => genre = Some(value.replace(' ', ", ")),
+            "标 签：" => {
+                genres = value
+                    .split(' ')
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned)
+                    .collect();
+            }
             "状 态：" => {
                 status = match value {
                     "连载中" => 1,
@@ -200,11 +207,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         }
     }
 
-    let description = build_description(
-        Some(("更新时间", updated.as_deref())),
-        container.select(&sel_content).next(),
-        base,
-    );
+    let description = build_description(None, container.select(&sel_content).next(), base);
     let mut extra_info = Vec::new();
     if let Some(val) = updated.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
         extra_info.push(ExtraInfo {
@@ -216,7 +219,8 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     Ok(SManga {
         title: Some(title),
         author,
-        genre,
+        genre: None,
+        genres,
         status,
         description,
         extra_info,
@@ -245,6 +249,7 @@ pub(crate) fn parse_initial_chapters(doc: &Html) -> Result<(Vec<SChapter>, bool)
         chapters.push(SChapter {
             url,
             name: jsoup_text(el),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }

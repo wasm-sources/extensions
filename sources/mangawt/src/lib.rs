@@ -165,23 +165,13 @@ fn to_smanga(dto: &MangaDto, initialized: bool) -> SManga {
     for genre in &dto.genres {
         genre_parts.push(genre.as_str());
     }
-    let genre = if genre_parts.is_empty() {
-        None
-    } else {
-        Some(genre_parts.join(", "))
-    };
+    let genres = genre_parts.into_iter().map(str::to_owned).collect();
 
     let mut desc = String::new();
     if let Some(raw) = &dto.description {
         desc.push_str(raw.trim());
     }
-    if !dto.alt_titles.is_empty() {
-        if !desc.is_empty() {
-            desc.push_str("\n\n");
-        }
-        desc.push_str("Alternatif isimler: ");
-        desc.push_str(&dto.alt_titles.join(", "));
-    }
+
     let description = if desc.trim().is_empty() {
         None
     } else {
@@ -201,7 +191,7 @@ fn to_smanga(dto: &MangaDto, initialized: bool) -> SManga {
             .map(str::to_owned),
         alt_titles: dto.alt_titles.clone(),
         description,
-        genre,
+        genres,
         status: parse_status(dto.status.as_deref()),
         initialized,
         memo: Map::new(),
@@ -223,11 +213,7 @@ fn to_schapter(dto: &ChapterDto, manga_id: &str, slug: &str) -> SChapter {
             Value::Number(Number::from(parse_iso_ms(dto.lock_expires_at.as_deref()))),
         );
     }
-    let name = if dto.locked {
-        format!("{} 🔒", dto.title)
-    } else {
-        dto.title.clone()
-    };
+    let name = dto.title.clone();
     let date_upload = parse_iso_ms(dto.publish_at.as_deref().or(dto.created_at.as_deref()));
 
     SChapter {

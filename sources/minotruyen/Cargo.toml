@@ -11,7 +11,7 @@ crate-type = ["cdylib", "rlib"]
 async-trait = "0.1.92"
 base64 = "0.22.1"
 chrono = "0.4.45"
-ext-common = { path = "../ext-common" }
+ext-common = { path = "../ext-common", features = ["markdown"] }
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
 regex = "1.13.2"
 serde = { version = "1.0.229", features = ["derive"] }

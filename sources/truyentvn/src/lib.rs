@@ -318,7 +318,7 @@ impl TruyenTVN {
             title: Some(parts.title),
             thumbnail_url: thumbnail_from_chapter.or(parts.fallback_thumbnail),
             author: parts.author,
-            genre: Some(parts.genre),
+
             status: parts.status,
             genres: parts.genres,
             content_rating: parts
@@ -354,7 +354,7 @@ struct DetailsParts {
     adult: bool,
     genres: Vec<String>,
     title: String,
-    genre: String,
+
     status: i32,
     description: Option<String>,
     author: Option<String>,
@@ -371,7 +371,7 @@ fn read_details(document: &Html, base: &Url) -> Result<DetailsParts, SourceError
         .select(&selector("#genres-tags-container a[href]")?)
         .map(jsoup_text)
         .collect::<Vec<_>>();
-    let genre = genres.join(", ");
+
     let country = document
         .select(&selector("a[href*='/country/']")?)
         .next()
@@ -402,7 +402,7 @@ fn read_details(document: &Html, base: &Url) -> Result<DetailsParts, SourceError
         adult,
         genres,
         title,
-        genre,
+
         status,
         description,
         author: parse_author(document),
@@ -635,7 +635,9 @@ impl Source for TruyenTVN {
         } else {
             manga.clone()
         };
-        updated.initialized = true;
+        if fetch_details {
+            updated.initialized = true;
+        }
         let chapters = if fetch_chapters && let Some(id) = manga_id.as_deref() {
             self.fetch_chapters(id).await?
         } else {

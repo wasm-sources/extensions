@@ -215,11 +215,7 @@ impl Truyen18 {
                 })
             })
             .collect(),
-            genre: if genres.is_empty() {
-                None
-            } else {
-                Some(genres.join(", "))
-            },
+
             description,
             genres,
             initialized: true,

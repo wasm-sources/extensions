@@ -58,15 +58,8 @@ pub(crate) fn parse_details(document: &Html, base: &Url, url: &str) -> Result<SM
         alt_titles: alternate.iter().filter(|v| **v != title).cloned().collect(),
         description: MarkdownDescription::default()
             .description(description_text(info)?.as_deref())
-            .alt_titles(
-                &alternate
-                    .into_iter()
-                    .filter(|alias| *alias != title)
-                    .collect::<Vec<_>>(),
-                "别名",
-            )
             .build(),
-        genre: genres(info)?,
+        genres: genres(info)?,
         status: parse_status(status_text(info)?.as_deref()),
         thumbnail_url: cover(document, base)?,
         ..SManga::default()
@@ -111,7 +104,7 @@ fn status_text(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
     Ok(element.select(&selector).next().map(jsoup_text))
 }
 
-fn genres(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
+fn genres(info: ElementRef<'_>) -> Result<Vec<String>, SourceError> {
     let block = parse_selector(".tip span.block")?;
     let anchor = parse_selector("a")?;
     let joined = info
@@ -121,9 +114,8 @@ fn genres(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {
             text.contains("地区") || text.contains("标签")
         })
         .flat_map(|element| element.select(&anchor).map(jsoup_text).collect::<Vec<_>>())
-        .collect::<Vec<_>>()
-        .join(", ");
-    Ok((!joined.is_empty()).then_some(joined))
+        .collect::<Vec<_>>();
+    Ok(joined)
 }
 
 fn description_text(info: ElementRef<'_>) -> Result<Option<String>, SourceError> {

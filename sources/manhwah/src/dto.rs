@@ -47,7 +47,7 @@ impl ComicDto {
             url: self.id.clone(),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover_image.clone(),
-            genre: genre_of(self.comic_type.as_deref(), self.genres.as_deref()),
+            genres: genre_of(self.comic_type.as_deref(), self.genres.as_deref()),
             status: parse_status(self.status.as_deref()),
             ..SManga::default()
         }
@@ -89,7 +89,6 @@ impl ComicDetailDto {
     pub(crate) fn to_smanga(&self) -> SManga {
         let mut description = MarkdownDescription::default();
         let rating = self.rating.filter(|_| self.rating_count.unwrap_or(0) > 0);
-        description.rating(rating, 10.0, self.rating_count);
         description.info(&[self.release_year.as_deref()]);
         description.description(self.synopsis.as_deref());
         let alt_titles = self
@@ -102,26 +101,20 @@ impl ComicDetailDto {
                     .filter(|title| !title.eq_ignore_ascii_case(&self.title))
                     .collect()
             });
-        description.alt_titles(&dedupe_ignore_case(&alt_titles), "Alternative Names");
         SManga {
             url: self.id.clone(),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover_image.clone(),
             author: creator(self.author.as_deref()),
             artist: creator(self.artist.as_deref()),
-            genre: genre_of(self.comic_type.as_deref(), self.genres.as_deref()),
+            genres: genre_of(self.comic_type.as_deref(), self.genres.as_deref()),
             status: parse_status(self.status.as_deref()),
             original_language: self
                 .comic_type
                 .as_deref()
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
-            alt_titles: self
-                .alternative_titles
-                .iter()
-                .flat_map(|s| s.split(" | "))
-                .map(str::to_owned)
-                .collect(),
+            alt_titles: dedupe_ignore_case(&alt_titles),
             rating: rating
                 .and_then(|v| ext_common::metadata::rating_from_scale(v, 10.0, self.rating_count)),
             description: description.build(),
@@ -150,7 +143,7 @@ pub(crate) struct GenreNameDto {
     name: String,
 }
 
-fn genre_of(comic_type: Option<&str>, genres: Option<&[GenreNameDto]>) -> Option<String> {
+fn genre_of(comic_type: Option<&str>, genres: Option<&[GenreNameDto]>) -> Vec<String> {
     let mut list: Vec<&str> = Vec::new();
     if let Some(comic_type) = comic_type {
         list.push(comic_type);
@@ -160,12 +153,7 @@ fn genre_of(comic_type: Option<&str>, genres: Option<&[GenreNameDto]>) -> Option
     }
     let mut seen = std::collections::HashSet::new();
     list.retain(|name| seen.insert(*name));
-    let joined = list.join(", ");
-    if joined.is_empty() {
-        None
-    } else {
-        Some(joined)
-    }
+    list.into_iter().map(str::to_owned).collect()
 }
 
 fn parse_status(status: Option<&str>) -> i32 {
@@ -194,7 +182,11 @@ impl ChapterDto {
             name: format!("Chapter {number}"),
             number: Some(self.chapter_number.to_string()),
             chapter_number: self.chapter_number,
-            scanlator: if raw { Some("Raw".to_owned()) } else { None },
+            scanlators: if raw {
+                vec!["Raw".to_owned()]
+            } else {
+                Vec::new()
+            },
             date_upload: self.created_at.as_deref().map_or(0, parse_local_date_time),
             ..SChapter::default()
         }
@@ -250,6 +242,6 @@ mod tests {
     fn joins_the_type_and_genres_without_repeats() {
         let json = r#"{"id":"x","title":"t","type":"Manhwa","genres":[{"name":"Manhwa"},{"name":"Romance"}]}"#;
         let comic: ComicDto = parse(json).unwrap();
-        assert_eq!(comic.to_smanga().genre.as_deref(), Some("Manhwa, Romance"));
+        assert_eq!(comic.to_smanga().genres, ["Manhwa", "Romance"]);
     }
 }

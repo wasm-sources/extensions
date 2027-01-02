@@ -51,18 +51,7 @@ fn without_domain(base: &Url, element: ElementRef<'_>) -> String {
     let Some(resolved) = abs_url(base, element, "href") else {
         return String::new();
     };
-    Url::parse(&resolved).map_or(resolved, |url| {
-        let mut out = url.path().to_owned();
-        if let Some(query) = url.query() {
-            out.push('?');
-            out.push_str(query);
-        }
-        if let Some(fragment) = url.fragment() {
-            out.push('#');
-            out.push_str(fragment);
-        }
-        out
-    })
+    Url::parse(&resolved).map_or(resolved, |url| url.path().to_owned())
 }
 
 fn parse_card(
@@ -196,7 +185,7 @@ fn parse_manga_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga,
         thumbnail_url,
         author,
         description,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+
         original_language: genres
             .iter()
             .find_map(|v| ext_common::metadata::comic_type_language(v))

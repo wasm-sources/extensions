@@ -25,7 +25,8 @@ use url::Url;
 use crate::filters::{build_filters, resolve_filters};
 use crate::html::doc_base_url;
 use crate::parse::{
-    ChapterListDto, chapters_from_api, parse_chapters, parse_details, parse_manga_page, parse_pages,
+    ChapterListDto, chapters_from_api, parse_chapters, parse_details, parse_genres,
+    parse_manga_page, parse_pages,
 };
 use crate::sites::{Quirk, Site};
 
@@ -102,6 +103,20 @@ impl WpComics {
 
     fn cached_genres(&self) -> Option<Vec<(Option<String>, String)>> {
         self.genres.lock().ok().and_then(|guard| guard.clone())
+    }
+
+    async fn ensure_genres(&self) {
+        if self.cached_genres().is_some() || self.config.has_quirk(Quirk::TopTruyenStaticGenres) {
+            return;
+        }
+        let url = format!("{}/{}", self.effective_base_url(), self.config.search_path);
+        if let Ok((doc, _)) = self.get_doc(url).await
+            && let Ok(parsed) = parse_genres(&doc, &self.config)
+            && !parsed.is_empty()
+            && let Ok(mut guard) = self.genres.lock()
+        {
+            *guard = Some(parsed);
+        }
     }
 
     fn search_url(
@@ -351,6 +366,9 @@ impl Source for WpComics {
                 }),
                 None => Ok(MangasPage::default()),
             };
+        }
+        if !filters.is_empty() {
+            self.ensure_genres().await;
         }
         let url = self.search_url(page, query, filters)?;
         let (doc, base) = self.get_doc(url.to_string()).await?;

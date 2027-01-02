@@ -210,10 +210,12 @@ fn parse_chapters(doc: &Html) -> Result<Vec<SChapter>, SourceError> {
             continue;
         }
         seen.push(url.clone());
+        let chapter_number = chapter_number(href)?;
         chapters.push(SChapter {
             url,
             name: chapter_name(&jsoup_text(link)),
-            chapter_number: chapter_number(href)?,
+            number: Some(chapter_number.to_string()),
+            chapter_number,
             ..SChapter::default()
         });
     }

@@ -222,18 +222,26 @@ impl Source for MangaWorld {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.get_doc(self.manga_url(&manga)).await?;
-        let mut details = parse_manga_details(&doc, &base)?;
-        details.url = manga.url;
-        details.initialized = true;
-        let chapters = parse_chapter_list(&doc, &base)?;
+        let updated_manga = if fetch_details {
+            let mut details = parse_manga_details(&doc, &base)?;
+            details.initialized = true;
+            details
+        } else {
+            manga
+        };
+        let updated_chapters = if fetch_chapters {
+            parse_chapter_list(&doc, &base)?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
-            manga: details,
-            chapters,
+            manga: updated_manga,
+            chapters: updated_chapters,
             related: None,
         })
     }

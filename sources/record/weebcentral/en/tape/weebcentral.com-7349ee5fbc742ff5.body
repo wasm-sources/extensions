@@ -43,7 +43,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png">
 
     <!-- Tailwinds 4.0.9 -->
-    <link rel="stylesheet" href="/static/css/tailwind.26.11.24.min.css">
+    <link rel="stylesheet" href="/static/css/tailwind.26.12.25.min.css">
     <!-- <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
 
@@ -258,7 +258,7 @@
 <main class="bg-base-100 flex-1 flex flex-col items-center py-4 px-0 md:px-4" hx-ext="response-targets">
     <div id="top" class="bg-base-200 max-w-7xl w-full flex-1 flex flex-col gap-4 p-6">
         <!-- SERIES INFO -->
-        <section class="flex flex-col md:flex-row gap-4 md:gap-8" x-data="{ show_detail: false, subscriptions: 52086, last_read_chapter: '' }">
+        <section class="flex flex-col md:flex-row gap-4 md:gap-8" x-data="{ show_detail: false, subscriptions: 52434, last_read_chapter: '' }">
             <!-- LEFT -->
             <section class="md:w-4/12 flex flex-col gap-4">
                 <h1 class="md:hidden text-2xl font-bold text-center">One Piece</h1>
@@ -410,8 +410,13 @@
                                 </li>
                                 
                                 <li>
-                                    <a href="https://weebcentral.com/series/01J76XYH1QRTNBVJM1KDPWHA6P" class="link link-info link-hover">One Piece - Shokugeki no Sanji</a>
-                                    <span>(Side Story)</span>
+                                    <a href="https://weebcentral.com/series/01J76XYAQSGEJPXCSCVPQ3MHZM" class="link link-info link-hover">One Piece (Color)</a>
+                                    <span>(Alternate Story)</span>
+                                </li>
+                                
+                                <li>
+                                    <a href="https://weebcentral.com/series/01J76XYB7C9TMA6MY4NSGZVEVY" class="link link-info link-hover">One Piece Party</a>
+                                    <span>(Spin-Off)</span>
                                 </li>
                                 
                                 <li>
@@ -420,13 +425,8 @@
                                 </li>
                                 
                                 <li>
-                                    <a href="https://weebcentral.com/series/01J76XYAQSGEJPXCSCVPQ3MHZM" class="link link-info link-hover">One Piece (Color)</a>
-                                    <span>(Alternate Story)</span>
-                                </li>
-                                
-                                <li>
-                                    <a href="https://weebcentral.com/series/01J76XYB7C9TMA6MY4NSGZVEVY" class="link link-info link-hover">One Piece Party</a>
-                                    <span>(Spin-Off)</span>
+                                    <a href="https://weebcentral.com/series/01J76XYH1QRTNBVJM1KDPWHA6P" class="link link-info link-hover">One Piece - Shokugeki no Sanji</a>
+                                    <span>(Side Story)</span>
                                 </li>
                                 
                             </ul>
@@ -447,6 +447,56 @@
                     
                     <div id="chapter-list" class="flex flex-col mt-2 divide-y divide-slate-500">
                         
+                        
+                        <div class="flex items-center" x-data="{ new_chapter: checkNewChapter('2026-12-26T13:09:09.103653Z') }" x-show="mark_chapters == 'null' || (mark_chapters == 'read' && 'False'.toLowerCase() === 'false') || (mark_chapters == 'unread' && 'False'.toLowerCase() === 'true')">
+    <a href="/chapters/01MAS7GABF1F71E6XZN7RB6ZFB" class="hover:bg-base-300 flex-1 flex items-center p-2">
+        <span class="me-2">
+            
+            <img src="/static/images/chapter-badge.svg" alt="" width="16" height="16" class="w-4 h-4" decoding="async">
+            
+        </span>
+        <span class="grow flex items-center gap-2">
+            <span class="">Chapter 1203</span>
+            <span class="flex gap-1 items-center link-info" x-show="last_read_chapter === '01MAS7GABF1F71E6XZN7RB6ZFB'">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true">
+                    <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
+                </svg>
+                <span class="hidden md:inline">Last Read</span>
+            </span>
+            <span x-show="new_chapter">
+                <img src="/static/images/new-chapter.svg" alt="" width="20" height="20" class="w-5 h-5" decoding="async">
+            </span>
+        </span>
+        <time class="text-datetime opacity-50" datetime="2026-12-26T13:09:09.103Z">2026-12-26T13:09:09.103653Z</time>
+    </a>
+    <input type="checkbox" value="01MAS7GABF1F71E6XZN7RB6ZFB" name="chapter_id" form="mark-as-read-form" class="checkbox ms-4" x-show="mark_chapters == 'read'">
+    <input type="checkbox" value="01MAS7GABF1F71E6XZN7RB6ZFB" name="chapter_id" form="mark-as-unread-form" class="checkbox ms-4" x-show="mark_chapters == 'unread'">
+</div>
+                        
+                        <div class="flex items-center" x-data="{ new_chapter: checkNewChapter('2026-12-18T05:08:16.167166Z') }" x-show="mark_chapters == 'null' || (mark_chapters == 'read' && 'False'.toLowerCase() === 'false') || (mark_chapters == 'unread' && 'False'.toLowerCase() === 'true')">
+    <a href="/chapters/01MA3RT1N7VXX75SFVJJNGQJ5W" class="hover:bg-base-300 flex-1 flex items-center p-2">
+        <span class="me-2">
+            
+            <img src="/static/images/chapter-badge.svg" alt="" width="16" height="16" class="w-4 h-4" decoding="async">
+            
+        </span>
+        <span class="grow flex items-center gap-2">
+            <span class="">Chapter 1202</span>
+            <span class="flex gap-1 items-center link-info" x-show="last_read_chapter === '01MA3RT1N7VXX75SFVJJNGQJ5W'">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true">
+                    <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
+                </svg>
+                <span class="hidden md:inline">Last Read</span>
+            </span>
+            <span x-show="new_chapter">
+                <img src="/static/images/new-chapter.svg" alt="" width="20" height="20" class="w-5 h-5" decoding="async">
+            </span>
+        </span>
+        <time class="text-datetime opacity-50" datetime="2026-12-18T05:08:16.167Z">2026-12-18T05:08:16.167166Z</time>
+    </a>
+    <input type="checkbox" value="01MA3RT1N7VXX75SFVJJNGQJ5W" name="chapter_id" form="mark-as-read-form" class="checkbox ms-4" x-show="mark_chapters == 'read'">
+    <input type="checkbox" value="01MA3RT1N7VXX75SFVJJNGQJ5W" name="chapter_id" form="mark-as-unread-form" class="checkbox ms-4" x-show="mark_chapters == 'unread'">
+</div>
                         
                         <div class="flex items-center" x-data="{ new_chapter: checkNewChapter('2026-12-04T13:00:16.586976Z') }" x-show="mark_chapters == 'null' || (mark_chapters == 'read' && 'False'.toLowerCase() === 'false') || (mark_chapters == 'unread' && 'False'.toLowerCase() === 'true')">
     <a href="/chapters/01M90J88AA6N6JJXB1K4ZKJSP8" class="hover:bg-base-300 flex-1 flex items-center p-2">
@@ -546,56 +596,6 @@
     </a>
     <input type="checkbox" value="01M6RHBP1Y3A03BK0TZMBJ2YZN" name="chapter_id" form="mark-as-read-form" class="checkbox ms-4" x-show="mark_chapters == 'read'">
     <input type="checkbox" value="01M6RHBP1Y3A03BK0TZMBJ2YZN" name="chapter_id" form="mark-as-unread-form" class="checkbox ms-4" x-show="mark_chapters == 'unread'">
-</div>
-                        
-                        <div class="flex items-center" x-data="{ new_chapter: checkNewChapter('2026-10-29T20:05:15.069022Z') }" x-show="mark_chapters == 'null' || (mark_chapters == 'read' && 'False'.toLowerCase() === 'false') || (mark_chapters == 'unread' && 'False'.toLowerCase() === 'true')">
-    <a href="/chapters/01M64M8H5WP6CF79EKV0NTH2BD" class="hover:bg-base-300 flex-1 flex items-center p-2">
-        <span class="me-2">
-            
-            <img src="/static/images/chapter-badge.svg" alt="" width="16" height="16" class="w-4 h-4" decoding="async">
-            
-        </span>
-        <span class="grow flex items-center gap-2">
-            <span class="">Chapter 1197</span>
-            <span class="flex gap-1 items-center link-info" x-show="last_read_chapter === '01M64M8H5WP6CF79EKV0NTH2BD'">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true">
-                    <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
-                </svg>
-                <span class="hidden md:inline">Last Read</span>
-            </span>
-            <span x-show="new_chapter">
-                <img src="/static/images/new-chapter.svg" alt="" width="20" height="20" class="w-5 h-5" decoding="async">
-            </span>
-        </span>
-        <time class="text-datetime opacity-50" datetime="2026-10-29T20:05:15.069Z">2026-10-29T20:05:15.069022Z</time>
-    </a>
-    <input type="checkbox" value="01M64M8H5WP6CF79EKV0NTH2BD" name="chapter_id" form="mark-as-read-form" class="checkbox ms-4" x-show="mark_chapters == 'read'">
-    <input type="checkbox" value="01M64M8H5WP6CF79EKV0NTH2BD" name="chapter_id" form="mark-as-unread-form" class="checkbox ms-4" x-show="mark_chapters == 'unread'">
-</div>
-                        
-                        <div class="flex items-center" x-data="{ new_chapter: checkNewChapter('2026-10-16T12:56:12.822375Z') }" x-show="mark_chapters == 'null' || (mark_chapters == 'read' && 'False'.toLowerCase() === 'false') || (mark_chapters == 'unread' && 'False'.toLowerCase() === 'true')">
-    <a href="/chapters/01M52CHK8P0DVE505KQ6MA0H68" class="hover:bg-base-300 flex-1 flex items-center p-2">
-        <span class="me-2">
-            
-            <img src="/static/images/chapter-badge.svg" alt="" width="16" height="16" class="w-4 h-4" decoding="async">
-            
-        </span>
-        <span class="grow flex items-center gap-2">
-            <span class="">Chapter 1196</span>
-            <span class="flex gap-1 items-center link-info" x-show="last_read_chapter === '01M52CHK8P0DVE505KQ6MA0H68'">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true">
-                    <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
-                </svg>
-                <span class="hidden md:inline">Last Read</span>
-            </span>
-            <span x-show="new_chapter">
-                <img src="/static/images/new-chapter.svg" alt="" width="20" height="20" class="w-5 h-5" decoding="async">
-            </span>
-        </span>
-        <time class="text-datetime opacity-50" datetime="2026-10-16T12:56:12.822Z">2026-10-16T12:56:12.822375Z</time>
-    </a>
-    <input type="checkbox" value="01M52CHK8P0DVE505KQ6MA0H68" name="chapter_id" form="mark-as-read-form" class="checkbox ms-4" x-show="mark_chapters == 'read'">
-    <input type="checkbox" value="01M52CHK8P0DVE505KQ6MA0H68" name="chapter_id" form="mark-as-unread-form" class="checkbox ms-4" x-show="mark_chapters == 'unread'">
 </div>
                         
                         <button class="hover:bg-base-300 p-2" hx-get="https://weebcentral.com/series/01J76XY7E9FNDZ1DBBM6PBJPFK/full-chapter-list" hx-target="#chapter-list" x-on:htmx:after-request="mark_chapter_option = true">Show All Chapters</button>
@@ -919,7 +919,7 @@
         <a class="link link-hover" href="https://weebcentral.com/faq">FAQ</a>
     </nav>
     <aside>
-        <p>v26.11.24</p>
+        <p>v26.12.25</p>
     </aside>
     <aside>
         <p>Copyright © Weeb Central</p>
@@ -1003,7 +1003,7 @@
 </script>
 
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68c0ffcfd157148',t:'MTc5NzA3MTUxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68c0ffcfd157148',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4e5b007630eb4c2189cfed034abe5146","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a733838939788d0a',t:'MTc5ODgyNzM3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a733838939788d0a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4e5b007630eb4c2189cfed034abe5146","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 
 </html>

@@ -68,7 +68,7 @@ impl Onereader {
             key: Some(PREF_SHOW_LOCKED.to_owned()),
             title: Some("Mostrar capítulos bloqueados".to_owned()),
             summary: Some(
-                "Lista com 🔒 os capítulos de acesso antecipado ou premium, que não abrem sem acesso no site"
+                "Lista os capítulos de acesso antecipado ou premium, marcados como bloqueados, que não abrem sem acesso no site"
                     .to_owned(),
             ),
             visible: true,

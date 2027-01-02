@@ -179,10 +179,6 @@ fn status_code(status: Option<&str>) -> i32 {
     }
 }
 
-fn escape_link_text(text: &str) -> String {
-    text.replace('[', "\\[").replace(']', "\\]")
-}
-
 fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let heading = first(doc, "main h1")?
         .ok_or_else(|| SourceError::Other(format!("missing title for {}", manga.url)))?;
@@ -205,37 +201,12 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
                 unique.push(genre);
             }
         }
-        if unique.is_empty() {
-            None
-        } else {
-            Some(unique.join(", "))
-        }
+        unique
     };
-    let mut description: Vec<String> = Vec::new();
-    let meta: Vec<String> = ["Year", "Content Rating"]
-        .iter()
-        .filter_map(|label| {
-            info(doc, label)
-                .ok()
-                .flatten()
-                .and_then(|el| text_or_null(Some(el)))
-        })
-        .collect();
-    if !meta.is_empty() {
-        description.push(meta.join(" · "));
-    }
-    if let Some(synopsis) = first(doc, "[data-synopsis]")?
-        .map(|element| element.text().collect::<String>().trim().to_owned())
-        .filter(|text| !text.is_empty())
-    {
-        description.push(synopsis);
-    }
-    if let Some(alternative) =
-        text_or_null(heading.prev_siblings().next().and_then(ElementRef::wrap))
-    {
-        description.push(format!("**Alternative title:**\n- {alternative}"));
-    }
-    let external_links = details_links(doc, base, &mut description)?;
+    let description = first(doc, "[data-synopsis]")?
+        .map(|e| e.text().collect::<String>().trim().to_owned())
+        .filter(|s| !s.is_empty());
+    let external_links = details_links(doc, base)?;
     Ok(SManga {
         url: manga.url.clone(),
         title: Some(jsoup_text(heading)),
@@ -261,18 +232,14 @@ fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, Sourc
             external_links.iter().map(|l| l.url.as_str()),
         ),
         external_links,
-        genre: genres,
+        genres,
         status: status_code(
             info(doc, "Status")?
                 .as_ref()
                 .map(|el| jsoup_text(*el))
                 .as_deref(),
         ),
-        description: if description.is_empty() {
-            None
-        } else {
-            Some(description.join("\n\n"))
-        },
+        description,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         memo: Map::new(),
@@ -316,6 +283,10 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
         chapters.push(SChapter {
             url,
             name,
+            number: number
+                .parse::<f64>()
+                .ok()
+                .map(ext_common::metadata::chapter_number_string),
             chapter_number: number.parse::<f32>().unwrap_or(-1.0),
             scanlator: None,
             date_upload: 0,
@@ -551,7 +522,6 @@ impl Source for OTranslations {
 fn details_links(
     doc: &Html,
     base: &Url,
-    description: &mut Vec<String>,
 ) -> Result<Vec<ext_common::api::ExternalLink>, SourceError> {
     let mut external_links = Vec::new();
     if let Some(links) = info(doc, "Links")? {
@@ -565,17 +535,6 @@ fn details_links(
                     language: None,
                 })
                 .collect();
-            let rendered: Vec<String> = anchors
-                .into_iter()
-                .map(|anchor| {
-                    format!(
-                        "- [{}]({})",
-                        escape_link_text(&jsoup_text(anchor)),
-                        abs_url(base, anchor, "href")
-                    )
-                })
-                .collect();
-            description.push(format!("**Links:**\n{}", rendered.join("\n")));
         }
     }
 

@@ -70,14 +70,14 @@ pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, Sour
         .select(&cover_sel)
         .next()
         .map(|img| abs_url(base, img, "src"));
-    let description = Some(build_description(doc, info)?);
+    let description = Some(build_description(doc)?);
     let alt_titles = parse_alt_titles(info, &title)?;
     let extra_info = parse_extra_info(info)?;
     let manga_stats = MangaStats {
         views: parse_views(info)?,
         ..MangaStats::default()
     };
-    let genre = Some(build_genres(info)?);
+    let genres = build_genres(info)?;
     let original_language = parse_original_language(info, base)?;
     let status_text = info.select(&status_sel).next().map(jsoup_text);
     let status = parse_status(status_text.as_deref());
@@ -91,24 +91,21 @@ pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, Sour
         alt_titles,
         extra_info,
         stats: manga_stats,
-        genre,
+        genre: None,
+        genres,
         original_language,
         status,
         ..SManga::default()
     })
 }
 
-fn build_description(doc: &Html, info: ElementRef<'_>) -> Result<String, SourceError> {
+fn build_description(doc: &Html) -> Result<String, SourceError> {
     let year_sel = parse_selector("a[href*='year=']")?;
     let plot_sel = parse_selector(".manga-plot")?;
     let alt_sel = parse_selector(".manga-alt")?;
 
+    let _ = year_sel;
     let mut description = String::new();
-    if let Some(year_el) = info.select(&year_sel).next() {
-        description.push_str("Anno di uscita: ");
-        description.push_str(&jsoup_text(year_el));
-        description.push_str("\n\n");
-    }
 
     let plot = doc
         .select(&plot_sel)
@@ -117,13 +114,7 @@ fn build_description(doc: &Html, info: ElementRef<'_>) -> Result<String, SourceE
         .join(" ");
     description.push_str(&plot);
 
-    if let Some(other_title) = info.select(&alt_sel).next().map(jsoup_text)
-        && !other_title.is_empty()
-        && other_title.contains("Titoli alternativi")
-    {
-        description.push_str("\n\n");
-        description.push_str(&other_title);
-    }
+    let _ = alt_sel;
 
     Ok(description)
 }
@@ -242,7 +233,7 @@ fn parse_original_language(
     Ok(lang.map(str::to_owned))
 }
 
-fn build_genres(info: ElementRef<'_>) -> Result<String, SourceError> {
+fn build_genres(info: ElementRef<'_>) -> Result<Vec<String>, SourceError> {
     let type_sel = parse_selector("a[href*='type=']")?;
     let chip_sel = parse_selector(".hero-chips a")?;
 
@@ -251,7 +242,7 @@ fn build_genres(info: ElementRef<'_>) -> Result<String, SourceError> {
         .chain(info.select(&chip_sel))
         .map(jsoup_text)
         .collect();
-    Ok(genres.join(", "))
+    Ok(genres)
 }
 
 #[must_use]

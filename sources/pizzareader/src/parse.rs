@@ -36,14 +36,12 @@ pub(crate) fn manga_details(comic: &ComicDto) -> SManga {
         artist: comic.artist.clone(),
         author: comic.author.clone(),
         description: comic.description.clone(),
-        genre: Some(
-            comic
-                .genres
-                .iter()
-                .map(|genre| genre.name.as_str())
-                .collect::<Vec<_>>()
-                .join(", "),
-        ),
+        genre: None,
+        genres: comic
+            .genres
+            .iter()
+            .map(|genre| genre.name.clone())
+            .collect(),
         status: status(comic.status.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
@@ -53,19 +51,26 @@ pub(crate) fn manga_details(comic: &ComicDto) -> SManga {
 }
 
 pub(crate) fn chapter(entry: &ChapterDto) -> Result<SChapter, SourceError> {
+    let ch_num = chapter_number(entry.chapter, entry.subchapter)?;
+    let number = if ch_num >= 0.0 && ch_num.is_finite() {
+        Some(ext_common::metadata::chapter_number_string(f64::from(
+            ch_num,
+        )))
+    } else {
+        Some("nan".to_owned())
+    };
     Ok(SChapter {
         url: entry.url.clone(),
         name: entry.full_title.clone(),
-        chapter_number: chapter_number(entry.chapter, entry.subchapter)?,
-        scanlator: Some(
-            entry
-                .teams
-                .iter()
-                .flatten()
-                .map(|team| team.name.as_str())
-                .collect::<Vec<_>>()
-                .join(" & "),
-        ),
+        chapter_number: ch_num,
+        number,
+        scanlator: None,
+        scanlators: entry
+            .teams
+            .iter()
+            .flatten()
+            .map(|team| team.name.clone())
+            .collect(),
         date_upload: date(entry.published_on.as_str()),
         memo: Map::new(),
         ..Default::default()

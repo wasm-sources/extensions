@@ -3,7 +3,7 @@ use ext_common::markdown::MarkdownDescription;
 use serde::Deserialize;
 use serde_json::Map;
 
-use crate::date::{group_digits, parse_date_time};
+use crate::date::parse_date_time;
 
 #[derive(Deserialize)]
 pub(crate) struct Envelope<T> {
@@ -98,8 +98,7 @@ impl Manga {
             fresh
         });
         let mut description = MarkdownDescription::default();
-        description.info(&format!("👁️ {}", group_digits(i64::from(self.views))));
-        description.info(&format!("❤️ {}", group_digits(i64::from(self.likes))));
+
         description.description_text(self.intro.as_deref().unwrap_or_default());
         SManga {
             url: self.id.to_string(),
@@ -113,7 +112,7 @@ impl Manga {
                 followers: None,
             },
             description: description.build(),
-            genre: (!genre.is_empty()).then(|| genre.join(", ")),
+
             genres: genre,
             status: match self.process.as_deref() {
                 Some("连载中") => 1,
@@ -175,7 +174,7 @@ impl Chapter {
             url: format!("{}/{}", self.manga_id, self.id),
             name: self.name.clone(),
             chapter_number: -1.0,
-            scanlator: self.group_name.clone(),
+            scanlators: self.group_name.iter().cloned().collect(),
             date_upload: parse_date_time(self.created_at.as_deref().or(self.updated_at.as_deref())),
             memo: Map::default(),
             ..Default::default()

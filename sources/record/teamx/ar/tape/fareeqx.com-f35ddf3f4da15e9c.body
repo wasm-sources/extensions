@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://cdn.fareeqx.com/images/manga/b77435ac1393101e44a498feb8ab33f0.png">
 <meta name="twitter:card" content="summary_large_image">
     <meta name="robots" content="index, nofollow">
-<meta name="csrf-token" content="Il3lWNd0xVkeR09Cww2BmQOBDyIGG1hSQTVXIveA">
+<meta name="csrf-token" content="0ZpxubinZze1RxqOBzdGf6M8VlIySwbyxYp8r1RF">
 <link rel="shortcut icon" href="https://cdn.fareeqx.com/assets/images/favicon.png">
 
 <link rel="stylesheet" href="https://cdn.fareeqx.com/assets/lib/bootstrap.rtl.min.css">
@@ -838,63 +838,82 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-S18C1WZXWD');
 </script>
 
-<meta content='7647c9fa419df9f7b5aba7797f6ffb5d' name='etoads'/>
-
-<meta name="mnd-ver" content="2msgt59ptj09x0x8z3w" />
-
-<div id="fixedban" style="
-  position: fixed;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(360px, 100vw);
-  max-width: 100vw;
-  max-height: 40vh;
-  text-align: center;
-  z-index: 999999;
-  display: none;
-">
+<div id="fixedban">
   <button
     type="button"
     aria-label="إغلاق الإعلان"
     onclick="document.getElementById('fixedban').style.display='none';"
-    style="
-      position: absolute;
-      top: -34px;
-      right: 0;
-      width: 32px;
-      height: 32px;
-      border: 0;
-      border-radius: 50%;
-      background: #fff;
-      color: #111;
-      font-size: 24px;
-      line-height: 1;
-      cursor: pointer;
-    "
   >×</button>
 
-  <a
-    href="https://fareeqx.com/news/ttbyk-tym-aks-laghz-alandroyd"
-    style="display: block;"
-  >
+  <a href="https://fareeqx.com/plans">
     <img
-      src="https://i.ibb.co/xtf2KhBb/TEAM-X-Android-update-poster-with-dragon-1.png"
-      alt="تطبيق تيم اكس للأندرويد — حمّل التطبيق الآن"
-      style="
-        display: block;
-        width: 100%;
-        max-height: 40vh;
-        object-fit: contain;
-        border: 0;
-      "
+      src="https://i.postimg.cc/GpQFRLxk/5f9cb0c7-b232-44a4-937a-81a826b492e2.png"
+      alt="عرض العضويات المميزة"
     />
   </a>
 </div>
+
+<style>
+  #fixedban {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 0 !important;
+    transform: translateX(-50%) !important;
+    width: min(92vw, 420px, 68vh) !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2147483647;
+    display: none;
+    line-height: 0;
+  }
+
+  #fixedban a {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #fixedban img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  #fixedban button {
+    position: absolute !important;
+    top: -38px !important;
+    right: 0 !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 24px !important;
+    line-height: 34px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    z-index: 10;
+  }
+
+  @media (min-width: 768px) {
+    #fixedban {
+      width: min(420px, 68vh) !important;
+    }
+  }
+</style>
 
 <script type="text/javascript">
 //<![CDATA[
@@ -902,34 +921,13 @@
   var banner = document.getElementById('fixedban');
   if (!banner) return;
 
-  var limit = 3;
   var interval = 6 * 60 * 60 * 1000;
   var now = Date.now();
-  var date = new Date();
-  var today = date.getFullYear() + '-' +
-    String(date.getMonth() + 1).padStart(2, '0') + '-' +
-    String(date.getDate()).padStart(2, '0');
-
-  var dayKey = 'teamx_fixedban_day';
-  var countKey = 'teamx_fixedban_count';
   var lastKey = 'teamx_fixedban_last';
-
-  var savedDay = localStorage.getItem(dayKey);
-  var count = savedDay === today
-    ? parseInt(localStorage.getItem(countKey) || '0', 10)
-    : 0;
   var lastShown = parseInt(localStorage.getItem(lastKey) || '0', 10);
 
-  if (isNaN(count)) count = 0;
-
-  if (savedDay !== today) {
-    localStorage.setItem(dayKey, today);
-    localStorage.setItem(countKey, '0');
-  }
-
-  if (count < limit && now - lastShown >= interval) {
+  if (isNaN(lastShown) || now - lastShown >= interval) {
     banner.style.display = 'block';
-    localStorage.setItem(countKey, String(count + 1));
     localStorage.setItem(lastKey, String(now));
   }
 })();
@@ -1150,6 +1148,9 @@
                         class="group px-4 py-2.5 text-[#ffd700] hover:text-yellow-300 text-[15px] font-medium flex items-center gap-2.5 transition-colors relative whitespace-nowrap">
                         <i class="fa fa-crown text-[#ffd700] text-base group-hover:scale-110 transition-transform"></i>
                         العضويات المميزة
+                                                    <span class="nav-offer-badge nav-offer-badge--compact" title="يوجد عرض خاص على الباقات">
+                                <i class="fa fa-bolt"></i><span class="nav-offer-text">عرض خاص</span>
+                            </span>
                                                 <span class="absolute bottom-0 right-0 w-0 h-0.5 bg-[#ffd700] group-hover:w-full transition-all duration-300"></span>
                     </a>
                     
@@ -1233,6 +1234,9 @@
                 class="flex items-center px-4 py-3 bg-gradient-to-r from-[#e4334d]/10 to-transparent text-[#e4334d] hover:bg-[#222] rounded-xl transition-colors text-sm font-medium">
                 <i class="fa fa-crown ml-3 text-[#ffd700]"></i>
                 العضويات المميزة
+                                    <span class="nav-offer-badge">
+                        <i class="fa fa-bolt"></i>عرض خاص
+                    </span>
                             </a>
             
             <div class="border-t border-[#333] pt-3 mt-3">
@@ -1268,24 +1272,12 @@
 <script data-cfasync="false" async type="text/javascript" src="//au.teethesmitsvah.com/rGHRMTtPEfLPj/95304"></script>
 
 
+<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
 
-
-<script>
-(() => {
-  const url = "https://goodpics.net/go/3343952"; // حط رابطك هنا
-  const intervalSeconds = 30; // غيّر المدة بالثواني
-  let lastOpened = 0;
-
-  document.addEventListener("click", (event) => {
-    if (!event.isTrusted) return;
-
-    const now = Date.now();
-    if (now - lastOpened < intervalSeconds * 1000) return;
-
-    lastOpened = now;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }, { capture: true });
-})();
+<script type="text/javascript">
+    aclib.runPop({
+        zoneId: '11977798',
+    });
 </script>
         </div>
     
@@ -1673,7 +1665,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 </small>
                                 <small>
 
-                                    <span id="rating_count">6</span>
+                                    <span id="rating_count">7</span>
                                 </small>
                             </div>
 
@@ -1811,7 +1803,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                                 <div class="enhanced-chapters-grid" id="chaptersContainer">
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="10191" data-number="15">
+                                            data-views="11085" data-number="15">
                                                                                             <a href="https://fareeqx.com/series/fast-break/15" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 15"
@@ -1838,7 +1830,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="4832" data-number="14">
+                                            data-views="5090" data-number="14">
                                                                                             <a href="https://fareeqx.com/series/fast-break/14" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 14"
@@ -1865,7 +1857,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="4444" data-number="13">
+                                            data-views="4601" data-number="13">
                                                                                             <a href="https://fareeqx.com/series/fast-break/13" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 13"
@@ -1892,7 +1884,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="3323" data-number="12">
+                                            data-views="3446" data-number="12">
                                                                                             <a href="https://fareeqx.com/series/fast-break/12" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 12"
@@ -1919,7 +1911,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="3616" data-number="11">
+                                            data-views="3732" data-number="11">
                                                                                             <a href="https://fareeqx.com/series/fast-break/11" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 11"
@@ -1946,7 +1938,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="3629" data-number="10">
+                                            data-views="3754" data-number="10">
                                                                                             <a href="https://fareeqx.com/series/fast-break/10" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 10"
@@ -1973,7 +1965,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="3704" data-number="9">
+                                            data-views="3834" data-number="9">
                                                                                             <a href="https://fareeqx.com/series/fast-break/9" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 9"
@@ -2000,7 +1992,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="3758" data-number="8">
+                                            data-views="3919" data-number="8">
                                                                                             <a href="https://fareeqx.com/series/fast-break/8" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 8"
@@ -2027,7 +2019,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="3968" data-number="7">
+                                            data-views="4105" data-number="7">
                                                                                             <a href="https://fareeqx.com/series/fast-break/7" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 7"
@@ -2054,7 +2046,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="4039" data-number="6">
+                                            data-views="4188" data-number="6">
                                                                                             <a href="https://fareeqx.com/series/fast-break/6" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 6"
@@ -2081,7 +2073,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="4394" data-number="5">
+                                            data-views="4548" data-number="5">
                                                                                             <a href="https://fareeqx.com/series/fast-break/5" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 5"
@@ -2108,7 +2100,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="4598" data-number="4">
+                                            data-views="4760" data-number="4">
                                                                                             <a href="https://fareeqx.com/series/fast-break/4" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 4"
@@ -2135,7 +2127,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="6039" data-number="3">
+                                            data-views="6288" data-number="3">
                                                                                             <a href="https://fareeqx.com/series/fast-break/3" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 3"
@@ -2162,7 +2154,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="7118" data-number="2">
+                                            data-views="7494" data-number="2">
                                                                                             <a href="https://fareeqx.com/series/fast-break/2" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 2"
@@ -2189,7 +2181,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                             </a>
                                         </div>
                                                                             <div class="chapter-card" data-date="1660680000"
-                                            data-views="12598" data-number="1">
+                                            data-views="13633" data-number="1">
                                                                                             <a href="https://fareeqx.com/series/fast-break/1" class="chapter-link">
                                                                                         <div class="chapter-image-container">
                                                                                                     <img src="https://cdn.fareeqx.com/images/manga/437105321.jpg" alt="الفصل 1"

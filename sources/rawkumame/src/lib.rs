@@ -507,24 +507,7 @@ fn series_details(series: &Series) -> SManga {
         });
         genres.push(kind);
     }
-    let mut description = String::new();
-    if let Some(synopsis) = &series.synopsis {
-        description.push_str(synopsis);
-    }
-    if !series.alt_titles.is_empty() {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Alternative titles:\n");
-        description.push_str(
-            &series
-                .alt_titles
-                .iter()
-                .map(|title| format!("• {title}"))
-                .collect::<Vec<_>>()
-                .join("\n"),
-        );
-    }
+
     SManga {
         url: series.slug.clone(),
         title: Some(series.title.clone()),
@@ -536,8 +519,8 @@ fn series_details(series: &Series) -> SManga {
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
         alt_titles: series.alt_titles.clone(),
-        description: Some(description),
-        genre: Some(genres.join(", ")),
+        description: series.synopsis.clone(),
+        genres,
         status: status_of(series.status.as_deref()),
         thumbnail_url: series
             .cover

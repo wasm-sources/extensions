@@ -5,6 +5,7 @@
 <!DOCTYPE html>
 <html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
+<link rel="preconnect" href="https://platform.pubadx.one">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
 
 
@@ -101,7 +102,7 @@ if (x.style.display === "none") {
 
 
 
-<link rel="stylesheet" type="text/css" href="/static/ln/v4.css?v=35s" />
+<link rel="stylesheet" type="text/css" href="/static/ln/v4.css?v=36s" />
 
 
 <link rel="stylesheet" type="text/css" href="/static/ln/yfi.css?v=8s" />
@@ -147,6 +148,8 @@ if (x.style.display === "none") {
 
 
 
+<link rel="stylesheet" href="/static/mgeko-quick-v1/find.css">
+<script defer src="/static/mgeko-quick-v1/find.js"></script>
 </head>
 <body class="fade-out">
 <script async data-cfasync="false" src="https://platform.pubadx.one/v2/tag.js"></script>
@@ -216,7 +219,7 @@ if (x.style.display === "none") {
 <div class="search-container">
 
 <form id="novelSearchForm" method="get" action="/search/">
-<input type="hidden" name="csrfmiddlewaretoken" value="BNXj5Hbq13QTaq8d4DteTOD7aCFrcAvc3qY5UaIivEfTFlUkDTDzikhDNTui4Txr">
+<input type="hidden" name="csrfmiddlewaretoken" value="jC7DRoSNdwm8eSjtvo0A0JhCc1bNzmbUdngO28LhQjI0EEp3Ah98dcdA1dCcNXCT">
 <div class="form-group single" style="display: flex;align-items: center;gap: 10px;">
 <label class="search_label" for="search"><svg width="16" height="16" viewBox="0 0 16 16" class="styles_icon__3eEqS dib vam pa_auto _no_color"><path d="M7.153 12.307A5.153 5.153 0 107.153 2a5.153 5.153 0 000 10.307zm5.716-.852l2.838 2.838a1 1 0 01-1.414 1.414l-2.838-2.838a7.153 7.153 0 111.414-1.414z" fill="#C0C2CC" fill-rule="nonzero"></path></svg></label>
 <input x-model.debounce.1000ms="key" id="inputContent" name="inputContent" type="search" class="form-control" placeholder="Search By Manga Name" aria-label="Manga Search" aria-describedby="basic-addon1">
@@ -237,10 +240,50 @@ if (x.style.display === "none") {
 </article>
 
 <!-- right_bottom_nav -->
-<a x-data="right_pan" x-show="showtop" href="#" @click="scrollTop" class="top_button" aria-label="Back to top" x-cloak><i class="fas fa-long-arrow-alt-up"></i></a>
+<a x-data="right_pan" x-show="showtop" href="#" @click="scrollTop" class="top_button" aria-label="Back to top" x-cloak><span class="up" aria-hidden="true"></span></a>
+<style id="mg-scroll-style">
+ body a.top_button:not([x-cloak]){display:grid}body a.top_button{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:12px;place-items:center;box-sizing:border-box;width:46px;height:46px;padding:0;border:0;background:transparent!important}
+ .top_button .up{display:grid;box-sizing:border-box;display:grid;place-items:center;position:relative;width:32px;height:32px;border-radius:11px;background:#0c1422eb;box-shadow:inset 0 0 0 1px #ffffff30,0 2px 7px #050c2345;backdrop-filter:blur(6px)}
+body a.top_button .up:before{content:"";position:absolute;top:7px;width:14px;height:14px;background:white;clip-path:polygon(50% 0,100% 50%,89% 61%,58% 30%,58% 100%,42% 100%,42% 30%,11% 61%,0 50%)}
+ body a.top_button .up:after{content:"";position:absolute;bottom:5px;width:14px;height:2px;border-radius:2px;background:linear-gradient(to right,#2cbeff var(--read),#ffffff33 var(--read))}
+ body a.top_button:focus-visible{outline:2px solid #52c6ff;border-radius:14px}</style>
+<script data-cfasync="false">
+(()=>{
+ const a=document.querySelector('a.top_button');
+ if(!a)return;
+ let busy=false;
+ function draw(){
+  busy=false;
+  const reader=document.getElementById('chapter-reader');
+  const rect=reader&&reader.getBoundingClientRect();
+  const ratio=rect?(innerHeight-rect.top)/Math.max(rect.height,1):scrollY/Math.max(document.documentElement.scrollHeight-innerHeight,1);
+  a.style.setProperty('--read',Math.min(100,Math.max(0,ratio*100))+'%');
+ }
+ function queue(){if(!busy){busy=true;requestAnimationFrame(draw)}}
+ addEventListener('scroll',queue,{passive:true});
+ addEventListener('resize',queue);
+ addEventListener('load',queue);
+ queue();
+})();
+</script>
 <!-- end -->
 
 
+<dialog id="finder" aria-labelledby="qtitle">
+<div class="qbanner"><h2 id="qtitle">Quick <em>Search</em></h2><button id="qclose" aria-label="Close search"><i class="fas fa-times"></i></button></div>
+<form id="qform"><input type="hidden" name="csrfmiddlewaretoken" value="jC7DRoSNdwm8eSjtvo0A0JhCc1bNzmbUdngO28LhQjI0EEp3Ah98dcdA1dCcNXCT"><i class="fas fa-search"></i><input id="qtext" type="text" autofocus placeholder="Search titles or tags" autocomplete="off" maxlength="120" aria-label="Search titles or tags" enterkeyhint="search"><button type="button" id="qclear" aria-label="Clear search"><i class="fas fa-times-circle"></i></button></form>
+<div id="qcontent"></div>
+<div id="qfoot"><a id="qall"></a></div>
+</dialog>
+<template id="quickGenres"><div class="genres"><a href="/browse-comics/?include_genres=Action" style="--tone:#ff7456;--x:0%;--y:0.0000%"><span>Action</span></a>
+<a href="/browse-comics/?include_genres=Fantasy" style="--tone:#54ece3;--x:100%;--y:0.0000%"><span>Fantasy</span></a>
+<a href="/browse-comics/?include_genres=Romance" style="--tone:#ffa4cc;--x:0%;--y:33.3333%"><span>Romance</span></a>
+<a href="/browse-comics/?include_genres=Isekai" style="--tone:#c895ff;--x:100%;--y:33.3333%"><span>Isekai</span></a>
+<a href="/browse-comics/?include_genres=Adventure" style="--tone:#6cedb5;--x:0%;--y:66.6667%"><span>Adventure</span></a>
+<a href="/browse-comics/?include_genres=Comedy" style="--tone:#ffcd51;--x:100%;--y:66.6667%"><span>Comedy</span></a>
+<a href="/browse-comics/?include_genres=Drama" style="--tone:#9fc9ff;--x:0%;--y:100.0000%"><span>Drama</span></a>
+<a href="/browse-comics/?include_genres=Historical" style="--tone:#ffa577;--x:100%;--y:100.0000%"><span>Historical</span></a>
+</div></template>
 
       <main role="main">
 <article id="explore" class="container">
@@ -410,6 +453,29 @@ Showing Results for love.
 <ul class="novel-list grid col col2">
  
 <li class="novel-item">
+<a href="/manga/guild-but-i-can-t-quit-the-guild-because/" title="Another World&#x27;s Highest Guild Leader ~I&#x27;m the weakest in the guild, but I can&#x27;t quit the guild because of the heavy love of all the guild members~">
+<div class="cover-wrap">
+<figure class="novel-cover">
+ 
+<img class="lazy" src="/static/img/loading.gif" data-src='/media/manga_covers/weakest-in-the-guild-but-i-can-t-quit-the-guild-because.jpg' alt="Another World&#x27;s Highest Guild Leader ~I&#x27;m the weakest in the guild, but I can&#x27;t quit the guild because of the heavy love of all the guild members~" />
+ 
+</figure>
+</div>
+<h4 class="novel-title text2row">
+Another World&#x27;s Highest Guild Leader ~I&#x27;m the weakest in the guild, but I can&#x27;t quit the guild because of the heavy love of all the guild members~
+</h4>
+<h6 class="text1row">Author(S): updating</h6>
+<div class="novel-stats">
+<strong> Chapters 39-2-eng-li</strong>
+<span><i class="fas fa-clock"></i> 3 months Ago</span>
+</div>
+<div class="summary truncate-fade" title="I thought that if I reincarnated, I would be able to build a happy harem and be peerless in another world...! ! The guild that was created on a whim has become the pinnacle guild of strong men. Moreover, except for me, everyone is handsome and beautiful. I&#x27;m the weakest in the guild... can I quit the guild now? The opening of the dark fantasy of the lethargic hero and the guild members who adore him at the level of worship――">
+I thought that if I reincarnated, I would be able to build a happy harem and be…
+</div>
+</a>
+</li>
+
+<li class="novel-item">
 <a href="/manga/the-grim-reaper-falls-in-love-with-a-human/" title="The Grim Reaper Falls In Love With A Human">
 <div class="cover-wrap">
 <figure class="novel-cover">
@@ -424,7 +490,7 @@ The Grim Reaper Falls In Love With A Human
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters 41-2-eng-li</strong>
-<span><i class="fas fa-clock"></i> 2 years, 2 months Ago</span>
+<span><i class="fas fa-clock"></i> 2 years, 3 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="&quot;You can see me again?&quot;One day &quot;Human&quot; was overworked from his black company and about to die... And saw a Grim Reaper!But even though her job is to collect souls, &quot;Grim-chan&quot; instead takes care of &quot;Human&quot; so he doesn&#x27;t die....?">
 &quot;You can see me again?&quot;One day &quot;Human&quot; was overworked from his black company an…
@@ -447,7 +513,7 @@ The Number 1 Beautiful Girl in the School is in Love With Me, the XXX Artist.
 <h6 class="text1row">Author(S): Moyuru</h6>
 <div class="novel-stats">
 <strong> Chapters 7-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 year, 8 months Ago</span>
+<span><i class="fas fa-clock"></i> 1 year, 9 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="Sora Amesaka, an ordinary high school boy, actually enjoys drawing erotic pictures. After his failure in junior high school, he had planned to hide his hobby in high school. However, one day, the student council president and at the same time the most beautiful girl in the school, Kisaragi Ugui, finds out his secret...?">
 Sora Amesaka, an ordinary high school boy, actually enjoys drawing erotic pictu…
@@ -470,7 +536,7 @@ The Suffering of a 26 Year Old Unloved Female Doomer
 <h6 class="text1row">Author(S): Matoba Ryou</h6>
 <div class="novel-stats">
 <strong> Chapters 28-5-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 year, 1 month Ago</span>
+<span><i class="fas fa-clock"></i> 1 year, 2 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="Daily life of a 26 year old NEET with a bombastic bod">
 Daily life of a 26 year old NEET with a bombastic bod
@@ -493,7 +559,7 @@ The World Without My Sister Who Everyone Loved
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 120-eng-li</strong>
-<span><i class="fas fa-clock"></i> 6 months Ago</span>
+<span><i class="fas fa-clock"></i> 6 months, 4 weeks Ago</span>
 </div>
 <div class="summary truncate-fade" title="“I hate you enough to want to kill you, Sienna.”
 
@@ -531,7 +597,7 @@ Please, I Really Didn’t Want To Fall in Love With My Master!
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters 0-eng-li</strong>
-<span><i class="fas fa-clock"></i> 3 years, 12 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years Ago</span>
 </div>
 <div class="summary truncate-fade" title="Li Ran traversed to another world and became the Holy Son of a Demon Way Sect.
 
@@ -560,7 +626,7 @@ If the villainess and the villain were to meet and fall in love ~It seems the sh
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 38-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 month Ago</span>
+<span><i class="fas fa-clock"></i> 1 month, 3 weeks Ago</span>
 </div>
 <div class="summary truncate-fade" title="Despite being from a prestigious noble family, Bridget, a failed daughter who made a contract with the weakest spirit,
 one day had her engagement broken off by the third prince, Joseph.
@@ -588,7 +654,7 @@ Pure Love Operation
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters 151-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 week, 1 day Ago</span>
+<span><i class="fas fa-clock"></i> 1 month Ago</span>
 </div>
 <div class="summary truncate-fade" title="It’s hard dating someone who won’t give you the time of day. Shim Soo-ae knows that better than anyone, having dated her indifferent boyfriend, Kang Min-Woo, for years. She sometimes wishes to be more like her charismatic stepsister, Raym, who seems to have it all. But life takes a turn for the weird when Soo-ae discovers Jellypop, a sentient flip phone, in her locker. Jellypop has a lot to say about her love life, especially as Soo-ae drifts further away from Min-Woo and finds herself running into Min-Woo’s friend, Eun-hyuk. Add to the mix a growing suspicion that Min-Woo and Raym might be more than friends, and Soo-ae might need a miracle to navigate the ups and downs of high school romance!">
 It’s hard dating someone who won’t give you the time of day. Shim Soo-ae knows …
@@ -611,7 +677,7 @@ Sinking too deep in your rabbit hole, now I&#x27;m drowning in love
 <h6 class="text1row">Author(S): SORAGAKI Reida, Soragaki Reida</h6>
 <div class="novel-stats">
 <strong> Chapters 1.3-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 1 month Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 2 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="Due to a painful heartbreak, Kirino decided to give up on love and instead obsess over her favorite anime characters. One day, a transfer student named Kametani shows up, and he acts and looks exactly like her favorite character! On Kametani&#x27;s first day, he tells all the girls, &quot;stay away and don&#x27;t talk to me.&quot; Despite his intimidating aura, Kirino tries to get closer to him, and she even uncovers a surprising secret about his past...">
 Due to a painful heartbreak, Kirino decided to give up on love and instead obse…
@@ -634,7 +700,7 @@ Genjitsu de LoveCome Dekinai to Dare ga Kimeta?
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 10-eng-li</strong>
-<span><i class="fas fa-clock"></i> 11 months, 2 weeks Ago</span>
+<span><i class="fas fa-clock"></i> 1 year Ago</span>
 </div>
 <div class="summary truncate-fade" title="A supreme utopia (romcom) created using data!
 
@@ -685,7 +751,7 @@ Because It’s Love
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters 50-eng-li</strong>
-<span><i class="fas fa-clock"></i> 3 years, 11 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years Ago</span>
 </div>
 <div class="summary truncate-fade" title="Ki Seung-joo is a young, multi-talented top star who has it all. Yoo Lee-hyun is a newcomer to the celebrity scene, but quickly making an impact. While they navigate the twists and turns of celebrity life, Lee-hyun is also intent on resolving something from her past. Both are hyper-focused on their careers. But their chance meeting on the set of a variety show sparks something in them that neither have felt before…">
 Ki Seung-joo is a young, multi-talented top star who has it all. Yoo Lee-hyun i…
@@ -708,7 +774,7 @@ Love could not get shared between the twins
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 14-eng-li</strong>
-<span><i class="fas fa-clock"></i> 2 years, 4 months Ago</span>
+<span><i class="fas fa-clock"></i> 2 years, 5 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="I can’t be just a childhood friend forever. A complicated Love-comedy between the first love of twins.
 
@@ -743,7 +809,7 @@ Unparallelled Groin ~The Hated Hero Is Loved By The Demons~
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 30-eng-li</strong>
-<span><i class="fas fa-clock"></i> 9 months, 1 week Ago</span>
+<span><i class="fas fa-clock"></i> 10 months, 1 week Ago</span>
 </div>
 <div class="summary truncate-fade" title="EROTICA
 SEXUAL VIOLENCE
@@ -773,8 +839,8 @@ My Lovey-Dovey Wife is a Stone-Cold Killer
 </h4>
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
-<strong> Chapters 67-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 week Ago</span>
+<strong> Chapters 68-eng-li</strong>
+<span><i class="fas fa-clock"></i> 4 days, 18 hours Ago</span>
 </div>
 <div class="summary truncate-fade" title="The profession of a calm and calm wife… a killer!?
 But my life with my wife who can&#x27;t kill her emotions in front of her husband is exciting in many ways ♪
@@ -800,7 +866,7 @@ The Gal Who Was Meant to Confess to Me as a Game Punishment Has Apparently Falle
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters 29-eng-li</strong>
-<span><i class="fas fa-clock"></i> 5 months Ago</span>
+<span><i class="fas fa-clock"></i> 5 months, 3 weeks Ago</span>
 </div>
 <div class="summary truncate-fade" title="Barato Nanami, a toned-down version of the gal at the top of the school pecking order, lost a game of cards and now has to confess to a guy in her class as a punishment. Misumai Youshin, who is a loner with no friends was the chosen guy but he knows about the punishment! It should have been a game punishment, but will Nanami grow feelings for Youshin...?">
 Barato Nanami, a toned-down version of the gal at the top of the school pecking…
@@ -823,7 +889,7 @@ I fell in love with the most plain-looking girl at school
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters 19-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 1 month Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 2 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="A story about a a boy who falls in love with the most plain looking girl at school.">
 A story about a a boy who falls in love with the most plain looking girl at sch…
@@ -846,7 +912,7 @@ First Love Letter
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters OneShot-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 7 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 8 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="First Love Letter">
 First Love Letter
@@ -869,7 +935,7 @@ Love at First Sight 😔
 <h6 class="text1row">Author(S): updating</h6>
 <div class="novel-stats">
 <strong> Chapters OneShot-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 7 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 8 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="Love at First Sight">
 Love at First Sight
@@ -892,7 +958,7 @@ The Frontier Life of The Low-Class Ossan Healer And The Lovery Girl
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 80-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 month, 2 weeks Ago</span>
+<span><i class="fas fa-clock"></i> 2 months, 2 weeks Ago</span>
 </div>
 <div class="summary truncate-fade" title="Reda Dixon, a 30-year-old F rank doctor who was retired due to his age. Out of desperation, he decides to move to the countryside village of Amurt in order to start life from scratch. By coincidence, he meets Mina, a little girl with blond hair, dressed in nothing but rags. She has no parents, so the good-natured Reda becomes her guardian. Thanks to Reda&#x27;s healing magic, everyone in the village calls him &quot;Sensei&quot;. Reda and his family solve problems together and strengthen family bonds. [GOOGLE TRANSLATED]">
 Reda Dixon, a 30-year-old F rank doctor who was retired due to his age. Out of …
@@ -915,7 +981,7 @@ The Rotten Lady Rosa Wants to Watch Over Love from the Shadows
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 10.1-eng-li</strong>
-<span><i class="fas fa-clock"></i> 3 years, 6 months Ago</span>
+<span><i class="fas fa-clock"></i> 3 years, 7 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="The daughter of the Earl, Rosa, was known for her beauty and compassion. But in reality, she was a rotten lady who pursued her ‘moe’ by making delusions of ‘rose love’, the romance between men.
 
@@ -946,7 +1012,7 @@ Because You Love The Radio
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 16-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 3 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 4 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="Bringing you a romantic tale that all begins with the radio. ♪
 
@@ -973,7 +1039,7 @@ PHANTOM BLADE 3: THE LAND OF LOVE AND HATRED
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters coming-soon-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 10 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 11 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="It has been five years since the elites of the organization defeated the Eleven Apostles. However, the book holding the knowledge of the forbidden Sha-Chi Mod has mysteriously disappeared, falling into unknown hands.
 
@@ -1002,7 +1068,7 @@ A Love Potion for Master
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters oneshot-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 10 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 11 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="A Master x Apprentice comedy where magic is just a toy ☆
 
@@ -1031,7 +1097,7 @@ Make the Exorcist Fall in Love
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 128-eng-li</strong>
-<span><i class="fas fa-clock"></i> 1 month, 1 week Ago</span>
+<span><i class="fas fa-clock"></i> 2 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="As the strongest exorcist, a boy chosen by God was engaged in mortal combat with the Demon Kings. Although he bears the fate of humanity on his shoulders, he actually wants to make sweets peacefully. One day, he meets a girl... This is a story of love and hope growing in the midst of a holy war.">
 As the strongest exorcist, a boy chosen by God was engaged in mortal combat wit…
@@ -1054,7 +1120,7 @@ Die In My Love
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 3-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 10 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 11 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="Yumi Katagiri (a pseudonym) is a high school girl who does a bit of compensated dating on the side. But her &quot;customer service,&quot; is a little bit different from other girls&#x27;... She would continue this behavior night after night until one day she is discovered by her high school teacher. A unique romantic suspense between a lonely girl and a passionate teacher!">
 Yumi Katagiri (a pseudonym) is a high school girl who does a bit of compensated…
@@ -1077,7 +1143,7 @@ Love Is Blind
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters oneshot-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 10 months Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 11 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="A one-shot story about a boy that is blind to everything but love.">
 A one-shot story about a boy that is blind to everything but love.
@@ -1100,7 +1166,7 @@ I Parted Countlessly From My Beloved Over a Millennium, Now I Shall Become the W
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 12-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 1 month Ago</span>
+<span><i class="fas fa-clock"></i> 4 years, 2 months Ago</span>
 </div>
 <div class="summary truncate-fade" title="From Gourmet Scans:
 &quot;Swear... that you will never fall in love with me, no matter what.&quot;
@@ -1137,7 +1203,7 @@ Falling In Love At The Wrong Time
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 5.5-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 11 months Ago</span>
+<span><i class="fas fa-clock"></i> 5 years Ago</span>
 </div>
 <div class="summary truncate-fade" title="Translated with permission by Red String Translations.">
 Translated with permission by Red String Translations.
@@ -1160,36 +1226,10 @@ My President, Pretend To Be My Lover &amp; Meet My Father
 <h6 class="text1row">Author(S): Updating</h6>
 <div class="novel-stats">
 <strong> Chapters 1-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 11 months Ago</span>
+<span><i class="fas fa-clock"></i> 5 years Ago</span>
 </div>
 <div class="summary truncate-fade" title="The story centers on a fake romantic relationship between a company CEO and his top performer female subordinate. She&#x27;s been betrothed by her father to the son of a prominent family, a family with both political and business power and this match bring her current corporation - where her much respected superior leads the way - to ruin.">
 The story centers on a fake romantic relationship between a company CEO and his…
-</div>
-</a>
-</li>
-
-<li class="novel-item">
-<a href="/manga/lovetrap-island-passion-in-distant-lands/" title="Lovetrap Island - Passion in Distant Lands -">
-<div class="cover-wrap">
-<figure class="novel-cover">
- 
-<img class="lazy" src="/static/img/loading.gif" data-src='/media/manga_covers/lovetrap-island-passion-in-distant-lands.jpg' alt="Lovetrap Island - Passion in Distant Lands -" />
- 
-</figure>
-</div>
-<h4 class="novel-title text2row">
-Lovetrap Island - Passion in Distant Lands -
-</h4>
-<h6 class="text1row">Author(S): Updating</h6>
-<div class="novel-stats">
-<strong> Chapters 17-eng-li</strong>
-<span><i class="fas fa-clock"></i> 4 years, 3 months Ago</span>
-</div>
-<div class="summary truncate-fade" title="Five students, 3 women and 2 men, wash ashore a remote island, survivors of ship sinking.
-&lt;br&gt;
-Finding themselves in this extreme situation, their instinct and conscience intersect and collide!
-Crossing thoughts, feelings of love and hate mixed with trust and betrayal. A story of uncontrollable libido and murderous intent…">
-Five students, 3 women and 2 men, wash ashore a remote island, survivors of shi…
 </div>
 </a>
 </li>
@@ -1275,10 +1315,10 @@ Something Wrong!
 <script src="/static/ln/ajax.js"></script>
 <script src="/static/ln/sticky.js"></script>
 <script src="/static/ln/app.min.js?v=1acdsd8sdb563asdd64c86232def0e5ed9494e8c48d564e03fcd"></script>
-<script src="/static/ln/new_app.js?v=4" async></script>
-<script src="/static/comment.js?v=430"></script>
+<script src="/static/ln/new_app.js?v=4"Â async></script>
+<script src="/static/reader-4e426ee151165506.js"></script>
 
 
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68e4cb5437f24388bd52660bafcc6c53","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7337a20fc61602e',t:'MTc5ODgyNjk4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7337a20fc61602e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

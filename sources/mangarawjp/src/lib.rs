@@ -288,21 +288,9 @@ fn escape_markdown(text: &str) -> String {
     out
 }
 
-fn markdown_description(plot: Option<String>, alt_titles: &[String]) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(plot) = plot.filter(|plot| !plot.trim().is_empty()) {
-        sections.push(escape_markdown(plot.trim()));
-    }
-    let titles = alt_titles
-        .iter()
-        .map(|title| title.trim())
-        .filter(|title| !title.is_empty())
-        .map(|title| format!("- {}", escape_markdown(title)))
-        .collect::<Vec<_>>();
-    if !titles.is_empty() {
-        sections.push(format!("**Alternative Names:**\n{}", titles.join("\n")));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+fn markdown_description(plot: Option<String>) -> Option<String> {
+    plot.filter(|v| !v.trim().is_empty())
+        .map(|v| escape_markdown(v.trim()))
 }
 
 fn format_date(text: Option<&str>) -> i64 {
@@ -403,9 +391,8 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
     let genre = document
         .select(&selector(".manga-detail .meta a[href*='/manga-list/']")?)
         .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
-    manga.genre = (!genre.is_empty()).then_some(genre);
+        .collect::<Vec<_>>();
+    manga.genres = genre;
     manga.status = detail
         .children()
         .filter_map(ElementRef::wrap)
@@ -433,7 +420,7 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
                 .map(str::to_owned)
                 .collect::<Vec<_>>()
         });
-    manga.description = markdown_description(plot, &alt);
+    manga.description = markdown_description(plot);
     manga.alt_titles = alt;
     manga.initialized = true;
     Ok(())
@@ -633,14 +620,10 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_escape_markdown_and_list_alternative_names() {
-        let description = markdown_description(
-            Some("A [plot] with *stars*".to_owned()),
-            &["Bluelock".to_owned(), String::new()],
-        );
+    fn descriptions_escape_markdown() {
         assert_eq!(
-            description.as_deref(),
-            Some("A \\[plot\\] with \\*stars\\*\n\n**Alternative Names:**\n- Bluelock")
+            markdown_description(Some("A*B".into())).as_deref(),
+            Some(r"A\*B")
         );
     }
 

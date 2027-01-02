@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -62,52 +61,10 @@ fn encode_markdown_url(url: &str) -> String {
         .replace('`', "%60")
 }
 
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before cast"
-)]
-fn rating_stars(rating: f64, max: f64) -> String {
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    let full = halves / 2;
-    let half = halves % 2;
-    let empty = 5usize.saturating_sub(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn format_rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let formatted = format!("{rounded:.2}");
-    formatted
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items.iter().filter(|s| !s.trim().is_empty()).collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl MarkdownDescription {
@@ -120,7 +77,6 @@ impl MarkdownDescription {
         }
         self.sections.push(section);
         self.last_is_inline = false;
-        self.last_is_rating = false;
     }
 
     fn add_inline(&mut self, text: Option<String>) {
@@ -130,12 +86,7 @@ impl MarkdownDescription {
         if text.trim().is_empty() {
             return;
         }
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
+        if self.last_is_inline {
             if let Some(last) = self.sections.last_mut() {
                 last.push_str(" · ");
                 last.push_str(&text);
@@ -144,20 +95,6 @@ impl MarkdownDescription {
             self.sections.push(text);
         }
         self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    pub(crate) fn rating(&mut self, value: Option<f64>) {
-        let Some(value) = value.filter(|v| v.is_finite()) else {
-            return;
-        };
-        let text = format!(
-            "{} {}",
-            rating_stars(value, 10.0),
-            format_rating_number(value)
-        );
-        self.add(Some(text));
-        self.last_is_rating = true;
     }
 
     pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
@@ -175,26 +112,6 @@ impl MarkdownDescription {
         if let Some(el) = el {
             self.add(Some(element_to_markdown(el, Some(base), false)));
         }
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let formatted = value
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-            .map(|v| format!("**{}:** {}", escape_markdown(label), escape_markdown(v)));
-        self.add_inline(formatted);
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|t| t.trim())
-            .filter(|t| !t.is_empty())
-            .filter(|t| seen.insert((*t).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list(label, &items));
     }
 
     pub(crate) fn build(self) -> Option<String> {
@@ -547,24 +464,4 @@ fn is_block_tag(tag: &str) -> bool {
             | "ul"
             | "video"
     )
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rating_formats_stars_and_trims_trailing_zeros() {
-        let mut md = MarkdownDescription::default();
-        md.rating(Some(8.0));
-        md.info(&[Some("Manhwa"), Some("2018"), Some("109.366 dilihat")]);
-        assert_eq!(
-            md.build().as_deref(),
-            Some("★★★★☆ 8\nManhwa · 2018 · 109.366 dilihat")
-        );
-
-        let mut md2 = MarkdownDescription::default();
-        md2.rating(Some(8.7));
-        assert_eq!(md2.build().as_deref(), Some("★★★★✬ 8.7"));
-    }
 }

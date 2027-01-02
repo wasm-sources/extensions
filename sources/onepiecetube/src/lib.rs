@@ -259,7 +259,7 @@ fn spin_off_description(text: &str, title: &str) -> String {
         .map_or_else(|| text.to_owned(), str::to_owned)
 }
 
-fn description_markdown(html: Option<&str>, published: Option<&str>, base: &Url) -> Option<String> {
+fn description_markdown(html: Option<&str>, base: &Url) -> Option<String> {
     let mut sections: Vec<String> = Vec::new();
     if let Some(html) = html {
         let fragment = Html::parse_fragment(html);
@@ -270,9 +270,7 @@ fn description_markdown(html: Option<&str>, published: Option<&str>, base: &Url)
             sections.push(markdown.to_owned());
         }
     }
-    if let Some(published) = published.map(str::trim).filter(|value| !value.is_empty()) {
-        sections.push(format!("**Erstausgabe:** {published}"));
-    }
+
     if sections.is_empty() {
         None
     } else {
@@ -414,11 +412,7 @@ impl Source for OnePieceTube {
                 })
                 .into_iter()
                 .collect(),
-            description: description_markdown(
-                html.as_deref(),
-                data.category.published.as_deref(),
-                &base,
-            ),
+            description: description_markdown(html.as_deref(), &base),
             status,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,

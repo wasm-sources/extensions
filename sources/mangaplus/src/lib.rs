@@ -350,8 +350,12 @@ impl Source for Mangaplus {
             .into_iter()
             .flat_map(|group| group.titles)
             .collect();
-        if let Some(title) = home.featured.and_then(|featured| featured.title) {
-            entries.push(title);
+        if let Some(featured) = home.featured {
+            entries.push(
+                featured.title.ok_or_else(|| {
+                    SourceError::Other("missing featured update title".to_owned())
+                })?,
+            );
         }
         entries.sort_by_key(|entry| std::cmp::Reverse(entry.updated_at));
         let titles = entries

@@ -209,9 +209,14 @@ impl YiiMadara {
 
         let author = find_info(doc, "Author")?.and_then(|els| info_names(&els));
         let artist = find_info(doc, "Artist")?.and_then(|els| info_names(&els));
-        let mut genre_parts = Vec::new();
+        let mut genres = Vec::new();
         if let Some(g) = find_info(doc, "Genre")?.and_then(|els| info_names(&els)) {
-            genre_parts.push(g);
+            genres.extend(
+                g.split(',')
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned),
+            );
         }
         let kind = find_info(doc, "Type")?.and_then(|els| info_value(&els));
         let original_language = kind
@@ -219,13 +224,8 @@ impl YiiMadara {
             .and_then(comic_type_language)
             .map(str::to_owned);
         if let Some(t) = kind {
-            genre_parts.push(t);
+            genres.push(t);
         }
-        let genre = if genre_parts.is_empty() {
-            None
-        } else {
-            Some(genre_parts.join(", "))
-        };
 
         let status = match find_info(doc, "Status")?
             .map(|els| join_elements_text(&els).to_lowercase())
@@ -263,27 +263,15 @@ impl YiiMadara {
             .map(str::to_owned)
             .into_iter()
             .collect();
-        let mut desc_parts = Vec::new();
-        if let Some(s) = synopsis {
-            desc_parts.push(s);
-        }
-        if let Some(a) = alt_names {
-            desc_parts.push(format!("Alternative names: {a}"));
-        }
-        let description = if desc_parts.is_empty() {
-            None
-        } else {
-            Some(desc_parts.join("\n\n"))
-        };
-
         Ok(SManga {
             url: String::new(),
             title: Some(title),
             author,
             artist,
-            description,
+            description: synopsis,
             alt_titles,
-            genre,
+            genre: None,
+            genres,
             original_language,
             status,
             thumbnail_url,
@@ -309,6 +297,7 @@ impl YiiMadara {
                 name: jsoup_text(a),
                 date_upload: parse_yiimadara_date(date_str.as_deref()),
                 chapter_number: -1.0,
+                number: Some("nan".to_owned()),
                 scanlator: None,
                 memo: Map::new(),
                 ..Default::default()

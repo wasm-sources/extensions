@@ -248,7 +248,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
     let thumbnail_url = first(doc, "img.shadow-2xl")?
         .map(|img| abs_url(base, img, "src"))
         .filter(|src| !src.is_empty());
-    let mut description = first(doc, "[x-ref='desc']")?.map(jsoup_text);
+    let description = first(doc, "[x-ref='desc']")?.map(jsoup_text);
     let (authors, artists) = authors_and_artists(doc)?;
     let genre = {
         let mut genres: Vec<String> = Vec::new();
@@ -275,20 +275,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         Some("terminé") => STATUS_COMPLETED,
         _ => STATUS_UNKNOWN,
     };
-    let alternatives = info
-        .get(1)
-        .map_or_else(String::new, |paragraph| jsoup_text(*paragraph));
-    if !alternatives.is_empty() {
-        let existing = description.take().unwrap_or_default();
-        let mut combined = String::new();
-        if !existing.trim().is_empty() {
-            combined.push_str(&existing);
-            combined.push_str("\n\n");
-        }
-        combined.push_str("Alternative Names: ");
-        combined.push_str(&alternatives);
-        description = Some(combined);
-    }
     Ok(SManga {
         url: manga.url.clone(),
         title,
@@ -300,7 +286,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, Sourc
         genres: genre
             .as_deref()
             .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-        genre,
+        genre: None,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,

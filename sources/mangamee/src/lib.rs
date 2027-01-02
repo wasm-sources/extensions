@@ -24,7 +24,6 @@ const BASE_URL: &str = "https://manga-mee.jp";
 const API_URL: &str = "https://prod2-android.manga-mee.jp/web/v1";
 const SOURCE_ID: i64 = 5_152_016_637_336_953_348;
 const HIDE_LOCKED_PREF: &str = "hide_locked";
-const LOCK: &str = "🔒 ";
 
 pub struct Mangamee {
     info: SourceInfo,
@@ -436,11 +435,7 @@ impl Source for Mangamee {
             if let Some(text) = &title.description_text {
                 description.push_str(text);
             }
-            if let Some(kana) = &title.kana_name {
-                description.push_str("\n\nAlternative Title: ");
-                description.push_str(kana);
-            }
-            let genre = detail.tags.join(", ");
+
             SManga {
                 title: Some(title.name),
                 author: title.mangaka,
@@ -448,7 +443,7 @@ impl Source for Mangamee {
                 genres: detail.tags,
                 description: Some(description),
                 thumbnail_url: title.thumbnail,
-                genre: Some(genre),
+                genre: None,
                 update_strategy: UpdateStrategy::AlwaysUpdate,
                 initialized: true,
                 ..SManga::default()
@@ -456,8 +451,7 @@ impl Source for Mangamee {
         } else {
             manga.clone()
         };
-        let mut details = details;
-        details.initialized = true;
+
         let chapter_list = if fetch_chapters {
             let response: Option<ChapterResponse> = self
                 .get_rsc(
@@ -475,7 +469,6 @@ impl Source for Mangamee {
             entries
                 .into_iter()
                 .map(|entry| {
-                    let lock = if is_locked(&entry) { LOCK } else { "" };
                     let mut memo = Map::new();
                     memo.insert("titleId".to_owned(), Value::from(manga.url.clone()));
                     SChapter {
@@ -485,7 +478,7 @@ impl Source for Mangamee {
                             ext_common::api::ContentAccess::Open
                         },
                         url: entry.id.to_string(),
-                        name: format!("{lock}{}", entry.title),
+                        name: entry.title,
                         memo,
                         ..SChapter::default()
                     }
@@ -583,7 +576,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn locked_chapters_get_the_lock_prefix() {
+    fn classifies_locked_chapters() {
         let entry = ChapterEntry {
             id: 7,
             title: " 第4章".to_owned(),

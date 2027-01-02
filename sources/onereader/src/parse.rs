@@ -27,14 +27,14 @@ pub(crate) fn to_smanga(work: &Work) -> SManga {
             genres.push(genre);
         }
     }
-    let joined = genres.join(", ");
+
     SManga {
         url: work.id.clone(),
         title: Some(work.title.clone()),
         thumbnail_url: work.cover_url.clone(),
         author: work.author.clone().filter(|value| !value.is_empty()),
         artist: work.artist.clone().filter(|value| !value.is_empty()),
-        genre: (!joined.is_empty()).then_some(joined),
+        genres: genres.into_iter().map(str::to_owned).collect(),
         status: status_of(work.status.as_deref()),
         alt_titles: [
             work.original_name.clone(),
@@ -43,10 +43,14 @@ pub(crate) fn to_smanga(work: &Work) -> SManga {
         ]
         .into_iter()
         .flatten()
-        .collect(),
-        original_language: work
-            .kind
-            .as_deref()
+        .filter(|v| !v.eq_ignore_ascii_case(&work.title))
+        .fold(Vec::new(), |mut names, v| {
+            if !names.contains(&v) {
+                names.push(v);
+            }
+            names
+        }),
+        original_language: format_of(work)
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
         extra_info: [
@@ -97,74 +101,7 @@ fn status_of(status: Option<&str>) -> i32 {
 }
 
 fn description(work: &Work) -> Option<String> {
-    let mut facts: Vec<String> = Vec::new();
-    if let Some(country) = work
-        .origin_country
-        .as_deref()
-        .filter(|value| !value.is_empty())
-    {
-        facts.push(country.to_owned());
-    }
-    if let Some(year) = work.release_year {
-        facts.push(year.to_string());
-    }
-    if let Some(name) = work
-        .publisher
-        .as_ref()
-        .and_then(|publisher| publisher.name.as_deref())
-        .filter(|value| !value.is_empty())
-    {
-        facts.push(name.to_owned());
-    }
-    let mut alternates: Vec<&str> = Vec::new();
-    for name in [
-        work.original_name.as_deref(),
-        work.english_title.as_deref(),
-        work.native_title.as_deref(),
-    ]
-    .into_iter()
-    .flatten()
-    {
-        if !name.is_empty()
-            && !name.eq_ignore_ascii_case(&work.title)
-            && !alternates.contains(&name)
-        {
-            alternates.push(name);
-        }
-    }
-    let alt_block = (!alternates.is_empty()).then(|| {
-        let lines = alternates
-            .iter()
-            .map(|name| format!("- {name}"))
-            .collect::<Vec<_>>()
-            .join("\n");
-        format!("**Títulos alternativos:**\n{lines}")
-    });
-    let link = work.publisher.as_ref().and_then(|publisher| {
-        let url = publisher
-            .work_url
-            .as_deref()
-            .filter(|value| !value.is_empty())?;
-        let name = publisher
-            .name
-            .as_deref()
-            .filter(|value| !value.is_empty())
-            .unwrap_or(url);
-        Some(format!("**Links:**\n- [{name}]({url})"))
-    });
-    let sections = [
-        Some(facts.join(" · ")),
-        Some(work.synopsis.clone().unwrap_or_default()),
-        alt_block,
-        link,
-    ];
-    let joined = sections
-        .into_iter()
-        .flatten()
-        .filter(|section| !section.is_empty())
-        .collect::<Vec<_>>()
-        .join("\n\n");
-    (!joined.is_empty()).then_some(joined)
+    work.synopsis.clone()
 }
 
 fn display_number(number: f64) -> String {
@@ -231,7 +168,7 @@ mod tests {
     }
 
     #[test]
-    fn builds_the_description_sections_in_order() {
+    fn keeps_synopsis_separate() {
         let parsed = work(json!({
             "id": "k",
             "title": "Título",
@@ -243,12 +180,7 @@ mod tests {
             "releaseYear": 2025,
             "publisher": {"name": "Naver", "workUrl": "https://x/y"},
         }));
-        assert_eq!(
-            description(&parsed).as_deref(),
-            Some(
-                "Coreia · 2025 · Naver\n\nsinopse\n\n**Títulos alternativos:**\n- Original\n- Titulo\n- 원제\n\n**Links:**\n- [Naver](https://x/y)"
-            )
-        );
+        assert_eq!(description(&parsed).as_deref(), Some("sinopse"));
     }
 
     #[test]

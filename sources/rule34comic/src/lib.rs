@@ -1,5 +1,4 @@
 mod html;
-mod markdown;
 
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -21,7 +20,7 @@ use url::Url;
 use crate::html::{
     abs_url, attr_or_null, doc_base_url, jsoup_text, own_text, parse_selector, strip_domain,
 };
-use crate::markdown::MarkdownDescription;
+use ext_common::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -358,9 +357,9 @@ impl Source for Rule34Comic {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        previous: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.get_doc(format!("{BASE_URL}{}", manga.url)).await?;
         let row_sel = parse_selector(".album-meta-row")?;
@@ -392,23 +391,20 @@ impl Source for Rule34Comic {
         });
         let artist = artist.filter(|artist| !artist.is_empty());
         let tag_sel = parse_selector("a.tag_item")?;
-        let genre = Self::row(&rows, "Tags").map(|values| {
-            values
-                .select(&tag_sel)
-                .map(own_text)
-                .collect::<Vec<_>>()
-                .join(", ")
+        let genres = Self::row(&rows, "Tags").map_or_else(Vec::new, |values| {
+            values.select(&tag_sel).map(own_text).collect()
         });
-        let genre = genre.filter(|genre| !genre.is_empty());
         let mut description = MarkdownDescription::default();
         let pages = Self::row(&rows, "Pages").map(|values| format!("{} pages", jsoup_text(values)));
-        description.info(&[pages]);
+        if let Some(pages) = pages {
+            description.info(&pages);
+        }
         let link_sel = parse_selector("a")?;
         let categories: Vec<String> = Self::row(&rows, "Categories")
             .map_or_else(Vec::new, |values| {
                 values.select(&link_sel).map(own_text).collect()
             });
-        description.field("Categories", &categories);
+
         let thumb_sel = parse_selector("img.thumb:not(.lazy-load)")?;
         let thumbnail_url = doc
             .select(&thumb_sel)
@@ -437,10 +433,8 @@ impl Source for Rule34Comic {
                         })
                 })
                 .collect(),
-            genres: genre
-                .as_deref()
-                .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-            genre,
+            genres,
+
             status: 2,
             thumbnail_url,
             update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -449,7 +443,7 @@ impl Source for Rule34Comic {
             ..Default::default()
         };
         let chapter = SChapter {
-            url: manga.url,
+            url: manga.url.clone(),
             name: "Chapter".to_owned(),
             chapter_number: -1.0,
             scanlator: None,
@@ -458,8 +452,12 @@ impl Source for Rule34Comic {
             ..Default::default()
         };
         Ok(MangaUpdate {
-            manga: details,
-            chapters: vec![chapter],
+            manga: if fetch_details { details } else { manga },
+            chapters: if fetch_chapters {
+                vec![chapter]
+            } else {
+                previous
+            },
             related: None,
         })
     }

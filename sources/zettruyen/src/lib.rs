@@ -610,8 +610,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .map(jsoup_text)
         .ok_or_else(|| SourceError::Other("missing title".to_owned()))?;
     let mut seen = std::collections::HashSet::new();
-    let genre = genres_value(doc)?;
-    let genres = genre.clone().unwrap_or_default();
+    let genres = genres_value(doc)?.unwrap_or_default();
     let mut extra_info = Vec::new();
     for label in [
         "Loại",
@@ -648,7 +647,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .map(|img| abs_url(base, img, "src")),
         author: info_value(doc, "Tác giả")?.filter(|s| s.to_lowercase() != "đang cập nhật"),
         status: parse_status(info_value(doc, "Trạng thái")?.as_deref()),
-        genre: genre.map(|v| v.join(", ")),
+
         alt_titles,
         extra_info,
         original_language: genres
@@ -677,6 +676,12 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .select(&description_sel)
             .next()
             .map(whole_text)
+            .map(|text| {
+                text.lines()
+                    .map(str::trim_start)
+                    .collect::<Vec<_>>()
+                    .join("\n")
+            })
             .filter(|text| !text.is_empty()),
         ..SManga::default()
     })
@@ -690,6 +695,12 @@ fn parse_chapter_list(data: &ChapterData, slug: &str) -> Vec<SChapter> {
                 "/truyen-tranh/{slug}/{}",
                 chapter.chapter_slug.replace("chapter-", "chuong-")
             ),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter number uses f32 alongside the full precision string"
+            )]
+            chapter_number: chapter.chapter_num.map_or(-1.0, |n| n as f32),
             number: chapter
                 .chapter_num
                 .map(ext_common::metadata::chapter_number_string),
@@ -806,25 +817,22 @@ impl Source for ZetTruyen {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        fetch_details: bool,
+        _fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = manga.url.rsplit('/').next().unwrap_or_default().to_owned();
-        let details = if fetch_details {
+        let details = {
             let (doc, base) = self
                 .get_doc(&format!("{}{}", self.base_url(), manga.url))
                 .await?;
             let mut parsed = parse_details(&doc, &base)?;
             parsed.url.clone_from(&manga.url);
             parsed.initialized = true;
-            Some(parsed)
-        } else {
-            None
+            parsed
         };
         let fetched_chapters = if fetch_chapters {
             let mut fetched = self.fetch_all_chapters(&slug).await?;
-            if let Some(team) = details
-                .iter()
+            if let Some(team) = std::iter::once(&details)
                 .chain(std::iter::once(&manga))
                 .flat_map(|m| &m.extra_info)
                 .find(|i| i.label == "Nhóm dịch")
@@ -838,7 +846,7 @@ impl Source for ZetTruyen {
             None
         };
         Ok(MangaUpdate {
-            manga: details.unwrap_or(manga),
+            manga: details,
             chapters: fetched_chapters.unwrap_or(chapters),
             related: None,
         })

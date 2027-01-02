@@ -106,6 +106,7 @@ impl ComicDto {
         SChapter {
             url: path,
             name: unescape_entities(&self.title.rendered),
+            number: Some(number.to_string()),
             chapter_number: f32_from(number),
             date_upload: parse_utc_date(&self.date_gmt),
             ..SChapter::default()
@@ -173,7 +174,9 @@ impl Source for TheInterpretationOfShadows {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let mut updated = if fetch_details { create_manga() } else { manga };
-        updated.initialized = true;
+        if fetch_details {
+            updated.initialized = true;
+        }
         let chapters = if fetch_chapters {
             self.fetch_chapter_list().await?
         } else {

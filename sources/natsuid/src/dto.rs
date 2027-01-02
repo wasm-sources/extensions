@@ -98,16 +98,9 @@ impl Manga {
     #[must_use]
     pub(crate) fn to_manga(&self) -> SManga {
         let title = unescape(&self.title.rendered);
-        let mut description = wholetext(&self.content.rendered).trim().to_owned();
+        let description = wholetext(&self.content.rendered).trim().to_owned();
         let alt_titles = self.alt_titles(&title);
-        if !alt_titles.is_empty() {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Alternative Names:\n");
-            let lines: Vec<String> = alt_titles.iter().map(|name| format!("- {name}")).collect();
-            description.push_str(&lines.join("\n"));
-        }
+
         let original_language = self
             .embedded
             .terms("type")
@@ -128,7 +121,8 @@ impl Manga {
             thumbnail_url: self.thumbnail(),
             author: Some(self.embedded.terms("series-author").join(", ")),
             artist: Some(self.embedded.terms("artist").join(", ")),
-            genre: non_empty(self.genres().join(", ")),
+            genre: None,
+            genres: self.genres(),
             original_language,
             status: self.status(),
             memo,

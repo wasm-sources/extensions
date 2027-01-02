@@ -50,6 +50,7 @@ pub(crate) fn chapter_items(doc: &Html, base: &Url) -> Result<Vec<SChapter>, Sou
             url: strip_domain(&abs_url(base, link, "href")),
             name: own_text(name),
             date_upload: parse_date(time.attr("datetime").unwrap_or_default()),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }

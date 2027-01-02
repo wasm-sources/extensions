@@ -118,7 +118,7 @@ impl Reinbach {
             artist: Some(parse::AUTHOR.to_owned()),
             author: Some(parse::AUTHOR.to_owned()),
             description: Some(self.description_for(&category.slug, &title).await),
-            genre: Some(parse::GENRES.join(", ")),
+            genres: parse::GENRES.iter().map(|v| (*v).to_owned()).collect(),
             status: 1,
             thumbnail_url: self.cover_for(category.id).await?,
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
@@ -260,7 +260,9 @@ impl Source for Reinbach {
             chapters
         };
         let mut updated_manga = updated_manga;
-        updated_manga.initialized = true;
+        if fetch_details {
+            updated_manga.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: updated_manga,
             chapters: updated_chapters,

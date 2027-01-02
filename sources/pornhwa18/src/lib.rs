@@ -82,27 +82,20 @@ fn manga(v: &Value, details: bool) -> SManga {
         if let Some(t) = v["type"].as_str() {
             genres.push(t.to_owned());
         }
-        let g = names("genre");
-        if !g.is_empty() {
-            genres.push(g);
-        }
-        m.genre = Some(genres.join(", "));
-        m.genres = m.effective_genres();
+        genres.extend(
+            tax.iter()
+                .map(|t| &t["taxonomy"])
+                .filter(|t| t["type"] == "genre")
+                .filter_map(|t| t["name"].as_str().map(str::to_owned)),
+        );
+        m.genres = genres;
+
         m.original_language = v["type"]
             .as_str()
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned);
         m.alt_titles = v["alter"].as_str().map(str::to_owned).into_iter().collect();
-        let mut description = string(v, "synopsis");
-        let alter = string(v, "alter");
-        if !alter.trim().is_empty() {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Alternative titles: ");
-            description.push_str(&alter);
-        }
-        m.description = Some(description);
+        m.description = v["synopsis"].as_str().map(str::to_owned);
         m.status = match v["status"].as_str() {
             Some("on-going") => 1,
             Some("end") => 2,
@@ -268,17 +261,21 @@ impl Source for Pornhwa18 {
     async fn manga_update(
         &self,
         m: SManga,
-        _: Vec<SChapter>,
-        _: bool,
-        _: bool,
+        previous: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let slug = string(&Value::Object(m.memo), "slug");
+        let slug = string(&Value::Object(m.memo.clone()), "slug");
         let data = self
             .load(&format!("{BASE}/comic/{slug}/q-data.json"))
             .await?;
         Ok(MangaUpdate {
-            manga: manga(&data, true),
-            chapters: chapters(&data),
+            manga: if fetch_details { manga(&data, true) } else { m },
+            chapters: if fetch_chapters {
+                chapters(&data)
+            } else {
+                previous
+            },
             related: None,
         })
     }

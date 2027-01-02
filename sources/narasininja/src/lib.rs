@@ -525,8 +525,7 @@ impl NarasiNinja {
         let genre = doc
             .select(&genre_selector)
             .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         let author = info_value(doc, "Author")?;
         let artist = info_value(doc, "Artist")?;
         Ok(SManga {
@@ -535,7 +534,7 @@ impl NarasiNinja {
             thumbnail_url,
             description,
             status,
-            genre: Some(genre),
+            genres: genre,
             author: clean_credit(author.as_deref()),
             artist: clean_credit(artist.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,

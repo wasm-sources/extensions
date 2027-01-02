@@ -141,11 +141,7 @@ impl MangaDto {
             }
             fresh
         });
-        if !alt_titles.is_empty() {
-            description.push_str("Tên khác: ");
-            description.push_str(&alt_titles.join("; "));
-            description.push_str("\n\n");
-        }
+
         if let Some(text) = &self.attributes.description {
             description.push_str(&preferred(text));
         }
@@ -168,7 +164,7 @@ impl MangaDto {
             artist: self.names("artist"),
             author: self.names("author"),
             description: Some(description).filter(|text| !text.trim().is_empty()),
-            genre: Some(genre.join(", ")),
+
             genres: genre,
             alt_titles,
             status: match self.attributes.status.as_deref() {
@@ -315,7 +311,7 @@ impl ChapterDto {
             chapter_number: number
                 .and_then(|number| number.parse::<f32>().ok())
                 .unwrap_or(-1.0),
-            scanlator: self.uploader_name(),
+
             date_upload: parse_instant(self.attributes.publish_at.as_deref()),
             memo: Map::default(),
             ..Default::default()

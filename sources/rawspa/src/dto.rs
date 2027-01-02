@@ -77,27 +77,21 @@ impl MangaDetailResponseDto {
     #[must_use]
     pub(crate) fn to_s_manga(&self) -> SManga {
         let author = join_non_empty(self.authors.iter().map(|a| a.author_name.as_str()));
-        let genre = {
-            let joined = self
-                .tags
-                .iter()
-                .map(|t| to_title_case(&t.tag_name))
-                .collect::<Vec<_>>()
-                .join(", ");
-            (!joined.is_empty()).then_some(joined)
-        };
+        let genres = self
+            .tags
+            .iter()
+            .map(|t| to_title_case(&t.tag_name))
+            .collect();
         let status = if self.detail.status { 2 } else { 1 };
         SManga {
             url: self.detail.id.to_string(),
             title: Some(self.detail.name.clone()),
             artist: None,
             author,
-            description: build_description(
-                self.detail.description.as_deref(),
-                self.detail.others_name.as_deref(),
-            ),
+            description: build_description(self.detail.description.as_deref()),
             alt_titles: clean_alt_titles(self.detail.others_name.as_deref(), &self.detail.name),
-            genre,
+            genre: None,
+            genres,
             status,
             thumbnail_url: self
                 .detail

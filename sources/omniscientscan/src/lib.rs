@@ -238,7 +238,6 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .select(&parse_selector(".fx-stats [data-rt-votes]")?)
         .next()
         .and_then(|element| jsoup_text(element).parse::<i64>().ok());
-    description.rating(score, 5.0, votes);
     let kind = detail_value(doc, "Tipo")?;
     let published = detail_value(doc, "Publicado")?;
     description.info(&[kind.as_deref(), published.as_deref()]);
@@ -252,14 +251,12 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .select(&parse_selector(".scan-team-body strong")?)
         .map(jsoup_text)
         .collect();
-    description.field("Scan", &scan);
     let alt: Vec<String> = doc
         .select(&parse_selector("p.fx-alt")?)
         .next()
         .map(jsoup_text)
         .into_iter()
         .collect();
-    description.alt_titles(&alt);
     Ok(SManga {
         url: manga_url.to_owned(),
         title: Some(title),
@@ -290,7 +287,7 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
                     })
             })
             .collect(),
-        genre,
+        genre: None,
         description: description.build(),
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -351,7 +348,7 @@ fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, SourceError> 
                 .and_then(|number| number.parse::<f32>().ok())
                 .unwrap_or(-1.0),
             date_upload,
-            scanlator,
+            scanlator: None,
             memo,
             ..Default::default()
         });

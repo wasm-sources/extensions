@@ -73,17 +73,10 @@ pub(crate) fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     let raw_alt_titles: Vec<String> = clean_text(info.get(ALT_TITLES_LABEL).copied())
         .into_iter()
         .collect();
-    markdown.alt_titles(&raw_alt_titles, ALT_TITLES_LABEL);
-    for label in [
-        "Аниме/манга",
-        "Цикл/Группа",
-        "Статус (Томов)",
-        "Переводчик",
-        "Переводчики",
-        "Язык",
-    ] {
+    for label in ["Статус (Томов)", "Язык"] {
         markdown.field(label, clean_text(info.get(label).copied()).as_deref());
     }
+
     let title_trimmed = title.trim();
     let alt_titles: Vec<String> = raw_alt_titles
         .into_iter()
@@ -98,11 +91,11 @@ pub(crate) fn manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
             })
         })
         .collect();
-    let genre = genres.join(", ");
     Ok(SManga {
         title: Some(title),
         author: clean_text(info.get("Автор").copied()),
-        genre: (!genre.is_empty()).then_some(genre),
+        genre: None,
+        genres,
         original_language,
         description: markdown.build(),
         alt_titles,

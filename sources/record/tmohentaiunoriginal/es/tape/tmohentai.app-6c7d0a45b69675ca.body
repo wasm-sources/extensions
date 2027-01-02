@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="robots" content="noindex, follow">
+    <meta name="csrf-token" content="fn0AyxZuRdlHi9FblZBeuCT2WaupvGOdzq4hfY1n">
+    <title>Sora&amp;Soyeon 1-3 Bad Ending — Lector | TMOHentai</title>
+
+            <link rel="preload" as="image" href="https://storage.tmohentai.app/mangas/24331/1.webp">
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="https://tmohentai.app/assets/favicon/favicon-32x32.png" sizes="32x32">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d0d0d;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════
+   TOP BAR — idéntico a ZonaTMO
+═══════════════════════════════════════ */
+#reader-topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    height: 46px;
+    background: #1a1a1a;
+    border-bottom: 1px solid #282828;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    gap: 10px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.5);
+    transition: opacity 0.4s ease;
+}
+
+.tb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #2c2c2c;
+    color: #ddd;
+    border: none;
+    border-radius: 24px;
+    padding: 7px 15px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    max-width: 200px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: background .18s, color .18s;
+    line-height: 1;
+}
+.tb-back:hover { background: #3a3a3a; color: #fff; text-decoration: none; }
+
+.tb-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 8px;
+}
+
+.tb-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.tb-counter {
+    font-size: 12px;
+    color: #777;
+    white-space: nowrap;
+    min-width: 48px;
+    text-align: center;
+    background: #222;
+    border-radius: 20px;
+    padding: 5px 10px;
+}
+.tb-counter strong { color: #ddd; }
+
+.tb-btn {
+    background: #2c2c2c;
+    color: #bbb;
+    border: none;
+    border-radius: 24px;
+    width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .18s, color .18s;
+}
+.tb-btn:hover { background: #3a3a3a; color: #fff; }
+
+/* ═══════════════════════════════════════
+   CONTENIDO
+═══════════════════════════════════════ */
+#reader-wrap {
+    margin-top: 46px;
+    padding-bottom: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0d0d0d;
+}
+
+/* Página individual */
+.reader-img-wrap {
+    width: 100%;
+    max-width: 1200px;
+    display: block;
+    line-height: 0;
+    position: relative;
+    background: #111;
+}
+.reader-img-wrap + .reader-img-wrap {
+    border-top: 3px solid #0d0d0d;
+}
+.reader-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.reader-img-wrap img.loaded { opacity: 1; }
+
+/* Shimmer skeleton mientras carga */
+.reader-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #141414 25%, #1d1d1d 50%, #141414 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+.reader-img-wrap.img-done::after {
+    display: none;
+}
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+}
+
+/* Sin páginas */
+.reader-empty {
+    padding: 80px 20px;
+    text-align: center;
+    color: #555;
+}
+.reader-empty i { font-size: 48px; margin-bottom: 16px; display: block; }
+
+/* Footer */
+#reader-footer {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 20px 16px;
+    border-top: 1px solid #1c1c1c;
+}
+.footer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background .2s, filter .2s;
+}
+.footer-btn-secondary {
+    background: #222;
+    color: #ccc;
+    border: 1px solid #333;
+}
+.footer-btn-secondary:hover { background: #2d2d2d; color: #fff; text-decoration: none; }
+.footer-btn-primary {
+    background: #cc2427;
+    color: #fff;
+}
+.footer-btn-primary:hover { filter: brightness(1.15); }
+
+/* ═══════════════════════════════════════
+   BOTTOM BAR FLOTANTE — idéntico a ZonaTMO
+═══════════════════════════════════════ */
+#bb-cascade {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    background: rgba(18, 18, 18, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    box-shadow: 0 4px 28px rgba(0,0,0,.8);
+    transition: opacity 0.4s ease;
+    flex-wrap: nowrap;
+    max-width: 95vw;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    justify-content: center;
+}
+#bb-cascade::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+.bb-btn {
+    background: none;
+    border: none;
+    color: #888;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.bb-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+.bb-divider {
+    width: 1px; height: 22px;
+    background: rgba(255,255,255,0.09);
+    margin: 0 3px;
+    flex-shrink: 0;
+}
+
+/* Autoplay barra continua (animada con JS) */
+#autoplay-bar {
+    position: fixed;
+    top: 46px; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #cc2427, #ff6b6b);
+    width: 0%;
+    display: none;
+    z-index: 9997;
+    transition: none;
+}
+
+/* Botón de velocidad */
+.bb-speed {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #ddd;
+    border-radius: 20px;
+    padding: 0 12px;
+    height: 32px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s;
+    letter-spacing: .5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.bb-speed:hover { background: rgba(255,255,255,0.15); }
+.bb-speed.active { background: #cc2427; color: #fff; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   SETTINGS SIDEBAR
+═══════════════════════════════════════ */
+#reader-settings {
+    position: fixed; top: 0; right: -320px; bottom: 0; width: 320px;
+    background: #18181b; z-index: 10000; transition: right 0.3s ease;
+    border-left: 1px solid #27272a; box-shadow: -4px 0 24px rgba(0,0,0,0.8);
+    display: flex; flex-direction: column;
+}
+#reader-settings.open { right: 0; }
+.rs-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid #27272a;
+}
+.rs-header h3 { margin: 0; font-size: 16px; color: #eee; font-weight: 600; display:flex; align-items:center; gap:8px; }
+.rs-close { background: none; border: none; color: #888; font-size: 20px; cursor: pointer; transition: color .2s; }
+.rs-close:hover { color: #fff; }
+.rs-body { padding: 20px; overflow-y: auto; flex: 1; }
+.rs-section { margin-bottom: 24px; }
+.rs-section-title { font-size: 12px; color: #a1a1aa; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; text-align: center; }
+.rs-btn-group { display: flex; gap: 8px; background: #09090b; padding: 4px; border-radius: 8px; border: 1px solid #27272a; }
+.rs-btn {
+    flex: 1; background: transparent; color: #a1a1aa; border: none; padding: 14px 0; border-radius: 6px;
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.rs-btn i { font-size: 18px; }
+.rs-btn:hover { color: #fff; }
+.rs-btn.active { background: #cc2427; color: #fff; }
+
+/* ═══════════════════════════════════════
+   BOTTOM BAR PAGED (Ancho completo)
+═══════════════════════════════════════ */
+#bb-paged {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 9998;
+    background: #18181b; border-top: 1px solid #27272a; height: 46px;
+    display: none; align-items: center; justify-content: space-between; padding: 0 10px;
+    transition: opacity 0.4s ease;
+}
+.bb-paged-left, .bb-paged-center, .bb-paged-right { display: flex; align-items: center; gap: 4px; }
+.bb-paged-left, .bb-paged-right { flex: 1; }
+.bb-paged-right { justify-content: flex-end; }
+.bb-paged-center { flex: 2; justify-content: center; }
+.bb-text-btn { background: none; border: none; color: #a1a1aa; padding: 0 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .15s; }
+.bb-text-btn:hover { color: #fff; }
+.bb-page-counter { color: #eee; font-size: 13px; font-weight: 600; padding: 0 8px; }
+
+/* ═══════════════════════════════════════
+   MODOS DE LECTURA Y ESCALADO
+═══════════════════════════════════════ */
+.mode-paged { margin-top: 0 !important; padding-bottom: 0 !important; height: 100vh; overflow: hidden; background: #09090b; }
+.mode-paged #reader-wrap { margin-top: 0; padding-bottom: 0; }
+.mode-paged .reader-img-wrap { display: none; height: 100vh; align-items: center; justify-content: center; border: none !important; background: #09090b; padding-top: 56px; padding-bottom: 60px; box-sizing: border-box; transition: padding 0.3s ease; }
+body.ui-hidden .mode-paged .reader-img-wrap { padding-top: 0; padding-bottom: 0; }
+.mode-paged .reader-img-wrap.active-page { display: flex; }
+.mode-paged #reader-footer { display: none; }
+.mode-paged #bb-cascade { display: none !important; }
+.mode-paged #bb-paged { display: flex; }
+
+/* Escalado Paginado */
+.mode-paged.scale-fit-height .reader-img-wrap img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; transition: max-height 0.3s ease; }
+.mode-paged.scale-fit-width .reader-img-wrap { height: auto; min-height: 100vh; align-items: flex-start; overflow-y: auto; padding-top: 56px; padding-bottom: 60px; box-sizing: border-box; transition: padding 0.3s ease; }
+body.ui-hidden .mode-paged.scale-fit-width .reader-img-wrap { padding-top: 0; padding-bottom: 0; }
+.mode-paged.scale-fit-width .reader-img-wrap img { width: 100%; height: auto; max-width: 1200px; }
+
+/* Zonas táctiles Paginado */
+#nav-overlay { position: fixed; top: 0; bottom: 0; left: 0; right: 0; z-index: 8000; display: none; }
+.mode-paged #nav-overlay { display: flex; }
+.nav-zone-prev { flex: 0 0 35%; cursor: w-resize; }
+.nav-zone-center { flex: 1; cursor: pointer; }
+.nav-zone-next { flex: 0 0 35%; cursor: e-resize; }
+
+/* Botón flotante Ir Arriba (Go to top) */
+#btn-goto-top {
+    position: fixed; bottom: 80px; right: 20px; z-index: 9990;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #6366f1; color: #fff; border: none;
+    font-size: 20px; display: none; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.5); transition: opacity .3s, transform .2s;
+}
+#btn-goto-top:hover { transform: scale(1.05); }
+
+@media (max-width: 820px) {
+    .reader-img-wrap { max-width: 100% !important; }
+    .tb-back { max-width: 130px; padding: 6px 12px; }
+    .tb-title { display: none; }
+    .bb-paged-left { display: none; }
+    #bb-first, #bb-last { display: none; }
+    .bb-paged-center { flex: auto; }
+}
+</style>
+</head>
+<body>
+
+
+
+<nav id="reader-topbar">
+    <a href="https://tmohentai.app/library/doujinshi/24331/sorasoyeon-1-3-bad-ending" class="tb-back">
+        <i class="fa fa-arrow-left"></i>
+        <span>Sora&amp;Soyeon 1-3 Bad...</span>
+    </a>
+
+    <div class="tb-title">Sora&amp;Soyeon 1-3 Bad Ending</div>
+
+    <div class="tb-right">
+        <button class="tb-btn" title="Ir arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+        <div class="tb-counter">
+            <strong id="tb-cur">1</strong>&nbsp;/&nbsp;85
+        </div>
+        <button class="tb-btn" title="Ir abajo" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">
+            <i class="fa fa-angle-double-down"></i>
+        </button>
+        <button class="tb-btn" id="tb-settings" title="Ajustes del Lector" style="background:#cc2427;color:#fff;">
+            <i class="fa fa-cog"></i>
+        </button>
+    </div>
+</nav>
+
+
+<div id="autoplay-bar"></div>
+
+
+<button id="btn-goto-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-angle-up"></i></button>
+
+<div id="reader-wrap">
+    <div id="nav-overlay">
+        <div class="nav-zone-prev" title="Página anterior"></div>
+        <div class="nav-zone-center" title="Mostrar/Ocultar UI"></div>
+        <div class="nav-zone-next" title="Página siguiente"></div>
+    </div>
+
+                    <div class="reader-img-wrap" id="rp1" data-page="1">
+            <img
+                                    src="https://storage.tmohentai.app/mangas/24331/1.webp"
+                    loading="eager"
+                                alt="Página 1"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp2" data-page="2">
+            <img
+                                    src="https://storage.tmohentai.app/mangas/24331/2.webp"
+                    loading="eager"
+                                alt="Página 2"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp3" data-page="3">
+            <img
+                                    src="https://storage.tmohentai.app/mangas/24331/3.webp"
+                    loading="eager"
+                                alt="Página 3"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp4" data-page="4">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/4.webp"
+                    loading="lazy"
+                                alt="Página 4"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp5" data-page="5">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/5.webp"
+                    loading="lazy"
+                                alt="Página 5"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp6" data-page="6">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/6.webp"
+                    loading="lazy"
+                                alt="Página 6"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp7" data-page="7">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/7.webp"
+                    loading="lazy"
+                                alt="Página 7"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp8" data-page="8">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/8.webp"
+                    loading="lazy"
+                                alt="Página 8"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp9" data-page="9">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/9.webp"
+                    loading="lazy"
+                                alt="Página 9"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp10" data-page="10">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/10.webp"
+                    loading="lazy"
+                                alt="Página 10"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp11" data-page="11">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/11.webp"
+                    loading="lazy"
+                                alt="Página 11"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp12" data-page="12">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/12.webp"
+                    loading="lazy"
+                                alt="Página 12"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp13" data-page="13">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/13.webp"
+                    loading="lazy"
+                                alt="Página 13"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp14" data-page="14">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/14.webp"
+                    loading="lazy"
+                                alt="Página 14"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp15" data-page="15">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/15.webp"
+                    loading="lazy"
+                                alt="Página 15"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp16" data-page="16">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/16.webp"
+                    loading="lazy"
+                                alt="Página 16"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp17" data-page="17">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/17.webp"
+                    loading="lazy"
+                                alt="Página 17"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp18" data-page="18">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/18.webp"
+                    loading="lazy"
+                                alt="Página 18"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp19" data-page="19">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/19.webp"
+                    loading="lazy"
+                                alt="Página 19"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp20" data-page="20">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/20.webp"
+                    loading="lazy"
+                                alt="Página 20"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp21" data-page="21">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/21.webp"
+                    loading="lazy"
+                                alt="Página 21"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp22" data-page="22">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/22.webp"
+                    loading="lazy"
+                                alt="Página 22"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp23" data-page="23">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/23.webp"
+                    loading="lazy"
+                                alt="Página 23"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp24" data-page="24">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/24.webp"
+                    loading="lazy"
+                                alt="Página 24"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp25" data-page="25">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/25.webp"
+                    loading="lazy"
+                                alt="Página 25"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp26" data-page="26">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/26.webp"
+                    loading="lazy"
+                                alt="Página 26"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp27" data-page="27">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/27.webp"
+                    loading="lazy"
+                                alt="Página 27"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp28" data-page="28">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/28.webp"
+                    loading="lazy"
+                                alt="Página 28"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp29" data-page="29">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/29.webp"
+                    loading="lazy"
+                                alt="Página 29"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp30" data-page="30">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/30.webp"
+                    loading="lazy"
+                                alt="Página 30"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp31" data-page="31">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/31.webp"
+                    loading="lazy"
+                                alt="Página 31"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp32" data-page="32">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/32.webp"
+                    loading="lazy"
+                                alt="Página 32"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp33" data-page="33">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/33.webp"
+                    loading="lazy"
+                                alt="Página 33"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp34" data-page="34">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/34.webp"
+                    loading="lazy"
+                                alt="Página 34"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp35" data-page="35">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/35.webp"
+                    loading="lazy"
+                                alt="Página 35"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp36" data-page="36">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/36.webp"
+                    loading="lazy"
+                                alt="Página 36"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp37" data-page="37">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/37.webp"
+                    loading="lazy"
+                                alt="Página 37"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp38" data-page="38">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/38.webp"
+                    loading="lazy"
+                                alt="Página 38"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp39" data-page="39">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/39.webp"
+                    loading="lazy"
+                                alt="Página 39"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp40" data-page="40">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/40.webp"
+                    loading="lazy"
+                                alt="Página 40"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp41" data-page="41">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/41.webp"
+                    loading="lazy"
+                                alt="Página 41"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp42" data-page="42">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/42.webp"
+                    loading="lazy"
+                                alt="Página 42"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp43" data-page="43">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/43.webp"
+                    loading="lazy"
+                                alt="Página 43"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp44" data-page="44">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/44.webp"
+                    loading="lazy"
+                                alt="Página 44"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp45" data-page="45">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/45.webp"
+                    loading="lazy"
+                                alt="Página 45"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp46" data-page="46">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/46.webp"
+                    loading="lazy"
+                                alt="Página 46"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp47" data-page="47">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/47.webp"
+                    loading="lazy"
+                                alt="Página 47"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp48" data-page="48">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/48.webp"
+                    loading="lazy"
+                                alt="Página 48"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp49" data-page="49">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/49.webp"
+                    loading="lazy"
+                                alt="Página 49"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp50" data-page="50">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/50.webp"
+                    loading="lazy"
+                                alt="Página 50"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp51" data-page="51">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/51.webp"
+                    loading="lazy"
+                                alt="Página 51"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp52" data-page="52">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/52.webp"
+                    loading="lazy"
+                                alt="Página 52"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp53" data-page="53">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/53.webp"
+                    loading="lazy"
+                                alt="Página 53"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp54" data-page="54">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/54.webp"
+                    loading="lazy"
+                                alt="Página 54"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp55" data-page="55">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/55.webp"
+                    loading="lazy"
+                                alt="Página 55"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp56" data-page="56">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/56.webp"
+                    loading="lazy"
+                                alt="Página 56"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp57" data-page="57">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/57.webp"
+                    loading="lazy"
+                                alt="Página 57"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp58" data-page="58">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/58.webp"
+                    loading="lazy"
+                                alt="Página 58"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp59" data-page="59">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/59.webp"
+                    loading="lazy"
+                                alt="Página 59"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp60" data-page="60">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/60.webp"
+                    loading="lazy"
+                                alt="Página 60"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp61" data-page="61">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/61.webp"
+                    loading="lazy"
+                                alt="Página 61"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp62" data-page="62">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/62.webp"
+                    loading="lazy"
+                                alt="Página 62"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp63" data-page="63">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/63.webp"
+                    loading="lazy"
+                                alt="Página 63"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp64" data-page="64">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/64.webp"
+                    loading="lazy"
+                                alt="Página 64"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp65" data-page="65">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/65.webp"
+                    loading="lazy"
+                                alt="Página 65"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp66" data-page="66">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/66.webp"
+                    loading="lazy"
+                                alt="Página 66"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp67" data-page="67">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/67.webp"
+                    loading="lazy"
+                                alt="Página 67"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp68" data-page="68">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/68.webp"
+                    loading="lazy"
+                                alt="Página 68"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp69" data-page="69">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/69.webp"
+                    loading="lazy"
+                                alt="Página 69"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp70" data-page="70">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/70.webp"
+                    loading="lazy"
+                                alt="Página 70"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp71" data-page="71">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/71.webp"
+                    loading="lazy"
+                                alt="Página 71"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp72" data-page="72">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/72.webp"
+                    loading="lazy"
+                                alt="Página 72"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp73" data-page="73">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/73.webp"
+                    loading="lazy"
+                                alt="Página 73"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp74" data-page="74">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/74.webp"
+                    loading="lazy"
+                                alt="Página 74"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp75" data-page="75">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/75.webp"
+                    loading="lazy"
+                                alt="Página 75"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp76" data-page="76">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/76.webp"
+                    loading="lazy"
+                                alt="Página 76"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp77" data-page="77">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/77.webp"
+                    loading="lazy"
+                                alt="Página 77"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp78" data-page="78">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/78.webp"
+                    loading="lazy"
+                                alt="Página 78"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp79" data-page="79">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/79.webp"
+                    loading="lazy"
+                                alt="Página 79"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp80" data-page="80">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/80.webp"
+                    loading="lazy"
+                                alt="Página 80"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp81" data-page="81">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/81.webp"
+                    loading="lazy"
+                                alt="Página 81"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp82" data-page="82">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/82.webp"
+                    loading="lazy"
+                                alt="Página 82"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp83" data-page="83">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/83.webp"
+                    loading="lazy"
+                                alt="Página 83"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp84" data-page="84">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/84.webp"
+                    loading="lazy"
+                                alt="Página 84"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+                    <div class="reader-img-wrap" id="rp85" data-page="85">
+            <img
+                                    data-src="https://storage.tmohentai.app/mangas/24331/85.webp"
+                    loading="lazy"
+                                alt="Página 85"
+                onload="this.classList.add('loaded');this.closest('.reader-img-wrap').classList.add('img-done');"
+                onerror="imgPageError(this)"
+            >
+        </div>
+    
+        
+        <div id="reader-footer">
+        <a href="https://tmohentai.app/library/doujinshi/24331/sorasoyeon-1-3-bad-ending" class="footer-btn footer-btn-secondary">
+            <i class="fa fa-arrow-left"></i> Ver información
+        </a>
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="footer-btn footer-btn-primary">
+            <i class="fa fa-arrow-up"></i> Volver al inicio
+        </button>
+    </div>
+    
+</div>
+
+
+<div id="bb-paged">
+    <div class="bb-paged-left">
+        <a href="https://tmohentai.app/library/doujinshi/24331/sorasoyeon-1-3-bad-ending" class="bb-btn" title="Información"><i class="fa fa-info-circle"></i></a>
+        <button class="bb-btn" id="bb-paged-report" title="Reportar"><i class="fa fa-flag"></i></button>
+    </div>
+    <div class="bb-paged-center">
+        <button class="bb-text-btn" id="bb-first">&laquo; Inicio</button>
+        <button class="bb-text-btn" id="bb-prev">&lsaquo; Anterior</button>
+        <span class="bb-page-counter"><span id="bb-cur-page-paged">1</span>&nbsp;/&nbsp;85</span>
+        <button class="bb-text-btn" id="bb-next">Siguiente &rsaquo;</button>
+        <button class="bb-text-btn" id="bb-last">Final &raquo;</button>
+    </div>
+    <div class="bb-paged-right">
+        <button class="bb-btn" id="btn-zoom-out" title="Herramienta Alejar" onclick="setZoomTool('out')"><i class="fa fa-search-minus"></i></button>
+        <button class="bb-btn" title="Restablecer Zoom y Panning" onclick="resetZoom()"><i class="fa fa-search"></i></button>
+        <button class="bb-btn" id="btn-zoom-in" title="Herramienta Acercar" onclick="setZoomTool('in')"><i class="fa fa-search-plus"></i></button>
+        <button class="bb-btn" id="bb-paged-fs" title="Pantalla completa" onclick="toggleFS()"><i class="fa fa-expand bb-fs-icon"></i></button>
+    </div>
+</div>
+
+
+<div id="bb-cascade">
+    
+    <button class="bb-btn" title="Ir al inicio" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa fa-step-backward"></i>
+    </button>
+
+    
+    <button class="bb-btn" id="bb-play" title="Scroll automático (Espacio)">
+        <i class="fa fa-play" id="bb-play-icon"></i>
+    </button>
+
+    
+    <button class="bb-speed" id="bb-speed" title="Cambiar velocidad">
+        <i class="fa fa-tachometer"></i>
+        <span id="bb-speed-label">Normal</span>
+    </button>
+
+    <div class="bb-divider"></div>
+
+    
+    <button class="bb-btn" id="bb-fs" title="Pantalla completa (F)" onclick="toggleFS()">
+        <i class="fa fa-expand" id="bb-fs-icon"></i>
+    </button>
+
+    <div class="bb-divider"></div>
+
+    
+    <a href="https://tmohentai.app/library/doujinshi/24331/sorasoyeon-1-3-bad-ending" class="bb-btn" title="Ver información del manga" style="font-size:12px;gap:4px;width:auto;border-radius:20px;padding:0 12px;color:#bbb;">
+        <i class="fa fa-info-circle"></i>
+        <span style="font-weight:600;">Info</span>
+    </a>
+
+    <div class="bb-divider"></div>
+
+    
+    <button class="bb-btn" id="bb-report" title="Reportar problema">
+        <i class="fa fa-flag"></i>
+    </button>
+
+    
+    <button class="bb-btn" title="Ir al final" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">
+        <i class="fa fa-step-forward"></i>
+    </button>
+</div>
+
+
+<div id="reader-settings">
+    <div class="rs-header">
+        <h3><i class="fa fa-cogs"></i> Ajustes de Lectura</h3>
+        <button class="rs-close" id="rs-close"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="rs-body">
+        
+        <div class="rs-section">
+            <div class="rs-section-title">Botón Ir Arriba</div>
+            <div class="rs-btn-group">
+                <button class="rs-btn" data-setting="gototop" data-value="enable"><i class="fa fa-caret-square-o-up"></i> Activar</button>
+                <button class="rs-btn" data-setting="gototop" data-value="disable"><i class="fa fa-ban"></i> Desactivar</button>
+            </div>
+        </div>
+
+        <div class="rs-section">
+            <div class="rs-section-title">Modo de Lectura</div>
+            <div class="rs-btn-group">
+                <button class="rs-btn" data-setting="mode" data-value="paged"><i class="fa fa-file-o"></i> Paginado</button>
+                <button class="rs-btn" data-setting="mode" data-value="cascade"><i class="fa fa-list"></i> Cascada</button>
+            </div>
+        </div>
+
+        <div class="rs-section">
+            <div class="rs-section-title">Ajuste de Imagen</div>
+            <div class="rs-btn-group">
+                <button class="rs-btn" data-setting="scale" data-value="fit-height"><i class="fa fa-arrows-v"></i> Ajustar Alto</button>
+                <button class="rs-btn" data-setting="scale" data-value="fit-width"><i class="fa fa-arrows-h"></i> Ajustar Ancho</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div id="modal-report" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;">
+    <div style="background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:28px 24px;max-width:380px;width:90%;text-align:center;">
+        <h4 style="margin:0 0 12px;font-size:16px;"><i class="fa fa-flag" style="color:#cc4444;margin-right:6px;"></i> Reportar problema</h4>
+        <p style="color:#aaa;font-size:14px;margin-bottom:18px;">Si las imágenes no cargan, intenta recargar la página (<kbd style="background:#333;padding:2px 6px;border-radius:4px;">F5</kbd>).</p>
+        <button onclick="document.getElementById('modal-report').style.display='none'" style="background:#2c2c2c;color:#ccc;border:1px solid #3c3c3c;border-radius:8px;padding:9px 20px;cursor:pointer;font-size:13px;font-weight:600;">Cerrar</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    
+    function imageNodeFallback(e, fallbackType) {
+        var currentSrc = e.src || '';
+        var nextSrc = '';
+        if (currentSrc.includes('//storage.tmohentai.app/')) {
+            nextSrc = currentSrc.replace('//storage.tmohentai.app/', '//storage2.tmohentai.app/');
+        } else if (currentSrc.includes('//storage2.tmohentai.app/')) {
+            var path = currentSrc.split('.app/')[1];
+            if (path) {
+                nextSrc = '/storage/' + path;
+            }
+        }
+        if (nextSrc && nextSrc !== currentSrc) {
+            e.src = nextSrc;
+        } else {
+            e.onerror = '';
+            if (e.style) e.style.opacity = 1;
+            if (e.classList) e.classList.add('loaded');
+            if (e.closest && e.closest('.reader-img-wrap')) e.closest('.reader-img-wrap').classList.add('img-done');
+        }
+    }
+    function imgPageError(e){ imageNodeFallback(e, 'page'); }
+
+
+    /* ── Lazy load nativo con IntersectionObserver ── */
+    const lazy = Array.from(document.querySelectorAll('img[data-src]'));
+    if ('IntersectionObserver' in window && lazy.length) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                const img = e.target;
+                if (!img.dataset.src) return;
+                img.src = img.dataset.src;
+                img.removeAttribute('loading');
+                img.classList.remove('opacity-0');
+                delete img.dataset.src;
+                io.unobserve(img);
+            });
+        }, { rootMargin: '800px 0px', threshold: 0 });
+        lazy.forEach(img => io.observe(img));
+    } else {
+        lazy.forEach(img => { 
+            if (img.dataset.src) {
+                img.src = img.dataset.src; 
+                img.removeAttribute('loading');
+                img.classList.remove('opacity-0');
+                delete img.dataset.src; 
+            }
+        });
+    }
+
+    /* ── Variables de Estado ── */
+    const totalPages = 85;
+    let currentMode  = localStorage.getItem('tmo_reader_mode') || 'cascade';
+    let currentScale = localStorage.getItem('tmo_reader_scale') || 'fit-height';
+    let currentGTT   = localStorage.getItem('tmo_reader_gtt') || 'enable';
+    let currentPageNum = 1;
+
+    /* ── Contador de página (scroll) ── */
+    const cur = document.getElementById('tb-cur');
+    const wraps = Array.from(document.querySelectorAll('.reader-img-wrap'));
+
+    if (totalPages > 0 && cur && wraps.length) {
+        const po = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting && e.target.dataset.page && currentMode === 'cascade') {
+                    currentPageNum = parseInt(e.target.dataset.page);
+                    cur.textContent = currentPageNum;
+                }
+            });
+        }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+        wraps.forEach(w => po.observe(w));
+    }
+
+    /* ─────────────────────────────────────────────────
+       AUTOSCROLL CONTINUO (como leer cómic real)
+       Velocidades en px/seg:
+         Lenta  → 40 px/s
+         Normal → 80 px/s
+         Rápida → 160 px/s
+    ───────────────────────────────────────────────── */
+    const SPEEDS = [
+        { label: 'Lenta',   px: 40  },
+        { label: 'Normal',  px: 80  },
+        { label: 'Rápida',  px: 160 },
+    ];
+    let speedIdx  = 1;   // Normal por defecto
+    let apActive  = false;
+    let apRafId   = null;
+    let lastTime  = null;
+
+    const playBtn   = document.getElementById('bb-play');
+    const playIcon  = document.getElementById('bb-play-icon');
+    const speedBtn  = document.getElementById('bb-speed');
+    const speedLbl  = document.getElementById('bb-speed-label');
+    const apBar     = document.getElementById('autoplay-bar');
+
+    function apFrame(ts) {
+        if (!apActive) return;
+        if (lastTime === null) { lastTime = ts; }
+        const delta = ts - lastTime;          // ms desde último frame
+        lastTime = ts;
+        const pxToScroll = SPEEDS[speedIdx].px * (delta / 1000);
+        window.scrollBy({ top: pxToScroll, left: 0, behavior: 'instant' });
+
+        // Actualizar barra de progreso
+        const scrolled = window.scrollY;
+        const max      = document.body.scrollHeight - window.innerHeight;
+        if (max > 0) {
+            apBar.style.width = ((scrolled / max) * 100).toFixed(2) + '%';
+        }
+
+        // ¿Llegó al final?
+        if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 4) {
+            stopAP();
+            return;
+        }
+        apRafId = requestAnimationFrame(apFrame);
+    }
+
+    function stopAP() {
+        apActive  = false;
+        lastTime  = null;
+        if (apRafId) { cancelAnimationFrame(apRafId); apRafId = null; }
+        playIcon.className = 'fa fa-play';
+        speedBtn.classList.remove('active');
+        apBar.style.display = 'none';
+        apBar.style.width   = '0%';
+    }
+
+    function startAP() {
+        apActive = true;
+        lastTime = null;
+        playIcon.className = 'fa fa-pause';
+        speedBtn.classList.add('active');
+        apBar.style.display = 'block';
+        apRafId = requestAnimationFrame(apFrame);
+    }
+
+    function toggleAP() {
+        apActive ? stopAP() : startAP();
+    }
+
+    // Botón de velocidad: cicla entre las 3 opciones
+    speedBtn?.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        speedLbl.textContent = SPEEDS[speedIdx].label;
+    });
+
+    playBtn?.addEventListener('click', toggleAP);
+
+    // Scroll manual del usuario → pausar autoscroll
+    window.addEventListener('wheel',     () => { if (apActive) stopAP(); }, { passive: true });
+    window.addEventListener('touchmove', () => { if (apActive) stopAP(); }, { passive: true });
+
+    /* ── Fullscreen + auto-hide UI ── */
+    const fsIcons  = document.querySelectorAll('.bb-fs-icon, #bb-fs-icon');
+    const uiEls    = [document.getElementById('reader-topbar'), document.getElementById('bb-cascade'), document.getElementById('bb-paged'), document.getElementById('btn-goto-top')];
+    let fsHideTimer = null;
+    let isUiHidden = false;
+
+    function fsShowUI() {
+        uiEls.forEach(el => { if (el) { el.style.opacity = '1'; el.style.pointerEvents = 'auto'; } });
+        isUiHidden = false;
+        document.body.classList.remove('ui-hidden');
+        clearTimeout(fsHideTimer);
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            fsHideTimer = setTimeout(fsHideUI, 1000);
+        }
+    }
+
+    function fsHideUI() {
+        uiEls.forEach(el => { if (el) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; } });
+        isUiHidden = true;
+        document.body.classList.add('ui-hidden');
+    }
+
+    window.toggleFS = function() {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+            fsIcons.forEach(i => i.className = 'fa fa-compress bb-fs-icon');
+        } else {
+            (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+            fsIcons.forEach(i => i.className = 'fa fa-expand bb-fs-icon');
+        }
+    };
+
+    document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) {
+            fsShowUI();
+        } else {
+            clearTimeout(fsHideTimer);
+            isUiHidden = false;
+            document.body.classList.remove('ui-hidden');
+            uiEls.forEach(el => { if (el) { el.style.opacity = ''; el.style.pointerEvents = ''; } });
+            fsIcons.forEach(i => i.className = 'fa fa-expand bb-fs-icon');
+        }
+    });
+
+    // document.addEventListener('mousemove', () => { if (document.fullscreenElement) fsShowUI(); }); // Removed to require double click
+
+    /* ── Lógica Central de Ajustes (Settings) ── */
+    const settingsPanel = document.getElementById('reader-settings');
+    document.getElementById('tb-settings')?.addEventListener('click', () => {
+        settingsPanel.classList.add('open');
+        fsShowUI();
+    });
+    document.getElementById('rs-close')?.addEventListener('click', () => settingsPanel.classList.remove('open'));
+
+    function applySettings() {
+        document.querySelectorAll('.rs-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.value === (btn.dataset.setting === 'mode' ? currentMode : btn.dataset.setting === 'scale' ? currentScale : currentGTT));
+        });
+
+        if (currentMode === 'paged') {
+            document.body.classList.add('mode-paged');
+            document.body.classList.remove('mode-cascade');
+            if (apActive) stopAP();
+            goToPage(currentPageNum);
+            window.scrollTo(0, 0);
+        } else {
+            document.body.classList.remove('mode-paged');
+            document.body.classList.add('mode-cascade');
+            const activeElem = document.getElementById('rp' + currentPageNum);
+            if (activeElem) activeElem.scrollIntoView();
+        }
+
+        document.body.classList.remove('scale-fit-height', 'scale-fit-width');
+        document.body.classList.add('scale-' + currentScale);
+
+        const gttBtn = document.getElementById('btn-goto-top');
+        if (gttBtn) {
+            gttBtn.style.display = (currentGTT === 'enable' && currentMode === 'cascade') ? 'flex' : 'none';
+        }
+    }
+
+    document.querySelectorAll('.rs-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const setting = this.dataset.setting;
+            const val = this.dataset.value;
+            if (setting === 'mode')  { currentMode = val;  localStorage.setItem('tmo_reader_mode', val); }
+            if (setting === 'scale') { currentScale = val; localStorage.setItem('tmo_reader_scale', val); }
+            if (setting === 'gototop') { currentGTT = val;   localStorage.setItem('tmo_reader_gtt', val); }
+            applySettings();
+        });
+    });
+
+    window.addEventListener('scroll', () => {
+        const gttBtn = document.getElementById('btn-goto-top');
+        if (gttBtn && currentGTT === 'enable' && currentMode === 'cascade') {
+            gttBtn.style.opacity = window.scrollY > 400 ? '1' : '0';
+            gttBtn.style.pointerEvents = window.scrollY > 400 ? 'auto' : 'none';
+        }
+    }, {passive:true});
+
+    /* ── Paginación ── */
+    function goToPage(pNum) {
+        if (pNum < 1) pNum = 1;
+        if (pNum > totalPages) pNum = totalPages;
+        currentPageNum = pNum;
+        if (cur) cur.textContent = pNum;
+        const bbCur = document.getElementById('bb-cur-page-paged');
+        if (bbCur) bbCur.textContent = pNum;
+        
+        if (currentMode === 'paged') {
+            wraps.forEach(el => el.classList.remove('active-page'));
+            const activeElem = document.getElementById('rp' + pNum);
+            if (activeElem) {
+                activeElem.classList.add('active-page');
+                const img = activeElem.querySelector('img');
+                if (img) {
+                    img.classList.remove('opacity-0');
+                    if (img.dataset.src) { 
+                        img.src = img.dataset.src; 
+                        img.removeAttribute('loading');
+                        delete img.dataset.src; 
+                    }
+                }
+                if (currentScale === 'fit-width') activeElem.scrollTop = 0;
+            }
+            
+            const nextElem = document.getElementById('rp' + (pNum + 1));
+            if (nextElem) {
+                const nImg = nextElem.querySelector('img');
+                if (nImg) {
+                    nImg.classList.remove('opacity-0');
+                    if (nImg.dataset.src) { 
+                        nImg.src = nImg.dataset.src; 
+                        nImg.removeAttribute('loading');
+                        delete nImg.dataset.src; 
+                    }
+                }
+            }
+        }
+    }
+
+    document.getElementById('bb-first')?.addEventListener('click', () => goToPage(1));
+    document.getElementById('bb-last')?.addEventListener('click', () => goToPage(totalPages));
+    document.getElementById('bb-prev')?.addEventListener('click', () => goToPage(currentPageNum - 1));
+    document.getElementById('bb-next')?.addEventListener('click', () => goToPage(currentPageNum + 1));
+
+    document.querySelector('.nav-zone-prev')?.addEventListener('click', () => {
+        goToPage(currentPageNum - 1);
+    });
+    document.querySelector('.nav-zone-next')?.addEventListener('click', () => {
+        goToPage(currentPageNum + 1);
+    });
+    document.querySelector('.nav-zone-center')?.addEventListener('click', () => {
+        if (!isUiHidden && document.fullscreenElement) fsHideUI();
+    });
+
+    document.addEventListener('dblclick', (e) => {
+        if (document.fullscreenElement) {
+            isUiHidden ? fsShowUI() : fsHideUI();
+        }
+    });
+
+    document.getElementById('bb-paged-report')?.addEventListener('click', () => document.getElementById('modal-report').style.display = 'flex');
+
+    applySettings();
+
+    /* ── Modal reporte ── */
+    document.getElementById('bb-report')?.addEventListener('click', () => {
+        document.getElementById('modal-report').style.display = 'flex';
+    });
+    document.getElementById('modal-report')?.addEventListener('click', function(e) {
+        if (e.target === this) this.style.display = 'none';
+    });
+
+    /* ── Teclado ── */
+    document.addEventListener('keydown', e => {
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        switch (e.key) {
+            case 'Home': window.scrollTo({top:0,behavior:'smooth'}); break;
+            case 'End':  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); break;
+            case 'f': case 'F': toggleFS(); break;
+            case ' ': e.preventDefault(); toggleAP(); break;
+            case 'ArrowLeft':
+                if (currentMode === 'paged') {
+                    e.preventDefault();
+                    goToPage(currentPageNum - 1);
+                } else if (currentMode === 'cascade') {
+                    e.preventDefault();
+                    window.scrollBy({top: -window.innerHeight * 0.8, behavior: 'smooth'});
+                }
+                break;
+            case 'ArrowRight':
+                if (currentMode === 'paged') {
+                    e.preventDefault();
+                    goToPage(currentPageNum + 1);
+                } else if (currentMode === 'cascade') {
+                    e.preventDefault();
+                    window.scrollBy({top: window.innerHeight * 0.8, behavior: 'smooth'});
+                }
+                break;
+        }
+    });
+
+    /* ── Vista tracking ── */
+    try {
+        fetch('/manga/24331/view', {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '',
+                'Content-Type': 'application/json'
+            }
+        }).catch(()=>{});
+    } catch(e){}
+
+        /* Funciones globales de Zoom Paginado Avanzado */
+    window.currentZoom = 1;
+    window.zoomTool = 'none'; // 'in', 'out', 'none'
+    window.isDragging = false;
+    window.startX = 0;
+    window.startY = 0;
+    window.scrollLeftStart = 0;
+    window.scrollTopStart = 0;
+
+    window.setZoomTool = function(tool) {
+        if (!document.body.classList.contains('mode-paged')) return;
+        window.zoomTool = window.zoomTool === tool ? 'none' : tool;
+        
+        // Update button visuals
+        document.getElementById('btn-zoom-in').style.color = window.zoomTool === 'in' ? '#cc2427' : '';
+        document.getElementById('btn-zoom-out').style.color = window.zoomTool === 'out' ? '#cc2427' : '';
+        
+        const wrap = document.getElementById('reader-wrap');
+        const navOverlay = document.getElementById('nav-overlay');
+        if (window.zoomTool === 'in') {
+            wrap.style.cursor = 'zoom-in';
+            if (navOverlay) navOverlay.style.pointerEvents = 'none';
+        } else if (window.zoomTool === 'out') {
+            wrap.style.cursor = 'zoom-out';
+            if (navOverlay) navOverlay.style.pointerEvents = 'none';
+        } else {
+            wrap.style.cursor = window.currentZoom > 1 ? 'grab' : '';
+            if (navOverlay) navOverlay.style.pointerEvents = window.currentZoom > 1 ? 'none' : '';
+        }
+    };
+
+    window.applyZoom = function(newZoom, originX = '50%', originY = '50%') {
+        if (newZoom < 0.25) newZoom = 0.25;
+        if (newZoom > 5) newZoom = 5;
+        window.currentZoom = newZoom;
+        
+        document.querySelectorAll('.mode-paged .reader-img-wrap img').forEach(img => {
+            img.style.transform = `scale(${window.currentZoom})`;
+            img.style.transformOrigin = `${originX} ${originY}`;
+        });
+        
+        const activeWrap = document.querySelector('.mode-paged .reader-img-wrap.active-page');
+        const navOverlay = document.getElementById('nav-overlay');
+        const wrap = document.getElementById('reader-wrap');
+        if (activeWrap) {
+            if (window.currentZoom > 1) {
+                activeWrap.style.overflow = 'auto';
+                if (navOverlay) navOverlay.style.pointerEvents = 'none';
+                if (window.zoomTool === 'none') {
+                    wrap.style.cursor = 'grab';
+                }
+            } else {
+                activeWrap.style.overflow = '';
+                if (window.zoomTool === 'none') {
+                    if (navOverlay) navOverlay.style.pointerEvents = '';
+                    wrap.style.cursor = '';
+                }
+            }
+        }
+    };
+
+    window.resetZoom = function() {
+        if (!document.body.classList.contains('mode-paged')) return;
+        window.zoomTool = 'none';
+        window.setZoomTool('none');
+        window.applyZoom(1, '50%', '50%');
+        
+        // Reset scroll position just in case
+        document.querySelectorAll('.mode-paged .reader-img-wrap').forEach(w => {
+            w.scrollLeft = 0;
+            w.scrollTop = 0;
+        });
+    };
+
+    // Event listeners for images and panning
+    document.addEventListener('DOMContentLoaded', () => {
+        const wrap = document.getElementById('reader-wrap');
+        if (!wrap) return;
+        
+        // Click to zoom
+        wrap.addEventListener('click', (e) => {
+            if (!document.body.classList.contains('mode-paged')) return;
+            if (window.isDragging) return; 
+            
+            if (window.zoomTool === 'in' || window.zoomTool === 'out') {
+                const img = e.target.closest('img');
+                if (img) {
+                    const rect = img.getBoundingClientRect();
+                    // Avoid weird values if not exactly clicking img
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    
+                    const delta = window.zoomTool === 'in' ? 0.75 : -0.75;
+                    window.applyZoom(window.currentZoom + delta, `${Math.max(0, Math.min(100, x))}%`, `${Math.max(0, Math.min(100, y))}%`);
+                }
+            }
+        });
+
+        // Panning (Drag to scroll)
+        wrap.addEventListener('mousedown', (e) => {
+            if (!document.body.classList.contains('mode-paged') || window.currentZoom <= 1 || window.zoomTool !== 'none') return;
+            const activeWrap = document.querySelector('.mode-paged .reader-img-wrap.active-page');
+            if (!activeWrap) return;
+            if (e.target.closest('#nav-overlay') && window.currentZoom === 1) return; // Allow normal navigation if not zoomed
+            
+            window.isDragging = false;
+            window.startX = e.pageX;
+            window.startY = e.pageY;
+            window.scrollLeftStart = activeWrap.scrollLeft;
+            window.scrollTopStart = activeWrap.scrollTop;
+            wrap.style.cursor = 'grabbing';
+        });
+        
+        window.addEventListener('mousemove', (e) => {
+            if (!document.body.classList.contains('mode-paged') || window.currentZoom <= 1 || window.zoomTool !== 'none' || e.buttons !== 1) return;
+            const activeWrap = document.querySelector('.mode-paged .reader-img-wrap.active-page');
+            if (!activeWrap) return;
+            
+            window.isDragging = true;
+            const x = e.pageX;
+            const y = e.pageY;
+            const walkX = (x - window.startX) * 1.5;
+            const walkY = (y - window.startY) * 1.5;
+            
+            activeWrap.scrollLeft = window.scrollLeftStart - walkX;
+            activeWrap.scrollTop = window.scrollTopStart - walkY;
+        });
+        
+        window.addEventListener('mouseup', () => {
+            if (window.zoomTool === 'none' && window.currentZoom > 1) {
+                wrap.style.cursor = 'grab';
+            }
+            setTimeout(() => window.isDragging = false, 50);
+        });
+    });
+})();
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a12cd32c8e9f2381',t:'MTc4MjY1MTEwNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6acc70d8629e46eb8ebc7281cd59cadc","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c3aacec2a61c43d790a468341c0d55be","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73381be4b955c0f',t:'MTc5ODgyNzI5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73381be4b955c0f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

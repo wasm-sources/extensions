@@ -171,7 +171,7 @@ impl MangaDto {
             author: joined_names(&self.authors),
             artist: joined_names(&self.artists),
             description: self.description(),
-            genre: joined_names(&self.genres),
+
             genres: self.genres.iter().map(|entry| entry.name.clone()).collect(),
             original_language: self
                 .kind
@@ -201,19 +201,7 @@ impl MangaDto {
     }
 
     fn description(&self) -> Option<String> {
-        let mut out = String::new();
-        if let Some(synopsis) = &self.synopsis {
-            out.push_str(synopsis);
-        }
-        let alternatives = self.alternative_titles();
-        if !alternatives.is_empty() {
-            if !out.is_empty() {
-                out.push_str("\n\n");
-            }
-            out.push_str("أسماء أخرى:\n");
-            out.push_str(&alternatives.join("\n"));
-        }
-        (!out.is_empty()).then_some(out)
+        self.synopsis.clone()
     }
 
     fn alternative_titles(&self) -> Vec<String> {
@@ -732,10 +720,7 @@ mod tests {
             genres: Vec::new(),
             slug: "juujika-no-rokunin".to_owned(),
         };
-        assert_eq!(
-            dto.description().as_deref(),
-            Some("synopsis\n\nأسماء أخرى:\nCross of Six Men\nX6")
-        );
+        assert_eq!(dto.description().as_deref(), Some("synopsis"));
         let manga = dto.to_smanga();
         assert_eq!(manga.url, "/manga/juujika-no-rokunin");
         assert_eq!(
@@ -746,7 +731,8 @@ mod tests {
 
         dto.alternative_titles = Some("plain".to_owned());
         dto.synopsis = None;
-        assert_eq!(dto.description().as_deref(), Some("أسماء أخرى:\nplain"));
+        assert_eq!(dto.description(), None);
+        assert_eq!(dto.alternative_titles(), ["plain"]);
     }
 
     #[test]

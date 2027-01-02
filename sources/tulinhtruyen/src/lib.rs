@@ -390,7 +390,9 @@ impl Source for Tulinhtruyen {
             let response: MangaDetailResponse = self.get_json(url).await?;
             details = response.data.to_detailed_smanga(BASE_URL, &manga.url);
         }
-        details.initialized = true;
+        if fetch_details {
+            details.initialized = true;
+        }
         let chapters = if fetch_chapters {
             let url = format!("{BASE_URL}/manga/{manga_id}/feed?limit=500&order%5Bchapter%5D=desc");
             let response: ChapterListResponse = self.get_json(url).await?;

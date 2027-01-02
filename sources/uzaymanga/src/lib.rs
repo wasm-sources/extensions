@@ -24,8 +24,6 @@ use crate::svelte::{SvelteData, parse_svelte_root};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const PAGE_SIZE: usize = 20;
-
 pub struct UzayManga {
     config: Site,
     info: SourceInfo,
@@ -57,7 +55,9 @@ impl UzayManga {
     fn latest_url(&self, page: i32) -> Result<Url, SourceError> {
         let mut url = Url::parse(&format!("{}/__data.json", self.config.base_url))
             .map_err(|error| SourceError::Other(format!("invalid latest url: {error}")))?;
-        url.query_pairs_mut().append_pair("page", &page.to_string());
+        url.query_pairs_mut()
+            .append_pair("page", &page.to_string())
+            .append_pair("x-sveltekit-invalidated", "001");
         Ok(url)
     }
 
@@ -75,7 +75,6 @@ impl UzayManga {
         {
             let mut pairs = url.query_pairs_mut();
             pairs.append_pair("page", &page.to_string());
-            pairs.append_pair("x-sveltekit-invalidated", "001");
             if !query.trim().is_empty() {
                 pairs.append_pair("search", query);
             }
@@ -97,6 +96,7 @@ impl UzayManga {
             {
                 pairs.append_pair("country", country);
             }
+            pairs.append_pair("x-sveltekit-invalidated", "001");
         }
         Ok(url)
     }
@@ -141,14 +141,12 @@ impl UzayManga {
         let Some(series_array) = svelte.resolve_array(root, "series") else {
             return Ok(MangasPage::default());
         };
-        let mangas = svelte.to_manga_list(
-            series_array,
-            &self.config.base_url,
-            self.config.cdn_url.as_deref(),
-        );
+        let mangas = svelte.to_manga_list(series_array, &self.config.base_url);
+        let current_page = svelte.resolve_int(root, "currentPage").unwrap_or(1);
+        let total_pages = svelte.resolve_int(root, "totalPages").unwrap_or(1);
         Ok(MangasPage {
             mangas,
-            has_next_page: series_array.len() == PAGE_SIZE,
+            has_next_page: current_page < total_pages,
         })
     }
 
@@ -184,11 +182,7 @@ impl UzayManga {
         };
 
         let mut updated_manga = svelte
-            .parse_manga_details(
-                series_obj,
-                &self.config.base_url,
-                self.config.cdn_url.as_deref(),
-            )
+            .parse_manga_details(series_obj, &self.config.base_url)
             .map_or_else(
                 || manga.clone(),
                 |mut parsed| {
@@ -239,6 +233,19 @@ impl UzayManga {
     }
 }
 
+#[derive(serde::Deserialize)]
+struct EnvSettings {
+    #[serde(rename = "PUBLIC_CDN_URL")]
+    cdn_url: String,
+}
+
+fn parse_env_cdn_url(body: &str) -> Option<String> {
+    let json = body.split_once("env=")?.1.trim().trim_end_matches(';');
+    serde_json::from_str::<EnvSettings>(json)
+        .ok()
+        .map(|settings| settings.cdn_url)
+}
+
 fn absolute_url(query: &str) -> Option<Url> {
     let url = Url::parse(query).ok()?;
     matches!(url.scheme(), "http" | "https").then_some(url)
@@ -272,11 +279,7 @@ impl Source for UzayManga {
             .resolve_int(last_episodes, "currentPage")
             .unwrap_or(1);
         let total_pages = svelte.resolve_int(last_episodes, "totalPage").unwrap_or(1);
-        let mangas = svelte.to_manga_list(
-            series_array,
-            &self.config.base_url,
-            self.config.cdn_url.as_deref(),
-        );
+        let mangas = svelte.to_manga_list(series_array, &self.config.base_url);
         Ok(MangasPage {
             mangas,
             has_next_page: current_page < total_pages,
@@ -347,11 +350,15 @@ impl Source for UzayManga {
         let Some(images_array) = svelte.resolve_array(episode_obj, "images") else {
             return Ok(Vec::new());
         };
-        Ok(svelte.parse_page_list(
-            images_array,
-            &self.config.base_url,
-            self.config.cdn_url.as_deref(),
-        ))
+        let env_url = format!("{}/_app/env.js", self.config.base_url);
+        let env_body = self
+            .net
+            .send(Request::get(&env_url))
+            .await?
+            .success()?
+            .text();
+        let cdn_url = parse_env_cdn_url(&env_body).or_else(|| self.config.cdn_url.clone());
+        Ok(svelte.parse_page_list(images_array, &self.config.base_url, cdn_url.as_deref()))
     }
 
     async fn image_url(&self, page: &Page) -> Result<String, SourceError> {
@@ -413,11 +420,11 @@ mod tests {
         );
         assert_eq!(
             source.latest_url(2)?.as_str(),
-            "https://uzaymanga.com/__data.json?page=2"
+            "https://uzaymanga.com/__data.json?page=2&x-sveltekit-invalidated=001"
         );
         assert_eq!(
             source.search_url(1, "love", 0, 1, 2, 3)?.as_str(),
-            "https://uzaymanga.com/manga/__data.json?page=1&x-sveltekit-invalidated=001&search=love&sort=new&category=aksiyon&status=2&country=3"
+            "https://uzaymanga.com/manga/__data.json?page=1&search=love&sort=new&category=aksiyon&status=2&country=3&x-sveltekit-invalidated=001"
         );
         assert_eq!(
             source.data_url("/manga/demo")?.as_str(),

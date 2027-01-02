@@ -21,10 +21,8 @@ use tokio::sync::mpsc::Sender;
 use url::{Url, form_urlencoded};
 
 use crate::dto::{AjaxResponse, ImagesDto, ReaderConfig, TokenDto};
-use crate::html::{
-    abs_url, attr_url, doc_base_url, joined_text, jsoup_text, selector, strip_domain,
-};
-use crate::markdown::{escape_markdown, to_markdown};
+use crate::html::{abs_url, attr_url, doc_base_url, jsoup_text, selector, strip_domain};
+use crate::markdown::to_markdown;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -136,19 +134,7 @@ fn description(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
             sections.push(text);
         }
     }
-    if let Some(alternatives) = doc
-        .select(&selector(".wt-alt[data-full]")?)
-        .next()
-        .and_then(|element| element.attr("data-full"))
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-    {
-        sections.push(format!(
-            "**{}:** {}",
-            escape_markdown("أسماء أخرى"),
-            escape_markdown(alternatives)
-        ));
-    }
+
     let text = sections.join("\n\n");
     Ok(if text.trim().is_empty() {
         None
@@ -168,9 +154,13 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         .and_then(|image| attr_url(base, image, "src"));
     let details = detail_rows(doc)?;
     let links = selector("a")?;
-    let genre = details
-        .get("التصنيفات")
-        .map(|value| joined_text(value.select(&links)));
+    let genres = details.get("التصنيفات").map_or_else(Vec::new, |value| {
+        value
+            .select(&links)
+            .map(jsoup_text)
+            .filter(|s| !s.is_empty())
+            .collect()
+    });
     let artist = details.get("الرسّام").map(|value| jsoup_text(*value));
     let author = details.get("الكاتب").map(|value| jsoup_text(*value));
     let status = details.get("الحالة").map_or(0, |value| {
@@ -191,10 +181,8 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .map(str::to_owned)
             .into_iter()
             .collect(),
-        genres: genre
-            .as_deref()
-            .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-        genre,
+        genres,
+
         artist,
         author,
         status,

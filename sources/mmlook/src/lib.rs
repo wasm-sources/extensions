@@ -304,7 +304,6 @@ impl Source for MmLook {
             };
             (details, parsed_chapters)
         };
-        details.url.clone_from(&manga.url);
         details.initialized = true;
         let chapters = match parsed_chapters {
             Some((mut list, has_more)) => {

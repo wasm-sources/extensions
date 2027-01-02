@@ -1,4 +1,3 @@
-mod markdown;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -297,23 +296,25 @@ impl MangaDto {
                 distinct_genres.push(name);
             }
         }
-        let genre = distinct_genres.join(", ");
+
         let filtered_alts: Vec<String> = self
             .alt_titles
             .iter()
             .filter(|alt| alt.trim() != title)
             .cloned()
             .collect();
-        let mut description = markdown::MarkdownDescription::default();
-        description.description(self.description.as_deref());
-        description.alt_titles(&filtered_alts, "別名");
+        let mut description = ext_common::markdown::MarkdownDescription::default();
+        if let Some(text) = &self.description {
+            description.description_text(text);
+        }
+
         SManga {
             title: Some(title.to_owned()),
             description: description.build(),
             author: (!author.is_empty()).then_some(author),
             alt_titles: filtered_alts,
             genres: distinct_genres.into_iter().map(str::to_owned).collect(),
-            genre: (!genre.is_empty()).then_some(genre),
+
             status: match self.status.as_deref() {
                 Some("ongoing") => 1,
                 Some("completed") => 2,
@@ -429,12 +430,17 @@ fn chapter_value(title: &str) -> Option<f64> {
 }
 impl ChapterDto {
     fn to_schapter(&self) -> SChapter {
+        let number = chapter_value(&self.title);
         SChapter {
             url: self.hid.clone(),
             name: self.title.clone(),
-            number: Some(ext_common::metadata::chapter_number_string(
-                chapter_value(&self.title).unwrap_or(f64::NAN),
-            )),
+            number: number.map(ext_common::metadata::chapter_number_string),
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "The legacy chapter number uses f32 alongside the full precision string"
+            )]
+            chapter_number: number.map_or(-1.0, |n| n as f32),
             date_upload: parse_instant(self.updated_at.as_deref()),
             ..SChapter::default()
         }
@@ -880,10 +886,7 @@ mod tests {
             cover: Some("/cover.jpg".to_owned()),
         };
         let manga = dto.to_smanga();
-        assert_eq!(manga.genre.as_deref(), Some("韓漫, 劇情, 熱血"));
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("故事簡介\n\n**別名:**\n- 別名一\n- 別名二")
-        );
+        assert_eq!(manga.genres, ["韓漫", "劇情", "熱血"]);
+        assert_eq!(manga.description.as_deref(), Some("故事簡介"));
     }
 }

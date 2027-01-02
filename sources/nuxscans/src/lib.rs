@@ -196,19 +196,14 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         } else if text.to_lowercase().contains("completed") {
             2
         } else if text.to_lowercase().contains("dropped") {
-            5
+            7
         } else {
             0
         }
     });
 
     let genre_sel = selector(".post-tab-genre .post-genre a")?;
-    manga.genre = Some(
-        doc.select(&genre_sel)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genres = doc.select(&genre_sel).map(jsoup_text).collect();
 
     Ok(())
 }

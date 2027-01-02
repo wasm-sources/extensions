@@ -273,14 +273,6 @@ impl PornhwadbReader {
                     .and_then(|mut s| s.nth(1).map(str::to_owned))
             })
             .unwrap_or_default();
-        let join = |s: &str| -> Result<Option<String>, SourceError> {
-            let v = doc
-                .select(&css(s)?)
-                .map(text)
-                .collect::<Vec<_>>()
-                .join(", ");
-            Ok((!v.is_empty()).then_some(v))
-        };
         let mut m = SManga {
             url,
             title: get("section.series-main h1#series-title")?,
@@ -288,7 +280,10 @@ impl PornhwadbReader {
                 .select(&css("section.series-main .series-cover img")?)
                 .next()
                 .map(|e| attr(base, e, "src")),
-            genre: Some(join("ul[aria-label=Genres] a")?.unwrap_or_default()),
+            genres: doc
+                .select(&css("ul[aria-label=Genres] a")?)
+                .map(text)
+                .collect(),
             ..SManga::default()
         };
         for span in doc.select(&css("p.credits > span")?) {
@@ -304,7 +299,7 @@ impl PornhwadbReader {
                 m.artist = Some(names);
             }
         }
-        let mut desc = get(".synopsis > p")?.unwrap_or_default();
+        let desc = get(".synopsis > p")?.unwrap_or_default();
         let mut alt = Vec::new();
         for dt in doc.select(&css("dt")?) {
             let t = text(dt);
@@ -339,13 +334,7 @@ impl PornhwadbReader {
                 }
             }
         }
-        if !alt.is_empty() {
-            if !desc.is_empty() {
-                desc.push_str("\n\n");
-            }
-            desc.push_str("Alternative titles: ");
-            desc.push_str(&alt.join(", "));
-        }
+
         m.alt_titles = alt;
         m.description = (!desc.is_empty()).then_some(desc);
         m.initialized = true;
@@ -380,13 +369,13 @@ impl PornhwadbReader {
                         .attr("data-number")
                         .and_then(|v| v.parse::<f64>().ok())
                         .map(ext_common::metadata::chapter_number_string),
-                    scanlators: vec![scan.clone()],
+                    scanlators: vec![scan],
                     chapter_number: e
                         .attr("data-number")
                         .and_then(|v| v.parse().ok())
                         .unwrap_or(-1.0),
                     date_upload: date,
-                    scanlator: Some(scan),
+
                     ..SChapter::default()
                 });
             }

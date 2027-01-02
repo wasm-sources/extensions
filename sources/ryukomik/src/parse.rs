@@ -108,7 +108,7 @@ pub(crate) fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, Sour
         thumbnail_url,
         author,
         description,
-        genre: Some(genre),
+        genres: genre,
         status,
         initialized: true,
         ..SManga::default()
@@ -130,7 +130,7 @@ fn author(doc: &Html) -> Result<Option<String>, SourceError> {
         .filter(|text| text != "-"))
 }
 
-fn genre(doc: &Html) -> Result<String, SourceError> {
+fn genre(doc: &Html) -> Result<Vec<String>, SourceError> {
     let chip_sel = selector("span.rk-chip")?;
     let link_sel = selector("a[href*='/genre/']")?;
     let mut items: Vec<String> = Vec::new();
@@ -146,7 +146,7 @@ fn genre(doc: &Html) -> Result<String, SourceError> {
             items.push(text);
         }
     }
-    Ok(items.join(", "))
+    Ok(items)
 }
 
 fn description(doc: &Html) -> Result<Option<String>, SourceError> {
@@ -173,7 +173,7 @@ pub(crate) fn parse_status(raw: &str) -> i32 {
         "ongoing" | "berjalan" => 1,
         "completed" | "tamat" | "complete" => 2,
         "hiatus" => 3,
-        "dropped" => 4,
+        "dropped" => 7,
         _ => 0,
     }
 }
@@ -253,7 +253,7 @@ mod tests {
         assert_eq!(parse_status(" Berjalan "), 1);
         assert_eq!(parse_status("Tamat"), 2);
         assert_eq!(parse_status("Hiatus"), 3);
-        assert_eq!(parse_status("Dropped"), 4);
+        assert_eq!(parse_status("Dropped"), 7);
         assert_eq!(parse_status("Manhwa"), 0);
     }
 

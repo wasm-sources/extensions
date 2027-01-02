@@ -226,11 +226,10 @@ impl MangaK {
         details: &mut SManga,
         manga_url: &str,
     ) -> Result<(), SourceError> {
-        if details.genre.is_some() || !self.has_quirk(Quirk::GenresFromPageWhenEmpty) {
+        if !details.genres.is_empty() || !self.has_quirk(Quirk::GenresFromPageWhenEmpty) {
             return Ok(());
         }
-        let genres = self.fetch_page_genres(manga_url).await?;
-        details.genre = (!genres.is_empty()).then(|| genres.join(", "));
+        details.genres = self.fetch_page_genres(manga_url).await?;
         Ok(())
     }
 }
@@ -313,7 +312,9 @@ impl Source for MangaK {
         } else {
             chapters
         };
-        details.initialized = true;
+        if fetch_details {
+            details.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: details,
             chapters,

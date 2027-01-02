@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Node};
 use url::Url;
 
@@ -31,18 +29,6 @@ impl MarkdownDescription {
         self.add(text);
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim())
-            .filter(|title| !title.is_empty())
-            .filter(|title| seen.insert((*title).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list("Alternative Names", &items));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
@@ -50,22 +36,6 @@ impl MarkdownDescription {
             Some(self.sections.join("\n\n"))
         }
     }
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items
-        .iter()
-        .filter(|item| !item.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
 }
 
 pub(crate) fn escape_markdown(input: &str) -> String {
@@ -555,31 +525,12 @@ mod tests {
     }
 
     #[test]
-    fn alt_titles_are_deduplicated_and_escaped() {
-        let mut builder = MarkdownDescription::new();
-        builder.alt_titles(&[
-            "One".to_owned(),
-            " One ".to_owned(),
-            "Two".to_owned(),
-            String::new(),
-        ]);
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("**Alternative Names:**\n- One\n- Two")
-        );
-    }
-
-    #[test]
-    fn description_and_alt_titles_join_with_a_blank_line() {
+    fn description_keeps_body_text() {
         let doc = Html::parse_document(r#"<div class="entry"><p>Body.</p></div>"#);
         let selector = Selector::parse(".entry").unwrap();
         let base = Url::parse("https://www.mynimeku.com/").unwrap();
         let mut builder = MarkdownDescription::new();
         builder.description(doc.select(&selector).next(), &base);
-        builder.alt_titles(&["Other".to_owned()]);
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Body.\n\n**Alternative Names:**\n- Other")
-        );
+        assert_eq!(builder.build().as_deref(), Some("Body."));
     }
 }

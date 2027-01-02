@@ -29,7 +29,7 @@ twq('config','qk6vx');
 <meta http-equiv="Content-Script-Type" content="text/javascript" />
 
 
-                                        <title>全商品 | 1～50件/全55851件 |  無料漫画・試し読みがスゴい！お得な電子書籍書店｜スゴコミック（スゴコミ）</title>
+                                                <title>全商品 | 1～50件/全56430件 |  無料漫画・試し読みがスゴい！お得な電子書籍書店｜スゴコミック（スゴコミ）</title>
 	                <meta name="description" content="全商品 | 2025年5月20日から、サイト名称を「なでしこ書店」から「スゴコミック」に変更しました！　無料・SALE・キャンペーンで毎日お得！連続ログインやレビュー投稿でポイントプレゼント！注目の話題作など品揃えも充実。品揃えは業界最大級117万冊！無料試し読みに加え、1巻まるごと無料のマンガも充実！" />
             <meta name="keywords" content="コミック,漫画,マンガ,まんが,電子書籍,sugocomic,すごこみっく,スゴコミ,スゴコミック,全商品" />
             
@@ -57,14 +57,15 @@ twq('config','qk6vx');
 <link rel="stylesheet" href="/user_data/packages/default/css/bootstrap.min.css" type="text/css" media="all" />
 <!-- bootstrap css End -->
 
-<link rel="stylesheet" href="/user_data/packages/default/css/common.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/header.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/footer.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/top.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/import.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/sidebar.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/page/product_list.css?29943290" type="text/css" media="all" />
-<link rel="stylesheet" href="/user_data/packages/default/css/page/product_detail.css?29943290" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/common.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/header.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/footer.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/top.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/import.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/my_page/setting.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/sidebar.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/page/product_list.css?29980454" type="text/css" media="all" />
+<link rel="stylesheet" href="/user_data/packages/default/css/page/product_detail.css?29980454" type="text/css" media="all" />
 <link rel="alternate" type="application/rss+xml" title="RSS" href="https://nadeshiko-shoten.jp/rss/" />
 <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script type="text/javascript" src="/js/eccube.js"></script>
@@ -106,7 +107,7 @@ twq('config','qk6vx');
 					<form name="search_form" id="search_form" method="get"
 						  action="/products/list.php">
 						<input type="hidden" name="transactionid"
-							   value="44aa559aaf98fe30db1d56e390bf5814a1286ee9"/>
+							   value="5b0c4c65da343bb468f7b180165904962177d1f8"/>
 						<input type="hidden" name="search_param" value="all" id="search_param">
 
 						<div class="input-group">
@@ -115,13 +116,11 @@ twq('config','qk6vx');
 								<select id="search_group_id" name="group_id">
 									<option value="0" >全て</option>
 																		<option value="3" >少女・女性</option>
-									<option value="5" >TL</option>
-									<option value="6" >BL</option>
-									<option value="2" >少年・青年</option>
+																											<option value="2" >少年・青年</option>
 									<!--<option value="7" >小説</option>-->
 									<option value="8" >雑誌</option>
 									<option value="4" >写真集</option>
-								</select>
+																	</select>
 							</div>
 
 							<div class="input-group-search-controll">
@@ -167,12 +166,12 @@ twq('config','qk6vx');
 					<li class="tab-item men"><a href="/?category=men">少年・青年</a></li>
 					<li class="tab-item women"><a href="/?category=women">少女・女性</a></li>
 				
-										<!--
+															<!--
 					<li class="tab-item novel"><a href="/?category=novel">小説</a></li>
 					-->
 					<li class="tab-item magazine"><a href="/?category=magazine">雑誌</a></li>
 					<li class="tab-item photo"><a href="/?category=photo">写真集</a></li>
-				</ul>
+									</ul>
 				<input id="category" type="hidden" name="category" value="">
 			</form>
 		</div>
@@ -202,17 +201,11 @@ function selectTab (category) {
 	<ul class="side-content-link">
 		<li><a href="/products/list.php?free_type=free" onclick="gtag('event', 'free_book_side_link_click', {'click_category': '無料マンガを探す','click_label': '無料作品一覧'});">無料作品一覧</a></li>
 
-																																																																																																																																								<li><a href="/products/list.php?group_id=2&free_type=category_free&category_id=1" onclick="gtag('event', 'free_book_side_link_click', {'click_category': '無料マンガを探す','click_label': '男性におすすめ(無料)'});">男性におすすめ(無料)</a></li>
+																																																																																																																																																							<li><a href="/products/list.php?group_id=2&free_type=category_free&category_id=1" onclick="gtag('event', 'free_book_side_link_click', {'click_category': '無料マンガを探す','click_label': '男性におすすめ(無料)'});">男性におすすめ(無料)</a></li>
 				<li><a href="/products/list.php?group_id=3&free_type=category_free&category_id=3"  onclick="gtag('event', 'free_book_side_link_click', {'click_category': '無料マンガを探す','click_label': '女性におすすめ(無料)'});">女性におすすめ(無料)</a></li>
 			</ul>
 </div>
-<div class="display_ad" style="text-align:center"><br><div id="bnc_ad_19052"></div><script async src="https://js.ssp.bance.jp/bnctag.js"></script><script>
-				window.bnctag = window.bnctag || {cmd: []};
-				bnctag.cmd.push(function() { 
-				bnctag.config({"pid": "1123"});
-				bnctag.publish("19052", "bnc_ad_19052");
-				});
-			</script><br></div><div class="side-content"><div class="side-content-title" id="side-accordion">ジャンルから探す</div><ul class="side-content-link active"><li class="visible-xs" style="display:none"><a href="/products/list.php?free_type=free" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '無料作品一覧'});">無料作品一覧</a></li><li><a href="/products/list.php?group_id=1&category_id=99" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '特集・キャンペーン'});">特集・キャンペーン</a></li><li><a href="/products/list.php?group_id=2&category_id=1" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '少年・青年'});">少年・青年</a></li><li><a href="/products/list.php?group_id=2&category_id=2" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'メンズコミック'});">メンズコミック</a></li><li><a href="/products/list.php?group_id=1&category_id=30" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '雑誌'});">雑誌</a></li><li><a href="/products/list.php?group_id=3&category_id=3" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '少女・女性'});">少女・女性</a></li><li><a href="/products/list.php?group_id=6&category_id=4" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ボーイズラブ'});">ボーイズラブ</a></li><li><a href="/products/list.php?group_id=5&category_id=5" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ティーンズラブ'});">ティーンズラブ</a></li><li><a href="/products/list.php?group_id=3&category_id=8" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ガールズラブ'});">ガールズラブ</a></li><li><a href="/products/list.php?group_id=1&category_id=10" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '転生・異世界'});">転生・異世界</a></li><li><a href="/products/list.php?group_id=1&category_id=19" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'アングラ・裏社会'});">アングラ・裏社会</a></li><li><a href="/products/list.php?group_id=1&category_id=25" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ファンタジー'});">ファンタジー</a></li><li><a href="/products/list.php?group_id=1&category_id=13" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '日常'});">日常</a></li><li><a href="/products/list.php?group_id=1&category_id=11" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ビジネス・ヒューマンドラマ'});">ビジネス・ヒューマンドラマ</a></li><li><a href="/products/list.php?group_id=1&category_id=9" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '恋愛'});">恋愛</a></li><li><a href="/products/list.php?group_id=1&category_id=12" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'TV・映画・アニメ・ゲーム'});">TV・映画・アニメ・ゲーム</a></li><li><a href="/products/list.php?group_id=1&category_id=14" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ギャグ・コメディ'});">ギャグ・コメディ</a></li><li><a href="/products/list.php?group_id=1&category_id=18" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'スポーツ'});">スポーツ</a></li><li><a href="/products/list.php?group_id=1&category_id=21" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '作品集・短編集'});">作品集・短編集</a></li><li><a href="/products/list.php?group_id=1&category_id=16" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'サスペンス・ホラー'});">サスペンス・ホラー</a></li><li><a href="/products/list.php?group_id=1&category_id=17" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '書き下ろし'});">書き下ろし</a></li><li><a href="/products/list.php?group_id=1&category_id=22" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '4コママンガ'});">4コママンガ</a></li><li><a href="/products/list.php?group_id=1&category_id=20" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'グルメ・芸術・趣味'});">グルメ・芸術・趣味</a></li><li><a href="/products/list.php?group_id=1&category_id=23" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '時代・歴史・戦争'});">時代・歴史・戦争</a></li><li><a href="/products/list.php?group_id=1&category_id=27" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '芸術'});">芸術</a></li><li><a href="/products/list.php?group_id=1&category_id=26" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '自然・風景・動物'});">自然・風景・動物</a></li><li><a href="/products/list.php?group_id=1&category_id=29" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '写真集(男性タレント)'});">写真集(男性タレント)</a></li></ul>
+<div class="display_ad" style="text-align:center"></div><div class="side-content"><div class="side-content-title" id="side-accordion">ジャンルから探す</div><ul class="side-content-link active"><li class="visible-xs" style="display:none"><a href="/products/list.php?free_type=free" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '無料作品一覧'});">無料作品一覧</a></li><!-- 特集・キャンペーン --><li><a href="/products/list.php?group_id=0&category_id=99" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '特集・キャンペーン'});">特集・キャンペーン</a></li><li><a href="/products/list.php?group_id=1&category_id=30" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '雑誌'});">雑誌</a></li><li><a href="/products/list.php?group_id=2&category_id=1" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '少年・青年'});">少年・青年</a></li><li><a href="/products/list.php?group_id=3&category_id=3" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '少女・女性'});">少女・女性</a></li><li><a href="/products/list.php?group_id=3&category_id=6" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'レディースコミック'});">レディースコミック</a></li><li><a href="/products/list.php?group_id=3&category_id=8" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ガールズラブ'});">ガールズラブ</a></li><li><a href="/products/list.php?group_id=1&category_id=9" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '恋愛'});">恋愛</a></li><li><a href="/products/list.php?group_id=1&category_id=36" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '青春'});">青春</a></li><li><a href="/products/list.php?group_id=1&category_id=18" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'スポーツ'});">スポーツ</a></li><li><a href="/products/list.php?group_id=1&category_id=35" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '音楽・バンド'});">音楽・バンド</a></li><li><a href="/products/list.php?group_id=1&category_id=22" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '4コママンガ'});">4コママンガ</a></li><li><a href="/products/list.php?group_id=1&category_id=13" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '日常'});">日常</a></li><li><a href="/products/list.php?group_id=1&category_id=14" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ギャグ・コメディ'});">ギャグ・コメディ</a></li><li><a href="/products/list.php?group_id=1&category_id=10" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '転生・異世界'});">転生・異世界</a></li><li><a href="/products/list.php?group_id=1&category_id=25" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ファンタジー'});">ファンタジー</a></li><li><a href="/products/list.php?group_id=1&category_id=34" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '心理戦'});">心理戦</a></li><li><a href="/products/list.php?group_id=1&category_id=19" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'アングラ・裏社会'});">アングラ・裏社会</a></li><li><a href="/products/list.php?group_id=1&category_id=16" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'サスペンス・ホラー'});">サスペンス・ホラー</a></li><li><a href="/products/list.php?group_id=1&category_id=11" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'ビジネス・ヒューマンドラマ'});">ビジネス・ヒューマンドラマ</a></li><li><a href="/products/list.php?group_id=1&category_id=23" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '時代・歴史・戦争'});">時代・歴史・戦争</a></li><li><a href="/products/list.php?group_id=1&category_id=20" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'グルメ・芸術・趣味'});">グルメ・芸術・趣味</a></li><li><a href="/products/list.php?group_id=1&category_id=12" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': 'TV・映画・アニメ・ゲーム'});">TV・映画・アニメ・ゲーム</a></li><li><a href="/products/list.php?group_id=1&category_id=21" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '作品集・短編集'});">作品集・短編集</a></li><li><a href="/products/list.php?group_id=1&category_id=17" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '書き下ろし'});">書き下ろし</a></li><li><a href="/products/list.php?group_id=1&category_id=27" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '芸術'});">芸術</a></li><li><a href="/products/list.php?group_id=1&category_id=26" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '自然・風景・動物'});">自然・風景・動物</a></li><li><a href="/products/list.php?group_id=1&category_id=28" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '写真集(女性タレント)'});">写真集(女性タレント)</a></li><li><a href="/products/list.php?group_id=1&category_id=29" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '写真集(男性タレント)'});">写真集(男性タレント)</a></li><li><a href="/products/list.php?group_id=1&category_id=33" onclick="gtag('event', 'book_category_side_link_click', {'click_category': 'ジャンルから探す','click_label': '画集'});">画集</a></li></ul>
 </div>
 <script>
 	jQuery(document).on('click','#side-accordion',function(){
@@ -281,7 +274,7 @@ function selectTab (category) {
 
 <div id="undercolumn" >
     <form name="form1" id="form1" method="get" action="?">
-        <input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+        <input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
         <input type="hidden" name="mode" value="" />
         <input type="hidden" name="target" value="" />
 
@@ -296,7 +289,7 @@ function selectTab (category) {
         <input type="hidden" name="disp_number" value="50" />
         <input type="hidden" name="pageno" value="1" />
         
-        <input type="hidden" name="rnd" value="jia" />
+        <input type="hidden" name="rnd" value="bio" />
     </form>
 
     <!--★タイトル★-->
@@ -316,9 +309,9 @@ function selectTab (category) {
 
 		<!--▼ページナビ(上部)-->
 			<form name="page_navi_top" id="page_navi_top" action="?">
-				<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+				<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 				        <div class="result-bar-top">
-															<span>1～50件/全55851件</span>
+															<span>1～50件/全56430件</span>
 										<div class="flex result-toggle-group">
 								<div class="clearfix">
 										<select name="disp_order" onchange="javascript:fnChangeOrderby(this.value);">
@@ -345,21 +338,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form40936" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="40936" />
 			<input type="hidden" name="product_class_id" id="product_class_id40936" value="" />
 			<a name="product40936"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=40936&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ハロー張りネズミ（24）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120062526-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ハロー張りネズミ（24）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=40936&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ハロー張りネズミ（24）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120062526-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ハロー張りネズミ（24）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -376,21 +369,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form40986" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="40986" />
 			<input type="hidden" name="product_class_id" id="product_class_id40986" value="" />
 			<a name="product40986"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=40986&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '常夏バンク（２）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120062783-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="常夏バンク（２）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=40986&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '常夏バンク（２）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120062783-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="常夏バンク（２）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -407,21 +400,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41035" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41035" />
 			<input type="hidden" name="product_class_id" id="product_class_id41035" value="" />
 			<a name="product41035"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41035&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '柔道部物語（11）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120062832-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="柔道部物語（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41035&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '柔道部物語（11）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120062832-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="柔道部物語（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -438,21 +431,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41044" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41044" />
 			<input type="hidden" name="product_class_id" id="product_class_id41044" value="" />
 			<a name="product41044"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41044&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ファンキー・モンキーティーチャー（９）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120062848-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ファンキー・モンキーティーチャー（９）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41044&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ファンキー・モンキーティーチャー（９）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120062848-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ファンキー・モンキーティーチャー（９）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -469,21 +462,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41084" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41084" />
 			<input type="hidden" name="product_class_id" id="product_class_id41084" value="" />
 			<a name="product41084"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41084&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '３×３ＥＹＥＳ（40）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120062896-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="３×３ＥＹＥＳ（40）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41084&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '３×３ＥＹＥＳ（40）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120062896-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="３×３ＥＹＥＳ（40）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -500,21 +493,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41145" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41145" />
 			<input type="hidden" name="product_class_id" id="product_class_id41145" value="" />
 			<a name="product41145"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41145&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ハゲしいな！桜井くん（17）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120062957-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ハゲしいな！桜井くん（17）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41145&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ハゲしいな！桜井くん（17）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120062957-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ハゲしいな！桜井くん（17）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -531,21 +524,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41253" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41253" />
 			<input type="hidden" name="product_class_id" id="product_class_id41253" value="" />
 			<a name="product41253"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41253&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'おかしな2人（16）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063081-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="おかしな2人（16）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41253&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'おかしな2人（16）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063081-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="おかしな2人（16）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -562,21 +555,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41290" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41290" />
 			<input type="hidden" name="product_class_id" id="product_class_id41290" value="" />
 			<a name="product41290"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41290&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ＢＥ　ＦＲＥＥ！（12）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063120-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ＢＥ　ＦＲＥＥ！（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41290&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ＢＥ　ＦＲＥＥ！（12）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063120-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ＢＥ　ＦＲＥＥ！（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -593,21 +586,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41304" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41304" />
 			<input type="hidden" name="product_class_id" id="product_class_id41304" value="" />
 			<a name="product41304"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41304&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アクター（14）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063134-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="アクター（14）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41304&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アクター（14）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063134-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="アクター（14）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -624,21 +617,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41321" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41321" />
 			<input type="hidden" name="product_class_id" id="product_class_id41321" value="" />
 			<a name="product41321"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41321&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '課長 島耕作（17）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063156-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="課長 島耕作（17）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41321&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '課長 島耕作（17）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063156-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="課長 島耕作（17）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -655,21 +648,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41327" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41327" />
 			<input type="hidden" name="product_class_id" id="product_class_id41327" value="" />
 			<a name="product41327"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41327&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'メフィスト（６）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063162-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="メフィスト（６）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41327&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'メフィスト（６）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063162-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="メフィスト（６）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -686,21 +679,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41340" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41340" />
 			<input type="hidden" name="product_class_id" id="product_class_id41340" value="" />
 			<a name="product41340"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41340&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '万歳ハイウェイ（13）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063175-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="万歳ハイウェイ（13）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41340&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '万歳ハイウェイ（13）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063175-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="万歳ハイウェイ（13）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -717,21 +710,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41343" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41343" />
 			<input type="hidden" name="product_class_id" id="product_class_id41343" value="" />
 			<a name="product41343"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41343&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '翔丸（３）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063184-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="翔丸（３）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41343&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '翔丸（３）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063184-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="翔丸（３）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -748,21 +741,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41355" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41355" />
 			<input type="hidden" name="product_class_id" id="product_class_id41355" value="" />
 			<a name="product41355"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41355&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '夏子の酒（12）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063197-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="夏子の酒（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41355&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '夏子の酒（12）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063197-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="夏子の酒（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -779,21 +772,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41381" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41381" />
 			<input type="hidden" name="product_class_id" id="product_class_id41381" value="" />
 			<a name="product41381"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41381&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'あいしてる（26）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063223-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="あいしてる（26）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41381&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'あいしてる（26）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063223-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="あいしてる（26）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -810,21 +803,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41413" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41413" />
 			<input type="hidden" name="product_class_id" id="product_class_id41413" value="" />
 			<a name="product41413"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41413&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '沈黙の艦隊（32）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063257-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="沈黙の艦隊（32）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41413&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '沈黙の艦隊（32）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063257-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="沈黙の艦隊（32）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -841,21 +834,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41441" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41441" />
 			<input type="hidden" name="product_class_id" id="product_class_id41441" value="" />
 			<a name="product41441"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41441&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ああ播磨灘（28）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063287-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ああ播磨灘（28）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41441&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ああ播磨灘（28）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063287-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ああ播磨灘（28）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -872,21 +865,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41473" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41473" />
 			<input type="hidden" name="product_class_id" id="product_class_id41473" value="" />
 			<a name="product41473"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41473&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ＨＵＲＲＩＣＡＮＥ（ハリケーン）（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063324-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ＨＵＲＲＩＣＡＮＥ（ハリケーン）（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41473&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ＨＵＲＲＩＣＡＮＥ（ハリケーン）（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063324-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ＨＵＲＲＩＣＡＮＥ（ハリケーン）（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -903,21 +896,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41498" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41498" />
 			<input type="hidden" name="product_class_id" id="product_class_id41498" value="" />
 			<a name="product41498"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41498&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '不思議の国の千一夜　ヘンデクアトラタン物語（11）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063378-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="不思議の国の千一夜　ヘンデクアトラタン物語（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41498&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '不思議の国の千一夜　ヘンデクアトラタン物語（11）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063378-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="不思議の国の千一夜　ヘンデクアトラタン物語（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -934,21 +927,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41501" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41501" />
 			<input type="hidden" name="product_class_id" id="product_class_id41501" value="" />
 			<a name="product41501"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41501&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'れもん白書（３）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063390-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="れもん白書（３）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41501&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'れもん白書（３）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063390-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="れもん白書（３）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -965,21 +958,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41520" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41520" />
 			<input type="hidden" name="product_class_id" id="product_class_id41520" value="" />
 			<a name="product41520"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41520&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '巨人の星（19）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063410-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="巨人の星（19）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41520&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '巨人の星（19）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063410-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="巨人の星（19）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -996,21 +989,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41534" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41534" />
 			<input type="hidden" name="product_class_id" id="product_class_id41534" value="" />
 			<a name="product41534"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41534&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'タイガーマスク（14）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063424-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="タイガーマスク（14）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41534&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'タイガーマスク（14）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063424-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="タイガーマスク（14）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1027,21 +1020,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41554" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41554" />
 			<input type="hidden" name="product_class_id" id="product_class_id41554" value="" />
 			<a name="product41554"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41554&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'あしたのジョー（20）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063444-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="あしたのジョー（20）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41554&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'あしたのジョー（20）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063444-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="あしたのジョー（20）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1058,21 +1051,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41629" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41629" />
 			<input type="hidden" name="product_class_id" id="product_class_id41629" value="" />
 			<a name="product41629"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41629&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アイドルを探せ（10）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063535-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="アイドルを探せ（10）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41629&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アイドルを探せ（10）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063535-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="アイドルを探せ（10）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1089,21 +1082,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41630" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41630" />
 			<input type="hidden" name="product_class_id" id="product_class_id41630" value="" />
 			<a name="product41630"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41630&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アリスにきっす（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063537-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="アリスにきっす（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41630&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アリスにきっす（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063537-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="アリスにきっす（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1120,21 +1113,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41631" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41631" />
 			<input type="hidden" name="product_class_id" id="product_class_id41631" value="" />
 			<a name="product41631"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41631&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'わくわくファンタジア（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063539-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="わくわくファンタジア（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41631&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'わくわくファンタジア（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063539-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="わくわくファンタジア（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1151,21 +1144,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41645" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41645" />
 			<input type="hidden" name="product_class_id" id="product_class_id41645" value="" />
 			<a name="product41645"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41645&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アイドルを探せ　番外編'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063564-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="アイドルを探せ　番外編" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41645&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'アイドルを探せ　番外編'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063564-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="アイドルを探せ　番外編" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1182,21 +1175,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41652" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41652" />
 			<input type="hidden" name="product_class_id" id="product_class_id41652" value="" />
 			<a name="product41652"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41652&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '白鳥麗子でございます！（７）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063571-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="白鳥麗子でございます！（７）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41652&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '白鳥麗子でございます！（７）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063571-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="白鳥麗子でございます！（７）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1213,21 +1206,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41654" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41654" />
 			<input type="hidden" name="product_class_id" id="product_class_id41654" value="" />
 			<a name="product41654"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41654&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '迷宮は香る（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063576-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="迷宮は香る（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41654&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '迷宮は香る（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063576-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="迷宮は香る（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1244,21 +1237,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41675" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41675" />
 			<input type="hidden" name="product_class_id" id="product_class_id41675" value="" />
 			<a name="product41675"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41675&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '意地悪（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063601-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="意地悪（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41675&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '意地悪（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063601-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="意地悪（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1275,21 +1268,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41676" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41676" />
 			<input type="hidden" name="product_class_id" id="product_class_id41676" value="" />
 			<a name="product41676"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41676&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '５年目の意地っぱり（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063603-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="５年目の意地っぱり（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41676&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '５年目の意地っぱり（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063603-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="５年目の意地っぱり（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1306,21 +1299,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41687" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41687" />
 			<input type="hidden" name="product_class_id" id="product_class_id41687" value="" />
 			<a name="product41687"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41687&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '新巨人の星（11）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063641-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="新巨人の星（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41687&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '新巨人の星（11）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063641-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="新巨人の星（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1337,21 +1330,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41707" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41707" />
 			<input type="hidden" name="product_class_id" id="product_class_id41707" value="" />
 			<a name="product41707"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41707&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '１・２の三四郎（20）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063661-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="１・２の三四郎（20）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41707&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '１・２の三四郎（20）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063661-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="１・２の三四郎（20）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1368,21 +1361,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41773" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41773" />
 			<input type="hidden" name="product_class_id" id="product_class_id41773" value="" />
 			<a name="product41773"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41773&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'コータローまかりとおる！（59）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063754-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="コータローまかりとおる！（59）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41773&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'コータローまかりとおる！（59）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063754-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="コータローまかりとおる！（59）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1399,21 +1392,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41823" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41823" />
 			<input type="hidden" name="product_class_id" id="product_class_id41823" value="" />
 			<a name="product41823"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41823&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'Ｏｈ！透明人間（11）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063843-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="Ｏｈ！透明人間（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41823&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'Ｏｈ！透明人間（11）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063843-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="Ｏｈ！透明人間（11）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1430,21 +1423,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41832" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41832" />
 			<input type="hidden" name="product_class_id" id="product_class_id41832" value="" />
 			<a name="product41832"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41832&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ハートキャッチいずみちゃん（９）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063855-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="ハートキャッチいずみちゃん（９）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41832&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'ハートキャッチいずみちゃん（９）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063855-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="ハートキャッチいずみちゃん（９）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1461,21 +1454,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41867" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41867" />
 			<input type="hidden" name="product_class_id" id="product_class_id41867" value="" />
 			<a name="product41867"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41867&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '鉄拳チンミ（35）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063900-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="鉄拳チンミ（35）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41867&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '鉄拳チンミ（35）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063900-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="鉄拳チンミ（35）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1492,21 +1485,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41888" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41888" />
 			<input type="hidden" name="product_class_id" id="product_class_id41888" value="" />
 			<a name="product41888"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41888&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '名門！多古西応援団（21）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063921-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="名門！多古西応援団（21）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41888&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '名門！多古西応援団（21）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063921-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="名門！多古西応援団（21）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1523,21 +1516,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41891" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41891" />
 			<input type="hidden" name="product_class_id" id="product_class_id41891" value="" />
 			<a name="product41891"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41891&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'Ｊｏｋｅｒ（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063928-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="Ｊｏｋｅｒ（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41891&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'Ｊｏｋｅｒ（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063928-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="Ｊｏｋｅｒ（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1554,21 +1547,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41892" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41892" />
 			<input type="hidden" name="product_class_id" id="product_class_id41892" value="" />
 			<a name="product41892"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41892&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'Ｓｅａｓｏｎｓ（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063930-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="Ｓｅａｓｏｎｓ（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41892&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'Ｓｅａｓｏｎｓ（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063930-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="Ｓｅａｓｏｎｓ（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1585,21 +1578,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41904" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41904" />
 			<input type="hidden" name="product_class_id" id="product_class_id41904" value="" />
 			<a name="product41904"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41904&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'こまった関係（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063967-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="こまった関係（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41904&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'こまった関係（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063967-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="こまった関係（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1616,21 +1609,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41905" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41905" />
 			<input type="hidden" name="product_class_id" id="product_class_id41905" value="" />
 			<a name="product41905"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41905&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'みるくモーニング'});">
-            <img
-                src="/upload/save_image/jpg/20002-120063968-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="みるくモーニング" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41905&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'みるくモーニング'});">
+        <img
+            src="/upload/save_image/jpg/20002-120063968-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="みるくモーニング" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1647,21 +1640,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41926" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41926" />
 			<input type="hidden" name="product_class_id" id="product_class_id41926" value="" />
 			<a name="product41926"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41926&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '気分は形而上（19）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064012-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="気分は形而上（19）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41926&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '気分は形而上（19）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064012-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="気分は形而上（19）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1678,21 +1671,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41931" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41931" />
 			<input type="hidden" name="product_class_id" id="product_class_id41931" value="" />
 			<a name="product41931"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41931&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '大東京ビンボー生活マニュアル（５）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064017-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="大東京ビンボー生活マニュアル（５）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41931&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '大東京ビンボー生活マニュアル（５）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064017-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="大東京ビンボー生活マニュアル（５）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1709,21 +1702,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41944" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41944" />
 			<input type="hidden" name="product_class_id" id="product_class_id41944" value="" />
 			<a name="product41944"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41944&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'よしえサン　ニョーボとダンナの実在日記（８）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064045-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="よしえサン　ニョーボとダンナの実在日記（８）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41944&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'よしえサン　ニョーボとダンナの実在日記（８）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064045-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="よしえサン　ニョーボとダンナの実在日記（８）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1740,21 +1733,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41963" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41963" />
 			<input type="hidden" name="product_class_id" id="product_class_id41963" value="" />
 			<a name="product41963"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41963&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '岸和田博士の科学的愛情（12）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064064-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="岸和田博士の科学的愛情（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41963&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '岸和田博士の科学的愛情（12）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064064-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="岸和田博士の科学的愛情（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1771,21 +1764,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41975" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41975" />
 			<input type="hidden" name="product_class_id" id="product_class_id41975" value="" />
 			<a name="product41975"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41975&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '大阪豆ゴハン（12）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064090-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="大阪豆ゴハン（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41975&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '大阪豆ゴハン（12）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064090-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="大阪豆ゴハン（12）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1802,21 +1795,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41979" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41979" />
 			<input type="hidden" name="product_class_id" id="product_class_id41979" value="" />
 			<a name="product41979"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41979&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'やす子の太陽（４）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064096-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="やす子の太陽（４）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41979&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': 'やす子の太陽（４）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064096-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="やす子の太陽（４）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1833,21 +1826,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form41993" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="41993" />
 			<input type="hidden" name="product_class_id" id="product_class_id41993" value="" />
 			<a name="product41993"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=41993&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '寂しい夜にはそばにいて（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064112-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="寂しい夜にはそばにいて（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=41993&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '寂しい夜にはそばにいて（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064112-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="寂しい夜にはそばにいて（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1864,21 +1857,21 @@ function selectTab (category) {
 											<!--▼商品-->
 		<li class="product_list-book-item ">
 		<form name="product_form42011" action="?">
-			<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+			<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 			<input type="hidden" name="product_id" value="42011" />
 			<input type="hidden" name="product_class_id" id="product_class_id42011" value="" />
 			<a name="product42011"></a>
 
 						
 			<!-- 商品画像 -->
-				<div style="position: relative; display: inline-block;">
-                    <a href="/products/detail.php?product_id=42011&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '西園寺さんと山田くん（１）'});">
-            <img
-                src="/upload/save_image/jpg/20002-120064170-001-001.jpg"
-                class="top-book-img book_cover"
-                alt="西園寺さんと山田くん（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
-        </a>
-    
+				<div style="position: relative; display: inline-block; overflow: hidden;">
+        <a href="/products/detail.php?product_id=42011&group_id=1" onclick="gtag('event', 'list_book_btn_click', {'click_category': '全商品','click_label': '書影クリック','item_name': '西園寺さんと山田くん（１）'});">
+        <img
+            src="/upload/save_image/jpg/20002-120064170-001-001.jpg"
+            class="top-book-img book_cover"
+            alt="西園寺さんと山田くん（１）" loading="lazy" style="display: inline-block;max-width: 100%;min-width: 100px;object-fit: contain;">
+    </a>
+
             </div>
 				<!-- ボタン -->
 												<!-- 商品名 -->
@@ -1896,9 +1889,9 @@ function selectTab (category) {
 	</ul>
 								<!--▼ページナビ(下部)-->
 				<form name="page_navi_bottom" id="page_navi_bottom" action="?">
-					<input type="hidden" name="transactionid" value="44aa559aaf98fe30db1d56e390bf5814a1286ee9" />
+					<input type="hidden" name="transactionid" value="5b0c4c65da343bb468f7b180165904962177d1f8" />
 					        <div class="result-bar-top">
-															<span>1～50件/全55851件</span>
+															<span>1～50件/全56430件</span>
 										<div class="flex result-toggle-group">
 								<div class="clearfix">
 										<select name="disp_order" onchange="javascript:fnChangeOrderby(this.value);">
@@ -1930,8 +1923,12 @@ function selectTab (category) {
 
 <script type="text/javascript">
 	function goDetail (url, categoriesStr, ethic, product_id) {
+		location.href = url;
+	}
+	/* 旧成人チェック無効化: detail_zoning_modal.tpl で制御 */
+	function _unusedGoDetailOld(url, categoriesStr, ethic, product_id) {
 		var isLogin = 0; // ログイン状態
-		var ageLimitFlag = 0; // 年齢制限制御フラグ
+		var ageLimitFlag = 3; // 年齢制限制御フラグ
 		var myPageSettingPath =  "/mypage/setting.php"; // マイページのurl
 		var prevUrl = "http://nadeshiko-shoten.jp/products/list.php?name=love&orderby=date&pageno=2"; // 戻り先url
 
@@ -2097,7 +2094,13 @@ function goDetail2 (next, url) {
 }
 </script>
 <!-- ▲メイン --></div></div></div></div></div><div><!--▼FOOTER-->
-<div class="display_ad_wide" style="text-align:center"></div><div class="page-top"><a href="#">ページトップヘ戻る</a></div><!-- a05080965b04f4d190bb94b552bea56c --><ul class="support-menu-head"><li>サポートメニュー</li></ul><div class="support-menu"><ul class="support-ul-1st"><li><a href="https://account.nadeshiko-shoten.jp/my_page/point">ポイント通帳</a></li><li><a href="https://account.nadeshiko-shoten.jp/guide">ご利用ガイド</a></li><li><a href="https://account.nadeshiko-shoten.jp/beginner">初めての方へ</a></li><li><a href="/help/list.php">ヘルプ・お問い合わせ</a></li></ul><ul><li><a href="https://account.nadeshiko-shoten.jp/pre/point_monthly">月額コース解約</a></li><li><a href="https://account.nadeshiko-shoten.jp/my_page/account">会員情報確認・変更</a></li><li class="support-li-last"><a href="/announce/announce.php">お知らせ</a></li></ul></div><div class="footer"><div class="footer-content"><ul class="footer-ul-1st"><li><a href="https://account.nadeshiko-shoten.jp/guide">ご利用ガイド</a></li><li><a href="https://account.nadeshiko-shoten.jp/beginner">初めての方へ</a></li><li><a href="/help/list.php">ヘルプ・お問い合わせ</a></li><li><a href="/announce/announce.php">お知らせ</a></li></ul><ul class="footer-ul-2nd"><li><a href="https://account.nadeshiko-shoten.jp/pre/point_monthly">月額コース解約</a></li><li><a href="https://account.nadeshiko-shoten.jp/my_page/point">ポイント通帳</a></li><li><a href="https://account.nadeshiko-shoten.jp/my_page/account">会員情報確認・変更</a></li></ul><ul><li><a href="https://www.nihon-e.co.jp/company/data.html" target="_blank" rel="noopener noreferrer">運営会社</a></li><li><a href="https://account.nadeshiko-shoten.jp/regulations">利用規約</a></li><li><a href="https://account.nadeshiko-shoten.jp/privacypolicy">プライバシーポリシー</a></li><li><a href="https://account.nadeshiko-shoten.jp/law">特定商取引法に基づく表示</a></li></ul><ul><li><a href="https://account.nadeshiko-shoten.jp/data_policy">お客さまご利用端末からの情報の外部送信について</a></li></ul></div><span id="copyright">スゴコミック &copy;Nihon Enterprise Co.,Ltd. All Rights Reserved.</span><div class="abj_area"><div class="abj_contents"><div class="abj_mark"><img src="/user_data/packages/default/img/abj/ABJ_b.png" alt="ABJマーク 13161002 スゴコミック"/></div><div class="abj_text"><p>ABJマークは、この電子書店・電子書籍配信サービスが、著作権者からコンテンツ使用許諾を得た正規版配信サービスであることを示す登録商標（登録番号 第6091713号）です。ABJマークの詳細、ABJマークを掲示しているサービスの一覧はこちら。</p><a href="https://aebs.or.jp" class="abj_link" target="_blank" rel="noopener noreferrer">https://aebs.or.jp<p></div></div></div></div><div id="menu-fixed"><ul id="menu-fixed-list" class=""><li class="li-shelf"><a href="https://nadeshiko-shoten.jp/mypage/read_history.php"><img src="/user_data/packages/default/img/common/footer-bookshelf.svg" alt="">本棚</a></li><li class="li-ranking"><a href="/products/list.php?mode=week_series_ranking&group_id="><img src="/user_data/packages/default/img/common/footer-rank.svg" alt="">ランキング</a></li><li class="li-free"><a href="/products/list.php?mode=free_manga&orderby=date&group_id="><img src="/user_data/packages/default/img/common/footer-free.svg" alt="">無料</a></li><li class="li-feature"><a href="/products/campaign_list.php?category="><img src="/user_data/packages/default/img/common/footer-feature.svg" alt="">特集</a></li><li class="li-notice"><a href="/announce/announce.php"><img src="/user_data/packages/default/img/common/footer-notice.svg" alt="">お知らせ</a></li></ul></div>
+<div class="display_ad_wide" style="text-align:center"><br><div id="bnc_ad_19119"></div><script async src="https://js.ssp.bance.jp/bnctag.js"></script><script>
+				window.bnctag = window.bnctag || {cmd: []};
+				bnctag.cmd.push(function() {
+				bnctag.config({"pid": "1123"});
+				bnctag.publish("19119", "bnc_ad_19119");
+				});
+			</script><br><br></div><div class="page-top"><a href="#">ページトップヘ戻る</a></div><!-- a05080965b04f4d190bb94b552bea56c --><ul class="support-menu-head"><li>サポートメニュー</li></ul><div class="support-menu"><ul class="support-ul-1st"><li><a href="https://account.nadeshiko-shoten.jp/my_page/point">ポイント通帳</a></li><li><a href="https://account.nadeshiko-shoten.jp/guide">ご利用ガイド</a></li><li><a href="https://account.nadeshiko-shoten.jp/beginner">初めての方へ</a></li><li><a href="/help/list.php">ヘルプ・お問い合わせ</a></li></ul><ul><li><a href="https://account.nadeshiko-shoten.jp/pre/point_monthly">月額コース解約</a></li><li><a href="https://account.nadeshiko-shoten.jp/my_page/account">会員情報確認・変更</a></li><li class="support-li-last"><a href="/announce/announce.php">お知らせ</a></li></ul></div><div class="footer"><div class="footer-content"><ul class="footer-ul-1st"><li><a href="https://account.nadeshiko-shoten.jp/guide">ご利用ガイド</a></li><li><a href="https://account.nadeshiko-shoten.jp/beginner">初めての方へ</a></li><li><a href="/help/list.php">ヘルプ・お問い合わせ</a></li><li><a href="/announce/announce.php">お知らせ</a></li></ul><ul class="footer-ul-2nd"><li><a href="https://account.nadeshiko-shoten.jp/pre/point_monthly">月額コース解約</a></li><li><a href="https://account.nadeshiko-shoten.jp/my_page/point">ポイント通帳</a></li><li><a href="https://account.nadeshiko-shoten.jp/my_page/account">会員情報確認・変更</a></li></ul><ul><li><a href="https://www.nihon-e.co.jp/" target="_blank" rel="noopener noreferrer">運営会社</a></li><li><a href="https://account.nadeshiko-shoten.jp/regulations">利用規約</a></li><li><a href="https://account.nadeshiko-shoten.jp/privacypolicy">プライバシーポリシー</a></li><li><a href="https://account.nadeshiko-shoten.jp/law">特定商取引法に基づく表示</a></li></ul><ul><li><a href="https://account.nadeshiko-shoten.jp/data_policy">お客さまご利用端末からの情報の外部送信について</a></li></ul></div><span id="copyright">スゴコミック &copy;Nihon Enterprise Co.,Ltd. All Rights Reserved.</span><div class="abj_area"><div class="abj_contents"><div class="abj_mark"><img src="/user_data/packages/default/img/abj/ABJ_b.png" alt="ABJマーク 13161002 スゴコミック"/></div><div class="abj_text"><p>ABJマークは、この電子書店・電子書籍配信サービスが、著作権者からコンテンツ使用許諾を得た正規版配信サービスであることを示す登録商標（登録番号 第6091713号）です。ABJマークの詳細、ABJマークを掲示しているサービスの一覧はこちら。</p><a href="https://aebs.or.jp" class="abj_link" target="_blank" rel="noopener noreferrer">https://aebs.or.jp<p></div></div></div></div><div id="menu-fixed"><ul id="menu-fixed-list" class=""><li class="li-shelf"><a href="https://nadeshiko-shoten.jp/mypage/read_history.php"><img src="/user_data/packages/default/img/common/footer-bookshelf.svg" alt="">本棚</a></li><li class="li-ranking"><a href="/products/list.php?mode=week_series_ranking&group_id="><img src="/user_data/packages/default/img/common/footer-rank.svg" alt="">ランキング</a></li><li class="li-free"><a href="/products/list.php?mode=free_manga&orderby=date&group_id="><img src="/user_data/packages/default/img/common/footer-free.svg" alt="">無料</a></li><li class="li-feature"><a href="/products/campaign_list.php?category="><img src="/user_data/packages/default/img/common/footer-feature.svg" alt="">特集</a></li><li class="li-notice"><a href="/announce/announce.php"><img src="/user_data/packages/default/img/common/footer-notice.svg" alt="">お知らせ</a></li></ul></div>
 <!--▲FOOTER-->
 <style>
 .abj_area{

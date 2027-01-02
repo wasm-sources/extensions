@@ -102,26 +102,6 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub(crate) fn alt_titles(self, titles: &[String], label: &str) -> Self {
-        let mut seen: Vec<&str> = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if !title.is_empty() && !seen.contains(&title) {
-                seen.push(title);
-            }
-        }
-        if seen.is_empty() {
-            return self;
-        }
-        let mut list = format!("**{}:**", escape_markdown(label));
-        for title in seen {
-            list.push_str("\n- ");
-            list.push_str(&escape_markdown(title));
-        }
-        self.add(Some(list))
-    }
-
-    #[must_use]
     pub(crate) fn build(self) -> Option<String> {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
@@ -141,12 +121,11 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_and_alt_titles_join_with_blank_lines() {
+    fn descriptions_are_trimmed() {
         let built = MarkdownDescription::default()
             .description(Some("  first line\n"))
-            .alt_titles(&[" second ".to_owned(), "second".to_owned()], "别名")
             .build();
-        assert_eq!(built.as_deref(), Some("first line\n\n**别名:**\n- second"));
+        assert_eq!(built.as_deref(), Some("first line"));
     }
 
     #[test]

@@ -250,7 +250,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let author = count_value(doc, "Tác giả")?;
     let status_text = count_value(doc, "Tình trạng")?;
     let genre_list: Vec<String> = doc.select(&genre_sel).map(el_text).collect();
-    let genre = genre_list.join(", ");
+
     let original_language = genre_list
         .iter()
         .find_map(|g| ext_common::metadata::comic_type_language(g))
@@ -288,7 +288,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         alt_titles,
         thumbnail_url,
         author,
-        genre: Some(genre),
+        genres: genre_list,
         original_language,
         description: (!desc.is_empty()).then_some(desc),
         stats: ext_common::api::MangaStats {
@@ -655,7 +655,8 @@ impl Source for TruyenGGVN {
         let base_url = self.settings.base_url();
         let page_url = join_base(&base_url, &manga.url);
         let (doc, base) = self.get_doc(&page_url).await?;
-        let details = parse_manga_details(&doc, &base)?;
+        let mut details = parse_manga_details(&doc, &base)?;
+        details.url.clone_from(&manga.url);
         let manga = if fetch_details { details } else { manga };
         let chapters = if fetch_chapters {
             parse_chapter_list(&doc, &base)?

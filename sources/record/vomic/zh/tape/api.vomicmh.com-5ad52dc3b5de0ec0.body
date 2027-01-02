@@ -1,5 +1,5 @@
 {
-    "message": "SQLSTATE[22007]: Invalid datetime format: 1292 Truncated incorrect INTEGER value: '/zzzz-missing' (SQL: update `pics_cartoon` set `view_num` = `view_num` + 1, `pics_cartoon`.`updated_at` = 2026-12-14 21:07:22 where `id` = /zzzz-missing)",
+    "message": "SQLSTATE[22007]: Invalid datetime format: 1292 Truncated incorrect INTEGER value: '/zzzz-missing' (SQL: update `pics_cartoon` set `view_num` = `view_num` + 1, `pics_cartoon`.`updated_at` = 2027-01-02 02:16:11 where `id` = /zzzz-missing)",
     "exception": "Illuminate\\Database\\QueryException",
     "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Database/Connection.php",
     "line": 760,
@@ -55,7 +55,7 @@
         },
         {
             "file": "/www/wwwroot/php_nilai_laravel11/app/Http/Controllers/Pics/Client/CartoonController.php",
-            "line": 919,
+            "line": 997,
             "function": "increment",
             "class": "Illuminate\\Database\\Eloquent\\Builder",
             "type": "->"
@@ -226,6 +226,20 @@
             "line": 180,
             "function": "handle",
             "class": "Sentry\\Laravel\\Http\\SetRequestMiddleware",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/app/Http/Middleware/LogSlowRequest.php",
+            "line": 14,
+            "function": "Illuminate\\Pipeline\\{closure}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/www/wwwroot/php_nilai_laravel11/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "handle",
+            "class": "App\\Http\\Middleware\\LogSlowRequest",
             "type": "->"
         },
         {

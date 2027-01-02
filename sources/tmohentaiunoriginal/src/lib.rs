@@ -171,7 +171,7 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         artist: author.clone(),
         author,
         description,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
@@ -274,16 +274,24 @@ impl Source for Tmohentaiunoriginal {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        previous: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base, _) = self
             .get_document(format!("{BASE_URL}{}", manga.url))
             .await?;
         Ok(MangaUpdate {
-            manga: parse_details(&doc, &base)?,
-            chapters: chapters_from_doc(&doc, &base)?,
+            manga: if fetch_details {
+                parse_details(&doc, &base)?
+            } else {
+                manga
+            },
+            chapters: if fetch_chapters {
+                chapters_from_doc(&doc, &base)?
+            } else {
+                previous
+            },
             related: None,
         })
     }

@@ -287,12 +287,7 @@ impl Work {
             title: Some(self.title),
             author: Some(self.author),
             description: Some(self.description),
-            genre: Some(
-                std::iter::once(self.kind)
-                    .chain(self.genres)
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            ),
+            genres: std::iter::once(self.kind).chain(self.genres).collect(),
             thumbnail_url: Some(format!("{BASE_URL}/api/media/{}", self.cover_id)),
             ..SManga::default()
         }

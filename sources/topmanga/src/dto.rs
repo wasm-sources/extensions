@@ -4,7 +4,7 @@ use serde::Deserialize;
 use ext_common::api::{SChapter, SManga, UpdateStrategy};
 
 use crate::filters::genre_name;
-use crate::markdown::MarkdownDescription;
+use ext_common::markdown::MarkdownDescription;
 
 const DATE_FORMAT: &str = "%b %-d, %Y";
 
@@ -121,14 +121,10 @@ impl Series {
             names.push(kind);
         }
         names.extend(self.genres.iter().map(|genre| genre_name(genre)));
-        let genre = names.join(", ");
+
         let mut description = MarkdownDescription::default();
-        description.rating(
-            (self.rating.avg > 0.0).then_some(self.rating.avg),
-            5.0,
-            (self.rating.count > 0).then_some(self.rating.count),
-        );
-        description.info(&[
+
+        for fact in [
             (self.chapter_count > 0).then(|| format!("{} chapters", self.chapter_count)),
             self.years(),
             self.last_chapter
@@ -137,10 +133,15 @@ impl Series {
             (self.last_at > 0)
                 .then(|| format_date(self.last_at))
                 .flatten(),
-        ]);
+        ]
+        .into_iter()
+        .flatten()
+        {
+            description.info(fact.as_ref());
+        }
         description.separator();
-        description.description(Some(&self.description));
-        description.alt_titles(&self.alt_titles, "Alternative Names");
+        description.description_text(&self.description);
+
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -163,7 +164,7 @@ impl Series {
                     )
                 })
                 .flatten(),
-            genre: Some(genre),
+
             status: match self.status.to_lowercase().as_str() {
                 "ongoing" => 1,
                 "completed" => 2,

@@ -96,7 +96,6 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
             genres.push(text);
         }
     }
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
 
     let status = match doc
         .select(&status_sel)
@@ -127,17 +126,9 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     let rating = rating_raw.and_then(|value| rating_from_scale(value, 10.0, None));
     let extra_info = build_extra_info(year.as_deref(), serialization.as_deref());
 
-    let views_text = views_raw.as_deref().map(|v| format!("{v} dilihat"));
     let mut md = MarkdownDescription::default();
-    md.rating(rating_raw);
-    md.info(&[
-        series_type.as_deref(),
-        year.as_deref(),
-        views_text.as_deref(),
-    ]);
+    md.info(&[series_type.as_deref()]);
     md.description_element(doc.select(&synopsis_sel).next(), base);
-    md.field("Serialisasi", serialization.as_deref());
-    md.alt_titles(&alt_titles, "Judul Alternatif");
 
     Ok(SManga {
         title: Some(title),
@@ -147,7 +138,8 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
             .and_then(|img| image_url(base, img)),
         author: meta_value(doc, "Penulis")?,
         artist: meta_value(doc, "Artist")?,
-        genre,
+        genre: None,
+        genres,
         original_language,
         status,
         description: md.build(),
@@ -299,6 +291,7 @@ pub(crate) fn build_chapters(
                 url: strip_domain(&chapter.url),
                 name: format!("Chapter {}", chapter.chapter),
                 date_upload,
+                number: Some("nan".to_owned()),
                 ..SChapter::default()
             }
         })

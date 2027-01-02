@@ -1,5 +1,5 @@
 mod dto;
-mod markdown;
+
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
@@ -21,7 +21,7 @@ use crate::dto::{
     ApiResponseDto, ChapterDetailsDto, ChapterDto, LatestChapterDto, MediaDetailsDto,
     MediaTitleDto, PaginationMetaDto, SearchMediaDto,
 };
-use crate::markdown::MarkdownDescription;
+use ext_common::markdown::MarkdownDescription;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -345,8 +345,7 @@ impl Taiyo {
             .iter()
             .filter(|tag| !tag.is_spoiler)
             .map(|tag| format_tag_name(&tag.key))
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         let status = match media.status.as_deref().unwrap_or_default() {
             "FINISHED" => COMPLETED_STATUS,
             "RELEASING" => ONGOING_STATUS,
@@ -364,9 +363,11 @@ impl Taiyo {
                 format!("{}: {}", language_name(code), item.title)
             })
             .collect::<Vec<_>>();
-        let mut builder = MarkdownDescription::new();
-        builder.description(synopsis.as_deref());
-        builder.alt_titles(&alt_titles, "Alternative Names");
+        let mut builder = MarkdownDescription::default();
+        if let Some(text) = synopsis {
+            builder.description_text(&text);
+        }
+
         Ok(SManga {
             url: format!("/media/{}", media.id),
             title: Some(title),
@@ -374,8 +375,8 @@ impl Taiyo {
             author,
             artist,
             alt_titles,
-            genres: genre.split(", ").map(str::to_owned).collect(),
-            genre: Some(genre),
+            genres: genre,
+
             status,
             description: builder.build(),
             initialized: true,
@@ -564,20 +565,20 @@ fn to_chapter(item: &ChapterDto) -> SChapter {
     {
         let _formatted = write!(name, " - {title}");
     }
-    let groups = item
+    let mut scanlators: Vec<_> = item
         .groups
         .iter()
-        .map(|group| group.name.as_str())
-        .collect::<Vec<_>>()
-        .join(", ");
-    let scanlator = if groups.trim().is_empty() {
-        item.uploader
-            .as_ref()
-            .and_then(crate::dto::UploaderDto::best_name)
-            .map_or_else(|| "Sem grupo".to_owned(), |name| format!("@{name}"))
-    } else {
-        groups
-    };
+        .map(|g| g.name.clone())
+        .filter(|s| !s.trim().is_empty())
+        .collect();
+    if scanlators.is_empty() {
+        scanlators.push(
+            item.uploader
+                .as_ref()
+                .and_then(crate::dto::UploaderDto::best_name)
+                .map_or_else(|| "Sem grupo".to_owned(), |name| format!("@{name}")),
+        );
+    }
     SChapter {
         url: format!("/chapter/{}/1", item.id),
         name,
@@ -587,9 +588,9 @@ fn to_chapter(item: &ChapterDto) -> SChapter {
             .as_deref()
             .and_then(|v| v.parse::<i32>().ok())
             .map(|v| v.to_string()),
-        scanlators: vec![scanlator.clone()],
+        scanlators,
         chapter_number: chapter_number(item.number),
-        scanlator: Some(scanlator),
+
         date_upload: item
             .created_at
             .as_deref()
@@ -862,7 +863,7 @@ mod tests {
         let chapter = to_chapter(&item);
         assert_eq!(chapter.name, "Cap.250");
         assert_eq!(chapter.url, "/chapter/abc/1");
-        assert_eq!(chapter.scanlator.as_deref(), Some("Sem grupo"));
+        assert_eq!(chapter.scanlators, ["Sem grupo"]);
         assert_eq!(chapter.date_upload, 1_795_513_194_568);
     }
 
@@ -883,7 +884,7 @@ mod tests {
         };
         let chapter = to_chapter(&item);
         assert_eq!(chapter.name, "Vol.2 Cap.10.5 - Extra");
-        assert_eq!(chapter.scanlator.as_deref(), Some("MediocreScans"));
+        assert_eq!(chapter.scanlators, ["MediocreScans"]);
     }
 
     #[test]

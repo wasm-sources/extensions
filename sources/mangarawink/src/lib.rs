@@ -356,12 +356,11 @@ impl Mangarawink {
                     .collect::<Vec<_>>()
                     .join(", ")
             });
-        let genre: String = info
+        let genre = info
             .select(&selectors.terms)
             .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
-        let genre = (!genre.is_empty()).then_some(genre);
+            .collect::<Vec<_>>();
+
         let plot = document
             .select(&selectors.story)
             .map(jsoup_text)
@@ -384,8 +383,8 @@ impl Mangarawink {
             title: Some(title),
             thumbnail_url,
             author,
-            genre,
-            description: markdown_description(Some(&plot), &alt_titles),
+            genres: genre,
+            description: markdown_description(Some(&plot)),
             alt_titles,
             ..SManga::default()
         })

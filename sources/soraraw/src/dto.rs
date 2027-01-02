@@ -139,17 +139,7 @@ impl MangaDetailsDto {
             Some("complete") => 2,
             _ => 0,
         };
-        let genre = if self.genres.is_empty() {
-            None
-        } else {
-            Some(
-                self.genres
-                    .iter()
-                    .map(|item| item.name.as_str())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            )
-        };
+        let genres = self.genres.iter().map(|g| g.name.clone()).collect();
         let thumbnail_url = self
             .image
             .as_ref()
@@ -161,7 +151,7 @@ impl MangaDetailsDto {
             title: Some(self.name.clone()),
             author,
             status,
-            genre,
+            genres,
             thumbnail_url,
             alt_titles: self.names.iter().map(|t| t.name.clone()).collect(),
             description,
@@ -189,16 +179,7 @@ impl MangaDetailsDto {
                 }
             }
         }
-        if !self.names.is_empty() {
-            out.push_str("別名: ");
-            let joined = self
-                .names
-                .iter()
-                .map(|item| item.name.as_str())
-                .collect::<Vec<_>>()
-                .join(", ");
-            out.push_str(&joined);
-        }
+
         let trimmed = out.trim();
         if trimmed.is_empty() {
             None
@@ -270,6 +251,7 @@ impl ChapterDto {
             .map_or(0, |dt| dt.timestamp_millis());
         SChapter {
             url,
+            chapter_number: self.name.unwrap_or(-1.0),
             number: self.name.map(|n| n.to_string()),
             name: parts.join(" "),
             date_upload,

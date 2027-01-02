@@ -66,28 +66,6 @@ impl TitleData {
     pub(crate) fn thumbnail(&self) -> String {
         resolve_image_url(self.cover_image.as_deref())
     }
-
-    pub(crate) fn description(&self) -> String {
-        let mut out = String::new();
-        let description = self.description.trim();
-        if !description.is_empty() {
-            out.push_str(description);
-        }
-        let others: Vec<&str> = self
-            .alt_names
-            .iter()
-            .map(|name| name.trim())
-            .filter(|name| !name.is_empty())
-            .collect();
-        if !others.is_empty() {
-            if !out.is_empty() {
-                out.push_str("\n\n");
-            }
-            out.push_str("Альтернативные названия: ");
-            out.push_str(&others.join(" / "));
-        }
-        out
-    }
 }
 
 #[derive(Deserialize)]
@@ -168,15 +146,13 @@ mod tests {
     }
 
     #[test]
-    fn descriptions_join_the_summary_and_alt_names() {
+    fn reads_the_summary_and_alt_names() {
         let title: TitleData = serde_json::from_str(
             r#"{"_id":"1","name":"A","description":" Текст ","altNames":["Один"," ","Два"]}"#,
         )
         .unwrap();
-        assert_eq!(
-            title.description(),
-            "Текст\n\nАльтернативные названия: Один / Два"
-        );
+        assert_eq!(title.description, " Текст ");
+        assert_eq!(title.alt_names, ["Один", " ", "Два"]);
     }
 
     #[test]

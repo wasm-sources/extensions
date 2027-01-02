@@ -261,10 +261,10 @@ fn parse_search_element(item: scraper::ElementRef<'_>) -> Result<SManga, SourceE
                 .map_or_else(String::new, |image| attr_text(image, "src")),
         ),
         description: Some(first_text_of(item, "div > small.comic-desc")?),
-        genre: {
-            let tags = first_text_of(item, "div > small.comic-tag")?;
-            (!tags.is_empty()).then(|| tags.replace(' ', ", "))
-        },
+        genres: first_text_of(item, "div > small.comic-tag")?
+            .split_whitespace()
+            .map(str::to_owned)
+            .collect(),
         ..SManga::default()
     })
 }
@@ -377,9 +377,9 @@ impl Source for TencentComics {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        previous: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let id = manga
             .url
@@ -387,9 +387,18 @@ impl Source for TencentComics {
             .map_or(manga.url.as_str(), |(_, rest)| rest);
         let url = format!("{DESKTOP_URL}/Comic/comicInfo/{id}");
         let (doc, base) = self.get_doc(&url).await?;
-        let mut details = Self::parse_details(&doc)?;
-        details.url.clone_from(&manga.url);
-        let chapters = Self::parse_chapters(&doc, &base)?;
+        let details = if fetch_details {
+            let mut details = Self::parse_details(&doc)?;
+            details.url = manga.url;
+            details
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            Self::parse_chapters(&doc, &base)?
+        } else {
+            previous
+        };
         Ok(MangaUpdate {
             manga: details,
             chapters,

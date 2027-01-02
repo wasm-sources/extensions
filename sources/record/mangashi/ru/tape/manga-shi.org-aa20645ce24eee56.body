@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ru" class="light-v2">
+<html lang="ru" class="light-v2 ui-clean">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -120,12 +120,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firsts3.ru" crossorigin>
     <!-- Compiled Tailwind CSS — critical, loaded first -->
-    <link rel="stylesheet" href="/static/css/tailwind.min.5612f9a5bd58.css">
+    <link rel="stylesheet" href="/static/css/tailwind.min.4ba9d29b76c4.css">
     <!-- Phosphor Icons: regular, fill, bold (self-hosted) -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/css/vendor/phosphor/regular/Phosphor.f6a11bf889f3.woff2">
-    <link rel="stylesheet" href="/static/css/vendor/phosphor/regular/style.272fd93dc5df.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/static/css/vendor/phosphor/fill/style.32d8199a3b8f.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/static/css/vendor/phosphor/bold/style.6e2c08597f2b.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/css/vendor/phosphor/regular/Phosphor.2a0f69f51d08.woff2">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/regular/style.16630684697b.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/fill/style.9b9bfa0f40c0.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/bold/style.de92789ad49c.css" media="print" onload="this.media='all'">
     <!-- HTMX (self-hosted) -->
     <script id="htmx-lib" src="/static/js/vendor/htmx-1.9.10.min.7e9c374d75c2.js" defer></script>
     
@@ -181,13 +181,15 @@
     </script>
     <!-- App JS — must load before Alpine so x-data functions are registered -->
     <!-- Минифицированная сборка: npm run build:js (исходник — js/mangashi.js) -->
-    <script src="/static/js/mangashi.min.0b509e43493e.js" defer></script>
+    <script src="/static/js/mangashi.min.8685cad66e46.js" defer></script>
     
     
-<script src="/static/js/team-forms.3a3a0f2d5779.js?v=20260723-alt-required" defer></script>
+<script src="/static/js/team-forms.122d78f6d536.js?v=20261207-own-work" defer></script>
 
     
     <script src="/static/manga/pwa/sw-register.942e9dad3582.js?v=20260429-01" defer></script>
+    
+    
     
     
     <!-- Alpine Plugins (self-hosted) -->
@@ -522,7 +524,6 @@
         @media (min-width: 1280px) and (max-width: 1535px) {
             .ny-search { width: 8.5rem; padding-right: .25rem; letter-spacing: .04em; }
             .ny-search-hint { display: none !important; }
-            .ny-head-name { max-width: 80px; }
         }
         .ny-head-tree { color: #4ade80; }
         .ny-head-tree:hover { color: #86efac; }
@@ -1156,6 +1157,14 @@
             overflow: hidden;
             display: block;
         }
+        /* На компьютере справа от заголовка стоят подборки: ссылка рядом с названием. */
+        .catalog-suggest { margin-left: auto; }
+        @media (min-width: 1024px) { .catalog-suggest { margin-left: 8px; } }
+        /* Ссылки пустой выдачи: правило обложек растягивало их на пол-экрана. */
+        #manga-grid ul a { aspect-ratio: auto; display: inline; overflow: visible; }
+        #manga-grid a[data-suggest-title] { aspect-ratio: auto; display: inline-block; padding: 12px 18px;
+            background: var(--page-text); color: var(--page-bg); font-size: 12px; line-height: 16px;
+            font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
         #manga-grid a img {
             width: 100%;
             height: 100%;
@@ -1289,6 +1298,8 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
+            /* За экраном содержимое не рисуется, и его анимация стоит (Safari 18+). */
+            content-visibility: auto;
         }
         .media-skeleton-icon {
             width: 48px;
@@ -1314,6 +1325,9 @@
             opacity: 0;
             visibility: hidden;
         }
+        /* visibility: hidden анимацию не останавливает: десятки невидимых кружков
+           держали 60 кадров в секунду и грели телефон (жалоба 23.12.2026). */
+        .media-shell.is-loaded .media-skeleton * { animation: none; }
         .media-image {
             /* Win5: видимы по умолчанию — не ждём отложенный JS (is-loaded),
                иначе LCP каталога/главной упирается в загрузку бандла. Скелет
@@ -1727,12 +1741,45 @@
             .c-replies .c-replies .c-replies .c-replies .c-replies .c-replies { margin-left: 0; padding-left: 0; border-left-width: 0; }
             .c-replies .c-replies .c-replies .c-replies .c-replies .c-replies .c-reply-to { display: inline; }
         }
+        /* Команда под своей главой (comment_teams.py): пометка у ника и «Закреплено командой». */
+        .team-tag { display: inline-flex; align-items: center; gap: 4px; max-width: 220px; padding: 2px 8px; border: 1px solid rgba(52, 211, 153, .45); background: rgba(16, 185, 129, .12); color: #6ee7b7; font-size: 10px; font-weight: 600; line-height: 16px; letter-spacing: .06em; }
+        .team-tag i { flex: none; font-size: 12px; }
+        .team-tag .bdg-full { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cm-pinned { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 11px; font-weight: 600; color: #a1a1aa; }
+        .rf-cm .cm-pinned { margin-bottom: 4px; }
+        html.theme-light .team-tag { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+        html.theme-light .cm-pinned { color: #475569; }
+        /* Ник и значки под комментариями: на компьютере как есть, на телефоне одна строка:
+           звание иконкой, уровень числом, у значков событий год, длинный ник с многоточием. */
+        .bdg-mini { display: none; }
+        .cm-who { display: contents; }
+        @media (max-width: 639px) {
+            .cm-who { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
+            .cm-who > * { flex: none; }
+            .cm-who > .cm-nick { flex: 0 1 auto; min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
+            .cm-who > :not(.cm-nick) { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 20px; height: 20px; padding: 0 4px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+            .cm-who .bdg-full, .team-tag .bdg-full { display: none; }
+            .cm-who .bdg-mini, .team-tag .bdg-mini { display: inline-block; }
+        }
     </style>
     
     <script id="json-ld" type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://manga-shi.org/"}, {"@type": "ListItem", "position": 2, "name": "Каталог", "item": "https://manga-shi.org/catalog/"}]}]</script>
     
     
+    <script>window.__msAdsLoaded = true;</script>
     <script src="https://cdn.adfinity.pro/code/manga-shi.org/adfinity.js" charset="utf-8" async></script>
+    
+    
+    <script>
+    document.addEventListener('htmx:afterSettle', function () {
+        if (window.__msAdsLoaded && document.querySelector('#page-content [data-premium-viewer]')) {
+            window.__msAdsLoaded = false;
+            location.reload();
+        }
+    });
+    </script>
+    <link rel="stylesheet" href="/static/css/clean_ui.372a1edd7fe8.css">
+    
     
 </head>
 <body
@@ -1861,11 +1908,11 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                 </div>
 
                 <nav class="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap text-xs font-bold tracking-widest uppercase text-zinc-400">
-                    <a href="/" class="hover:text-white transition-colors">Главная</a>
                     <a href="/catalog/" class="hover:text-white transition-colors">Каталог</a>
                     <a href="/genres/" class="hover:text-white transition-colors">Жанры</a>
                     <a href="/collections/" class="hover:text-white transition-colors">Подборки</a>
                     <a href="/leaderboard/" class="hover:text-white transition-colors">Топ</a>
+                    <a href="/teams/" class="hover:text-white transition-colors">Команды</a>
                     
                 </nav>
             </div>
@@ -1926,7 +1973,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                         
                         <div
                             id="header-search-results-desktop"
-                            class="absolute top-full left-0 right-0 mt-1 z-50"
+                            class="absolute top-full right-0 w-80 mt-1 z-50 normal-case tracking-normal font-normal"
                             x-show="open"
                             x-cloak
                             @mousedown.prevent
@@ -1978,15 +2025,15 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                     <i class="ph ph-snowflake text-xl"></i>
                 </button>
                 
-                <button type="button" onclick="window.nyIntro && window.nyIntro.open()" class="ny-head-tree hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full transition-colors" aria-label="Новый год с 15 декабря" title="Новый год с 15 декабря">
+                <a href="/novyj-god/" class="ny-head-tree hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full transition-colors" aria-label="Новый год" title="Новый год">
                     <i class="ph-fill ph-tree-evergreen" style="font-size: 22px"></i>
-                </button>
+                </a>
                 
                 
                 
                 
 <button type="button" data-spin-open class="relative inline-flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-amber-400 hover:text-amber-300 transition-colors" aria-label="Крутка">
-    <i class="ph ph-dice-five" style="font-size: 22px"></i>
+    <i class="ph-fill ph-gift" style="font-size: 22px; color: #f87171"></i>
     <span data-spin-count class="spin-count is-empty">0</span>
 </button>
 
@@ -2038,10 +2085,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
             
             
-            <button type="button" class="ny-nav-link flex items-center gap-3 text-sm font-bold tracking-widest uppercase transition-colors p-2 rounded hover:bg-white/5 text-left" @click="mobileMenuOpen = false; window.nyIntro && window.nyIntro.open()">
+            <a href="/novyj-god/" class="ny-nav-link flex items-center gap-3 text-sm font-bold tracking-widest uppercase transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
                 <i class="ph-fill ph-tree-evergreen text-xl"></i>
-                Новый год<span class="text-[10px] tracking-[0.2em] text-zinc-500">с 15.12</span>
-            </button>
+                Новый год
+            </a>
             
             <button type="button" data-ny-snow-toggle class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5 text-left" aria-pressed="true">
                 <i class="ph ph-snowflake text-xl"></i><span data-ny-snow-label>Снег: вкл</span>
@@ -2093,6 +2140,9 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     
 
     <main id="page-content" class="min-w-0">
+        
+        
+        
         
 
 
@@ -2211,6 +2261,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="w-1 h-8 bg-white section-accent-bar"></div>
 
             <h1 class="text-2xl font-black uppercase tracking-tight">Каталог манги</h1>
+            <a href="/suggest-title/" class="catalog-suggest shrink-0 text-[11px] font-bold uppercase tracking-wider text-zinc-400 underline underline-offset-4 hover:text-white transition">Предложить</a>
 
         </div>
 
@@ -2459,6 +2510,8 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                 
                                 <option value="2031" >2031</option>
                                 
+                                <option value="2027" >2027</option>
+                                
                                 <option value="2026" >2026</option>
                                 
                                 <option value="2025" >2025</option>
@@ -2495,6 +2548,8 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                 
                                 <option value="2005" >2005</option>
                                 
+                                <option value="2004" >2004</option>
+                                
                                 <option value="2002" >2002</option>
                                 
                                 <option value="1999" >1999</option>
@@ -2503,7 +2558,15 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                 
                                 <option value="1997" >1997</option>
                                 
+                                <option value="1995" >1995</option>
+                                
+                                <option value="1992" >1992</option>
+                                
                                 <option value="1989" >1989</option>
+                                
+                                <option value="1987" >1987</option>
+                                
+                                <option value="1986" >1986</option>
                                 
                                 <option value="1977" >1977</option>
                                 
@@ -2790,6 +2853,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="tag"
+                                        value="tag-05aa4503"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Безответная любовь</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="tag"
                                         value="tag-d45bc19d"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
@@ -4133,6 +4213,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="tag"
+                                        value="tag-f8bc4760"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Недопонимание</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="tag"
                                         value="tag-5ee84e58"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
@@ -4382,6 +4479,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                         hx-push-url="true"
                                     >
                                     <span class="text-sm text-zinc-300 group-hover:text-white transition">ПРИКЛЮЧЕНИЯ</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="tag"
+                                        value="tag-0150837f"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Прыжки между мирами</span>
                                 </label>
                                 
                                 <label class="flex items-center gap-2 cursor-pointer group">
@@ -5017,6 +5131,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="tag"
+                                        value="tag-6f559149"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Фиктивные отношения</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="tag"
                                         value="tag-5fd2d993"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
@@ -5198,23 +5329,6 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                         hx-push-url="true"
                                     >
                                     <span class="text-sm text-zinc-300 group-hover:text-white transition">Эльфы</span>
-                                </label>
-                                
-                                <label class="flex items-center gap-2 cursor-pointer group">
-                                    <input
-                                        type="checkbox"
-                                        name="tag"
-                                        value="tag-ef731402"
-                                        
-                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-white checked:border-white"
-                                        hx-get="/catalog/"
-                                        hx-target="#manga-grid"
-                                        hx-trigger="change"
-                                        hx-sync="closest form:replace"
-                                        hx-include="#filter-form, #search-input"
-                                        hx-push-url="true"
-                                    >
-                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">ЭРОТИКА</span>
                                 </label>
                                 
                                 <label class="flex items-center gap-2 cursor-pointer group">
@@ -5458,6 +5572,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="exclude_tag"
+                                        value="tag-05aa4503"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Безответная любовь</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="exclude_tag"
                                         value="tag-d45bc19d"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
@@ -6801,6 +6932,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="exclude_tag"
+                                        value="tag-f8bc4760"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Недопонимание</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="exclude_tag"
                                         value="tag-5ee84e58"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
@@ -7050,6 +7198,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                         hx-push-url="true"
                                     >
                                     <span class="text-sm text-zinc-300 group-hover:text-white transition">ПРИКЛЮЧЕНИЯ</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="exclude_tag"
+                                        value="tag-0150837f"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Прыжки между мирами</span>
                                 </label>
                                 
                                 <label class="flex items-center gap-2 cursor-pointer group">
@@ -7685,6 +7850,23 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="exclude_tag"
+                                        value="tag-6f559149"
+                                        
+                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
+                                        hx-get="/catalog/"
+                                        hx-target="#manga-grid"
+                                        hx-trigger="change"
+                                        hx-sync="closest form:replace"
+                                        hx-include="#filter-form, #search-input"
+                                        hx-push-url="true"
+                                    >
+                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">Фиктивные отношения</span>
+                                </label>
+                                
+                                <label class="flex items-center gap-2 cursor-pointer group">
+                                    <input
+                                        type="checkbox"
+                                        name="exclude_tag"
                                         value="tag-5fd2d993"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
@@ -7872,23 +8054,6 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                                     <input
                                         type="checkbox"
                                         name="exclude_tag"
-                                        value="tag-ef731402"
-                                        
-                                        class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
-                                        hx-get="/catalog/"
-                                        hx-target="#manga-grid"
-                                        hx-trigger="change"
-                                        hx-sync="closest form:replace"
-                                        hx-include="#filter-form, #search-input"
-                                        hx-push-url="true"
-                                    >
-                                    <span class="text-sm text-zinc-300 group-hover:text-white transition">ЭРОТИКА</span>
-                                </label>
-                                
-                                <label class="flex items-center gap-2 cursor-pointer group">
-                                    <input
-                                        type="checkbox"
-                                        name="exclude_tag"
                                         value="tag-3588a0b8"
                                         
                                         class="w-4 h-4 bg-zinc-900 border border-zinc-700 checked:bg-red-500 checked:border-red-500"
@@ -8046,7 +8211,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
                 <div id="catalog-count" class="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-sm text-zinc-500">
-                        Найдено: <span class="text-white font-bold">1557</span> тайтлов
+                        Найдено: <span class="text-white font-bold">1581</span> тайтл
                     </span>
                     
 
@@ -8065,7 +8230,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
 
 
-<a href="/manga/heartpounding-cute-poem/"
+<a href="/manga/the-100-curses-of-house-illeston/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8077,289 +8242,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_cover_472644c8.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Очарованный призраком" title="Очарованный призраком" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-red-500">
-            A
-        </span>
-        <span class="text-[10px] text-zinc-300">8,9</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Очарованный призраком</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 8318</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.68</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 24 минуты</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/dvoe-v-zakrytoy-komnate/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_48399d26-165d-4a19-8b3e-794b25efe1a1.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Двое в закрытой комнате" title="Двое в закрытой комнате" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-yellow-400">
-            S
-        </span>
-        <span class="text-[10px] text-zinc-300">9,1</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Двое в закрытой комнате</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 58231</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.20</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 49 минут</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/razve-ya-ne-glavnaya-geroinya-romana-o-sozhalenii/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_1c629561-7734-4910-b150-4a96b48805fd.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Разве я не главная героиня романа о сожалении?" title="Разве я не главная героиня романа о сожалении?" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-zinc-200">
-            B
-        </span>
-        <span class="text-[10px] text-zinc-300">7,1</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Разве я не главная героиня романа о сожалении?</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 29148</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.35</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/geroy-bez-krovi-i-slez/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_f1977a70-ba96-47d4-863c-4fbdc5d7422a.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Герой без крови и слез" title="Герой без крови и слез" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-red-500">
-            A
-        </span>
-        <span class="text-[10px] text-zinc-300">8,2</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Герой без крови и слез</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 16300</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.72</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 2 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/neudachnik-i-bogachka/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_c262045b-c071-45b8-a704-423c7b595564.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Неудачник и Богачка" title="Неудачник и Богачка" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-zinc-200">
-            D
-        </span>
-        <span class="text-[10px] text-zinc-300">4,9</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Неудачник и Богачка</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 5795</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.19</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 2 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/the-flower-with-a-sword/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_photo_2026-04-16_16-15-11.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Цветок, одержимый мечом / The Flower With a Sword" title="Цветок, одержимый мечом / The Flower With a Sword" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-red-500">
-            A
-        </span>
-        <span class="text-[10px] text-zinc-300">8,2</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Цветок, одержимый мечом / The Flower With a Sword</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 129751</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.69</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 2 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/glavnye-geroi-zaperty-v-moyom-dome/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_9f23a496-1c13-4025-baf8-c89185ff9e0f.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Главные герои заперты в моём доме" title="Главные герои заперты в моём доме" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_photo_2025-08-06_23-39-57.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги 100 проклятий особняка Иллестон / The 100 Curses of House Illeston" title="100 проклятий особняка Иллестон / The 100 Curses of House Illeston" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8377,24 +8260,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Главные герои заперты в моём доме</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">100 проклятий особняка Иллестон / The 100 Curses of House Illeston</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
             <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 81702</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 78728</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.76</span>
+            <span class="shrink-0">Гл.56</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
+            <span class="text-zinc-500 truncate min-w-0">· 3 минуты</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/osobnyak-zhdyot-vesnu/"
+<a href="/manga/rise-of-the-limitless-necromancer/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8406,195 +8289,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_9650feb5-f6cf-4d4b-937c-4b8f57e9731a.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Особняк ждёт весну" title="Особняк ждёт весну" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-yellow-400">
-            S
-        </span>
-        <span class="text-[10px] text-zinc-300">9,3</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Особняк ждёт весну</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 131549</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.45</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/forget-my-husband-ill-go-make-money/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_kdjposwa32rzga.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги У меня появился муж, и теперь мне нужно зарабатывать деньги / Forget My Husband, I&#x27;ll Go Make Money" title="У меня появился муж, и теперь мне нужно зарабатывать деньги / Forget My Husband, I&#x27;ll Go Make Money" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-yellow-400">
-            S
-        </span>
-        <span class="text-[10px] text-zinc-300">9,2</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">У меня появился муж, и теперь мне нужно зарабатывать деньги / Forget My Husband, I&#x27;ll Go Make Money</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 129204</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.137</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/what-a-good-girl/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_90fbde2ce9d0b92a951c9c193562cb73ad17.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Какая послушная девочка / What a Good Girl" title="Какая послушная девочка / What a Good Girl" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-yellow-400">
-            S
-        </span>
-        <span class="text-[10px] text-zinc-300">9,0</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Какая послушная девочка / What a Good Girl</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Маньхуа</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 249357</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.57</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/fatal-favor/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_cover_b48402ab.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Губительная привязанность / Fatal Favor" title="Губительная привязанность / Fatal Favor" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-zinc-200">
-            B
-        </span>
-        <span class="text-[10px] text-zinc-300">7,8</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Губительная привязанность / Fatal Favor</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Маньхуа</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 220650</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.85</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/schastlivyy-konets-posle-razvoda/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_d9c9503b-dc5a-435a-b639-b8f81fcc291e.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Счастливый конец после развода" title="Счастливый конец после развода" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_cover_9384e9f7bd8e4a80.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Восхождение безграничного некроманта" title="Восхождение безграничного некроманта" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8604,7 +8299,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
         <span class="text-xs font-black text-red-500">
             A
         </span>
-        <span class="text-[10px] text-zinc-300">8,6</span>
+        <span class="text-[10px] text-zinc-300">8,9</span>
     </div>
     
 
@@ -8612,24 +8307,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Счастливый конец после развода</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Восхождение безграничного некроманта</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
             <span class="truncate min-w-0">Маньхуа</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 13362</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 89749</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.11</span>
+            <span class="shrink-0">Гл.52</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
+            <span class="text-zinc-500 truncate min-w-0">· 8 минут</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/happy-face/"
+<a href="/manga/ya-popala-v-ruki-bezumnogo-zhnetsa/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8641,54 +8336,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_4856rjts34t5.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Раб, ставший легендой арены! / Happy Face" title="Раб, ставший легендой арены! / Happy Face" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-yellow-400">
-            S
-        </span>
-        <span class="text-[10px] text-zinc-300">9,3</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Раб, ставший легендой арены! / Happy Face</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 95537</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.81</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 4 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/volshebnik-vetra/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_2561097e-4616-4f60-813a-d1fea4221038.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Волшебник ветра" title="Волшебник ветра" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_53cee4aa-8d07-48a7-ba7b-aeb04d9ad299.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Я попала в руки безумного жнеца" title="Я попала в руки безумного жнеца" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8696,9 +8344,9 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     
     <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
         <span class="text-xs font-black text-zinc-200">
-            B
+            C
         </span>
-        <span class="text-[10px] text-zinc-300">7,1</span>
+        <span class="text-[10px] text-zinc-300">6,6</span>
     </div>
     
 
@@ -8706,24 +8354,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Волшебник ветра</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Я попала в руки безумного жнеца</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
             <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 13795</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 42259</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.38</span>
+            <span class="shrink-0">Гл.28</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 4 часа</span>
+            <span class="text-zinc-500 truncate min-w-0">· 12 минут</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/spy-x-family/"
+<a href="/manga/ya-khochu-tolko-tvoego-rebyonka/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8735,54 +8383,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_f3d0db2e-2bcc-4e96-a5e7-53fe012ae157_orig.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Семья шпиона / SPY x FAMILY" title="Семья шпиона / SPY x FAMILY" width="227" height="304" loading="lazy" decoding="async">
-    
-    
-    
-
-    
-    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-yellow-400">
-            S
-        </span>
-        <span class="text-[10px] text-zinc-300">9,4</span>
-    </div>
-    
-
-
-
-    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
-    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Семья шпиона / SPY x FAMILY</h3>
-        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манга</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 763239</span>
-        </div>
-        
-        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
-            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.145</span>
-            
-            <span class="text-zinc-500 truncate min-w-0">· 4 часа</span>
-            
-        </div>
-        
-    </div>
-</a>
-
-<a href="/manga/zlodey-vo-vlasti-zhelaniya/"
-   hx-target="#page-content"
-   hx-select="#page-content"
-   hx-swap="outerHTML"
-   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
-   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
-    
-    <div class="media-skeleton">
-        <div class="media-skeleton-icon">
-            <div class="media-skeleton-spinner"></div>
-        </div>
-    </div>
-    <img src="/media/covers/thumbnails/thumb_7b611366-13ef-4181-a099-a4803b99cc11.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Злодей во власти желания" title="Злодей во власти желания" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_6f1cc14c-4224-4c9d-9ca5-a03d876e35b5.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Я хочу только твоего ребёнка" title="Я хочу только твоего ребёнка" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8800,24 +8401,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Злодей во власти желания</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Я хочу только твоего ребёнка</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
             <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 122606</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 14479</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.47</span>
+            <span class="shrink-0">Гл.10</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 4 часа</span>
+            <span class="text-zinc-500 truncate min-w-0">· 12 минут</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/ya-pokonchu-s-etoy-oderzhimostyu/"
+<a href="/manga/moi-kletki-evolyutsioniruyut-beskonechno/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8829,7 +8430,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_1feb8931-e500-4b59-83e5-65abbd6d52f3.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Я покончу с этой одержимостью" title="Я покончу с этой одержимостью" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_e4c61898-3a27-4116-9e5e-63e719c0fc3f.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Мои клетки эволюционируют бесконечно" title="Мои клетки эволюционируют бесконечно" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8847,24 +8448,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Я покончу с этой одержимостью</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Мои клетки эволюционируют бесконечно</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 44265</span>
+            <span class="truncate min-w-0">Маньхуа</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 11927</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.24</span>
+            <span class="shrink-0">Гл.15</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 4 часа</span>
+            <span class="text-zinc-500 truncate min-w-0">· 17 минут</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/my-possession-became-a-ghost-story/"
+<a href="/manga/colorist/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8876,7 +8477,54 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_cover_3008d21d2ae94788.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Моё перерождение стало историей о призраках / My Possession Became a Ghost Story" title="Моё перерождение стало историей о призраках / My Possession Became a Ghost Story" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_cover_a53e1453369a4fe4.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Колорист" title="Колорист" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-red-500">
+            A
+        </span>
+        <span class="text-[10px] text-zinc-300">8,9</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Колорист</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 28581</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.59</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 20 минут</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/vosem-imperatrits-predali-nebesnogo-vladyku-i-pozhaleli-do-boli/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_12ce7685-6141-4e63-9ae0-f893fd35cf96.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Восемь императриц предали Небесного Владыку — и пожалели до боли" title="Восемь императриц предали Небесного Владыку — и пожалели до боли" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8886,7 +8534,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
         <span class="text-xs font-black text-yellow-400">
             S
         </span>
-        <span class="text-[10px] text-zinc-300">9,5</span>
+        <span class="text-[10px] text-zinc-300">9,3</span>
     </div>
     
 
@@ -8894,24 +8542,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Моё перерождение стало историей о призраках / My Possession Became a Ghost Story</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Восемь императриц предали Небесного Владыку — и пожалели до боли</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 128203</span>
+            <span class="truncate min-w-0">Маньхуа</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 34149</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.45</span>
+            <span class="shrink-0">Гл.55</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 5 часов</span>
+            <span class="text-zinc-500 truncate min-w-0">· 24 минуты</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/eta-zhuchikha-nikak-ne-otstanet-ot-menya/"
+<a href="/manga/ya-stanu-byvshey-zhenoy-zverya/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8923,17 +8571,17 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_13d9661b-db2a-4437-850b-d4ba8a5c96a9.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Эта жучиха никак не отстанет от меня!" title="Эта жучиха никак не отстанет от меня!" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_45815997-cfa9-431d-a96c-e3e940863129.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Я стану бывшей женой Зверя" title="Я стану бывшей женой Зверя" width="227" height="304" loading="lazy" decoding="async">
     
     
     
 
     
     <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
-        <span class="text-xs font-black text-zinc-200">
-            D
+        <span class="text-xs font-black text-yellow-400">
+            S
         </span>
-        <span class="text-[10px] text-zinc-300">4,9</span>
+        <span class="text-[10px] text-zinc-300">9,6</span>
     </div>
     
 
@@ -8941,24 +8589,24 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Эта жучиха никак не отстанет от меня!</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Я стану бывшей женой Зверя</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манга</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 27575</span>
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 106275</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.40</span>
+            <span class="shrink-0">Гл.30</span>
             
-            <span class="text-zinc-500 truncate min-w-0">· 5 часов</span>
+            <span class="text-zinc-500 truncate min-w-0">· 52 минуты</span>
             
         </div>
         
     </div>
 </a>
 
-<a href="/manga/because-im-a-terminally-ill-princess-with-no-tomorrow/"
+<a href="/manga/raz-ya-nichego-ne-pomnyu-davayte-rasstanemsya-vashe-velichestvo/"
    hx-target="#page-content"
    hx-select="#page-content"
    hx-swap="outerHTML"
@@ -8970,7 +8618,148 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
             <div class="media-skeleton-spinner"></div>
         </div>
     </div>
-    <img src="/media/covers/thumbnails/thumb_cover_65d7107505b345a0.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Принцесса, которой не суждено дожить до завтра" title="Принцесса, которой не суждено дожить до завтра" width="227" height="304" loading="lazy" decoding="async">
+    <img src="/media/covers/thumbnails/thumb_7ffddf33-0f3c-47bb-9578-d0fed80574e9.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Раз я ничего не помню, давайте расстанемся, Ваше Величество?" title="Раз я ничего не помню, давайте расстанемся, Ваше Величество?" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-red-500">
+            A
+        </span>
+        <span class="text-[10px] text-zinc-300">8,6</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Раз я ничего не помню, давайте расстанемся, Ваше Величество?</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 51502</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.72</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/the-8yearold-family-head/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_cover_503f1237cc0c49f9.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Нашему главе семьи всего 8 лет!" title="Нашему главе семьи всего 8 лет!" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-red-500">
+            A
+        </span>
+        <span class="text-[10px] text-zinc-300">8,8</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Нашему главе семьи всего 8 лет!</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Маньхуа</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 22207</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.43</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/klub-nun/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_ac4501a6-af2e-4a76-b8d6-77ac02327f41.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Клуб нун" title="Клуб нун" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-red-500">
+            A
+        </span>
+        <span class="text-[10px] text-zinc-300">8,5</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Клуб нун</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 74570</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.27</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/the-yellow-haired-villain-in-female-main-characters-novel-wants-happiness/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_img_0999.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Желтоволосый злодей хочет счастья / The Yellow-Haired Villain in Female Main Character&#x27;s Novel Wants Happiness" title="Желтоволосый злодей хочет счастья / The Yellow-Haired Villain in Female Main Character&#x27;s Novel Wants Happiness" width="227" height="304" loading="lazy" decoding="async">
     
     
     
@@ -8988,15 +8777,391 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
     <div class="absolute bottom-0 left-0 p-4 w-full z-10">
-        <h3 class="font-bold text-white text-sm uppercase truncate">Принцесса, которой не суждено дожить до завтра</h3>
+        <h3 class="font-bold text-white text-sm uppercase truncate">Желтоволосый злодей хочет счастья / The Yellow-Haired Villain in Female Main Character&#x27;s Novel Wants Happiness</h3>
         <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
-            <span class="truncate min-w-0">Манхва</span>
-            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 5612</span>
+            <span class="truncate min-w-0">Маньхуа</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 44341</span>
         </div>
         
         <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
             <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
-            <span class="shrink-0">Гл.37</span>
+            <span class="shrink-0">Гл.89</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/vysokie-boevye-iskusstva-sokrushit-tri-tysyachi-imperatorov-odnoy-rukoy/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_5f3a98da-fded-4a40-ba72-8453cd318b82.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Высокие боевые искусства: Сокрушить три тысячи императоров одной рукой!" title="Высокие боевые искусства: Сокрушить три тысячи императоров одной рукой!" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-yellow-400">
+            S
+        </span>
+        <span class="text-[10px] text-zinc-300">9,6</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Высокие боевые искусства: Сокрушить три тысячи императоров одной рукой!</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Маньхуа</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 65305</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.90</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/since-ive-been-reincarnated-as-a-farmer-i-wont-be-aiming-to-become-a-hero/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_cover_3cef4027feda44da.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Раз уж я переродился в семье фермеров, героем становиться не собираюсь" title="Раз уж я переродился в семье фермеров, героем становиться не собираюсь" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-zinc-200">
+            C
+        </span>
+        <span class="text-[10px] text-zinc-300">6,3</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Раз уж я переродился в семье фермеров, героем становиться не собираюсь</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манга</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 14337</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.9,5</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 1 час</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/moya-kollega-sushchestvo-eldricha/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_115d8015-2a2c-4ae7-90d0-2a2982825579.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Моя коллега — существо Элдрича!" title="Моя коллега — существо Элдрича!" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-zinc-200">
+            B
+        </span>
+        <span class="text-[10px] text-zinc-300">7,1</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Моя коллега — существо Элдрича!</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Западный комикс</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 13170</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.14,5</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 2 часа</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/operation-true-love/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_d0834136-f12a-41f2-8c44-5d203bea9477_orig.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Операция: Настоящая любовь / Operation: True Love" title="Операция: Настоящая любовь / Operation: True Love" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-red-500">
+            A
+        </span>
+        <span class="text-[10px] text-zinc-300">8,6</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Операция: Настоящая любовь / Operation: True Love</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 743733</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.155</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/tigryonka-vospitaet-belochka/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_032dfb80-7c7d-4cfb-81b5-048bdf2f8d22.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Тигрёнка воспитает белочка" title="Тигрёнка воспитает белочка" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-yellow-400">
+            S
+        </span>
+        <span class="text-[10px] text-zinc-300">9,2</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Тигрёнка воспитает белочка</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 36413</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.28</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/strim-genialnogo-luchnika/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_9a706f92-4b19-47cc-813a-9d5e1af9ab52.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Стрим гениального лучника" title="Стрим гениального лучника" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-yellow-400">
+            S
+        </span>
+        <span class="text-[10px] text-zinc-300">9,2</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Стрим гениального лучника</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 48425</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.121</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 3 часа</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/the-story-of-the-skeleton-messenger/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_cover_c7ef5e91.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Повесть о скелете-вестнике" title="Повесть о скелете-вестнике" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-zinc-200">
+            B
+        </span>
+        <span class="text-[10px] text-zinc-300">7,9</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Повесть о скелете-вестнике</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 17739</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.58</span>
+            
+            <span class="text-zinc-500 truncate min-w-0">· 4 часа</span>
+            
+        </div>
+        
+    </div>
+</a>
+
+<a href="/manga/how-to-survive-at-the-academy/"
+   hx-target="#page-content"
+   hx-select="#page-content"
+   hx-swap="outerHTML"
+   class="media-shell group relative bg-zinc-900 cursor-pointer border border-zinc-800 hover:border-zinc-600 transition"
+   style="display: block; width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;">
+    
+    <div class="media-skeleton">
+        <div class="media-skeleton-icon">
+            <div class="media-skeleton-spinner"></div>
+        </div>
+    </div>
+    <img src="/media/covers/thumbnails/thumb_015.webp" class="media-image opacity-80 group-hover:opacity-100 transition duration-500" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" alt="Обложка манги Руководство по выживанию в Академии / How to Survive at the Academy" title="Руководство по выживанию в Академии / How to Survive at the Academy" width="227" height="304" loading="lazy" decoding="async">
+    
+    
+    
+
+    
+    <div class="absolute top-2 right-2 bg-black/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm border border-white/10 z-10 flex flex-col items-center leading-none">
+        <span class="text-xs font-black text-yellow-400">
+            S
+        </span>
+        <span class="text-[10px] text-zinc-300">9,2</span>
+    </div>
+    
+
+
+
+    <div class="absolute inset-0 gradient-overlay opacity-90 z-0"></div>
+    <div class="absolute bottom-0 left-0 p-4 w-full z-10">
+        <h3 class="font-bold text-white text-sm uppercase truncate">Руководство по выживанию в Академии / How to Survive at the Academy</h3>
+        <div class="flex justify-between items-center gap-2 text-[10px] text-zinc-400 mt-1 uppercase tracking-wide">
+            <span class="truncate min-w-0">Манхва</span>
+            <span class="flex items-center gap-1 shrink-0 whitespace-nowrap"><i class="ph ph-eye"></i> 349816</span>
+        </div>
+        
+        <div class="chapter-meta-chip flex items-center gap-1 text-[10px] text-emerald-400 mt-0.5 uppercase tracking-wide font-bold bg-black/70 border border-white/10 rounded px-1.5 py-0.5 max-w-full overflow-hidden shadow-sm">
+            <i class="ph ph-clock-clockwise text-xs shrink-0"></i>
+            <span class="shrink-0">Гл.138</span>
             
             <span class="text-zinc-500 truncate min-w-0">· 5 часов</span>
             
@@ -9168,162 +9333,8 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </main>
     
     
-    <div id="ny-site" hidden data-soon="1"></div>
-    
-
-<style>
-    .nyi[hidden] { display: none; }
-    .nyi { position: fixed; inset: 0; z-index: 2147483641; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .74); animation: nyiFade .2s ease-out; }
-    .nyi-card { --c-bg: #0c0c0e; --c-text: #f4f4f5; --c-dim: #a1a1aa; --c-line: #27272a; --c-red: #ef4444;
-        position: relative; width: 100%; max-width: 380px; max-height: calc(100dvh - 32px); overflow: auto; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-line); animation: nyiUp .3s cubic-bezier(.2, .9, .3, 1); }
-    html.theme-light .nyi-card { --c-bg: #fff; --c-text: #18181b; --c-dim: #52525b; --c-line: #e4e4e7; --c-red: #dc2626; }
-    .nyi-x { position: absolute; z-index: 3; top: 6px; right: 6px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; background: rgba(8, 18, 38, .55); color: #e2e8f0; font-size: 18px; cursor: pointer; }
-    .nyi-x:hover { background: rgba(8, 18, 38, .85); color: #fff; }
-    .nyi-step[hidden] { display: none; }
-    /* Ночная сцена: картинка, поэтому в светлой теме тоже ночь. Снег точками, сугроб внизу. */
-    .nyi-scene { position: relative; height: 208px; overflow: hidden; background: linear-gradient(180deg, #071023 0%, #0f2244 62%, #1a3462 100%); }
-    .nyi-scene::before { content: ""; position: absolute; inset: 0; opacity: .75; background-size: 130px 96px; background-image:
-        radial-gradient(1.6px 1.6px at 14px 22px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 62px 8px, #dbeafe 60%, transparent 61%),
-        radial-gradient(2px 2px at 96px 48px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 40px 70px, #fff 60%, transparent 61%),
-        radial-gradient(1.6px 1.6px at 118px 84px, #e0f2fe 60%, transparent 61%); }
-    .nyi-ground { position: absolute; left: -12%; right: -12%; bottom: -44px; height: 78px; background: linear-gradient(180deg, #f8fbff, #d6e8fb); border-radius: 50%; }
-    .nyi-tree { position: absolute; left: 50%; bottom: 6px; height: 196px; aspect-ratio: 360 / 440; transform: translateX(-50%); }
-    .nyi-tree img { position: absolute; }
-    .nyi-tree img:first-child { inset: 0; width: 100%; height: 100%; }
-    /* Шаг 1: страница главы (панели со штриховкой, растром и облачком), игрушка на нитке у края. */
-    .nyi-page { position: absolute; left: 50%; margin-left: -96px; top: 18px; width: 150px; height: 212px; background: #e7e5e0; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
-    .nyi-page i { position: absolute; border: 2px solid #1c1917; background-color: #fafaf9; }
-    .nyi-page .p1 { left: 7px; right: 7px; top: 7px; height: 33%; background-image: repeating-linear-gradient(112deg, transparent 0 5px, rgba(28, 25, 23, .32) 5px 6px); }
-    .nyi-page .p2 { left: 7px; width: 47%; top: calc(33% + 13px); bottom: 7px; }
-    .nyi-page .p3 { left: calc(47% + 13px); right: 7px; top: calc(33% + 13px); bottom: 7px; background-image: radial-gradient(#78716c 1px, transparent 1.3px); background-size: 5px 5px; }
-    .nyi-page b { position: absolute; left: 12%; top: calc(33% + 24px); width: 34%; height: 17%; border: 2px solid #1c1917; border-radius: 50%; background: #fff no-repeat;
-        background-image: linear-gradient(#57534e, #57534e), linear-gradient(#57534e, #57534e); background-size: 52% 2px, 36% 2px; background-position: 50% 38%, 50% 64%; }
-    .nyi-hang { position: absolute; left: 50%; margin-left: 44px; top: 0; width: 52px; height: 96px; transform-origin: 50% 0; animation: nyiSwing 2.8s ease-in-out infinite; }
-    .nyi-hang span { position: absolute; left: 50%; top: 0; width: 1px; height: 32px; background: rgba(203, 213, 225, .75); }
-    .nyi-hang img { position: absolute; left: 2px; top: 30px; width: 48px; height: 60px; filter: drop-shadow(0 0 10px rgba(250, 204, 21, .55)) drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
-    .nyi-tap { position: absolute; left: 50%; margin-left: 52px; top: 52px; width: 36px; height: 36px; border: 2px solid #fbbf24; border-radius: 50%; opacity: .8; }
-    .nyi-hint { position: absolute; z-index: 2; right: 50%; margin-right: -38px; top: 52px; padding: 5px 9px; background: rgba(9, 9, 11, .72); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
-    .nyi-hint::after { content: ""; position: absolute; left: 100%; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left-color: rgba(9, 9, 11, .72); }
-    /* Шаг 3: общая ёлка и ступени подарков (пороги TREE_STEPS по доле от финала). */
-    .nyi-scene.is-shared .nyi-tree { bottom: 34px; height: 168px; }
-    .nyi-scene.is-shared .nyi-ground { bottom: -50px; }
-    .nyi-track { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; height: 6px; background: rgba(255, 255, 255, .18); }
-    .nyi-track > div { position: absolute; inset: 0 45% 0 0; background: #fbbf24; }
-    .nyi-track > span { position: absolute; top: -9px; width: 24px; height: 24px; margin-left: -12px; display: flex; align-items: center; justify-content: center; background: #fbbf24; color: #422006; font-size: 13px; }
-    .nyi-track > span.is-next { background: #1e3a66; color: #93c5fd; box-shadow: inset 0 0 0 1px #3b5b8f; }
-    /* Шаг адвента: окошки календаря. */
-    .nyi-cal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(5, 44px); gap: 5px; }
-    .nyi-cal span { height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #cbd5e1; font-size: 14px; font-weight: 900; }
-    .nyi-cal span.is-open { color: #fbbf24; font-size: 18px; }
-    .nyi-cal span.is-today { color: #fff; border-color: #ef4444; box-shadow: inset 0 0 0 1px #ef4444; }
-    /* Текст шага. Полоса шагов одна на окно и стоит сразу под сценой. */
-    .nyi-dots { position: absolute; left: 18px; right: 18px; top: 224px; display: flex; gap: 4px; }
-    .nyi-dots span { flex: 1; height: 3px; background: var(--c-line); }
-    .nyi-dots span.is-on { background: var(--c-red); }
-    .nyi-body { min-height: 210px;padding: 31px 18px 0; }
-    .nyi-body h3 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; text-wrap: balance; }
-    .nyi-body p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--c-dim); }
-    .nyi-rows { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
-    .nyi-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--c-line); font-size: 13px; color: var(--c-dim); }
-    .nyi-rows b { color: var(--c-text); font-weight: 800; }
-    .nyi-nav { display: flex; gap: 8px; padding: 16px 18px 18px; }
-    .nyi-nav > * { flex: 1; height: 42px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c-line); background: transparent; color: var(--c-text); font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
-    .nyi-nav > *:hover { border-color: var(--c-dim); }
-    .nyi-nav > .is-main { border-color: var(--c-red); background: var(--c-red); color: #fff; }
-    .nyi-nav > .is-main:hover { filter: brightness(1.08); }
-    .nyi-nav > [hidden] { display: none; }
-    .nyi-nav > *:focus-visible, .nyi-x:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
-    @keyframes nyiFade { from { opacity: 0; } }
-    @keyframes nyiUp { from { transform: translateY(24px); opacity: 0; } }
-    @keyframes nyiSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-    @media (prefers-reduced-motion: reduce) { .nyi, .nyi-card, .nyi-hang { animation: none; } }
-</style>
-<div class="nyi" id="ny-intro" hidden role="dialog" aria-modal="true" aria-labelledby="nyi-title-0">
-    <div class="nyi-card">
-        <button type="button" class="nyi-x" data-nyi-close aria-label="Закрыть"><i class="ph ph-x"></i></button>
-
-        <div class="nyi-step" data-nyi-step>
-            <div class="nyi-scene" aria-hidden="true">
-                <div class="nyi-page"><i class="p1"></i><i class="p2"></i><i class="p3"></i><b></b></div>
-                <div class="nyi-hang"><span></span><img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt=""></div>
-                <span class="nyi-tap"></span>
-                <span class="nyi-hint">Нажмите на игрушку</span>
-            </div>
-            <div class="nyi-body">
-                <h3 id="nyi-title-0">Игрушки в главах</h3>
-                <p>С 15 декабря по 15 января у края страницы иногда висит ёлочная игрушка. Нажмите, и она на вашей ёлке. До трёх в день. Игрушки хранятся в аккаунте, поэтому нужно войти.</p>
-            </div>
-        </div>
-
-        <div class="nyi-step" data-nyi-step hidden>
-            <div class="nyi-scene" aria-hidden="true">
-                <div class="nyi-ground"></div>
-                <div class="nyi-tree">
-                    <img src="/static/img/new_year/tree.078521a01eb4.svg" alt="">
-                    <img src="/static/img/new_year/toy-star.f772f3a44d09.svg" alt="" style="left: 42.22%; top: 2.73%; width: 15.56%;">
-                    <img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt="" style="left: 44.44%; top: 26.82%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-ball.959f15428a4b.svg" alt="" style="left: 30%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-tangerine.358f4409f97b.svg" alt="" style="left: 58.89%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-clock.d1920ba0f5a4.svg" alt="" style="left: 44.17%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-cosmonaut.0a4c88889b0f.svg" alt="" style="left: 35.83%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-corn.91fcc1ddd70b.svg" alt="" style="left: 69.17%; top: 73.18%; width: 11.67%;">
-                </div>
-            </div>
-            <div class="nyi-body">
-                <h3>Наряжайте свою ёлку</h3>
-                <p>12 видов игрушек, есть редкие и звезда.</p>
-                <ul class="nyi-rows">
-                    <li>13 игрушек<b>новогодняя рамка</b></li>
-                    <li>30 игрушек<b>значок у ника</b></li>
-                    <li>5 повторов<b>одна крутка</b></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="nyi-step" data-nyi-step hidden>
-            <div class="nyi-scene is-shared" aria-hidden="true">
-                <div class="nyi-ground"></div>
-                <div class="nyi-tree">
-                    <img src="/static/img/new_year/tree.078521a01eb4.svg" alt="">
-                    <img src="/static/img/new_year/toy-star.f772f3a44d09.svg" alt="" style="left: 42.22%; top: 2.73%; width: 15.56%;">
-                    <img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt="" style="left: 44.44%; top: 26.82%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-ball.959f15428a4b.svg" alt="" style="left: 30%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-icicle.792ef7564724.svg" alt="" style="left: 44.44%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-tangerine.358f4409f97b.svg" alt="" style="left: 58.89%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-lantern.c81c1383da85.svg" alt="" style="left: 24.72%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-clock.d1920ba0f5a4.svg" alt="" style="left: 44.17%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-mushroom.e3077b71e84e.svg" alt="" style="left: 63.61%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-cone.51b3189713f7.svg" alt="" style="left: 19.17%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-cosmonaut.0a4c88889b0f.svg" alt="" style="left: 35.83%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-house.261c5d9afc49.svg" alt="" style="left: 52.5%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-corn.91fcc1ddd70b.svg" alt="" style="left: 69.17%; top: 73.18%; width: 11.67%;">
-                </div>
-                <div class="nyi-track">
-                    <div></div>
-                    <span style="left: 21%;"><i class="ph-fill ph-gift"></i></span>
-                    <span style="left: 43%;"><i class="ph-fill ph-gift"></i></span>
-                    <span class="is-next" style="left: 71%;"><i class="ph-fill ph-gift"></i></span>
-                    <span class="is-next" style="left: 100%;"><i class="ph-fill ph-crown-simple"></i></span>
-                </div>
-            </div>
-            <div class="nyi-body">
-                <h3>Общая ёлка</h3>
-                <p>Её наряжают главы всех читателей. На каждой ступени подарки всем, кто читал: крутки, а в конце Premium.</p>
-            </div>
-        </div>
-
-        
-
-        <div class="nyi-dots" aria-hidden="true"></div>
-        <div class="nyi-nav">
-            <button type="button" data-nyi-prev>Назад</button>
-            <button type="button" class="is-main" data-nyi-next>Далее</button>
-            <button type="button" class="is-main" data-nyi-done hidden>Понятно</button>
-        </div>
-    </div>
-</div>
-
-    <script src="/static/js/new_year.cab69ac05bff.js" defer></script>
+    <div id="ny-site" hidden data-intro="1"></div>
+    <script src="/static/js/new_year.34a18fae1ecf.js" defer></script>
     
 
     <footer class="mt-14 border-t border-white/5 bg-black/80 text-white transition-colors">
@@ -9504,7 +9515,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
         <div class="mt-10 border-t border-white/5 pt-6 text-xs text-zinc-500 flex flex-col gap-2">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <span>© 2026 Mangashi 2.0. Все права защищены.</span>
+                <span>© 2027 Mangashi 2.0. Все права защищены.</span>
                 <span class="text-zinc-400">Сделано с любовью для читателей.</span>
             </div>
             <span>
@@ -9918,6 +9929,7 @@ document.body.addEventListener('htmx:historyRestore', async () => {
         widget.dataset.bookmarked = data.bookmarked ? 'true' : 'false';
         widget.dataset.currentStatus = data.status || '';
         widget.dataset.bookmarkId = data.bookmark_id ? String(data.bookmark_id) : '';
+        widget.dataset.favorite = data.favorite ? 'true' : 'false';
     } catch(e) { /* ignore */ }
 });
 

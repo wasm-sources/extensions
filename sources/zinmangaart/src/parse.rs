@@ -226,12 +226,12 @@ pub(crate) fn parse_details(
     let mut memo = Map::new();
     memo.insert("relatedMangas".to_owned(), Value::Array(related));
     manga.memo = memo;
-    manga.genre = nonempty(
-        doc.select(&parse_selector(".tab-summary .genres-content a")?)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genre = None;
+    manga.genres = doc
+        .select(&parse_selector(".tab-summary .genres-content a")?)
+        .map(jsoup_text)
+        .filter(|s| !s.is_empty())
+        .collect();
     manga.status = match summary_field(doc, ".post-status", "status")?
         .map(|text| text.to_lowercase())
         .as_deref()
@@ -291,8 +291,7 @@ pub(crate) fn parse_details(
             value: rel.to_owned(),
         });
     }
-    manga.description =
-        markdown::description(plot, base, rating, votes, view_count, release, alternative);
+    manga.description = markdown::description(plot, base);
     Ok(manga)
 }
 

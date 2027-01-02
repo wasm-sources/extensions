@@ -244,7 +244,7 @@ fn details(dto: &MangaPageDto) -> SManga {
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
         description: manga.summary.clone(),
-        genre: Some(tags.join(", ")),
+        genre: None,
         genres: tags,
         status,
         thumbnail_url: manga.cover_image.as_deref().map(|cover| {

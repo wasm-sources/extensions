@@ -176,11 +176,7 @@ impl TeamX {
             description = elements_text(doc.select(&review_paragraph));
         }
         let genre_sel = selector("div.review-author-info a")?;
-        let genre = doc
-            .select(&genre_sel)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
+        let genre = doc.select(&genre_sel).map(jsoup_text).collect::<Vec<_>>();
         let poster = selector("div.text-right img")?;
         let status = first_child_matching(doc, ".full-list-info > small", "الحالة")
             .and_then(following_small);
@@ -190,7 +186,7 @@ impl TeamX {
         Ok(SManga {
             title: Some(title),
             description: Some(description),
-            genre: Some(genre),
+            genres: genre,
             thumbnail_url: doc
                 .select(&poster)
                 .next()
@@ -325,7 +321,7 @@ impl Source for TeamX {
             let doc = self.get_document(url.clone()).await?;
             let base = base_url(&doc, &url)?;
             let mut details = Self::parse_details(&doc, &base)?;
-            details.url.clone_from(&manga.url);
+
             details.initialized = true;
             if fetch_chapters {
                 let base_url_str = self.settings.base_url();

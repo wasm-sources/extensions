@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ru" class="light-v2">
+<html lang="ru" class="light-v2 ui-clean">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -104,12 +104,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://firsts3.ru" crossorigin>
     <!-- Compiled Tailwind CSS — critical, loaded first -->
-    <link rel="stylesheet" href="/static/css/tailwind.min.5612f9a5bd58.css">
+    <link rel="stylesheet" href="/static/css/tailwind.min.4ba9d29b76c4.css">
     <!-- Phosphor Icons: regular, fill, bold (self-hosted) -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/css/vendor/phosphor/regular/Phosphor.f6a11bf889f3.woff2">
-    <link rel="stylesheet" href="/static/css/vendor/phosphor/regular/style.272fd93dc5df.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/static/css/vendor/phosphor/fill/style.32d8199a3b8f.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="/static/css/vendor/phosphor/bold/style.6e2c08597f2b.css" media="print" onload="this.media='all'">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/css/vendor/phosphor/regular/Phosphor.2a0f69f51d08.woff2">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/regular/style.16630684697b.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/fill/style.9b9bfa0f40c0.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/static/css/vendor/phosphor/bold/style.de92789ad49c.css" media="print" onload="this.media='all'">
     <!-- HTMX (self-hosted) -->
     <script id="htmx-lib" src="/static/js/vendor/htmx-1.9.10.min.7e9c374d75c2.js" defer></script>
     
@@ -165,13 +165,15 @@
     </script>
     <!-- App JS — must load before Alpine so x-data functions are registered -->
     <!-- Минифицированная сборка: npm run build:js (исходник — js/mangashi.js) -->
-    <script src="/static/js/mangashi.min.0b509e43493e.js" defer></script>
+    <script src="/static/js/mangashi.min.8685cad66e46.js" defer></script>
     
     
-<script src="/static/js/team-forms.3a3a0f2d5779.js?v=20260723-alt-required" defer></script>
+<script src="/static/js/team-forms.122d78f6d536.js?v=20261207-own-work" defer></script>
 
     
     <script src="/static/manga/pwa/sw-register.942e9dad3582.js?v=20260429-01" defer></script>
+    
+    
     
     
     <!-- Alpine Plugins (self-hosted) -->
@@ -506,7 +508,6 @@
         @media (min-width: 1280px) and (max-width: 1535px) {
             .ny-search { width: 8.5rem; padding-right: .25rem; letter-spacing: .04em; }
             .ny-search-hint { display: none !important; }
-            .ny-head-name { max-width: 80px; }
         }
         .ny-head-tree { color: #4ade80; }
         .ny-head-tree:hover { color: #86efac; }
@@ -1140,6 +1141,14 @@
             overflow: hidden;
             display: block;
         }
+        /* На компьютере справа от заголовка стоят подборки: ссылка рядом с названием. */
+        .catalog-suggest { margin-left: auto; }
+        @media (min-width: 1024px) { .catalog-suggest { margin-left: 8px; } }
+        /* Ссылки пустой выдачи: правило обложек растягивало их на пол-экрана. */
+        #manga-grid ul a { aspect-ratio: auto; display: inline; overflow: visible; }
+        #manga-grid a[data-suggest-title] { aspect-ratio: auto; display: inline-block; padding: 12px 18px;
+            background: var(--page-text); color: var(--page-bg); font-size: 12px; line-height: 16px;
+            font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
         #manga-grid a img {
             width: 100%;
             height: 100%;
@@ -1273,6 +1282,8 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
+            /* За экраном содержимое не рисуется, и его анимация стоит (Safari 18+). */
+            content-visibility: auto;
         }
         .media-skeleton-icon {
             width: 48px;
@@ -1298,6 +1309,9 @@
             opacity: 0;
             visibility: hidden;
         }
+        /* visibility: hidden анимацию не останавливает: десятки невидимых кружков
+           держали 60 кадров в секунду и грели телефон (жалоба 23.12.2026). */
+        .media-shell.is-loaded .media-skeleton * { animation: none; }
         .media-image {
             /* Win5: видимы по умолчанию — не ждём отложенный JS (is-loaded),
                иначе LCP каталога/главной упирается в загрузку бандла. Скелет
@@ -1711,10 +1725,43 @@
             .c-replies .c-replies .c-replies .c-replies .c-replies .c-replies { margin-left: 0; padding-left: 0; border-left-width: 0; }
             .c-replies .c-replies .c-replies .c-replies .c-replies .c-replies .c-reply-to { display: inline; }
         }
+        /* Команда под своей главой (comment_teams.py): пометка у ника и «Закреплено командой». */
+        .team-tag { display: inline-flex; align-items: center; gap: 4px; max-width: 220px; padding: 2px 8px; border: 1px solid rgba(52, 211, 153, .45); background: rgba(16, 185, 129, .12); color: #6ee7b7; font-size: 10px; font-weight: 600; line-height: 16px; letter-spacing: .06em; }
+        .team-tag i { flex: none; font-size: 12px; }
+        .team-tag .bdg-full { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .cm-pinned { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 11px; font-weight: 600; color: #a1a1aa; }
+        .rf-cm .cm-pinned { margin-bottom: 4px; }
+        html.theme-light .team-tag { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+        html.theme-light .cm-pinned { color: #475569; }
+        /* Ник и значки под комментариями: на компьютере как есть, на телефоне одна строка:
+           звание иконкой, уровень числом, у значков событий год, длинный ник с многоточием. */
+        .bdg-mini { display: none; }
+        .cm-who { display: contents; }
+        @media (max-width: 639px) {
+            .cm-who { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
+            .cm-who > * { flex: none; }
+            .cm-who > .cm-nick { flex: 0 1 auto; min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
+            .cm-who > :not(.cm-nick) { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 20px; height: 20px; padding: 0 4px; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+            .cm-who .bdg-full, .team-tag .bdg-full { display: none; }
+            .cm-who .bdg-mini, .team-tag .bdg-mini { display: inline-block; }
+        }
     </style>
     
     
+    <script>window.__msAdsLoaded = true;</script>
     <script src="https://cdn.adfinity.pro/code/manga-shi.org/adfinity.js" charset="utf-8" async></script>
+    
+    
+    <script>
+    document.addEventListener('htmx:afterSettle', function () {
+        if (window.__msAdsLoaded && document.querySelector('#page-content [data-premium-viewer]')) {
+            window.__msAdsLoaded = false;
+            location.reload();
+        }
+    });
+    </script>
+    <link rel="stylesheet" href="/static/css/clean_ui.372a1edd7fe8.css">
+    
     
 </head>
 <body
@@ -1843,11 +1890,11 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                 </div>
 
                 <nav class="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap text-xs font-bold tracking-widest uppercase text-zinc-400">
-                    <a href="/" class="hover:text-white transition-colors">Главная</a>
                     <a href="/catalog/" class="hover:text-white transition-colors">Каталог</a>
                     <a href="/genres/" class="hover:text-white transition-colors">Жанры</a>
                     <a href="/collections/" class="hover:text-white transition-colors">Подборки</a>
                     <a href="/leaderboard/" class="hover:text-white transition-colors">Топ</a>
+                    <a href="/teams/" class="hover:text-white transition-colors">Команды</a>
                     
                 </nav>
             </div>
@@ -1908,7 +1955,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                         
                         <div
                             id="header-search-results-desktop"
-                            class="absolute top-full left-0 right-0 mt-1 z-50"
+                            class="absolute top-full right-0 w-80 mt-1 z-50 normal-case tracking-normal font-normal"
                             x-show="open"
                             x-cloak
                             @mousedown.prevent
@@ -1960,15 +2007,15 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
                     <i class="ph ph-snowflake text-xl"></i>
                 </button>
                 
-                <button type="button" onclick="window.nyIntro && window.nyIntro.open()" class="ny-head-tree hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full transition-colors" aria-label="Новый год с 15 декабря" title="Новый год с 15 декабря">
+                <a href="/novyj-god/" class="ny-head-tree hidden lg:flex shrink-0 items-center justify-center w-9 h-9 rounded-full transition-colors" aria-label="Новый год" title="Новый год">
                     <i class="ph-fill ph-tree-evergreen" style="font-size: 22px"></i>
-                </button>
+                </a>
                 
                 
                 
                 
 <button type="button" data-spin-open class="relative inline-flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-amber-400 hover:text-amber-300 transition-colors" aria-label="Крутка">
-    <i class="ph ph-dice-five" style="font-size: 22px"></i>
+    <i class="ph-fill ph-gift" style="font-size: 22px; color: #f87171"></i>
     <span data-spin-count class="spin-count is-empty">0</span>
 </button>
 
@@ -2020,10 +2067,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
             
             
-            <button type="button" class="ny-nav-link flex items-center gap-3 text-sm font-bold tracking-widest uppercase transition-colors p-2 rounded hover:bg-white/5 text-left" @click="mobileMenuOpen = false; window.nyIntro && window.nyIntro.open()">
+            <a href="/novyj-god/" class="ny-nav-link flex items-center gap-3 text-sm font-bold tracking-widest uppercase transition-colors p-2 rounded hover:bg-white/5" @click="mobileMenuOpen = false">
                 <i class="ph-fill ph-tree-evergreen text-xl"></i>
-                Новый год<span class="text-[10px] tracking-[0.2em] text-zinc-500">с 15.12</span>
-            </button>
+                Новый год
+            </a>
             
             <button type="button" data-ny-snow-toggle class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors p-2 rounded hover:bg-white/5 text-left" aria-pressed="true">
                 <i class="ph ph-snowflake text-xl"></i><span data-ny-snow-label>Снег: вкл</span>
@@ -2076,6 +2123,9 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <main id="page-content" class="min-w-0">
         
+        
+        
+        
 
 
         
@@ -2093,6 +2143,78 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
     <div id="chapters-list" class="space-y-3">
         
+<a href="/manga/bluelock/glava-90/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 90</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        
+        <button type="button"
+            data-chapter-like="4342"
+            x-data="chapterLike(4342, false, 10, '/chapters/4342/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-89/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 89</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        
+        <button type="button"
+            data-chapter-like="4340"
+            x-data="chapterLike(4340, false, 9, '/chapters/4340/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
+<a href="/manga/bluelock/glava-88/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
+    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
+        
+        <span class="truncate min-w-0">Глава 88</span>
+    </span>
+    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
+        
+        
+        <button type="button"
+            data-chapter-like="4339"
+            x-data="chapterLike(4339, false, 10, '/chapters/4339/like/', '/login/')"
+            @click.prevent.stop="toggle()"
+            :disabled="loading"
+            :aria-pressed="liked"
+            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
+            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
+            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
+            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
+            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
+        </button>
+        <span>22.02.2026</span>
+    </span>
+</a>
+
 <a href="/manga/bluelock/glava-87/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
     <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
         
@@ -2100,9 +2222,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4338"
-            x-data="chapterLike(4338, false, 11, '/chapters/4338/like/', '/login/')"
+            x-data="chapterLike(4338, false, 12, '/chapters/4338/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2123,9 +2246,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4337"
-            x-data="chapterLike(4337, false, 6, '/chapters/4337/like/', '/login/')"
+            x-data="chapterLike(4337, false, 7, '/chapters/4337/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2146,9 +2270,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4336"
-            x-data="chapterLike(4336, false, 12, '/chapters/4336/like/', '/login/')"
+            x-data="chapterLike(4336, false, 13, '/chapters/4336/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2169,9 +2294,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4335"
-            x-data="chapterLike(4335, false, 11, '/chapters/4335/like/', '/login/')"
+            x-data="chapterLike(4335, false, 12, '/chapters/4335/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2192,9 +2318,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4334"
-            x-data="chapterLike(4334, false, 11, '/chapters/4334/like/', '/login/')"
+            x-data="chapterLike(4334, false, 12, '/chapters/4334/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2215,9 +2342,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4333"
-            x-data="chapterLike(4333, false, 11, '/chapters/4333/like/', '/login/')"
+            x-data="chapterLike(4333, false, 12, '/chapters/4333/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2238,78 +2366,10 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </span>
     <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
         
+        
         <button type="button"
             data-chapter-like="4332"
-            x-data="chapterLike(4332, false, 9, '/chapters/4332/like/', '/login/')"
-            @click.prevent.stop="toggle()"
-            :disabled="loading"
-            :aria-pressed="liked"
-            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
-            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
-            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
-            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
-            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
-        </button>
-        <span>22.02.2026</span>
-    </span>
-</a>
-
-<a href="/manga/bluelock/glava-80/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
-    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
-        
-        <span class="truncate min-w-0">Глава 80</span>
-    </span>
-    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
-        
-        <button type="button"
-            data-chapter-like="4331"
-            x-data="chapterLike(4331, false, 8, '/chapters/4331/like/', '/login/')"
-            @click.prevent.stop="toggle()"
-            :disabled="loading"
-            :aria-pressed="liked"
-            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
-            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
-            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
-            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
-            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
-        </button>
-        <span>22.02.2026</span>
-    </span>
-</a>
-
-<a href="/manga/bluelock/glava-79/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
-    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
-        
-        <span class="truncate min-w-0">Глава 79</span>
-    </span>
-    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
-        
-        <button type="button"
-            data-chapter-like="4329"
-            x-data="chapterLike(4329, false, 11, '/chapters/4329/like/', '/login/')"
-            @click.prevent.stop="toggle()"
-            :disabled="loading"
-            :aria-pressed="liked"
-            :class="liked ? 'text-red-400 hover:text-red-300' : 'text-zinc-500 hover:text-red-300'"
-            class="inline-flex items-center justify-center gap-1.5 h-8 px-2 leading-none transition-colors duration-150 cursor-pointer select-none hover:bg-zinc-800 active:scale-90 active:transition-transform disabled:opacity-50 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/60"
-            title="&#1053;&#1088;&#1072;&#1074;&#1080;&#1090;&#1089;&#1103;">
-            <i :class="liked ? 'ph-fill ph-heart' : 'ph ph-heart'" class="text-lg"></i>
-            <span x-text="count" x-show="count > 0" class="text-sm font-semibold tabular-nums"></span>
-        </button>
-        <span>22.02.2026</span>
-    </span>
-</a>
-
-<a href="/manga/bluelock/glava-78/" class="border border-zinc-800 p-4 hover:bg-zinc-900 hover:border-zinc-700 cursor-pointer transition flex flex-row items-center justify-between gap-2 min-w-0 group ">
-    <span class="text-sm font-bold text-zinc-300 group-hover:text-white chapter-title truncate inline-flex items-center gap-2 min-w-0">
-        
-        <span class="truncate min-w-0">Глава 78</span>
-    </span>
-    <span class="text-xs text-zinc-600 flex items-center gap-2 shrink-0">
-        
-        <button type="button"
-            data-chapter-like="4328"
-            x-data="chapterLike(4328, false, 10, '/chapters/4328/like/', '/login/')"
+            x-data="chapterLike(4332, false, 10, '/chapters/4332/like/', '/login/')"
             @click.prevent.stop="toggle()"
             :disabled="loading"
             :aria-pressed="liked"
@@ -2367,162 +2427,8 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
     </main>
     
     
-    <div id="ny-site" hidden data-soon="1"></div>
-    
-
-<style>
-    .nyi[hidden] { display: none; }
-    .nyi { position: fixed; inset: 0; z-index: 2147483641; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .74); animation: nyiFade .2s ease-out; }
-    .nyi-card { --c-bg: #0c0c0e; --c-text: #f4f4f5; --c-dim: #a1a1aa; --c-line: #27272a; --c-red: #ef4444;
-        position: relative; width: 100%; max-width: 380px; max-height: calc(100dvh - 32px); overflow: auto; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-line); animation: nyiUp .3s cubic-bezier(.2, .9, .3, 1); }
-    html.theme-light .nyi-card { --c-bg: #fff; --c-text: #18181b; --c-dim: #52525b; --c-line: #e4e4e7; --c-red: #dc2626; }
-    .nyi-x { position: absolute; z-index: 3; top: 6px; right: 6px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; background: rgba(8, 18, 38, .55); color: #e2e8f0; font-size: 18px; cursor: pointer; }
-    .nyi-x:hover { background: rgba(8, 18, 38, .85); color: #fff; }
-    .nyi-step[hidden] { display: none; }
-    /* Ночная сцена: картинка, поэтому в светлой теме тоже ночь. Снег точками, сугроб внизу. */
-    .nyi-scene { position: relative; height: 208px; overflow: hidden; background: linear-gradient(180deg, #071023 0%, #0f2244 62%, #1a3462 100%); }
-    .nyi-scene::before { content: ""; position: absolute; inset: 0; opacity: .75; background-size: 130px 96px; background-image:
-        radial-gradient(1.6px 1.6px at 14px 22px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 62px 8px, #dbeafe 60%, transparent 61%),
-        radial-gradient(2px 2px at 96px 48px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 40px 70px, #fff 60%, transparent 61%),
-        radial-gradient(1.6px 1.6px at 118px 84px, #e0f2fe 60%, transparent 61%); }
-    .nyi-ground { position: absolute; left: -12%; right: -12%; bottom: -44px; height: 78px; background: linear-gradient(180deg, #f8fbff, #d6e8fb); border-radius: 50%; }
-    .nyi-tree { position: absolute; left: 50%; bottom: 6px; height: 196px; aspect-ratio: 360 / 440; transform: translateX(-50%); }
-    .nyi-tree img { position: absolute; }
-    .nyi-tree img:first-child { inset: 0; width: 100%; height: 100%; }
-    /* Шаг 1: страница главы (панели со штриховкой, растром и облачком), игрушка на нитке у края. */
-    .nyi-page { position: absolute; left: 50%; margin-left: -96px; top: 18px; width: 150px; height: 212px; background: #e7e5e0; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
-    .nyi-page i { position: absolute; border: 2px solid #1c1917; background-color: #fafaf9; }
-    .nyi-page .p1 { left: 7px; right: 7px; top: 7px; height: 33%; background-image: repeating-linear-gradient(112deg, transparent 0 5px, rgba(28, 25, 23, .32) 5px 6px); }
-    .nyi-page .p2 { left: 7px; width: 47%; top: calc(33% + 13px); bottom: 7px; }
-    .nyi-page .p3 { left: calc(47% + 13px); right: 7px; top: calc(33% + 13px); bottom: 7px; background-image: radial-gradient(#78716c 1px, transparent 1.3px); background-size: 5px 5px; }
-    .nyi-page b { position: absolute; left: 12%; top: calc(33% + 24px); width: 34%; height: 17%; border: 2px solid #1c1917; border-radius: 50%; background: #fff no-repeat;
-        background-image: linear-gradient(#57534e, #57534e), linear-gradient(#57534e, #57534e); background-size: 52% 2px, 36% 2px; background-position: 50% 38%, 50% 64%; }
-    .nyi-hang { position: absolute; left: 50%; margin-left: 44px; top: 0; width: 52px; height: 96px; transform-origin: 50% 0; animation: nyiSwing 2.8s ease-in-out infinite; }
-    .nyi-hang span { position: absolute; left: 50%; top: 0; width: 1px; height: 32px; background: rgba(203, 213, 225, .75); }
-    .nyi-hang img { position: absolute; left: 2px; top: 30px; width: 48px; height: 60px; filter: drop-shadow(0 0 10px rgba(250, 204, 21, .55)) drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
-    .nyi-tap { position: absolute; left: 50%; margin-left: 52px; top: 52px; width: 36px; height: 36px; border: 2px solid #fbbf24; border-radius: 50%; opacity: .8; }
-    .nyi-hint { position: absolute; z-index: 2; right: 50%; margin-right: -38px; top: 52px; padding: 5px 9px; background: rgba(9, 9, 11, .72); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
-    .nyi-hint::after { content: ""; position: absolute; left: 100%; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left-color: rgba(9, 9, 11, .72); }
-    /* Шаг 3: общая ёлка и ступени подарков (пороги TREE_STEPS по доле от финала). */
-    .nyi-scene.is-shared .nyi-tree { bottom: 34px; height: 168px; }
-    .nyi-scene.is-shared .nyi-ground { bottom: -50px; }
-    .nyi-track { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; height: 6px; background: rgba(255, 255, 255, .18); }
-    .nyi-track > div { position: absolute; inset: 0 45% 0 0; background: #fbbf24; }
-    .nyi-track > span { position: absolute; top: -9px; width: 24px; height: 24px; margin-left: -12px; display: flex; align-items: center; justify-content: center; background: #fbbf24; color: #422006; font-size: 13px; }
-    .nyi-track > span.is-next { background: #1e3a66; color: #93c5fd; box-shadow: inset 0 0 0 1px #3b5b8f; }
-    /* Шаг адвента: окошки календаря. */
-    .nyi-cal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(5, 44px); gap: 5px; }
-    .nyi-cal span { height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #cbd5e1; font-size: 14px; font-weight: 900; }
-    .nyi-cal span.is-open { color: #fbbf24; font-size: 18px; }
-    .nyi-cal span.is-today { color: #fff; border-color: #ef4444; box-shadow: inset 0 0 0 1px #ef4444; }
-    /* Текст шага. Полоса шагов одна на окно и стоит сразу под сценой. */
-    .nyi-dots { position: absolute; left: 18px; right: 18px; top: 224px; display: flex; gap: 4px; }
-    .nyi-dots span { flex: 1; height: 3px; background: var(--c-line); }
-    .nyi-dots span.is-on { background: var(--c-red); }
-    .nyi-body { min-height: 210px;padding: 31px 18px 0; }
-    .nyi-body h3 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; text-wrap: balance; }
-    .nyi-body p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--c-dim); }
-    .nyi-rows { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--c-line); }
-    .nyi-rows li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--c-line); font-size: 13px; color: var(--c-dim); }
-    .nyi-rows b { color: var(--c-text); font-weight: 800; }
-    .nyi-nav { display: flex; gap: 8px; padding: 16px 18px 18px; }
-    .nyi-nav > * { flex: 1; height: 42px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c-line); background: transparent; color: var(--c-text); font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
-    .nyi-nav > *:hover { border-color: var(--c-dim); }
-    .nyi-nav > .is-main { border-color: var(--c-red); background: var(--c-red); color: #fff; }
-    .nyi-nav > .is-main:hover { filter: brightness(1.08); }
-    .nyi-nav > [hidden] { display: none; }
-    .nyi-nav > *:focus-visible, .nyi-x:focus-visible { outline: 2px solid var(--c-text); outline-offset: 2px; }
-    @keyframes nyiFade { from { opacity: 0; } }
-    @keyframes nyiUp { from { transform: translateY(24px); opacity: 0; } }
-    @keyframes nyiSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-    @media (prefers-reduced-motion: reduce) { .nyi, .nyi-card, .nyi-hang { animation: none; } }
-</style>
-<div class="nyi" id="ny-intro" hidden role="dialog" aria-modal="true" aria-labelledby="nyi-title-0">
-    <div class="nyi-card">
-        <button type="button" class="nyi-x" data-nyi-close aria-label="Закрыть"><i class="ph ph-x"></i></button>
-
-        <div class="nyi-step" data-nyi-step>
-            <div class="nyi-scene" aria-hidden="true">
-                <div class="nyi-page"><i class="p1"></i><i class="p2"></i><i class="p3"></i><b></b></div>
-                <div class="nyi-hang"><span></span><img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt=""></div>
-                <span class="nyi-tap"></span>
-                <span class="nyi-hint">Нажмите на игрушку</span>
-            </div>
-            <div class="nyi-body">
-                <h3 id="nyi-title-0">Игрушки в главах</h3>
-                <p>С 15 декабря по 15 января у края страницы иногда висит ёлочная игрушка. Нажмите, и она на вашей ёлке. До трёх в день. Игрушки хранятся в аккаунте, поэтому нужно войти.</p>
-            </div>
-        </div>
-
-        <div class="nyi-step" data-nyi-step hidden>
-            <div class="nyi-scene" aria-hidden="true">
-                <div class="nyi-ground"></div>
-                <div class="nyi-tree">
-                    <img src="/static/img/new_year/tree.078521a01eb4.svg" alt="">
-                    <img src="/static/img/new_year/toy-star.f772f3a44d09.svg" alt="" style="left: 42.22%; top: 2.73%; width: 15.56%;">
-                    <img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt="" style="left: 44.44%; top: 26.82%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-ball.959f15428a4b.svg" alt="" style="left: 30%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-tangerine.358f4409f97b.svg" alt="" style="left: 58.89%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-clock.d1920ba0f5a4.svg" alt="" style="left: 44.17%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-cosmonaut.0a4c88889b0f.svg" alt="" style="left: 35.83%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-corn.91fcc1ddd70b.svg" alt="" style="left: 69.17%; top: 73.18%; width: 11.67%;">
-                </div>
-            </div>
-            <div class="nyi-body">
-                <h3>Наряжайте свою ёлку</h3>
-                <p>12 видов игрушек, есть редкие и звезда.</p>
-                <ul class="nyi-rows">
-                    <li>13 игрушек<b>новогодняя рамка</b></li>
-                    <li>30 игрушек<b>значок у ника</b></li>
-                    <li>5 повторов<b>одна крутка</b></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="nyi-step" data-nyi-step hidden>
-            <div class="nyi-scene is-shared" aria-hidden="true">
-                <div class="nyi-ground"></div>
-                <div class="nyi-tree">
-                    <img src="/static/img/new_year/tree.078521a01eb4.svg" alt="">
-                    <img src="/static/img/new_year/toy-star.f772f3a44d09.svg" alt="" style="left: 42.22%; top: 2.73%; width: 15.56%;">
-                    <img src="/static/img/new_year/toy-bell.fe2874fa83f1.svg" alt="" style="left: 44.44%; top: 26.82%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-ball.959f15428a4b.svg" alt="" style="left: 30%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-icicle.792ef7564724.svg" alt="" style="left: 44.44%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-tangerine.358f4409f97b.svg" alt="" style="left: 58.89%; top: 42.27%; width: 11.11%;">
-                    <img src="/static/img/new_year/toy-lantern.c81c1383da85.svg" alt="" style="left: 24.72%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-clock.d1920ba0f5a4.svg" alt="" style="left: 44.17%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-mushroom.e3077b71e84e.svg" alt="" style="left: 63.61%; top: 58.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-cone.51b3189713f7.svg" alt="" style="left: 19.17%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-cosmonaut.0a4c88889b0f.svg" alt="" style="left: 35.83%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-house.261c5d9afc49.svg" alt="" style="left: 52.5%; top: 73.18%; width: 11.67%;">
-                    <img src="/static/img/new_year/toy-corn.91fcc1ddd70b.svg" alt="" style="left: 69.17%; top: 73.18%; width: 11.67%;">
-                </div>
-                <div class="nyi-track">
-                    <div></div>
-                    <span style="left: 21%;"><i class="ph-fill ph-gift"></i></span>
-                    <span style="left: 43%;"><i class="ph-fill ph-gift"></i></span>
-                    <span class="is-next" style="left: 71%;"><i class="ph-fill ph-gift"></i></span>
-                    <span class="is-next" style="left: 100%;"><i class="ph-fill ph-crown-simple"></i></span>
-                </div>
-            </div>
-            <div class="nyi-body">
-                <h3>Общая ёлка</h3>
-                <p>Её наряжают главы всех читателей. На каждой ступени подарки всем, кто читал: крутки, а в конце Premium.</p>
-            </div>
-        </div>
-
-        
-
-        <div class="nyi-dots" aria-hidden="true"></div>
-        <div class="nyi-nav">
-            <button type="button" data-nyi-prev>Назад</button>
-            <button type="button" class="is-main" data-nyi-next>Далее</button>
-            <button type="button" class="is-main" data-nyi-done hidden>Понятно</button>
-        </div>
-    </div>
-</div>
-
-    <script src="/static/js/new_year.cab69ac05bff.js" defer></script>
+    <div id="ny-site" hidden data-intro="1"></div>
+    <script src="/static/js/new_year.34a18fae1ecf.js" defer></script>
     
 
     <footer class="mt-14 border-t border-white/5 bg-black/80 text-white transition-colors">
@@ -2703,7 +2609,7 @@ html.theme-light .ss-note.ss-new{color:#7c66e6}
 
         <div class="mt-10 border-t border-white/5 pt-6 text-xs text-zinc-500 flex flex-col gap-2">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <span>© 2026 Mangashi 2.0. Все права защищены.</span>
+                <span>© 2027 Mangashi 2.0. Все права защищены.</span>
                 <span class="text-zinc-400">Сделано с любовью для читателей.</span>
             </div>
             <span>
@@ -3117,6 +3023,7 @@ document.body.addEventListener('htmx:historyRestore', async () => {
         widget.dataset.bookmarked = data.bookmarked ? 'true' : 'false';
         widget.dataset.currentStatus = data.status || '';
         widget.dataset.bookmarkId = data.bookmark_id ? String(data.bookmark_id) : '';
+        widget.dataset.favorite = data.favorite ? 'true' : 'false';
     } catch(e) { /* ignore */ }
 });
 

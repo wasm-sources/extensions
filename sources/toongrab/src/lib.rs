@@ -203,7 +203,9 @@ impl Source for Toongrab {
         } else {
             manga.clone()
         };
-        updated.initialized = true;
+        if fetch_details {
+            updated.initialized = true;
+        }
         let chapter_list = if fetch_chapters {
             self.chapter_list(&manga).await?
         } else {

@@ -136,12 +136,7 @@ impl OfficialWork {
         if let Some(raw) = &self.description {
             description.description_html(raw, "", false);
         }
-        description.field(
-            "掲載誌",
-            self.magazine
-                .as_ref()
-                .map(|magazine| magazine.name.as_str()),
-        );
+
         SManga {
             url: self.id.to_string(),
             title: Some(self.name.clone()),
@@ -156,7 +151,7 @@ impl OfficialWork {
                     })
                 })
                 .collect(),
-            genre: genre_names(self.categories.as_ref(), self.tags.as_ref()),
+            genres: genre_names(self.categories.as_ref(), self.tags.as_ref()),
             thumbnail_url: self.image.as_ref().and_then(|image| image.main_big.clone()),
             ..SManga::default()
         }
@@ -218,7 +213,6 @@ impl Episode {
 
     #[must_use]
     pub(crate) fn to_schapter(&self) -> SChapter {
-        let lock = if self.is_locked() { "🔒 " } else { "" };
         let subtitle = match &self.sub_title {
             Some(subtitle) if !subtitle.is_empty() => format!(": {subtitle}"),
             _ => String::new(),
@@ -230,7 +224,7 @@ impl Episode {
             } else {
                 ext_common::api::ContentAccess::Open
             },
-            name: format!("{lock}{}{subtitle}", self.numbering_title),
+            name: format!("{}{subtitle}", self.numbering_title),
             date_upload: self.read_start_at.unwrap_or_default(),
             ..SChapter::default()
         }
@@ -270,7 +264,6 @@ impl Variant {
 
     #[must_use]
     pub(crate) fn to_schapter(&self) -> SChapter {
-        let lock = if self.is_locked() { "🔒 " } else { "" };
         SChapter {
             url: self.sku.clone(),
             content_access: if self.is_locked() {
@@ -278,7 +271,7 @@ impl Variant {
             } else {
                 ext_common::api::ContentAccess::Open
             },
-            name: format!("{lock}{}", self.name),
+            name: self.name.clone(),
             date_upload: self.permit_start_on.unwrap_or_default(),
             ..SChapter::default()
         }
@@ -327,14 +320,14 @@ pub(crate) struct Category {
     pub name: String,
 }
 
-fn genre_names(categories: Option<&Vec<Genres>>, tags: Option<&Vec<Genres>>) -> Option<String> {
+fn genre_names(categories: Option<&Vec<Genres>>, tags: Option<&Vec<Genres>>) -> Vec<String> {
     let names: Vec<&str> = categories
         .into_iter()
         .flatten()
         .chain(tags.into_iter().flatten())
         .map(|genre| genre.name.as_str())
         .collect();
-    (!names.is_empty()).then(|| names.join(", "))
+    names.into_iter().map(str::to_owned).collect()
 }
 
 #[must_use]
@@ -388,10 +381,10 @@ mod tests {
             },
         ];
         assert_eq!(
-            genre_names(Some(&categories), Some(&tags)).as_deref(),
-            Some("ファンタジー, アクション, 聖女")
+            genre_names(Some(&categories), Some(&tags)),
+            ["ファンタジー", "アクション", "聖女"]
         );
-        assert_eq!(genre_names(None, None), None);
+        assert_eq!(genre_names(None, None), Vec::<String>::new());
     }
 
     #[test]
@@ -409,17 +402,18 @@ mod tests {
             state: None,
             ..episode
         };
-        assert_eq!(locked.to_schapter().name, "🔒 第2話①: 「聖女信仰」");
+        assert_eq!(locked.to_schapter().name, "第2話①: 「聖女信仰」");
+        assert_eq!(
+            locked.to_schapter().content_access,
+            ext_common::api::ContentAccess::Locked
+        );
     }
 
     #[test]
     fn descriptions_keep_paragraph_breaks() {
         let mut description = MarkdownDescription::default();
         description.description_html("<p>a</p><p>b</p>", "", false);
-        description.field("掲載誌", Some("誌"));
-        assert_eq!(
-            description.build().as_deref(),
-            Some("a\n\nb\n\n**掲載誌:** 誌")
-        );
+
+        assert_eq!(description.build().as_deref(), Some("a\n\nb"));
     }
 }

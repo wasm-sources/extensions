@@ -93,17 +93,29 @@
     <meta name="twitter:description" />
     <meta name="twitter:url" content="https://mangabahcesi.com/Tr/Manga/zzzz-missing/" />
 
+        <style>
+            html[data-manga-images-hidden] img { visibility: hidden !important; }
+        </style>
         <script>
             $(window).keyup(function (e) {
                 if (e.keyCode == 44) {
                     copyToClipboard();
                 }
             });
-            $(window).focus(function () {
-                $("img").show();
-            }).blur(function () {
-                $("img").hide();
-            });
+            (function () {
+                var root = document.documentElement;
+                function setImagesHidden(hidden) {
+                    root.toggleAttribute('data-manga-images-hidden', hidden);
+                }
+                function syncImageVisibility() {
+                    setImagesHidden(document.hidden || !document.hasFocus());
+                }
+                window.addEventListener('blur', function () { setImagesHidden(true); });
+                window.addEventListener('focus', syncImageVisibility);
+                window.addEventListener('pageshow', syncImageVisibility);
+                document.addEventListener('visibilitychange', syncImageVisibility);
+                syncImageVisibility();
+            }());
             document.addEventListener("keyup", function (e) {
                 var keyCode = e.keyCode ? e.keyCode : e.which;
                 if (keyCode == 44) {
@@ -310,7 +322,7 @@
     </div>
 </details>
 
-                    <a class="site-menu__link site-menu__link--featured site-menu__link--app" href="/Tr/App" rel="nofollow"><i class="fa fa-android" aria-hidden="true"></i><span class="site-menu__text">Android Uygulaması</span></a>
+                    <a class="site-menu__link site-menu__link--featured site-menu__link--app" href="/Tr/App"><i class="fa fa-android" aria-hidden="true"></i><span class="site-menu__text">Android Uygulaması</span></a>
                 </div>
                 <div class="site-menu__bottom">Manga, webtoon ve anime bir arada.</div>
             </nav>
@@ -370,7 +382,7 @@
                                 <p>
                                     ©
                                     
-                                    2026 Manga Bahçesi. Tüm hakları saklıdır.
+                                    2027 Manga Bahçesi. Tüm hakları saklıdır.
                                     <a href="https://techsoftware360.com/" target="_blank">Techsoftware360</a> tarafından geliştirildi.
                                 </p>
                             </div>
@@ -410,7 +422,7 @@
             <p>
                 <h4 style="margin-top:-30px;">Yalnızca uygulama ile devam edebilirsiniz.</h4>
             </p>
-            <a href="/Tr/App" rel="nofollow" style="width:100%;">
+            <a href="/Tr/App" style="width:100%;">
 
                 <img src="/Content/img/download-app.png" alt="Ücretsiz Manga Oku" loading="lazy" decoding="async" width="412" height="146" style="margin-top:-70px;width:70%;height:auto;margin-bottom:20px;" />
             </a>
@@ -419,7 +431,7 @@
     <script src="/Content/Popup/popup.js" defer></script>
     <script src="/Content/Popup/popup1.js" defer></script>
         <script src="/Content/Popup/popup-lg.js" defer></script>
-            <div class="popup popup--icon -success js_success-popup  ">
+            <div class="popup popup--icon -success js_success-popup  " data-after-age-approval="">
             <div class="popup__background"></div>
             <div class="popup__content">
                 <h3 class="popup__content__title"><strong>Başarılı</strong></h3>
@@ -443,7 +455,7 @@
                 <p><button class="button button--warning" data-for="js_question-popup">Tamam</button></p>
             </div>
         </div>
-            <script src="/Content/SuccessPopup.js"></script>
+            <script src="/Content/SuccessPopup.js?v=20261208-1"></script>
 
         <script src="/Content/theme/pages-script.js?v=20261019-2"></script>
     
@@ -469,7 +481,7 @@
     <p data-profile-status role="status" aria-live="polite"></p>
 </section>
 <script src="/Content/friends/comment-profile.js?v=20261103-profile-links" defer></script>
-        <script src="/Content/theme/js/post-submit-guard.js?v=20261110-1"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"341d9b2d09274c7a9349f67b8b7808e2","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65eef786e913e1d',t:'MTc5NjU5ODMyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65eef786e913e1d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+            <script src="/Content/theme/js/post-submit-guard.js?v=20261110-1"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7337a8a198deba0',t:'MTc5ODgyNzAwNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7337a8a198deba0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"341d9b2d09274c7a9349f67b8b7808e2","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>

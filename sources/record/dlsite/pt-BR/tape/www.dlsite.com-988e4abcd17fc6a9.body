@@ -1,0 +1,1882 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="preconnect" href="https://img.dlsite.jp"><link rel="preconnect" href="https://media.vivion-bcs.com"><!-- Datadog RUM スニペット挿入 -->
+
+<script>
+  (function(h,o,u,n,d) {
+    h=h[d]=h[d]||{q:[],onReady:function(c){h.q.push(c)}}
+    d=o.createElement(u);d.async=1;d.src=n
+    n=o.getElementsByTagName(u)[0];n.parentNode.insertBefore(d,n)
+  })(window,document,'script','https://www.datadoghq-browser-agent.com/ap1/v6/datadog-rum.js','DD_RUM')
+  window.DD_RUM.onReady(function() {
+    // クローラー等のBotアクセスをRUMの計測対象から除外する。
+    // Datadog推奨の方法として、BotのUserAgentの場合はサンプリング率を0にする。
+    // https://docs.datadoghq.com/real_user_monitoring/guide/identify-bots-in-the-ui/
+    // "bot"の直後が英数字の場合は除外する。SafeAreaBottom等、Botではない語の部分一致を防ぐため
+    var BOT_UA_PATTERN = /bot(?![a-z0-9])|crawl|spider|slurp|headless|lighthouse|Y!J-|facebookexternalhit|Google-InspectionTool|GoogleOther|Yeti\//i;
+    // 端末名に"bot"を含む実ユーザーの端末（Cubot製Android等）はBotと判定しない
+    var NOT_BOT_UA_PATTERN = /cubot/i;
+    var userAgent = navigator.userAgent || '';
+    var isBot = BOT_UA_PATTERN.test(userAgent) && !NOT_BOT_UA_PATTERN.test(userAgent);
+    // GTM が差し込むタグや外部 SDK の中で起きたエラーは、うちのコードの壊れと区別できるよう
+    // context.third_party を付けて送る（落とさない。タグの入れ替えで画面が壊れたときの証跡を残すため）。
+    // Error Tracking・モニター・ダッシュボードの query 側では -@context.third_party:true で除く。
+    // 判定はスタックのホストで行い、メッセージでは判定しない（Uncaught "Script error." は CORS 無しの
+    // 外部スクリプト内で起きた例外の中身が隠されたもので、CDN から読むライブラリ内のうちのバグも含まれ得る）
+    var THIRD_PARTY_STACK_PATTERN = /googletagmanager\.com|js\.dsp\.bance\.jp/;
+    window.DD_RUM.init({
+      clientToken: 'pub22e996e6cd4ec7b6fc08076586f78a90',
+      applicationId: '222c4aca-6bef-40c2-9c3e-232430be013e',
+      site: 'ap1.datadoghq.com',
+      service: 'dlsite/webapp',
+      env: 'prod',
+      // Specify a version number to identify the deployed version of your application in Datadog
+      // version: '1.0.0',
+      sessionSampleRate: isBot ? 0 : 1, // Unit: percentage of sessions to track (0-100)
+      sessionReplaySampleRate: 1, // Unit: percentage of sessions to record (0-100)
+      trackBfcacheViews: true,
+      defaultPrivacyLevel: 'mask',
+      beforeSend: function (event) {
+        if (event.type === 'error') {
+          var stack = (event.error && event.error.stack) || '';
+          if (THIRD_PARTY_STACK_PATTERN.test(stack)) {
+            event.context = event.context || {};
+            event.context.third_party = true;
+          }
+        }
+        return true;
+      },
+    });
+  })
+</script>
+
+<meta name="viewport" content="width=1024"><meta http-equiv="Content-Style-Type" content="text/css"><meta http-equiv="Content-Script-Type" content="text/javascript"><meta name="google-site-verification" content="S2Jzwn_Dm4hGoyTfPnxEUSKnbHSuT73N6SZbTanWbEM"><meta name="rating" content="adult"><link rel="apple-touch-icon" href="/modpub/images/web/common/apple_touch_icon_57x57.png"><link rel="apple-touch-icon" sizes="72x72" href="/modpub/images/web/common/apple_touch_icon_72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/modpub/images/web/common/apple_touch_icon_76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/modpub/images/web/common/apple_touch_icon_114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/modpub/images/web/common/apple_touch_icon_120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/modpub/images/web/common/apple_touch_icon_144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/modpub/images/web/common/apple_touch_icon_152x152.png"><meta name="msapplication-config" content="/browserconfig.xml"><link rel="shortcut icon" href="/images/web/common/favicon.ico"><title>Lista de gêneros: O &quot;DLsite Doujin R18&quot; é o melhor site para baixar doujinshi, jogos doujin, vozes doujin e ASMR.</title><meta name="description" content="O &quot;DLsite Doujin R18&quot; é uma loja de downloads de doujinshi, jogos doujin e obras de voz/ASMR doujin. É possível baixar e aproveitar imediatamente seus produtos preferidos! O site é atualizado diariamente, então é certeza que você vai encontrar o que procura. Bem-vindo ao maior site de vendas on-line de conteúdo 2D do Japão - DLsite! - Lista de gêneros"><meta name="keywords" content="Doujin,Doujinshi,Jogos Doujin,Jogos para adultos,Download,Círculos Doujin,Comissões Doujin,Lista de gêneros">
+<link rel="canonical" href="https://www.dlsite.com/maniax/genre/list?locale=pt_BR"><link rel="alternate" media="only screen and (max-width: 640px)" href="https://www.dlsite.com/maniax-touch/genre/list?locale=pt_BR" class="alternate_smartphone" /><link rel="alternate" hreflang="ja" href="https://www.dlsite.com/maniax/genre/list"><link rel="alternate" hreflang="zh-TW" href="https://www.dlsite.com/maniax/genre/list?locale=zh_TW"><link rel="alternate" hreflang="zh-CN" href="https://www.dlsite.com/maniax/genre/list?locale=zh_CN"><link rel="alternate" hreflang="ko" href="https://www.dlsite.com/maniax/genre/list?locale=ko_KR"><link rel="alternate" hreflang="en" href="https://www.dlsite.com/maniax/genre/list?locale=en_US"><link rel="alternate" hreflang="es-ES" href="https://www.dlsite.com/maniax/genre/list?locale=es_ES"><link rel="alternate" hreflang="ar-AE" href="https://www.dlsite.com/maniax/genre/list?locale=ar_AE"><link rel="alternate" hreflang="de-DE" href="https://www.dlsite.com/maniax/genre/list?locale=de_DE"><link rel="alternate" hreflang="fr-FR" href="https://www.dlsite.com/maniax/genre/list?locale=fr_FR"><link rel="alternate" hreflang="id-ID" href="https://www.dlsite.com/maniax/genre/list?locale=id_ID"><link rel="alternate" hreflang="it-IT" href="https://www.dlsite.com/maniax/genre/list?locale=it_IT"><link rel="alternate" hreflang="pt-BR" href="https://www.dlsite.com/maniax/genre/list?locale=pt_BR"><link rel="alternate" hreflang="sv-SE" href="https://www.dlsite.com/maniax/genre/list?locale=sv_SE"><link rel="alternate" hreflang="th-TH" href="https://www.dlsite.com/maniax/genre/list?locale=th_TH"><link rel="alternate" hreflang="vi-VN" href="https://www.dlsite.com/maniax/genre/list?locale=vi_VN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DLsite"><meta property="og:image" content="https://www.dlsite.com/modpub/images/web/home/summary_large_image_ja_jp.png"><meta property="og:title" content="Lista de gêneros: O &quot;DLsite Doujin R18&quot; é o melhor site para baixar doujinshi, jogos doujin, vozes doujin e ASMR."/><meta property="og:description" content="O &quot;DLsite Doujin R18&quot; é uma loja de downloads de doujinshi, jogos doujin e obras de voz/ASMR doujin. É possível baixar e aproveitar imediatamente seus produtos preferidos! O site é atualizado diariamente, então é certeza que você vai encontrar o que procura. Bem-vindo ao maior site de vendas on-line de conteúdo 2D do Japão - DLsite! - Lista de gêneros"><meta property="og:type" content="article"><meta property="og:site_name" content="DLsite"><script>document.documentElement.dataset.adultCheckEverySession = '1';</script><script>(() => {if (!/recommend_device_id=/.test(document.cookie)) {const device_id = Math.floor(Math.random() * 9000000000 + 1000000000) + '.' + Math.floor(Date.now() / 1000);document.cookie = `recommend_device_id=${device_id}; domain=.dlsite.com; path=/; max-age=63072000`;}})();</script><!-- A/BテストツールVWOの検証期間中設定 -->
+<!-- Start VWO Async SmartCode -->
+<link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+<script type='text/javascript' id='vwoCode'>
+window._vwo_code || (function() {
+var account_id=855141,
+version=2.0,
+settings_tolerance=2000,
+hide_element='body',
+hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+/* DO NOT EDIT BELOW THIS LINE */
+f=false,w=window,d=document,v=d.querySelector('#vwoCode'),cK='_vwo_'+account_id+'_settings',cc={};try{var c=JSON.parse(localStorage.getItem('_vwo_'+account_id+'_config'));cc=c&&typeof c==='object'?c:{}}catch(e){}var stT=cc.stT==='session'?w.sessionStorage:w.localStorage;code={use_existing_jquery:function(){return typeof use_existing_jquery!=='undefined'?use_existing_jquery:undefined},library_tolerance:function(){return typeof library_tolerance!=='undefined'?library_tolerance:undefined},settings_tolerance:function(){return cc.sT||settings_tolerance},hide_element_style:function(){return'{'+(cc.hES||hide_element_style)+'}'},hide_element:function(){return typeof cc.hE==='string'?cc.hE:hide_element},getVersion:function(){return version},finish:function(){if(!f){f=true;var e=d.getElementById('_vis_opt_path_hides');if(e)e.parentNode.removeChild(e)}},finished:function(){return f},load:function(e){var t=this.getSettings(),n=d.createElement('script'),i=this;if(t){n.textContent=t;d.getElementsByTagName('head')[0].appendChild(n);if(!w.VWO||VWO.caE){stT.removeItem(cK);i.load(e)}}else{n.fetchPriority='high';n.src=e;n.type='text/javascript';n.onerror=function(){_vwo_code.finish()};d.getElementsByTagName('head')[0].appendChild(n)}},getSettings:function(){try{var e=stT.getItem(cK);if(!e){return}e=JSON.parse(e);if(Date.now()>e.e){stT.removeItem(cK);return}return e.s}catch(e){return}},init:function(){if(d.URL.indexOf('__vwo_disable__')>-1)return;var e=this.settings_tolerance();w._vwo_settings_timer=setTimeout(function(){_vwo_code.finish();stT.removeItem(cK)},e);var t=d.currentScript,n=d.createElement('style'),i=this.hide_element(),r=t&&!t.async&&i?i+this.hide_element_style():'',c=d.getElementsByTagName('head')[0];n.setAttribute('id','_vis_opt_path_hides');v&&n.setAttribute('nonce',v.nonce);n.setAttribute('type','text/css');if(n.styleSheet)n.styleSheet.cssText=r;else n.appendChild(d.createTextNode(r));c.appendChild(n);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&vn='+version)}};w._vwo_code=code;code.init();})();
+</script>
+<!-- End VWO Async SmartCode -->
+<link rel="stylesheet" href="/css/reset.css?1798620878" type="text/css" id="reset" />
+<link rel="stylesheet" href="/css/default.css?1798620878" type="text/css" id="default" />
+<link rel="stylesheet" href="/css/layout_2col.css?1798620878" type="text/css" id="layout_2col" />
+<link rel="stylesheet" href="/css/common.css?1798620878" type="text/css" id="common" />
+<link rel="stylesheet" href="/css/switch.css?1798620878" type="text/css" id="switch" />
+<link rel="stylesheet" href="/css/suggest.css?1798620878" type="text/css" id="suggest" />
+<link rel="stylesheet" href="/css/header_campaign_banner.css?1798620878" type="text/css" id="header_campaign_banner" />
+<link rel="stylesheet" href="/modpub/universal/css/universal.css?" type="text/css" id="universal" />
+<link rel="stylesheet" href="/css/search_details.css?1798620878" type="text/css" id="search_details" />
+<script type="text/javascript" src="/js/libs/libraries-pack.js?1798181714"></script>
+<script type="text/javascript" src="/js/dlsite_util.js?1798181710"></script>
+<script type="text/javascript" src="/js/slide_menu.js?1798181715"></script>
+<script type="text/javascript" src="/js/dlsite_suggest.js?1798181714"></script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'}); var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-NTSRG2');</script>
+<!-- End Google Tag Manager -->
+
+</head><body class="style_maniax t_male">
+<style>
+html[data-adult-content-restriction="restricted"] { visibility: hidden; }
+html[data-adult-content-restriction="pending"] #index2_container,
+html[data-adult-content-restriction="pending"] #container_touch_index,
+html[data-adult-content-restriction="pending"] #container,
+html[data-adult-content-restriction="pending"] .l-eisysGroupHeader { -webkit-filter: blur(15px); }
+</style>
+<script>
+(function(){
+$.extend({
+  useAdultcheck: false,
+  importAdultcheck: function(){
+    if ($.useAdultcheck) return;
+    $.useAdultcheck = true;
+    // adultcheck.js は非同期で読み込まれるため、描画前のここで隠しておく。移動とぼかしの解除は adultcheck.js が行う
+    // 古いクエリで dlsite_util.js を読むページでは関数が無いことがある。例外で adultcheck.js の読み込みまで止めない
+    if (!dlsite.avoidAdultCheck && typeof dlsite.isAdultContentRestricted === 'function') {
+      var restricted = dlsite.isAdultContentRestricted();
+      if (restricted !== false) {
+        document.documentElement.dataset.adultContentRestriction = restricted ? 'restricted' : 'pending';
+      }
+    }
+    var s = document.createElement('script');
+    s.src = '/js/adultcheck.js?1798181714';
+    s.defer = true;
+    // 読み込めないと判定中のぼかしを外す処理も動かない。年齢確認ポップアップも出ない状態なので、ぼかしだけ残さない
+    s.onerror = function(){
+      if (document.documentElement.dataset.adultContentRestriction === 'pending') {
+        delete document.documentElement.dataset.adultContentRestriction;
+      }
+    };
+    document.querySelector('head').appendChild(s);
+  }
+});
+if ((dlsite.isAdult() && dlsite.getId() !== 'circle' && !(dlsite.isFemale() && dlsite.isBooks())) || dlsite.forceAdultCheck) {
+  $.importAdultcheck();
+}
+})();
+</script>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTSRG2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div data-vue-component="header-banner" data-vue-async="true" data-section_name="campaign_header_banner" data-ga4-ref="campaign_header_banner">
+    <div v-if="loading"></div>
+    
+  <div v-else-if="is_show_frame" :class="style" class="hd_cp_banner" v-cloak>
+    <ul class="cp_bn_list">
+      <li v-for="campaign in campaigns" class="cp_bn_item" :data-ab-test="campaign.abTest" :style="{'background-color': campaign.mainColor}">
+        <a :href="campaign.url" :target="campaign.option.includes('target_blank') ? 'blank' : null">
+          <div class="cp_bn_inner">
+            <div class="cp_bn_reminder" v-if="campaign.isShowLimit" :class="{blank: !campaign.isShowLimit}" :style="{'background-color': campaign.periodBgColor, 'color': campaign.periodTextColor}">
+              <div class="cp_bn_reminder_content" v-html="campaign.period"></div>
+            </div>
+            <div class="cp_bn"><img :src="campaign.img" :alt="campaign.alt"></div>
+            <div
+              class="cp_bn_work"
+              v-if="campaign.outline"
+              v-html="campaign.outline"
+              :style="{'background-color': campaign.periodBgColor}"
+            >
+            </div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+</div><div data-vue-component="global-notice-modal" v-cloak></div>
+
+
+<div data-vue-component="header-locale-suggest-dialog" data-vue-async="true"></div>
+
+<div data-vue-component="ie-alert" v-cloak></div><!-- container --><div id="container"><div id="top_header"></div><!-- header --><div id="header"><header class="l-header" data-vue-component="header" data-search-category="">
+  <div class="headerCore">
+    <div class="headerCore_top" data-ga4-ref="header_menu">
+      <div class="headerCore_top_item">
+        <p class="header_description">
+                                    Escolha o DLsite para Doujinshi / Jogos Doujin / Áudio Doujin e ASMR                              </p>
+      </div>
+      <div class="headerCore_top_item">
+                <ul v-if="isMemberLogin" v-cloak class="login_information">
+          <li class="login_information_item type_point">
+            <a href="https://www.dlsite.com/maniax/mypage/point" class="coupon_text">
+            Pontos<span class="number" v-text="point_str" data-component="point-balance-text">-</span>pt
+            </a>
+          </li>
+          <li class="login_information_item type_coupon" :class="{ 'is-active': noticeCoupons.length, 'singular-number': coupons.length === 1 }">
+            <a href="https://www.dlsite.com/maniax/mypage/coupon/list" class="coupon_text">Cupom<span class="number" v-text="coupons.length">-</span>páginas</a>
+          </li>
+        </ul>
+                <header_locale class="header_dropdown_nav type_language">
+          <div class="header_dropdown_nav_Link">Language</div>
+        </header_locale>
+                        <header_service class="header_dropdown_nav type_service">
+          <div class="header_dropdown_nav_Link">Serviços relacionados</div>
+        </header_service>
+              </div>
+    </div>
+
+    <div class="headerCore-sub" data-ga4-ref="header">
+                      <a href="https://www.dlsite.com/maniax/" class="logo">
+                    <img src="/images/web/common/logo/pc/logo-dlsite-r18.png" alt="DLsite R18" width="132" height="25">
+                  </a>
+                    <!-- 検索 -->
+              <div class="globalSearch" :class="{active: isFocus}">
+          <form class="globalSearch-form" action="https://www.dlsite.com/maniax/fs" method="post">
+            <input name="_qf__fulltext_search" type="hidden" value="">
+            <input name="_layout" type="hidden" value="fs">
+            <input name="_site" type="hidden" value="maniax">
+            <input name="_form_id" type="hidden" value="FulltextSearchProductForm">
+            <input name="_view" type="hidden" value="input">
+            <input name="from" type="hidden" value="fs.header" id="header_search_from">
+            <input name="ana_flg" type="hidden" value="all">
+
+                                        <input type="hidden" name="site_category" :value="selected" v-if="!/drama$/.test(selected)">
+                            <input type="hidden" name="work_category" :value="'drama'" v-if="/drama$/.test(selected)">
+                            <input type="hidden" name="work_category" :value="'all'" v-if="site.gender === 'female' && !selected">
+                            <input type="hidden" name="is_tl"  :value="1" v-if="/^girls/.test(selected)">
+              <input type="hidden" name="is_bl"  :value="1" v-if="/^bl/.test(selected)">
+              <input type="hidden" name="is_gay" :value="1" v-if="/^bl/.test(selected)">
+            
+                        <div class="globalSearchSelect">
+              <div class="globalSearchSelect-lable">
+                <span v-text="selectedSearchCategory">Todos</span>
+              </div>
+              <select v-model="selected" class="globalSearchSelect-list is-active">
+                <option value="">Todos</option>
+                                <option value="maniax">Doujin</option>
+                <option value="books">Quadrinhos para adultos</option>
+                <option value="pro">Jogos de garotas bonitas</option>
+                <option value="appx">Jogos para smartphones</option>
+                                              </select>
+            </div>
+                        <div class="globalSearchForm">
+              <input
+                name="keyword"
+                type="search"
+                id="search_text"
+                ref="keyword"
+                maxlength="255"
+                autocomplete="off"
+                aria-autocomplete="list"
+                                                placeholder="Pesquisa por palavras-chave (nome do produto, nome do círculo, etc.)"                @focus="isFocus = true"
+                @blur="isFocus = false"
+              >
+            </div>
+            <button id="search_button" class="globalSearchBtn" type="submit" @click="saveSelected()"><i>Pesquisar</i></button>
+          </form>
+        </div>
+        <div
+          class="globalSearchBg"
+          :class="{active: isFocus}"
+        ></div>
+        <div class="detailedSearch">
+          <a href="https://www.dlsite.com/maniax/fs">Pesquisa avançada</a>
+        </div>
+            <!-- /検索 -->
+      <!-- アイコンメニュー -->
+      <ul class="globalNav">
+        <li v-if="!isMemberLogin && !isCircleLogin" class="globalNav-item type-register" v-cloak>
+          <a href="https://www.dlsite.com/maniax/regist/user" class="icon_newRegistration_outline" data-component="register-link"><i>Registro</i></a>
+        </li>
+        <li v-if="!isMemberLogin && !isCircleLogin" class="globalNav-item type-login" v-cloak>
+          <a href="https://www.dlsite.com/maniax/login/=/skip_register/1" referrerpolicy="no-referrer-when-downgrade" class="icon_signIn_outline" data-component="login-link"><i>Fazer login</i></a>
+        </li>
+        <li v-if="isMemberLogin" class="globalNav-item type-favorite">
+          <a class="icon_favorites_outline" data-component="wishlist-link"  :href="hasUnboughtFavorites ? 'https://www.dlsite.com/maniax/mypage/wishlist/=/discount/1/order/cstart_d' : 'https://www.dlsite.com/maniax/mypage/wishlist'"><i>Favoritos</i></a><template v-if="hasUnboughtFavorites" v-cloak><a href="https://www.dlsite.com/maniax/mypage/wishlist/=/discount/1/order/cstart_d" class="notificationBadge" >Descontos disponíveis!</a></template>
+        </li>
+        <li class="globalNav-item type-cart"><a href="https://www.dlsite.com/maniax/cart" class="icon_cart_outline"><i>Carrinho</i></a><span v-if="cartActives.length" v-cloak class="cartBadge" v-text="Math.min(cartActives.length, 100)"></span></li>
+        <li v-if="isMemberLogin" class="globalNav-item type-play">
+          <a rel="noopener" href="https://play.dlsite.com/" target="_blank" v-cloak class="icon_work_view_outline"><i>Meus itens</i></a>
+        </li>
+        <!-- メンバーアカウント登録の場合　-->
+        <li v-if="isMemberLogin" class="globalNav-item type-circle" data-component="account-menu">
+          <a v-cloak class="icon_user_outline"><i>Conta</i></a>
+          <div class="dropdown_list type_account" v-cloak data-component="account-dropdown-list">
+            <div class="dropdown_list_inner">
+              <ul class="globalNav">
+                <li class="globalNav-item type-review">
+                  <a href="https://www.dlsite.com/maniax/mypage/short-review" class="icon_rate_outline">
+                    <i>Classificações / Avaliações</i>
+                  </a>
+                </li>
+                <li class="globalNav-item type-coupon">
+                  <a href="https://www.dlsite.com/maniax/mypage/coupon/list" class="icon_coupon_outline">
+                    <i>Gerenciamento de cupons</i>
+                  </a>
+                </li>
+                <li class="globalNav-item type-userbuy">
+                  <a href="https://www.dlsite.com/maniax/mypage/userbuy" class="icon_buyHistory_outline">
+                    <i>Histórico de compras</i>
+                  </a>
+                </li>
+              </ul>
+              <ul class="menu_list">
+                <li class="menu_list_item type-mypage">
+                  <a href="https://www.dlsite.com/maniax/mypage" class="link" data-component="mypage-link">
+                    <i>Minha página</i>
+                    <span v-if="mypageNotices > 0" class="count" v-cloak>{{ noticesBadge(mypageNotices) }}</span>
+                  </a>
+                  <div v-if="mypageNotices > 0" class="notice">
+                                        Você tem <span>{{ mypageNotices }} notificações importantes</span>.                  </div>
+                </li>
+                <li v-if="isCircleLogin" class="menu_list_item type-circle" v-cloak>
+                  <a href="https://www.dlsite.com/circle/" class="link">
+                    <i>Gerenciamento de círculos</i>
+                    <span v-if="circleNotices > 0" class="count" v-cloak>{{ noticesBadge(circleNotices) }}</span>
+                  </a>
+                  <div v-if="circleNotices > 0" class="notice">
+                                        Você tem <span>{{ circleNotices }} notificações importantes</span>.                  </div>
+                </li>
+                <li v-if="is_translator" class="menu_list_item" v-cloak>
+                  <a href="https://www.dlsite.com/translator/work" class="link">
+                    <i>Tradutores Unidos - Gerenciamento</i>
+                  </a>
+                </li>
+                <li class="menu_list_item">
+                  <a href="https://login.dlsite.com/user/self?lang=pt&redirect_uri=https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2F&cancel_uri=https://www.dlsite.com/maniax/" class="link" target="_blank">
+                    <i>Gerenciamento de contas</i>
+                  </a>
+                </li>
+              </ul>
+              <div class="login_account">
+                <div class="login_account_item">
+                  <p v-if="login_id" v-cloak class="account_name" data-component="account-name-text">
+                                                            <span>{{ login_id.substr(0, 30) }}{{ login_id.length > 30 ? '...' : '' }}</span>
+                                      </p>
+                </div>
+                <div class="login_account_item">
+                  <a href="https://www.dlsite.com/maniax/logout" class="logout" data-component="logout-link">Sair</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span v-if="(mypageNotices + circleNotices) > 0 " class="accountBadge" v-text="noticesBadge(mypageNotices + circleNotices)" v-cloak></span>
+        </li>
+        <!-- サークルアカウントのみ登録の場合　-->
+        <li v-if="isCircleLogin && !isMemberLogin" class="globalNav-item type-circle">
+          <a v-cloak class="icon_user_outline"><i>Conta</i></a>
+          <div class="dropdown_list type_account" v-cloak>
+            <div class="dropdown_list_inner">
+              <ul class="menu_list">
+                <li v-if="isCircleLogin" class="menu_list_item type-circle" v-cloak>
+                  <a href="https://www.dlsite.com/circle/" class="link">
+                    <i>Gerenciamento de círculos</i>
+                    <span v-if="circleNotices > 0" class="count" v-cloak>{{ noticesBadge(circleNotices) }}</span>
+                  </a>
+                  <div v-if="circleNotices > 0" class="notice">
+                                        Você tem <span>{{ circleNotices }} notificações importantes</span>.                  </div>
+                </li>
+                <li v-if="is_translator" class="menu_list_item" v-cloak>
+                  <a href="https://www.dlsite.com/translator/work" class="link">
+                    <i>Tradutores Unidos - Gerenciamento</i>
+                  </a>
+                </li>
+                <li class="menu_list_item">
+                  <a href="https://login.dlsite.com/user/self?lang=pt&redirect_uri=https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2F&cancel_uri=https://www.dlsite.com/maniax/" class="link" target="_blank">
+                    <i>Gerenciamento de contas</i>
+                  </a>
+                </li>
+              </ul>
+              <div class="login_account">
+                <div class="login_account_item">
+                  <p v-if="login_id" v-cloak class="account_name">
+                                                            <span>{{ login_id.substr(0, 30) }}{{ login_id.length > 30 ? '...' : '' }}</span>
+                                      </p>
+                </div>
+                <div class="login_account_item">
+                  <a href="https://www.dlsite.com/maniax/logout" class="logout">Sair</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span v-if="(circleNotices) > 0 " class="accountBadge" v-text="noticesBadge(circleNotices)" v-cloak></span>
+        </li>
+        <li class="globalNav-item type-guide">
+          <a href="#" class="icon_help_outline"><i>Guia</i></a>
+          <div class="dropdown_list type_guide">
+            <div class="dropdown_list_inner">
+              <ul class="menu_list">
+                <li class="menu_list_item"><a rel="noopener" href="https://www.dlsite.com/maniax/faq/=/type/user" target="_blank" class="link">Ajuda</a></li>
+                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/welcome" class="link">Para quem visita pela primeira vez</a></li>
+                                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/circle/invite" class="link">Sobre o registro de círculos</a></li>
+                                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/guide/payment" class="link">Sobre os métodos de pagamento</a></li>
+                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/mypage/aboutpoint" class="link">Sobre os pontos</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <!-- /ガイドメニュー -->
+    </div>
+
+        <div class="headerCore-main"><div class="headerCore-mainWrap">
+        <div class="headerCore-mainInner " :class="{ couponShow: isAccountLogin }" data-ga4-ref="floor_navi">
+                <ul class="floorTab type-adult" role="navigation">
+          <li class="floorTab-item type-doujin is-active"><a href="https://www.dlsite.com/maniax/">Doujin</a>       </li>
+          <li class="floorTab-item type-ebook "><a href="https://www.dlsite.com/books/">Quadrinhos para adultos</a></li>
+          <li class="floorTab-item type-com   "><a href="https://www.dlsite.com/pro/">Jogos de garotas bonitas</a>  </li>
+          <li class="floorTab-item type-app   "><a href="https://www.dlsite.com/appx/">Jogos para smartphones</a></li>
+          <li class="floorTab-item type-tool "><a href="https://www.dlsite.com/maniax/tool">Software e Materiais de produção</a></li>
+                    <li class="floorTab-item type-nijiyome"><a href="https://www.nijiyome.jp?en=dlsite&em=tab&et=maniax">Jogos online</a></li>
+        </ul>
+        
+                                                <div class="floorNavLink">
+                              <div class="floorNavLink-item type-general"><a rel="noopener" href="https://www.comipo.app/?ref_source=dlsite&amp;ref_medium=inhouse&amp;ref_campaign=dlsite&amp;ref_content=maniax_pc_navright1" target="_blank">Quadrinhos (comipo)</a></div>
+                              <div class="floorNavLink-item type-general"><a href="https://www.dlsite.com/home/">Todas as idades</a></div>
+                    <div class="floorNavLink-item type-garumani"><a href="https://www.dlsite.com/garumani/">Para mulheres (todas as idades)</a></div>
+          <div class="floorNavLink-item type-female"><a href="https://www.dlsite.com/girls/">Para mulheres (TL/BL)</a></div>
+        </div>
+              </div>
+            <div class="floorSubNav" data-ga4-ref="floor_sub_navi" data-component="floor-nav-list">
+        <div class="floorSubNav-item">
+          <ul class="headerNav">
+
+      
+                  <li class="headerNav-item"><a href="https://www.dlsite.com/maniax/" class="top">TOP</a></li>
+                        <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/game" class="game" :class="{'is-active': currentWorkTypeCategoryEquals('game')}">Jogo</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/movie" class="video" :class="{'is-active': currentWorkTypeCategoryEquals('movie')}">Vídeo</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/audio" class="voice" :class="{'is-active': currentWorkTypeCategoryEquals('audio')}">Voz / ASMR</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/comic" class="manga" :class="{'is-active': currentWorkTypeCategoryEquals('comic')}">Mangá</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/illust" class="illust" :class="{'is-active': currentWorkTypeCategoryEquals('illust')}">CG + Ilustrações</a>
+            </li>
+            <li class="headerNav-item">
+                                          <a href="                                                    https://www.dlsite.com/maniax/global-ranking                              " class="ranking">Ranking</a>
+            </li>
+            <li class="headerNav-item"><a href="https://www.dlsite.com/maniax/announce/list/day" class="announce">Próximos lançamentos</a></li>
+            <li class="headerNav-item"><a href="https://www.dlsite.com/maniax/new" class="calendar">Calendário de lançamento</a></li>
+
+                                    
+                            </ul>
+        </div>
+      </div>
+      
+    </div></div>
+      </div>
+</header>
+
+
+<script type="text/javascript">
+var loginchecked = document.getCookie('loginchecked');
+
+if (loginchecked & 1) {
+  // ユーザがログイン中の表示
+  $("li#nav_login a").attr("title", "Sair").attr("href", "https://www.dlsite.com/maniax/logout/=/type/member");
+  $("li#nav_login").attr("id", "nav_logout");
+} else {
+  // ユーザがログアウト中の表示
+//  $("li#nav_logout a").attr("title", "Fazer login").attr("href", "https://www.dlsite.com/maniax/login/=/type/member");
+//  $("li#nav_logout").attr("id", "nav_login");
+}
+</script></div><!-- /header --><!-- top_wrapper --><div id="top_wrapper">  
+<ul class="topicpath">
+  <li class="topicpath_item">
+    <a href="https://www.dlsite.com/maniax/">
+      <span>Doujin</span>
+    </a>
+  </li>
+    <li class="topicpath_item">
+    <a>
+      <span>Lista de gêneros</span>
+    </a>
+  </li>
+  </ul>
+
+<script type="application/ld+json">
+
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Doujin",
+      "item": "https://www.dlsite.com/maniax/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Lista de gêneros"
+    }
+    
+  ]
+}
+
+</script></div><!-- /top_wrapper --><!-- wrapper --><div id="wrapper" ><!-- main --><div id="main"><!-- main_inner --><div id="main_inner" ><div class="base_title_br clearfix">
+  <h1><span class="original_name">Lista de gêneros</span></h1>
+</div>
+<div class="versatility_linklist_wrapper">
+      <div class="floor_option_wrap">
+  <div class="option_tab_wrap">
+    <ul class="option_tab">
+            <li class="option_tab_item dropdown_wrap">
+        <a href="https://www.dlsite.com/home/genre/list"><h2>Todas as idades</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/home/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/soft/genre/list">Jogos para PC</a></li>
+            <li><a href="https://www.dlsite.com/app/genre/list">Jogos para smartphones</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="option_tab_item dropdown_wrap selected">
+        <a href="https://www.dlsite.com/maniax/genre/list"><h2>Adulto (R18)</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/maniax/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/books/genre/list">Quadrinhos para adultos</a></li>
+            <li><a href="https://www.dlsite.com/pro/genre/list">Jogos de garotas bonitas</a></li>
+            <li><a href="https://www.dlsite.com/appx/genre/list">Jogos para smartphones</a></li>
+          </ul>
+        </div>
+      </li>
+            <li class="option_tab_item dropdown_wrap">
+        <a href="https://www.dlsite.com/girls/genre/list"><h2>Otome / TL</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/girls/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/girls-pro/genre/list">Quadrinhos</a></li>
+            <li><a href="https://www.dlsite.com/girls-drama/genre/list">Drama CDs</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="option_tab_item dropdown_wrap">
+        <a href="https://www.dlsite.com/bl/genre/list"><h2>BL</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/bl/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/bl-pro/genre/list">Quadrinhos</a></li>
+            <li><a href="https://www.dlsite.com/bl-drama/genre/list">Drama CDs</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+<ul class="option_switch">
+    <li class="option_switch_item selected">
+    <a href="https://www.dlsite.com/maniax/genre/list"><h2>Doujin</h2></a>
+  </li>
+  <li class="option_switch_item">
+    <a href="https://www.dlsite.com/books/genre/list"><h2>Quadrinhos para adultos</h2></a>
+  </li>
+  <li class="option_switch_item">
+    <a href="https://www.dlsite.com/pro/genre/list"><h2>Jogos de garotas bonitas</h2></a>
+  </li>
+  <li class="option_switch_item">
+    <a href="https://www.dlsite.com/appx/genre/list"><h2>Jogos para smartphones</h2></a>
+  </li>
+  </ul>
+  
+      <h2 class="versatility_linklist_title">Focos / Interesses</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/073">Anime<span class="number">(13,112)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/309">Antologia<span class="number">(907)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/497">ASMR<span class="number">(47,480)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/496">Áudio binaural<span class="number">(34,516)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/063">Bunda/Quadril<span class="number">(26,656)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/516">Cenário de TRPG<span class="number">(386)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/050">Chirarismo / Espiada<span class="number">(2,715)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/517">Coleção de Replays TRPG<span class="number">(42)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/049">Com roupa<span class="number">(31,293)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/055">Comovente<span class="number">(5,670)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/515">Compilação<span class="number">(6,705)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/056">Cura<span class="number">(28,994)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/061">Depressão<span class="number">(3,655)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/064">Fetiche<span class="number">(24,651)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/057">Leve / Sem forçação<span class="number">(4,819)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/068">Linguagem obscena<span class="number">(29,377)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/518">Livro de regras TRPG<span class="number">(153)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/507">Livro técnico<span class="number">(1,245)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/066">Maníaco / Pervertido<span class="number">(33,946)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/051">Moe<span class="number">(27,459)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/069">Muito líquido branco<span class="number">(28,425)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/509">Obras 3D<span class="number">(17,849)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/070">Orgasmos sucessivos<span class="number">(25,655)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/052">Pegando fogo / Queimando<span class="number">(3,131)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/062">Pernas<span class="number">(5,694)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/502">Personagem principal masculino<span class="number">(8,397)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/060">Perspectiva feminina<span class="number">(13,047)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/431">Pixelado<span class="number">(3,376)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/432">Protagonista feminina<span class="number">(17,915)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/510">RPG Maker<span class="number">(6,718)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/640">RPGBakin<span class="number">(534)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/065">Seios<span class="number">(89,050)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/433">Sem reviravoltas<span class="number">(15,763)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/058">Todos Felizes<span class="number">(13,017)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/311">Toque / Tato<span class="number">(6,033)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/512">Touhou Project<span class="number">(7,586)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/508">TRPG<span class="number">(5,071)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/312">Vestindo / Trocando de roupa<span class="number">(3,033)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/071">Vista em corte transversal<span class="number">(17,838)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/513">VTuber<span class="number">(7,415)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/533">戦闘エロ<span class="number">(2,598)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Itens / Ferramentas</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/263">Brinquedos<span class="number">(14,801)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/262">Chicote / Corda / Vela<span class="number">(2,507)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/256">Coleiras / Correntes / Amarras<span class="number">(12,569)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/265">Drogas<span class="number">(4,760)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/257">Ferramentas / Objetos estranhos<span class="number">(8,148)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/299">Fralda<span class="number">(1,379)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/266">Loção<span class="number">(2,782)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/258">Meias<span class="number">(1,601)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/255">Óculos<span class="number">(7,962)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/260">Piercings / Acessórios<span class="number">(2,465)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Personagens</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/222">Amigo de infância<span class="number">(9,515)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/231">Anfitrião(ã) / Acompanhante<span class="number">(38)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/237">Anjo / Demônio<span class="number">(3,817)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/409">Artista / Ídolo / Modelo<span class="number">(6,262)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/230">Assalariado<span class="number">(480)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/411">Atleta / Esportista<span class="number">(2,442)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/424">Chefe<span class="number">(1,035)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/281">Colega de classe / Colega de trabalho<span class="number">(6,670)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/419">Delinquente / Hoodlum<span class="number">(1,748)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/235">Elfo / Fada<span class="number">(6,876)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/224">Enfermeiro(a) escolar<span class="number">(592)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/219">Esposa<span class="number">(24,804)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/412">Estrangeiro(a)<span class="number">(1,209)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/239">Fantasma<span class="number">(1,730)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/215">Filha<span class="number">(2,601)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/415">Gal / Gyaru<span class="number">(11,894)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/242">Garota de classe alta<span class="number">(4,539)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/240">Garota Mágica<span class="number">(7,198)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/223">Gêmeos<span class="number">(1,863)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/233">Guerreiro<span class="number">(5,716)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/269">Heroína metamórfica<span class="number">(8,758)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/248">Intelectual<span class="number">(331)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/315">Irmã biológica mais velha<span class="number">(3,055)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/212">Irmã mais Nova<span class="number">(12,809)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/275">Irmão mais novo<span class="number">(1,019)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/274">Irmão mais velho<span class="number">(832)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/268">Irmãs<span class="number">(3,874)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/251">Kemo / Animalização / Transformação<span class="number">(4,080)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/505">Kunoichi (Garota ninja)<span class="number">(1,904)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/405">Lutador / Guerreiro<span class="number">(2,437)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/216">Madrasta / Sogra<span class="number">(1,773)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/209">Maduros(as)<span class="number">(8,698)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/213">Mãe<span class="number">(11,161)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/241">Mago / Bruxa<span class="number">(4,868)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/225">Médica mulher<span class="number">(977)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/214">Meia-irmã mais nova<span class="number">(2,006)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/217">Meia-irmã mais velha<span class="number">(1,599)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/206">Menina<span class="number">(40,954)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/210">Menino<span class="number">(7,712)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/288">Mestre e servo<span class="number">(1,750)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/293">Mordomo<span class="number">(273)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/218">Mulher madura / MILF<span class="number">(12,764)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/413">Mulherengo / Playboy<span class="number">(396)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/317">Não-Humana / Monster Girl<span class="number">(11,768)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/246">Natural / Distraído<span class="number">(1,088)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/220">Oneesan / Garota mais velha / Irmã mais velha<span class="number">(22,898)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/303">Otoko no ko (garoto afeminado)<span class="number">(10,641)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/276">Pai<span class="number">(601)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/249">Personificação<span class="number">(1,419)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/221">Pessoa casada<span class="number">(2,323)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/284">Polícia / Detetive<span class="number">(1,203)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/227">Professor<span class="number">(2,658)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/226">Professora mulher<span class="number">(6,048)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/208">Puni / Fofinhas<span class="number">(4,610)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/416">Puta / Vadia<span class="number">(8,703)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/234">Rainha / Princesa<span class="number">(4,652)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/254">Robô / Androide<span class="number">(3,117)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/232">Secretária<span class="number">(5,923)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/283">Seme arrogante (ativo)<span class="number">(76)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/290">Seme frio / distante (ativo)<span class="number">(681)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/287">Seme inseguro / fraco (ativo)<span class="number">(117)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/279">Seme mais Jovem (ativo)<span class="number">(1,722)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/211">Shota / Novinho<span class="number">(15,568)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/506">Súcubo / Incubus<span class="number">(8,602)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/423">Tio / Padrasto<span class="number">(782)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/401">Trabalhador físico<span class="number">(85)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/244">Travesti<span class="number">(1,317)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/282">Uke assertivo (passivo)<span class="number">(595)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/278">Uke esforçado (passivo)<span class="number">(197)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/292">Uke frio / distante (passivo)<span class="number">(539)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/291">Uke maduro (passivo)<span class="number">(175)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/289">Uke sedutor (passivo)<span class="number">(962)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/286">Uke travesso (passivo)<span class="number">(77)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/285">Veterano / Novato (no trabalho, na escola, etc.)<span class="number">(6,834)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/486">Viúvo<span class="number">(989)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/272">Yakuza (máfia) / Gangster<span class="number">(415)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/316">Yandere (afetuoso e psicótico)<span class="number">(2,562)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/243">Youkai<span class="number">(2,867)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/414">Zumbi<span class="number">(686)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/660">ダウナー<span class="number">(947)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Fantasias / Vestuário / Profissão</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/092">Avental<span class="number">(1,289)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/087">Bondage<span class="number">(2,549)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/093">Borracha / Látex<span class="number">(1,789)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/083">Calcinhas<span class="number">(3,509)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/107">Cinta-liga<span class="number">(638)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/099">Coelhinha<span class="number">(3,820)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/086">Cosplay<span class="number">(7,931)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/111">Crossdressing como Mulher<span class="number">(6,736)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/078">Empregada doméstica<span class="number">(11,844)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/079">Enfermeira<span class="number">(3,163)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/098">Garçonete<span class="number">(927)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/096">Irmã / Freira<span class="number">(3,757)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/091">Kimono / Roupas japonesas<span class="number">(5,436)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/100">Leggings<span class="number">(1,077)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/094">Leotard / Collant<span class="number">(2,866)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/085">Lolita gótica<span class="number">(930)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/104">Maiô escolar<span class="number">(5,877)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/319">Médico<span class="number">(355)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/102">Meias / Meias-Calças<span class="number">(3,605)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/101">Meias até o joelho<span class="number">(3,275)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/080">Miko / Virgem religiosa<span class="number">(4,076)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/090">Minissaia<span class="number">(2,092)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/318">Presidente da empresa<span class="number">(144)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/082">Roupa íntima<span class="number">(5,806)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/088">Shorts de ginástica (buruma)<span class="number">(3,859)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/105">Terno<span class="number">(1,620)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/077">Traje de banho<span class="number">(11,883)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/075">Uniforme de marinheiro<span class="number">(11,381)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/081">Uniforme militar<span class="number">(1,180)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Situações / Preferências</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/027">Amor adolescente<span class="number">(727)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/032">Amor puro<span class="number">(17,241)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/004">Amorzinho / Docinho<span class="number">(65,473)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/003">Ao ar livre<span class="number">(11,071)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/037">Boys' Love (Amor entre garotos)<span class="number">(652)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/644">BSS<span class="number">(552)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/034">Campo de batalha<span class="number">(1,401)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/014">Casais Românticos<span class="number">(11,583)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/007">Comédia<span class="number">(11,432)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/455">Comédia romântica / Romcom<span class="number">(5,955)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/013">Comovente<span class="number">(16,999)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/448">Conquista / Sedução<span class="number">(9,573)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/006">Decadência / Corrupção/ Imoralidade<span class="number">(19,127)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/300">Devorando / Engolindo<span class="number">(2,951)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/028">Diferença de idade<span class="number">(8,044)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/033">Efebofilia (Shonen-ai)<span class="number">(1,269)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/002">Escritório / Local de trabalho<span class="number">(4,617)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/011">Esportes<span class="number">(2,187)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/016">Fantasia<span class="number">(35,009)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/250">Feminização<span class="number">(6,493)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/010">Ficção científica<span class="number">(6,361)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/504">Garota mais velha x Rapaz mais jovem<span class="number">(14,940)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/046">Harém<span class="number">(13,626)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/017">Histórico / Épico<span class="number">(2,318)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/447">Indústria do Sexo / Soapland<span class="number">(6,053)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/012">Luta / Artes Marciais<span class="number">(5,828)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/029">Magia<span class="number">(4,361)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/009">Militar<span class="number">(1,348)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/298">Mistério<span class="number">(1,251)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/438">Morando como casal/família<span class="number">(2,553)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/031">Morando juntos<span class="number">(2,574)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/245">Mudança de sexo (transexual)<span class="number">(8,299)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/441">Não-ficção / História real<span class="number">(7,509)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/026">Ocultismo<span class="number">(2,976)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/442">Ouvidos / Limpando os ouvidos<span class="number">(7,756)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/444">Parada no tempo<span class="number">(1,402)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/445">Petrificação<span class="number">(887)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/005">Piada<span class="number">(11,410)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/443">Possessão<span class="number">(1,557)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/437">Primeira vez<span class="number">(8,924)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/446">Prostituição/ Encontro pago<span class="number">(7,317)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/526">Rendição ao prazer<span class="number">(18,182)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/020">Rivalidade Feminina<span class="number">(2,620)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/015">Sério<span class="number">(5,460)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/022">Suspense<span class="number">(1,297)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/019">Terror<span class="number">(3,924)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/048">Traição (Netorare/traído)<span class="number">(29,939)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/302">Traição (Netori/traidor)<span class="number">(14,692)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/440">Traição / Adultério<span class="number">(8,757)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/301">Trem<span class="number">(2,707)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/059">Tsundere (sério por fora, carinhoso por dentro)<span class="number">(5,067)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/035">Urina / Xixi<span class="number">(10,312)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/008">Vida cotidiana / Rotina<span class="number">(22,908)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/024">Violência<span class="number">(2,742)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/047">Yaoi<span class="number">(287)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/158">Yuri / Girls' Love<span class="number">(14,518)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/534">ショタおね<span class="number">(1,501)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/645">スワッピング<span class="number">(155)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/659">マッサージ<span class="number">(1,247)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/643">人格排泄<span class="number">(262)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/664">女性間接触<span class="number">(131)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/529">寝取らせ<span class="number">(2,281)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/661">常識改変<span class="number">(1,307)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/642">感覚遮断<span class="number">(155)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/648">淫紋<span class="number">(757)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/636">添い寝<span class="number">(1,341)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/663">男性間接触<span class="number">(55)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/639">睡眠導入<span class="number">(727)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/530">逆NTR<span class="number">(1,600)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/532">逆アナル<span class="number">(2,958)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Ações / Tendências sexuais</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/323">Ahegao / Cara de prazer<span class="number">(26,058)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/160">Anal<span class="number">(40,734)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/463">Bissexual<span class="number">(44)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/137">Bondage sexual<span class="number">(6,605)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/138">Boquete / Felação<span class="number">(89,925)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/133">Botando ovos<span class="number">(3,072)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/527">Brincando com o clitóris<span class="number">(6,166)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/126">Bukkake<span class="number">(23,815)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/153">Cócegas<span class="number">(3,300)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/501">Ejaculação feminina<span class="number">(17,291)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/128">Ejaculação interna<span class="number">(171,799)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/488">Ejaculação na boca<span class="number">(17,399)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/127">Ejaculação no rosto<span class="number">(9,146)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/148">Enema<span class="number">(5,461)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/489">Engolindo esperma<span class="number">(9,291)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/295">Erotismo Softcore<span class="number">(2,967)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/165">Esticando / Expandindo<span class="number">(3,743)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/143">Exibicionismo<span class="number">(17,160)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/155">Filmagem / Foto clandestina<span class="number">(2,405)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/270">Gekokujo (os subalternos dominam os superiores)<span class="number">(848)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/524">Gemidos<span class="number">(19,353)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/129">Gravidez / Engravidar<span class="number">(29,257)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/156">Homem submisso<span class="number">(37,925)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/119">Homens gays<span class="number">(4,084)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/144">Humilhação Verbal<span class="number">(24,143)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/487">Irrumatio / Oral forçado<span class="number">(11,058)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/130">Leite materno<span class="number">(12,859)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/118">Lesbianismo<span class="number">(20,619)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/500">Língua no ouvido<span class="number">(21,268)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/135">Masturbação<span class="number">(37,706)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/125">Masturbação com os pés<span class="number">(9,432)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/514">Masturbação guiada<span class="number">(11,812)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/325">Moral Corrompida<span class="number">(6,051)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/117">Negação sexual erótica<span class="number">(1,197)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/142">Obsceno / Safado<span class="number">(24,785)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/116">Orgia<span class="number">(30,306)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/464">Palmada / Espancamento<span class="number">(3,449)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/132">Parto<span class="number">(6,146)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/152">Provocação<span class="number">(11,647)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/523">Provocação do mamilo<span class="number">(13,925)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/124">Punheta<span class="number">(33,453)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/146">Restrição física<span class="number">(22,380)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/145">Sexo ao ar livre<span class="number">(6,545)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/123">Sexo consensual<span class="number">(15,584)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/112">Sexo convencional<span class="number">(11,627)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/122">Sexo nos mamilos<span class="number">(44,306)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/136">SM<span class="number">(15,472)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/503">Sussurro<span class="number">(17,993)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/162">Tentáculos<span class="number">(24,602)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/131">Tirando leite / Ordenhando<span class="number">(5,880)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/461">Uretra<span class="number">(1,520)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/159">Urina / Xixi<span class="number">(20,312)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/149">Vergonha / Humilhação<span class="number">(30,934)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/637">キス<span class="number">(4,054)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/641">ゲップ<span class="number">(463)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/646">亀頭責め<span class="number">(652)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/528">本番なし<span class="number">(8,992)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/638">耳ふー<span class="number">(877)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/647">膨乳<span class="number">(528)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Aparência / Características físicas</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/166">Cabelo curto (homem)<span class="number">(8,439)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/170">Cabelo loiro<span class="number">(13,653)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/167">Cabelo longo<span class="number">(10,605)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/171">Cabelo preto<span class="number">(15,242)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/187">Corpo sem curvas (tsurupeta)<span class="number">(11,418)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/196">Dialeto (Língua)<span class="number">(1,132)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/190">Futanari / Hermafrodita<span class="number">(22,197)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/197">Garota masculina<span class="number">(2,250)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/194">Gigantificação<span class="number">(1,664)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/473">Gordinho / Gordo<span class="number">(2,292)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/192">Homem virgem<span class="number">(5,826)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/178">Magro / Esguio<span class="number">(6,143)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/185">Mamilos / Aréolas<span class="number">(9,095)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/186">Mulher grávida<span class="number">(14,165)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/193">Mulher virgem<span class="number">(23,872)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/181">Musculoso<span class="number">(3,283)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/176">Orelhas de animais<span class="number">(7,700)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/175">Orelhas de gato<span class="number">(4,447)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/321">Pele Bronzeada / Queimada<span class="number">(12,001)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/189">Pelos púbicos / Pelos nas axilas<span class="number">(10,026)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/191">Pênis grande<span class="number">(8,673)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/177">Pessoa alta<span class="number">(3,993)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/322">Prepúcio / Fimose<span class="number">(3,070)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/173">Rabo de cavalo<span class="number">(5,954)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/174">Rabo de cavalo duplo (maria-chiquinha)<span class="number">(9,826)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/182">Seios grandes<span class="number">(121,792)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/184">Seios múltiplos / gigantes / monstruosos<span class="number">(2,311)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/183">Seios pequenos<span class="number">(19,900)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/198">Sem expressão / Cara de morto(a)<span class="number">(2,382)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/188">Sem pelos púbicos<span class="number">(15,550)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/179">Voluptuosa / Gordinha<span class="number">(21,495)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Violência/ Mania</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/199">Bizarro / Excêntrico<span class="number">(2,647)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/161">Escatologia<span class="number">(12,657)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/202">Fisting / Sexo com o pulso<span class="number">(1,301)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/205">Loucura<span class="number">(3,230)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/200">Modificação corporal<span class="number">(6,231)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/313">Ryona / Violência<span class="number">(7,821)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/204">Sangue / Hemorragia<span class="number">(2,850)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/203">Sexo nos mamilos<span class="number">(1,738)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/484">Soco no estômago<span class="number">(2,675)</span></a>
+        </li>
+            </ul>
+    
+  
+      <div class="contents_bottom">
+  <div class="contents_bottom_inner">
+        <p class="contents_bottom_headline">Sobre o DLsite</p>
+    <div class="contents_bottom site_info">
+      <p>O DLsite é um site de download de conteúdos 2D especializado em doujinshi, mangá, jogos de garotas bonitas e muito mais.</p>
+      <p>Aproveite uma variedade de conteúdos tanto para PCs quanto para smartphones!</p>
+      <p>Todos os dias são adicionados novos produtos!</p>
+    </div>
+      </div>
+</div>
+  </div></div><!-- /main_inner --></div><!-- /main --></div><!-- /wrapper --><!-- left --><div id="left" ><div id="left_favorite_fl_module" class="left_module arrow type_search" style="display: none;" data-section_name="left_followlist" data-ga4-ref="left_followlist">
+  <h3 id="slide_follow_list" class="__slide_menu"><span class="slide_title_2 follow_list type_white">Lista de seguidos</span></h3>
+  <div class="left_module_content">
+    <ul id="left_favorite_followlist" class="list_content_text"></ul>
+    <div class="left_module_content_inner">
+      <div class="edit_box">
+        <div class="n_edit"><a href="https://www.dlsite.com/maniax/mypage/followlist">Editar</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="left_favorite_sw_module" class="left_module arrow type_search" style="display: none;" data-section_name="left_searchwords" data-ga4-ref="left_favorite">
+  <h3 id="slide_searchwords" class="__slide_menu"><span class="slide_title_2 save_search type_white">Condições de pesquisa salvas</span></h3>
+  <div class="left_module_content">
+    <ul id="left_favorite_searchwords" class="list_content_text"></ul>
+    <div class="left_module_content_inner">
+      <div class="edit_box">
+        <div class="n_edit">
+          <a href="https://www.dlsite.com/maniax/mypage/mygenre">Editar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+//<!CDATA[
+
+(function($){
+    "use strict";
+    var loginchecked = document.getCookie('loginchecked');
+    var sid = document.getCookie('iom_' + dlsite.getLang());
+
+    if (loginchecked === '1' || loginchecked === '3'){
+      $.each([
+        {
+          url:'https://www.dlsite.com/maniax/left/favorite/content/=/type/followlist',
+          html_key: 'FOLLOWLIST_CACHE_HTML',
+          expire_key: 'FOLLOWLIST_CACHE_EXPIRE',
+          $target: $('#left_favorite_followlist'),
+          $container: $('#left_favorite_fl_module'),
+          sid: sid,
+          lang: 'jp'
+        },
+        {
+          url:'https://www.dlsite.com/maniax/left/favorite/content/=/type/searchwords',
+          html_key: 'SEARCHWORDS_CACHE_HTML',
+          expire_key: 'SEARCHWORDS_CACHE_EXPIRE',
+          $target: $('#left_favorite_searchwords'),
+          $container: $('#left_favorite_sw_module'),
+          sid: sid,
+          lang: 'jp'
+        }
+      ], function(i, options){
+          var cache = _.clone($.mygenre_cache, true);
+          cache.init(options);
+          cache.$target.bind('loaded', function(e){
+            if ($(e.target).find('.list_content').length) {
+              cache.$container.show();
+              cache.initializeSlideMenus($(e.target).find('__slide_menu'));
+            }
+          });
+          cache.get();
+      });
+    }
+})(jQuery);
+
+//]]>
+</script>
+  
+<div class="left_module type_search arrow" id="lm_search" data-section_name="left_search" data-ga4-ref="left_search">
+  <h3>Procurar produtos Doujin</h3>
+
+  <div class="left_module_content">
+
+    <div class="list_content">
+      <ul class="list_content_text type-icon">
+                  <li class="list_content_text_item"><a class="coin" href="https://www.dlsite.com/maniax/works/lowprice/=/order/review_d">Menos de 500 JPY</a></li>
+          <li class="list_content_text_item"><a class="free" href="https://www.dlsite.com/maniax/fsr/=/work_category/doujin/is_free/1/exclude_work_type/vcm/order/release_d/per_page/100">Produtos gratuitos</a></li>
+                      <li class="list_content_text_item"><a class="minhon" href="https://www.dlsite.com/maniax/works/translation">Tradutores Unidos</a></li>
+              </ul>
+    </div>
+
+    <div id="slide_worktype" class="list_head"><h4><span class="slide_title">Formato do produto</span></h4></div>
+    <div class="list_content">
+      <ul class="list_content_text">
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type_category/game/work_category/doujin/from/left_pain.work_type">Jogo</a>
+          <ul class="list_content_indent">
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/RPG/work_category/doujin/from/left_pain.work_type">RPG</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/ACN/work_category/doujin/from/left_pain.work_type">Ação</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/SLN/work_category/doujin/from/left_pain.work_type">Simulação</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/ADV/work_category/doujin/from/left_pain.work_type">Aventura</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/STG/work_category/doujin/from/left_pain.work_type">Tiroteio</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type%5B0%5D/DNV/work_type%5B1%5D/QIZ/work_type%5B2%5D/ETC/work_type%5B3%5D/TBL/work_type%5B4%5D/TYP/work_type%5B5%5D/PZL/work_category/doujin/from/left_pain.work_type">Jogos diversos</a></li>
+          </ul>
+        </li>
+
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/MNG/work_category/doujin/from/left_pain.work_type">Mangá</a></li>
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/ICG/work_category/doujin/from/left_pain.work_type">CG + Ilustrações</a></li>
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/MOV/work_category/doujin/from/left_pain.work_type">Vídeos</a></li>
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/SOU/work_category/doujin/from/left_pain.work_type">Voz / ASMR</a></li>
+                
+      </ul>
+      <div class="link_list_item"><a href="https://www.dlsite.com/maniax/worktype/list">Pesquisar outros formatos</a></div>
+    </div>
+
+    <div id="slide_keyword" class="list_head"><h4><span class="slide_title">Gênero</span></h4></div>
+    <div class="list_content">
+      <ul class="list_content_text clearfix">
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/048">Traição (Netorare) <span>(29939)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/129">Gravidez / Engravidar <span>(29257)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/156">Homem submisso <span>(37925)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/190">Futanari / Hermafrodita <span>(22197)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/303">Otoko no ko (garoto afeminado) <span>(10641)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/496">Áudio binaural <span>(34516)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/325">Moral corrompida <span>(6051)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/143">Exibicionismo <span>(17160)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/118">Lesbianismo <span>(20619)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/162">Tentáculos <span>(24602)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/317">Monster girl <span>(11768)</span></a></li>
+              </ul>
+      <div class="link_list_item"><a href="https://www.dlsite.com/maniax/genre/list">Pesquisar outros gêneros</a></div>
+    </div>
+
+    <div id="slide_event" class="list_head"><h4><span class="slide_title">Evento</span></h4></div>
+    <div class="list_content">
+      <ul class="list_content_text">
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/ana_flg/all/options/C109/from/icon.work">Comic Market 109</a></li>
+      </ul>
+    </div>
+
+    <div class="list_content_border">
+      <div class="list_head">
+        <h4>Outras seções de venda</h4>
+      </div>
+      <ul class="link_list">
+        <li class="link_list_item"><a href="https://www.dlsite.com/home/">Produtos para todas as idades</a></li>
+        <li class="link_list_item"><a href="https://www.dlsite.com/girls/">Ir para Produtos para mulheres</a></li>
+      </ul>
+    </div>
+
+  </div>
+</div></div><!-- /left --><!-- footer --><div id="footer" data-ga4-ref="footer"><div class="pagetop_block" data-ga4-ref="to_top_button">
+  <p class="pagetop"><a href="#header">Voltar ao início</a></p>
+</div>
+<div class="footer_floor_nav">
+<ul class="floor_list">
+  <li class="floor_list_item"><a href="https://www.dlsite.com">TODOS principal</a></li>
+            <li class="floor_list_item"><a href="https://www.dlsite.com/maniax/">Doujin</a></li>
+      <li class="floor_list_item"><a href="https://www.dlsite.com/books/">Quadrinhos para adultos</a></li>
+      <li class="floor_list_item"><a href="https://www.dlsite.com/pro/">Jogos de garotas bonitas</a></li>
+      <li class="floor_list_item"><a href="https://www.dlsite.com/appx/">Jogos para smartphones</a></li>
+              <li class="floor_list_item sp_switch"><a id="_touch_link" href="https://www.dlsite.com/maniax-touch/genre/list/=/locale/pt_BR" data-platform="touch">Ir para o site para smartphone</a></li>
+  </ul>
+</div>
+
+
+
+
+<div class="footer_section">
+  <div class="footer_section_inner">
+    <div class="link_list_wrap">
+      <div class="link_list_box col_2">
+                <div class="label">Sobre o DLsite</div>
+                <ul class="link_list">
+          <li class="link_list_item"><a rel="noopener" href="https://www.eisys.co.jp/company/information_en" target="_blank">Perfil da empresa</a></li>
+          <li class="link_list_item"><a rel="noopener" href="https://www.eisys.co.jp/recruit" target="_blank">Informações de recrutamento</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/user/regulations">Termos e condições</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/law">Lei relativa a transações comerciais específicas</a></li>
+                              <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/settlement">Lei relativa ao pagamento de serviços</a></li>
+                    <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/privacy">Política de privacidade</a></li>
+                    <li class="link_list_item"><a href="https://www.eisys.co.jp/cookie/policy" rel="noopener" target="_blank">Divulgação sobre regulamentos de transmissão externa de dados</a></li>
+                    <li class="link_list_item"><a href="https://www.dlsite.com/maniax/mosaic">Política de conformidade</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/copy">Direitos de autoria e acesso não autorizado</a></li>
+          <li class="link_list_item"><a href="https://2nd-rtl.com/en/policy/customer-abuse/" target="_blank" rel="noopener noreferrer">Diretrizes de conduta contra o assédio de clientes</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/banners">Sobre os links</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/sitemap">Mapa do site</a></li>
+                    <li class="link_list_item"><a href="https://www.dlsite.com/maniax/otherinformation">Outras Informações</a></li>
+                  </ul>
+      </div>
+      <div class="link_list_box">
+        <div class="label">Ajuda &amp; Guia</div>
+        <ul class="link_list">
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/welcome">Para quem visita pela primeira vez</a></li>
+          <li class="link_list_item"><a rel="noopener" href="https://cs.dlsite.com/hc/en-us" target="_blank">FAQ Perguntas mais frequentes</a></li>
+          <li class="link_list_item"><a href="https://cs.dlsite.com/hc/en-us/requests/new?ticket_form_id=1500000429921">Solicitação de produto</a></li>
+        </ul>
+      </div>
+      <div class="link_list_box">
+                <div class="label">Serviços DLsite</div>
+                <ul class="link_list">
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/circle/invite"target="_blank" rel="noopener">Ir para Como vender minhas obras</a></li>
+          <li class="link_list_item"><a rel="noopener" target="_blank" href="https://min-hon.net/en/">Tradutores Unidos</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/affiliate">Afiliados</a></li>
+          <li class="link_list_item"><a href="/maniax/mypage/setting/mail">Boletins informativos</a></li>
+          <li class="link_list_item"><a rel="noopener" href="https://play.dlsite.com/ja" target="_blank">Visualizador Web - DLsite Play</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/dlnest">Cliente PC DLsite Nest</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer_section_inner payment">
+    <div class="label">Pagamentos &amp; Pontos</div>
+    <div class="footer_payment_box">
+      <ul class="link_list">
+        <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/payment">Método de pagamento</a></li>
+        <li class="link_list_item"><a href="https://www.dlsite.com/maniax/mypage/aboutpoint">Sobre os pontos</a></li>
+        <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/payment#link_point">Como comprar pontos</a></li>
+      </ul>
+            <a href="https://www.dlsite.com/maniax/guide/payment" class="footer_payment_img">
+        <div class="img_lists">
+                    <div class="img_list_item">
+            <p class="img_list_text">Cartões de crédito</p>
+            <div class="img_list">
+                            <img loading="lazy" src="/modpub/images/web/common/payment/logo_v.png" alt="">
+                                          <img loading="lazy" src="/modpub/images/web/common/payment/logo_jcb.png" alt="JCB">
+            </div>
+          </div>
+          <div class="img_list_item">
+            <p class="img_list_text">Loja de conveniência / Net Banking</p>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_lawson.png" alt="Lawson">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_familymart.png" alt="Familymart">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_payeasy.png" alt="Pay-easy">
+            </div>
+          </div>
+          <div class="img_list_item">
+            <p class="img_list_text">Dinheiro eletrônico</p>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_redy.png" alt="Rakuten Edy">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_bitcash.png" alt="BitCash">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_famipay.png" alt="FamiPay">
+            </div>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_webmoney.png" alt="WebMoney">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_paypay.png" alt="PayPay">
+            </div>
+          </div>
+          <div class="img_list_item">
+            <p class="img_list_text">Pagamento posterior</p>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_paidy.png" alt="paidy">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_atone.png" alt="atone">
+            </div>
+                      </div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="footer_section_inner sns">
+                <div class="link_list_wrap">
+      <div class="link_list_box">
+        <div class="label">X(Twitter)</div>
+        <ul class="footer_sns">
+                                  <li class="footer_sns_item"><a rel="noopener" href="https://x.com/DLsiteGlobal" target="_blank" class="twitter_all_en">ALL</a></li>
+            <li class="footer_sns_item"><a rel="noopener" href="https://x.com/DLsiteEnglish" target="_blank" class="twitter_r18_en">R18</a></li>
+            <li class="footer_sns_item"><a rel="noopener" href="https://x.com/Hentai_Expo" target="_blank" class="twitter_expo_en">Hentai Expo</a></li>
+                              </ul>
+      </div>
+            <div class="link_list_box">
+        <div class="label">Discord</div>
+        <ul class="footer_sns">
+          <li class="footer_sns_item"><a rel="noopener" href="https://discord.com/invite/QkbHCJAAXC" target="_blank" class="discord_all_en">DISCORD</a></li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    <div class="footer_section_inner recruit">
+    <div class="label">Informações de recrutamento (recrutamento de grupos / empresas)</div>
+    <template data-vue-component="footer-recruit-links"></template>
+        <a rel="noopener" href="https://www.eisys.co.jp/recruit" class="recruit_more" target="_blank">Ir para a página de recrutamento</a>
+      </div>
+  </div>
+<div id="copyright">
+  <div class="container clearfix">
+    <div id="system">Navegador recomendado: Versão mais recente do Microsoft Edge, Safari, Chrome, Firefox (JavaScript/Cookies ativados)</div>
+    <p>&copy; DLsite</p>
+  </div>
+</div>
+
+<div data-vue-component="thumb-img-popup-in-swiper"></div>
+<div data-vue-component="thumb-img-popup-in-swiper-v2"></div></div><!-- /footer --></div><!-- /container --><div data-vue-component="myrate-dialog" v-cloak></div><!-- script_footer -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "DLsite",
+  "alternateName": "DLsite",
+  "url": "https://www.dlsite.com/"
+}
+</script>
+
+
+<script type="text/javascript" src="/vue/js/pc/vendor.js?cdn_cache=1&v=0.1.2&_=1798620914"></script>
+<script type="text/javascript" src="/vue/js/pc/app.js?cdn_cache=1&v=0.1.2&_=1798620914"></script>
+
+<script type="module" src="/vue/js/main.js"></script>
+
+
+<style>
+div.measure_tag {
+  height: 0 !important;
+  width: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  margin-top: -10000px;
+  margin-left: -10000px;
+  float: left;
+}
+</style>
+
+<div class="measure_tag"></div><!-- /script_footer --><script type="text/javascript">var contents = {"impression":[],"time":1.0967254638671875e-5};</script></body></html>

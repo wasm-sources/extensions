@@ -1,0 +1,82 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 8815089098147858609
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "Trier par",
+   "values": [
+    "Titre",
+    "Popularité",
+    "Année de publication"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": true
+   }
+  },
+  {
+   "type": "Group",
+   "name": "Statut",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "En cours",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Terminé",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "En pause",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Annulé",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Type",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Manga",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Manhwa",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Manhua",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Novel",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798823215679
+}

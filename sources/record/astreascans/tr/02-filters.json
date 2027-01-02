@@ -1,0 +1,73 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 5633388288889659853
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Sıralama",
+   "values": [
+    "Son Güncellenen",
+    "En Yeni Seri",
+    "Popüler · Haftalık",
+    "Popüler · Aylık",
+    "En Çok Okunan",
+    "En Yüksek Puan",
+    "A → Z",
+    "Z → A"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Seri Tipi",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Webtoon",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Durum",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Devam Ediyor",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Tamamlandı",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Header",
+   "name": "Türleri yüklemek için 'Sıfırla'ya dokunun"
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798823599434
+}

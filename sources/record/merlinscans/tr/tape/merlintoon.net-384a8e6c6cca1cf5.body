@@ -5,86 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<script data-cfasync="false">
-(function(){
-try{
-var w=window,d=document;
-var bag={
-f:w.fetch?w.fetch.bind(w):null,
-B:w.Blob,
-cib:w.createImageBitmap?w.createImageBitmap.bind(w):null,
-FR:w.FileReader,
-Im:w.Image,
-WM:w.WeakMap,
-fts:Function.prototype.toString,
-di:w.CanvasRenderingContext2D?w.CanvasRenderingContext2D.prototype.drawImage:null,
-gid:w.CanvasRenderingContext2D?w.CanvasRenderingContext2D.prototype.getImageData:null,
-pid:w.CanvasRenderingContext2D?w.CanvasRenderingContext2D.prototype.putImageData:null,
-stf:w.CanvasRenderingContext2D?w.CanvasRenderingContext2D.prototype.setTransform:null,
-gc:w.HTMLCanvasElement?w.HTMLCanvasElement.prototype.getContext:null,
-as:w.Element?w.Element.prototype.attachShadow:null
-};
-try{
-var ifr=d.createElement('iframe');
-ifr.style.cssText='display:none!important;width:0!important;height:0!important;border:0!important;';
-(d.head||d.documentElement).appendChild(ifr);
-var iw=ifr.contentWindow;
-if(iw){
-if(iw.Blob)bag.B=iw.Blob;
-if(iw.CanvasRenderingContext2D){
-bag.di=iw.CanvasRenderingContext2D.prototype.drawImage;
-bag.gid=iw.CanvasRenderingContext2D.prototype.getImageData;
-bag.pid=iw.CanvasRenderingContext2D.prototype.putImageData;
-bag.stf=iw.CanvasRenderingContext2D.prototype.setTransform;
-}
-if(iw.HTMLCanvasElement)bag.gc=iw.HTMLCanvasElement.prototype.getContext;
-if(iw.Element&&iw.Element.prototype.attachShadow)bag.as=iw.Element.prototype.attachShadow;
-}
-ifr.remove();
-}catch(e){}
-var used=false;
-Object.defineProperty(w,'_imipTakeN',{
-configurable:true,
-enumerable:false,
-get:function(){
-if(used)return null;
-used=true;
-try{delete w._imipTakeN;}catch(e){}
-return bag;
-}
-});
-if(w.HTMLCanvasElement){
-var origTDU=w.HTMLCanvasElement.prototype.toDataURL;
-var origTB=w.HTMLCanvasElement.prototype.toBlob;
-var poison=function(cvs){
-try{
-if(cvs&&cvs.width>=280&&cvs.height>=180&&bag.gc){
-var c=bag.gc.call(cvs,'2d');
-if(c){
-c.save();
-c.fillStyle='#111';
-c.fillRect(0,Math.floor(cvs.height*0.25),cvs.width,Math.min(180,Math.floor(cvs.height*0.4)));
-c.fillStyle='#fff';
-c.font='bold 28px sans-serif';
-c.fillText('MERLINTOON.NET',24,Math.floor(cvs.height*0.35));
-c.restore();
-}
-}
-}catch(e){}
-};
-var wTDU=function(){poison(this);return origTDU.apply(this,arguments);};
-var wTB=function(){poison(this);return origTB.apply(this,arguments);};
-try{
-Object.defineProperty(wTDU,'toString',{value:function(){return origTDU.toString();}});
-Object.defineProperty(wTB,'toString',{value:function(){return origTB.toString();}});
-}catch(e){}
-w.HTMLCanvasElement.prototype.toDataURL=wTDU;
-w.HTMLCanvasElement.prototype.toBlob=wTB;
-}
-}catch(e){}
-})();
-</script>
-            <script data-no-optimize="1">
+    <script data-no-optimize="1">
     (function() {
         const defaultMode = "dark";
         const disableToggle = true;
@@ -143,7 +64,8 @@ w.HTMLCanvasElement.prototype.toBlob=wTB;
             .init-dark-mode-pending .mode-checkbox-label .ball { transform: translateX(28px) !important; }
         
             </style>
-        <style id="im-theme-vars">
+    <script id="init-i18n-helper">window.__imI18n=function(o,e,k){try{Object.defineProperty(o,k,{configurable:true,enumerable:true,get:function(){var b=window.InitI18nBundle||{};return b[e]||{};},set:function(v){Object.defineProperty(o,k,{value:v,writable:true,configurable:true,enumerable:true});}});}catch(x){}};</script>
+    <style id="im-theme-vars">
     :root {
         --im-theme-color: #45b56a;
         --im-theme-color-rgb: 69,181,106;
@@ -160,30 +82,29 @@ w.HTMLCanvasElement.prototype.toBlob=wTB;
 <meta property="og:type" content="article" />
 <meta property="og:title" content="MerlinToon | Sayfa Bulunamadı" />
 <meta property="og:site_name" content="MerlinToon" />
-<meta property="og:image" content="https://merlintoon.net/wp-content/uploads/2026/08/merlintoonafis2.webp" />
-<meta property="og:image:secure_url" content="https://merlintoon.net/wp-content/uploads/2026/08/merlintoonafis2.webp" />
-<meta property="og:image:width" content="1731" />
-<meta property="og:image:height" content="909" />
-<meta property="og:image:type" content="image/webp" />
+<meta property="og:image" content="https://merlintoon.net/wp-content/uploads/2026/12/da155d82-dfe7-4ea5-b516-e600f064b769.png" />
+<meta property="og:image:secure_url" content="https://merlintoon.net/wp-content/uploads/2026/12/da155d82-dfe7-4ea5-b516-e600f064b769.png" />
+<meta property="og:image:width" content="1344" />
+<meta property="og:image:height" content="756" />
+<meta property="og:image:type" content="image/png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="MerlinToon | Sayfa Bulunamadı" />
-<meta name="twitter:image" content="https://merlintoon.net/wp-content/uploads/2026/08/merlintoonafis2.webp" />
+<meta name="twitter:image" content="https://merlintoon.net/wp-content/uploads/2026/12/da155d82-dfe7-4ea5-b516-e600f064b769.png" />
 <script type="application/ld+json" class="rank-math-schema-pro">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://merlintoon.net/#organization","name":"MerlinToon","sameAs":["https://www.instagram.com/merlintoon/","https://www.tiktok.com/@merlintoon_","https://discord.gg/merlintoon"]},{"@type":"WebSite","@id":"https://merlintoon.net/#website","url":"https://merlintoon.net","name":"MerlinToon","publisher":{"@id":"https://merlintoon.net/#organization"},"inLanguage":"tr"},{"@type":"BreadcrumbList","@id":"#breadcrumb","itemListElement":[{"@type":"ListItem","position":"1","item":{"@id":"https://merlintoon.net","name":"Ana Sayfa"}}]},{"@type":"WebPage","@id":"#webpage","url":"","name":"MerlinToon | Sayfa Bulunamad\u0131","isPartOf":{"@id":"https://merlintoon.net/#website"},"inLanguage":"tr","breadcrumb":{"@id":"#breadcrumb"}}]}</script>
 <!-- /Rank Math WordPress SEO eklentisi -->
 
 <link rel='dns-prefetch' href='//www.googletagmanager.com' />
-<script async type="text/javascript" src="https://s0-greate.net/p/3579254"></script>
-<script async data-cfasync="false" data-clocid="2163273" src="//renamereptiliantrance.com/on.js"></script><style id="wp-img-auto-sizes-contain-inline-css">
+<script data-cfasync="false">!function(){"use strict";for(var t=decodeURI("wd%60andp%5EjZd%5CZZQP_%5DQYUNURVWGLIECONDPP?MCIL:BI;%3C65?%3C/6:3+7%3C6313$&&$%20%20%7Bz)z&%7Czv)t%25r~s%7Dz%20p~R%7ClsliwKuelpbijp%5EAk%5Bbhg%5EcU_ZNOP.XUHOSYUNER@@JIEIMM9E9:N99A??C=@@,1C..)4((&-#+-%20%25~%7C%25yw~xv~z!xrlowijjfjjfxi%60thkb%5BZl%5CdVUVVWWf_%5EYXMLKSRQLJ%5BKCBSGOT@@CQP=%3EM%3CG;=:9DG?:11;;;*-17d-d10,.%5D&ox)$%7D%22y!rysp!q%20wk%7Botr21@@CTSB?Y%22%227&%25%5E#44444444444444444444444444::::::::::::::::::::::::::NNNNNNNNNN%22t+e%20%25qu%5Czsw%7CzC+mg?%5D.'aliwcgt%5B%5B%7DP%22~E_dQU1aOW%5CVTYSXEISS?OP:J%3C9CB%2532B2CpC320%3C.50:84$9/~q#)!)#.%25u%5EXXqcur%7D%20pp%7Chgmtxgugfnoj%5Epaikem%5BcXbdT_%5B%5D_0PZ%5DPVXNIQVBTHMKc2CGjh%5EQ%5BKifXKUy-.r7%3C,2Md32-%25%7D2%22//xwz#vvwx$$$!vzrvxkhrXxrtbgdfqpkm3'&Y%5BUfk_SVSa@@TWNbVTJ3IHTESB%3EP%3Cf45wv#'xQ%5CEC4Yc1+5;,").replace(/((\x40){2})/g,"$2").split("").map(((t,n)=>{const r=t.charCodeAt(0)-32;return r>=0&&r<95?String.fromCharCode(32+(r+n)%95):t})).join(""),n=[0,9,16,23,29,35,41,47,53,59,65,69,73,77,83,90,97,107,110,123,126,128,131,139,142,147,150,157,159,165,171,177,190,194,196,197,203,204,206,208,210,213,216,220,224,229,235,242,250,252,259,268,274,282,284,285,290,292,296,297,297,298,360,374,375,376,379,394,395,405,417,419,424,427,429,435,439,444,466,467,470,476,484,490,500,511,535,540,547,554,560,572,580,587,604,609,610,611,617,618,623,628],r=0;r<n.length-1;r++)n[r]=t.substring(n[r],n[r+1]);var o=[n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8],n[9]];o.push(o[1]+n[10]);var s=window,e=s.Error,i=s.RegExp,c=s.Promise,u=s.document,l=s.navigator,h=s.Uint8Array;r=[n[11],n[12],o[7],n[13],n[14],n[15],n[16],n[17],n[18],n[19],n[20],n[21],n[22]];const f=n[23]+o[9],a={2:f+n[24],15:f+n[24],9:f+o[4],16:f+o[4],10:f+o[3],17:f+o[3],19:f+n[25],20:f+n[25],21:f+n[25]},d=n[26]+o[9],C={2:o[2],15:o[2],9:o[4],16:o[4],10:o[3],17:o[3],5:n[27],7:n[27],19:n[25],20:n[25],21:n[25]},w={15:n[28],16:n[29],17:n[30],19:o[6],20:o[6],21:o[6]},v=n[31],E=(n[32],o[7],n[33]+o[1]+n[34]),p=n[35],B=p+(o[1]+n[36]),g=p+o[10],N=p+(o[10]+n[37]),x=[n[38],n[39],n[40],n[41],n[42],n[43],n[44],n[45],n[46],n[47]],S=n[48],P={0:n[49],1:n[50]};class y extends e{constructor(t,n=0,o){super(t),this[r[0]]=P[n],this[r[1]]=o,s.Object.setPrototypeOf(this,y.prototype)}}function D(t,r,o){try{return n[51],t()}catch(t){if(r)return r(t)}}function z(t,r,o){return D(t,typeof handleException===n[52]?t=>{null===handleException||void 0===handleException||handleException(t)}:r)}const M=t=>{const[o]=t.split(n[53]);let[s,e,c]=((t,n)=>{let[r,o,...s]=t.split(n);return o=[o,...s].join(n),[r,o,!!s.length]})(t,n[54]);c&&z((()=>{throw new y(n[55])}));const u=new i(n[56]+o+n[57],n[58]),[l,...h]=s.replace(u,n[59]).split(n[60]);return{protocol:o,origin:s,[r[2]]:l,path:h.join(n[60]),search:e}},U=n[61],V=[[97,122],[65,90],[48,57]],m=n[62],I=(t,n)=>s.Math.floor(s.Math[r[3]]()*(n-t+1))+t;function X(t){let o=n[59];for(let n=0;n<t;n++)o+=U.charAt(s.Math.floor(s.Math[r[3]]()*U.length));return o}const j=()=>{const t=x[I(0,x.length-1)],r=I(0,1)?I(1,999999):(t=>{let r=n[59];for(let n=0;n<t;n++)r+=s.String.fromCharCode(I(97,122));return r})(I(2,6));return t+n[63]+r},Q=(t,r)=>(null==t?void 0:t.length)?t.split(n[64]).map((t=>{const o=t.indexOf(n[63])+1,s=t.slice(0,o),e=t.slice(o);return s+r(e)})).join(n[64]):n[59],T=(t,o)=>{const{search:e,origin:i}=M(t),c=e?e.split(n[64]):[],[u,l]=((t,n)=>{const r=[],o=[];return t.forEach((t=>{t.indexOf(n)>-1?o.push(t):r.push(t)})),[r,o]})(c,v);if(!u.length)return t;const h=((t,n)=>{const r=[],o=I(t,n);for(let t=0;t<o;t++)r.push(j());return r})(...c.length>4?[0,2]:[5,9]),f=n[65]+o;u.indexOf(f)<0&&u.push(f);const a=(t=>{const n=[...t];let o=n.length;for(;0!==o;){const t=s.Math.floor(s.Math[r[3]]()*o);o--,[n[o],n[t]]=[n[t],n[o]]}return n})([...u,...h]);let d=((t,r)=>{const o=(t=>{let n=t%71387;return()=>n=(23251*n+12345)%71387})((t=>t.split(n[59]).reduce(((t,n)=>31*t+n.charCodeAt(0)&33554431),19))(t)),e=(i=r,Q(i,s.decodeURIComponent)).split(n[59]).map((t=>((t,n)=>{const r=t.charCodeAt(0);for(const t of V){const[o,e]=t;if(r>=o&&r<=e){const t=e-o+1,i=o+(r-o+n())%t;return s.String.fromCharCode(i)}}return t})(t,o))).join(n[59]);var i;return t+n[64]+(t=>Q(t,s.encodeURIComponent))(e)})(X(I(2,6))+n[63]+X(I(2,6)),a.join(n[64]));return l.length>0&&(d+=n[64]+l.join(n[64])),i+n[54]+d};function $(){if(l){const t=/Mac/.test(l.userAgent)&&l[m]>2,n=/iPhone|iPad|iPod/.test(l.userAgent);return t||n}return!1}function b(){return!(!l||!/android/i.test(l.userAgent))}new i(n[66]);const k=o[0];function Y(){return n[70]+o[8]in s||n[71]+o[8]in s||n[72]+o[8]+n[73]in s||D((()=>!!(s[k]||l[k]||u.documentElement.getAttribute(k))),(()=>!1))||n[74]in s||n[75]in s||n[76]in s||n[77]in s||n[33]+o[0]+n[78]+o[5]+n[79]in u||($()||b())&&!(!l||!/Mobi/i.test(l.userAgent))&&!function(){try{return u.createEvent(n[68]),n[69]in u.documentElement}catch(t){return!1}}()||function(){var t;const r=n[80],o=n[81],e=n[82],c=n[83],u=n[84];let h=!1;var f,a;return l&&s[r]&&(b()||$())&&(h=l[m]<2&&new i(n[85]).test(l[o]),$()&&(h=h&&(f=null!==(t=l[e])&&void 0!==t?t:n[59],a=n[86],!(f.indexOf(a)>-1))&&s[r][c]<32&&!!s[r][u])),h}()}const _=n[88];function K(){if((t=>{const[o]=(t=>{let o;try{if(o=s[t],!o)return[!1,o];const e=n[33]+t+n[87];return o[r[4]](e,e),o[r[5]](e)!==e?[!1,o]:(o[r[6]](e),[!0])}catch(t){return[!1,o,t]}})(t);return o})(n[90]))try{const t=localStorage[r[5]](_);return[t?s.JSON.parse(t):null,!1]}catch(t){return[null,!0]}return[null,!0]}function O(t,r,o){let s=(/https?:\/\//.test(t)?n[59]:n[91])+t;return r&&(s+=n[60]+r),o&&(s+=n[54]+o),s}const Z=(()=>{var t;const[o,e]=K();if(!e){const e=null!==(t=function(t){if(!t)return null;const r={};return s.Object.keys(t).forEach((o=>{const e=t[o];(function(t){const r=null==t?void 0:t[0],o=null==t?void 0:t[1];return typeof r===n[89]&&s.isFinite(+o)&&o>s.Date.now()})(e)&&(r[o]=e)})),r}(o))&&void 0!==t?t:{};localStorage[r[4]](_,s.JSON.stringify(e))}return{get:t=>{const[n]=K();return null==n?void 0:n[t]},set:(t,n,o)=>{const[e,i]=K();if(i)return;const c=[n,s.Date.now()+1e3*o],u=null!=e?e:{};u[t]=c,z((()=>localStorage[r[4]](_,s.JSON.stringify(u))))},t:t=>{const[n,o]=K();if(o)return;const i=null!=n?n:{},c=s.Date.now();let u=!1;s.Object.keys(t).forEach((n=>{const{[r[2]]:o,[r[7]]:s}=t[n];i[n]=[o,c+1e3*s],u=!0})),u&&!e&&z((()=>localStorage[r[4]](_,s.JSON.stringify(i))))}}})(),q=(G=Z,(t,n,o)=>{const{[r[2]]:e,path:i,search:c}=M(t);if(o){const t={};s.Object.keys(o).forEach((n=>{const s=o[n];if((null==s?void 0:s[r[8]])&&s[r[7]]){const{[r[2]]:o}=M(n),{[r[2]]:e}=M(s[r[8]]);o!==e&&(t[o]={[r[2]]:s[r[8]],[r[7]]:s[r[7]]})}})),s.Object.keys(t).length>0&&G.t(t)}const u=G.get(e);if(u)return[O(u[0],i,c),!1];if((null==n?void 0:n[r[8]])&&n[r[7]]){const{[r[2]]:t}=M(n[r[8]]);if(t!==e)return G.set(e,n[r[8]],n[r[7]]),[O(n[r[8]],i,c),!0]}return[t,!1]});var G;const R=[1,3,6,5,8,9,10,11,12,13,14,18,22],W=n[92],J=n[93],L=216e5;class H{constructor(t,n,o){this.o=t,this.i=n,this.u=o,this.l=u.currentScript,this.h=(t,n=0)=>this.C.then((o=>o&&o[r[9]](this.v(t,n)))),this.p=t=>h.from(s.atob(t),(t=>t.charCodeAt(0))),this.B=t=>0!=+t,this.C=this.N(),this[r[10]]=this.S(),s[E]=this[r[10]],s[N]=T}in(t,n=!1){this.P(t)&&(n?this.S(L).then((()=>{this.P(t)&&this.D(t,L)})):this.D(t))}P(t){return!(!this.B(t)||s[d+C[t]]||s[a[t]])}D(t,r=0){this.h(t,r).then((i=>{if(!i)return;s[g+C[t]]=this.i;const c=this.M();r||(c.onerror=()=>this.in(t,!0));const l=w[t],h=q(i)[0];if(l){const r=n[94]+l,i=u.querySelector(o[5]+n[95]+r+n[96]);if(!i)throw new e(n[97]+t);const h=i.getAttribute(r).trim();s.Object.keys(i.dataset).forEach((t=>{const r=i.dataset[t],o=n[94]+t;t.slice(-2)===S&&(i.removeAttribute(o),c.setAttribute(o,r))})),i.removeAttribute(r),c.setAttribute(r,h)}c.src=h,u.head.appendChild(c)}))}S(t=0){return s[B]={},c[r[11]](R.map((n=>this.h(n,t).then((t=>{s[B][n]=t||void 0}))))).then((()=>!0))}v(t,r=0){const o=l?l.userAgent:n[59],e=s.location.hostname||n[59],i=s.innerHeight,c=s.innerWidth,h=sessionStorage?1:0,f=u.cookie?u.cookie.length:0,a=this.U(),d=Y()?1:0;return[i,c,h,s.Date.now()-r,0,t,e.slice(0,100),f,a,o.slice(0,15),d].join(n[98])}U(){const t=(new s.Date)[J]();return!t||t>720||t<-720?0:720+t}N(){const t=s.WebAssembly&&s.WebAssembly.instantiate;return t?c.resolve().then((()=>t(this.p(this.o),{}))).then((({[r[12]]:t})=>{const{memory:o,[r[9]]:e}=t.exports,i=new s.TextEncoder,c=new s.TextDecoder(n[99]);return{[r[9]]:t=>{const n=i.encode(t),r=new h(o.buffer,0,n.length);r.set(n);const s=r.byteOffset+n.length,u=e(r,n.length,s),l=new h(o.buffer,s,u);return c.decode(l)}}})).catch((()=>null)):c.resolve(null)}M(){const t=u.createElement(o[5]);return s.Object.assign(t.dataset,{[W]:n[100]},this.l?this.l.dataset:{}),t.async=!0,t}}const A=(t,n,r,o)=>{const e=new H(t,n,r);s[o]=t=>e.in(t)};A("AGFzbQEAAAABHAVgAAF/YAN/f38Bf2ADf39/AX5gAX8AYAF/AX8DCQgAAQIBAAMEAAQFAXABAQEFBgEBgAKAAgYJAX8BQdCJwAILB2cHBm1lbW9yeQIAA3VybAADGV9faW5kaXJlY3RfZnVuY3Rpb25fdGFibGUBABBfX2Vycm5vX2xvY2F0aW9uAAcJc3RhY2tTYXZlAAQMc3RhY2tSZXN0b3JlAAUKc3RhY2tBbGxvYwAGCr8KCCEBAX9BwAlBwAkoAgBBE2xBoRxqQYfC1y9wIgA2AgAgAAuTAQEFfxAAIAEgAGtBAWpwIABqIgQEQEEAIQBBAyEBA0AgAUEDIABBA3AiBhshARAAIgVBFHBBkAhqLQAAIQMCfyAHQQAgBhtFBEBBACAFIAFwDQEaIAVBBnBBhghqLQAAIQMLQQELIQcgACACaiADQbQJLQAAazoAACABQQFrIQEgAEEBaiIAIARJDQALCyACIARqC3ECA38CfgJAIAFBAEwNAANAIARBAWohAyACIAUgACAEai0AAEEsRmoiBUYEQCABIANMDQIDQCAAIANqMAAAIgdCLFENAyAGQgp+IAd8QjB9IQYgA0EBaiIDIAFHDQALDAILIAMhBCABIANKDQALCyAGC/AHAgd+CH8gACABQQMQAiEDIAAgAUEFEAIhBUGwCSgCACIKQQZsIQ0gCkEBdCIOQQRqIQsgACABQQgQAiEEIApBMmoiDCAMbEHoB2whDCAAIAFBChACQgFRBEAgAyAKQQJqIApBCGtuIAxsrX0hAwsgCyANbCELIApBBGshD0GAgIACIQEgA0KAwOLCxzNaBEAgAyAMrSIHgCAPrSIIgCEGQYCAgAIhAEEAIQEDQEEAIAAgBiABQQJ0QbAIajUCAFEbIQAgAUEBaiIBQRNHDQALIANC/8/k3Kg0WAR/IANCgJDK5vczfUKA8Ju/e1QFIANBuAkpAwAiCSADIAlUGyAHgCAIgKdBAXFBAWoLIRFBAiAEIAutgqcgDiAKQfn///8HamxuIgFBA0YgAUEJRnIgAUERRhshDkEAIQEDQAJAIAYgAUEMbCIQQYAJajUCAFINACAOIBBBhAlqKAIARw0AIBBBiAlqKAIAQRJ0QYCAEGshAAsgAUEBaiIBQQRHDQALIAAgDkEYdHIhAQsgA0KAkIjarzN9Qv/3wL8XWARAIAQgC62CpyILIA0gCkEHa2wiDW4iDkF9cUEBRyEAIA5BBUYEfyALIA1BA25uIABqBSAAC0EXdCABciEBC0HACSADQbgJKQMAIgQgAyAEVBsgDK2AIgQgCkEOaiILIA8gA0KAgPHtxzBUIg8brYCnQQAgASADQoCQzKf2MVQiDhtyNgIAEAAaEAAaIAJC6OjRg7fOzpcvNwAAQQdBCkEIIANCgNDFl4MyVBsgA0KAlqKd5TBUIgobQQtBDCAKGyACQQhqEAEhASMAQSBrIgAkACABQS46AAAgAEHj3rUDNgIQIABBgggtAAA6AA4gAEGACC8AADsBDCAAQYUILQAAOgAKIABBgwgvAAA7AQggACAAQQhqNgIcIAAgAEEMajYCGCAAIABBEGo2AhQgAUEBaiEMQQAhASAAQRRqIBFBAnRqKAIAIhAtAAAiDQRAA0AgASAMaiANOgAAIBAgAUEBaiIBai0AACINDQALCyAAQSBqJAAgASAMaiEBEAAaQcAJIAQgC62AIAVCG4ZCAEKAgIAgQoCAgDBCgICACEKAgIAYIAVCCFEbQoCAgBJCgIDACEKAgMANQoCAwAcgA0KAgM+S7jNUGyADQv/P5NyoNFYbIANCgIiX2qwyVBsgDhsgA0KAmMauzzFUGyAKGyAPG4SEPgIAEAAaQQJBBEEFIANCgJDqgNMyVCIAGxAAQQNwIgobIQxBBUEIIAAbIQ1BACEAA0AgAUEvOgAAIAAgCkYhCyAMIA0gAUEBahABIQEgAEEBaiEAIAtFDQALIAEgAmsLBAAjAAsGACAAJAALEAAjACAAa0FwcSIAJAAgAAsFAEHECQsLyQECAEGACAutAWluAGRlAJ6ipqyytgAAAACfoKGjpKWnqKmqq62ur7Cxs7S1t21ucG9ycXRzdnUAAGNBAQCzQQEA50IBAAdDAQCJQwEAqUMBANxDAQDwQwEATEQBAFFEAQCmRAEAskQBAMpEAQDpRAEA/UQBAA5FAQAGRgEAOkcBAHJHAQAAAAAAxEYBAAEAAAABAAAA/EYBAAAAAAABAAAAKEcBAAAAAAABAAAAqEcBAAEAAAABAEGwCQsOCgAAAD0AAAD/M7gvpgE=","17","1.1.135-st","ravzsc")}();</script>
+<script data-cfasync="false" data-clocid="2163273" async src="//renamereptiliantrance.com/on.js" onerror="ravzsc(15)" onload="ravzsc(15)"></script><style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
 </style>
 
-<link rel='stylesheet' id='init-embed-ui-css' href='https://merlintoon.net/wp-content/plugins/init-embed-posts/assets/css/style.css?ver=2.0.0' media='all' />
-<link rel='stylesheet' id='init-plugin-suite-live-search-style-css' href='https://merlintoon.net/wp-content/plugins/init-live-search/assets/css/style.css?ver=2.0.2' media='all' />
-<link rel='stylesheet' id='init-recent-comments-style-css' href='https://merlintoon.net/wp-content/plugins/init-recent-comments/assets/css/style.css?ver=2.0.2' media='all' />
-<link rel='stylesheet' id='init-review-system-style-css' href='https://merlintoon.net/wp-content/plugins/init-review-system/assets/css/style.css?ver=2.0.3' media='all' />
-<link rel='stylesheet' id='init-user-engine-toast-css' href='https://merlintoon.net/wp-content/plugins/init-user-engine/assets/css/toast.css?ver=1.8.1' media='all' />
-<link rel='stylesheet' id='init-user-engine-guest-css' href='https://merlintoon.net/wp-content/plugins/init-user-engine/assets/css/style-guest.css?ver=1.8.1' media='all' />
+<link rel='stylesheet' id='init-plugin-suite-live-search-style-css' href='https://merlintoon.net/wp-content/plugins/init-live-search/assets/css/style.css?ver=2.0.3' media='all' />
+<link rel='stylesheet' id='init-recent-comments-style-css' href='https://merlintoon.net/wp-content/plugins/init-recent-comments/assets/css/style.css?ver=2.0.3' media='all' />
+<link rel='stylesheet' id='init-review-system-style-css' href='https://merlintoon.net/wp-content/plugins/init-review-system/assets/css/style.css?ver=2.0.7' media='all' />
+<link rel='stylesheet' id='init-user-engine-toast-css' href='https://merlintoon.net/wp-content/plugins/init-user-engine/assets/css/toast.css?ver=1.9.0' media='all' />
+<link rel='stylesheet' id='init-user-engine-guest-css' href='https://merlintoon.net/wp-content/plugins/init-user-engine/assets/css/style-guest.css?ver=1.9.0' media='all' />
 <style id="init-user-engine-guest-inline-css">
 :root {
         --iue-theme-color: #45b56a;
@@ -191,11 +112,17 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     }
 /*# sourceURL=init-user-engine-guest-inline-css */
 </style>
-<link rel='stylesheet' id='init-plugin-suite-view-count-style-css' href='https://merlintoon.net/wp-content/plugins/init-view-count/assets/css/style.css?ver=2.0.7' media='all' />
-<link rel='stylesheet' id='imip-reader-style-css' href='https://merlintoon.net/wp-content/plugins/init-manga-image-protector/assets/css/imip-reader.css?ver=2.5.0' media='all' />
-<link rel='stylesheet' id='uikit-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/uikit/css/uikit.min.css?ver=3.25.31' media='all' />
-<link rel='stylesheet' id='init-style-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/main.min.css?ver=4.3.1' media='all' />
-<link rel='stylesheet' id='init-manga-skin-glass-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/skin-glass.min.css?ver=4.3.1' media='all' />
+<link rel='stylesheet' id='init-plugin-suite-view-count-style-css' href='https://merlintoon.net/wp-content/plugins/init-view-count/assets/css/style.css?ver=2.0.9' media='all' />
+<link rel='stylesheet' id='uikit-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/uikit/css/uikit.min.css?ver=3.25.34' media='all' />
+<!-- W3TC-include-css --><link rel='stylesheet' id='init-style-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/main.min.css?ver=4.8.5' media='all' />
+<link rel='stylesheet' id='init-manga-part-titles-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/titles.min.css?ver=4.8.5' media='all' />
+<link rel='stylesheet' id='init-manga-part-pagination-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/pagination.min.css?ver=4.8.5' media='all' />
+<link rel='stylesheet' id='init-manga-skin-glass-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/skin-glass.min.css?ver=4.8.5' media='all' />
+<style id="init-manga-skin-glass-inline-css">
+html:root{--im-glass-photo:url("https://merlintoon.net/wp-content/uploads/2026/12/arkaplankedi-scaled.webp");--im-glass-dim:0.9}body:not(.im-has-page-bg):has(#chapter-content.text-based){--im-glass-dim:0.9}body:not(.im-has-page-bg):has(#chapter-content.text-based)::before{filter:blur(14px);transform:scale(1.08) translateZ(0)}html body:not(.im-has-page-bg){background:none}html:not(.uk-light){--im-bg-dim-rgb:255 255 255}body:not(.im-has-page-bg)::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-2;pointer-events:none;background:linear-gradient(rgb(var(--im-bg-dim-rgb,0 0 0)/var(--im-glass-dim)) 0 0),var(--im-glass-photo) 50%/cover no-repeat;transform:translateZ(0);backface-visibility:hidden;contain:strict}
+/*# sourceURL=init-manga-skin-glass-inline-css */
+</style>
+<link rel='stylesheet' id='init-manga-vip-css' href='https://merlintoon.net/wp-content/themes/init-manga/assets/css/vip.min.css?ver=4.8.5' media='all' />
 <script type="text/javascript">
             window._nslDOMReady = (function () {
                 const executedCallbacks = new Set();
@@ -219,12 +146,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                     }
                 };
             })();
-        </script><script id="imip-reader-script-js-extra">
-var imipVault = {"url":"https://merlintoon.net/wp-admin/admin-ajax.php","nonce":"0e3ea8c2d9","tok":"01efb189b74cadd8"};
-//# sourceURL=imip-reader-script-js-extra
-</script>
-<script id="imip-reader-script-js" src="https://merlintoon.net/wp-content/plugins/init-manga-image-protector/assets/js/imip-reader.js?ver=2.5.0.1794426756"></script>
-<script id="uikit-js" src="https://merlintoon.net/wp-content/themes/init-manga/assets/uikit/js/uikit.min.js?ver=3.25.31"></script>
+        </script><script id="uikit-js" src="https://merlintoon.net/wp-content/themes/init-manga/assets/uikit/js/uikit.min.js?ver=3.25.34"></script>
 <script id="uikit-js-after">
 if(window.UIkit&&UIkit.modal){UIkit.modal.i18n=Object.assign({},UIkit.modal.i18n,{"ok":"OK","cancel":"\u0130ptal"});}
 //# sourceURL=uikit-js-after
@@ -242,7 +164,7 @@ gtag("config", "GT-KF8H87QM");
  window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
 //# sourceURL=google_gtagjs-js-after
 </script>
-<link rel="https://api.w.org/" href="https://merlintoon.net/wp-json/" /><meta name="generator" content="Site Kit by Google 1.193.0" /><meta name="theme-color" content="#45b56a">
+<link rel="https://api.w.org/" href="https://merlintoon.net/wp-json/" /><meta name="generator" content="Site Kit by Google 1.194.0" /><meta name="theme-color" content="#45b56a">
 
 <style>
 .uk-logo img { height: 55px !important; max-height: 55px !important }
@@ -714,534 +636,1173 @@ div.nsl-container-grid[data-align="space-between"] .nsl-container-buttons {
     font-size: 20px;
     cursor: pointer;
 }</style><style id="wp-custom-css">
-/* ==============================================================
-   MerlinToon | Modern Dark UI - 2026
-   Mevcut ozellikleri koruyan gorsel iyilestirme
-   Kapsam: Site arka plani, IUE giris/kayit penceresi,
-           Google girisi, Turnstile, Yeni rozeti, yorumlar.
+/* =========================================
+   MERLINTOON - MAGAZINE LAYOUT
+   ========================================= */
 
-   WordPress > Gorunum > Ozellestir > Ek CSS
-   NOT: Mevcut CSS'in TAMAMININ yerine uygulayin.
-   ============================================================== */
-
-:root {
-    --mt-bg: #050b16;
-    --mt-surface: #0e1929;
-    --mt-surface-deep: #091322;
-    --mt-border: rgba(162, 190, 211, 0.17);
-    --mt-text: #f3f8ff;
-    --mt-muted: #a8b8ca;
-    --mt-accent: #35e1ad;
-    --mt-accent-hover: #73f4cb;
-    --mt-ring: rgba(53, 225, 173, 0.32);
-    --mt-radius: 16px;
+/* Ana kapsayıcıyı CSS Grid yap */
+#im-main.im-home-magazine > .uk-container:has(> .top-monthly-readers) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 0;
 }
 
-/* 1. SITE ARKA PLANI — mevcut gorsel ve seffaf alanlar korunur */
-html,
-body,
-.site-content,
-.wrap,
-#body-wrap,
-.c-page-content {
-    background-color: transparent !important;
-    background-image: none !important;
+/* UIkit clearfix düzenlemesi */
+#im-main.im-home-magazine > .uk-container:has(> .top-monthly-readers)::before,
+#im-main.im-home-magazine > .uk-container:has(> .top-monthly-readers)::after {
+    content: none !important;
 }
 
-html {
-    background-color: var(--mt-bg) !important;
+/* Ana bileşenler tam genişlikte kalsın */
+#im-main.im-home-magazine > .uk-container > * {
+    grid-column: 1 / -1;
 }
 
-body {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
+/* Magazine kapsayıcısını görsel olarak kaldır */
+#im-main.im-home-magazine .im-magazine-row {
+    display: contents !important;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-    display: block !important;
-    opacity: 1 !important;
-    background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(14, 48, 71, 0.14) 0%, transparent 58%),
-        linear-gradient(180deg, rgba(3, 9, 21, 0.80) 0%, rgba(4, 12, 27, 0.90) 56%, rgba(3, 9, 21, 0.97) 100%),
-        url('https://merlintoon.net/wp-content/uploads/2026/03/wallcat-scaled.webp');
-    background-repeat: no-repeat;
-    background-position: center, center, center;
-    background-size: cover;
-}
-
-/* 2. IUE GIRIS / KAYIT MODALI — konum ve islevler ayni */
-.iue-content {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    z-index: 999999 !important;
-    box-sizing: border-box !important;
-    width: min(92%, 430px) !important;
-    max-width: 430px !important;
-    max-height: 90vh !important;
-    max-height: calc(100dvh - 32px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    margin: 0 !important;
-    padding: 32px !important;
-    color: var(--mt-text) !important;
-    color-scheme: dark;
-    background: linear-gradient(155deg, rgba(19, 35, 54, 0.97), rgba(8, 18, 33, 0.985)) !important;
-    border: 1px solid rgba(171, 202, 220, 0.23) !important;
-    border-radius: 20px !important;
-    box-shadow:
-        0 28px 85px rgba(0, 0, 0, 0.63),
-        0 0 0 1px rgba(255, 255, 255, 0.025) inset,
-        0 14px 45px rgba(12, 138, 112, 0.07) !important;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(132, 161, 183, 0.42) transparent;
-}
-
-.iue-content,
-.iue-content * {
-    box-sizing: border-box;
-}
-
-.iue-content :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--mt-text) !important;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-}
-
-.iue-content :is(p, label, .description) {
-    color: var(--mt-muted);
-    line-height: 1.55;
-}
-
-/* Yalnizca form metin girisleri: gizli alan, checkbox ve captcha etkilenmez */
-.iue-content :is(
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="tel"],
-    input[type="number"],
-    .uk-input
-) {
-    width: 100%;
-    min-height: 46px;
-    padding: 11px 14px;
-    color: var(--mt-text) !important;
-    background: rgba(2, 11, 24, 0.72) !important;
-    border: 1px solid rgba(166, 193, 213, 0.23) !important;
-    border-radius: 11px !important;
-    outline: none;
-    box-shadow: none !important;
-    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
-}
-
-.iue-content :is(
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="tel"],
-    input[type="number"],
-    .uk-input
-)::placeholder {
-    color: #889cb1 !important;
-    opacity: 1;
-}
-
-.iue-content :is(
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="tel"],
-    input[type="number"],
-    .uk-input
-):focus {
-    background: rgba(3, 15, 29, 0.94) !important;
-    border-color: var(--mt-accent) !important;
-    box-shadow: 0 0 0 3px var(--mt-ring) !important;
-}
-
-/* Oturum acma: birincil eylem */
-#wp-submit,
-.iue-content .iue-register-submit :is(button, input[type="submit"]) {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+/* Magazine kartlarının genişliklerini düzenle */
+#im-main.im-home-magazine .im-magazine-row > div {
+    grid-column: auto;
     width: 100% !important;
-    min-height: 46px !important;
-    padding: 11px 16px !important;
-    color: #042117 !important;
-    background: linear-gradient(135deg, #57ecc0 0%, #28cfa3 100%) !important;
-    border: 1px solid rgba(107, 251, 204, 0.55) !important;
-    border-radius: 11px !important;
-    font-weight: 750 !important;
-    font-size: 14px !important;
-    letter-spacing: 0.01em;
-    line-height: 1.25 !important;
-    text-decoration: none !important;
-    cursor: pointer;
-    box-shadow: 0 7px 23px rgba(29, 191, 146, 0.15) !important;
-    transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
-#wp-submit {
-    margin-bottom: 10px !important;
-}
-
-#wp-submit:hover,
-.iue-content .iue-register-submit :is(button, input[type="submit"]):hover {
-    filter: brightness(1.09);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 26px rgba(29, 191, 146, 0.24) !important;
-}
-
-#wp-submit:focus-visible,
-.iue-content .iue-register-submit :is(button, input[type="submit"]):focus-visible,
-#iue-register-link:focus-visible {
-    outline: 3px solid var(--mt-accent-hover) !important;
-    outline-offset: 3px;
-}
-
-/* Yeni hesap olustur: ikincil eylem, buton islevi korunur */
-#iue-register-link {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    min-height: 46px !important;
-    margin-top: 10px !important;
-    padding: 11px 14px !important;
-    color: #eafbf4 !important;
-    background: rgba(50, 220, 170, 0.065) !important;
-    border: 1px solid rgba(92, 221, 179, 0.35) !important;
-    border-radius: 11px !important;
-    text-decoration: none !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    line-height: 1.3;
-    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-
-#iue-register-link:hover {
-    color: #ffffff !important;
-    background: rgba(50, 220, 170, 0.16) !important;
-    border-color: rgba(117, 247, 203, 0.68) !important;
-    transform: translateY(-1px);
-}
-
-.iue-register-link {
+    min-width: 0;
+    padding-left: 0 !important;
     margin-top: 0 !important;
-    padding: 0 !important;
+    margin-bottom: 40px !important;
 }
 
-.login-submit,
-.iue-register-submit {
-    display: flex !important;
-    justify-content: center !important;
-    text-align: center !important;
-    width: 100%;
+/* Türler kartını tamamen kaldır */
+#im-main.im-home-magazine .im-magazine-row > div:has(.taxonomy-tabs-widget) {
+    display: none !important;
 }
 
-/* 3. GOOGLE / SOSYAL GIRIS — eklentinin kendi islevleri korunur */
-.nsl-container .nsl-container-buttons {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: center !important;
-    width: 100% !important;
-    gap: 8px;
+/* En Popüler Seriler */
+#im-main.im-home-magazine .im-magazine-row > div:first-child {
+    order: 1 !important;
 }
 
-.nsl-container-grid .nsl-container-buttons a {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 5px 0 !important;
+/* En İyi Okuyucular */
+#im-main.im-home-magazine > .uk-container > .top-monthly-readers {
+    grid-column: auto !important;
+    order: 2 !important;
+    min-width: 0;
 }
 
-.nsl-container .nsl-button-default {
-    min-height: 46px !important;
+/* Yorumlar ve İncelemeler */
+#im-main.im-home-magazine .im-magazine-row > div:last-child {
+    order: 3 !important;
+}
+
+/* Yeni Seriler */
+#im-main.im-home-magazine > .uk-container > .new-manga {
+    order: 4 !important;
+}
+
+/* Tablet görünümü */
+@media (min-width: 640px) and (max-width: 959px) {
+    #im-main.im-home-magazine > .uk-container:has(> .top-monthly-readers) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobil görünüm */
+@media (max-width: 639px) {
+    #im-main.im-home-magazine > .uk-container:has(> .top-monthly-readers) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* En İyi Okuyucular - Yükseklik sınırlamasını kaldır */
+#im-main .top-monthly-readers,
+#im-main .top-monthly-readers-max-height,
+#im-main .top-monthly-readers #top-readers-grid {
     height: auto !important;
-    border-radius: 11px !important;
-    overflow: hidden;
-    transition: filter 180ms ease, transform 180ms ease;
-}
-
-.nsl-container .nsl-button-default:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-}
-
-/* 4. CLOUDFLARE TURNSTILE — widget'in kendisine mudahale edilmez */
-#cf-turnstile-2209679017,
-#iue-turnstile,
-.cf-turnstile {
-    display: flex !important;
-    justify-content: center !important;
-    width: 100% !important;
-    max-width: 100%;
-    margin: 16px auto !important;
-}
-
-/* Sifremi unuttum baglantisi */
-.iue-reset-link {
-    display: block !important;
-    text-align: center !important;
-    margin-top: 16px !important;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-.iue-reset-link,
-.iue-reset-link a,
-.iue-content a.iue-reset-link {
-    color: #a6f3d8 !important;
-    text-decoration: none;
-}
-
-.iue-reset-link a:hover,
-.iue-content a.iue-reset-link:hover {
-    color: #ffffff !important;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-/* 5. MEVCUT BASLIK HIZALAMASI */
-h1, h2, h3, h4, h5, h6 {
-    text-align: left !important;
-}
-
-/* 6. YENI ROZETI — yesil kimlik korunur */
-.badge-new {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    max-width: 100%;
-    padding: 3px 9px !important;
-    color: #f6fff9 !important;
-    background: linear-gradient(135deg, #179b58, #087e52) !important;
-    border: 1px solid rgba(112, 255, 180, 0.24) !important;
-    border-radius: 6px !important;
-    box-shadow: 0 3px 10px rgba(7, 129, 75, 0.20) !important;
-    font-size: 10px !important;
-    font-weight: 750 !important;
-    letter-spacing: 0.05em !important;
-    line-height: 1.35 !important;
-    text-transform: uppercase !important;
-    white-space: nowrap !important;
-    vertical-align: middle !important;
-    transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease !important;
-}
-
-.badge-new:hover {
-    filter: brightness(1.10);
-    transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(7, 129, 75, 0.30) !important;
-}
-
-small .badge-new {
-    max-width: 100% !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-}
-
-small.uk-text-lowercase {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 5px;
-    flex-wrap: wrap;
-}
-
-/* Kullanici adi, ozel isim efekti ve seviye rozeti secilmez */
-.comment-block .uk-comment .uk-comment-body .init-comment-content,
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content,
-.comment-block .uk-comment .uk-comment-body .init-comment-content :is(p, span, strong, em),
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content :is(p, span, strong, em) {
-    color: var(--mt-text) !important;
-    opacity: 1 !important;
-}
-
-.comment-block .uk-comment .uk-comment-body .init-comment-content,
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content {
-    overflow-wrap: anywhere;
-    line-height: 1.7 !important;
-}
-
-.comment-block .uk-comment .uk-comment-body .init-comment-content p,
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content p {
-    color: var(--mt-text) !important;
-    font-weight: 450 !important;
-    line-height: 1.72 !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28) !important;
-}
-
-/* Uzun yorum sinifinin okuma kontrasti korunur */
-.comment-block .uk-comment .uk-comment-body .init-comment-content.max-3-line,
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content.max-3-line,
-.comment-block .uk-comment .uk-comment-body .init-comment-content.max-3-line :is(p, span),
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content.max-3-line :is(p, span) {
-    color: var(--mt-text) !important;
-    opacity: 1 !important;
-}
-
-/* Spoiler gosterme / gizleme sistemi aynen kalir */
-.comment-block .uk-comment .init-spoiler-content,
-.uk-comment-list .uk-comment .init-spoiler-content {
-    color: var(--mt-text) !important;
-}
-
-/* Yorum metni icindeki baglantilar */
-.comment-block .uk-comment .uk-comment-body .init-comment-content a,
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content a {
-    color: var(--mt-accent-hover) !important;
-    text-decoration-color: rgba(115, 244, 203, 0.56) !important;
-    text-underline-offset: 3px;
-}
-
-.comment-block .uk-comment .uk-comment-body .init-comment-content a:hover,
-.uk-comment-list .uk-comment .uk-comment-body .init-comment-content a:hover {
-    color: #d0fff0 !important;
-}
-
-
-
-/* Begeni/begenmeme ve cevap sayilari */
-.comment-block .uk-comment :is(.like-count, .dislike-count, .init-toggle-count),
-.uk-comment-list .uk-comment :is(.like-count, .dislike-count, .init-toggle-count) {
-    color: #f8fcff !important;
-    font-variant-numeric: tabular-nums;
-}
-
-/* YALNIZCA islem ikonlari: isim ve Lv ikonlari etkilenmez */
-.comment-block .uk-comment :is(
-    .init-comment-reactions .uk-icon,
-    .comment-reply-link .uk-icon,
-    .admin-tools-button.uk-icon,
-    .init-comment-pin-btn.uk-icon,
-    .toggle-long-comment .uk-icon,
-    .init-toggle-replies .uk-icon
-),
-.uk-comment-list .uk-comment :is(
-    .init-comment-reactions .uk-icon,
-    .comment-reply-link .uk-icon,
-    .admin-tools-button.uk-icon,
-    .init-comment-pin-btn.uk-icon,
-    .toggle-long-comment .uk-icon,
-    .init-toggle-replies .uk-icon
-) {
-    color: #edf7ff !important;
-    transition: color 180ms ease;
-}
-
-/* SVG'lerin fill/stroke yapisi zorlanmaz; orijinal ikon formu korunur */
-.comment-block .uk-comment :is(
-    .init-comment-reactions,
-    .comment-reply-link,
-    .admin-tools-button,
-    .init-comment-pin-btn,
-    .toggle-long-comment,
-    .init-toggle-replies
-):hover .uk-icon,
-.uk-comment-list .uk-comment :is(
-    .init-comment-reactions,
-    .comment-reply-link,
-    .admin-tools-button,
-    .init-comment-pin-btn,
-    .toggle-long-comment,
-    .init-toggle-replies
-):hover .uk-icon {
-    color: var(--mt-accent-hover) !important;
-}
-
-
-
-
-
-/* iue-name-effect ve iue-badge-level icin BILEREK kural yok:
-   tema/uygulama tarafindaki renk, animasyon ve rozetler korunur. */
-
-/* 8. MOBIL GORUNUM */
-@media screen and (max-width: 480px) {
-    .iue-content {
-        width: calc(100% - 24px) !important;
-        max-width: none !important;
-        padding: 24px 18px !important;
-        border-radius: 16px !important;
-    }
-
-    .comment-block .uk-comment,
-    .uk-comment-list .uk-comment {
-        border-radius: 13px !important;
-        padding: 13px !important;
-    }
-
-    .comment-block .uk-comment .uk-comment-body .init-comment-content,
-    .uk-comment-list .uk-comment .uk-comment-body .init-comment-content {
-        line-height: 1.65 !important;
-    }
-
-    .badge-new {
-        padding: 3px 7px !important;
-        font-size: 9px !important;
-    }
-}
-
-/* 9. ERISILEBILIRLIK / AZALTILMIS HAREKET */
-@media (prefers-reduced-motion: reduce) {
-    .iue-content *,
-    .badge-new,
-    .comment-block .uk-comment,
-    .uk-comment-list .uk-comment {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}
-
-
-
-/* MerlinToon - Hızlı Filtrele alanını gizle */
-.sidebar-widget.manga-filter-widget {
-    display: none !important;
-}
-/* MerlinToon - Türlere Göre Keşfet alanını gizle */
-.sidebar-widget.taxonomy-tabs-widget {
-    display: none !important;
-}
-
-
-/* MerlinToon - Aylık En İyi Okuyucular alanını uzat */
-
-.sidebar-widget.top-monthly-readers
-.top-monthly-readers-max-height {
     max-height: none !important;
-    height: auto !important;
     overflow: visible !important;
 }
 
+/* Okuyucuları tek sütunda sırala */
+#im-main .top-monthly-readers #top-readers-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* =========================================
+   MERLINTOON - MAGAZINE UYUMLULUK
+   ========================================= */
+
+/* En Popüler Seriler - Liste yüksekliği */
+#im-main.im-home-magazine .top-manga-max-height {
+    height: auto !important;
+    max-height: 760px !important;
+    overflow-y: auto !important;
+}
+
+/* Yorumlar ve İncelemeler - Liste yüksekliği */
+#im-main.im-home-magazine .recent-comment-max-height {
+    height: auto !important;
+    max-height: 760px !important;
+    overflow-y: auto !important;
+}
+
+/* En İyi Okuyucular - Liste yüksekliği */
+#im-main.im-home-magazine .top-monthly-readers-max-height {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Yeni Seri alanını tamamen gizle */
+#im-main.im-home-magazine .new-manga.manga-block {
+    display: none !important;
+}
+
+/* Mobil ve tablet uyumluluğu */
+@media (max-width: 959px) {
+    #im-main.im-home-magazine .top-manga-max-height,
+    #im-main.im-home-magazine .recent-comment-max-height {
+        max-height: 600px !important;
+    }
+}
+
+
+
+/* Mağaza CSS */
+/* ==========================================
+   MERLINTOON - GLASSMORPHISM STORE
+   ========================================== */
+
+#mt-rk3 {
+    --mt-glass: rgba(255, 255, 255, 0.055);
+    --mt-border: rgba(255, 255, 255, 0.12);
+    --mt-green: #a3d9ad;
+    --mt-gold: #e6c88c;
+    --mt-radius: 22px;
+
+    color: #f5f5f5;
+}
+
+/* Ana mağaza kartı */
+#mt-rk3 .mt-box {
+    padding: 22px !important;
+    background: var(--mt-glass) !important;
+    border: 1px solid var(--mt-border) !important;
+    border-radius: var(--mt-radius) !important;
+
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Mağaza başlığı */
+#mt-rk3 .mt-shop-title {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: rgba(89, 151, 104, 0.25);
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+/* Mağaza açıklaması */
+#mt-rk3 .mt-shop-desc {
+    margin-top: 7px;
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.60) !important;
+}
+
+/* Mağaza simgesi */
+#mt-rk3 .mt-brand-icon {
+    background: rgba(100, 180, 120, 0.12) !important;
+    border: 1px solid rgba(160, 220, 175, 0.15);
+    color: var(--mt-green) !important;
+    border-radius: 14px !important;
+}
+
+/* Sonteklif etiketi */
+#mt-rk3 .mt-provider {
+    padding: 8px 15px !important;
+    border-radius: 50px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--mt-border) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Duyuru bannerı */
+#mt-rk3 .mt-banner {
+    border-radius: var(--mt-radius) !important;
+    border: 1px solid var(--mt-border) !important;
+    background: var(--mt-glass) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+#mt-rk3 .mt-banner img {
+    border-radius: var(--mt-radius) !important;
+}
+
+/* Duyuru alanı */
+#mt-rk3 .mt-notice {
+    align-items: center !important;
+    padding: 16px 20px !important;
+    background: rgba(85, 140, 100, 0.10) !important;
+    border: 1px solid rgba(150, 210, 165, 0.15) !important;
+    border-radius: 18px !important;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: none !important;
+}
+
+#mt-rk3 .mt-notice-label {
+    padding: 6px 12px;
+    background: rgba(100, 180, 120, 0.18);
+    border-radius: 50px;
+    color: var(--mt-green) !important;
+}
+
+#mt-rk3 .mt-notice-text {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 13px !important;
+}
+
+/* Mana ve VIP açılır kartları */
+#mt-rk3 .mt-drop {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid var(--mt-border) !important;
+    border-radius: 16px !important;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#mt-rk3 .mt-drop summary {
+    min-height: 72px !important;
+    padding: 14px 18px !important;
+    background: transparent !important;
+}
+
+#mt-rk3 .mt-drop summary:hover {
+    background: rgba(255, 255, 255, 0.055) !important;
+}
+
+#mt-rk3 .mt-drop[open] summary {
+    border-bottom: 1px solid var(--mt-border) !important;
+}
+
+/* Mana simgesi */
+#mt-rk3 .mt-drop-icon {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+    border-radius: 12px !important;
+    background: rgba(100, 180, 120, 0.13) !important;
+    color: var(--mt-green) !important;
+    border: 1px solid rgba(160, 220, 175, 0.12);
+}
+
+#mt-rk3 .mt-drop-title {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+#mt-rk3 .mt-drop-sub {
+    color: rgba(255, 255, 255, 0.50) !important;
+    font-size: 11px !important;
+}
+
+/* Açılır menü oku */
+#mt-rk3 .mt-caret {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-radius: 50% !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* VIP altın cam efekti */
+#mt-rk3 .mt-drop-vip {
+    background: rgba(220, 175, 90, 0.045) !important;
+    border-color: rgba(230, 195, 125, 0.16) !important;
+}
+
+#mt-rk3 .mt-drop-vip .mt-drop-icon {
+    background: rgba(220, 175, 90, 0.12) !important;
+    border-color: rgba(230, 195, 125, 0.16);
+    color: var(--mt-gold) !important;
+}
+
+/* Mana ve VIP ürün kartları */
+#mt-rk3 .mt-card,
+#mt-rk3 .mt-vip-card {
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid var(--mt-border) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Ürün kartı hover efekti */
+#mt-rk3 .mt-card:hover {
+    background: rgba(100, 180, 120, 0.08) !important;
+    border-color: rgba(160, 220, 175, 0.40) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+#mt-rk3 .mt-vip-card:hover {
+    background: rgba(220, 175, 90, 0.08) !important;
+    border-color: rgba(230, 195, 125, 0.40) !important;
+    transform: translateY(-3px);
+}
+
+/* Ürün görselleri */
+#mt-rk3 .mt-img {
+    aspect-ratio: 1 / 1 !important;
+    padding: 8px !important;
+    background: transparent !important;
+}
+
+#mt-rk3 .mt-img img,
+#mt-rk3 .mt-vip-img img {
+    border-radius: 10px !important;
+    object-fit: contain !important;
+}
+
+#mt-rk3 .mt-vip-img {
+    background: transparent !important;
+}
+
+#mt-rk3 .mt-card-info {
+    padding: 12px !important;
+}
+
+#mt-rk3 .mt-card-arrow {
+    color: var(--mt-green) !important;
+}
+
+#mt-rk3 .mt-vip-more {
+    color: var(--mt-gold) !important;
+}
+
+/* Masaüstünde iki sütun */
+@media (min-width: 960px) {
+
+    #mt-rk3 .mt-box {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #mt-rk3 .mt-top {
+        grid-column: 1 / -1;
+        margin-bottom: 5px !important;
+    }
+
+    #mt-rk3 .mt-drop {
+        margin: 0 !important;
+    }
+
+    #mt-rk3 .mt-box:has(.mt-drop[open]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #mt-rk3 .mt-hint {
+        display: none !important;
+    }
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 600px) {
+
+    #mt-rk3 .mt-box {
+        padding: 14px !important;
+        border-radius: 18px !important;
+    }
+
+    #mt-rk3 .mt-notice {
+        align-items: flex-start !important;
+        padding: 14px !important;
+    }
+
+    #mt-rk3 .mt-drop summary {
+        min-height: 64px !important;
+        padding: 12px !important;
+    }
+
+    #mt-rk3 .mt-shop-title {
+        font-size: 13px !important;
+        padding: 7px 12px;
+    }
+
+    #mt-rk3 .mt-provider {
+        padding: 7px 10px !important;
+    }
+}
+
+/* Animasyon erişilebilirliği */
+@media (prefers-reduced-motion: reduce) {
+    #mt-rk3 * {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+
+#mt-rk3 {
+    --mt-glass: rgba(255, 255, 255, 0.025);
+    --mt-radius: 17px;
+}
+#mt-rk3 .mt-box {
+    backdrop-filter: blur(7px) saturate(140%);
+    -webkit-backdrop-filter: blur(7px) saturate(140%);
+}
+
+/* ==========================================
+   MERLINTOON - GLASS STORE REFINEMENT
+   ========================================== */
+
+#mt-rk3 {
+    --mt-store-width: 1050px;
+    --mt-animation-speed: 350ms;
+    --mt-animation-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    width: 100% !important;
+    max-width: var(--mt-store-width) !important;
+    margin: 20px auto 25px !important;
+}
+
+/* Daha kompakt mağaza tasarımı */
+#mt-rk3 .mt-box {
+    display: block !important;
+    padding: 18px !important;
+}
+
+#mt-rk3 .mt-top {
+    margin-bottom: 14px !important;
+}
+
+/* Açılır menülerin düzeni */
+#mt-rk3 .mt-drop {
+    margin-top: 10px !important;
+    overflow: hidden !important;
+
+    transition:
+        background-color 250ms ease,
+        border-color 250ms ease !important;
+}
+
+#mt-rk3 .mt-drop summary {
+    min-height: 62px !important;
+    padding: 12px 15px !important;
+    border-bottom: 1px solid transparent !important;
+}
+
+#mt-rk3 .mt-drop[open] summary {
+    border-bottom-color: var(--mt-border) !important;
+}
+
+/* Açılır menü simgesinin animasyonu */
+#mt-rk3 .mt-caret {
+    transition: transform
+        var(--mt-animation-speed)
+        var(--mt-animation-ease) !important;
+}
+
+#mt-rk3 .mt-drop[open] .mt-caret {
+    transform: rotate(180deg) !important;
+}
+
+/* Eski tarayıcılar için açılma animasyonu */
+#mt-rk3 .mt-drop[open] .mt-drop-content {
+    animation: mt-glass-reveal 350ms ease both;
+}
+
+@keyframes mt-glass-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modern akıcı açılma ve kapanma animasyonu */
+@supports selector(details::details-content)
+    and (interpolate-size: allow-keywords) {
+
+    #mt-rk3 .mt-drop {
+        interpolate-size: allow-keywords;
+    }
+
+    #mt-rk3 .mt-drop::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+
+        transition:
+            block-size var(--mt-animation-speed)
+                var(--mt-animation-ease),
+            opacity 250ms ease,
+            content-visibility var(--mt-animation-speed)
+                allow-discrete;
+    }
+
+    #mt-rk3 .mt-drop[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+    }
+
+    #mt-rk3 .mt-drop[open] .mt-drop-content {
+        animation: none !important;
+    }
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 600px) {
+    #mt-rk3 {
+        padding: 0 12px !important;
+        margin: 15px auto 20px !important;
+    }
+
+    #mt-rk3 .mt-box {
+        padding: 13px !important;
+    }
+
+    #mt-rk3 .mt-drop summary {
+        min-height: 56px !important;
+        padding: 10px 12px !important;
+    }
+}
+
+/* Hareket azaltma tercihi */
+@media (prefers-reduced-motion: reduce) {
+    #mt-rk3 .mt-drop::details-content,
+    #mt-rk3 .mt-caret,
+    #mt-rk3 .mt-drop-content {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+#mt-rk3 {
+    --mt-store-width: 1140px;
+    --mt-animation-speed: 300ms;
+}
+
+
+/* ==========================================
+   MERLINTOON - CHAT TIMESTAMPS
+   ========================================== */
+
+#init-chatbox-root .mt-chat-timestamp {
+    display: block !important;
+    position: static !important;
+
+    margin-top: 5px;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+
+    color: inherit;
+    opacity: 0.60;
+
+    text-align: right;
+    white-space: nowrap;
+
+    pointer-events: none;
+    user-select: none;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Mobil uyumluluk */
+@media (max-width: 640px) {
+    #init-chatbox-root .mt-chat-timestamp {
+        font-size: 9px;
+        margin-top: 4px;
+    }
+}
+
+
+
+/* ==================================================
+   MERLINTOON | GLASS COMMENT UI
+   ================================================== */
+
+/* 1. TASARIM DEĞİŞKENLERİ */
+article.uk-comment {
+    --mt-comment-glass: rgba(255, 255, 255, 0.045);
+    --mt-comment-border: rgba(255, 255, 255, 0.12);
+    --mt-comment-radius: 16px;
+    --mt-comment-blur: 12px;
+    --mt-comment-text: #ffffff;
+    --mt-comment-accent: #a3d9ad;
+}
+
+/* 2. ANA YORUM KARTI */
+article.uk-comment {
+    position: relative;
+    padding: 20px !important;
+
+    background: var(--mt-comment-glass) !important;
+    border: 1px solid var(--mt-comment-border) !important;
+    border-radius: var(--mt-comment-radius) !important;
+
+    backdrop-filter: blur(var(--mt-comment-blur));
+    -webkit-backdrop-filter: blur(var(--mt-comment-blur));
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+/* 3. KART HOVER EFEKTİ */
+article.uk-comment:hover {
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* 4. ÖZEL PROFİL KAPAKLARI */
+article.uk-comment .init-comment-cover-bg {
+    border-radius: var(--mt-comment-radius) !important;
+}
+
+/* Kapak görseli üzerindeki okunabilirlik katmanı */
+article.uk-comment .init-comment-cover-overlay {
+    background: rgba(0, 0, 0, 0.65) !important;
+    border-radius: var(--mt-comment-radius) !important;
+}
+
+/* 5. İÇERİĞİ KAPAK GÖRSELİNİN ÜSTÜNDE TUT */
+article.uk-comment > header,
+article.uk-comment > .uk-comment-body,
+article.uk-comment > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* 6. YORUM METİNLERİ - SAF BEYAZ */
+article.uk-comment .init-comment-content,
+article.uk-comment .init-comment-content :is(
+    p, span, strong, em, li, blockquote
+) {
+    color: var(--mt-comment-text) !important;
+    opacity: 1 !important;
+}
+
+/* Yorum metni okunabilirliği */
+article.uk-comment .init-comment-content {
+    font-size: 14px;
+    line-height: 1.7 !important;
+    overflow-wrap: anywhere;
+    text-shadow: none !important;
+}
+
+/* 7. TARİH VE SAAT */
+article.uk-comment .uk-comment-meta {
+    color: rgba(255, 255, 255, 0.65) !important;
+    font-size: 11px;
+}
+
+/* 8. YORUM İÇERİSİNDEKİ BAĞLANTILAR */
+article.uk-comment .init-comment-content a {
+    color: var(--mt-comment-accent) !important;
+    text-underline-offset: 3px;
+}
+
+article.uk-comment .init-comment-content a:hover {
+    color: #ffffff !important;
+}
+
+/* 9. BEĞENİ VE İŞLEM BUTONLARI */
+article.uk-comment :is(
+    .like-comment,
+    .dislike-comment,
+    .comment-reply-link,
+    .admin-tools-button,
+    .init-comment-pin-btn
+) {
+    color: rgba(255, 255, 255, 0.85) !important;
+    transition: color 180ms ease;
+}
+
+article.uk-comment :is(
+    .like-comment,
+    .dislike-comment,
+    .comment-reply-link,
+    .admin-tools-button,
+    .init-comment-pin-btn
+):hover {
+    color: var(--mt-comment-accent) !important;
+}
+
+/* Beğeni sayıları */
+article.uk-comment :is(
+    .like-count,
+    .dislike-count,
+    .init-toggle-count
+) {
+    color: #ffffff !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 10. MOBİL UYUMLULUK */
+@media (max-width: 640px) {
+    article.uk-comment {
+        padding: 14px !important;
+        --mt-comment-radius: 13px;
+        --mt-comment-blur: 8px;
+    }
+
+    article.uk-comment .init-comment-content {
+        font-size: 13px;
+        line-height: 1.65 !important;
+    }
+}
+
+/* 11. AZALTILMIŞ HAREKET */
+@media (prefers-reduced-motion: reduce) {
+    article.uk-comment,
+    article.uk-comment :is(
+        .like-comment,
+        .dislike-comment,
+        .comment-reply-link,
+        .admin-tools-button,
+        .init-comment-pin-btn
+    ) {
+        transition: none !important;
+    }
+}
+
+
+
+/* ==================================================
+   MERLINTOON | GLASS LOGIN MODAL
+   ================================================== */
+
+/* 1. TASARIM DEĞİŞKENLERİ */
+
+.iue-content:has(#iue-form-login) {
+    --mt-login-glass: rgba(20, 24, 26, 0.65);
+    --mt-login-input: rgba(255, 255, 255, 0.045);
+    --mt-login-border: rgba(255, 255, 255, 0.14);
+    --mt-login-accent: #a3d9ad;
+    --mt-login-text: #ffffff;
+    --mt-login-radius: 22px;
+    --mt-login-blur: 20px;
+}
+
+/* 2. ANA MODAL */
+
+.iue-content:has(#iue-form-login) {
+    box-sizing: border-box;
+    width: calc(100% - 24px) !important;
+    max-width: 420px !important;
+    max-height: calc(100dvh - 32px) !important;
+
+    padding: 28px !important;
+    overflow-y: auto;
+
+    background: var(--mt-login-glass) !important;
+    color: var(--mt-login-text) !important;
+
+    border: 1px solid var(--mt-login-border) !important;
+    border-radius: var(--mt-login-radius) !important;
+
+    backdrop-filter: blur(var(--mt-login-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--mt-login-blur)) saturate(140%);
+
+    box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.20) transparent;
+    color-scheme: dark;
+}
+
+/* 3. MODAL BAŞLIĞI */
+
+.iue-content:has(#iue-form-login) .iue-header {
+    margin-bottom: 22px !important;
+    padding-bottom: 15px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.iue-content:has(#iue-form-login) .iue-header h3 {
+    color: #ffffff !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+/* 4. KAPATMA BUTONU */
+
+.iue-content:has(#iue-form-login) .iue-close {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid var(--mt-login-border) !important;
+    border-radius: 10px !important;
+
+    color: rgba(255, 255, 255, 0.75) !important;
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease;
+}
+
+.iue-content:has(#iue-form-login) .iue-close:hover {
+    background: rgba(255, 100, 100, 0.12) !important;
+    color: #ffffff !important;
+}
+
+/* 5. FORM ETİKETLERİ */
+
+.iue-content:has(#iue-form-login) label {
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.iue-content:has(#iue-form-login) .iue-lostpassword-intro {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 6. METİN GİRİŞ ALANLARI */
+
+/* Gizli alanlar ve CAPTCHA verileri etkilenmez. */
+
+.iue-content :is(
+    #user_login,
+    #user_pass,
+    #iue_register_username,
+    #iue_register_email,
+    #iue_register_password,
+    #iue_lostpassword_user_login
+) {
+    box-sizing: border-box !important;
+
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 12px 14px !important;
+
+    background: var(--mt-login-input) !important;
+    color: #ffffff !important;
+
+    border: 1px solid var(--mt-login-border) !important;
+    border-radius: 11px !important;
+
+    font-size: 13px !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    transition:
+        border-color 200ms ease,
+        background 200ms ease,
+        box-shadow 200ms ease;
+}
+
+/* Placeholder */
+
+.iue-content :is(
+    #user_login,
+    #user_pass,
+    #iue_register_username,
+    #iue_register_email,
+    #iue_register_password,
+    #iue_lostpassword_user_login
+)::placeholder {
+    color: rgba(255, 255, 255, 0.48) !important;
+    opacity: 1;
+}
+
+/* Aktif giriş alanı */
+
+.iue-content :is(
+    #user_login,
+    #user_pass,
+    #iue_register_username,
+    #iue_register_email,
+    #iue_register_password,
+    #iue_lostpassword_user_login
+):focus {
+    background: rgba(255, 255, 255, 0.075) !important;
+    border-color: var(--mt-login-accent) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(163, 217, 173, 0.10) !important;
+}
+
+/* 7. ŞİFRE GÖSTERME BUTONU */
+
+.iue-content:has(#iue-form-login) .iue-password-wrapper {
+    position: relative;
+}
+
+.iue-content :is(
+    #user_pass,
+    #iue_register_password
+) {
+    padding-right: 46px !important;
+}
+
+.iue-content:has(#iue-form-login) .iue-password-toggle {
+    color: rgba(255, 255, 255, 0.65) !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.iue-content:has(#iue-form-login) .iue-password-toggle:hover {
+    color: #ffffff !important;
+}
+
+/* 8. ONAY KUTULARI */
+
+.iue-content :is(
+    #rememberme,
+    #iue_register_privacy
+) {
+    accent-color: #7dbb89;
+}
+
+/* 9. GİRİŞ, KAYIT VE ŞİFRE SIFIRLAMA BUTONLARI */
+
+.iue-content :is(
+    #wp-submit,
+    .iue-register-submit .iue-submit,
+    .iue-lostpassword-submit .iue-submit
+) {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 12px 16px !important;
+
+    background: rgba(115, 190, 130, 0.18) !important;
+    border: 1px solid rgba(163, 217, 173, 0.32) !important;
+    border-radius: 11px !important;
+
+    color: #edfff0 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.iue-content :is(
+    #wp-submit,
+    .iue-register-submit .iue-submit,
+    .iue-lostpassword-submit .iue-submit
+):hover:not(:disabled) {
+    background: rgba(115, 190, 130, 0.28) !important;
+    border-color: rgba(163, 217, 173, 0.55) !important;
+
+    box-shadow:
+        0 4px 20px rgba(115, 190, 130, 0.08);
+}
+
+/* Devre dışı butonlar */
+
+.iue-content :is(
+    #wp-submit,
+    .iue-register-submit .iue-submit,
+    .iue-lostpassword-submit .iue-submit
+):disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 10. GOOGLE İLE GİRİŞ */
+
+/* Google'ın orijinal renkleri korunur. */
+
+.iue-content #nsl-custom-login-form-1 .nsl-container {
+    padding-top: 10px !important;
+}
+
+.iue-content #nsl-custom-login-form-1 .nsl-container-buttons {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 !important;
+}
+
+.iue-content #nsl-custom-login-form-1 .nsl-container-buttons a {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.iue-content #nsl-custom-login-form-1 .nsl-button-google {
+    min-height: 46px !important;
+    border-radius: 11px !important;
+    overflow: hidden;
+
+    transition: filter 200ms ease;
+}
+
+.iue-content #nsl-custom-login-form-1 .nsl-button-google:hover {
+    filter: brightness(0.94);
+}
+
+/* 11. CLOUDFLARE TURNSTILE */
+
+/* Doğrulama sistemi değiştirilmez. */
+
+.iue-content :is(
+    #iue-turnstile-login,
+    #iue-turnstile,
+    #iue-turnstile-wplostpassword
+) {
+    max-width: 100%;
+    margin: 15px auto !important;
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* 12. ŞİFREMİ UNUTTUM */
+
+.iue-content:has(#iue-form-login) .iue-reset-link {
+    text-align: center;
+    margin: 16px 0 !important;
+}
+
+.iue-content #iue-lostpass-link {
+    color: var(--mt-login-accent) !important;
+    font-size: 12px;
+    text-decoration: none !important;
+}
+
+.iue-content #iue-lostpass-link:hover {
+    color: #ffffff !important;
+}
+
+/* 13. YENİ HESAP OLUŞTUR */
+
+.iue-content #iue-register-link {
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px !important;
+
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid var(--mt-login-border) !important;
+    border-radius: 11px !important;
+
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+
+    transition:
+        background 200ms ease,
+        border-color 200ms ease;
+}
+
+.iue-content #iue-register-link:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--mt-login-accent) !important;
+}
+
+/* 14. KLAVYE ERİŞİLEBİLİRLİĞİ */
+
+.iue-content:has(#iue-form-login) :is(
+    button,
+    a,
+    input[type="submit"]
+):focus-visible {
+    outline: 2px solid var(--mt-login-accent) !important;
+    outline-offset: 3px;
+}
+
+/* 15. MOBİL UYUMLULUK */
+
+@media (max-width: 480px) {
+    .iue-content:has(#iue-form-login) {
+        width: calc(100% - 16px) !important;
+        padding: 20px 16px !important;
+
+        --mt-login-radius: 17px;
+        --mt-login-blur: 12px;
+    }
+
+    .iue-content:has(#iue-form-login) .iue-header h3 {
+        font-size: 19px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .iue-content:has(#iue-form-login) {
+        padding: 16px 8px !important;
+    }
+}
+
+/* 16. AZALTILMIŞ HAREKET */
+
+@media (prefers-reduced-motion: reduce) {
+    .iue-content:has(#iue-form-login) * {
+        transition: none !important;
+    }
+}
+
+
+
+
+
+
 </style>
-<!-- W3TC-include-css -->
+
 </head>
-<body class="error404 wp-theme-init-manga">
+<body class="error404 wp-theme-init-manga im-pg-segmented im-reduce-mobile-fx">
 
 
-        <div id="announcement-bar" class="uk-light">
-            <div class="uk-container uk-container-xmedium">
-                <div class="uk-text-center" uk-alert>
-                    <a href class="uk-alert-close" uk-close></a>
 
-                                            <div class="uk-text-small uk-text-truncate">
-                            Sitemize destek olmak için VIP yada Mana alabilirsiniz! 💚                        </div>
-                                    </div>
-            </div>
-        </div>
-        
 <header id="im-header">
     <nav class="uk-navbar-container">
         <div class="uk-container uk-container-xmedium">
@@ -1253,14 +1814,14 @@ small.uk-text-lowercase {
                     
                     <div class="uk-navbar-item uk-logo uk-margin-remove site-title" data-site-title="MerlinToon">
                         <a href="https://merlintoon.net">
-                            <img src="https://merlintoon.net/wp-content/uploads/2025/10/cropped-MerlinToon.png"
+                                                        <img src="https://merlintoon.net/wp-content/uploads/2026/12/merlinnoel-300x300.png"
                                  class="uk-border-rounded site-logo"
-                                 width="400"
-                                 height="394"
+                                 width="300"
+                                 height="300"
                                  alt="MerlinToon Logo"
                                  loading="lazy"
                                  decoding="async">
-                                                    </a>
+                                                                                </a>
                     </div>
 
                     <div>
@@ -1274,7 +1835,7 @@ small.uk-text-lowercase {
                                         <ul class="uk-nav uk-navbar-dropdown-nav">
                                             <li class="uk-nav-header uk-text-truncate">
                                                 MerlinToon                                            </li>
-                                            <li id="menu-item-18682" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-18682"><a href="https://www.sonteklif.com/u/006766201176492486?page=1&#038;t=ilanlar">Mağaza</a></li>
+                                            <li id="menu-item-18682" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-18682"><a href="https://merlintoon.net/merlintoon-magazasi/">Mağaza</a></li>
 <li id="menu-item-4736" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4736"><a href="https://merlintoon.net/mana-mana-kristali-ve-vip-nedir/">Mana, Mana Kristali ve VIP Nedir?</a></li>
 <li id="menu-item-4735" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4735"><a href="https://merlintoon.net/kullanici-siralamasi/">Kullanıcı Sıralaması</a></li>
 <li id="menu-item-4738" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4738"><a href="https://merlintoon.net/yil-sonu-okuma-ozetiniz/">Okuma Özetiniz</a></li>
@@ -1314,10 +1875,11 @@ small.uk-text-lowercase {
                         </div>
                     </div>
 
-                    <ul id="menu-main" class="uk-navbar-nav"><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-2718 uk-navbar-item-first"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeGJNlFzv9flGlU0ohl1OKrbjeC2pdqXoM4MAtHt_hfP5y0vg/viewform?usp=header">Ekibe Katıl!</a></li><li class=" menu-item menu-item-type-taxonomy menu-item-object-category menu-item-36223 uk-visible@s"><a href="https://merlintoon.net/forum/">Forum</a></li><li class=" menu-item menu-item-type-post_type_archive menu-item-object-manga menu-item-2717 uk-visible@m"><a href="https://merlintoon.net/seri/">Seriler</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-35810 uk-visible@l"><a href="https://merlintoon.net/seri-oner/">Seri Öner</a></li></ul>                </div>
+                    <ul id="menu-main" class="uk-navbar-nav"><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-35810 uk-navbar-item-first"><a href="https://merlintoon.net/merlintoon-magazasi/">Mağaza</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-2718 uk-visible@s"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeGJNlFzv9flGlU0ohl1OKrbjeC2pdqXoM4MAtHt_hfP5y0vg/viewform?usp=header">Ekibe Katıl!</a></li><li class=" menu-item menu-item-type-post_type_archive menu-item-object-manga menu-item-2717 uk-visible@m"><a href="https://merlintoon.net/seri/">Seriler</a></li><li class=" menu-item menu-item-type-custom menu-item-object-custom menu-item-41824 uk-visible@l"><a href="https://merlintoon.net/seri-oner/">Seri Öner</a></li></ul>                </div>
 
                 <div class="uk-navbar-right">
 
+                    
                     
                     
                     <div class="uk-navbar-item">
@@ -1329,7 +1891,7 @@ small.uk-text-lowercase {
                             
 <div class="iue-avatar-wrapper">
 	<div class="iue-avatar is-guest" id="init-user-engine-avatar">
-		<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 200 200"><path fill="#C5C5C5" d="M200-.5H0v200h26.1c2.9-35.3 24-64.4 52.4-74.3a45 45 0 1 1 42.7-.1c28.5 9.8 49.8 39 52.7 74.4H200z"/><path fill="#FFF" d="M121.2 125a45 45 0 1 0-42.7.2c-28.3 10-49.5 39-52.4 74.3h147.8c-2.9-35.4-24.2-64.6-52.7-74.4"/></svg>
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="#C5C5C5" d="M0 0h200v200H0z"/><path fill="#FFF" transform="translate(-39 266) scale(.29)" d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Z"/></svg>
 	</div>
 </div>
                         </div>
@@ -1347,7 +1909,7 @@ small.uk-text-lowercase {
     <div class="uk-container">
 
         <div class="uk-animation-slide-bottom-small">
-            <svg class="uk-text-secondary" width="200px" height="200px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" xml:space="preserve" fill="currentColor"><path d="M47.5 8.6q.9 9.1-.8 16-1.4 4.2-4.5 8C36.6 39.3 33.5 46 35 52.1c2.4 8.4 7.9 10.2 13.3 10.2 8 0 12-5 12-13.2 0-6.9-3.2-11-8.5-11.2-4-.2-9.6 2.8-8.4 9.7 1.2 4 4 4.5 7.5 4-3.6-1.5-4.6-3.2-4.3-5q.8-4.7 5.2-4.5c3.5.6 5.4 3.9 4.6 8q-1.7 8.3-9.5 7.5c-5.3-.6-8.7-4.7-7.4-11 .3-2 1.3-5.6 5.3-10.5s4.6-10 4.6-10c1.3-5.2-.2-16.3-1.9-17.6"/><path d="M63.2 44c.2.6.2 2.8.2 3.3a23 23 0 0 1-1.9 9.4c-.6 1.2-1.6 3-2.5 4q-2.2 2.1-4.8 3.7a35 35 0 0 0-4.8 3.7 16 16 0 0 0-3.4 4A18 18 0 0 0 44.1 83q.5 2.6 2 4.7l1.6 2c.5.6 1.4 1.3 1.6 2-1.8-5-2.6-10-1-14.9q2.3-4.5 8.7-9.1 2.6-1.7 4.5-4.1a15 15 0 0 0 2.6-5.7q1.6-6.2-.2-12.2z"/></svg>
+            <svg class="uk-text-secondary" width="200px" height="200px" xmlns="http://www.w3.org/2000/svg" viewBox="1 0 106 106" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M45 34Q27 25 6 30v49q21-5 39 4 11-6 24-6l1-5-7-7 6-7-8-7 7-8-6-7 4-7q-11 0-21 5zv49"/><path d="M12 37q9-2 15 0v15q-6-2-15 0zM32 38.5q4 .8 7 2.2v15q-3-1.4-7-2.2zM12 58q15-3 27 2v14q-12-5-27-2z" stroke-width="1.8"/><path d="M50 42q3-1.5 7-2.2M50 49q4-2 10-2.7M50 70q5-2.5 11-3" stroke-width="1.8"/><g transform="rotate(13 82 50) translate(12 -6)"><path d="M70 29q9-.3 17 1.5v49q-8-2-15-2.2l1-5.3-7-7 6-7-8-7 7-8-6-7z"/><path d="M74 38q4 0 7 .7v13q-3-.7-7-.7M76 60q3 .1 5 .6v11q-2-.5-5-.6" stroke-width="1.8"/></g><path fill="currentColor" stroke="none" d="m62 15 4.5-2-1 5zM76 9l5 1-3.5 3.5zM67 88l5-1.5-1 4.5zM80 93l3-3 1.5 4z"/><path d="M20 63.5a3 3 0 1 1 4 2.8q-1 .5-1 1.7M23 70.7v.1" stroke-width="1.8"/></svg>
 
             <h1 class="uk-heading-large uk-text-bold uk-text-uppercase uk-margin-remove">404</h1>
             <p class="uk-text-lead uk-margin-small-top uk-margin-bottom">
@@ -1378,7 +1940,7 @@ small.uk-text-lowercase {
                     
                     <div class="signup-notice-mascot">
                         <img src="https://merlintoon.net/wp-content/uploads/2025/10/merlin.png" 
-                             alt="Mascot" 
+                             alt="Maskot" 
                              class="uk-width-1-1 uk-height-1-1 uk-object-contain"
                              width="104"
                              height="128"
@@ -1398,14 +1960,14 @@ small.uk-text-lowercase {
             <div class="uk-width-1-3@s">
                 <div class="uk-margin-bottom">
                     <a class="uk-logo footer-logo" href="https://merlintoon.net">
-                        <img src="https://merlintoon.net/wp-content/uploads/2025/10/cropped-MerlinToon.png"
+                                                <img src="https://merlintoon.net/wp-content/uploads/2026/12/merlinnoel-300x300.png"
                              class="uk-border-rounded site-logo"
-                             width="400"
-                             height="394"
+                             width="300"
+                             height="300"
                              alt="MerlinToon"
                              loading="lazy"
                              decoding="async">
-                    </a>
+                                            </a>
                 </div>
 
                 <div class="social-icons uk-margin-small-bottom uk-flex uk-flex-wrap">
@@ -1413,7 +1975,7 @@ small.uk-text-lowercase {
 
                 <div class="footer-text">
                     <p>
-                        © 2026 MerlinToon.                    </p>
+                        © 2027 MerlinToon.                    </p>
                     Bu web sitesindeki tüm çizgi romanlar, orijinal çizgi romanların yalnızca önizlemeleridir, birçok dil hatası, karakter adı ve hikaye satırı olabilir. Orijinal versiyonu için lütfen çizgi romanı şehrinizde mevcutsa satın alın.                </div>
             </div>
 
@@ -1446,6 +2008,7 @@ small.uk-text-lowercase {
             </div>
         </div>
 
+        
             </div>
 </footer>
 
@@ -1458,7 +2021,7 @@ small.uk-text-lowercase {
             <div class="iue-header">
                 <h3>Giriş Yap</h3>
                 <button class="iue-close" id="init-user-engine-modal-close">
-                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="m21 21-9-9m0 0L3 3m9 9 9-9m-9 9-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <svg width="20" height="20" viewBox="120 -840 720 720" fill="currentColor" aria-hidden="true"><path d="m252.85-230.85-22-22L458-480 230.85-707.15l22-22L480-502l227.15-227.15 22 22L502-480l227.15 227.15-22 22L480-458 252.85-230.85Z"/></svg>
                 </button>
             </div>
             <div class="iue-body">
@@ -1852,6 +2415,14 @@ div.nsl-container-grid[data-align="space-between"] .nsl-container-buttons {
 				</div>
 			</p>
 			
+	
+		<p class="iue-form-group iue-register-privacy">
+		<label for="iue_register_privacy">
+			<input type="checkbox" name="privacy_consent" id="iue_register_privacy" value="1" required>
+			<span>I have read and agree to the <a href="https://merlintoon.net/gizlilik-politikasi/" target="_blank" rel="noopener">Gizlilik Politikası</a></span>
+		</label>
+	</p>
+	
 	<p class="iue-form-group iue-register-submit">
 		<button type="submit" class="iue-submit">
 			Kayıt Ol		</button>
@@ -1940,32 +2511,33 @@ document.addEventListener('DOMContentLoaded', function () {
     `);
 });
 </script>
+<script id="init-i18n-bundle" src="https://merlintoon.net/wp-content/uploads/init-manga/i18n/bundle-tr_tr-fb82909530dd.js"></script>
 <script id="init-plugin-suite-fx-inline-js-before">
 window.INIT_FX = window.INIT_FX || {}; window.INIT_FX.i18n = {"tap_to_reveal":"G\u00f6rmek i\u00e7in dokunun"};
 //# sourceURL=init-plugin-suite-fx-inline-js-before
 </script>
-<script data-wp-strategy="defer" defer id="init-plugin-suite-fx-inline-js" src="https://merlintoon.net/wp-content/plugins/init-fx-engine/assets/js/fx-inline.js?ver=2.0.4"></script>
+<script data-wp-strategy="defer" defer id="init-plugin-suite-fx-inline-js" src="https://merlintoon.net/wp-content/plugins/init-fx-engine/assets/js/fx-inline.js?ver=2.0.6"></script>
 <script id="init-plugin-suite-live-search-script-js-extra">
-var InitPluginSuiteLiveSearch = {"api":"https://merlintoon.net/wp-json/initlise/v1/search","debounce":"500","nonce":"04311b17c7","suggested":[],"use_cache":"1","enable_voice":"","voice_auto_restart":"","voice_auto_stop":"1","max_select_word":"8","per_page":"10","cache_ttl":"3600","enable_slash":"1","utm":"","trigger":{"triple_click":false,"ctrl_slash":true,"input_focus":true},"post_id":"0","default_thumb":"https://merlintoon.net/wp-content/plugins/init-live-search/assets/img/thumbnail.svg","search_page":"https://merlintoon.net/","i18n":{"placeholder":"Type to search...","no_results":"No results found.","error":"Error loading results.","all":"All","cache_cleared":"Cache cleared successfully.","fav_cleared":"Favorite list has been cleared.","cache_failed":"Failed to clear cache.","quick_search":"Quick search","views":"views","on_sale":"Sale","out_of_stock":"Sold out","supported_commands":"Supported Commands:","no_history":"You haven't searched for anything yet.","history_cleared":"Past search keywords have been cleared."},"commands":{"recent":"Show latest posts","popular":"Show most viewed posts (all time)","trending":"Show trending posts right now","day":"Show most viewed posts today","week":"Show most viewed posts this week","month":"Show most viewed posts this month","read":"Show posts you recently read (local only)","related":"Find posts related to the current page","fav":"Show your favorited posts","fav_clear":"Clear all favorite posts","random":"Open a random post","category":"Filter by category","tag":"Filter by tag","categories":"Show list of categories","tags":"Show list of tags","date":"Filter by date (Y, Y/m, or Y/m/d)","id":"Go to post by ID","history":"Show past search keywords","history_clear":"Clear past search keywords","clear":"Clear local cache","reset":"Reset search field","power":"En \u00e7ok G\u00fc\u00e7 Ta\u015f\u0131 alan webtoonlar\u0131 g\u00f6ster","completed":"Yaln\u0131zca tamamlanm\u0131\u015f webtoonlar\u0131 g\u00f6ster"},"default_command":"","cross_sites":[],"related_only_single":"","related_exclude_slugs":[]};
+var InitPluginSuiteLiveSearch = {"api":"https://merlintoon.net/wp-json/initlise/v1/search","debounce":"500","nonce":"44dd31ff3a","suggested":[],"use_cache":"1","enable_voice":"","voice_auto_restart":"","voice_auto_stop":"1","max_select_word":"8","per_page":"10","cache_ttl":"3600","enable_slash":"1","utm":"","trigger":{"triple_click":false,"ctrl_slash":true,"input_focus":true},"post_id":"0","default_thumb":"https://merlintoon.net/wp-content/plugins/init-live-search/assets/img/thumbnail.svg","search_page":"https://merlintoon.net/","default_command":"","cross_sites":[],"related_only_single":"","related_exclude_slugs":[]};window.__imI18n(InitPluginSuiteLiveSearch,"init-plugin-suite-live-search-script|InitPluginSuiteLiveSearch|i18n","i18n");window.__imI18n(InitPluginSuiteLiveSearch,"init-plugin-suite-live-search-script|InitPluginSuiteLiveSearch|commands","commands");
 //# sourceURL=init-plugin-suite-live-search-script-js-extra
 </script>
-<script data-wp-strategy="defer" defer fetchpriority="low" id="init-plugin-suite-live-search-script-js" src="https://merlintoon.net/wp-content/plugins/init-live-search/assets/js/script.js?ver=2.0.2"></script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="init-plugin-suite-live-search-script-js" src="https://merlintoon.net/wp-content/plugins/init-live-search/assets/js/script.js?ver=2.0.3"></script>
 <script id="init-user-engine-toast-js-extra">
-var InitUserEngineToastConfig = {"position":"bottom-left","duration":"6000","max":"4","i18n":{"close":"Kapat","notifications":"Notifications","success":"Success","error":"Error","warning":"Warning","info":"Info"}};
+var InitUserEngineToastConfig = {"position":"bottom-left","duration":"6000","max":"4"};window.__imI18n(InitUserEngineToastConfig,"init-user-engine-toast|InitUserEngineToastConfig|i18n","i18n");
 //# sourceURL=init-user-engine-toast-js-extra
 </script>
-<script data-wp-strategy="defer" defer id="init-user-engine-toast-js" src="https://merlintoon.net/wp-content/plugins/init-user-engine/assets/js/toast.js?ver=1.8.1"></script>
+<script data-wp-strategy="defer" defer id="init-user-engine-toast-js" src="https://merlintoon.net/wp-content/plugins/init-user-engine/assets/js/toast.js?ver=1.9.0"></script>
 <script id="init-user-engine-guest-js-extra">
-var InitUserEngineData = {"rest_url":"https://merlintoon.net/wp-json/inituser/v1","i18n":{"title_login":"Giri\u015f Yap","title_register":"Kay\u0131t Ol","back_to_login":"Giri\u015fe d\u00f6n","register":"Yeni hesap olu\u015ftur","registering":"Kay\u0131t olunuyor...","register_success":"Ho\u015f geldiniz! Art\u0131k giri\u015f yapabilirsiniz.","register_success_auto_login":"Welcome! Logging you in\u2026","username_too_short":"Kullan\u0131c\u0131 ad\u0131 en az 3 karakter olmal\u0131d\u0131r.","username_invalid":"Kullan\u0131c\u0131 ad\u0131 yaln\u0131zca harf, rakam ve alt \u00e7izgi i\u00e7erebilir.","email_invalid":"L\u00fctfen ge\u00e7erli bir e-posta adresi girin.","password_too_short":"\u015eifre en az 6 karakter olmal\u0131d\u0131r.","password_weak":"\u015eifre hem harf hem de rakam i\u00e7ermelidir.","captcha_required":"L\u00fctfen captcha\u2019y\u0131 tamamlay\u0131n.","captcha_not_loaded":"Captcha y\u00fcklenmedi. L\u00fctfen bekleyin...","captcha_expired":"Captcha s\u00fcresi doldu. Yenisi y\u00fckleniyor...","too_many_attempts":"\u00c7ok fazla deneme yap\u0131ld\u0131. Tekrar denemeden \u00f6nce l\u00fctfen bekleyin.","registration_failed":"Kay\u0131t ba\u015far\u0131s\u0131z oldu","placeholder_username":"Kullan\u0131c\u0131 ad\u0131 veya E-posta Adresi","placeholder_password":"\u015eifre","login_error_invalid_username":"This username does not exist.","login_error_invalid_email":"This email address is not registered.","login_error_incorrect_password":"Incorrect password. Please try again.","login_error_empty_username":"Please enter your username or email address.","login_error_empty_password":"Please enter your password.","login_error_account_blocked":"Your account has been blocked. Please contact the site administrator.","login_error_generic":"Incorrect username or password. Please try again.","title_lostpassword":"Lost Password","processing":"\u0130\u015fleniyor...","lostpass_sent":"Check your email for the confirmation link to reset your password.","lostpass_error_empty":"Please enter a username or email address.","lostpass_error_invalid":"There is no account with that username or email address.","lostpass_error_email":"The email could not be sent. Please contact the site administrator.","lostpass_error_not_allowed":"Password reset is not allowed for this account.","lostpass_error_captcha":"Captcha do\u011frulamas\u0131 ba\u015far\u0131s\u0131z oldu. L\u00fctfen tekrar deneyin.","lostpass_error_generic":"Could not process your request. Please try again."}};
+var InitUserEngineData = {"rest_url":"https://merlintoon.net/wp-json/inituser/v1","secret":null,"privacy":{"label":"I have read and agree to the \u003Ca href=\"https://merlintoon.net/gizlilik-politikasi/\" target=\"_blank\" rel=\"noopener\"\u003EGizlilik Politikas\u0131\u003C/a\u003E"}};window.__imI18n(InitUserEngineData,"init-user-engine-guest|InitUserEngineData|i18n","i18n");
 //# sourceURL=init-user-engine-guest-js-extra
 </script>
-<script data-wp-strategy="defer" defer id="init-user-engine-guest-js" src="https://merlintoon.net/wp-content/plugins/init-user-engine/assets/js/guest.js?ver=1.8.1"></script>
-<script id="uikit-icons-js" src="https://merlintoon.net/wp-content/themes/init-manga/assets/uikit/js/uikit-icons.min.js?ver=3.25.31"></script>
+<script data-wp-strategy="defer" defer id="init-user-engine-guest-js" src="https://merlintoon.net/wp-content/plugins/init-user-engine/assets/js/guest.js?ver=1.9.0"></script>
+<script id="uikit-icons-js" src="https://merlintoon.net/wp-content/themes/init-manga/assets/uikit/js/uikit-icons.min.js?ver=3.25.34"></script>
 <script id="init-main-js-extra">
-var InitMangaData = {"restUrl":"https://merlintoon.net/wp-json/initmanga/v1","nonce":"04311b17c7","cardArchiveUrl":"https://merlintoon.net/kart/","lootBoxActive":"","decryption_key":"","cryptoJsUrl":"","headlessMonitorMode":"1","guardDebug":"","currentChapterId":"0","canvasBinKey":"","showBackToTop":"1","readerLayout":"default","allowImageUpload":"","continueReadingEnabled":"1","chapterSwipeEnabled":"1","clickStepScrollEnabled":"1","clickStepScrollPercent":"82","readerStickyNavbarEnabled":"1","jsContentProtectionEnabled":"1","jsContentProtectionGlobal":"","headlessGuardEnabled":"1","ttsReaderEnabled":"","commentOrder":"desc","postId":"0","postCommentCount":"0","blockedUsers":[],"blockProfileHash":"","forumWysiwygEnabled":"1","forumCoverEnabled":"1","forumTitleMaxLength":"200","forumContentMaxLength":"20000","seriesRequestCoverEnabled":"1","continueReadingData":null,"i18n":{"search":{"popular_searches":"Pop\u00fcler aramalar","find_your_series":"Serini bul","search_chapter":"B\u00f6l\u00fcm ara..."},"card":{"new_card":"Yeni Kart!","rarity":"Nadirlik","guaranteed":"Guaranteed Rare!","milestone":"Series Finished!","set_completed":"Card Set Completed!","load_failed":"Unable to load cards."},"reviews":{"load_failed":"Unable to load reviews."},"global":{"manga_label":"webtoon","chat_seen_by":"Seen by","chat_seen_others":"and %s others","loading_playlist":"Listeleriniz y\u00fckleniyor...","playlist_delete_confirm":"Delete the playlist \"%s\"? This cannot be undone.","playlist_copied":"Playlist copied to your library.","playlist_link_copied":"Playlist link copied.","playlist_error":"Bir \u015feyler ters gitti. L\u00fctfen tekrar deneyin.","reply":"Yan\u0131tla","spoiler":"Spoiler","spoiler_reveal":"Click to reveal","admin_label":"Y\u00f6netici","mod_label":"Moderat\u00f6r"},"headless_guard":{"blocked_message":"B\u00f6l\u00fcm i\u00e7eri\u011fi y\u00fcklenemedi. L\u00fctfen standart bir taray\u0131c\u0131 kullanarak tekrar deneyin.","challenge_message":"Please confirm to continue reading this chapter.","challenge_button":"Load chapter","loading_label":"Y\u00fckleniyor...","rate_limited":"You are loading chapters too quickly. Please wait a moment and try again.","stale_page":"This page is out of date. Please reload to continue reading.","load_error":"B\u00f6l\u00fcm\u00fc okumak i\u00e7in giri\u015f yap\u0131n\u0131z.","retry_label":"Tekrar deneyin","reload_label":"Sayfay\u0131 yeniden y\u00fckle"},"common":{"cancel":"\u0130ptal","submit":"G\u00f6nder","close":"Kapat","delete":"Sil"},"report":{"report_title":"Report a problem","report_desc":"Tell us what is wrong. Your report helps us fix things faster.","titles":{"post":"Report a problem with this content","comment":"Report this comment","badge":"Report a problem with this badge","assistant":"Report this answer"},"category_label":"What is the problem?","details_label":"Details","details_optional":"Details (optional)","report_placeholder":"Sebebinizi buraya yaz\u0131n...","report_required":"L\u00fctfen bir sebep belirtin.","category_required":"Please choose a problem.","report_success":"Bildiriminiz i\u00e7in te\u015fekk\u00fcrler!","report_success_track":"You can follow it in My Reports.","view_reports":"G\u00f6r\u00fcnt\u00fcle","report_failed":"Bildirim g\u00f6nderilemedi. L\u00fctfen daha sonra tekrar deneyin.","banned":"Rapor g\u00f6ndermenize izin verilmiyor.","report_answer":"Report this answer","cancel":"\u0130ptal","submit":"G\u00f6nder","types":{"post":{"label":"\u0130\u00e7erik","categories":{"broken":"Images or text not loading","wrong_order":"Wrong chapter or wrong order","missing":"Missing pages or content","wrong_info":"Wrong series information","inappropriate":"Inappropriate content","other":"Other"}},"comment":{"label":"Yorum","categories":{"spam":"Spam or advertising","harassment":"Harassment or hate speech","spoiler":"Unmarked spoiler","inappropriate":"Inappropriate content","other":"Other"}},"badge":{"label":"Rozet","categories":{"not_received":"I met the condition but did not get it","wrong_info":"Wrong description or condition","other":"Other"}},"assistant":{"label":"Asistan","categories":{"wrong_answer":"Wrong or outdated answer","not_helpful":"Not helpful","inappropriate":"Inappropriate answer","other":"Other"}}},"my_reports_url":""},"reader":{"settings":"Ayarlar","config_title":"Okuma Ayarlar\u0131","font":"Yaz\u0131 Tipi","font_size":"Yaz\u0131 Boyutu","line_height":"Sat\u0131r Y\u00fcksekli\u011fi","text_align":"Metin Hizalama","text_color":"Metin Rengi","background":"Arka Plan","bold":"Daha Koyu","normal":"Normal","light":"Daha A\u00e7\u0131k","left":"Sol","right":"Right","justify":"\u0130ki Yana Yasla","enable_p_comment":"Paragraf Yorumlama","enable_share_quote":"Quote Sharing","enabled":"Etkin","disabled":"Devre D\u0131\u015f\u0131","failed_load_settings":"Ayarlar y\u00fcklenemedi.","no_settings":"Kullan\u0131labilir ayar yok."},"tts":{"play":"Listen","pause":"Duraklat","prev":"Previous sentence","next":"Next sentence","speed":"Speed","close":"Kapat","autonext":"Auto-play next chapter","autonext_on":"Auto-next: On","autonext_off":"Auto-next: Off"},"follow":{"follow":"Takip Et","followed":"Takip Edildi","unfollowed":"Takipten \u00c7\u0131kt\u0131","unfollow":"Takip Edildi","follow_error":"Takip etme/b\u0131rakma i\u015flemi yap\u0131lamad\u0131. L\u00fctfen tekrar deneyin.","followers_title":"Takip\u00e7iler","load_more":"Daha fazla y\u00fckle","no_followers":"Hen\u00fcz takip\u00e7i yok.","followers_failed":"Takip\u00e7iler y\u00fcklenemedi."},"history":{"remove_history":"Okuma ge\u00e7mi\u015finden kald\u0131r","confirm_remove_history":"Kald\u0131rmay\u0131 onaylamak i\u00e7in tekrar t\u0131klay\u0131n","history_removed":"Okuma ge\u00e7mi\u015finden kald\u0131r\u0131ld\u0131"},"unlock":{"unlock_success_1":"B\u00f6l\u00fcm ba\u015far\u0131yla a\u00e7\u0131ld\u0131.","unlock_failed_1":"B\u00f6l\u00fcm a\u00e7\u0131lamad\u0131.","password_required":"\u015eifre gereklidir.","password_incorrect":"Hatal\u0131 \u015fifre.","processing":"\u0130\u015fleniyor\u2026","unlock_success_2":"Kilidi A\u00e7 Ba\u015far\u0131l\u0131!","unlock_failed_2":"Bir hata olu\u015ftu. L\u00fctfen tekrar deneyin.","not_enough_balance":"Yetersiz bakiye.","temp_unlock_success":"Ge\u00e7ici kilit a\u00e7ma ba\u015far\u0131l\u0131.","temp_unlock_failed":"Ge\u00e7ici kilit a\u00e7ma ba\u015far\u0131s\u0131z oldu.","password_input_missing":"\u015eifre giri\u015f alan\u0131 bulunamad\u0131.","password_empty":"L\u00fctfen \u015fifreyi girin."},"crowdfund":{"coin_label":"Mana","amount_required":"L\u00fctfen 0\u2019dan b\u00fcy\u00fck bir tutar girin.","amount_exceeds_goal":"Tutar hedefi a\u015famaz.","goal_reached":"Hedefe ula\u015f\u0131ld\u0131! B\u00f6l\u00fcm\u00fcn kilidi herkes i\u00e7in a\u00e7\u0131ld\u0131!","contributed":"%1$d %2$s katk\u0131da bulundunuz. Te\u015fekk\u00fcrler!","failed":"Katk\u0131 i\u015flemi ba\u015far\u0131s\u0131z."},"series_request":{"coin_label":"Mana","submit_title":"Seri \u0130ste\u011fi G\u00f6nder","type_new":"Yeni Bir Seri \u0130ste","type_revival":"B\u0131rak\u0131lan Bir Seriyi Geri Getir","title_label":"Seri Ba\u015fl\u0131\u011f\u0131","title_placeholder":"Seri ba\u015fl\u0131\u011f\u0131n\u0131 girin\u2026","description_label":"A\u00e7\u0131klama (iste\u011fe ba\u011fl\u0131)","target_manga_label":"Hangi seri?","target_manga_search":"B\u0131rak\u0131lan serilerde ara\u2026","target_manga_required":"L\u00fctfen bir seri se\u00e7in.","no_results":"Sonu\u00e7 yok.","submit_fee_notice":"Bir istek g\u00f6ndermek %1$s %2$s tutar.","submit_button":"Talep G\u00f6nder","submit_success":"\u0130ste\u011finiz g\u00f6nderildi ve art\u0131k herkese a\u00e7\u0131k! Katk\u0131lar\u0131n ba\u015flayabilmesi i\u00e7in bir y\u00f6netici k\u0131sa s\u00fcre i\u00e7inde destek hedefini belirleyecek.","submit_failed":"\u0130stek g\u00f6nderilemedi.","duplicate_found":"Benzer bir istek zaten mevcut. Mevcut kampanyaya y\u00f6nlendiriliyorsunuz\u2026","title_required":"L\u00fctfen bir seri ba\u015fl\u0131\u011f\u0131 girin.","cover_invalid_type":"Kapak g\u00f6rseli JPEG, PNG veya WebP olmal\u0131d\u0131r.","cover_too_large":"Kapak g\u00f6rseli \u00e7ok b\u00fcy\u00fck.","contribute_button":"Katk\u0131da Bulun","contribute_placeholder":"Katk\u0131 miktar\u0131","amount_required":"L\u00fctfen 0\u2019dan b\u00fcy\u00fck bir tutar girin.","anonymous_label":"Anonim olarak katk\u0131da bulun","contributed":"Te\u015fekk\u00fcrler! %1$s %2$s katk\u0131da bulundunuz.","goal_reached":"Hedefe ula\u015f\u0131ld\u0131! Bu seri yap\u0131m a\u015famas\u0131na ge\u00e7iyor.","contribute_failed":"Katk\u0131 ba\u015far\u0131s\u0131z oldu. L\u00fctfen tekrar deneyin.","server_busy":"Bu kampanya \u015fu anda \u00e7ok fazla katk\u0131 al\u0131yor. L\u00fctfen birazdan tekrar deneyin.","supporters_title":"Destek\u00e7iler","sort_recent":"Son Kullan\u0131lan","sort_top":"En \u00c7ok Destek Verenler","no_supporters":"Hen\u00fcz destek\u00e7i yok. \u0130lk sen ol!","load_more":"Daha fazla y\u00fckle","anonymous_supporter":"Anonim Destek\u00e7i","login_required":"Katk\u0131da bulunmak i\u00e7in l\u00fctfen giri\u015f yap\u0131n."},"manga":{"create_manga":"Yeni Olu\u015ftur","update_manga":"G\u00fcncelle"},"chapter":{"number":"B\u00f6l\u00fcm Numaras\u0131","title":"B\u00f6l\u00fcm Ba\u015fl\u0131\u011f\u0131","untitled":"(Ba\u015fl\u0131ks\u0131z)","no_chapter":"B\u00f6l\u00fcm bulunamad\u0131.","content":"\u0130\u00e7erik","save":"B\u00f6l\u00fcm\u00fc Kaydet","update":"B\u00f6l\u00fcm\u00fc G\u00fcncelle","yes":"Evet","cancel":"\u0130ptal","edit":"D\u00fczenle","delete":"Sil","delete_confirm":"Bu b\u00f6l\u00fcm\u00fc silmek istedi\u011finizden emin misiniz?","schedule":"Zamanlama Saati (iste\u011fe ba\u011fl\u0131)","lock_type":"Kilit T\u00fcr\u00fc","lock_value":"Kilit De\u011feri","lock_value_invalid":"Kilit de\u011feri 0\u2019dan b\u00fcy\u00fck olmal\u0131d\u0131r.","number_required":"B\u00f6l\u00fcm numaras\u0131 gereklidir.","content_required":"B\u00f6l\u00fcm i\u00e7eri\u011fi gereklidir.","chapterSaved":"B\u00f6l\u00fcm ba\u015far\u0131yla kaydedildi.","upload_success":"G\u00f6rseller y\u00fcklendi.","uploading":"Y\u00fckleniyor...","saving":"Kaydediliyor\u2026","upload_failed":"G\u00f6rseller y\u00fcklenemedi.","upload_partial_error":"Baz\u0131 g\u00f6rseller y\u00fcklenemedi:","notFound":"B\u00f6l\u00fcm bulunamad\u0131.","types":{"none":"Yok (Herkese A\u00e7\u0131k)","login":"Giri\u015f Gerekli","vip":"Sadece VIP","coin":"Mana Gerekli","cash":"Kristal Gerekli","level":"Seviye Gerekli","coin_label":"Mana","cash_label":"Kristal"}},"stones":{"stones":"ta\u015f","stone_left":"%d ta\u015f\u0131n\u0131z var","load_more":"Daha fazla y\u00fckle","top_fans":"En \u0130yi Hayranlar","no_data":"Veri yok.","load_failed":"Unable to load the list.","retry":"Tekrar deneyin"},"adult_filter":{"title":"18+ Filter","desc":"Choose whether manga marked as 18+ appears on the homepage and listing pages such as Latest Updates.","toggle_label":"Show 18+ manga","state_on":"18+ manga is shown in listings.","state_off":"18+ manga is hidden from listings.","note":"Ranking pages and direct links to a series are not affected.","saved":"Saved. Reload the page to apply.","reload":"Reload page","load_failed":"Unable to load this setting.","save_failed":"Unable to save. Please try again.","retry":"Tekrar deneyin"},"top_readers":{"empty_title":"No readers this month yet.","empty_desc":"Read a chapter to be the first on the leaderboard!"},"block":{"block_user":"Block user","user_actions":"Kullan\u0131c\u0131 i\u015flemleri","unblock_user":"Unblock user","confirm":"Block this user? Their comments and chat messages will be hidden from you. You can unblock them anytime from their profile.","confirm_ok":"Block","blocked":"User blocked.","unblocked":"User unblocked.","failed":"Unable to update your block list. Please try again."},"comment":{"paragraph_comment":"Yorum","paragraph_comment_title":"Paragraf Yorumu","login_to_comment":"Yorum yapmak i\u00e7in giri\u015f yap\u0131n","write_comment_placeholder":"Yorumunuzu yaz\u0131n...","submit_comment":"Yorumu G\u00f6nder","no_comments":"Hen\u00fcz yorum yok.","comment_posted":"Yorum ba\u015far\u0131yla g\u00f6nderildi.","comment_failed":"Yorum g\u00f6nderilemedi. L\u00fctfen tekrar deneyin.","comment_login_required":"Yorum yapmak i\u00e7in giri\u015f yapmal\u0131s\u0131n\u0131z.","comment_error_required":"Yorum i\u00e7eri\u011fi gereklidir.","edit_comment":"Yorumu d\u00fczenle","edit_comment_save":"Kaydet","edit_comment_cancel":"\u0130ptal","edit_comment_updated":"Yorum g\u00fcncellendi.","edit_comment_failed":"Yorum g\u00fcncellenemedi. L\u00fctfen tekrar deneyin.","edit_comment_loading":"Yorum y\u00fckleniyor...","load_more":"Daha fazla y\u00fckle","comment_actions":"Yorum i\u015flemleri","delete_comment":"Yorumu sil","delete_comment_confirm":"Bu yorumu silmek istedi\u011finizden emin misiniz? Bu i\u015flem geri al\u0131namaz.","delete_comment_deleted":"Yorum silindi.","delete_comment_failed":"Yorum silinemedi. L\u00fctfen tekrar deneyin.","count_singular":"%s yorum","count_plural":"%s yorum"},"reader_navbar":{"home":"Ana Sayfa","manga":"Webtoon Bilgileri","chapter_menu":"B\u00f6l\u00fcmler","config":"Okuma Ayarlar\u0131","prev":"\u00d6nceki","next":"Sonraki","auto_scroll":"Otomatik Kayd\u0131rma","start":"Ba\u015fla","pause":"Duraklat","faster":"Daha H\u0131zl\u0131","slower":"Daha Yava\u015f","img_narrower":"Narrower images","img_wider":"Wider images"},"emoji_picker":{"recent":"Son Kullan\u0131lan","smileys":"Y\u00fcz \u0130fadeleri","people":"\u0130nsanlar","animals":"Hayvanlar","food":"Yiyecek","activities":"Aktiviteler","travel":"Seyahat","objects":"Nesneler","symbols":"Semboller","flags":"Bayraklar","search_placeholder":"Emoji ara...","search_result":"Arama Sonu\u00e7lar\u0131","search_no_result":"\"%s\" i\u00e7in emoji bulunamad\u0131","no_recent":"Yak\u0131n zamanda kullan\u0131lan emoji yok.","pick_emoji":"Emoji se\u00e7"},"forum":{"forum_post_create":"G\u00f6nderi Olu\u015ftur","forum_post_title":"G\u00f6nderi Ba\u015fl\u0131\u011f\u0131","forum_post_content":"G\u00f6nderi \u0130\u00e7eri\u011fi","forum_post_title_placeholder":"G\u00f6nderi ba\u015fl\u0131\u011f\u0131n\u0131 girin","forum_post_content_placeholder":"G\u00f6nderi i\u00e7eri\u011fini girin","forum_post_submit":"G\u00f6nderiyi G\u00f6nder","submitting":"G\u00f6nderiliyor\u2026","forum_post_required":"L\u00fctfen ba\u015fl\u0131k ve i\u00e7eri\u011fi doldurun!","forum_post_title_too_long":"Title is too long (maximum %d characters).","forum_post_content_too_long":"Content is too long (maximum %d characters).","forum_post_published":"G\u00f6nderi ba\u015far\u0131yla yay\u0131mland\u0131!","forum_post_success":"G\u00f6nderi ba\u015far\u0131yla g\u00f6nderildi! G\u00f6nderiniz onay bekliyor.","forum_post_failed":"G\u00f6nderi g\u00f6nderilemedi. L\u00fctfen daha sonra tekrar deneyin.","forum_post_cover":"Kapak G\u00f6rseli (\u0130ste\u011fe Ba\u011fl\u0131)","forum_post_cover_drop_hint":"Buraya bir g\u00f6rsel b\u0131rak\u0131n veya","forum_post_cover_select":"birini se\u00e7in","forum_post_cover_hint":"JPEG, PNG veya WebP. En fazla 5 MB.","forum_post_cover_remove":"G\u00f6rseli kald\u0131r","forum_post_cover_invalid_type":"Kapak g\u00f6rseli JPEG, PNG veya WebP olmal\u0131d\u0131r.","forum_post_cover_too_large":"Kapak g\u00f6rseli \u00e7ok b\u00fcy\u00fck.","forum_mod_pin":"G\u00f6nderiyi Sabitle","forum_mod_unpin":"G\u00f6nderinin Sabitlemesini Kald\u0131r","forum_mod_lock":"Yorumlar\u0131 Kilitle","forum_mod_unlock":"Yorumlar\u0131n Kilidini A\u00e7","forum_mod_approve":"G\u00f6nderiyi Onayla","forum_mod_remove":"G\u00f6nderiyi Kald\u0131r","forum_mod_ban":"Bu Kullan\u0131c\u0131y\u0131 Yasakla","forum_mod_unban":"Bu Kullan\u0131c\u0131n\u0131n Yasa\u011f\u0131n\u0131 Kald\u0131r","forum_mod_confirm_remove":"Bu g\u00f6nderi \u00c7\u00f6p Kutusu\u2019na ta\u015f\u0131ns\u0131n m\u0131? Bu i\u015flem wp-admin \u00fczerinden geri al\u0131nabilir.","forum_mod_confirm_ban":"Bu kullan\u0131c\u0131n\u0131n forum g\u00f6nderisi olu\u015fturmas\u0131n\u0131 yasaklamak istiyor musunuz?","forum_mod_confirm_unban":"Bu kullan\u0131c\u0131n\u0131n forum g\u00f6nderisi olu\u015fturma yasa\u011f\u0131n\u0131 kald\u0131rmak istiyor musunuz?","forum_mod_pinned":"G\u00f6nderi sabitlendi.","forum_mod_unpinned":"G\u00f6nderinin sabitlemesi kald\u0131r\u0131ld\u0131.","forum_mod_locked":"Yorumlar kilitlendi.","forum_mod_unlocked":"Yorumlar\u0131n kilidi a\u00e7\u0131ld\u0131.","forum_mod_approved":"G\u00f6nderi onayland\u0131 ve yay\u0131mland\u0131.","forum_mod_removed":"G\u00f6nderi \u00c7\u00f6p Kutusu\u2019na ta\u015f\u0131nd\u0131.","forum_mod_banned":"Kullan\u0131c\u0131 forumdan yasakland\u0131.","forum_mod_unbanned":"Kullan\u0131c\u0131n\u0131n forum yasa\u011f\u0131 kald\u0131r\u0131ld\u0131.","forum_mod_action_failed":"\u0130\u015flem ba\u015far\u0131s\u0131z oldu. L\u00fctfen tekrar deneyin."},"gift":{"select_gift":"Bir hediye se\u00e7in","send_gift":"Hediye G\u00f6nder","sending":"G\u00f6nderiliyor...","insufficient_balance":"Yetersiz bakiye","gift_success":"Hediye ba\u015far\u0131yla g\u00f6nderildi!","gift_failed":"Hediye g\u00f6nderilemedi","gifted":"hediye g\u00f6nderdi"},"withdraw":{"submitting":"G\u00f6nderiliyor\u2026","success":"\u00c7ekim talebi g\u00f6nderildi.","failed":"\u00c7ekim talebi olu\u015fturulamad\u0131.","out_of_range":"Tutar %1$s ile %2$s aras\u0131nda olmal\u0131d\u0131r.","network_error":"A\u011f Hata. L\u00fctfen tekrar deneyin.","remove":"Kald\u0131r","confirm_remove_method":"Remove this saved payment method?"},"authorAds":{"submitting":"G\u00f6nderiliyor\u2026","success":"Submitted for review. It will not appear until an admin approves it.","failed":"Failed to submit ad.","empty":"Please enter some ad content before submitting.","confirm_remove":"Remove this ad? It will stop showing immediately.","remove":"Kald\u0131r","removed":"Ad removed.","network_error":"A\u011f Hata. L\u00fctfen tekrar deneyin."},"bell":{"no_unread":"T\u00fcm g\u00fcncellemeleri g\u00f6rd\u00fcn\u00fcz!","error":"Y\u00fcklenemedi.","no_search":"Sonu\u00e7 bulunamad\u0131.","search_error":"Arama ba\u015far\u0131s\u0131z oldu."}}};
+var InitMangaData = {"restUrl":"https://merlintoon.net/wp-json/initmanga/v1","nonce":"44dd31ff3a","assetUrl":"https://merlintoon.net/wp-content/themes/init-manga/assets/","assetVer":"4.8.5","cardArchiveUrl":"https://merlintoon.net/kart/","lootBoxActive":"","decryption_key":"","cryptoJsUrl":"","headlessMonitorMode":"1","guardDebug":"","currentChapterId":"0","canvasBinKey":"","showBackToTop":"1","readerLayout":"default","allowImageUpload":"","continueReadingEnabled":"1","chapterSwipeEnabled":"1","clickStepScrollEnabled":"1","clickStepScrollPercent":"82","readerStickyNavbarEnabled":"1","jsContentProtectionEnabled":"1","jsContentProtectionGlobal":"","headlessGuardEnabled":"1","ttsReaderEnabled":"","paragraphCommentsEnabled":"1","commentOrder":"desc","postId":"0","postCommentCount":"0","blockedUsers":[],"blockProfileHash":"","forumWysiwygEnabled":"1","forumCoverEnabled":"1","forumTitleMaxLength":"200","forumContentMaxLength":"20000","forumTopics":[],"forumTopicRequired":"","forumCurrentTopic":"0","seriesRequestCoverEnabled":"1","continueReadingData":null};window.__imI18n(InitMangaData,"init-main|InitMangaData|lootBoxI18n","lootBoxI18n");window.__imI18n(InitMangaData,"init-main|InitMangaData|i18n","i18n");
 //# sourceURL=init-main-js-extra
 </script>
-<script data-wp-strategy="defer" defer id="init-main-js" src="https://merlintoon.net/wp-content/themes/init-manga/assets/js/main.min.js?ver=4.3.1"></script>
+<script data-wp-strategy="defer" defer id="init-main-js" src="https://merlintoon.net/wp-content/themes/init-manga/assets/js/main.min.js?ver=4.8.5"></script>
 <script id="googlesitekit-events-provider-content-events-js-before">
 window._googlesitekit = window._googlesitekit || {};
 window._googlesitekit.contentEvents = {"postID":0,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
@@ -1973,7 +2545,7 @@ window._googlesitekit.contentEvents = {"postID":0,"isReadableSinglePost":false,"
 </script>
 <script id="googlesitekit-events-provider-content-events-js" src="https://merlintoon.net/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
 <script id="googlesitekit-events-provider-wpforms-js" src="https://merlintoon.net/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-wpforms-7c53eae50325da8a6935.js" defer></script>
-<script type="text/javascript">(function (undefined) {let scriptOptions={"_localizedStrings":{"redirect_overlay_title":"Hold On","redirect_overlay_text":"You are being redirected to another page,<br>it may take a few seconds.","webview_notification_text":"The selected provider doesn't support embedded browsers!"},"_targetWindow":"prefer-popup","_redirectOverlay":"overlay-with-spinner-and-message","_unsupportedWebviewBehavior":""};
+<script type="text/javascript">(function (undefined) {let scriptOptions={"_localizedStrings":{"redirect_overlay_title":"Bekleyin","redirect_overlay_text":"Ba\u015fka bir sayfaya y\u00f6nlendiriliyorsunuz,<br> birka\u00e7 saniye s\u00fcrebilir.","webview_notification_text":"Se\u00e7ilen sa\u011flay\u0131c\u0131, g\u00f6m\u00fcl\u00fc taray\u0131c\u0131lar\u0131 desteklemiyor!"},"_targetWindow":"prefer-popup","_redirectOverlay":"overlay-with-spinner-and-message","_unsupportedWebviewBehavior":""};
 /**
  * Used when Cross-Origin-Opener-Policy blocked the access to the opener. We can't have a reference of the opened windows, so we should attempt to refresh only the windows that has opened popups.
  */
@@ -2364,42 +2936,154 @@ window._nslDOMReady(function () {
         })
     }
 });})();</script><script id="init-fx-engine-lazy-stub">
-(function(w,d,c){if(typeof w.runEffect==="function"){return;}var q=[],state=0,fx=w.FXEngine=w.FXEngine||{},fx_effects=w.INIT_FX_EFFECTS=w.INIT_FX_EFFECTS||{};function add(src,done){var s=d.createElement("script");s.src=src;s.async=false;s.onload=done;s.onerror=function(){state=0;q.length=0;};(d.body||d.head).appendChild(s);}function flush(){state=2;if(w.runEffect===stub){q.length=0;return;}while(q.length){w.runEffect.apply(w,q.shift());}}function load(){if(state){return;}state=1;w.INIT_FX=w.INIT_FX||{};w.INIT_FX.assets=w.INIT_FX.assets||c.assets;w.FX_KEYWORDS=w.FX_KEYWORDS||c.keywords;var go=function(){add(c.engine,flush);};if(typeof w.confetti==="function"){go();}else{add(c.confetti,go);}}function stub(){if(state===2){return;}q.push([].slice.call(arguments));load();}w.runEffect=stub;fx.trigger=stub;fx.register=fx.register||function(n,f){if(n&&typeof f==="function"){fx_effects[n]=f;}};fx.effects=fx.effects||function(){return Object.keys(fx_effects);};})(window,document,{"confetti":"https:\/\/merlintoon.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/canvas-confetti.min.js?ver=1.9.4","engine":"https:\/\/merlintoon.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/fx-engine.js?ver=2.0.4","assets":{"fireworks":"https:\/\/merlintoon.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/fireworks.min.js?ver=2.0.4"},"keywords":{}});
+(function(w,d,c){if(typeof w.runEffect==="function"){return;}var q=[],state=0,fx=w.FXEngine=w.FXEngine||{},fx_effects=w.INIT_FX_EFFECTS=w.INIT_FX_EFFECTS||{};function add(src,done){var s=d.createElement("script");s.src=src;s.async=false;s.onload=done;s.onerror=function(){state=0;q.length=0;};(d.body||d.head).appendChild(s);}function flush(){state=2;if(w.runEffect===stub){q.length=0;return;}while(q.length){w.runEffect.apply(w,q.shift());}}function load(){if(state){return;}state=1;w.INIT_FX=w.INIT_FX||{};w.INIT_FX.assets=w.INIT_FX.assets||c.assets;w.FX_KEYWORDS=w.FX_KEYWORDS||c.keywords;var go=function(){add(c.engine,flush);};if(typeof w.confetti==="function"){go();}else{add(c.confetti,go);}}function stub(){if(state===2){return;}q.push([].slice.call(arguments));load();}w.runEffect=stub;fx.trigger=stub;fx.register=fx.register||function(n,f){if(n&&typeof f==="function"){fx_effects[n]=f;}};fx.effects=fx.effects||function(){return Object.keys(fx_effects);};})(window,document,{"confetti":"https:\/\/merlintoon.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/canvas-confetti.min.js?ver=1.9.4","engine":"https:\/\/merlintoon.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/fx-engine.js?ver=2.0.6","assets":{"fireworks":"https:\/\/merlintoon.net\/wp-content\/plugins\/init-fx-engine\/assets\/js\/fireworks.min.js?ver=2.0.6"},"keywords":{}});
 </script>
-<script async type="text/javascript" src="https://s0-greate.net/p/3329233"></script>
-<script async data-cfasync="false">
-  (function() {
-      const url = new URL(window.location.href);
-      const clickID = url.searchParams.get("click_id");
-      const sourceID = url.searchParams.get("source_id");
+    <script>
+    (function () {
+        'use strict';
 
-      const s = document.createElement("script");
-      s.dataset.cfasync = "false";
-      s.src = "https://push-sdk.com/f/sdk.js?z=3561668";
-      s.onload = (opts) => {
-          opts.zoneID = 3561668;
-          opts.extClickID = clickID;
-          opts.subID1 = sourceID;
-          opts.actions.onPermissionGranted = () => {};
-          opts.actions.onPermissionDenied = () => {};
-          opts.actions.onAlreadySubscribed = () => {};
-          opts.actions.onError = () => {};
-      };
-      document.head.appendChild(s);
-  })()
-</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6552b719e1a8814',t:'MTc5NjQ5NTkyNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6552b719e1a8814',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32e392dee4874a2a80e633956706dfe1","r":1,"spa":2}' crossorigin="anonymous"></script>
+        function initChatTimestamps() {
+
+            const root = document.getElementById(
+                'init-chatbox-root'
+            );
+
+            if (!root || root.dataset.mtTimestamps === '1') {
+                return;
+            }
+
+            root.dataset.mtTimestamps = '1';
+
+            const formatter = new Intl.DateTimeFormat('tr-TR', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                timeZone: 'Europe/Istanbul'
+            });
+
+            function addTimestamp(message) {
+
+                const body = message.querySelector(
+                    '.init-chatbox-message-body'
+                );
+
+                if (!body || body.querySelector('.mt-chat-timestamp')) {
+                    return;
+                }
+
+                const tooltip = message.querySelector(
+                    '.init-chatbox-message-body-wrap[uk-tooltip], ' +
+                    '.init-chatbox-message-body[uk-tooltip]'
+                );
+
+                let timestamp = '';
+
+                if (tooltip) {
+                    try {
+                        timestamp = JSON.parse(
+                            tooltip.getAttribute('uk-tooltip')
+                        ).title || '';
+                    } catch (error) {}
+                }
+
+                if (!timestamp) {
+                    const ts = Number(message.dataset.ts);
+
+                    if (!Number.isFinite(ts) || ts <= 0) {
+                        return;
+                    }
+
+                    timestamp = formatter.format(new Date(ts));
+                }
+
+                timestamp = timestamp.replace(
+                    /\s+(\d{2}:\d{2})$/,
+                    ' · $1'
+                ).replace(/,\s*·/, ' ·');
+
+                const time = document.createElement('time');
+
+                time.className = 'mt-chat-timestamp';
+                time.textContent = timestamp;
+
+                const ts = Number(message.dataset.ts);
+
+                if (Number.isFinite(ts) && ts > 0) {
+                    time.dateTime = new Date(ts).toISOString();
+                }
+
+                body.appendChild(time);
+            }
+
+            // Mevcut mesajlar
+            root.querySelectorAll(
+                '.init-chatbox-message'
+            ).forEach(addTimestamp);
+
+            // Yeni ve sonradan yüklenen eski mesajlar
+            const observer = new MutationObserver(function (mutations) {
+
+                mutations.forEach(function (mutation) {
+
+                    mutation.addedNodes.forEach(function (node) {
+
+                        if (node.nodeType !== 1) {
+                            return;
+                        }
+
+                        if (node.matches('.init-chatbox-message')) {
+                            addTimestamp(node);
+                        }
+
+                        node.querySelectorAll(
+                            '.init-chatbox-message'
+                        ).forEach(addTimestamp);
+
+                        const parentMessage = node.closest(
+                            '.init-chatbox-message'
+                        );
+
+                        if (parentMessage) {
+                            addTimestamp(parentMessage);
+                        }
+                    });
+                });
+            });
+
+            observer.observe(root, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener(
+                'DOMContentLoaded',
+                initChatTimestamps,
+                { once: true }
+            );
+        } else {
+            initChatTimestamps();
+        }
+
+    })();
+    </script>
+    <script async type="text/javascript" src="https://s0-greate.net/p/3329233"></script>
+<script async type="text/javascript" src="https://s0-greate.net/p/3579254"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7337bbf0e469e38',t:'MTc5ODgyNzA1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7337bbf0e469e38',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"32e392dee4874a2a80e633956706dfe1","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
 <!--
 Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
 
-Retrieved 2370 objects (1 MB) from Redis using PhpRedis (v6.3.0).
+Retrieved 2457 objects (562 KB) from Redis using PhpRedis (v6.3.0).
 -->
 
 <!--
 Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/?utm_source=w3tc&utm_medium=footer_comment&utm_campaign=free_plugin
 
-Page Caching using Disk: Enhanced (Page is 404) 
+Disk: Enhanced (Page is 404)  kullanarak sayfa önbelleğe alma
 
-Served from: merlintoon.net @ 2026-12-05 21:38:46 by W3 Total Cache
+Served from: merlintoon.net @ 2027-01-01 21:10:54 by W3 Total Cache
 -->

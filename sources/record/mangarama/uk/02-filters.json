@@ -1,0 +1,55 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2988064575635454860
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Сортування",
+   "values": [
+    "Популярні",
+    "Останні",
+    "Нові",
+    "Найстарші",
+    "За кількістю розділів"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Вікове обмеження",
+   "values": [
+    "Усі",
+    "Без 18+",
+    "18+"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Рік випуску",
+   "filters": [
+    {
+     "type": "Text",
+     "name": "Від 2018",
+     "default": ""
+    },
+    {
+     "type": "Text",
+     "name": "До 2027",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Натисніть «Скинути», щоб завантажити фільтри"
+  }
+ ],
+ "recordedAt": 1798823652069
+}

@@ -2,12 +2,12 @@
 <html lang="fr">
 	<head>
 		<meta charset="UTF-8"/>
+		<link rel="stylesheet" href="/assets/css/screen-scale.css?asset_version=3.1.0">
 		<title>
-				Sonic The Hedgehog
-	- ChaosTrad
-		</title>
+			Sonic The Hedgehog - ChaosTrad		</title>
 		<link rel="canonical" href="https://chaostrad.fr/comics/sonic-idw"/>
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+		<link rel="icon" type="image/svg+xml" href="/assets/images/icons/Chaostrad-logo-colored.svg?asset_version=3.1.0?v=2">
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 		<link rel="manifest" href="/site.webmanifest">
@@ -16,14 +16,10 @@
 		<meta name="theme-color" content="#ffffff">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="author" content="ChaosTrad">
-		<meta name="title" content="Sonic IDW - Les aventures du hérisson bleu chez IDW Publishing
-">
-		<meta name="description" content="Découvrez les bandes dessinées Sonic IDW traduites par notre équipe. Soutenez l'éditeur en achetant les tomes officiels.
-">
-		<meta name="keywords" content="Sonic, IDW, comics, bandes dessinées, traduction, Sonic the Hedgehog, Dr. Eggman, Metal Virus, Fallout, Angel Island
-">
-		<meta name="robots" content="index, follow
-">
+		<meta name="title" content="Sonic The Hedgehog - ChaosTrad">
+		<meta name="description" content="La série principale Sonic IDW, suivant les aventures du hérisson bleu.">
+		<meta name="keywords" content="">
+		<meta name="robots" content="index, follow">
 
 		<meta property="og:site_name" content="">
 		<meta property="og:title" content="">
@@ -41,18 +37,24 @@
 		<meta name="twitter:site" content="@chaostrad">
 
 
-						<link rel="stylesheet" href="/assets/css/index.css">
-			<link rel="stylesheet" href="/assets/css/nav-profil.css">
+						<link rel="stylesheet" href="/assets/css/index.css?asset_version=3.1.0">
+			<link rel="stylesheet" href="/assets/css/nav-profil.css?asset_version=3.1.0">
+			<link rel="stylesheet" href="/assets/css/search.css?asset_version=3.1.0?v=7">
+			<link rel="stylesheet" href="/assets/css/menu-drawer.css?asset_version=3.1.0?v=9">
+			<link rel="stylesheet" href="/assets/css/account-drawer.css?asset_version=3.1.0?v=7">
 		
-	<link rel="stylesheet" href="/assets/css/idw.css">
-	<link rel="stylesheet" href="/assets/css/profil.css">
+	<link rel="stylesheet" href="/assets/css/sonic-idw/series-list.css?asset_version=3.1.0?v=2">
+		<link rel="stylesheet" href="/assets/css/flash-messages.css?asset_version=3.1.0">
+		<link rel="stylesheet" href="/assets/css/changelog.css?asset_version=3.1.0?v=5">
+		<link rel="stylesheet" href="/assets/css/footer.css?asset_version=3.1.0?v=4">
+		<script src="/assets/js/changelog.js?asset_version=3.1.0?v=1" defer type="ef479662a908659b4057b763-text/javascript"></script>
+		<script src="/assets/js/flash-messages.js?asset_version=3.1.0" defer type="ef479662a908659b4057b763-text/javascript"></script>
 
-						<script src="/assets/js/profil.js" defer type="2a6b5370f4c97d546724e2d0-text/javascript"></script>
-			<script src="/assets/js/home/flashmessage.js" defer type="2a6b5370f4c97d546724e2d0-text/javascript"></script>
-			<script src="/assets/js/burgermenu.js" defer type="2a6b5370f4c97d546724e2d0-text/javascript"></script>
+					<script src="/assets/js/account-drawer.js?asset_version=3.1.0" defer type="ef479662a908659b4057b763-text/javascript"></script>
+			<script src="/assets/js/search.js?asset_version=3.1.0?v=4" defer type="ef479662a908659b4057b763-text/javascript"></script>
+			<script src="/assets/js/menu-drawer.js?asset_version=3.1.0" defer type="ef479662a908659b4057b763-text/javascript"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 		
-	<script src="/assets/js/sonic-idw/order-arc.js" defer type="2a6b5370f4c97d546724e2d0-text/javascript"></script>
-
 					<script type="application/ld+json">
 				{
 				      "@context": "https://schema.org",
@@ -66,1341 +68,1237 @@
 				      ]
 				}
 			</script>
-			</head>
-	<body>
-		<script type="2a6b5370f4c97d546724e2d0-text/javascript">
-			0</script>
 		
-		<header id="Header">
-	<div class="header-container">
-		<div class="hamburger-menu">
-			<input id="menu__toggle" type="checkbox"/>
-			<label class="menu__btn" for="menu__toggle">
-				<span></span>
-			</label>
+		<script type="ef479662a908659b4057b763-text/javascript">
+			try {
+				if (localStorage.getItem('grainDisabled') === 'true') {
+					document.documentElement.classList.add('grain-disabled');
+				}
+			} catch (e) {}
+		</script>
 
-			<ul class="menu__box">
-				<li class="menu__item">
-					<a title="Accueil" href="/">Accueil</a>
-				</li>
-				<li class="menu__item">
-					<a title="Qui sommes-nous ?" href="/quisommenous">Qui sommes-nous ?</a>
-				</li>
+		<style>
+			html, body {
+				background-color: rgb(var(--page-bg-rgb, 14, 14, 15)) !important;
+				transition: background-color 0.35s ease;
+				scrollbar-color: rgb(var(--scrollbar-thumb, 68, 68, 68)) transparent;
+			}
+			::-webkit-scrollbar {
+				width: 14px !important;
+			}
+			::-webkit-scrollbar-track {
+				background: transparent !important;
+			}
+			::-webkit-scrollbar-thumb {
+				background-color: rgb(var(--scrollbar-thumb, 68, 68, 68)) !important;
+				background-clip: content-box !important;
+				border: 3px solid transparent !important;
+				border-radius: 10px !important;
+			}
+			::-webkit-scrollbar-thumb:hover {
+				background-color: rgb(var(--scrollbar-thumb-hover, 85, 85, 85)) !important;
+			}
+			header, footer {
+				background: transparent !important;
+				background-color: transparent !important;
+			}
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0;
+				z-index: 9999;
+				pointer-events: none;
+				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+				background-repeat: repeat;
+				background-size: 182px;
+				background-color: rgba(96, 96, 100, 0.16);
+				background-blend-mode: multiply;
+				mix-blend-mode: soft-light;
+				opacity: 0.055;
+				transition: opacity 0.2s ease;
+			}
 
-				<li class="menu__item">
-					<a title="Nos projets" id="project-main-mobile" class="nav-link-project">Nos Projet
-						<img class="uil uil-arrow-down" src="/assets/images/icons/hand-pointer-white.svg" alt="Fleche vers le bas"></a>
-					<div id="project-subnav-mobile" class="project-subnav">
-						<a title="Comics" id="subnav-mobile-comics">Comics
-							<img class="uil uil-arrow-down" src="/assets/images/icons/hand-pointer-white.svg" alt="Fleche vers le bas">
-						</a>
-						<div id="project-subnav-mobile2" class="project-subnav">
-																								<a title="Chapitre de IDW [Série Principale]" href="/comics/sonic-idw" data-tag="sonic-idw">
-										IDW [Série Principale]
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																																<a title="Chapitre de IDW [Série Dérivées]" href="/search/idw-serie-derivees">
-										IDW [Série Dérivées]
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																																<a title="Chapitre de IDW [Spéciaux]" href="/search/idw-specials">
-										IDW [Spéciaux]
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																																<a title="Chapitre de Shadow the hedgehog [Manga]" href="/comics/shadow-manga" data-tag="shadow-manga">
-										Shadow the hedgehog [Manga]
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																																<a title="Chapitre de Sonic 3 Tokyo Mission [Manga]" href="/comics/sonic3" data-tag="sonic3">
-										Sonic 3 Tokyo Mission [Manga]
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																																<a title="Chapitre de Sonic X Fortnite" href="/comics/sonicxfortnite" data-tag="sonicxfortnite">
-										Sonic X Fortnite
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																																<a title="Chapitre de Sonic X Godzilla" href="/comics/sonicxgodzilla" data-tag="sonicxgodzilla">
-										Sonic X Godzilla
-										<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-									</a>
-																					</div>
-						<a title="Le meurtre de Sonic" href="/projects/tmosth">Le meurtre de Sonic
-							<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1"></a>
-					</div>
-				</li>
+			html.grain-disabled body::before {
+				opacity: 0 !important;
+			}
+		</style>
+	</head>
+	<body class="">
+		<script type="ef479662a908659b4057b763-text/javascript">
+			(function () {
+				var storageKey = 'grainDisabled';
+				function toggleGrain() {
+					var disabled = document.documentElement.classList.toggle('grain-disabled');
+					try {
+						localStorage.setItem(storageKey, String(disabled));
+					} catch (e) {}
+				}
 
-				<li class="menu__item">
-					<a title="Sonicdle" href="/sonicdle">Sonicdle</a>
-				</li>
+				document.addEventListener('keydown', function (e) {
+					var target = e.target;
+					var isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
 
-				<li class="menu__item">
-					<a title="Bonus" href="/bonus">Bonus</a>
-				</li>
-				<li class="menu__item">
-					<a title="Nous contacter" href="/contact">Nous contacter</a>
-				</li>
-													<li class="menu__item">
-						<a title="Se connecter" class="active" href=/connexion>Se connecter</a>
-					</li>
-					<li class="menu__item">
-						<a title="S'enregistrer" class="active" href=/inscription>S'enregistrer</a>
-					</li>
-							</ul>
+					if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || isTyping) {
+						return;
+					}
+
+					if (e.key && e.key.toLowerCase() === 'g') {
+						toggleGrain();
+					}
+				});
+			})();
+		</script>
+		<div class="flash-stack" aria-live="polite">
+	</div>
+
+		<header id="Header" style="background:#0E0E0F; color: #fff; padding: 16px 0 12px 0; border: none; box-shadow: none;">
+	<style>
+	.logo-link {
+	  position: relative;
+	  width: 50px;
+	  height: 50px;
+	  display: block;
+	}
+	.logo-link img {
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 50px;
+	  height: 50px;
+	  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.logo-link img.first {
+	  opacity: 1;
+	  z-index: 2;
+	}
+	.logo-link img.second {
+	  opacity: 0;
+	  z-index: 1;
+	}
+	.logo-link:hover img.first {
+	  opacity: 0;
+	}
+	.logo-link:hover img.second {
+	  opacity: 1;
+	}
+	.header-bar {
+	  display: grid;
+	  grid-template-columns: 1fr auto 1fr;
+	  align-items: center;
+	  column-gap: 12px;
+	  height: 56px;
+	  max-width: calc(100vw / var(--screen-zoom, 1));
+	  box-sizing: border-box;
+	  padding: 0 32px;
+	}
+	@media (max-width: 600px) {
+	  .header-bar {
+	    padding: 0 16px;
+	  }
+	  .header-bar__right {
+	    gap: 12px !important;
+	  }
+	  .header-bar__left {
+	    width: auto !important;
+	  }
+	}
+	</style>
+	<div class="header-bar">
+		<!-- Left: Burger Menu -->
+		<div class="header-bar__left" style="width: 56px; display: flex; align-items: center; justify-content: flex-start;">
+			<button id="menuToggle" style="background: none; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; height: 36px; width: 36px; border-radius: 50%; justify-content: center;">
+				<img src="/assets/images/icons/bars-white.svg" alt="Menu" style="width: 22px; height: 22px;"/>
+			</button>
 		</div>
-		<a title="Accueil" href="/">
-			<div class="logo-container">
-				<img class="logo" src="/assets/images/icons/Chaostrad-logo.svg" alt="Logo">
-			</div>
-		</a>
-		<nav class="navbar">
-			<div class="navlinks">
-				<ul>
-					<li>
-						<a title="Accueil" href="/">Accueil</a>
-					</li>
-					<li>
-						<a title="Qui sommes-nous ?" href="/quisommenous">L'équipe</a>
-					</li>
-
-					<div class="sec-center">
-						<input class="dropdown" type="checkbox" id="dropdown" name="dropdown"/>
-						<label class="for-dropdown" for="dropdown">Nos projets
-							<img class="uil uil-arrow-down" src="/assets/images/icons/arrow-down-white.svg" alt="Fleche vers le bas">
-						</label>
-						<div class="section-dropdown" style="opacity: 0;">
-							<a title="Comics" href="" id="comics-main">Comics
-								<img class="uil uil-arrow-down" src="/assets/images/icons/hand-pointer-white.svg" alt="Fleche vers le bas">
-							</a>
-							<div id="comics-submenu" class="submenu">
-																											<a title="Chapitre de IDW [Série Principale]" href="/comics/sonic-idw" data-tag="sonic-idw">
-											IDW [Série Principale]
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																																				<a title="Chapitre de IDW [Série Dérivées]" href="/search/idw-serie-derivees">
-											IDW [Série Dérivées]
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																																				<a title="Chapitre de IDW [Spéciaux]" href="/search/idw-specials">
-											IDW [Spéciaux]
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																																				<a title="Chapitre de Shadow the hedgehog [Manga]" href="/comics/shadow-manga" data-tag="shadow-manga">
-											Shadow the hedgehog [Manga]
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																																				<a title="Chapitre de Sonic 3 Tokyo Mission [Manga]" href="/comics/sonic3" data-tag="sonic3">
-											Sonic 3 Tokyo Mission [Manga]
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																																				<a title="Chapitre de Sonic X Fortnite" href="/comics/sonicxfortnite" data-tag="sonicxfortnite">
-											Sonic X Fortnite
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																																				<a title="Chapitre de Sonic X Godzilla" href="/comics/sonicxgodzilla" data-tag="sonicxgodzilla">
-											Sonic X Godzilla
-											<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu1">
-										</a>
-																								</div>
-							<a title="Le meurtre de Sonic" href="/projects/tmosth">Le meurtre de Sonic the hedgehog
-								<img class="uil uil-arrow-right" src="/assets/images/icons/arrow-right-white.svg" alt="Fleche menu2"></img>
-						</a>
-					</div>
-				</div>
-				<li>
-					<a title="Sonicdle" href="/sonicdle">Sonicdle</a>
-				</li>
-				<li>
-					<a title="Bonus" href="/bonus">Bonus</a>
-				</li>
-				<li>
-					<a title="Nous contacter" href="/contact">Contact</a>
-				</li>
-													<li class="inactive">
-						<a title="Connexion" class="active" href=/connexionSe connecter</a>
-					</li>
-					<li class="inactive">
-						<a title="S'enregistrer" class="active" href=/inscription>S'enregistrer</a>
-					</li>
-							</ul>
-		</div>
-	</nav>
-	<div class="header-container no-mobile">
-		<div class="action">
-							<div class="profile" onclick="if (!window.__cfRLUnblockHandlers) return false; menuToggle();" data-cf-modified-2a6b5370f4c97d546724e2d0-="">
-					<img id="profile-image" src="/assets/images/icons/defaultprofile.png" alt="Image par défaut" class="profile-image">
-				</div>
-						<div class="menu" style="opacity: 0;">
-							</h3>
-			<ul class="menu__list">
-													<li>
-						<img alt="Connexion" src="/assets/images/icons/login.svg"/><a title="Connexion" href=/connexion>Se connecter</a>
-					</li>
-					<li>
-						<img alt="Inscription" src="/assets/images/icons/squareplus-white.svg"/><a title="S'enregistrer" href=/inscription>S'enregistrer</a>
-					</li>
-							</ul>
+		<!-- Center: Logo (centered, pushed aside by the side groups when space is short) -->
+		<div style="height: 56px; display: flex; align-items: center;">
+			<a href="/" class="logo-link">			  <img
+			    src="/assets/images/icons/Chaostrad-logo-white.svg?asset_version=3.1.0?v=2"
+			    alt="Logo noir et blanc"
+			    class="first"
+			  />
+			  <img
+			    src="/assets/images/icons/Chaostrad-logo-colored.svg?asset_version=3.1.0?v=2"
+			    alt="Logo couleur"
+			    class="second"
+			  />
+			</a>		</div>
+		<!-- Right: Search and Profile -->
+		<div class="header-bar__right" style="display: flex; align-items: center; justify-content: flex-end; gap: 20px;">
+						<button id="searchToggle" type="button" class="search-toggle" aria-label="Rechercher">
+				<img src="/assets/images/icons/search-white.svg" alt="Search" style="width: 18px; height: 18px;"/>
+			</button>
+						<div class="profile-menu-container">
+									<a href="/connexion" class="login-button">Connexion</a>
+											</div>
 		</div>
 	</div>
 </header>
-			
-	<section id="First">
-		<div>
-			<h1>Sonic The Hedgehog</h1>
-			<h4 class="subtitle-idw">Tu ne sais pas par où commencer ? Clique
-				<a title="Voir la chronologie IDW" class="link" href="/chronologie-idw">ici</a>
-				pour découvrir la chronologie.</h4>
+
+
+<div id="searchOverlay" class="search-overlay">
+	<div class="search-overlay__backdrop"></div>
+	<div class="search-overlay__container">
+		<div class="search-overlay__input-wrap">
+			<img src="/assets/images/icons/search-white.svg" alt="" class="search-overlay__icon"/>
+			<input type="search" id="siteSearchInput" class="search-overlay__input" placeholder="Rechercher un comic, une carte, un bonus..." autocomplete="off" enterkeyhint="search" aria-label="Rechercher" />
+			<button type="button" id="searchClose" class="search-overlay__close" aria-label="Fermer la recherche">
+				<img src="/assets/images/icons/xmark-white.svg?asset_version=3.1.0" alt="" width="14" height="14"/>
+			</button>
+		</div>
+		<div id="searchResults" class="search-overlay__results"></div>
+	</div>
+</div>
+
+<div id="menuDrawer" class="menu-drawer">
+	<div class="menu-drawer__backdrop"></div>
+	<nav class="menu-drawer__panel">
+		<div class="menu-drawer__header">
+			<a href="/" class="menu-drawer__logo">				<img src="/assets/images/icons/Chaostrad-logo-colored.svg?asset_version=3.1.0?v=2" alt="ChaosTrad" width="36" height="36"/>
+				<span>ChaosTrad</span>
+			</a>			<button id="menuClose" class="menu-drawer__close">
+				<img src="/assets/images/icons/xmark-white.svg" alt="Fermer" width="16" height="16"/>
+			</button>
 		</div>
 
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					<div id="TagFilter">
-				<div class="nav-tabs">
-					<h2>89
-						Comics</h2>
-					<div class="tabs">
-						<span>Trié par</span>
-						<ul class="tabs-content">
-							<li>
-								<a title="Le plus récent" id="sort-descending" class="active-tab">Le plus récent</a>
-							</li>
-							<li>
-								<a title="Le moins récent" id="sort-ascending">Le moins récent</a>
-							</li>
-						</ul>
+		<div class="menu-drawer__links">
+						<a href="/comics" class="menu-drawer__link is-active">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/comics.svg?asset_version=3.1.0" alt="" width="20" height="24"/>
+				<span>Comics</span>
+			</a>
+									<a href="/chronologie-idw" class="menu-drawer__link">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/chronologie.svg?asset_version=3.1.0" alt="" width="25" height="13"/>
+				<span>Chronologie IDW</span>
+			</a>
+									<a href="/projects/tmosth" class="menu-drawer__link">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/tmosth.svg?asset_version=3.1.0" alt="" width="26" height="22"/>
+				<span>Le meurtre de Sonic The Hedgehog</span>
+			</a>
+									<a href="/projects/secret-lair" class="menu-drawer__link">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/secret-lair.svg?asset_version=3.1.0?v=4" alt="" width="36" height="36"/>
+				<span>Secret Lair</span>
+			</a>
+									<a href="/sonicdle" class="menu-drawer__link">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/sonicdle.svg?asset_version=3.1.0" alt="" width="19" height="23"/>
+				<span>Sonicdle</span>
+			</a>
+									<a href="/geoguesser" class="menu-drawer__link">
+				<img class="menu-drawer__icon menu-drawer__icon--geoguesser" src="/assets/images/icons/menu/geoguesser.svg?asset_version=3.1.0" alt="" width="42" height="64"/>
+				<span>GeoGuesser</span>
+			</a>
+									<a href="/bonus" class="menu-drawer__link">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/bonus.svg?asset_version=3.1.0" alt="" width="20" height="19"/>
+				<span>Bonus</span>
+			</a>
+			
+			<div class="menu-drawer__sep"></div>
+
+						<a href="/quisommenous" class="menu-drawer__link">
+				<img class="menu-drawer__icon" src="/assets/images/icons/menu/staff.svg?asset_version=3.1.0" alt="" width="25" height="19"/>
+				<span>L'équipe</span>
+			</a>
 					</div>
-				</div>
+
+		<div class="menu-drawer__footer">
+			<div class="menu-drawer__socials">
+								<a href="/cgu" class="menu-drawer__social cgu-trigger" aria-label="Conditions d'utilisation" title="Conditions d'utilisation">
+					<img src="/assets/images/icons/document-check.svg?asset_version=3.1.0" alt="" width="20" height="20"/>
+				</a>
+												<a href="/contact" class="menu-drawer__social contact-trigger" aria-label="Nous contacter" title="Nous contacter">
+					<img src="/assets/images/icons/circle-exclamation.svg?asset_version=3.1.0" alt="" width="20" height="20"/>
+				</a>
+												<button class="changelog-trigger" type="button" data-changelog-open aria-label="Les nouveautés du site" aria-haspopup="dialog" aria-controls="changelogDialog" title="Les nouveautés du site">
+					<img src="/assets/images/icons/circle-question.svg?asset_version=3.1.0" alt="" width="20" height="20">
+				</button>
+								<a href="https://x.com/chaostrad" target="_blank" rel="noopener noreferrer" class="menu-drawer__social">
+					<img src="/assets/images/icons/twitter-x.svg?asset_version=3.1.0" alt="X" width="17" height="17"/>
+				</a>
+				<a href="https://discord.gg/zYnafJepuc" target="_blank" rel="noopener noreferrer" class="menu-drawer__social">
+					<img src="/assets/images/icons/discord.svg?asset_version=3.1.0" alt="Discord" width="17" height="17"/>
+				</a>
 			</div>
-		
-					<div id="comics">
-				<div id="spinner" style="display: none;"><img src="/assets/images/icons/spinner.gif" alt="Spinner"></div>
-				<div class="container">
-					<div class="row">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									
-															<div class="arc-section active" arc-order="5">
-									<h2 class="arc-title">Arc #5
-										~
-										Cinquième Saga
-										[2025-2026]</h2>
-									<div class="row chapters-container">
-																																	<div arc-order="5" data-number="89" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #89" class="comic-link" href="/comics/sonic-idw/89">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-89/fc75d14bdb7a4631601835b71b9fdae1_thumbnail.webp" alt="fc75d14bdb7a4631601835b71b9fdae1.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#89</h2>
-																																<p class="release-date">21.11.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="88" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #88" class="comic-link" href="/comics/sonic-idw/88">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-88/93b77256271f41d4fce516b46ccb2e27_thumbnail.webp" alt="93b77256271f41d4fce516b46ccb2e27.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#88</h2>
-																																<p class="release-date">15.10.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="87" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #87" class="comic-link" href="/comics/sonic-idw/87">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-86/aaed37d5583908a762643553ae9c0028_thumbnail.webp" alt="aaed37d5583908a762643553ae9c0028.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#87</h2>
-																																<p class="release-date">12.09.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="86" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #86" class="comic-link" href="/comics/sonic-idw/86">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-86/4efe5bdec03cbe2be3ebafb846b24e00_thumbnail.webp" alt="4efe5bdec03cbe2be3ebafb846b24e00.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#86</h2>
-																																<p class="release-date">01.08.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="85" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #85" class="comic-link" href="/comics/sonic-idw/85">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-85/5f4a6ba2ded490848f624e60c598ed03_thumbnail.webp" alt="5f4a6ba2ded490848f624e60c598ed03.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#85</h2>
-																																<p class="release-date">18.07.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="84" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #84" class="comic-link" href="/comics/sonic-idw/84">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-84/c3c3a74c0f21fe84103c1644c0f369a3_thumbnail.webp" alt="c3c3a74c0f21fe84103c1644c0f369a3.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#84</h2>
-																																<p class="release-date">04.07.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="83" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #83" class="comic-link" href="/comics/sonic-idw/83">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-83/63666f43f3185d74295fcd02a524e0e9_thumbnail.webp" alt="63666f43f3185d74295fcd02a524e0e9.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#83</h2>
-																																<p class="release-date">06.06.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="82" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #82" class="comic-link" href="/comics/sonic-idw/82">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-82/e2e21d5d02d6993e0a201e447d905b00_thumbnail.webp" alt="e2e21d5d02d6993e0a201e447d905b00.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#82</h2>
-																																<p class="release-date">23.05.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="81" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #81" class="comic-link" href="/comics/sonic-idw/81">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-81/c041637a8ef40d8cc88476e227fd7a94_thumbnail.webp" alt="c041637a8ef40d8cc88476e227fd7a94.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#81</h2>
-																																<p class="release-date">16.05.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="80" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #80" class="comic-link" href="/comics/sonic-idw/80">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-80/245265062e80f5ed7e948029c8d43886_thumbnail.webp" alt="245265062e80f5ed7e948029c8d43886.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#80</h2>
-																																<p class="release-date">09.05.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="79" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #79" class="comic-link" href="/comics/sonic-idw/79">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-79/a68e55d5009fe52de03c8542ffd8a176_thumbnail.webp" alt="a68e55d5009fe52de03c8542ffd8a176.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#79</h2>
-																																<p class="release-date">02.05.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="78" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #78" class="comic-link" href="/comics/sonic-idw/78">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-78/a9aa429f57c0dec05f35b06c8fddb6d3_thumbnail.webp" alt="a9aa429f57c0dec05f35b06c8fddb6d3.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#78</h2>
-																																<p class="release-date">25.04.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="77" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #77" class="comic-link" href="/comics/sonic-idw/77">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-77/10a965dc25e169e16b1a01ed84bea6c7_thumbnail.webp" alt="10a965dc25e169e16b1a01ed84bea6c7.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#77</h2>
-																																<p class="release-date">18.04.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="5" data-number="76" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #76" class="comic-link" href="/comics/sonic-idw/76">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-76/b577cf5357530ff82903d36f0add9200_thumbnail.webp" alt="b577cf5357530ff82903d36f0add9200.webp" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#76</h2>
-																																<p class="release-date">11.04.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					</div>
-								</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					
-															<div class="arc-section active" arc-order="4">
-									<h2 class="arc-title">Arc #4
-										~
-										Saga Clean Sweep (Table Rase)
-										[2022-2025]</h2>
-									<div class="row chapters-container">
-																																																																																																																																																																																																																																																																																																																																							<div arc-order="4" data-number="75" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #75" class="comic-link" href="/comics/sonic-idw/75">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-75/9c81cc41f9892099c900afd19ebb2bac_thumbnail.webp" alt="9c81cc41f9892099c900afd19ebb2bac.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#75</h2>
-																																<p class="release-date">04.04.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="74" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #74" class="comic-link" href="/comics/sonic-idw/74">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-74/b4b402130eb238e32ff4a7ffc20179e4_thumbnail.webp" alt="b4b402130eb238e32ff4a7ffc20179e4.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#74</h2>
-																																<p class="release-date">28.03.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="73" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #73" class="comic-link" href="/comics/sonic-idw/73">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-73/4529421d627c6cb0d2544e9bdbe9c2d1_thumbnail.webp" alt="4529421d627c6cb0d2544e9bdbe9c2d1.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#73</h2>
-																																<p class="release-date">21.03.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="72" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #72" class="comic-link" href="/comics/sonic-idw/72">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-72/9f39ca80e5b56d5e3142cf3d46dcaaa2_thumbnail.webp" alt="9f39ca80e5b56d5e3142cf3d46dcaaa2.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#72</h2>
-																																<p class="release-date">14.03.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="71" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #71" class="comic-link" href="/comics/sonic-idw/71">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-71/92c18ff3fdafd5343f2884aaf84739d4_thumbnail.webp" alt="92c18ff3fdafd5343f2884aaf84739d4.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#71</h2>
-																																<p class="release-date">07.03.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="70" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #70" class="comic-link" href="/comics/sonic-idw/70">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-70/ccf0b7a515f3e1bf093db718b76d2b08_thumbnail.webp" alt="ccf0b7a515f3e1bf093db718b76d2b08.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#70</h2>
-																																<p class="release-date">28.02.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="69" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #69" class="comic-link" href="/comics/sonic-idw/69">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-69/1a48a35753fcbc0aa9e2813ee50395d8_thumbnail.webp" alt="1a48a35753fcbc0aa9e2813ee50395d8.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#69</h2>
-																																<p class="release-date">21.02.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="68" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #68" class="comic-link" href="/comics/sonic-idw/68">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-68/69972659b14023bb4b16935b97333da8_thumbnail.webp" alt="69972659b14023bb4b16935b97333da8.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#68</h2>
-																																<p class="release-date">14.02.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="67" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #67" class="comic-link" href="/comics/sonic-idw/67">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-67/90a4a464859a3e3ad07f0f58ef08acc2_thumbnail.webp" alt="90a4a464859a3e3ad07f0f58ef08acc2.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#67</h2>
-																																<p class="release-date">07.02.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="66" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #66" class="comic-link" href="/comics/sonic-idw/66">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-66/dd6ded80c356a324059fa33b9f2b35e5_thumbnail.webp" alt="dd6ded80c356a324059fa33b9f2b35e5.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#66</h2>
-																																<p class="release-date">31.01.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="65" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #65" class="comic-link" href="/comics/sonic-idw/65">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-65/8cf84c65f02a98e15130534d349f8b69_thumbnail.webp" alt="8cf84c65f02a98e15130534d349f8b69.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#65</h2>
-																																<p class="release-date">24.01.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="64" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #64" class="comic-link" href="/comics/sonic-idw/64">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-64/a6cb33a7e67708498db9dcc935e56f20_thumbnail.webp" alt="a6cb33a7e67708498db9dcc935e56f20.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#64</h2>
-																																<p class="release-date">17.01.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="63" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #63" class="comic-link" href="/comics/sonic-idw/63">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-63/35e5269d4bd830548d737ab5628f4b1a_thumbnail.webp" alt="35e5269d4bd830548d737ab5628f4b1a.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#63</h2>
-																																<p class="release-date">10.01.2026</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="62" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #62" class="comic-link" href="/comics/sonic-idw/62">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-62/03390009cda837bf6a6b084a1fc7da45_thumbnail.webp" alt="03390009cda837bf6a6b084a1fc7da45.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#62</h2>
-																																<p class="release-date">27.12.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="61" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #61" class="comic-link" href="/comics/sonic-idw/61">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-61/0b9828e467456a38416ea7b6ae5bef78_thumbnail.webp" alt="0b9828e467456a38416ea7b6ae5bef78.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#61</h2>
-																																<p class="release-date">20.12.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="60" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #60" class="comic-link" href="/comics/sonic-idw/60">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-60/3bb334e14a1174b38b4f57b7289453da_thumbnail.webp" alt="3bb334e14a1174b38b4f57b7289453da.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#60</h2>
-																																<p class="release-date">13.12.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="59" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #59" class="comic-link" href="/comics/sonic-idw/59">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-59/a7812d5e5fb875da14825c7b18fb0ebf_thumbnail.webp" alt="a7812d5e5fb875da14825c7b18fb0ebf.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#59</h2>
-																																<p class="release-date">06.12.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="58" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #58" class="comic-link" href="/comics/sonic-idw/58">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-58/4bd706709f16d5fad8d8384ae8ad39f7_thumbnail.webp" alt="4bd706709f16d5fad8d8384ae8ad39f7.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#58</h2>
-																																<p class="release-date">29.11.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="4" data-number="57" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #57" class="comic-link" href="/comics/sonic-idw/57">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-57/269ba9ed177de6213deee926b4f6f6cb_thumbnail.webp" alt="269ba9ed177de6213deee926b4f6f6cb.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#57</h2>
-																																<p class="release-date">15.11.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						</div>
-								</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										
-															<div class="arc-section active" arc-order="3">
-									<h2 class="arc-title">Arc #3
-										~
-										Saga Starline
-										[2020-2022]</h2>
-									<div class="row chapters-container">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						<div arc-order="3" data-number="56" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #56" class="comic-link" href="/comics/sonic-idw/56">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-56/7e478b58fef4753401d75fe3422d301c_thumbnail.webp" alt="7e478b58fef4753401d75fe3422d301c.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#56</h2>
-																																<p class="release-date">08.11.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="55" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #55" class="comic-link" href="/comics/sonic-idw/55">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-55/7b719381338937c26bc92faf04709631_thumbnail.webp" alt="7b719381338937c26bc92faf04709631.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#55</h2>
-																																<p class="release-date">01.11.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="54" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #54" class="comic-link" href="/comics/sonic-idw/54">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-54/55b0590724ba138d9e024d318f9fe6ec_thumbnail.webp" alt="55b0590724ba138d9e024d318f9fe6ec.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#54</h2>
-																																<p class="release-date">25.10.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="53" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #53" class="comic-link" href="/comics/sonic-idw/53">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-53/b36d837366a6dca6b0eb2146d6c1f4f4_thumbnail.webp" alt="b36d837366a6dca6b0eb2146d6c1f4f4.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#53</h2>
-																																<p class="release-date">18.10.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="52" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #52" class="comic-link" href="/comics/sonic-idw/52">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-52/2df51fc9b6512c72abd60461a9e1f5b0_thumbnail.webp" alt="2df51fc9b6512c72abd60461a9e1f5b0.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#52</h2>
-																																<p class="release-date">11.10.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="51" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #51" class="comic-link" href="/comics/sonic-idw/51">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-51/867daa426be0365be6be33434421ef9e_thumbnail.webp" alt="867daa426be0365be6be33434421ef9e.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#51</h2>
-																																<p class="release-date">04.10.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="50" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #50" class="comic-link" href="/comics/sonic-idw/50">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-50/a198512d57f38f64a8a34338409a76da_thumbnail.webp" alt="a198512d57f38f64a8a34338409a76da.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#50</h2>
-																																<p class="release-date">27.09.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="49" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #49" class="comic-link" href="/comics/sonic-idw/49">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-49/5b858ead6d2413dc320de652d2e47815_thumbnail.webp" alt="5b858ead6d2413dc320de652d2e47815.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#49</h2>
-																																<p class="release-date">20.09.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="48" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #48" class="comic-link" href="/comics/sonic-idw/48">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-48/b4b513cddc498d7ab9e3f139ce641350_thumbnail.webp" alt="b4b513cddc498d7ab9e3f139ce641350.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#48</h2>
-																																<p class="release-date">23.08.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="47" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #47" class="comic-link" href="/comics/sonic-idw/47">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-47/672da76996885ea8077791780456dea1_thumbnail.webp" alt="672da76996885ea8077791780456dea1.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#47</h2>
-																																<p class="release-date">09.08.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="46" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #46" class="comic-link" href="/comics/sonic-idw/46">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-46/52b40a995572ae9b2cd6bdb0ef95fa54_thumbnail.webp" alt="52b40a995572ae9b2cd6bdb0ef95fa54.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#46</h2>
-																																<p class="release-date">02.08.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="45" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #45" class="comic-link" href="/comics/sonic-idw/45">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-45/ab53be526146f19a139f6f5a1a0be641_thumbnail.webp" alt="ab53be526146f19a139f6f5a1a0be641.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#45</h2>
-																																<p class="release-date">26.07.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="44" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #44" class="comic-link" href="/comics/sonic-idw/44">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-44/806d6d0f9472382ca972e78a22cf6190_thumbnail.webp" alt="806d6d0f9472382ca972e78a22cf6190.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#44</h2>
-																																<p class="release-date">19.07.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="43" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #43" class="comic-link" href="/comics/sonic-idw/43">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-43/1a4ed4761112b38bb463e2ef7e5bc269_thumbnail.webp" alt="1a4ed4761112b38bb463e2ef7e5bc269.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#43</h2>
-																																<p class="release-date">12.07.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="42" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #42" class="comic-link" href="/comics/sonic-idw/42">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-42/edb8c777593b8c1e74615eabce72ab83_thumbnail.webp" alt="edb8c777593b8c1e74615eabce72ab83.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#42</h2>
-																																<p class="release-date">05.07.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="41" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #41" class="comic-link" href="/comics/sonic-idw/41">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-41/4b5ef3ff21f2f6ef4cbc1c0c96376aa6_thumbnail.webp" alt="4b5ef3ff21f2f6ef4cbc1c0c96376aa6.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#41</h2>
-																																<p class="release-date">28.06.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="40" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #40" class="comic-link" href="/comics/sonic-idw/40">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-40/5eb3fafff69fee29c55a1bb31f6bcbec_thumbnail.webp" alt="5eb3fafff69fee29c55a1bb31f6bcbec.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#40</h2>
-																																<p class="release-date">21.06.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="39" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #39" class="comic-link" href="/comics/sonic-idw/39">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-39/7f1c81fa33920de6d7249748313ff241_thumbnail.webp" alt="7f1c81fa33920de6d7249748313ff241.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#39</h2>
-																																<p class="release-date">14.06.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="38" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #38" class="comic-link" href="/comics/sonic-idw/38">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-38/96379e23e4744fc7280d980d8346109d_thumbnail.webp" alt="96379e23e4744fc7280d980d8346109d.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#38</h2>
-																																<p class="release-date">07.06.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="37" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #37" class="comic-link" href="/comics/sonic-idw/37">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-37/359425bec992fd6fca52ca0533427520_thumbnail.webp" alt="359425bec992fd6fca52ca0533427520.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#37</h2>
-																																<p class="release-date">31.05.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="36" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #36" class="comic-link" href="/comics/sonic-idw/36">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-36/4bb64a652b1aa6b2f077594616b520f0_thumbnail.webp" alt="4bb64a652b1aa6b2f077594616b520f0.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#36</h2>
-																																<p class="release-date">24.05.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="35" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #35" class="comic-link" href="/comics/sonic-idw/35">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-35/242aeff9f2ee0161676756c810c9ace6_thumbnail.webp" alt="242aeff9f2ee0161676756c810c9ace6.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#35</h2>
-																																<p class="release-date">17.05.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="34" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #34" class="comic-link" href="/comics/sonic-idw/34">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-34/6ce9a800a06f2f63cc02ec7d8bdc3580_thumbnail.webp" alt="6ce9a800a06f2f63cc02ec7d8bdc3580.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#34</h2>
-																																<p class="release-date">03.05.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="3" data-number="33" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #33" class="comic-link" href="/comics/sonic-idw/33">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-33/2cf66575b4e71db106317a76e30e54c6_thumbnail.webp" alt="2cf66575b4e71db106317a76e30e54c6.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#33</h2>
-																																<p class="release-date">26.04.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														</div>
-								</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						
-															<div class="arc-section active" arc-order="2">
-									<h2 class="arc-title">Arc #2
-										~
-										Saga Metal Virus
-										[2019-2020]</h2>
-									<div class="row chapters-container">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														<div arc-order="2" data-number="32" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #32" class="comic-link" href="/comics/sonic-idw/32">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-32/57ef526d90e260116435ad1394c58091_thumbnail.webp" alt="57ef526d90e260116435ad1394c58091.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#32</h2>
-																																<p class="release-date">22.03.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="31" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #31" class="comic-link" href="/comics/sonic-idw/31">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-31/01dbe57fa5faf5e311f793e78d84847c_thumbnail.webp" alt="01dbe57fa5faf5e311f793e78d84847c.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#31</h2>
-																																<p class="release-date">15.03.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="30" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #30" class="comic-link" href="/comics/sonic-idw/30">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/Sonic The Hedgehog-30/07f8b455693f386621a79b1d1050052e_thumbnail.webp" alt="07f8b455693f386621a79b1d1050052e.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#30</h2>
-																																<p class="release-date">08.03.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="29" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #29" class="comic-link" href="/comics/sonic-idw/29">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-29/6c6c2c651dd978581778b07831de83f5_thumbnail.webp" alt="6c6c2c651dd978581778b07831de83f5.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#29</h2>
-																																<p class="release-date">01.03.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="28" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #28" class="comic-link" href="/comics/sonic-idw/28">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-28/5a916547fa48a987e8535249efcb00a8_thumbnail.webp" alt="5a916547fa48a987e8535249efcb00a8.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#28</h2>
-																																<p class="release-date">22.02.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="27" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #27" class="comic-link" href="/comics/sonic-idw/27">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-27/1c5e514f7f4c304c2e26f9b6e82d96f1_thumbnail.webp" alt="1c5e514f7f4c304c2e26f9b6e82d96f1.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#27</h2>
-																																<p class="release-date">15.02.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="26" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #26" class="comic-link" href="/comics/sonic-idw/26">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-26/9fcf3f913776ff8d8039a6c70471954e_thumbnail.webp" alt="9fcf3f913776ff8d8039a6c70471954e.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#26</h2>
-																																<p class="release-date">25.01.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="25" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #25" class="comic-link" href="/comics/sonic-idw/25">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-25/e97a2d60b9d1ff30852d04dab6ce5940_thumbnail.webp" alt="e97a2d60b9d1ff30852d04dab6ce5940.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#25</h2>
-																																<p class="release-date">18.01.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="24" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #24" class="comic-link" href="/comics/sonic-idw/24">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-24/309583177ee7afa702b9919cb61ed010_thumbnail.webp" alt="309583177ee7afa702b9919cb61ed010.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#24</h2>
-																																<p class="release-date">11.01.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="23" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #23" class="comic-link" href="/comics/sonic-idw/23">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-23/0214014b82753b79dab6164cc85e67b2_thumbnail.webp" alt="0214014b82753b79dab6164cc85e67b2.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#23</h2>
-																																<p class="release-date">04.01.2025</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="22" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #22" class="comic-link" href="/comics/sonic-idw/22">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-22/467a605056e0d6be5ad1cfef14adafa5_thumbnail.webp" alt="467a605056e0d6be5ad1cfef14adafa5.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#22</h2>
-																																<p class="release-date">28.12.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="21" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #21" class="comic-link" href="/comics/sonic-idw/21">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-21/edd2a1310626ab811455392e6b896aed_thumbnail.webp" alt="edd2a1310626ab811455392e6b896aed.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#21</h2>
-																																<p class="release-date">21.12.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="20" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #20" class="comic-link" href="/comics/sonic-idw/20">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-20/847cc2038a460d0463c3de8f4b161cdd_thumbnail.webp" alt="847cc2038a460d0463c3de8f4b161cdd.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#20</h2>
-																																<p class="release-date">14.12.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="19" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #19" class="comic-link" href="/comics/sonic-idw/19">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-19/2a0ab3bd3994b3896429c5fe020e764e_thumbnail.webp" alt="2a0ab3bd3994b3896429c5fe020e764e.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#19</h2>
-																																<p class="release-date">07.12.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="18" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #18" class="comic-link" href="/comics/sonic-idw/18">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-18/66d298c01c22bac92bd86a6fb87c9a85_thumbnail.webp" alt="66d298c01c22bac92bd86a6fb87c9a85.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#18</h2>
-																																<p class="release-date">12.10.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="17" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #17" class="comic-link" href="/comics/sonic-idw/17">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-17/2a98e2cfa53dd46acd20ce85d220921b_thumbnail.webp" alt="2a98e2cfa53dd46acd20ce85d220921b.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#17</h2>
-																																<p class="release-date">05.10.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="16" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #16" class="comic-link" href="/comics/sonic-idw/16">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-16/ce24103793347f3ca12d2b81ae55b963_thumbnail.webp" alt="ce24103793347f3ca12d2b81ae55b963.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#16</h2>
-																																<p class="release-date">28.09.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="15" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #15" class="comic-link" href="/comics/sonic-idw/15">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-15/56904aa4b2e78397285be692fef42c28_thumbnail.webp" alt="56904aa4b2e78397285be692fef42c28.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#15</h2>
-																																<p class="release-date">14.09.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="14" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #14" class="comic-link" href="/comics/sonic-idw/14">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-14/ac127f3d226e050ec34da3e1a592bacb_thumbnail.webp" alt="ac127f3d226e050ec34da3e1a592bacb.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#14</h2>
-																																<p class="release-date">07.09.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="2" data-number="13" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #13" class="comic-link" href="/comics/sonic-idw/13">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-13/73caa269dda31eb4e3199aa1ddd647fb_thumbnail.webp" alt="73caa269dda31eb4e3199aa1ddd647fb.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#13</h2>
-																																<p class="release-date">31.08.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																																																																																																																																																																																																																																																																										</div>
-								</div>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														
-															<div class="arc-section active" arc-order="1">
-									<h2 class="arc-title">Arc #1
-										~
-										Saga Neo Metal Sonic
-										[2018-2019]</h2>
-									<div class="row chapters-container">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		<div arc-order="1" data-number="12" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #12" class="comic-link" href="/comics/sonic-idw/12">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-12/ff5d588772228980382ef6954656007e_thumbnail.webp" alt="ff5d588772228980382ef6954656007e.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#12</h2>
-																																<p class="release-date">24.08.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="11" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #11" class="comic-link" href="/comics/sonic-idw/11">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-11/fb5342fb7c1dc5d335489bd33efa4711_thumbnail.webp" alt="fb5342fb7c1dc5d335489bd33efa4711.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#11</h2>
-																																<p class="release-date">17.08.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="10" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #10" class="comic-link" href="/comics/sonic-idw/10">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-10/c793f7d7b49f3f51e00aa2430d66be66_thumbnail.webp" alt="c793f7d7b49f3f51e00aa2430d66be66.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#10</h2>
-																																<p class="release-date">10.08.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="9" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #9" class="comic-link" href="/comics/sonic-idw/9">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-9/68960ed1a4ffe4119f917893197456f1_thumbnail.webp" alt="68960ed1a4ffe4119f917893197456f1.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#9</h2>
-																																<p class="release-date">03.08.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="8" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #8" class="comic-link" href="/comics/sonic-idw/8">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-8/212aaad032f4a7c95bac8debfd54be83_thumbnail.webp" alt="212aaad032f4a7c95bac8debfd54be83.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#8</h2>
-																																<p class="release-date">27.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="7" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #7" class="comic-link" href="/comics/sonic-idw/7">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-7/bdb9b7c509fd8edea36c64be85ccbbc6_thumbnail.webp" alt="bdb9b7c509fd8edea36c64be85ccbbc6.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#7</h2>
-																																<p class="release-date">19.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="6" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #6" class="comic-link" href="/comics/sonic-idw/6">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-6/ba27485fe5c313ccfa953d56aa2c6820_thumbnail.webp" alt="ba27485fe5c313ccfa953d56aa2c6820.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#6</h2>
-																																<p class="release-date">18.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="5" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #5" class="comic-link" href="/comics/sonic-idw/5">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-5/bd4063c6ea011ec48361c8df8cd13186_thumbnail.webp" alt="bd4063c6ea011ec48361c8df8cd13186.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#5</h2>
-																																<p class="release-date">18.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="4" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #4" class="comic-link" href="/comics/sonic-idw/4">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-4/2ce2b14c430a16fd80849b2d68c3a44d_thumbnail.webp" alt="2ce2b14c430a16fd80849b2d68c3a44d.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#4</h2>
-																																<p class="release-date">18.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="3" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #3" class="comic-link" href="/comics/sonic-idw/3">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-3/44efd58abb11e954d5e13e2e07c8523b_thumbnail.webp" alt="44efd58abb11e954d5e13e2e07c8523b.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#3</h2>
-																																<p class="release-date">18.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="2" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #2" class="comic-link" href="/comics/sonic-idw/2">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-2/2765aec607e2feff3abefc22f6d92aa7_thumbnail.webp" alt="2765aec607e2feff3abefc22f6d92aa7.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#2</h2>
-																																<p class="release-date">18.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																																												<div arc-order="1" data-number="1" class="col-md-4">
-													<div class="comic-card">
-																																												<a title="Voir le chapitre Sonic The Hedgehog #1" class="comic-link" href="/comics/sonic-idw/1">
-																<div class="comic-card flex items-stretch justify-center border-b border-gray-700">
-																																																																						<img class="max-h-full w-auto object-contain" src="/uploads/chapter_images/IDW Sonic The Hedgehog-1/e8fa89bfaa688517ed2c7a7bb077e865_thumbnail.webp" alt="e8fa89bfaa688517ed2c7a7bb077e865.webp"  loading="lazy" >
-																																	</div>
-																																	<h2>Sonic The Hedgehog
-																		#1</h2>
-																																<p class="release-date">18.07.2024</p>
-																															</a>
-																											</div>
-												</div>
-																														</div>
-								</div>
-																		</div>
-				</div>
-			</div>
-		
-			</section>
-		<footer>
-	<div class="Copyright">
-		<p>© 2026, Chaostrad, Inc. Les autres marques, images ou noms de produit appartiennent à leurs propriétaires respectifs.</p>
-	</div>
-	<div id="Lien">
-		<h2>Retrouvez-nous sur</h2>
-		<a title="Twitter @ChaosTrad" href="https://twitter.com/ChaosTrad" rel="noopener" target="_blank"><img src="/assets/images/icons/X_White.svg" alt="Twitter" width="24px" height="24px"></a>
+		</div>
+	</nav>
+</div>
+																				
+	<section class="sl-hero" style="--sl-hero-bg: url('/uploads/chapter_images/Sonic The Hedgehog-89/fc75d14bdb7a4631601835b71b9fdae1_thumbnail.webp?asset_version=3.1.0')">
+		<div class="sl-hero__overlay"></div>
+		<div class="sl-hero__content">
+			<a href="/comics" class="sl-hero__back">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+				Retour
+			</a>
+			<h1 class="sl-hero__title">Sonic The Hedgehog</h1>
+			<p class="sl-hero__desc">La série principale Sonic IDW, suivant les aventures du hérisson bleu.</p>
+		</div>
+	</section>
+
+		<section class="sl-content">
+							<div class="sl-section">
+				
+				
+																				<div class="sl-arc">
+							<h3 class="sl-arc__title">
+								Cinquième Saga
+																	<span class="sl-arc__date">2025-2026</span>
+															</h3>
+							<div class="sl-grid">
+																						<a href="/comics/sonic-idw/89" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-89/fc75d14bdb7a4631601835b71b9fdae1_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #89">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#89</span>
+									<span class="sl-card__date">21/11/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/88" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-88/93b77256271f41d4fce516b46ccb2e27_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #88">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#88</span>
+									<span class="sl-card__date">15/10/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/87" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-86/aaed37d5583908a762643553ae9c0028_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #87">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#87</span>
+									<span class="sl-card__date">12/09/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/86" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-86/4efe5bdec03cbe2be3ebafb846b24e00_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #86">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#86</span>
+									<span class="sl-card__date">01/08/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/85" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-85/5f4a6ba2ded490848f624e60c598ed03_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #85">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#85</span>
+									<span class="sl-card__date">18/07/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/84" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-84/c3c3a74c0f21fe84103c1644c0f369a3_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #84">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#84</span>
+									<span class="sl-card__date">04/07/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/83" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-83/63666f43f3185d74295fcd02a524e0e9_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #83">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#83</span>
+									<span class="sl-card__date">06/06/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/82" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-82/e2e21d5d02d6993e0a201e447d905b00_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #82">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#82</span>
+									<span class="sl-card__date">23/05/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/81" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-81/c041637a8ef40d8cc88476e227fd7a94_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #81">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#81</span>
+									<span class="sl-card__date">16/05/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/80" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-80/245265062e80f5ed7e948029c8d43886_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #80">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#80</span>
+									<span class="sl-card__date">09/05/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/79" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-79/a68e55d5009fe52de03c8542ffd8a176_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #79">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#79</span>
+									<span class="sl-card__date">02/05/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/78" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-78/a9aa429f57c0dec05f35b06c8fddb6d3_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #78">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#78</span>
+									<span class="sl-card__date">25/04/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/77" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-77/10a965dc25e169e16b1a01ed84bea6c7_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #77">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#77</span>
+									<span class="sl-card__date">18/04/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/76" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-76/b577cf5357530ff82903d36f0add9200_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #76">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#76</span>
+									<span class="sl-card__date">11/04/2026</span>
+							</div>
+		</a>
+	
+															</div>
+						</div>
+											<div class="sl-arc">
+							<h3 class="sl-arc__title">
+								Saga Clean Sweep (Table Rase)
+																	<span class="sl-arc__date">2022-2025</span>
+															</h3>
+							<div class="sl-grid">
+																						<a href="/comics/sonic-idw/75" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-75/9c81cc41f9892099c900afd19ebb2bac_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #75">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#75</span>
+									<span class="sl-card__date">04/04/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/74" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-74/b4b402130eb238e32ff4a7ffc20179e4_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #74">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#74</span>
+									<span class="sl-card__date">28/03/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/73" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-73/4529421d627c6cb0d2544e9bdbe9c2d1_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #73">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#73</span>
+									<span class="sl-card__date">21/03/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/72" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-72/9f39ca80e5b56d5e3142cf3d46dcaaa2_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #72">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#72</span>
+									<span class="sl-card__date">14/03/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/71" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-71/92c18ff3fdafd5343f2884aaf84739d4_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #71">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#71</span>
+									<span class="sl-card__date">07/03/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/70" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-70/ccf0b7a515f3e1bf093db718b76d2b08_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #70">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#70</span>
+									<span class="sl-card__date">28/02/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/69" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-69/1a48a35753fcbc0aa9e2813ee50395d8_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #69">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#69</span>
+									<span class="sl-card__date">21/02/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/68" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-68/69972659b14023bb4b16935b97333da8_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #68">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#68</span>
+									<span class="sl-card__date">14/02/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/67" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-67/90a4a464859a3e3ad07f0f58ef08acc2_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #67">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#67</span>
+									<span class="sl-card__date">07/02/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/66" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-66/dd6ded80c356a324059fa33b9f2b35e5_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #66">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#66</span>
+									<span class="sl-card__date">31/01/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/65" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-65/8cf84c65f02a98e15130534d349f8b69_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #65">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#65</span>
+									<span class="sl-card__date">24/01/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/64" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-64/a6cb33a7e67708498db9dcc935e56f20_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #64">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#64</span>
+									<span class="sl-card__date">17/01/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/63" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-63/35e5269d4bd830548d737ab5628f4b1a_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #63">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#63</span>
+									<span class="sl-card__date">10/01/2026</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/62" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-62/03390009cda837bf6a6b084a1fc7da45_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #62">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#62</span>
+									<span class="sl-card__date">27/12/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/61" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-61/0b9828e467456a38416ea7b6ae5bef78_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #61">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#61</span>
+									<span class="sl-card__date">20/12/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/60" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-60/3bb334e14a1174b38b4f57b7289453da_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #60">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#60</span>
+									<span class="sl-card__date">13/12/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/59" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-59/a7812d5e5fb875da14825c7b18fb0ebf_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #59">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#59</span>
+									<span class="sl-card__date">06/12/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/58" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-58/4bd706709f16d5fad8d8384ae8ad39f7_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #58">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#58</span>
+									<span class="sl-card__date">29/11/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/57" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-57/269ba9ed177de6213deee926b4f6f6cb_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #57">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#57</span>
+									<span class="sl-card__date">15/11/2025</span>
+							</div>
+		</a>
+	
+															</div>
+						</div>
+											<div class="sl-arc">
+							<h3 class="sl-arc__title">
+								Saga Starline
+																	<span class="sl-arc__date">2020-2022</span>
+															</h3>
+							<div class="sl-grid">
+																						<a href="/comics/sonic-idw/56" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-56/7e478b58fef4753401d75fe3422d301c_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #56">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#56</span>
+									<span class="sl-card__date">08/11/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/55" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-55/7b719381338937c26bc92faf04709631_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #55">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#55</span>
+									<span class="sl-card__date">01/11/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/54" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-54/55b0590724ba138d9e024d318f9fe6ec_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #54">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#54</span>
+									<span class="sl-card__date">25/10/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/53" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-53/b36d837366a6dca6b0eb2146d6c1f4f4_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #53">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#53</span>
+									<span class="sl-card__date">18/10/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/52" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-52/2df51fc9b6512c72abd60461a9e1f5b0_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #52">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#52</span>
+									<span class="sl-card__date">11/10/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/51" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-51/867daa426be0365be6be33434421ef9e_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #51">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#51</span>
+									<span class="sl-card__date">04/10/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/50" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-50/a198512d57f38f64a8a34338409a76da_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #50">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#50</span>
+									<span class="sl-card__date">27/09/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/49" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-49/5b858ead6d2413dc320de652d2e47815_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #49">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#49</span>
+									<span class="sl-card__date">20/09/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/48" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-48/b4b513cddc498d7ab9e3f139ce641350_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #48">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#48</span>
+									<span class="sl-card__date">23/08/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/47" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-47/672da76996885ea8077791780456dea1_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #47">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#47</span>
+									<span class="sl-card__date">09/08/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/46" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-46/52b40a995572ae9b2cd6bdb0ef95fa54_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #46">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#46</span>
+									<span class="sl-card__date">02/08/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/45" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-45/ab53be526146f19a139f6f5a1a0be641_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #45">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#45</span>
+									<span class="sl-card__date">26/07/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/44" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-44/806d6d0f9472382ca972e78a22cf6190_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #44">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#44</span>
+									<span class="sl-card__date">19/07/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/43" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-43/1a4ed4761112b38bb463e2ef7e5bc269_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #43">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#43</span>
+									<span class="sl-card__date">12/07/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/42" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-42/edb8c777593b8c1e74615eabce72ab83_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #42">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#42</span>
+									<span class="sl-card__date">05/07/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/41" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-41/4b5ef3ff21f2f6ef4cbc1c0c96376aa6_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #41">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#41</span>
+									<span class="sl-card__date">28/06/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/40" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-40/5eb3fafff69fee29c55a1bb31f6bcbec_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #40">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#40</span>
+									<span class="sl-card__date">21/06/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/39" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-39/7f1c81fa33920de6d7249748313ff241_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #39">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#39</span>
+									<span class="sl-card__date">14/06/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/38" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-38/96379e23e4744fc7280d980d8346109d_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #38">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#38</span>
+									<span class="sl-card__date">07/06/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/37" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-37/359425bec992fd6fca52ca0533427520_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #37">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#37</span>
+									<span class="sl-card__date">31/05/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/36" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-36/4bb64a652b1aa6b2f077594616b520f0_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #36">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#36</span>
+									<span class="sl-card__date">24/05/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/35" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-35/242aeff9f2ee0161676756c810c9ace6_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #35">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#35</span>
+									<span class="sl-card__date">17/05/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/34" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-34/6ce9a800a06f2f63cc02ec7d8bdc3580_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #34">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#34</span>
+									<span class="sl-card__date">03/05/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/33" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-33/2cf66575b4e71db106317a76e30e54c6_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #33">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#33</span>
+									<span class="sl-card__date">26/04/2025</span>
+							</div>
+		</a>
+	
+															</div>
+						</div>
+											<div class="sl-arc">
+							<h3 class="sl-arc__title">
+								Saga Metal Virus
+																	<span class="sl-arc__date">2019-2020</span>
+															</h3>
+							<div class="sl-grid">
+																						<a href="/comics/sonic-idw/32" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-32/57ef526d90e260116435ad1394c58091_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #32">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#32</span>
+									<span class="sl-card__date">22/03/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/31" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-31/01dbe57fa5faf5e311f793e78d84847c_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #31">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#31</span>
+									<span class="sl-card__date">15/03/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/30" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/Sonic The Hedgehog-30/07f8b455693f386621a79b1d1050052e_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #30">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#30</span>
+									<span class="sl-card__date">08/03/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/29" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-29/6c6c2c651dd978581778b07831de83f5_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #29">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#29</span>
+									<span class="sl-card__date">01/03/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/28" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-28/5a916547fa48a987e8535249efcb00a8_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #28">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#28</span>
+									<span class="sl-card__date">22/02/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/27" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-27/1c5e514f7f4c304c2e26f9b6e82d96f1_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #27">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#27</span>
+									<span class="sl-card__date">15/02/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/26" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-26/9fcf3f913776ff8d8039a6c70471954e_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #26">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#26</span>
+									<span class="sl-card__date">25/01/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/25" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-25/e97a2d60b9d1ff30852d04dab6ce5940_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #25">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#25</span>
+									<span class="sl-card__date">18/01/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/24" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-24/309583177ee7afa702b9919cb61ed010_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #24">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#24</span>
+									<span class="sl-card__date">11/01/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/23" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-23/0214014b82753b79dab6164cc85e67b2_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #23">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#23</span>
+									<span class="sl-card__date">04/01/2025</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/22" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-22/467a605056e0d6be5ad1cfef14adafa5_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #22">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#22</span>
+									<span class="sl-card__date">28/12/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/21" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-21/edd2a1310626ab811455392e6b896aed_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #21">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#21</span>
+									<span class="sl-card__date">21/12/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/20" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-20/847cc2038a460d0463c3de8f4b161cdd_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #20">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#20</span>
+									<span class="sl-card__date">14/12/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/19" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-19/2a0ab3bd3994b3896429c5fe020e764e_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #19">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#19</span>
+									<span class="sl-card__date">07/12/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/18" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-18/66d298c01c22bac92bd86a6fb87c9a85_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #18">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#18</span>
+									<span class="sl-card__date">12/10/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/17" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-17/2a98e2cfa53dd46acd20ce85d220921b_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #17">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#17</span>
+									<span class="sl-card__date">05/10/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/16" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-16/ce24103793347f3ca12d2b81ae55b963_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #16">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#16</span>
+									<span class="sl-card__date">28/09/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/15" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-15/56904aa4b2e78397285be692fef42c28_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #15">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#15</span>
+									<span class="sl-card__date">14/09/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/14" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-14/ac127f3d226e050ec34da3e1a592bacb_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #14">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#14</span>
+									<span class="sl-card__date">07/09/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/13" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-13/73caa269dda31eb4e3199aa1ddd647fb_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #13">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#13</span>
+									<span class="sl-card__date">31/08/2024</span>
+							</div>
+		</a>
+	
+															</div>
+						</div>
+											<div class="sl-arc">
+							<h3 class="sl-arc__title">
+								Saga Neo Metal Sonic
+																	<span class="sl-arc__date">2018-2019</span>
+															</h3>
+							<div class="sl-grid">
+																						<a href="/comics/sonic-idw/12" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-12/ff5d588772228980382ef6954656007e_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #12">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#12</span>
+									<span class="sl-card__date">24/08/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/11" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-11/fb5342fb7c1dc5d335489bd33efa4711_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #11">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#11</span>
+									<span class="sl-card__date">17/08/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/10" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-10/c793f7d7b49f3f51e00aa2430d66be66_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #10">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#10</span>
+									<span class="sl-card__date">10/08/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/9" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-9/68960ed1a4ffe4119f917893197456f1_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #9">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#9</span>
+									<span class="sl-card__date">03/08/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/8" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-8/212aaad032f4a7c95bac8debfd54be83_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #8">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#8</span>
+									<span class="sl-card__date">27/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/7" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-7/bdb9b7c509fd8edea36c64be85ccbbc6_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #7">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#7</span>
+									<span class="sl-card__date">19/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/6" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-6/ba27485fe5c313ccfa953d56aa2c6820_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #6">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#6</span>
+									<span class="sl-card__date">18/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/5" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-5/bd4063c6ea011ec48361c8df8cd13186_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #5">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#5</span>
+									<span class="sl-card__date">18/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/4" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-4/2ce2b14c430a16fd80849b2d68c3a44d_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #4">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#4</span>
+									<span class="sl-card__date">18/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/3" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-3/44efd58abb11e954d5e13e2e07c8523b_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #3">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#3</span>
+									<span class="sl-card__date">18/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/2" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-2/2765aec607e2feff3abefc22f6d92aa7_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #2">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#2</span>
+									<span class="sl-card__date">18/07/2024</span>
+							</div>
+		</a>
+	
+																						<a href="/comics/sonic-idw/1" class="sl-card">
+			<div class="sl-card__cover">
+				<img src="/uploads/chapter_images/IDW Sonic The Hedgehog-1/e8fa89bfaa688517ed2c7a7bb077e865_thumbnail.webp?asset_version=3.1.0" alt="Sonic The Hedgehog #1">
+											</div>
+			<div class="sl-card__info">
+				<span class="sl-card__number">#1</span>
+									<span class="sl-card__date">18/07/2024</span>
+							</div>
+		</a>
+	
+															</div>
+						</div>
+					
+																	</div>
+					</section>
+		<footer class="site-footer">
+	<span class="site-footer__copyright">&copy; 2027, Chaostrad, Inc. Les autres marques, images ou noms de produit appartiennent à leurs propriétaires respectifs.</span>
+	<div class="site-footer__links">
+				<a href="/cgu" class="cgu-trigger" aria-label="Conditions d'utilisation" title="Conditions d'utilisation">
+			<img src="/assets/images/icons/document-check.svg?asset_version=3.1.0" alt="" width="20" height="20">
+		</a>
+						<a href="/contact" class="contact-trigger" aria-label="Nous contacter" title="Nous contacter">
+			<img src="/assets/images/icons/circle-exclamation.svg?asset_version=3.1.0" alt="" width="20" height="20">
+		</a>
+						<button class="changelog-trigger" type="button" data-changelog-open aria-label="Les nouveautés du site" aria-haspopup="dialog" aria-controls="changelogDialog" title="Les nouveautés du site">
+			<img src="/assets/images/icons/circle-question.svg?asset_version=3.1.0" alt="" width="20" height="20">
+		</button>
+				<a href="https://x.com/chaostrad" target="_blank" rel="noopener noreferrer">
+			<img src="/assets/images/icons/twitter-x.svg?asset_version=3.1.0" alt="X" width="18" height="18">
+		</a>
+		<a href="https://discord.gg/zYnafJepuc" target="_blank" rel="noopener noreferrer">
+			<img src="/assets/images/icons/discord.svg?asset_version=3.1.0" alt="Discord" width="18" height="18">
+		</a>
 	</div>
 </footer>
-	<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="2a6b5370f4c97d546724e2d0-|49" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65b7918cc82ef69',t:'MTc5NjU2MjAyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65b7918cc82ef69',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0882c99429334bb299b0b2133868f3ee","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body>
+		<dialog class="changelog" id="changelogDialog" aria-labelledby="changelog-title" data-url="/nouveautes">
+	<div class="changelog__header">
+		<h2 id="changelog-title">Les nouveautés du site</h2>
+		<button class="changelog__close" type="button" data-changelog-close aria-label="Fermer les nouveautés" autofocus>
+			<img src="/assets/images/icons/xmark-white.svg?asset_version=3.1.0" alt="" width="16" height="16">
+		</button>
+	</div>
+	<div class="changelog__content" data-changelog-content aria-live="polite" aria-busy="false"></div>
+</dialog>
+	<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="ef479662a908659b4057b763-|49" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"0882c99429334bb299b0b2133868f3ee","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73370481a11c52d',t:'MTc5ODgyNjU4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73370481a11c52d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

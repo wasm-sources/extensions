@@ -7,7 +7,7 @@
     "headers": [
         [
             "date",
-            "Wed, 09 Dec 2026 12:22:40 GMT"
+            "Fri, 01 Jan 2027 18:21:14 GMT"
         ],
         [
             "content-type",
@@ -54,6 +54,10 @@
             "default-src 'self' https:; img-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'"
         ],
         [
+            "content-security-policy-report-only",
+            "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=5wybcCwSP4.umGHxpAWatPLjB4Gn3QTbQ.zImcc.u2A-1798827673.8694193-1.0.1.1-mXP3wrM9NsATlvzOaSZtFuKDwU2Bk4oP5c8Kz23LnZi1doDs9pW4nBiEWlmKBLWcXLAQwdE935VBX6dlcep6t4s421Vh3v_rzjgbOwBkX8vkSheB9Rzv8HUKM6CrGtsrLHbZ56UMuEVXhasg3cmHJebU2aE4HN.dtozfoXhHTlE; report-to cf-csp-endpoint"
+        ],
+        [
             "x-frame-options",
             "SAMEORIGIN"
         ],
@@ -79,15 +83,23 @@
         ],
         [
             "report-to",
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=75iO3AFTUX1CzWiprilxVx9ZbsXO4e7xh0yeIgUVqPKvauF7hqxci%2BGZ%2FqDng3LBzyRM3KHQk5W2Sqos2OF4Ittdmcv1lP8KcHyIPnshc59g9qRBzfDQ%2FpuFSD9s\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HZxPszOwmZeSXsTB83A4OSDfuvBv90%2FXLnaBGdBteRvxXndf7z0UOQqKxKkMLaK6KMoVAnCCMGd6W9kO1j53dYNWtuBf6xXbQQWmVCq09xjrMvpQG%2B8IY8sEy9c6\"}]}"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=5wybcCwSP4.umGHxpAWatPLjB4Gn3QTbQ.zImcc.u2A-1798827673.8694193-1.0.1.1-mXP3wrM9NsATlvzOaSZtFuKDwU2Bk4oP5c8Kz23LnZi1doDs9pW4nBiEWlmKBLWcXLAQwdE935VBX6dlcep6t4s421Vh3v_rzjgbOwBkX8vkSheB9Rzv8HUKM6CrGtsrLHbZ56UMuEVXhasg3cmHJebU2aE4HN.dtozfoXhHTlE\"}]}"
         ],
         [
             "nel",
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
         ],
         [
+            "reporting-endpoints",
+            "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=5wybcCwSP4.umGHxpAWatPLjB4Gn3QTbQ.zImcc.u2A-1798827673.8694193-1.0.1.1-mXP3wrM9NsATlvzOaSZtFuKDwU2Bk4oP5c8Kz23LnZi1doDs9pW4nBiEWlmKBLWcXLAQwdE935VBX6dlcep6t4s421Vh3v_rzjgbOwBkX8vkSheB9Rzv8HUKM6CrGtsrLHbZ56UMuEVXhasg3cmHJebU2aE4HN.dtozfoXhHTlE\""
+        ],
+        [
             "cf-ray",
-            "a673fa03fccc0a10-SIN"
+            "a7338ae1a9c1dce0-SIN"
         ],
         [
             "alt-svc",

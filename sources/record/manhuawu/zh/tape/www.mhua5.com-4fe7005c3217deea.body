@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>love - 漫画屋-漫画大全-免费漫画在线看-最好看的漫画</title>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" >
+<meta name="keywords" content="漫画屋,动漫屋,在线漫画,漫画大全,免费漫画,漫画在线看,手机看漫画,手机漫画,日漫,国漫,韩漫">
+<meta name="description" content="漫画屋&#40;www.mhua5.com&#41;为您提供优质的漫画阅读体验，日本漫画,港台漫画,韩国漫画,欧美漫画,好漫画。热门漫画：火影忍者、海贼王、死神、一拳超人、古惑仔等漫画阅读网站，就在漫画屋">
+<!-- Mccms core JS build, must be loaded -->
+<script>var Mcpath = {url:'www.mhua5.com',web:'/',basepath:'/packs/',tpl:'/template/pc/default/',istel:1};</script>
+<link rel="stylesheet" href="/packs/layui/css/layui.css">
+<script src="/packs/layui/layui.all.js"></script>
+<script src="/packs/mccms/base.js"></script>
+<!-- //Mccms core JS build, must be loaded -->
+
+<!-- This template needs to be built -->
+<link rel="shortcut icon" href="/template/pc/default/images/favicon.ico" type="image/x-icon"/>
+<link rel="Bookmark" href="/template/pc/default/images/favicon.ico"/>
+<link rel="stylesheet" href="/template/pc/default/css/common_home.css">
+<link rel="stylesheet" href="/template/pc/default/css/home.css">
+<script src="/template/pc/default/js/jquery.lazyload.min.js"></script>
+<script src="/template/pc/default/js/jquery.SuperSlide.2.1.3.js"></script>
+<script src="/template/pc/default/js/index.js"></script>
+<!--[if lt IE 9]>
+	<script src="/template/pc/default/js/respond.js"></script>
+<![endif]-->
+<script>
+window._bd_share_config = {"common" : {"bdSnsKey" : {},"bdText" : document.title,"bdUrl" : window.location.href,"bdDesc":'',"bdMini" : "2","bdMiniList" : false,"bdStyle" : "0","bdSize" : "32",},"share" : {}};
+with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+</script>
+
+</head>
+<body class="p-index">
+<div style='display:none;'><img src='/template/pc/default/images/app_logo.png' /></div>
+<div class="in-header">
+	<div class="in-header__wrap container--response">
+    	<a class="in-header__logo" href="https://www.mhua5.com/"></a>
+    	<div class="in-header__nav">
+      		<ul class="clearfix">
+		        <li id="nav_index" class="nav-item">
+		        	<a href="https://www.mhua5.com/">首页</a>
+		        	<div class="underline"></div>
+		        </li>
+		        <li id="nav_update" class="nav-item">
+			        <a href="/index.php/custom/update">更新</a>
+			        <div class="underline"></div>
+		        </li>
+		        <li id="nav_hot" class="nav-item">
+		        	<a href="/index.php/custom/top">排行</a>
+		        	<div class="underline"></div>
+		        </li>
+		        <li id="nav_type" class="nav-item">
+		        	<a href="/index.php/category/">分类</a>
+		        	<div class="underline"></div>
+		        </li>
+             <!--   <li id="nav_book" class="nav-item">
+                    <a href="/index.php/book">小说</a>
+                    <div class="underline"></div>
+                    <img class="new" src="/template/pc/default/images/ic_nav_newxs.png" alt="new">
+                </li>-->
+      		</ul>
+        </div>
+        <div class="in-header__search">
+            <input class="input j-header-input" type="text" placeholder="请输入漫画标题或者作者名">
+            <span class="button"></span>
+            <i class="iconfont icon-ic_head_search"></i>
+            <div class="in-dialog--search hide">
+                <div class="search-hot-wr">
+                    <p class="dialog-title">今日热搜</p>
+                    <div class="search-hot">
+                        <script class="hot-search-tpl" type="text/html">
+                          {{#layui.each(d, function(index, item) { }}
+                            <div class="search-hot__item {{ index == 0 ? 'active' : '' }}">
+                                <p class="search-item__name">
+                                    <span class="num {{ index < 3 ? 'num--' + (index + 1) : '' }}">{{ index + 1 }}</span>
+                                    <span class="comic-title">{{ item.name }}</span>
+                                </p>
+                                <a class="search-item__detail fl" href="{{ item.url }}">
+                                    <span class="num {{ index < 3 ? 'num--' + (index + 1) : '' }}">{{ index + 1 }}</span>
+                                    <span class="cover"><img src="{{ item.pic}}" alt="{{ item.name }}"></span>
+                                    <p class="title">{{ item.name }}</p>
+                                    <p class="text">作者：{{ item.author }}</p>
+                                    <p class="text">{{ item.text}}</p>
+                                </a>
+                            </div>
+                          {{# }) }}
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="in-header__user">
+            <ul class="fl clearfix">
+                <li class="user-item j-user-msg">
+                    <a href="/index.php/user/message" rel="nofollow">
+                        <i class="iconfont icon-ic_head_inform"></i>
+                        <span class="item-text">消息</span>
+                    </a>
+                </li>
+                <li class="user-item j-header-his">
+                    <a href="/index.php/user/read" rel="nofollow">
+                        <i class="iconfont icon-ic_head_footprint"></i>
+                        <span class="item-text">历史</span>
+                    </a>
+                    <div class="in-dialog--his hide">
+                        <p class="in-dialog__title">我看过的<a class="more" href="/index.php/user/read">查看全部></a></p>
+                        <p class="in-dialog__offline">登录同步看到各端数据，<a class="hl" href="/index.php/user/login">请登录</a></p>
+                        <ul class="in-dialog__user-list hide"></ul>
+                        <script class="header-his-tpl" type="text/html">
+                            {{# layui.each(d, function(index, item) { }}
+                            <li class="list-item">
+                                <a class="cover" href="{{ item.url }}"><img src="{{ item.pic}}" alt="{{ item.name }}"></a>
+                                <p class="comic-title"><a href="{{ item.url }}">{{ item.name }}</a></p>
+                                <p class="read-at">读至：<a href="{{ item.chapter_url }}">{{ item.chapter_name }}</a></p>
+                                <p class="update">更至：<a class="hl" href="{{ item.chapter_xurl }}">{{ item.chapter_xname }}</a></p>
+                                <a class="read" href="{{ item.chapter_url }}">续看></a>
+                            </li>
+                            {{# }) }}
+                        </script>
+                        <div class="in-dialog__empty">还没有看过的漫画，<a class="hl" href="/index.php/category/">去追一部</a></div>
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                    </div>
+                </li>
+                <li class="user-item j-header-coll">
+                    <a href="/index.php/user/fav" rel="nofollow">
+                        <i class="iconfont icon-ic_head_coll"></i>
+                        <span class="item-text">收藏</span>
+                    </a>
+                    <div class="in-dialog--coll hide">
+                        <p class="in-dialog__title">我收藏的<a class="more" href="/index.php/user/fav">查看全部></a></p>
+                        <ul class="in-dialog__user-list">
+                        <script class="header-coll-tpl" type="text/html">
+                        {{# layui.each(d, function(index, item) { }}
+                            <li class="list-item">
+                                <a class="cover" href="{{ item.url }}"><img src="{{ item.pic}}" alt="{{ item.name }}"></a>
+                                <p class="comic-title"><a href="{{ item.url }}">{{ item.name }}</a></p>
+                                <p class="read-at">读至：<a href="{{ item.chapter_url }}">{{ item.chapter_name }}</a></p>
+                                <p class="update">更至：<a class="hl" href="{{ item.chapter_xurl }}">{{ item.chapter_xname }}</a></p>
+                                <a class="read" href="{{ item.chapter_url }}">续看></a>
+                            </li>
+                        {{# }) }}
+                        </script>
+                        </ul>
+                        <div class="in-dialog__empty coll hide">还没有收藏的漫画，<a class="hl" href="/index.php/category/">去追一部</a></div>
+                        <div class="in-dialog__empty offline">登录查看收藏记录，<a class="hl" href="/index.php/user/login">去登录</a></div>
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                    </div>
+                </li>
+                <li class="user-item">
+                    <a href="/index.php/author/comic/add">
+                        <i class="iconfont icon-ic_head_tg"></i>
+                        <span class="item-text">投稿</span>
+                    </a>
+                </li>
+                <!--
+                <li class="user-item j-header-down">
+                    <a href="" rel="nofollow">
+                        <i class="iconfont icon-ic_head_app"></i>
+                        <span class="item-text">下载APP</span>
+                    </a>
+                    <div class="in-dialog--download hide">
+                        <img class="qr-code" src="/template/pc/default/images/pic_screen1_ewm.png" alt="下载二维码">
+                        <p class="text"><i class="iconfont icon-ic_nav_app_"></i> 海量免费漫画</p>
+                        <p class="text"><i class="iconfont icon-ic_nav_app_1"></i> 流畅阅读体验</p>
+                        <p class="text"><i class="iconfont icon-ic_nav_app_2"></i> 无码高清画质</p>
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                    </div>
+                </li>
+            	-->
+            </ul>
+            <div class="j-header-avatar in-header__avatar fl">
+                <a href="/index.php/user"><img class="j-user-avatar" src="/template/pc/default/images/pic_login_defaulthead.png" alt="用户头像"></a>
+                <div class="j-dialog-avatar dialog__header-avatar hide">
+                    <div class="in-dialog--avatar">
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                        <div class="j-dialog-tourist row-1">
+                            <p class="base-info">
+                                <a class="j-user-name nickname" href="/index.php/user/login">游客</a>
+                                <i class="vip-tag icon icon-vip-tag"></i>
+                                <a class="j-user-logout logout" href="/index.php/user/login">登录领更多</a>
+                            </p>
+                            <p class="expire">VIP到期：<span class="j-user-vip-time">体验已到期</span></p>
+                        </div>
+                        <div class="row-2">
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yb"></i></div>
+                                <div class="fund-item__info">金币<br><span class="j-user-gold">0</span></div>
+                            </div>
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yp"></i></div>
+                                <div class="fund-item__info">月票<br><span class="j-user-ticket">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <script class="userinfo" type="text/html">
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                        <div class="j-dialog-user row-1">
+                            <p class="base-info">
+                                <a class="j-user-name nickname" href="/index.php/user">{{d.nichen}}</a>
+                                <i class="j-user-vip vip-tag icon-vip-tag icon-vip-type2"></i>
+                                <a class="j-user-logout logout" href="javascript:;">退出登录</a>
+                            </p>
+                            <p class="expire">VIP到期：<span class="j-user-vip-time">{{d.viptime}}</span></p>
+                            <a class="j-agin-buy-vip buy-vip" href="javascript:;">续费VIP</a>
+                        </div>
+                        <div class="row-2">
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yb"></i></div>
+                                <div class="fund-item__info">金币<br><span class="j-user-gold">{{d.cion}}</span></div>
+                            </div>
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yp"></i></div>
+                                <div class="fund-item__info">月票<br><span class="j-user-ticket">{{d.ticket}}</span></div>
+                            </div>
+                        </div>
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="search-page-wr">
+    <div class="search-comic-list">
+        
+        <div class="search_head">“<b class="hl">love</b>”搜索结果（415）</div>
+        <div class="cate-comic-list clearfix">
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/twilightplayloveryoudao" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/twilightplaylover-youdaosati.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Twilight Play Lover  -  楢島さち ">
+                  <p class="comic-feature"> 歡迎觀看Twili...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/twilightplayloveryoudao" target="_blank"> Twilight Play Lover  -  楢島さち </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：90</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/lovechuxuguan" target="_blank">
+                  <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20250321/67dd1fa601057-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="LOVE储蓄罐">
+                  <p class="comic-feature">平凡少女因为是狂热的...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/lovechuxuguan" target="_blank">LOVE储蓄罐</a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3430770" target="_blank">第41话</a></p>
+                <p class="comic-count">人气：173</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/iloveneedyou" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/iloveneedyou-maritani.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" I Love Need You!! ">
+                  <p class="comic-feature"> 萌萌的畫風，甜甜的...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/iloveneedyou" target="_blank"> I Love Need You!! </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：61</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/40c10441platinum4041" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/c104platinumorizinaru-irenloveliren.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" &#40C104&#41 platinum &#40オリジナル&#41 ">
+                  <p class="comic-feature"> &#40C104&...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/40c10441platinum4041" target="_blank"> &#40C104&#41 platinum &#40オリジナル&#41 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3120222" target="_blank">短篇</a></p>
+                <p class="comic-count">人气：238</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/antiloversmindbattle" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/antiloversmindbattle-dianchuanyuo.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Antilovers · Mind battle ">
+                  <p class="comic-feature"> 超人氣「環繞的愛」...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/antiloversmindbattle" target="_blank"> Antilovers · Mind battle </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：188</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/asphericallove" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/asphericallove-zhiritihiro.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" ASPHERICAL LOVE ">
+                  <p class="comic-feature"> 這本是織日老師在C...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/asphericallove" target="_blank"> ASPHERICAL LOVE </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3097618" target="_blank">短篇</a></p>
+                <p class="comic-count">人气：263</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/qianzaidelovegazer" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/qianzaidelovegazer-jiuliumikuru.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 潛在的love gazer ">
+                  <p class="comic-feature"> 歡迎觀看潛在的lo...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/qianzaidelovegazer" target="_blank"> 潛在的love gazer </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/tvdonghuagengyirenouzhuiruaiheyuanhuaji" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/tvdonghuagengyirenouzhuiruaiheyuanhuaji-cloverworkshop.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" TV動畫《更衣人偶墜入愛河》原畫集 ">
+                  <p class="comic-feature"> 生活毫無交集的兩人...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/tvdonghuagengyirenouzhuiruaiheyuanhuaji" target="_blank"> TV動畫《更衣人偶墜入愛河》原畫集 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：496</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/ilovedoll" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/ilovedoll-yiming.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" I love doll ">
+                  <p class="comic-feature"> 攜帶回家，組裝而成...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/ilovedoll" target="_blank"> I love doll </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3091207" target="_blank">短篇&#40;1/2&#41;</a></p>
+                <p class="comic-count">人气：198</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/linklikelovelive" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/linklikelovelive-takamiyuji.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Link ! Like ! LoveLive! ">
+                  <p class="comic-feature"> 改編自First ...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/linklikelovelive" target="_blank"> Link ! Like ! LoveLive! </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3152462" target="_blank">第2話</a></p>
+                <p class="comic-count">人气：129</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/40c10041artenciel4041goodoldfashionedlovergirl54041" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/c100artencielnizihasisoragoodoldfashionedlovergirl5orizinaru-artencielnizihasisora.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" &#40C100&#41 [art en ciel. &#40にじはしそら&#41] GOOD OLD-FASHIONED LOVER GIRL #5 &#40オリジナル&#41 ">
+                  <p class="comic-feature"> art en ci...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/40c10041artenciel4041goodoldfashionedlovergirl54041" target="_blank"> &#40C100&#41 [art en ciel. &#40にじはしそら&#41] GOOD OLD-FASHIONED LOVER GIRL #5 &#40オリジナル&#41 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/starlightlovers" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/starlightlovers-shoujiwushi.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" STARLIGHT LOVERS ">
+                  <p class="comic-feature"> STARLIGHT...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/starlightlovers" target="_blank"> STARLIGHT LOVERS </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/loveagainzhongxinzaiai" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/loveagainzhongxinzaiai-yaoziyaozi.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Love Again_重新再愛? ">
+                  <p class="comic-feature"> 戀愛佳作驚喜迴歸！...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/loveagainzhongxinzaiai" target="_blank"> Love Again_重新再愛? </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/yuriloveslavefanghuahoudeerrenshijie" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/yuriloveslavefangxuehoudeerrenshijie-konataeru.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" YURI LOVE SLAVE～放學後的二人世界 ">
+                  <p class="comic-feature"> 一本正經的班長背地...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/yuriloveslavefanghuahoudeerrenshijie" target="_blank"> YURI LOVE SLAVE～放學後的二人世界 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：232</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/loveliveallstarsdianjionlinefenshisigemanhua" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/loveliveallstarsdianjionlinefenshisigemanhua-miyakohito.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" LoveLive! All Stars 電擊Online分室四格漫畫 ">
+                  <p class="comic-feature"> 由「LoveLiv...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/loveliveallstarsdianjionlinefenshisigemanhua" target="_blank"> LoveLive! All Stars 電擊Online分室四格漫畫 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3092515" target="_blank">暴躁篇</a></p>
+                <p class="comic-count">人气：259</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/ouxiangdashibaiwanxianchangbloomingcloverencore" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/ouxiangdashibaimoxianchangbloomingcloverencore-daoshanjueye.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 偶像大師百萬現場：Blooming Clover encore ">
+                  <p class="comic-feature"> 在本篇中活躍的矢吹...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/ouxiangdashibaiwanxianchangbloomingcloverencore" target="_blank"> 偶像大師百萬現場：Blooming Clover encore </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3159062" target="_blank">第9話</a></p>
+                <p class="comic-count">人气：158</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/lovelivehongzhixiaokanzijibanjuqingguanfangmanhua" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/lovelivehongzhixiaokanzijibanjuqingguanfangmanhua-sunrise.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Lovelive! 虹之咲 栞子羈絆劇情官方漫畫 ">
+                  <p class="comic-feature"> 如題。 </p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/lovelivehongzhixiaokanzijibanjuqingguanfangmanhua" target="_blank"> Lovelive! 虹之咲 栞子羈絆劇情官方漫畫 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/mofashaonudiguoloverlovely" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/mofashaonudiguoloverlovely-xin.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 魔法少女帝國lover＆lovely ">
+                  <p class="comic-feature"> 暫無 </p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/mofashaonudiguoloverlovely" target="_blank"> 魔法少女帝國lover＆lovely </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/2995106" target="_blank">02 lover＆lovely</a></p>
+                <p class="comic-count">人气：171</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/quweilovehotel" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/quweilovehotel-rapa.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 趣味love hotel ">
+                  <p class="comic-feature"> 爲創作感興趣的同人...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/quweilovehotel" target="_blank"> 趣味love hotel </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/reallove" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/reallove-rihuru.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" -Real Love! - ">
+                  <p class="comic-feature"> 歡迎觀看漫畫Rea...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/reallove" target="_blank"> -Real Love! - </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：5618</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/lovelivesunshineschoolidoldiaryshanzihuawanlubipiangongyeyingzi" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/lovelivesunshineschoolidoldiaryshanzihuawanlubipian-gongyeyingziodamasaru.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" LoveLive!Sunshine!!School Idol Diary～善子·花丸·露比篇～  -  公野櫻子,おだまさる ">
+                  <p class="comic-feature"> 在「LoveLiv...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/lovelivesunshineschoolidoldiaryshanzihuawanlubipiangongyeyingzi" target="_blank"> LoveLive!Sunshine!!School Idol Diary～善子·花丸·露比篇～  -  公野櫻子,おだまさる </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：77</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/huaijiejiexiangzuohaojiazhu" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/pijiejiexiangzuohaojiazhu-mayberadolandersenlove.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 壞姐姐想做好家主 ">
+                  <p class="comic-feature"> 鄉下姑娘吉寶特搖身...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/huaijiejiexiangzuohaojiazhu" target="_blank"> 壞姐姐想做好家主 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/mingzhentankenanlovepluschaobaikequanshu" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/mingzhentankenanlovepluschaobaikequanshu-qingshangangchang.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 名偵探柯南 LOVE PLUS超百科全書 ">
+                  <p class="comic-feature"> 整本分爲５個部分做...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/mingzhentankenanlovepluschaobaikequanshu" target="_blank"> 名偵探柯南 LOVE PLUS超百科全書 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/2861218" target="_blank">第01卷&#40;1/10&#41;</a></p>
+                <p class="comic-count">人气：85</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/jianghulianfirstlove" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/jianghulianfirstlove-maoqihitomi.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 江戶戀First Love ">
+                  <p class="comic-feature"> 在這封閉的世界的一...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/jianghulianfirstlove" target="_blank"> 江戶戀First Love </a></p>
+                <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/2855344" target="_blank">第06回</a></p>
+                <p class="comic-count">人气：47</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/laoshidelovelivemanhua" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/haruheilaoshidelovelivemanhua-haruhei.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" はるへい老師的lovelive漫畫 ">
+                  <p class="comic-feature"> super sta...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/laoshidelovelivemanhua" target="_blank"> はるへい老師的lovelive漫畫 </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/blueplanetwitheternallove" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/blueplanetwitheternallove-rehutohando.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Blue Planet with ETERNAL LOVE ">
+                  <p class="comic-feature"> 欢迎观看漫画Blu...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/blueplanetwitheternallove" target="_blank"> Blue Planet with ETERNAL LOVE </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/loveorlike" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/loveorlike-jiwu.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Love OR Like ">
+                  <p class="comic-feature"> 又名:6918 [...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/loveorlike" target="_blank"> Love OR Like </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/loveloveloverlibrarian" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/loveloveloverlibrarian-youjiujiguanche.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" LOVE LOVE LOVER Librarian! ">
+                  <p class="comic-feature"> 歡迎觀看LOVE ...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/loveloveloverlibrarian" target="_blank"> LOVE LOVE LOVER Librarian! </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/lovestories" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/lovestories-lchiitetsuro.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" Love stories ">
+                  <p class="comic-feature"> 其实一些小美好就发...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/lovestories" target="_blank"> Love stories </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：0</p>
+            </div>
+        	
+            <div class="common-comic-item">
+                <a class="cover" href="/index.php/comic/teshulianrengongluelovelockclevercoolclevercool" target="_blank">
+                  <img class="lazy" data-original="https://static-tw.baozimh.com/cover/teshulianrengongluelovelock-clevercoolclevercool.jpg?w=285&h=375&q=100" src="/template/pc/default/images/bg_loadimg_3x4.png" alt=" 特殊戀人攻略 LoveLock  -  clevercool,clevercool ">
+                  <p class="comic-feature"> 當姐姐遇上無害小奶...</p>
+                  <div class="cover__shadow"></div>
+                </a>
+                <p class="comic__title"><a href="/index.php/comic/teshulianrengongluelovelockclevercoolclevercool" target="_blank"> 特殊戀人攻略 LoveLock  -  clevercool,clevercool </a></p>
+                <p class="comic-update">更至：<a class="hl" href="" target="_blank">待浏览</a></p>
+                <p class="comic-count">人气：111</p>
+            </div>
+        	
+        </div>
+        <div id="Pagination">
+        	<div>
+        		<a class="prev" href="/index.php/search/love">上一页</a>
+        		<a class="first" href="/index.php/search/love">首页</a>
+        		<a href='/index.php/search/love'>1</a><a class='on' href='/index.php/search/love/2'>2</a><a href='/index.php/search/love/3'>3</a><a href='/index.php/search/love/4'>4</a><a href='/index.php/search/love/5'>5</a><a href='/index.php/search/love/6'>6</a><a href='/index.php/search/love/7'>7</a><a href='/index.php/search/love/8'>8</a><a href='/index.php/search/love/9'>9</a><a href='/index.php/search/love/10'>10</a><a href='/index.php/search/love/14'>14</a>
+        		<a class="end" href="/index.php/search/love/14">末页</a>
+        		<a class="next" href="/index.php/search/love/3">下一页</a>
+        	</div>
+      	</div>
+        
+    </div>
+</div>
+<div class="footer-wrapper">
+    <!-- footer-bottom -->
+    <div class="container--response">
+        <div class="footer-bottom">
+            <ul class="footer-link clearfix">
+                <li><a href="/index.php/custom/about" target="help" rel="nofollow">关于我们</a></li>
+                <li><a href="/index.php/custom/contact" target="help" rel="nofollow">联系我们</a></li>
+                <li><a href="/index.php/custom/map" target="help" rel="nofollow">网站地图</a></li>
+                <li><a href="/index.php/custom/notice" target="help" rel="nofollow">法律声明</a></li>
+                <li><a href="/index.php/custom/verify" target="help" rel="nofollow">内容审核</a></li>
+                <li>网站统计</li>
+            </ul>
+            <p>
+                <span>京ICP备18000000号</span>
+                漫画屋-漫画大全-免费漫画在线看-最好看的漫画（www.mhua5.com）是一家漫画免费分享以及在线浏览平台
+            </p>
+            <p>
+                <span>Copyright ©2010-2022 <a href="/" rel="nofollow">漫画屋-漫画大全-免费漫画在线看-最好看的漫画</a></span>版权所有
+            </p>
+        </div>
+    </div>
+</div>
+<div class="in-aside-handle">
+    <div class="aside__item qr-code">
+        <i class="iconfont icon-ic_float_ewm"></i>
+        <div class="qr-code-pic hide"></div>
+    </div>
+    <div class="aside__item share">
+        <i class="iconfont icon-ic_float_fx"></i>
+        <ul class="share-full clearfix hide bdsharebuttonbox" id="bdshare" data-tag="share_1">
+            <a class="aside-share__item qq" data-cmd="sqq"></a>
+            <a class="aside-share__item wx" data-cmd="weixin"></a>
+            <a class="aside-share__item wb" data-cmd="tsina"></a>
+            <a class="aside-share__item kj" data-cmd="qzone"></a>
+        </ul>
+    </div>
+    <div class="aside__item feedback j-home-feed">
+        <i class="iconfont icon-ic_float_fk"></i>
+        <a href="tencent://message/?uin=888888&Site=www.mhua5.com&Menu=yes" target="_blank" rel="nofollow">
+        <p class="feed-full hide">在线反馈</p>
+        </a>
+    </div>
+    <div class="aside__item back-top hide">
+        <i class="iconfont icon-ic_float_top"></i>
+        <p class="back-full hide">返回顶部</p>
+    </div>
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5231d262ba8e4fd293ef117cbb43cb73","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

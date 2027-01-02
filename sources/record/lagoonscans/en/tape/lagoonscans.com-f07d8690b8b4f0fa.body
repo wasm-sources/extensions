@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#04161c"><meta name="lagoon-404" content="2.3.4">
+<title>Page not found - Lagoon Scans</title>
+<link rel="icon" href="https://lagoonscans.com/wp-content/uploads/2025/10/cropped-3423423434-192x192.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#04161c;color:#ecf5f1;font:15px/1.5 Poppins,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}p,h1{margin:0}[hidden]{display:none!important}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid #8fe07a;outline-offset:2px}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:max(100vh,740px);display:grid;justify-items:center;grid-template-rows:max(48vh,340px) 1fr;background:linear-gradient(#0000 50%,#02101499 72%,#021014d9),url("/wp-content/plugins/lagoon-members/assets/water.webp?ver=1e6cc54c") 62% 18%/cover #04161c}
+.n{align-self:end;position:relative;font:italic 800 clamp(150px,24vw,330px)/.74 "Barlow Condensed",Impact,sans-serif;color:#eafff4;text-shadow:0 0 60px #8fe0c055}
+.n::after{content:"404";position:absolute;left:-.3em;padding:0 .3em;top:100%;transform:scaleY(-1);color:#9fe8cf;opacity:.34;filter:blur(2px) url(#w);-webkit-mask:linear-gradient(to top,#000 5%,#0000 62%);mask:linear-gradient(to top,#000 5%,#0000 62%);text-shadow:none}
+.t{position:relative;z-index:1;display:grid;justify-items:center;align-content:start;gap:12px;width:100%;padding:42px 16px 28px;text-align:center;text-shadow:0 2px 14px #021014}
+h1{font:italic 800 46px/1.02 "Barlow Condensed",Impact,sans-serif;text-wrap:balance}.t p{color:#d3e4dd}
+.hit{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;padding:10px 14px 10px 10px;border-radius:10px;background:#0a2a2cf0;border:1px solid #8fe07a88;text-align:left;text-shadow:none}.hit:hover{background:#0f3a3b}.hit img{width:54px;height:72px;object-fit:cover;border-radius:6px;background:#06161a}.hit>span{flex:1;display:grid}.hit b{font-weight:600;font-size:16px;line-height:1.35}.hit span span{color:#8fe07a;font-size:14px}.hit svg{width:22px;height:22px;flex:none}
+form{position:relative;width:100%;max-width:440px;margin:0}form svg{position:absolute;left:14px;top:14px;width:20px;height:20px;opacity:.7}input{width:100%;height:48px;border-radius:8px;padding:0 14px 0 44px;font:16px Poppins,Arial,sans-serif;color:inherit;border:1px solid #6fb8a677;background:#061a1ee0;-webkit-appearance:none;appearance:none}input::placeholder{color:#a9c0b9;opacity:1}
+.b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.b a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;background:#25474acc;text-shadow:none}.b a:first-child{background:#2f8a10}.b a:hover{filter:brightness(1.18)}
+@media(max-width:760px){h1{font-size:38px}main{min-height:max(100vh,700px);grid-template-rows:max(44vh,300px) 1fr}.t{gap:10px;padding-top:34px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="w" x="-10%" width="120%"><feTurbulence type="fractalNoise" baseFrequency=".004 .07" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter></svg>
+<main><div class="n" aria-hidden="true">404</div><div class="t"><h1>This page drifted away</h1><p id="say" role="status">The link may be old, or the chapter was moved.</p>
+<a class="hit" id="hit" href="/" hidden><img alt="" width="54" height="72"><span><b></b><span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<form action="/" method="get" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="s" placeholder="Search for a series" aria-label="Search for a series" autocomplete="off" maxlength="80"></form>
+<div class="b"><a href="/">Home</a><a href="/manga/">All series</a></div></div></main>
+<script>
+(async () => {
+  const HOME = "/", LIST = "/wp-content/uploads/lagoon/series.js", $ = s => document.querySelector(s);
+  const norm = s => s.normalize('NFKD').replace(/[\u0300-\u036f'’`]/g, '').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const DULL = new Set('the a an of in to and is my i s with for from as'.split(' '));
+  const far = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] != b[j - 1])); p = c; } return p[b.length]; };
+  const like = (a, b) => a == b || Math.min(a.length, b.length) > 3 && Math.abs(a.length - b.length) < 3 && far(a, b) <= (Math.min(a.length, b.length) > 6 ? 2 : 1);
+  // How much two names share, 0 to 1. Small words like "the" do not count.
+  const same = (a, b) => { const f = x => { const w = norm(x).split(' '), k = w.filter(y => y && !DULL.has(y)); return k.length ? k : w; }; const x = f(a), y = f(b); let n = 0; x.forEach(t => { const i = y.findIndex(u => u && like(t, u)); if (i > -1) { n++; y[i] = ''; } }); return 2 * n / (x.length + y.length); };
+  const best = (list, name, min) => { let r = null, m = min; for (const s of list) for (const t of [s[1], ...String(s[2] || '').split(/[,;|\/•\n]/)]) { if (!t.trim()) continue; const v = same(name, t); if (v > m) { m = v; r = s; } } return r; };
+  // "/some-series-chapter-12-5/" gives ["some series", 12.5]
+  const read = path => {
+    let p; try { p = decodeURIComponent(path); } catch { return null; }
+    const l = p.split('/').filter(x => x && !/^(manga|series|comic|manhwa|title|page|feed)$/i.test(x)); if (!l.length || /\.\w{2,5}$/.test(l[l.length - 1])) return null;
+    let s = l.join('-').replace(/[_\s]+/g, '-'), ch = null;
+    const m = s.match(/^(.*?)-*(?:chapter|chap|ch|episode|ep)-*(\d{1,4})(?:[-.](\d{1,2}))?(?=-|$)/i) || s.match(/^(.*\D)-(\d{1,4})()$/);
+    if (m) { s = m[1]; ch = +(m[2] + (m[3] ? '.' + m[3] : '')); }
+    s = s.replace(/-/g, ' ').trim(); return s.length > 2 ? [s, ch] : null;
+  };
+  const want = read(new URLSearchParams(location.search).get('lagoon_try') || location.pathname); if (!want || !/\p{L}/u.test(want[0])) return;
+  try {
+    const r = await fetch(LIST + '?t=' + Math.floor(Date.now() / 3e5)); if (!r.ok) return;
+    const s = best((await r.json()).series, want[0], .59); if (!s) return;
+    const a = $('#hit'), ch = want[1], out = ch != null && ch <= s[3];
+    a.href = out ? HOME + '?lagoon_go=' + s[0] + '&ch=' + ch : s[5];
+    a.querySelector('b').textContent = s[1];
+    a.querySelector('span span').textContent = out ? 'Open chapter ' + ch : ch != null && s[3] ? 'Chapter ' + ch + ' is not out yet, the latest is ' + s[3] : 'Open the series';
+    const i = a.querySelector('img'); if (s[6]) i.src = s[6]; else i.remove();
+    $('#say').textContent = 'Were you looking for this one?'; a.hidden = false;
+  } catch {}
+})();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a733774a899538c2',t:'MTc5ODgyNjg3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a733774a899538c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3b8a0a1e92754bf49692583afeaaa7c5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

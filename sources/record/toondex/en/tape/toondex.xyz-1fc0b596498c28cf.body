@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Toondex</title>
+        <meta name="description" content="Welcome to Toondex">
+
+        
+        <link rel="apple-touch-icon" sizes="180x180" href="/static/mangareader/img/apple-touch-icon.beda115f44b9.png">
+        
+
+        
+        <link rel="icon" type="image/png" sizes="32x32" href="/static/mangareader/img/favicon-32x32.147122ab5fcf.png">
+        
+
+        
+        <link rel="icon" type="image/png" sizes="16x16" href="/static/mangareader/img/favicon-16x16.8d1611f8203d.png">
+        
+
+        
+
+        
+    <meta name="robots" content="noindex, follow">
+
+        
+          <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "599863dea9c34876a31a54c47fa26eaf"}'></script><!-- End Cloudflare Web Analytics -->
+        
+        <meta name="Trafficstars" content="91924">
+<meta name="6a97888e-site-verification" content="5609b1ec8c247de554c18de375d26a5f">
+<meta name="mnd-ver" content="5rhboodmt0o245wmckxupq" />
+<script async src="https://ss.mrmnd.com/banner.js"></script>
+        
+
+<link rel="stylesheet" type="text/css" href="/static/css/dist/styles.6aa8a93bece9.css">
+
+        <link rel="stylesheet" type="text/css" href="/dynamic-theme.css">
+
+        <script src="/static/ads/js/utils.026e86cfece0.js"></script>
+
+        
+        <meta name="defc071d65775d63850a99ce11b6ef13fbb88de1" content="defc071d65775d63850a99ce11b6ef13fbb88de1" />
+<meta name="juicyads-site-verification" content="bf1ecf858a6531a53b624f098e348fce">
+        
+        <!-- <script src="https://kit.fontawesome.com/3b821f1ae3.js" crossorigin="anonymous"></script> -->
+        <!-- <script src="https://kit.fontawesome.com/a907a59e7f.js" crossorigin="anonymous"></script> -->
+        <link href="/static/fontawesome/css/all.min.b7afd69ef09b.css" rel="stylesheet" />
+    
+      
+        <script src="/static/mangareader/js/functions.4b4c766d009b.js?v=1679999111" defer></script>
+      
+        <script src="/static/mangareader/js/main.751c9e040abc.js?v=1679999111" defer></script>
+      
+    
+    
+
+    
+    <style>
+        [x-cloak] {
+          display: none !important;
+        }
+
+        #search-input:-webkit-autofill {
+          box-shadow: 0 0 0 50px #ffffff inset;
+        }
+        input:-webkit-autofill {
+          box-shadow: 0 0 0 50px #ffffff inset;
+        }
+
+        .box-title {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          display: -webkit-box;
+          -webkit-line-clamp: 2; /* number of lines to show */
+                  line-clamp: 2; 
+          -webkit-box-orient: vertical;
+        }
+
+        .box-title-1 {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          display: -webkit-box;
+          -webkit-line-clamp: 1; /* number of lines to show */
+                  line-clamp: 1; 
+          -webkit-box-orient: vertical;
+        }
+
+
+        #search-spinner.htmx-request {
+            opacity: 1 !important;
+        }
+      </style>
+    <script>
+      const ROOT_URL = "https://toondex.xyz";
+      const authenticated = '0';
+      const csrftoken = "zGrSZPZG7obtYkefmnZcMI4jZme41Z1VYUMZqfcjmyt8vHOh2OGAMOQ2FKArUtrF";
+    </script>
+    <script id="js-urls" type="application/json">{"post_bookmarks": "/post-bookmarks"}</script>
+    <style>
+      .alert {
+        visibility: visible;
+        animation: fade-in 0.5s;
+      }
+      .alert.hide {
+        visibility: hidden;
+        animation: fade-out 0.5s;
+      }
+
+      @keyframes fade-out {
+        from {
+          visibility: visible;
+          opacity: 100%;
+          transform: translateX(0px);
+        }
+        to {
+          visibility: hidden;
+          opacity: 0%;
+          transform: translateX(-10px);
+        }
+      }
+
+      @keyframes fade-in {
+        from {
+          visibility: hidden;
+          opacity: 0%;
+          transform: translateX(-10px);
+        }
+        to {
+          visibility: visible;
+          opacity: 100%;
+          transform: translateX(0px);
+        }
+      }
+
+      .fade-div {
+        visibility: visible;
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+        }
+
+        to {
+          opacity: 0;
+        }
+      }
+    </style>
+    <style>
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 10px;
+        background-color: transparent;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        /* -webkit-box-shadow: inset 0 0 6px rgb(193 193 193 / 4%); */
+        background-color: rgba(150, 150, 150, 0.5);
+      }
+    </style>
+    <style>
+      .c-image-hover {
+          overflow: hidden
+      }
+      
+      .c-image-hover img {
+          -webkit-transition: transform .5s,filter .5s;
+          -moz-transition: transform .5s,filter .5s;
+          -o-transition: transform .5s,filter .5s;
+          transition: transform .5s,filter .5s
+      }
+      
+      .c-image-hover:hover img {
+          -webkit-transform: scale(1.1);
+          -moz-transform: scale(1.1);
+          -ms-transform: scale(1.1);
+          -o-transform: scale(1.1);
+          zoom:1;-webkit-filter: brightness(.7);
+          filter: brightness(.7)
+      }
+      
+      @keyframes fadeForLazyload {
+          0% {
+              opacity: .3;
+          }
+      
+          100% {
+              opacity: 1;
+          }
+      }
+      
+      @-webkit-keyframes fadeForLazyload {
+          0% {
+              opacity: .3
+          }
+      
+          100% {
+              opacity: 1
+          }
+      }
+      
+      img.lazyload,img.lazyloading {
+          height: 0!important;
+          overflow: hidden!important;
+          background-color: #f5f5f5
+      }
+      
+      img.lazyloaded {
+          padding-top: 0!important;
+          background-color: #f5f5f5
+      }
+      
+      .effect-fade.lazyloaded {
+          animation: fadeForLazyload .5s linear;
+          /* -webkit-animation:fadeForLazyload .5s linear; */
+      }
+    </style>
+    
+
+        <!-- Alpine Plugins -->
+        <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+        <!-- Alpine Core -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+"
+            crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <header>
+            <div class="bg-primary text-white">
+                <div class="container mx-auto">
+                    <div class="py-6 flex gap-3 px-3 flex-wrap">
+                        <div class="self-center min-w-40">
+                          <a href="/">
+                            <img class="w-36 sm:w-40 md:w-44 lg:w-48 xl:w-48" src="/static/mangareader/img/logo.ffd9eea1b745.png" alt="Toondex">
+                          </a>
+                        </div>
+                        <div class="self-center hidden lg:block">
+                            <ul class="flex gap-3 xl:gap-5 text-xl font-medium flex-wrap">
+                              <li class="self-center whitespace-nowrap hover:text-primary"><a href="/">Home</a></li>
+                              <li class="self-center whitespace-nowrap hover:text-primary"><a href="/latest-updates/">Latest Updates</a></li>
+                              <li class="self-center whitespace-nowrap hover:text-primary"><a href="/most-view/">Most View</a></li>
+                              <li class="self-center whitespace-nowrap hover:text-primary"><a href="/best-rated/">Best Rated</a></li>
+                              
+                            </ul>
+                        </div>
+                        <div class="px-1 float-right self-center ml-auto lg:ml-0 lg:order-12">
+                          <div class="self-center flex gap-3 items-center">
+                            <span class="lg:hidden">
+                              <i id="search-bottom" class="fa-solid fa-magnifying-glass cursor-pointer text-right text-2xl"></i>
+                            </span>
+                            <div class="lg:hidden" style="z-index: 9999;">
+                              <i id="menu-bottom" class="menu-bottom fa-solid fa-bars cursor-pointer text-right text-2xl"></i>
+                              <div id="menu-wrapper" style="background: rgba(0,0,0,.5);" class="fixed top-0 right-0 bottom-0 left-0 z-50 hidden"></div>
+                              <div id="side-menu" 
+                                    class="fixed top-0 right-[-250px] w-[240px] h-screen z-50 bg-primary p-5 flex flex-col space-y-4 duration-300">
+                                  <i id="close-menu-bottom" class="menu-bottom fa-solid fa-xmark cursor-pointer mx-auto text-3xl"></i>
+                                  
+                                  <div class="flex gap-2 ml-auto">
+                                    <a class="border border-2 py-1 px-3 rounded-full place-self-center hover:bg-primary/80" href="/login/">
+                                      <div id="login-buttom" class="open-modal text-xl font-medium whitespace-nowrap">Login</div>
+                                    </a>
+                                    <a class="border border-2 py-1 px-3 rounded-full place-self-centerhover:bg-primary/80" href="/singup/">
+                                      <div id="login-buttom" class="open-modal text-xl font-medium whitespace-nowrap">Sing Up</div>
+                                    </a>
+                                  </div>
+                                  
+                                  <a class="hover:text-primary text-lg" href="/">Home</a>
+                                  <a class="hover:text-primary text-lg" href="/latest-updates/">Latest Updates</a>
+                                  <a class="hover:text-primary text-lg" href="/most-view/">Most View</a>
+                                  <a class="hover:text-primary text-lg" href="/best-rated/">Best Rated</a>
+                                  
+                                  
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div id="search-bar" 
+                            x-data="{ searchOpen: false }" 
+                            @click.outside="searchOpen = false"
+                            class="w-full lg:w-fit hidden lg:block place-self-center relative order-last ml-auto min-w-60">
+                            
+                            <div class="px-5 py-3 bg-white text-black rounded-xl w-full max-w-[800px] m-auto">
+                                <form id="search-form" class="flex items-center" method="GET" action="/search/">
+                                    <input id="search-input" 
+                                          name="q" 
+                                          placeholder="Search" 
+                                          required 
+                                          autocomplete="off"
+                                          class="bg-white outline-none w-full"
+                                          @input="searchOpen = ($el.value.length >= 3)"
+                                          hx-get="/lazy-search"
+                                          hx-trigger="input changed delay:500ms"
+                                          hx-target="#lazy-search-results"
+                                          hx-indicator="#search-spinner">
+                                    
+                                  <div class="flex gap-3 items-center">
+                                      <span id="search-spinner" class="opacity-0 transition-opacity">
+                                          <svg class="animate-spin h-6 w-6 text-primary" viewBox="0 0 24 24">
+                                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                          </svg>
+                                      </span>
+                                      
+                                      <button type="submit" class="text-primary hover:text-primary text-xl">
+                                          <i class="fa-solid fa-magnifying-glass"></i>
+                                      </button>
+                                      <a class="text-primary hover:text-primary text-xl" href="/advanced-search/">
+                                          <i class="fa-solid fa-gear"></i>
+                                      </a>
+                                  </div>
+                                </form>
+                            </div>
+
+                            <div id="lazy-search-box" 
+                                x-show="searchOpen"
+                                class="absolute max-w-full sm:max-w-none top-14 mx-auto left-0 z-50 w-full bg-white text-black shadow-[0_1px_4px_rgba(0,0,0,0.4)] rounded-b-xl overflow-hidden">
+                                <div class="overflow-y-auto max-h-[500px] custom-scrollbar">
+                                    <ul id="lazy-search-results"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-b">
+              <div class="container mx-auto">
+                <div class="flex p-3">
+                  <div class="self-center">
+                    <ul class="flex flex-wrap gap-3 xl:gap-5 text-xl font-medium">
+                      <li class="self-center hover:text-primary"><a href="/ongoing/">OnGoing</a></li>
+                      <li class="self-center hover:text-primary"><a href="/completed/">Completed</a></li>
+                      
+                      <li class="self-center hover:text-primary"><a rel="noopener" target="_blank" referrerpolicy="origin" href="https://gensura.net/">Manga</a></li>
+                      
+                    </ul>
+                  </div>
+                  <div class="order-last ml-auto hidden lg:block">
+                    
+                    <div class="flex gap-2 relative">
+                      <a class="border border-2 py-1 px-3 rounded-full place-self-center hover:bg-primary/80" href="/login/">
+                        <div id="login-buttom" class="open-modal text-xl font-medium whitespace-nowrap">Login</div>
+                      </a>
+                      <a class="border border-2 py-1 px-3 rounded-full place-self-center hover:bg-primary/80" href="/singup/">
+                        <div id="login-buttom" class="open-modal text-xl font-medium whitespace-nowrap">Sing Up</div>
+                      </a>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+        </header>
+        <div class="container mx-auto px-3 grow">
+          <div class="my-10">
+            
+<div class="">
+    <div class="flex gap-2 place-content-center flex-wrap">
+        <div style="align-self: center; background-color: lightgray; width:320px; height:100px;">
+            <div style="margin: auto; width: fit-content;">
+            <div id="zone-archive-top-page-1"
+    
+    >
+    <div class="w-full flex justify-center items-center"
+        style="">
+        
+    <script>updateBannerCookie("8", "");</script>
+    <div class="ad-banner fade-in transition-opacity duration-500"
+     style=""><div id="frame" style="width: 320px;margin: auto;z-index: 99998;height: auto">
+	<iframe data-aa='2458883' src='//ad.a-ads.com/2458883/?size=320x100' style='border:0; padding:0; width:320px; height:100px; overflow:hidden;display: block;margin: auto'></iframe>
+</div></div>
+
+    </div>
+</div>
+            </div>
+        </div>
+        <div style="align-self: center; background-color: lightgray; width:320px; height:100px;">
+            <div style="margin: auto; width: fit-content;">
+            <div id="zone-archive-top-page-2"
+    
+    >
+    <div class="w-full flex justify-center items-center"
+        style="">
+        
+    <script>updateBannerCookie("8,10", "");</script>
+    <div class="ad-banner fade-in transition-opacity duration-500"
+     style=""><script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script> 
+ <ins class="eas6a97888e10" data-zoneid="6061314"></ins> 
+ <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script></div>
+
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+    <h2 class="text-2xl font-semibold my-2">
+        Search - love
+    </h2>
+    
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-2 xl:gap-3">
+        
+        <div class="">
+            <a href="/comics/do-you-wanna-fight-in-this-life-too-2h3wqn/" class="text-white">
+    <div class="p-3 bg-primary rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/519303332332/thumbnail.webp"
+                width="350" height="490">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Do You Wanna Fight in This Life, Too?</h2>
+            </div>
+            <div class="m-auto text-black">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+
+        </div>
+        
+        <div class="">
+            <a href="/comics/principles-and-practices-of-lovemaking-3u442s/" class="text-white">
+    <div class="p-3 bg-primary rounded-md h-full flex flex-col justify-between">
+        <div class="overflow-hidden relative pt-[140%] item-thumb c-image-hover">
+            <img class="w-full absolute top-0 h-full object-cover img-responsive effect-fade" src="/media/uploads/images/898251585901/thumbnail.webp"
+                width="280" height="396">
+        </div>
+        <div class="flex flex-col justify-between grow">
+            <div class="m-auto">
+                <h2 class="font-medium box-title text-center">Principles and Practices of Lovemaking</h2>
+            </div>
+            <div class="m-auto text-black">
+                <div class="text-sm">
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star fa-solid text-yellow-500"></i>
+                    <i class="fa-regular fa-star "></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</a>
+
+        </div>
+        
+    </div>
+    
+
+
+<div class="mt-10 justify-center flex">
+  <ul class="inline-flex space-x-3">
+  
+    <li>
+      <a class="rounded-xl bg-gray-300 hover:bg-neutral-500 py-3 px-4 font-bold text-lg"
+        
+          href="/search/?q=love"
+        
+        ><i class="fa-solid fa-angle-left"></i>
+      </a>
+    </li>
+  
+  
+
+  
+    
+    <li class="hidden md:block">
+      <a class="rounded-xl hover:bg-neutral-500 py-3 px-4 font-bold text-lg bg-gray-300"
+        
+          href="/most-view/?q=love"
+        
+        >1
+      </a>
+    </li>
+    
+  
+    
+    <li >
+      <a class="rounded-xl hover:bg-neutral-500 py-3 px-4 font-bold text-lg bg-primary"
+        
+          href="/most-view/2/?q=love"
+        
+        >2
+      </a>
+    </li>
+    
+  
+
+  
+  
+  </ul>
+</div>
+
+
+
+    
+    <div class="flex gap-2 place-content-center flex-wrap mt-10">
+        <div style="align-self: center; background-color: lightgray; width:320px; height:100px;">
+            <div style="margin: auto; width: fit-content;">
+            <div id="zone-archive-bottom-page-1"
+    
+    >
+    <div class="w-full flex justify-center items-center"
+        style="">
+        
+    <script>updateBannerCookie("8,10,14", "");</script>
+    <div class="ad-banner fade-in transition-opacity duration-500"
+     style=""><div data-mndbanid="88ba8779-a450-4f94-a63a-8c4ca3150126"></div></div>
+
+    </div>
+</div>
+            </div>
+        </div>
+        <div style="align-self: center; background-color: lightgray; width:320px; height:100px;">
+            <div style="margin: auto; width: fit-content;">
+            <div id="zone-archive-bottom-page-2"
+    
+    >
+    <div class="w-full flex justify-center items-center"
+        style="">
+        
+    <script>updateBannerCookie("8,9,10,14", "");</script>
+    <div class="ad-banner fade-in transition-opacity duration-500"
+     style=""><script
+  src="https://cdn.fozekikikiminu.com/sdk/v1/dd.ms.js"
+  data-ts-spot="83d3c717749b40399287a20a21de596a"
+  data-ts-domain="fozekikikiminu.com"
+  async defer
+></script></div>
+
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+          </div>
+        </div>
+        <div id="up-buttom" class="fixed bottom-4 right-4 text-4xl cursor-pointer hidden text-primary rounded-full" onclick="goToTop()">
+          <i class="fa-solid fa-circle-up rounded-full bg-white"></i>
+        </div>
+        <div id="notifications-box" class="fixed bottom-5 right-5 max-w-[90%]">
+          
+        </div>
+        <div id="modal-background" class="fixed left-0 top-0 w-full h-full bg-gray-900/40 z-20 hidden">
+
+        </div>
+        <script defer>
+          let alerts_messages = document.getElementsByClassName("alert");  // Return an array
+          for (let item of alerts_messages) {
+            hideNotification(item)
+          }
+        </script>
+        <footer>
+          <div class="border-t-2">
+            <div class="text-center my-8">
+              <div class="flex flex-row justify-center">
+                <ul>
+                  <li class="inline-block px-2"><a href="" class="hover:text-primary">Home</a></li>
+                  <li class="inline-block px-2"><a href="/disclaimer/" class="hover:text-primary">Disclaimer</a></li>
+                  
+                  <li class="inline-block px-2"><a href="/usc2257/" class="hover:text-primary">18 U.S.C 2257</a></li>
+                  
+                </ul>
+              </div>
+              <p class="mt-3">2026 Toondex</p>
+            </div>
+          </div>
+        </footer>
+        
+    </body>
+</html>

@@ -1,0 +1,64 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 6040331647076858586
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Section",
+   "values": [
+    "Doujin and Adult Comics (R18)",
+    "All Ages",
+    "Otome (R18)",
+    "BL (R18)",
+    "My library (log in via WebView)"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Work type",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "CG + Illustrations",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "Sort by",
+   "values": [
+    "Trending",
+    "Newest",
+    "Best Selling",
+    "Highest Rated",
+    "Most Reviewed",
+    "Price: Low to High",
+    "Price: High to Low"
+   ],
+   "default": 0
+  },
+  {
+   "type": "CheckBox",
+   "name": "Exclude AI-generated works",
+   "default": false
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "「リセット」をタップしてフィルターを読み込む"
+  }
+ ],
+ "recordedAt": 1798824144695
+}

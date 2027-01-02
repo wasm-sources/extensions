@@ -7,7 +7,7 @@
     "headers": [
         [
             "date",
-            "Sat, 12 Dec 2026 14:40:03 GMT"
+            "Fri, 01 Jan 2027 18:04:04 GMT"
         ],
         [
             "content-type",
@@ -55,31 +55,19 @@
         ],
         [
             "content-security-policy",
-            "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js.authorize.net https://jstest.authorize.net https://mc.yandex.ru https://mc.yandex.com https://yastatic.net https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://tagmanager.google.com https://connect.facebook.net https://pc.snafuufos.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' blob: https:; worker-src 'self' blob:; frame-src 'self' https://js.stripe.com https://www.youtube.com https://mc.yandex.ru https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://challenges.cloudflare.com https://td.doubleclick.net; frame-ancestors 'none';"
+            "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://js.authorize.net https://jstest.authorize.net https://mc.yandex.ru https://mc.yandex.com https://yastatic.net https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://tagmanager.google.com https://connect.facebook.net https://pc.snafuufos.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://adservice.google.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' blob: https:; worker-src 'self' blob:; frame-src 'self' https://js.stripe.com https://www.youtube.com https://mc.yandex.ru https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://challenges.cloudflare.com https://td.doubleclick.net; frame-ancestors 'none'; base-uri 'self'; object-src 'none';"
         ],
         [
             "cache-control",
             "private, no-cache, no-store, max-age=0, must-revalidate"
         ],
         [
+            "cdn-cache-control",
+            "no-store"
+        ],
+        [
             "x-nh-build",
-            "40ac6cff3bf86058af912656422e915ee2074064"
-        ],
-        [
-            "x-ratelimit-limit",
-            "6000"
-        ],
-        [
-            "x-ratelimit-remaining",
-            "5997"
-        ],
-        [
-            "x-ratelimit-reset",
-            "1797086463057"
-        ],
-        [
-            "x-xss-protection",
-            "1; mode=block"
+            "9f7c7960189225c6b3c99a179531e82f5153c0c2"
         ],
         [
             "cf-cache-status",
@@ -87,15 +75,27 @@
         ],
         [
             "report-to",
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=RYm%2Bs6v8YsNpEZYkJPLtcjGwM0HbBFeJYR%2BPyYhWQwNh21A2vCYd3riNmA5zA7y25Q66s2ZX5EjMyisL8pZhVc65h0VmQgZ%2BM2G5qRtnCOMOY3NU%2FeLx3srEPPDmS2U%3D\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1hsIJpgjBbyx8o7y5XUVxXQAn0PFOcnvVRrpa420fJz5UKeH1eEMktQTQISbWaIldACYPzEq7ppZfYqZ3TeTDCscXBj%2Bz2n%2Bwdov%2FVVNdzm9J0oWLzbdrFWOUU6KOgo%3D\"}]}"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=1SjlCjHXJaBJwSF3h6WTNuxfWjxXZQneq3sVZ46ISMM-1798826644.5365896-1.0.1.1-NDLemWD.w_y8Way46_TYWioaneD04wrCilE45FBWcjJ3_JacDZ5NTNCaxHG70ExjQXXsxEeZQQP8wyJdCUsG8.YCLyAsYmoSMy4Ha6YBrP6y64VWfYsAecD1WQha_jozYTJhiYf66DZW6uSJCvzSt7W.jhsTE1f4L7SclNTRuoE\"}]}"
         ],
         [
             "nel",
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
         ],
         [
+            "reporting-endpoints",
+            "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=1SjlCjHXJaBJwSF3h6WTNuxfWjxXZQneq3sVZ46ISMM-1798826644.5365896-1.0.1.1-NDLemWD.w_y8Way46_TYWioaneD04wrCilE45FBWcjJ3_JacDZ5NTNCaxHG70ExjQXXsxEeZQQP8wyJdCUsG8.YCLyAsYmoSMy4Ha6YBrP6y64VWfYsAecD1WQha_jozYTJhiYf66DZW6uSJCvzSt7W.jhsTE1f4L7SclNTRuoE\""
+        ],
+        [
+            "content-security-policy-report-only",
+            "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=1SjlCjHXJaBJwSF3h6WTNuxfWjxXZQneq3sVZ46ISMM-1798826644.5365896-1.0.1.1-NDLemWD.w_y8Way46_TYWioaneD04wrCilE45FBWcjJ3_JacDZ5NTNCaxHG70ExjQXXsxEeZQQP8wyJdCUsG8.YCLyAsYmoSMy4Ha6YBrP6y64VWfYsAecD1WQha_jozYTJhiYf66DZW6uSJCvzSt7W.jhsTE1f4L7SclNTRuoE; report-to cf-csp-endpoint"
+        ],
+        [
             "cf-ray",
-            "a68d7b62796dfcf8-SIN"
+            "a73371c05c9144bd-SIN"
         ],
         [
             "alt-svc",

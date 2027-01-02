@@ -6,7 +6,7 @@
         content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <meta name="csrf-token" content="iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb">
+    <meta name="csrf-token" content="53ClBLvzt0ngyI83EUysp1yhW1QvGc0Wri0zobX8">
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.jpeg?v=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" media="all" onload="this.media='all'">
     <link rel="preload" as="image" href="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_0.jpg" fetchpriority="high">
@@ -244,7 +244,7 @@
     <title>Truyện Kế Hoạch Trao Đổi Mẹ chương 83 - TeLeTruyen</title>
 <meta name="description" content="Đọc truyện tranh Kế Hoạch Trao Đổi Mẹ - Đang cập nhật chap 83 tiếng việt cập nhật mới nhất nhanh nhất tại TeleTruyen">
 <meta name="keywords" content="Kế Hoạch Trao Đổi Mẹ, Kế Hoạch Trao Đổi Mẹ tiếng việt, đọc truyện Kế Hoạch Trao Đổi Mẹ, truyện Kế Hoạch Trao Đổi Mẹ, truyện Kế Hoạch Trao Đổi Mẹ chap 83">
-<meta property="article:published_time" content="2026-12-07 13:20:44">
+<meta property="article:published_time" content="2027-01-02 01:14:52">
 <link rel="canonical" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-83">
 <meta property="og:title" content="Truyện Kế Hoạch Trao Đổi Mẹ chương 83 - TeLeTruyen">
 <meta property="og:description" content="Đọc truyện tranh Kế Hoạch Trao Đổi Mẹ - Đang cập nhật chap 83 tiếng việt cập nhật mới nhất nhanh nhất tại TeleTruyen">
@@ -291,7 +291,7 @@
 </style>
     <script>
         var urlSearch = 'https://teletruyen.com/apiSearch';
-        var csrf_token = 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb';
+        var csrf_token = '53ClBLvzt0ngyI83EUysp1yhW1QvGc0Wri0zobX8';
         var urlRegister = 'https://teletruyen.com/auth-register';
         var urlLogin = 'https://teletruyen.com/auth-login';
     </script>
@@ -342,8 +342,8 @@
                                                             <li><a href="https://teletruyen.com/the-loai/manhwa">Manhwa</a></li>
                                                             <li><a href="https://teletruyen.com/the-loai/18">18+</a></li>
                                                             <li><a href="https://teletruyen.com/the-loai/adult">Adult</a></li>
-                                                            <li><a href="https://teletruyen.com/the-loai/ngon-tinh">Ngôn Tình</a></li>
                                                             <li><a href="https://teletruyen.com/the-loai/hien-dai">Hiện Đại</a></li>
+                                                            <li><a href="https://teletruyen.com/the-loai/ngon-tinh">Ngôn Tình</a></li>
                                                             <li><a href="https://teletruyen.com/the-loai/smut">Smut</a></li>
                                                             <li><a href="https://teletruyen.com/the-loai/romance">Romance</a></li>
                                                             <li><a href="https://teletruyen.com/the-loai/drama">Drama</a></li>
@@ -439,7 +439,7 @@
         <p class="date-desc text-center">
             <i class="glyphicon glyphicon-time"></i> Đăng lúc 13:32 25/09/2026 <span class="hidden-xs">·</span>
             <br class="visible-xs">
-            <span title="Cập nhật khi có bình luận mới hoặc sau mỗi 3 giờ"><i class="fas fa-eye"></i> 2M</span> · <a href="#comments"><span class="glyphicon glyphicon-comment"></span> 2</a>
+            <span title="Cập nhật khi có bình luận mới hoặc sau mỗi 3 giờ"><i class="fas fa-eye"></i> 2.2M</span> · <a href="#comments"><span class="glyphicon glyphicon-comment"></span> 2</a>
         </p>
         <nav class="tt-reader-steps" aria-label="Điều hướng chương">
                         <a class="tt-step" id="prev-link" href="https://teletruyen.com/ke-hoach-trao-doi-me/chuong-82" aria-label="Chương trước">← Trước</a>
@@ -689,55 +689,94 @@
 	</style>
     <div id="view-chapter" class="view-chapter" data-chapter-id="71252"
          data-report-url="https://teletruyen.com/api/chapter/reportChapter">
-                                <img id="reader-page-1" data-reader-page="1"
+                <script>
+(() => {
+    const slug = "ke-hoach-trao-doi-me";
+    const legacy = new Set(['imgvip.site', 'anhtruyen.site', 'imgmoi.store']);
+    const selector = 'img[data-chapter-page]';
+
+    // Only retry a failed legacy key in this book's directory on the shared image host.
+    function retryMirror(image) {
+        if (image.dataset.mirrorTried) return false;
+        let url;
+        try { url = new URL(image.currentSrc || image.src); } catch { return false; }
+        const parts = url.pathname.split('/');
+        if (!legacy.has(url.hostname) || url.port || url.username || url.password || url.search || url.hash ||
+            parts.length !== 4 || parts[1] !== slug || !/^[a-zA-Z0-9_.-]+$/.test(parts[2]) ||
+            !/^page_\d+\.(jpg|jpeg|png|webp)$/i.test(parts[3])) return false;
+        image.dataset.mirrorTried = '1';
+        image.classList.remove('error');
+        image.src = 'https://imgx.online' + url.pathname;
+        return true;
+    }
+
+    document.addEventListener('error', event => {
+        const image = event.target;
+        if (!image.matches?.(selector) || !image.getAttribute('src')) return;
+        if (retryMirror(image)) {
+            event.stopPropagation();
+            return;
+        }
+    }, true);
+    document.addEventListener('load', event => {
+        const image = event.target;
+        if (!image.matches?.(selector) || !image.naturalWidth) return;
+        if (image.dataset.mirrorTried) {
+            image.classList.remove('error', 'loading');
+            if (image.classList.contains('lazy')) image.classList.add('loaded');
+        }
+    }, true);
+})();
+</script>
+                <img id="reader-page-1" data-chapter-page="1" data-reader-page="1"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 1" width="900" height="900"
                               src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_0.jpg" loading="eager" fetchpriority="high"
                      >
-                <img id="reader-page-2" data-reader-page="2"
+                <img id="reader-page-2" data-chapter-page="2" data-reader-page="2"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 2" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_1.jpg" class="lazy"
                      >
-                <img id="reader-page-3" data-reader-page="3"
+                <img id="reader-page-3" data-chapter-page="3" data-reader-page="3"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 3" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_2.jpg" class="lazy"
                      >
-                <img id="reader-page-4" data-reader-page="4"
+                <img id="reader-page-4" data-chapter-page="4" data-reader-page="4"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 4" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_3.jpg" class="lazy"
                      >
-                <img id="reader-page-5" data-reader-page="5"
+                <img id="reader-page-5" data-chapter-page="5" data-reader-page="5"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 5" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_4.jpg" class="lazy"
                      >
-                <img id="reader-page-6" data-reader-page="6"
+                <img id="reader-page-6" data-chapter-page="6" data-reader-page="6"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 6" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_5.jpg" class="lazy"
                      >
-                <img id="reader-page-7" data-reader-page="7"
+                <img id="reader-page-7" data-chapter-page="7" data-reader-page="7"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 7" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_6.jpg" class="lazy"
                      >
-                <img id="reader-page-8" data-reader-page="8"
+                <img id="reader-page-8" data-chapter-page="8" data-reader-page="8"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 8" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_7.jpg" class="lazy"
                      >
-                <img id="reader-page-9" data-reader-page="9"
+                <img id="reader-page-9" data-chapter-page="9" data-reader-page="9"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 9" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_8.jpg" class="lazy"
                      >
-                <img id="reader-page-10" data-reader-page="10"
+                <img id="reader-page-10" data-chapter-page="10" data-reader-page="10"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 10" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_9.jpg" class="lazy"
                      >
-                <img id="reader-page-11" data-reader-page="11"
+                <img id="reader-page-11" data-chapter-page="11" data-reader-page="11"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 11" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_10.jpg" class="lazy"
                      >
-                <img id="reader-page-12" data-reader-page="12"
+                <img id="reader-page-12" data-chapter-page="12" data-reader-page="12"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 12" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_11.jpg" class="lazy"
                      >
-                <img id="reader-page-13" data-reader-page="13"
+                <img id="reader-page-13" data-chapter-page="13" data-reader-page="13"
              alt="Kế Hoạch Trao Đổi Mẹ - Chap 83, trang 13" width="900" height="900"
                               data-src="https://imgmoi.store/ke-hoach-trao-doi-me/83/page_12.jpg" class="lazy"
                      >
@@ -1122,7 +1161,7 @@
     </div>
     <div class="tt-footer-bar">
         <div class="tt-footer-inner tt-footer-bar-inner">
-            <p class="tt-footer-copyright">© 2026 TeleTruyen</p>
+            <p class="tt-footer-copyright">© 2027 TeleTruyen</p>
             <nav aria-label="Thông tin và chính sách">
                 <ul class="tt-footer-policy">
                                             <li><a href="https://teletruyen.com/thong-tin/gioi-thieu">Giới thiệu</a></li>
@@ -1163,18 +1202,8 @@
                             <a href="https://nowgoal.wales/">nowgoal</a>
                             <a href="https://tylekeo24h.club/">kèo nhà cái</a>
                             <a href="https://goaldaddy.io/">https://goaldaddy.io/</a>
-                            <a href="https://kqbd24h.site/">kqbd</a>
                             <a href="https://b52clubs.golf/">B52 club</a>
                             <a href="https://go88me.net">GO88</a>
-                            <a href="https://xoso66io.com/">https://xoso66io.com/</a>
-                            <a href="https://xoso66c.com/">xoso66c.com</a>
-                            <a href="https://xoso66.courses/">https://xoso66.courses/</a>
-                            <a href="https://qh88alf.com/">https://qh88alf.com/</a>
-                            <a href="https://sunwinf.jp.net/">sunwin</a>
-                            <a href="https://hello88.com.vc/">HELLO88</a>
-                            <a href="https://xocdia88.com.vc">xocdia88</a>
-                            <a href="https://8kbet.mov">8kbet</a>
-                            <a href="https://fb68.com.vc">fb68</a>
                             <a href="https://sunwin69.net/">sunwinmobile</a>
                             <a href="https://phimmoic.cc">phimmoi</a>
                             <a href="https://ketquabongda.kim/">kqbd</a>
@@ -1194,6 +1223,37 @@
                             <a href="https://cakhiatvc.live/">CakhiaTV</a>
                             <a href="https://gavangtv.chat/">GavangTV</a>
                             <a href="https://sutbongtv.channel/">SutbongTV</a>
+                            <a href="https://s666mvp.com/">s666</a>
+                            <a href="https://sunwinvv.com/">sunwin</a>
+                            <a href="https://sv368.me/">sv368</a>
+                            <a href="https://sv388.music/">sv388</a>
+                            <a href="https://rikvip.vote">rikvip</a>
+                            <a href="http://bong88.services/">bong88</a>
+                            <a href="https://hitclub123.app/">Tải Hitclub</a>
+                            <a href="https://socolive78.live/">Socolive</a>
+                            <a href="https://sunwinhay.com/">Sunwin</a>
+                            <a href="https://go88yt.com/">tải go88</a>
+                            <a href="https://zowinvn.vip/">https://zowinvn.vip/</a>
+                            <a href="http://keotructuyen.org/">keonhacai</a>
+                            <a href="https://xoso66vn.in/">xoso66</a>
+                            <a href="https://b33com.vip/">b33</a>
+                            <a href="https://b33.giving/">b33</a>
+                            <a href="https://zj3979.lol/">Zj3979</a>
+                            <a href="https://go88.net/">go88</a>
+                            <a href="https://sun52.red/">SUMCLUB</a>
+                            <a href="https://alo789link.net">alo789</a>
+                            <a href="http://nohu.is/">nổ hũ</a>
+                            <a href="https://188bet.actor/">Link vào 188bet</a>
+                            <a href="https://taigo88club.biz/">Go88 Club</a>
+                            <a href="https://phimmoii.win/">phimmoi</a>
+                            <a href="https://sumclub.red/">Sun52</a>
+                            <a href="https://keonhacai5.rent">keonhacai5</a>
+                            <a href="https://blueracer.io/">bongdalu</a>
+                            <a href="https://keobongnhacai.com/">kèo nhà cái hôm nay</a>
+                            <a href="https://xin886.cc/">tải app Xin88</a>
+                            <a href="https://33win.tips/">33win</a>
+                            <a href="https://rakhoitv668.com/">RAKHOI TV</a>
+                            <a href="http://ybty9276.com">BTY9276</a>
                     </div>
     </footer>
     <div id="tt-page-tools" role="navigation" aria-label="Thanh điều khiển trang" class="footer-tools-bar text-center hidden  tt-chapter-tools ">
@@ -1229,7 +1289,7 @@
                 data: {
                     email: email,
                     password: password,
-                    _token: "iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb"
+                    _token: "53ClBLvzt0ngyI83EUysp1yhW1QvGc0Wri0zobX8"
                 },
                 success: function(data){
                     if(data.status == 'success'){
@@ -1300,6 +1360,47 @@
         const reader = document.getElementById('view-chapter');
         const template = document.getElementById('tt-image-notice-template');
         const notices = new WeakMap();
+
+    // Keep adjacent failed pages in one notice. A recovered page splits the range.
+    let pending = false;
+    const batches = new WeakMap();
+    function refreshFailures() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            pending = false;
+            let group;
+            document.querySelectorAll('img[data-chapter-page]').forEach(page => {
+                const box = notices.get(page);
+                if (!box) { group = null; return; }
+                const retry = box.querySelector('.tt-image-retry');
+                batches.delete(retry);
+                if (!group) {
+                    group = { box, retry, first: page.dataset.chapterPage, rest: [] };
+                    box.style.removeProperty('display');
+                    batches.set(retry, group.rest);
+                } else {
+                    box.style.display = 'none';
+                    group.rest.push(retry);
+                }
+                const range = group.first + (group.rest.length ? '–' + page.dataset.chapterPage : '');
+                if (!group.retry.disabled) group.box.querySelector('.tt-image-status').textContent = 'Chưa tải được trang ' + range + '.';
+            });
+        });
+    }
+    function retryRest(button) {
+        const adjacent = batches.get(button) || [];
+        batches.delete(button);
+        adjacent.forEach((next, index) => {
+            setTimeout(() => {
+                if (next.isConnected && !next.disabled) {
+                    batches.delete(next);
+                    next.click();
+                }
+            }, (index + 1) * 160);
+        });
+    }
+
         const reported = new Set();
         const skip = document.getElementById('tt-reader-tools-skip');
         skip.addEventListener('click', event => {
@@ -1343,6 +1444,8 @@
                 notice.querySelector('.tt-image-retry').addEventListener('click', function () {
                     if (!source || this.disabled) return;
                     this.disabled = true;
+                    delete image.dataset.mirrorTried;
+                    retryRest(this);
                     notice.querySelector('.tt-image-status').textContent = 'Đang tải lại ảnh ' + page + '…';
                     image.removeAttribute('src');
                     image.src = source;
@@ -1354,6 +1457,7 @@
             image.setAttribute('aria-hidden', 'true');
             notice.querySelector('.tt-image-status').textContent = 'Không tải được ảnh trang ' + page + '.';
             notice.querySelector('.tt-image-retry').disabled = !source;
+            refreshFailures();
         }
 
         reader.addEventListener('error', event => {
@@ -1368,6 +1472,7 @@
             image.removeAttribute('aria-hidden');
             notice.remove();
             notices.delete(image);
+            refreshFailures();
         }, true);
         reader.querySelectorAll('img[data-reader-page]').forEach(image => {
             const src = image.getAttribute('src');
@@ -1407,7 +1512,7 @@
                 url: 'https://teletruyen.com/follow',
                 type: 'POST',
                 data: {
-                    _token: 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb',
+                    _token: '53ClBLvzt0ngyI83EUysp1yhW1QvGc0Wri0zobX8',
                     id: '439',
                     type: 'comic'
                 },
@@ -1426,7 +1531,7 @@
                 url: 'https://teletruyen.com/changeServer',
                 type: 'POST',
                 data: {
-                    _token: 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb',
+                    _token: '53ClBLvzt0ngyI83EUysp1yhW1QvGc0Wri0zobX8',
                     id: id,
                 },
                 success: function(response) {
@@ -1450,7 +1555,7 @@
                 url: "https://teletruyen.com/api/chapter/reportChapter",
                 type: 'POST',
                 data: {
-                    _token: 'iySJ02MuQuEPardqLED0dWpLufhSV50MRJAlQhNb',
+                    _token: '53ClBLvzt0ngyI83EUysp1yhW1QvGc0Wri0zobX8',
                     id: chapter_id,
                 },
                 success: function () {

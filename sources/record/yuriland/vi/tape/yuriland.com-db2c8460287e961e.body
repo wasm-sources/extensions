@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Lọc truyện nâng cao | YuriLand</title>
+    <meta name="description" content="Tìm truyện theo thể loại, trạng thái, số chương và độ nổi tiếng trên YuriLand.">
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+            <link rel="canonical" href="https://yuriland.com/filter">
+        <meta name="theme-color" content="#fff5f8">
+    <meta name="color-scheme" content="light dark">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="https://yuriland.com/uploads/images/favicon.ico">
+    <link rel="apple-touch-icon" href="https://yuriland.com/uploads/images/favicon.ico">
+
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:site_name" content="YuriLand">
+    <meta property="og:type" content="website">
+            <meta property="og:url" content="https://yuriland.com/filter">
+        <meta property="og:title" content="Lọc truyện nâng cao | YuriLand">
+    <meta property="og:description" content="Tìm truyện theo thể loại, trạng thái, số chương và độ nổi tiếng trên YuriLand.">
+    <meta property="og:image" content="https://yuriland.com/uploads/images/YuriLand.png">
+    <meta property="og:image:alt" content="Lọc truyện nâng cao | YuriLand">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lọc truyện nâng cao | YuriLand">
+    <meta name="twitter:description" content="Tìm truyện theo thể loại, trạng thái, số chương và độ nổi tiếng trên YuriLand.">
+    <meta name="twitter:image" content="https://yuriland.com/uploads/images/YuriLand.png">
+    
+    
+    <script>try{var t=localStorage.getItem('petal_theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark-mode')}catch(e){}</script>
+    <link rel="stylesheet" href="/themes/yuriland/css/petal.css?v=1797851332">
+        <script>window.YL={"login":false,"name":"","avatarUser":"/themes/yuriland/images/avatar.svg","avatar":"/themes/yuriland/images/avatar.svg","manga":null,"chapter":null,"urls":{"manga":"https://yuriland.com/manga/__SLUG__","chapter":"https://yuriland.com/manga/__SLUG__/__CHAP__","login":"https://yuriland.com/auth/login/?return=https%3A%2F%2Fyuriland.com%2Ffilter"}};</script>
+    <script src="/themes/yuriland/js/petal.js?v=1797703792" defer></script>
+
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-F1VD36ZSF1"></script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-F1VD36ZSF1');</script>
+    
+            
+</head>
+<body class="">
+<a class="skip-link" href="#main">Bỏ qua, tới nội dung chính</a>
+
+<header class="site-header">
+    <div class="top">
+        <a class="brand" href="https://yuriland.com/home" aria-label="Yuri Land - Trang chủ">
+            <span class="flower"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-4-9-11-2-5 3-10 0-7 10 0 7-2 9 8 9 8 1 7 5 12-4 4-7 8-5 1-12-4-5z"/><circle cx="12" cy="13" r="2.3"/></svg></span><span class="brand-text">Yuri Land</span><span class="dot" aria-hidden="true">.</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Điều hướng chính">
+                            <a class="nav " href="https://yuriland.com/home" >Trang chủ</a>
+                            <a class="nav  active " href="https://yuriland.com/latest-updated"  aria-current="page" >Khám phá</a>
+                            <a class="nav " href="https://yuriland.com/ranking/week" >Bảng xếp hạng</a>
+                            <a class="nav " href="https://yuriland.com/teams" >Nhóm dịch</a>
+                    </nav>
+
+        <button type="button" id="mobile-search" class="header-icon" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="search-wrap"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+
+        <div class="search-wrap" id="search-wrap">
+            
+            <form class="search" action="https://yuriland.com/search" method="get" role="search">
+                <label class="sr-only" for="search">Tìm truyện</label>
+                <svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="search" name="keyword" type="search" value=""
+                       placeholder="Tìm truyện, tên khác…" autocomplete="off" enterkeyhint="search"
+                       role="combobox" aria-autocomplete="list" aria-controls="live-results" aria-expanded="false">
+            </form>
+            <div id="live-results" class="live-results" role="listbox" aria-label="Gợi ý tìm kiếm" hidden></div>
+        </div>
+
+        <button type="button" class="header-icon" id="theme-toggle" aria-label="Bật chế độ tối" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/></svg></button>
+
+                    <a class="login-link" href="https://yuriland.com/auth/login/?return=https%3A%2F%2Fyuriland.com%2Ffilter" rel="nofollow">Đăng nhập</a>
+            </div>
+</header>
+
+<main id="main" class="wrap ">
+        <nav aria-label="Đường dẫn">
+    <ol class="breadcrumb">
+                    <li>
+                                    <a href="https://yuriland.com/home">Trang chủ</a>
+                            </li>
+                    <li>
+                                    <span aria-current="page">Lọc truyện</span>
+                            </li>
+            </ol>
+</nav>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://yuriland.com/home"},{"@type":"ListItem","position":2,"name":"Lọc truyện","item":"https://yuriland.com/filter"}]}</script>
+
+    <h1 class="page-title">Lọc truyện nâng cao</h1>
+    <p class="page-desc">Chọn thể loại muốn đọc (và thể loại muốn tránh), rồi bấm “Lọc truyện”.</p>
+
+    <form class="card-box filter-panel" method="get" action="https://yuriland.com/filter">
+        <div class="filter-grid">
+            <label class="field">Tên truyện
+                <input type="search" name="keyword" value="" placeholder="Có thể bỏ trống">
+            </label>
+            <label class="field">Trạng thái
+                <select name="status">
+                    <option value="">Tất cả</option>
+                                            <option value="completed" >Hoàn thành</option>
+                                            <option value="on-going" >Đang tiến hành</option>
+                                            <option value="on-hold" >Tạm ngưng</option>
+                                            <option value="canceled" >Đã Hủy</option>
+                                    </select>
+            </label>
+            <label class="field">Sắp xếp
+                <select name="sort">
+                                            <option value=""  selected >Mới cập nhật</option>
+                                            <option value="views" >Xem nhiều nhất</option>
+                                            <option value="views_week" >Hot trong tuần</option>
+                                            <option value="views_month" >Hot trong tháng</option>
+                                            <option value="release-date" >Mới đăng</option>
+                                            <option value="az" >Tên A → Z</option>
+                                            <option value="rating" >Đánh giá cao</option>
+                                    </select>
+            </label>
+            <label class="field">Số chương tối thiểu
+                <select name="chapter_count">
+                                            <option value="0"  selected >Bất kỳ</option>
+                                            <option value="10" >≥ 10 chương</option>
+                                            <option value="30" >≥ 30 chương</option>
+                                            <option value="50" >≥ 50 chương</option>
+                                            <option value="100" >≥ 100 chương</option>
+                                    </select>
+            </label>
+        </div>
+
+                    <p class="filter-legend" id="genres-legend">Thể loại <span class="sub">— bấm 1 lần để chọn, bấm lần nữa để loại trừ, lần nữa để bỏ</span></p>
+            <div class="filter-genres" role="group" aria-labelledby="genres-legend" data-genre-tristate>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1335" ><span>Espionage</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1381" ><span>-&gt;</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1" ><span>4-koma</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1502" ><span>Abuse</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2" ><span>Action</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="3" ><span>Adult</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1301" ><span>Adult Life</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="5" ><span>Adventure</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="4" ><span>Age Gap</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1577" ><span>Alien</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="6" ><span>All Girl</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1392" ><span>Alternate World</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2346" ><span>Amnesia</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1565" ><span>Amputee</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1321" ><span>Angel</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1307" ><span>Animal Ears</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="7" ><span>Animals</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1342" ><span>Anime</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="8" ><span>Anthology</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1801" ><span>Assassin</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2186" ><span>Autobiographical</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="9" ><span>Bath</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="10" ><span>BDSM</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1585" ><span>Beach</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="11" ><span>Big Boobs</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1359" ><span>Big Breasts</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1587" ><span>Biographical</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1534" ><span>Birthday</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="12" ><span>Bisexual</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1542" ><span>Biting</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="13" ><span>Blackmail</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1337" ><span>Blushing</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1568" ><span>Bullying</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="14" ><span>Cheating</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1462" ><span>Chibi</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="15" ><span>Childhood Friends</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1434" ><span>Childification</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1716" ><span>Christmas</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1445" ><span>Co-worker</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1355" ><span>College</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="16" ><span>Comedy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="17" ><span>Coming-of-age</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1561" ><span>Cosplay</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1356" ><span>Couple life</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1503" ><span>Creepy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="18" ><span>Crime</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1560" ><span>Cross-dressing</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="20" ><span>Dark Fantasy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="19" ><span>Dark Skin</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2238" ><span>Deity</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1428" ><span>Delinquent</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="21" ><span>Demon</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1382" ><span>Depressing as fvck</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="22" ><span>Disability</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="23" ><span>Doujinshi</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="24" ><span>Drama</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2427" ><span>Drugs</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="25" ><span>Drunk</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1315" ><span>Ecchi</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="26" ><span>Ecchi / Erotic</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1512" ><span>Elf</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1680" ><span>Excuse me WTF?</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="27" ><span>Fantasy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1543" ><span>Feet</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1399" ><span>Food</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1308" ><span>Full Color</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="28" ><span>Full Colour</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1460" ><span>Furry</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="29" ><span>Futanari</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1312" ><span>Game</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="30" ><span>Gender Bender</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1601" ><span>Ghost</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1325" ><span>Glasses</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="31" ><span>Gore</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="32" ><span>Guro</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="33" ><span>Gyaru</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1553" ><span>Halloween</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="34" ><span>Harem</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="36" ><span>Height Gap</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="35" ><span>Het</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="37" ><span>Hint</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2295" ><span>Hints</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="38" ><span>Historical</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="39" ><span>Horror</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="40" ><span>Humorous</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1358" ><span>Idiot Couple</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1330" ><span>Idol</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="41" ><span>Incest</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="42" ><span>Insect</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1343" ><span>Introspective</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="43" ><span>Isekai</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1446" ><span>Kuudere</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1338" ><span>Lỗi: không tìm thấy trai</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="44" ><span>Loli</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1461" ><span>Love Triangle</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="45" ><span>Magical</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1387" ><span>Mahou Shoujo</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="46" ><span>Maid</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="47" ><span>Manga</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="48" ><span>Mangaka</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="49" ><span>Manhua</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="50" ><span>Manhwa</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1362" ><span>Marriage</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="51" ><span>Martial Arts</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2412" ><span>Massage</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="52" ><span>Masturbate</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="53" ><span>Mecha</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2077" ><span>Mermaid</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1479" ><span>Miko</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="54" ><span>Military</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1706" ><span>Moe Paradise</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1350" ><span>Molestation</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="55" ><span>Monster / Youkai</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1416" ><span>Monster Girl</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="56" ><span>Music</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="57" ><span>Mystery</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2081" ><span>New Year&#039;s</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2141" ><span>Ninja</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1389" ><span>No Text</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="58" ><span>Non-fiction</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="59" ><span>NSFW</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="60" ><span>NTR</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1435" ><span>Nun</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="61" ><span>Office Lady</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1344" ><span>Official</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="62" ><span>Omegaverse</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="63" ><span>Oneshot</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="64" ><span>Paranormal</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="65" ><span>Parody</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1701" ><span>Pay for Gay</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1504" ><span>Philosophical</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1517" ><span>Player</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2358" ><span>Pocky Game</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="66" ><span>Polyamory</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="67" ><span>Post-Apocalyptic</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1575" ><span>Prequel</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="68" ><span>Psychological</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="69" ><span>Rape</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="70" ><span>Reversal</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1339" ><span>Rivals</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1505" ><span>Robot</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="72" ><span>Rom-Com</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="71" ><span>Romance</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1544" ><span>Roommates</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="73" ><span>Samurai</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1323" ><span>School Girl</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="74" ><span>School Life</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="76" ><span>Sci-fi</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1363" ><span>Science Babies</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="75" ><span>Seinen</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1444" ><span>Sequel</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="77" ><span>Shoujo Ai</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1463" ><span>Sleeping</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="78" ><span>Slice of Life</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1468" ><span>Smoking</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2147" ><span>Space</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1524" ><span>Spin-off</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="80" ><span>Sports</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="79" ><span>Spy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1518" ><span>Stalking</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1316" ><span>Student x Teacher</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1417" ><span>Subtext</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="81" ><span>Succubus</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="82" ><span>Superhero</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="83" ><span>Supernatural</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2094" ><span>Swimsuits</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="84" ><span>Tentacles</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2388" ><span>Thất Tịch</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="85" ><span>Threesome</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="86" ><span>Thriller</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1554" ><span>Time Travel</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="87" ><span>Tomboy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="88" ><span>Toy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="89" ><span>Tragedy</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1545" ><span>Trái sang phải</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="90" ><span>Transgender</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="91" ><span>Trauma</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="92" ><span>Triangle</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="93" ><span>Tsundere</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="94" ><span>Twin</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1485" ><span>Twins</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="95" ><span>Underground</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1579" ><span>Valentine</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="96" ><span>Vampire</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="97" ><span>Vanilla</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="98" ><span>Villainess</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="99" ><span>Violence</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="100" ><span>War</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1319" ><span>Web Comic</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="101" ><span>Wholesome</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="103" ><span>Witch</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="102" ><span>Wordless</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="104" ><span>Yandere</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="105" ><span>Yuri</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="1715" ><span>Yuri Crush</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="106" ><span>Zombie</span></label>
+                                                                            <label class="genre-check"><input type="checkbox" name="genres[]" value="2090" ><span>Zombies</span></label>
+                            </div>
+        
+        <div class="actionrow" style="margin-top:14px">
+            <button class="primary" type="submit"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg> Lọc truyện</button>
+                    </div>
+    </form>
+
+    <div class="list-toolbar">
+        <span class="count">3.446 truyện </span>
+    </div>
+
+    <div class="grid" >
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/abolition" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/abolition.jpg" alt="Abolition" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/abolition">Abolition</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/abolition/chapter-22">Chapter 22</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 3</span>
+                    <time datetime="2027-01-01T23:32:11+07:00">43 phút trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/kakegurui-hoc-vien-do-den" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/kakegurui-hoc-vien-do-den.jpg" alt="Kakegurui - Học Viện Đỏ Đen" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/kakegurui-hoc-vien-do-den">Kakegurui - Học Viện Đỏ Đen</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/kakegurui-hoc-vien-do-den/chapter-113">Chapter 113</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 239</span>
+                    <time datetime="2026-11-03T12:23:04+07:00">2 tháng trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/bhtt-edit-lam-thay-ke-khac-nhung-luu-lac-hop-hoan-tong-thuc-loc-khach" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/bhtt-edit-lam-thay-ke-khac-nhung-luu-lac-hop-hoan-tong-thuc-loc-khach.jpg" alt="[BHTT - Edit] Làm thầy kẻ khác, nhưng lưu lạc Hợp Hoan Tông - Thực Lộc Khách" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/bhtt-edit-lam-thay-ke-khac-nhung-luu-lac-hop-hoan-tong-thuc-loc-khach">[BHTT - Edit] Làm thầy kẻ khác, nhưng lưu lạc Hợp Hoan Tông - Thực Lộc Khách</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/bhtt-edit-lam-thay-ke-khac-nhung-luu-lac-hop-hoan-tong-thuc-loc-khach/chapter-2">Chapter 2</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 0</span>
+                    <time datetime="2027-01-01T20:33:22+07:00">4 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/childhood-friend-biglove" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/childhood-friend-biglove.jpg?t=1787904015" alt="Childhood friend BIGLOVE" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/childhood-friend-biglove">Childhood friend BIGLOVE</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/childhood-friend-biglove/chapter-53">Chapter 53</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 810</span>
+                    <time datetime="2027-01-01T18:33:24+07:00">6 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/than-hi" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/than-hi.jpg" alt="Thần Hi" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/than-hi">Thần Hi</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/than-hi/chapter-60">Chapter 60</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 0</span>
+                    <time datetime="2027-01-01T18:23:06+07:00">6 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/cong-viec-chinh-cua-hoi-pho-la" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/cong-viec-chinh-cua-hoi-pho-la.jpg" alt="Công Việc Chính Của Hội Phó Là..." width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/cong-viec-chinh-cua-hoi-pho-la">Công Việc Chính Của Hội Phó Là...</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/cong-viec-chinh-cua-hoi-pho-la/chapter-34">Chapter 34</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 270</span>
+                    <time datetime="2027-01-01T18:23:03+07:00">6 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/collection-o-nha-an-my-goi-xuc-xich-moclon-magic" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/collection-o-nha-an-my-goi-xuc-xich-moclon-magic.jpg" alt="COLLECTION Ở NHÀ ĂN MỲ GÓI XÚC XÍCH - Moclon Magic" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/collection-o-nha-an-my-goi-xuc-xich-moclon-magic">COLLECTION Ở NHÀ ĂN MỲ GÓI XÚC XÍCH - Moclon Magic</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/collection-o-nha-an-my-goi-xuc-xich-moclon-magic/tap-the-duc">TẬP THỂ DỤC</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 5,2K</span>
+                    <time datetime="2027-01-01T02:36:59+07:00">22 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/shwd" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/shwd.jpg" alt="SHWD" width="240" height="333"
+             loading="lazy" decoding="async">
+                    <span class="flag" data-status="new">MỚI</span>
+            </a>
+    <h3><a href="https://yuriland.com/manga/shwd">SHWD</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/shwd/thiet-ha">Thiệt hả?</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 16</span>
+                    <time datetime="2027-01-01T02:23:23+07:00">22 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/kho-kim-long-noi" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/kho-kim-long-noi.jpg" alt="Khó Kìm Lòng Nổi" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/kho-kim-long-noi">Khó Kìm Lòng Nổi</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/kho-kim-long-noi/chapter-3">Chapter 3</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 0</span>
+                    <time datetime="2027-01-01T01:33:24+07:00">23 giờ trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/say-dam" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/say-dam.jpg" alt="Say Đắm" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/say-dam">Say Đắm</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/say-dam/chapter-90">Chapter 90</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 23</span>
+                    <time datetime="2027-01-01T00:23:03+07:00">1 ngày trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/trong-xieng-xich" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/trong-xieng-xich.jpg?t=1787903801" alt="Trong xiềng xích" width="240" height="333"
+             loading="lazy" decoding="async">
+            </a>
+    <h3><a href="https://yuriland.com/manga/trong-xieng-xich">Trong xiềng xích</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/trong-xieng-xich/chapter-18">Chapter 18</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 795</span>
+                    <time datetime="2026-12-31T23:57:22+07:00">1 ngày trước</time>
+            </div>
+    </article>
+                    <article class="book">
+    <a class="cover" href="https://yuriland.com/manga/tay-tay-ly-moclon-magic" tabindex="-1" aria-hidden="true">
+        <img src="https://yuriland.com/uploads/covers/tay-tay-ly-moclon-magic.jpg" alt="TÂY TÂY LÝ - Moclon Magic" width="240" height="333"
+             loading="lazy" decoding="async">
+                    <span class="flag" data-status="new">MỚI</span>
+            </a>
+    <h3><a href="https://yuriland.com/manga/tay-tay-ly-moclon-magic">TÂY TÂY LÝ - Moclon Magic</a></h3>
+            <a class="chapter" href="https://yuriland.com/manga/tay-tay-ly-moclon-magic/chapter-0">Chapter 0</a>
+        <div class="meta">
+        <span title="Lượt xem"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> 10</span>
+                    <time datetime="2026-12-31T23:42:49+07:00">1 ngày trước</time>
+            </div>
+    </article>
+            </div>
+
+    <nav aria-label="Phân trang">
+        <ul class="pagination">
+                                                            <li><span aria-current="page">1</span></li>
+                                                                <li><a href="https://yuriland.com/filter/2" aria-label="Trang 2">2</a></li>
+                                                                <li><a href="https://yuriland.com/filter/3" aria-label="Trang 3">3</a></li>
+                                                                <li><span class="gap" aria-hidden="true">…</span></li>
+                                                                <li><a href="https://yuriland.com/filter/288" aria-label="Trang 288">288</a></li>
+                                                        <li><a href="https://yuriland.com/filter/2" rel="next" aria-label="Trang sau"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a></li>
+                    </ul>
+    </nav>
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-4-9-11-2-5 3-10 0-7 10 0 7-2 9 8 9 8 1 7 5 12-4 4-7 8-5 1-12-4-5z"/><circle cx="12" cy="13" r="2.3"/></svg> Yuri Land <span class="sub">· Nơi những câu chuyện nở hoa</span></div>
+        <nav class="footer-links" aria-label="Liên kết cuối trang">
+            <a href="https://yuriland.com/latest-updated">Mới cập nhật</a>
+            <a href="https://yuriland.com/completed">Truyện hoàn thành</a>
+            <a href="https://yuriland.com/teams">Nhóm dịch</a>
+            <!--<a href="https://yuriland.com/terms">Điều khoản</a>-->
+            <!--<a href="https://yuriland.com/privacy">Chính sách riêng tư</a>-->
+            <!--<a href="https://yuriland.com/dmca">DMCA</a>-->
+            <!--<a href="https://yuriland.com/contact">Liên hệ</a>-->
+        </nav>
+                <p class="footer-tags">© 2027 YuriLand. Nội dung truyện thuộc về tác giả và nhóm dịch.</p>
+    </div>
+</footer>
+<nav class="smallnav" aria-label="Điều hướng nhanh">
+    <a href="https://yuriland.com/home" ><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg><span>Trang chủ</span></a>
+    <a href="https://yuriland.com/latest-updated"  aria-current="page" ><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Khám phá</span></a>
+    <a href="https://yuriland.com/ranking/week" ><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 5 5 4-8 4 8 5-5-2 12H5L3 7zM5 22h14"/></svg><span>Xếp hạng</span></a>
+    <a href="https://yuriland.com/teams" ><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-1.5a7 7 0 0 1 14 0V21M16 4.3a3.5 3.5 0 0 1 0 7.4M22 21v-1.5a7 7 0 0 0-4-6.3"/></svg><span>Nhóm dịch</span></a>
+    <a href="https://yuriland.com/auth/login/?return=https%3A%2F%2Fyuriland.com%2Fuser%2Fbookmarks"  rel="nofollow"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1 7.8 7.8 7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Theo dõi</span></a>
+</nav>
+
+<button type="button" id="scroll-top" aria-label="Lên đầu trang" title="Lên đầu trang"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button>
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b07ed819b06842e68acd954d1b250b98","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

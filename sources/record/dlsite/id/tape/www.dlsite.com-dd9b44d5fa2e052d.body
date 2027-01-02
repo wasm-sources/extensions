@@ -1,0 +1,1875 @@
+<!DOCTYPE html><html lang="id-ID"><head><meta charset="utf-8"><link rel="preconnect" href="https://img.dlsite.jp"><link rel="preconnect" href="https://media.vivion-bcs.com"><!-- Datadog RUM スニペット挿入 -->
+
+<script>
+  (function(h,o,u,n,d) {
+    h=h[d]=h[d]||{q:[],onReady:function(c){h.q.push(c)}}
+    d=o.createElement(u);d.async=1;d.src=n
+    n=o.getElementsByTagName(u)[0];n.parentNode.insertBefore(d,n)
+  })(window,document,'script','https://www.datadoghq-browser-agent.com/ap1/v6/datadog-rum.js','DD_RUM')
+  window.DD_RUM.onReady(function() {
+    // クローラー等のBotアクセスをRUMの計測対象から除外する。
+    // Datadog推奨の方法として、BotのUserAgentの場合はサンプリング率を0にする。
+    // https://docs.datadoghq.com/real_user_monitoring/guide/identify-bots-in-the-ui/
+    // "bot"の直後が英数字の場合は除外する。SafeAreaBottom等、Botではない語の部分一致を防ぐため
+    var BOT_UA_PATTERN = /bot(?![a-z0-9])|crawl|spider|slurp|headless|lighthouse|Y!J-|facebookexternalhit|Google-InspectionTool|GoogleOther|Yeti\//i;
+    // 端末名に"bot"を含む実ユーザーの端末（Cubot製Android等）はBotと判定しない
+    var NOT_BOT_UA_PATTERN = /cubot/i;
+    var userAgent = navigator.userAgent || '';
+    var isBot = BOT_UA_PATTERN.test(userAgent) && !NOT_BOT_UA_PATTERN.test(userAgent);
+    // GTM が差し込むタグや外部 SDK の中で起きたエラーは、うちのコードの壊れと区別できるよう
+    // context.third_party を付けて送る（落とさない。タグの入れ替えで画面が壊れたときの証跡を残すため）。
+    // Error Tracking・モニター・ダッシュボードの query 側では -@context.third_party:true で除く。
+    // 判定はスタックのホストで行い、メッセージでは判定しない（Uncaught "Script error." は CORS 無しの
+    // 外部スクリプト内で起きた例外の中身が隠されたもので、CDN から読むライブラリ内のうちのバグも含まれ得る）
+    var THIRD_PARTY_STACK_PATTERN = /googletagmanager\.com|js\.dsp\.bance\.jp/;
+    window.DD_RUM.init({
+      clientToken: 'pub22e996e6cd4ec7b6fc08076586f78a90',
+      applicationId: '222c4aca-6bef-40c2-9c3e-232430be013e',
+      site: 'ap1.datadoghq.com',
+      service: 'dlsite/webapp',
+      env: 'prod',
+      // Specify a version number to identify the deployed version of your application in Datadog
+      // version: '1.0.0',
+      sessionSampleRate: isBot ? 0 : 1, // Unit: percentage of sessions to track (0-100)
+      sessionReplaySampleRate: 1, // Unit: percentage of sessions to record (0-100)
+      trackBfcacheViews: true,
+      defaultPrivacyLevel: 'mask',
+      beforeSend: function (event) {
+        if (event.type === 'error') {
+          var stack = (event.error && event.error.stack) || '';
+          if (THIRD_PARTY_STACK_PATTERN.test(stack)) {
+            event.context = event.context || {};
+            event.context.third_party = true;
+          }
+        }
+        return true;
+      },
+    });
+  })
+</script>
+
+<meta name="viewport" content="width=1024"><meta http-equiv="Content-Style-Type" content="text/css"><meta http-equiv="Content-Script-Type" content="text/javascript"><meta name="google-site-verification" content="S2Jzwn_Dm4hGoyTfPnxEUSKnbHSuT73N6SZbTanWbEM"><meta name="rating" content="adult"><link rel="apple-touch-icon" href="/modpub/images/web/common/apple_touch_icon_57x57.png"><link rel="apple-touch-icon" sizes="72x72" href="/modpub/images/web/common/apple_touch_icon_72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/modpub/images/web/common/apple_touch_icon_76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/modpub/images/web/common/apple_touch_icon_114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/modpub/images/web/common/apple_touch_icon_120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/modpub/images/web/common/apple_touch_icon_144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/modpub/images/web/common/apple_touch_icon_152x152.png"><meta name="msapplication-config" content="/browserconfig.xml"><link rel="shortcut icon" href="/images/web/common/favicon.ico"><title>Daftar genre: Unduh doujinshi, game, dan ASMR di &quot;DLsite Doujin R18&quot;</title><meta name="description" content="[DLsite Doujin - R18] adalah toko unduhan untuk doujinshi, game doujin, suara doujin, dan ASMR. Anda dapat mengunduh Karya favorit Anda segera dan menikmatinya sekarang juga! Situs ini diperbarui setiap hari sehingga mempermudah Anda menemukan Karya yang Anda cari. DLsite, salah satu toko unduhan 2D terlengkap di Jepang! - Daftar genre"><meta name="keywords" content="Doujin, Doujinshi, Game Doujin, Game Dewasa, Unduh, Circle Doujin, Komisi Doujin,Daftar genre">
+<link rel="canonical" href="https://www.dlsite.com/maniax/genre/list?locale=id_ID"><link rel="alternate" media="only screen and (max-width: 640px)" href="https://www.dlsite.com/maniax-touch/genre/list?locale=id_ID" class="alternate_smartphone" /><link rel="alternate" hreflang="ja" href="https://www.dlsite.com/maniax/genre/list"><link rel="alternate" hreflang="zh-TW" href="https://www.dlsite.com/maniax/genre/list?locale=zh_TW"><link rel="alternate" hreflang="zh-CN" href="https://www.dlsite.com/maniax/genre/list?locale=zh_CN"><link rel="alternate" hreflang="ko" href="https://www.dlsite.com/maniax/genre/list?locale=ko_KR"><link rel="alternate" hreflang="en" href="https://www.dlsite.com/maniax/genre/list?locale=en_US"><link rel="alternate" hreflang="es-ES" href="https://www.dlsite.com/maniax/genre/list?locale=es_ES"><link rel="alternate" hreflang="ar-AE" href="https://www.dlsite.com/maniax/genre/list?locale=ar_AE"><link rel="alternate" hreflang="de-DE" href="https://www.dlsite.com/maniax/genre/list?locale=de_DE"><link rel="alternate" hreflang="fr-FR" href="https://www.dlsite.com/maniax/genre/list?locale=fr_FR"><link rel="alternate" hreflang="id-ID" href="https://www.dlsite.com/maniax/genre/list?locale=id_ID"><link rel="alternate" hreflang="it-IT" href="https://www.dlsite.com/maniax/genre/list?locale=it_IT"><link rel="alternate" hreflang="pt-BR" href="https://www.dlsite.com/maniax/genre/list?locale=pt_BR"><link rel="alternate" hreflang="sv-SE" href="https://www.dlsite.com/maniax/genre/list?locale=sv_SE"><link rel="alternate" hreflang="th-TH" href="https://www.dlsite.com/maniax/genre/list?locale=th_TH"><link rel="alternate" hreflang="vi-VN" href="https://www.dlsite.com/maniax/genre/list?locale=vi_VN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DLsite"><meta property="og:image" content="https://www.dlsite.com/modpub/images/web/home/summary_large_image_ja_jp.png"><meta property="og:title" content="Daftar genre: Unduh doujinshi, game, dan ASMR di &quot;DLsite Doujin R18&quot;"/><meta property="og:description" content="[DLsite Doujin - R18] adalah toko unduhan untuk doujinshi, game doujin, suara doujin, dan ASMR. Anda dapat mengunduh Karya favorit Anda segera dan menikmatinya sekarang juga! Situs ini diperbarui setiap hari sehingga mempermudah Anda menemukan Karya yang Anda cari. DLsite, salah satu toko unduhan 2D terlengkap di Jepang! - Daftar genre"><meta property="og:type" content="article"><meta property="og:site_name" content="DLsite"><script>document.documentElement.dataset.adultCheckEverySession = '1';</script><script>(() => {if (!/recommend_device_id=/.test(document.cookie)) {const device_id = Math.floor(Math.random() * 9000000000 + 1000000000) + '.' + Math.floor(Date.now() / 1000);document.cookie = `recommend_device_id=${device_id}; domain=.dlsite.com; path=/; max-age=63072000`;}})();</script><!-- A/BテストツールVWOの検証期間中設定 -->
+<!-- Start VWO Async SmartCode -->
+<link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+<script type='text/javascript' id='vwoCode'>
+window._vwo_code || (function() {
+var account_id=855141,
+version=2.0,
+settings_tolerance=2000,
+hide_element='body',
+hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+/* DO NOT EDIT BELOW THIS LINE */
+f=false,w=window,d=document,v=d.querySelector('#vwoCode'),cK='_vwo_'+account_id+'_settings',cc={};try{var c=JSON.parse(localStorage.getItem('_vwo_'+account_id+'_config'));cc=c&&typeof c==='object'?c:{}}catch(e){}var stT=cc.stT==='session'?w.sessionStorage:w.localStorage;code={use_existing_jquery:function(){return typeof use_existing_jquery!=='undefined'?use_existing_jquery:undefined},library_tolerance:function(){return typeof library_tolerance!=='undefined'?library_tolerance:undefined},settings_tolerance:function(){return cc.sT||settings_tolerance},hide_element_style:function(){return'{'+(cc.hES||hide_element_style)+'}'},hide_element:function(){return typeof cc.hE==='string'?cc.hE:hide_element},getVersion:function(){return version},finish:function(){if(!f){f=true;var e=d.getElementById('_vis_opt_path_hides');if(e)e.parentNode.removeChild(e)}},finished:function(){return f},load:function(e){var t=this.getSettings(),n=d.createElement('script'),i=this;if(t){n.textContent=t;d.getElementsByTagName('head')[0].appendChild(n);if(!w.VWO||VWO.caE){stT.removeItem(cK);i.load(e)}}else{n.fetchPriority='high';n.src=e;n.type='text/javascript';n.onerror=function(){_vwo_code.finish()};d.getElementsByTagName('head')[0].appendChild(n)}},getSettings:function(){try{var e=stT.getItem(cK);if(!e){return}e=JSON.parse(e);if(Date.now()>e.e){stT.removeItem(cK);return}return e.s}catch(e){return}},init:function(){if(d.URL.indexOf('__vwo_disable__')>-1)return;var e=this.settings_tolerance();w._vwo_settings_timer=setTimeout(function(){_vwo_code.finish();stT.removeItem(cK)},e);var t=d.currentScript,n=d.createElement('style'),i=this.hide_element(),r=t&&!t.async&&i?i+this.hide_element_style():'',c=d.getElementsByTagName('head')[0];n.setAttribute('id','_vis_opt_path_hides');v&&n.setAttribute('nonce',v.nonce);n.setAttribute('type','text/css');if(n.styleSheet)n.styleSheet.cssText=r;else n.appendChild(d.createTextNode(r));c.appendChild(n);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&vn='+version)}};w._vwo_code=code;code.init();})();
+</script>
+<!-- End VWO Async SmartCode -->
+<link rel="stylesheet" href="/css/reset.css?1798620878" type="text/css" id="reset" />
+<link rel="stylesheet" href="/css/default.css?1798620878" type="text/css" id="default" />
+<link rel="stylesheet" href="/css/layout_2col.css?1798620878" type="text/css" id="layout_2col" />
+<link rel="stylesheet" href="/css/common.css?1798620878" type="text/css" id="common" />
+<link rel="stylesheet" href="/css/switch.css?1798620878" type="text/css" id="switch" />
+<link rel="stylesheet" href="/css/suggest.css?1798620878" type="text/css" id="suggest" />
+<link rel="stylesheet" href="/css/header_campaign_banner.css?1798620878" type="text/css" id="header_campaign_banner" />
+<link rel="stylesheet" href="/modpub/universal/css/universal.css?" type="text/css" id="universal" />
+<link rel="stylesheet" href="/css/search_details.css?1798620878" type="text/css" id="search_details" />
+<script type="text/javascript" src="/js/libs/libraries-pack.js?1798181714"></script>
+<script type="text/javascript" src="/js/dlsite_util.js?1798181710"></script>
+<script type="text/javascript" src="/js/slide_menu.js?1798181715"></script>
+<script type="text/javascript" src="/js/dlsite_suggest.js?1798181714"></script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'}); var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-NTSRG2');</script>
+<!-- End Google Tag Manager -->
+
+</head><body class="style_maniax t_male">
+<style>
+html[data-adult-content-restriction="restricted"] { visibility: hidden; }
+html[data-adult-content-restriction="pending"] #index2_container,
+html[data-adult-content-restriction="pending"] #container_touch_index,
+html[data-adult-content-restriction="pending"] #container,
+html[data-adult-content-restriction="pending"] .l-eisysGroupHeader { -webkit-filter: blur(15px); }
+</style>
+<script>
+(function(){
+$.extend({
+  useAdultcheck: false,
+  importAdultcheck: function(){
+    if ($.useAdultcheck) return;
+    $.useAdultcheck = true;
+    // adultcheck.js は非同期で読み込まれるため、描画前のここで隠しておく。移動とぼかしの解除は adultcheck.js が行う
+    // 古いクエリで dlsite_util.js を読むページでは関数が無いことがある。例外で adultcheck.js の読み込みまで止めない
+    if (!dlsite.avoidAdultCheck && typeof dlsite.isAdultContentRestricted === 'function') {
+      var restricted = dlsite.isAdultContentRestricted();
+      if (restricted !== false) {
+        document.documentElement.dataset.adultContentRestriction = restricted ? 'restricted' : 'pending';
+      }
+    }
+    var s = document.createElement('script');
+    s.src = '/js/adultcheck.js?1798181714';
+    s.defer = true;
+    // 読み込めないと判定中のぼかしを外す処理も動かない。年齢確認ポップアップも出ない状態なので、ぼかしだけ残さない
+    s.onerror = function(){
+      if (document.documentElement.dataset.adultContentRestriction === 'pending') {
+        delete document.documentElement.dataset.adultContentRestriction;
+      }
+    };
+    document.querySelector('head').appendChild(s);
+  }
+});
+if ((dlsite.isAdult() && dlsite.getId() !== 'circle' && !(dlsite.isFemale() && dlsite.isBooks())) || dlsite.forceAdultCheck) {
+  $.importAdultcheck();
+}
+})();
+</script>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTSRG2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div data-vue-component="header-banner" data-vue-async="true" data-section_name="campaign_header_banner" data-ga4-ref="campaign_header_banner">
+    <div v-if="loading"></div>
+    
+  <div v-else-if="is_show_frame" :class="style" class="hd_cp_banner" v-cloak>
+    <ul class="cp_bn_list">
+      <li v-for="campaign in campaigns" class="cp_bn_item" :data-ab-test="campaign.abTest" :style="{'background-color': campaign.mainColor}">
+        <a :href="campaign.url" :target="campaign.option.includes('target_blank') ? 'blank' : null">
+          <div class="cp_bn_inner">
+            <div class="cp_bn_reminder" v-if="campaign.isShowLimit" :class="{blank: !campaign.isShowLimit}" :style="{'background-color': campaign.periodBgColor, 'color': campaign.periodTextColor}">
+              <div class="cp_bn_reminder_content" v-html="campaign.period"></div>
+            </div>
+            <div class="cp_bn"><img :src="campaign.img" :alt="campaign.alt"></div>
+            <div
+              class="cp_bn_work"
+              v-if="campaign.outline"
+              v-html="campaign.outline"
+              :style="{'background-color': campaign.periodBgColor}"
+            >
+            </div>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+  
+</div><div data-vue-component="global-notice-modal" v-cloak></div>
+
+
+<div data-vue-component="header-locale-suggest-dialog" data-vue-async="true"></div>
+
+<div data-vue-component="ie-alert" v-cloak></div><!-- container --><div id="container"><div id="top_header"></div><!-- header --><div id="header"><header class="l-header" data-vue-component="header" data-search-category="">
+  <div class="headerCore">
+    <div class="headerCore_top" data-ga4-ref="header_menu">
+      <div class="headerCore_top_item">
+        <p class="header_description">
+                                    Pilih DLsite untuk Doujinshi / Game Doujin / Suara &amp; ASMR Doujin                              </p>
+      </div>
+      <div class="headerCore_top_item">
+                <ul v-if="isMemberLogin" v-cloak class="login_information">
+          <li class="login_information_item type_point">
+            <a href="https://www.dlsite.com/maniax/mypage/point" class="coupon_text">
+            Poin<span class="number" v-text="point_str" data-component="point-balance-text">-</span>pt
+            </a>
+          </li>
+          <li class="login_information_item type_coupon" :class="{ 'is-active': noticeCoupons.length, 'singular-number': coupons.length === 1 }">
+            <a href="https://www.dlsite.com/maniax/mypage/coupon/list" class="coupon_text">Kupon<span class="number" v-text="coupons.length">-</span>Halaman</a>
+          </li>
+        </ul>
+                <header_locale class="header_dropdown_nav type_language">
+          <div class="header_dropdown_nav_Link">Language</div>
+        </header_locale>
+                        <header_service class="header_dropdown_nav type_service">
+          <div class="header_dropdown_nav_Link">Layanan terkait</div>
+        </header_service>
+              </div>
+    </div>
+
+    <div class="headerCore-sub" data-ga4-ref="header">
+                      <a href="https://www.dlsite.com/maniax/" class="logo">
+                    <img src="/images/web/common/logo/pc/logo-dlsite-r18.png" alt="DLsite R18" width="132" height="25">
+                  </a>
+                    <!-- 検索 -->
+              <div class="globalSearch" :class="{active: isFocus}">
+          <form class="globalSearch-form" action="https://www.dlsite.com/maniax/fs" method="post">
+            <input name="_qf__fulltext_search" type="hidden" value="">
+            <input name="_layout" type="hidden" value="fs">
+            <input name="_site" type="hidden" value="maniax">
+            <input name="_form_id" type="hidden" value="FulltextSearchProductForm">
+            <input name="_view" type="hidden" value="input">
+            <input name="from" type="hidden" value="fs.header" id="header_search_from">
+            <input name="ana_flg" type="hidden" value="all">
+
+                                        <input type="hidden" name="site_category" :value="selected" v-if="!/drama$/.test(selected)">
+                            <input type="hidden" name="work_category" :value="'drama'" v-if="/drama$/.test(selected)">
+                            <input type="hidden" name="work_category" :value="'all'" v-if="site.gender === 'female' && !selected">
+                            <input type="hidden" name="is_tl"  :value="1" v-if="/^girls/.test(selected)">
+              <input type="hidden" name="is_bl"  :value="1" v-if="/^bl/.test(selected)">
+              <input type="hidden" name="is_gay" :value="1" v-if="/^bl/.test(selected)">
+            
+                        <div class="globalSearchSelect">
+              <div class="globalSearchSelect-lable">
+                <span v-text="selectedSearchCategory">Semua</span>
+              </div>
+              <select v-model="selected" class="globalSearchSelect-list is-active">
+                <option value="">Semua</option>
+                                <option value="maniax">Doujin</option>
+                <option value="books">Komik Dewasa</option>
+                <option value="pro">Game bishoujo</option>
+                <option value="appx">Game Smartphone</option>
+                                              </select>
+            </div>
+                        <div class="globalSearchForm">
+              <input
+                name="keyword"
+                type="search"
+                id="search_text"
+                ref="keyword"
+                maxlength="255"
+                autocomplete="off"
+                aria-autocomplete="list"
+                                                placeholder="Cari berdasarkan kata kunci (nama karya , nama circle, dll)"                @focus="isFocus = true"
+                @blur="isFocus = false"
+              >
+            </div>
+            <button id="search_button" class="globalSearchBtn" type="submit" @click="saveSelected()"><i>Cari</i></button>
+          </form>
+        </div>
+        <div
+          class="globalSearchBg"
+          :class="{active: isFocus}"
+        ></div>
+        <div class="detailedSearch">
+          <a href="https://www.dlsite.com/maniax/fs">Pencarian Detail</a>
+        </div>
+            <!-- /検索 -->
+      <!-- アイコンメニュー -->
+      <ul class="globalNav">
+        <li v-if="!isMemberLogin && !isCircleLogin" class="globalNav-item type-register" v-cloak>
+          <a href="https://www.dlsite.com/maniax/regist/user" class="icon_newRegistration_outline" data-component="register-link"><i>Registrasi</i></a>
+        </li>
+        <li v-if="!isMemberLogin && !isCircleLogin" class="globalNav-item type-login" v-cloak>
+          <a href="https://www.dlsite.com/maniax/login/=/skip_register/1" referrerpolicy="no-referrer-when-downgrade" class="icon_signIn_outline" data-component="login-link"><i>Login</i></a>
+        </li>
+        <li v-if="isMemberLogin" class="globalNav-item type-favorite">
+          <a class="icon_favorites_outline" data-component="wishlist-link"  :href="hasUnboughtFavorites ? 'https://www.dlsite.com/maniax/mypage/wishlist/=/discount/1/order/cstart_d' : 'https://www.dlsite.com/maniax/mypage/wishlist'"><i>Favorit</i></a><template v-if="hasUnboughtFavorites" v-cloak><a href="https://www.dlsite.com/maniax/mypage/wishlist/=/discount/1/order/cstart_d" class="notificationBadge" >Ada Karya Didiskon</a></template>
+        </li>
+        <li class="globalNav-item type-cart"><a href="https://www.dlsite.com/maniax/cart" class="icon_cart_outline"><i>Keranjang</i></a><span v-if="cartActives.length" v-cloak class="cartBadge" v-text="Math.min(cartActives.length, 100)"></span></li>
+        <li v-if="isMemberLogin" class="globalNav-item type-play">
+          <a rel="noopener" href="https://play.dlsite.com/" target="_blank" v-cloak class="icon_work_view_outline"><i>Item Saya</i></a>
+        </li>
+        <!-- メンバーアカウント登録の場合　-->
+        <li v-if="isMemberLogin" class="globalNav-item type-circle" data-component="account-menu">
+          <a v-cloak class="icon_user_outline"><i>Akun</i></a>
+          <div class="dropdown_list type_account" v-cloak data-component="account-dropdown-list">
+            <div class="dropdown_list_inner">
+              <ul class="globalNav">
+                <li class="globalNav-item type-review">
+                  <a href="https://www.dlsite.com/maniax/mypage/short-review" class="icon_rate_outline">
+                    <i>Penilaian dan Ulasan</i>
+                  </a>
+                </li>
+                <li class="globalNav-item type-coupon">
+                  <a href="https://www.dlsite.com/maniax/mypage/coupon/list" class="icon_coupon_outline">
+                    <i>Kelola Kupon</i>
+                  </a>
+                </li>
+                <li class="globalNav-item type-userbuy">
+                  <a href="https://www.dlsite.com/maniax/mypage/userbuy" class="icon_buyHistory_outline">
+                    <i>Riwayat pembelian</i>
+                  </a>
+                </li>
+              </ul>
+              <ul class="menu_list">
+                <li class="menu_list_item type-mypage">
+                  <a href="https://www.dlsite.com/maniax/mypage" class="link" data-component="mypage-link">
+                    <i>Halaman Saya</i>
+                    <span v-if="mypageNotices > 0" class="count" v-cloak>{{ noticesBadge(mypageNotices) }}</span>
+                  </a>
+                  <div v-if="mypageNotices > 0" class="notice">
+                                        Anda mendapat <span>{{ mypageNotices }}</span> pemberitahuan penting                  </div>
+                </li>
+                <li v-if="isCircleLogin" class="menu_list_item type-circle" v-cloak>
+                  <a href="https://www.dlsite.com/circle/" class="link">
+                    <i>Kelola Circle</i>
+                    <span v-if="circleNotices > 0" class="count" v-cloak>{{ noticesBadge(circleNotices) }}</span>
+                  </a>
+                  <div v-if="circleNotices > 0" class="notice">
+                                        Anda mendapat <span>{{ circleNotices }}</span> pemberitahuan penting                  </div>
+                </li>
+                <li v-if="is_translator" class="menu_list_item" v-cloak>
+                  <a href="https://www.dlsite.com/translator/work" class="link">
+                    <i>Kelola &quot;Ayo Menerjemahkan Bersama!&quot;</i>
+                  </a>
+                </li>
+                <li class="menu_list_item">
+                  <a href="https://login.dlsite.com/user/self?lang=id&redirect_uri=https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2F&cancel_uri=https://www.dlsite.com/maniax/" class="link" target="_blank">
+                    <i>Kelola akun</i>
+                  </a>
+                </li>
+              </ul>
+              <div class="login_account">
+                <div class="login_account_item">
+                  <p v-if="login_id" v-cloak class="account_name" data-component="account-name-text">
+                                                            <span>{{ login_id.substr(0, 30) }}{{ login_id.length > 30 ? '...' : '' }}</span>
+                                      </p>
+                </div>
+                <div class="login_account_item">
+                  <a href="https://www.dlsite.com/maniax/logout" class="logout" data-component="logout-link">Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span v-if="(mypageNotices + circleNotices) > 0 " class="accountBadge" v-text="noticesBadge(mypageNotices + circleNotices)" v-cloak></span>
+        </li>
+        <!-- サークルアカウントのみ登録の場合　-->
+        <li v-if="isCircleLogin && !isMemberLogin" class="globalNav-item type-circle">
+          <a v-cloak class="icon_user_outline"><i>Akun</i></a>
+          <div class="dropdown_list type_account" v-cloak>
+            <div class="dropdown_list_inner">
+              <ul class="menu_list">
+                <li v-if="isCircleLogin" class="menu_list_item type-circle" v-cloak>
+                  <a href="https://www.dlsite.com/circle/" class="link">
+                    <i>Kelola Circle</i>
+                    <span v-if="circleNotices > 0" class="count" v-cloak>{{ noticesBadge(circleNotices) }}</span>
+                  </a>
+                  <div v-if="circleNotices > 0" class="notice">
+                                        Anda mendapat <span>{{ circleNotices }}</span> pemberitahuan penting                  </div>
+                </li>
+                <li v-if="is_translator" class="menu_list_item" v-cloak>
+                  <a href="https://www.dlsite.com/translator/work" class="link">
+                    <i>Kelola &quot;Ayo Menerjemahkan Bersama!&quot;</i>
+                  </a>
+                </li>
+                <li class="menu_list_item">
+                  <a href="https://login.dlsite.com/user/self?lang=id&redirect_uri=https%3A%2F%2Fwww.dlsite.com%2Fmaniax%2F&cancel_uri=https://www.dlsite.com/maniax/" class="link" target="_blank">
+                    <i>Kelola akun</i>
+                  </a>
+                </li>
+              </ul>
+              <div class="login_account">
+                <div class="login_account_item">
+                  <p v-if="login_id" v-cloak class="account_name">
+                                                            <span>{{ login_id.substr(0, 30) }}{{ login_id.length > 30 ? '...' : '' }}</span>
+                                      </p>
+                </div>
+                <div class="login_account_item">
+                  <a href="https://www.dlsite.com/maniax/logout" class="logout">Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span v-if="(circleNotices) > 0 " class="accountBadge" v-text="noticesBadge(circleNotices)" v-cloak></span>
+        </li>
+        <li class="globalNav-item type-guide">
+          <a href="#" class="icon_help_outline"><i>Panduan</i></a>
+          <div class="dropdown_list type_guide">
+            <div class="dropdown_list_inner">
+              <ul class="menu_list">
+                <li class="menu_list_item"><a rel="noopener" href="https://www.dlsite.com/maniax/faq/=/type/user" target="_blank" class="link">Bantuan</a></li>
+                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/welcome" class="link">Untuk pengguna pertama kali</a></li>
+                                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/circle/invite" class="link">Tentang Pendaftaran Cicle</a></li>
+                                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/guide/payment" class="link">Tentang Metode Pembayaran</a></li>
+                <li class="menu_list_item"><a href="https://www.dlsite.com/maniax/mypage/aboutpoint" class="link">Tentang Poin</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <!-- /ガイドメニュー -->
+    </div>
+
+        <div class="headerCore-main"><div class="headerCore-mainWrap">
+        <div class="headerCore-mainInner " :class="{ couponShow: isAccountLogin }" data-ga4-ref="floor_navi">
+                <ul class="floorTab type-adult" role="navigation">
+          <li class="floorTab-item type-doujin is-active"><a href="https://www.dlsite.com/maniax/">Doujin</a>       </li>
+          <li class="floorTab-item type-ebook "><a href="https://www.dlsite.com/books/">Komik Dewasa</a></li>
+          <li class="floorTab-item type-com   "><a href="https://www.dlsite.com/pro/">Game bishoujo</a>  </li>
+          <li class="floorTab-item type-app   "><a href="https://www.dlsite.com/appx/">Game Smartphone</a></li>
+          <li class="floorTab-item type-tool "><a href="https://www.dlsite.com/maniax/tool">Perangkat Lunak Untuk Produksi</a></li>
+                    <li class="floorTab-item type-nijiyome"><a href="https://www.nijiyome.jp?en=dlsite&em=tab&et=maniax">Game online</a></li>
+        </ul>
+        
+                                                <div class="floorNavLink">
+                              <div class="floorNavLink-item type-general"><a rel="noopener" href="https://www.comipo.app/?ref_source=dlsite&amp;ref_medium=inhouse&amp;ref_campaign=dlsite&amp;ref_content=maniax_pc_navright1" target="_blank">Komik (comipo)</a></div>
+                              <div class="floorNavLink-item type-general"><a href="https://www.dlsite.com/home/">Semua umur</a></div>
+                    <div class="floorNavLink-item type-garumani"><a href="https://www.dlsite.com/garumani/">Untuk wanita, Semua umur</a></div>
+          <div class="floorNavLink-item type-female"><a href="https://www.dlsite.com/girls/">Untuk wanita TL/BL</a></div>
+        </div>
+              </div>
+            <div class="floorSubNav" data-ga4-ref="floor_sub_navi" data-component="floor-nav-list">
+        <div class="floorSubNav-item">
+          <ul class="headerNav">
+
+      
+                  <li class="headerNav-item"><a href="https://www.dlsite.com/maniax/" class="top">TOP</a></li>
+                        <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/game" class="game" :class="{'is-active': currentWorkTypeCategoryEquals('game')}">Game</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/movie" class="video" :class="{'is-active': currentWorkTypeCategoryEquals('movie')}">Video</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/audio" class="voice" :class="{'is-active': currentWorkTypeCategoryEquals('audio')}">Suara / ASMR</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/comic" class="manga" :class="{'is-active': currentWorkTypeCategoryEquals('comic')}">Manga</a>
+            </li>
+            <li class="headerNav-item">
+              <a href="https://www.dlsite.com/maniax/works/type/=/work_type_category/illust" class="illust" :class="{'is-active': currentWorkTypeCategoryEquals('illust')}">CG / Ilustrasi</a>
+            </li>
+            <li class="headerNav-item">
+                                          <a href="                                                    https://www.dlsite.com/maniax/global-ranking?area=global                              " class="ranking">Peringkat</a>
+            </li>
+            <li class="headerNav-item"><a href="https://www.dlsite.com/maniax/announce/list/day" class="announce">Karya mendatang</a></li>
+            <li class="headerNav-item"><a href="https://www.dlsite.com/maniax/new" class="calendar">Kalender Rilis</a></li>
+
+                                    
+                            </ul>
+        </div>
+      </div>
+      
+    </div></div>
+      </div>
+</header>
+
+
+<script type="text/javascript">
+var loginchecked = document.getCookie('loginchecked');
+
+if (loginchecked & 1) {
+  // ユーザがログイン中の表示
+  $("li#nav_login a").attr("title", "Logout").attr("href", "https://www.dlsite.com/maniax/logout/=/type/member");
+  $("li#nav_login").attr("id", "nav_logout");
+} else {
+  // ユーザがログアウト中の表示
+//  $("li#nav_logout a").attr("title", "Login").attr("href", "https://www.dlsite.com/maniax/login/=/type/member");
+//  $("li#nav_logout").attr("id", "nav_login");
+}
+</script></div><!-- /header --><!-- top_wrapper --><div id="top_wrapper">  
+<ul class="topicpath">
+  <li class="topicpath_item">
+    <a href="https://www.dlsite.com/maniax/">
+      <span>Doujin</span>
+    </a>
+  </li>
+    <li class="topicpath_item">
+    <a>
+      <span>Daftar genre</span>
+    </a>
+  </li>
+  </ul>
+
+<script type="application/ld+json">
+
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Doujin",
+      "item": "https://www.dlsite.com/maniax/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Daftar genre"
+    }
+    
+  ]
+}
+
+</script></div><!-- /top_wrapper --><!-- wrapper --><div id="wrapper" ><!-- main --><div id="main"><!-- main_inner --><div id="main_inner" ><div class="base_title_br clearfix">
+  <h1><span class="original_name">Daftar genre</span></h1>
+</div>
+<div class="versatility_linklist_wrapper">
+      <div class="floor_option_wrap">
+  <div class="option_tab_wrap">
+    <ul class="option_tab">
+            <li class="option_tab_item dropdown_wrap">
+        <a href="https://www.dlsite.com/home/genre/list"><h2>Semua umur</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/home/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/soft/genre/list">Software PC</a></li>
+            <li><a href="https://www.dlsite.com/app/genre/list">Game Smartphone</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="option_tab_item dropdown_wrap selected">
+        <a href="https://www.dlsite.com/maniax/genre/list"><h2>Untuk dewasa (R18)</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/maniax/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/books/genre/list">Komik Dewasa</a></li>
+            <li><a href="https://www.dlsite.com/pro/genre/list">Game bishoujo</a></li>
+            <li><a href="https://www.dlsite.com/appx/genre/list">Game Smartphone</a></li>
+          </ul>
+        </div>
+      </li>
+            <li class="option_tab_item dropdown_wrap">
+        <a href="https://www.dlsite.com/girls/genre/list"><h2>Otome / TL</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/girls/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/girls-pro/genre/list">Komik</a></li>
+            <li><a href="https://www.dlsite.com/girls-drama/genre/list">CD drama</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="option_tab_item dropdown_wrap">
+        <a href="https://www.dlsite.com/bl/genre/list"><h2>BL</h2></a>
+        <div class="floor_option_dropdown">
+          <ul>
+            <li><a href="https://www.dlsite.com/bl/genre/list">Doujin</a></li>
+            <li><a href="https://www.dlsite.com/bl-pro/genre/list">Komik</a></li>
+            <li><a href="https://www.dlsite.com/bl-drama/genre/list">CD drama</a></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+<ul class="option_switch">
+    <li class="option_switch_item selected">
+    <a href="https://www.dlsite.com/maniax/genre/list"><h2>Doujin</h2></a>
+  </li>
+  <li class="option_switch_item">
+    <a href="https://www.dlsite.com/books/genre/list"><h2>Komik Dewasa</h2></a>
+  </li>
+  <li class="option_switch_item">
+    <a href="https://www.dlsite.com/pro/genre/list"><h2>Game bishoujo</h2></a>
+  </li>
+  <li class="option_switch_item">
+    <a href="https://www.dlsite.com/appx/genre/list"><h2>Game Smartphone</h2></a>
+  </li>
+  </ul>
+  
+      <h2 class="versatility_linklist_title">Fokus / Daya Tarik</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/073">Anime<span class="number">(13,112)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/309">Antologi<span class="number">(907)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/497">ASMR<span class="number">(47,480)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/049">Berbusana<span class="number">(31,293)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/312">Berganti pakaian<span class="number">(3,033)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/057">Biasa/Sederhana<span class="number">(4,819)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/496">Binaural<span class="number">(34,516)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/518">Buku Aturan TRPG<span class="number">(153)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/507">Buku Teknik<span class="number">(1,245)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/069">Cairan dalam jumlah besar<span class="number">(28,425)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/061">Depresi<span class="number">(3,655)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/064">Fetish<span class="number">(24,651)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/056">Healing<span class="number">(28,994)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/062">Kaki<span class="number">(5,694)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/070">Klimaks Beruntun<span class="number">(25,655)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/515">Kompilasi<span class="number">(6,705)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/517">Kumpulan Rekaman TRPG<span class="number">(42)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/510">Maker<span class="number">(6,718)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/066">Maniak/Hentai<span class="number">(33,946)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/052">Membakar<span class="number">(3,131)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/055">Mengharukan<span class="number">(5,670)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/050">Mengintip<span class="number">(2,715)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/051">Moe<span class="number">(27,459)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/063">Pantat/Bokong<span class="number">(26,656)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/065">Payudara<span class="number">(89,050)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/068">Pembicaraan kotor<span class="number">(29,377)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/502">Pria protagonis<span class="number">(8,397)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/509">Produk 3D<span class="number">(17,849)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/432">Protagonis Wanita<span class="number">(17,915)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/640">RPGBakin<span class="number">(534)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/058">Semua Bahagia<span class="number">(13,017)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/311">Sentuhan<span class="number">(6,033)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/516">Skenario TRPG<span class="number">(386)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/060">Sudut Pandang Wanita<span class="number">(13,047)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/071">Tampilan penampang melintang<span class="number">(17,838)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/433">Tanpa pembalikan<span class="number">(15,763)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/431">Titik<span class="number">(3,376)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/512">Touhou Project<span class="number">(7,586)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/508">TRPG<span class="number">(5,071)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/513">VTuber<span class="number">(7,415)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/533">戦闘エロ<span class="number">(2,598)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Barang / Peralatan</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/260">Anting/Aksesoris<span class="number">(2,465)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/262">Cambuk/Tali/Lilin<span class="number">(2,507)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/255">Kacamata<span class="number">(7,962)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/258">Kaus kaki<span class="number">(1,601)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/256">Kerah/ Rantai/ Pengekangan<span class="number">(12,569)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/266">Losion<span class="number">(2,782)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/263">Mainan<span class="number">(14,801)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/265">Obat-obatan<span class="number">(4,760)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/257">Peralatan/Benda asing<span class="number">(8,148)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/299">Popok<span class="number">(1,379)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Karakter</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/214">Adik ipar perempuan<span class="number">(2,006)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/275">Adik laki-laki<span class="number">(1,019)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/212">Adik perempuan<span class="number">(12,809)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/210">Anak laki-laki<span class="number">(7,712)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/419">Anak Nakal/Yankee<span class="number">(1,748)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/424">Atasan<span class="number">(1,035)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/411">Atlet Olahraga<span class="number">(2,442)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/276">Ayah<span class="number">(601)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/251">Binatang<span class="number">(4,080)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/225">Dokter wanita<span class="number">(977)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/290">Dominan Keren<span class="number">(681)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/287">Dominan terhadap berhati lemah<span class="number">(117)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/279">Dominan terhadap yang lebih muda<span class="number">(1,722)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/283">Dominan yang sombong<span class="number">(76)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/235">Elf / Peri<span class="number">(6,876)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/317">Gadis Non-manusia / Monster<span class="number">(11,768)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/206">Gadis remaja<span class="number">(40,954)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/240">Gadis Sihir<span class="number">(7,198)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/227">Guru<span class="number">(2,658)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/226">Guru Wanita<span class="number">(6,048)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/415">Gyaru<span class="number">(11,894)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/239">Hantu<span class="number">(1,730)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/269">Heroine Transformasi<span class="number">(8,758)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/231">Host<span class="number">(38)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/213">Ibu<span class="number">(11,161)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/216">Ibu mertua<span class="number">(1,773)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/248">Intelektual<span class="number">(331)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/219">Istri orang lain<span class="number">(24,804)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/416">Jalang<span class="number">(8,703)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/486">Janda<span class="number">(989)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/268">Kakak beradik perempuan<span class="number">(3,874)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/217">Kakak ipar perempuan<span class="number">(1,599)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/274">Kakak laki-laki<span class="number">(832)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/220">Kakak perempuan<span class="number">(22,898)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/315">Kakak Perempuan Kandung<span class="number">(3,055)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/223">Kembar<span class="number">(1,863)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/505">Kunoichi<span class="number">(1,904)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/246">Lamban<span class="number">(1,088)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/209">Lebih tua<span class="number">(8,698)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/237">Malaikat/Iblis<span class="number">(3,817)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/242">Nona Muda<span class="number">(4,539)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/232">OL<span class="number">(5,923)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/412">Orang Asing<span class="number">(1,209)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/221">Orang yang sudah menikah<span class="number">(2,323)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/423">Paman/Mertua<span class="number">(782)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/230">Pegawai Kantoran<span class="number">(480)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/405">Pegulat / Petarung<span class="number">(2,437)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/401">Pekerja Kerah Biru<span class="number">(85)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/293">Pelayan rumah tangga<span class="number">(273)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/409">Penghibur/Idola/Model<span class="number">(6,262)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/278">Penurut(submisif)<span class="number">(197)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/241">Penyihir/Penyihir Wanita<span class="number">(4,868)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/224">Perawat sekolah<span class="number">(592)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/249">Personifikasi<span class="number">(1,419)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/413">Playboy<span class="number">(396)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/284">Polisi/Detektif<span class="number">(1,203)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/233">Prajurit<span class="number">(5,716)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/303">Pria Feminin<span class="number">(10,641)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/208">Puni<span class="number">(4,610)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/215">Putri<span class="number">(2,601)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/234">Ratu/Sang Putri<span class="number">(4,652)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/254">Robot/Android<span class="number">(3,117)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/285">Senior/Junior<span class="number">(6,834)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/211">Shota<span class="number">(15,568)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/282">Submisif keras kepala<span class="number">(595)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/292">Submisif Keren<span class="number">(539)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/289">Submisif Mengundang<span class="number">(962)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/286">Submisif nakal<span class="number">(77)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/291">Submisif Paruh Baya<span class="number">(175)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/506">Succubus/Incubus<span class="number">(8,602)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/222">Teman masa kecil<span class="number">(9,515)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/281">Teman sekelas/Rekan kerja<span class="number">(6,670)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/288">Tuan dan Pelayan<span class="number">(1,750)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/218">Wanita Dewasa<span class="number">(12,764)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/244">Waria<span class="number">(1,317)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/272">Yakuza/Dunia Bawah Tanah<span class="number">(415)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/316">Yandere<span class="number">(2,562)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/243">Youkai<span class="number">(2,867)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/414">Zombi<span class="number">(686)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/660">ダウナー<span class="number">(947)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Kostum / Pakaian / Profesi</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/104">Baju renang sekolah<span class="number">(5,877)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/087">Belenggu<span class="number">(2,549)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/096">Biarawati<span class="number">(3,757)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/088">Bloomers<span class="number">(3,859)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/083">Celana dalam<span class="number">(3,509)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/092">Celemek<span class="number">(1,289)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/319">Dokter<span class="number">(355)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/099">Gadis Kelinci<span class="number">(3,820)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/080">Gadis kuil<span class="number">(4,076)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/107">Garter<span class="number">(638)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/093">Karet<span class="number">(1,789)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/101">Kaus Kaki Panjang<span class="number">(3,275)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/091">Kimono/Yukata<span class="number">(5,436)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/086">Kosplay<span class="number">(7,931)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/100">Leggings<span class="number">(1,077)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/094">Leotard<span class="number">(2,866)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/085">Lolita Gotik<span class="number">(930)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/082">Pakaian dalam<span class="number">(5,806)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/077">Pakaian renang<span class="number">(11,883)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/098">Pelayan wanita<span class="number">(927)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/078">Pembantu Rumah Tangga<span class="number">(11,844)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/079">Perawat<span class="number">(3,163)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/318">Presiden Perusahaan<span class="number">(144)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/111">Pria berpakaian wanita<span class="number">(6,736)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/090">Rok mini<span class="number">(2,092)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/081">Seragam militer<span class="number">(1,180)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/075">Seragam pelaut<span class="number">(11,381)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/105">Setelan<span class="number">(1,620)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/102">Stocking<span class="number">(3,605)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Situasi / Sistem</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/037">Boy's Love<span class="number">(652)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/644">BSS<span class="number">(552)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/032">Cinta Murni<span class="number">(17,241)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/006">Dekadensi/Amoral/Imoral<span class="number">(19,127)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/033">Estetika<span class="number">(1,269)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/016">Fantasi<span class="number">(35,009)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/250">Feminisasi<span class="number">(6,493)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/026">Gaib<span class="number">(2,976)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/046">Harem<span class="number">(13,626)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/019">Horor<span class="number">(3,924)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/526">Jatuh dalam kenikmatan<span class="number">(18,182)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/504">Kakak Perempuan X Anak Lelaki<span class="number">(14,940)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/002">Kantor/Tempat Kerja<span class="number">(4,617)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/008">Kehidupan Sehari-hari<span class="number">(22,908)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/014">Kekasih<span class="number">(11,583)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/024">Kekerasan<span class="number">(2,742)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/443">Kerasukan<span class="number">(1,557)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/301">Kereta<span class="number">(2,707)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/028">Kesenjangan usia<span class="number">(8,044)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/007">Komedi<span class="number">(11,432)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/005">Lelucon<span class="number">(11,410)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/034">Medan Perang<span class="number">(1,401)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/013">Mengharukan<span class="number">(16,999)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/035">Mengompol<span class="number">(10,312)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/004">Mesra/manis<span class="number">(65,473)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/009">Militer<span class="number">(1,348)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/298">Misteri<span class="number">(1,251)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/048">Netorare<span class="number">(29,939)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/302">Netori<span class="number">(14,692)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/441">Nonfiksi / Kisah Nyata<span class="number">(7,509)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/011">Olahraga<span class="number">(2,187)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/003">Outdoor<span class="number">(11,071)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/442">Pembersih Telinga<span class="number">(7,756)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/300">Penelanan<span class="number">(2,951)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/437">Pengalaman Pertama<span class="number">(8,924)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/444">Penghentian Waktu<span class="number">(1,402)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/012">Pertarungan<span class="number">(5,828)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/020">Pertarungan antar Wanita<span class="number">(2,620)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/245">Perubahan Jenis Kelamin (TS)<span class="number">(8,299)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/445">Petrifikasi<span class="number">(887)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/446">Prostitusi/Kencan Berbayar<span class="number">(7,317)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/448">Rayuan<span class="number">(9,573)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/455">Romcom<span class="number">(5,955)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/447">Rumah Bordil/Soapland<span class="number">(6,053)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/017">Sejarah<span class="number">(2,318)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/440">Selingkuh<span class="number">(8,757)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/015">Serius<span class="number">(5,460)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/010">SF<span class="number">(6,361)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/029">Sihir<span class="number">(4,361)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/022">Suspense<span class="number">(1,297)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/027">Teen's Love<span class="number">(727)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/438">Tinggal Bersama<span class="number">(2,553)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/031">Tinggal bersamaan<span class="number">(2,574)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/059">Tsundere<span class="number">(5,067)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/047">Yaoi<span class="number">(287)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/158">Yuri<span class="number">(14,518)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/534">ショタおね<span class="number">(1,501)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/645">スワッピング<span class="number">(155)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/659">マッサージ<span class="number">(1,247)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/643">人格排泄<span class="number">(262)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/664">女性間接触<span class="number">(131)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/529">寝取らせ<span class="number">(2,281)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/661">常識改変<span class="number">(1,307)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/642">感覚遮断<span class="number">(155)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/648">淫紋<span class="number">(757)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/636">添い寝<span class="number">(1,341)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/663">男性間接触<span class="number">(55)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/639">睡眠導入<span class="number">(727)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/530">逆NTR<span class="number">(1,600)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/532">逆アナル<span class="number">(2,958)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Permainan / kecenderungan mesum</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/159">Air Kencing<span class="number">(20,312)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/160">Anal<span class="number">(40,734)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/130">ASI<span class="number">(12,859)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/133">Bertelur<span class="number">(3,072)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/463">Biseksual<span class="number">(44)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/503">Bisikan<span class="number">(17,993)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/126">Bukkake<span class="number">(23,815)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/514">Dukungan Masturbasi<span class="number">(11,812)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/488">Ejakulasi dalam mulut<span class="number">(17,399)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/128">Ejakulasi di dalam<span class="number">(171,799)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/127">Ejakulasi di wajah<span class="number">(9,146)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/501">Ejakulasi Wanita<span class="number">(17,291)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/148">Enema<span class="number">(5,461)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/295">Erotisisme Halus<span class="number">(2,967)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/138">Fellatio<span class="number">(89,925)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/125">Foot Job<span class="number">(9,432)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/119">Gay<span class="number">(4,084)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/153">Gelitik<span class="number">(3,300)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/129">Hamil / Impregnasi<span class="number">(29,257)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/124">Hand Job<span class="number">(33,453)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/118">Lesbian<span class="number">(20,619)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/149">Mempermalukan/Penghinaan<span class="number">(30,934)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/152">Menggoda<span class="number">(11,647)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/527">Merangsang Klitoris<span class="number">(6,166)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/523">Merangsang Puting<span class="number">(13,925)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/142">Mesum<span class="number">(24,785)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/135">Onani<span class="number">(37,706)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/487">Oral Paksa<span class="number">(11,058)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/122">Paizuri<span class="number">(44,306)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/143">Pemaparan umum<span class="number">(17,160)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/137">Pembelengguan seksual<span class="number">(6,605)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/270">Pemberontakan kelas bawah<span class="number">(848)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/131">Pemerahan<span class="number">(5,880)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/146">Pengekangan<span class="number">(22,380)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/144">Penghinaan verbal<span class="number">(24,143)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/500">Penjilatan Telinga<span class="number">(21,268)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/165">Peregangan<span class="number">(3,743)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/117">Permainan penahanan diri<span class="number">(1,197)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/132">Persalinan<span class="number">(6,146)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/325">Perusakan Moral<span class="number">(6,051)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/116">Pesta seks<span class="number">(30,306)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/156">Pria submisif<span class="number">(37,925)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/145">Seks di tempat terbuka<span class="number">(6,545)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/123">Seks konsensual<span class="number">(15,584)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/112">Seks vanila<span class="number">(11,627)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/136">SM<span class="number">(15,472)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/464">Spanking<span class="number">(3,449)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/524">Suara Vulgar Keras<span class="number">(19,353)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/489">Telan Air Mani<span class="number">(9,291)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/162">Tentakel<span class="number">(24,602)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/461">Uretra<span class="number">(1,520)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/155">Voyeurisme<span class="number">(2,405)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/323">Wajah Ahegao<span class="number">(26,058)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/637">キス<span class="number">(4,054)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/641">ゲップ<span class="number">(463)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/646">亀頭責め<span class="number">(652)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/528">本番なし<span class="number">(8,992)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/638">耳ふー<span class="number">(877)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/647">膨乳<span class="number">(528)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">Penampilan / Ciri-ciri fisik</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/181">Beroto<span class="number">(3,283)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/177">Berukuran tinggi<span class="number">(3,993)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/196">Dialek<span class="number">(1,132)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/322">Fimosis<span class="number">(3,070)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/190">Futanari<span class="number">(22,197)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/197">Gadis Tomboy<span class="number">(2,250)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/473">Gemuk/Gendut<span class="number">(2,292)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/321">Kulit Kecoklatan/Suntan<span class="number">(12,001)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/178">Langsing<span class="number">(6,143)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/179">Montok<span class="number">(21,495)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/182">Payudara besar/ Payudara sangat besar<span class="number">(121,792)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/184">Payudara ganda/Payudara besar/Payudara ekstra<span class="number">(2,311)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/183">Payudara kecil/ Payudara sangat kecil<span class="number">(19,900)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/191">Penis besar<span class="number">(8,673)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/193">Perawan<span class="number">(23,872)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/192">Perjaka<span class="number">(5,826)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/186">Perut buncit / Wanita hamil<span class="number">(14,165)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/173">Ponytail<span class="number">(5,954)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/185">Puting/Areola<span class="number">(9,095)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/194">Raksasa<span class="number">(1,664)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/171">Rambut hitam<span class="number">(15,242)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/189">Rambut kemaluan/Rambut ketiak<span class="number">(10,026)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/167">Rambut Panjang<span class="number">(10,605)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/166">Rambut Pendek<span class="number">(8,439)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/170">Rambut Pirang<span class="number">(13,653)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/198">Tanpa ekspresi<span class="number">(2,382)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/176">Telinga binatang<span class="number">(7,700)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/175">Telinga Kucing<span class="number">(4,447)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/188">Tidak ada rambut kemaluan<span class="number">(15,550)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/187">Tsurupeta<span class="number">(11,418)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/174">Twin tail<span class="number">(9,826)</span></a>
+        </li>
+            </ul>
+        <h2 class="versatility_linklist_title">R-18G/Kekejaman</h2>
+  <ul class="versatility_linklist">
+                  <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/204">Darah/Pendarahan<span class="number">(2,850)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/199">Eksentrik<span class="number">(2,647)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/202">Fisting<span class="number">(1,301)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/205">Kegilaan<span class="number">(3,230)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/200">Modifikasi Tubuh Manusia<span class="number">(6,231)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/203">Penetrasi puting<span class="number">(1,738)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/484">Pukulan Perut<span class="number">(2,675)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/313">Ryona<span class="number">(7,821)</span></a>
+        </li>
+                        <li class="versatility_linklist_item">
+                                            <a href="https://www.dlsite.com/maniax/works/genre/=/genre/161">Skatologi<span class="number">(12,657)</span></a>
+        </li>
+            </ul>
+    
+  
+      <div class="contents_bottom">
+  <div class="contents_bottom_inner">
+        <p class="contents_bottom_headline">Tentang DLsite</p>
+    <div class="contents_bottom site_info">
+      <p>DLsite adalah situs pengunduhan konten 2D yang berspesialisasi dalam doujinshi, manga, game bishoujo, dan lainnya.</p>
+      <p>Ada banyak konten untuk pengguna PC dan smartphone!</p>
+      <p>Karya baru ditambahkan setiap hari!</p>
+    </div>
+      </div>
+</div>
+  </div></div><!-- /main_inner --></div><!-- /main --></div><!-- /wrapper --><!-- left --><div id="left" ><div id="left_favorite_fl_module" class="left_module arrow type_search" style="display: none;" data-section_name="left_followlist" data-ga4-ref="left_followlist">
+  <h3 id="slide_follow_list" class="__slide_menu"><span class="slide_title_2 follow_list type_white">Daftar Follow</span></h3>
+  <div class="left_module_content">
+    <ul id="left_favorite_followlist" class="list_content_text"></ul>
+    <div class="left_module_content_inner">
+      <div class="edit_box">
+        <div class="n_edit"><a href="https://www.dlsite.com/maniax/mypage/followlist">Ubah</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="left_favorite_sw_module" class="left_module arrow type_search" style="display: none;" data-section_name="left_searchwords" data-ga4-ref="left_favorite">
+  <h3 id="slide_searchwords" class="__slide_menu"><span class="slide_title_2 save_search type_white">Kondisi Pencarian yang Disave</span></h3>
+  <div class="left_module_content">
+    <ul id="left_favorite_searchwords" class="list_content_text"></ul>
+    <div class="left_module_content_inner">
+      <div class="edit_box">
+        <div class="n_edit">
+          <a href="https://www.dlsite.com/maniax/mypage/mygenre">Ubah</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+//<!CDATA[
+
+(function($){
+    "use strict";
+    var loginchecked = document.getCookie('loginchecked');
+    var sid = document.getCookie('iom_' + dlsite.getLang());
+
+    if (loginchecked === '1' || loginchecked === '3'){
+      $.each([
+        {
+          url:'https://www.dlsite.com/maniax/left/favorite/content/=/type/followlist',
+          html_key: 'FOLLOWLIST_CACHE_HTML',
+          expire_key: 'FOLLOWLIST_CACHE_EXPIRE',
+          $target: $('#left_favorite_followlist'),
+          $container: $('#left_favorite_fl_module'),
+          sid: sid,
+          lang: 'jp'
+        },
+        {
+          url:'https://www.dlsite.com/maniax/left/favorite/content/=/type/searchwords',
+          html_key: 'SEARCHWORDS_CACHE_HTML',
+          expire_key: 'SEARCHWORDS_CACHE_EXPIRE',
+          $target: $('#left_favorite_searchwords'),
+          $container: $('#left_favorite_sw_module'),
+          sid: sid,
+          lang: 'jp'
+        }
+      ], function(i, options){
+          var cache = _.clone($.mygenre_cache, true);
+          cache.init(options);
+          cache.$target.bind('loaded', function(e){
+            if ($(e.target).find('.list_content').length) {
+              cache.$container.show();
+              cache.initializeSlideMenus($(e.target).find('__slide_menu'));
+            }
+          });
+          cache.get();
+      });
+    }
+})(jQuery);
+
+//]]>
+</script>
+  
+<div class="left_module type_search arrow" id="lm_search" data-section_name="left_search" data-ga4-ref="left_search">
+  <h3>Cari Karya Doujin</h3>
+
+  <div class="left_module_content">
+
+    <div class="list_content">
+      <ul class="list_content_text type-icon">
+                  <li class="list_content_text_item"><a class="coin" href="https://www.dlsite.com/maniax/works/lowprice/=/order/review_d">Di bawah 500 yen</a></li>
+          <li class="list_content_text_item"><a class="free" href="https://www.dlsite.com/maniax/fsr/=/work_category/doujin/is_free/1/exclude_work_type/vcm/order/release_d/per_page/100">Karya gratis</a></li>
+                      <li class="list_content_text_item"><a class="minhon" href="https://www.dlsite.com/maniax/works/translation">Ayo Menerjemahkan Bersama!</a></li>
+              </ul>
+    </div>
+
+    <div id="slide_worktype" class="list_head"><h4><span class="slide_title">Format Karya </span></h4></div>
+    <div class="list_content">
+      <ul class="list_content_text">
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type_category/game/work_category/doujin/from/left_pain.work_type">Game</a>
+          <ul class="list_content_indent">
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/RPG/work_category/doujin/from/left_pain.work_type">Role Playing</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/ACN/work_category/doujin/from/left_pain.work_type">Aksi</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/SLN/work_category/doujin/from/left_pain.work_type">Simulasi</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/ADV/work_category/doujin/from/left_pain.work_type">Petualangan</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/STG/work_category/doujin/from/left_pain.work_type">Shooting</a></li>
+            <li class="list_text_indent"><a href="https://www.dlsite.com/maniax/fsr/=/work_type%5B0%5D/DNV/work_type%5B1%5D/QIZ/work_type%5B2%5D/ETC/work_type%5B3%5D/TBL/work_type%5B4%5D/TYP/work_type%5B5%5D/PZL/work_category/doujin/from/left_pain.work_type">Game Lainnya</a></li>
+          </ul>
+        </li>
+
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/MNG/work_category/doujin/from/left_pain.work_type">Manga</a></li>
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/ICG/work_category/doujin/from/left_pain.work_type">CG / Ilustrasi</a></li>
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/MOV/work_category/doujin/from/left_pain.work_type">Karya Video</a></li>
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/work_type/SOU/work_category/doujin/from/left_pain.work_type">Suara / ASMR</a></li>
+                
+      </ul>
+      <div class="link_list_item"><a href="https://www.dlsite.com/maniax/worktype/list">Cari format Karya lain</a></div>
+    </div>
+
+    <div id="slide_keyword" class="list_head"><h4><span class="slide_title">Genre</span></h4></div>
+    <div class="list_content">
+      <ul class="list_content_text clearfix">
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/048">Netorare <span>(29939)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/129">Hamil / Impregnasi <span>(29257)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/156">Pria Submisif <span>(37925)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/190">Futanari <span>(22197)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/303">Pria Feminin <span>(10641)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/496">Binaural <span>(34516)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/325">Perusakan Moral <span>(6051)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/143">Pemaparan Umum <span>(17160)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/118">Lesbian / Antar wanita <span>(20619)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/162">Tentakel <span>(24602)</span></a></li>
+                <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/works/genre/=/genre/317">Gadis monster <span>(11768)</span></a></li>
+              </ul>
+      <div class="link_list_item"><a href="https://www.dlsite.com/maniax/genre/list">Cari genre lain</a></div>
+    </div>
+
+    <div id="slide_event" class="list_head"><h4><span class="slide_title">Acara</span></h4></div>
+    <div class="list_content">
+      <ul class="list_content_text">
+        <li class="list_content_text_item"><a href="https://www.dlsite.com/maniax/fsr/=/ana_flg/all/options/C109/from/icon.work">Comiket 109</a></li>
+      </ul>
+    </div>
+
+    <div class="list_content_border">
+      <div class="list_head">
+        <h4>Kategori penjualan lainnya</h4>
+      </div>
+      <ul class="link_list">
+        <li class="link_list_item"><a href="https://www.dlsite.com/home/">Karya untuk semua usia</a></li>
+        <li class="link_list_item"><a href="https://www.dlsite.com/girls/">Ke Karya untuk Wanita</a></li>
+      </ul>
+    </div>
+
+  </div>
+</div></div><!-- /left --><!-- footer --><div id="footer" data-ga4-ref="footer"><div class="pagetop_block" data-ga4-ref="to_top_button">
+  <p class="pagetop"><a href="#header">Kembali ke atas</a></p>
+</div>
+<div class="footer_floor_nav">
+<ul class="floor_list">
+  <li class="floor_list_item"><a href="https://www.dlsite.com">Teratas dari keseluruhan</a></li>
+            <li class="floor_list_item"><a href="https://www.dlsite.com/maniax/">Doujin</a></li>
+      <li class="floor_list_item"><a href="https://www.dlsite.com/books/">Komik Dewasa</a></li>
+      <li class="floor_list_item"><a href="https://www.dlsite.com/pro/">Game bishoujo</a></li>
+      <li class="floor_list_item"><a href="https://www.dlsite.com/appx/">Game Smartphone</a></li>
+              <li class="floor_list_item sp_switch"><a id="_touch_link" href="https://www.dlsite.com/maniax-touch/genre/list/=/locale/id_ID" data-platform="touch">Ke DLsite versi smartphone</a></li>
+  </ul>
+</div>
+
+
+
+
+<div class="footer_section">
+  <div class="footer_section_inner">
+    <div class="link_list_wrap">
+      <div class="link_list_box col_2">
+                <div class="label">Tentang DLsite</div>
+                <ul class="link_list">
+          <li class="link_list_item"><a rel="noopener" href="https://www.eisys.co.jp/company/information_en" target="_blank">Profil Perusahaan</a></li>
+          <li class="link_list_item"><a rel="noopener" href="https://www.eisys.co.jp/recruit" target="_blank">Informasi Lowongan Kerja</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/user/regulations">Syarat dan Ketentuan</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/law">UU Transaksi Komersial Tertentu</a></li>
+                              <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/settlement">Notasi berdasarkan UU Penyelesaian Dana</a></li>
+                    <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/privacy">Tentang Penanganan Data Pribadi</a></li>
+                    <li class="link_list_item"><a href="https://www.eisys.co.jp/cookie/policy" rel="noopener" target="_blank">Pengumuman Peraturan Pengiriman Eksternal</a></li>
+                    <li class="link_list_item"><a href="https://www.dlsite.com/maniax/mosaic">Kebijakan Kepatuhan</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/copy">Hak Cipta dan Akses Tidak Sah</a></li>
+          <li class="link_list_item"><a href="https://2nd-rtl.com/en/policy/customer-abuse/" target="_blank" rel="noopener noreferrer">Pedoman Penanganan Pelecehan oleh Pelanggan</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/banners">Tentang Tautan</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/sitemap">Peta Situs</a></li>
+                    <li class="link_list_item"><a href="https://www.dlsite.com/maniax/otherinformation">Informasi Lainnya</a></li>
+                  </ul>
+      </div>
+      <div class="link_list_box">
+        <div class="label">Bantuan & Panduan</div>
+        <ul class="link_list">
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/welcome">Untuk pengguna pertama kali</a></li>
+          <li class="link_list_item"><a rel="noopener" href="https://cs.dlsite.com/hc/en-us" target="_blank">FAQ</a></li>
+          <li class="link_list_item"><a href="https://cs.dlsite.com/hc/en-us/requests/new?ticket_form_id=1500000429921">Permintaan Karya </a></li>
+        </ul>
+      </div>
+      <div class="link_list_box">
+                <div class="label">Layanan DLsite</div>
+                <ul class="link_list">
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/circle/invite"target="_blank" rel="noopener">Untuk yang menginginkan penjualan Karya</a></li>
+          <li class="link_list_item"><a rel="noopener" target="_blank" href="https://min-hon.net/en/">Ayo Menerjemahkan Bersama!</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/affiliate">Afiliasi</a></li>
+          <li class="link_list_item"><a href="/maniax/mypage/setting/mail">Majalah Email</a></li>
+          <li class="link_list_item"><a rel="noopener" href="https://play.dlsite.com/ja" target="_blank">Penampil Web - DLsite Play</a></li>
+          <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/dlnest">Klien PC DLsite Nest</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer_section_inner payment">
+    <div class="label">Pembayaran & Poin</div>
+    <div class="footer_payment_box">
+      <ul class="link_list">
+        <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/payment">Metode Pembayaran</a></li>
+        <li class="link_list_item"><a href="https://www.dlsite.com/maniax/mypage/aboutpoint">Tentang Poin</a></li>
+        <li class="link_list_item"><a href="https://www.dlsite.com/maniax/guide/payment#link_point">Cara membeli poin</a></li>
+      </ul>
+            <a href="https://www.dlsite.com/maniax/guide/payment" class="footer_payment_img">
+        <div class="img_lists">
+                    <div class="img_list_item">
+            <p class="img_list_text">Kartu kredit</p>
+            <div class="img_list">
+                            <img loading="lazy" src="/modpub/images/web/common/payment/logo_v.png" alt="">
+                                          <img loading="lazy" src="/modpub/images/web/common/payment/logo_jcb.png" alt="JCB">
+            </div>
+          </div>
+          <div class="img_list_item">
+            <p class="img_list_text">Konbini Jepang / Bank Internet</p>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_lawson.png" alt="Lawson">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_familymart.png" alt="Familymart">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_payeasy.png" alt="Pay-easy">
+            </div>
+          </div>
+          <div class="img_list_item">
+            <p class="img_list_text">Uang Elektronik</p>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_redy.png" alt="Rakuten Edy">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_bitcash.png" alt="BitCash">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_famipay.png" alt="FamiPay">
+            </div>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_webmoney.png" alt="WebMoney">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_paypay.png" alt="PayPay">
+            </div>
+          </div>
+          <div class="img_list_item">
+            <p class="img_list_text">Pascabayar</p>
+            <div class="img_list">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_paidy.png" alt="paidy">
+              <img loading="lazy" src="/modpub/images/web/common/payment/logo_atone.png" alt="atone">
+            </div>
+                      </div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="footer_section_inner sns">
+            <div class="link_list_wrap">
+      <div class="link_list_box">
+        <div class="label">X(Twitter)</div>
+        <ul class="footer_sns">
+          <li class="footer_sns_item"><a rel="noopener" href="https://x.com/DLsite_ID" target="_blank" class="twitter_all_id">Indonesia</a></li>
+          <li class="footer_sns_item"><a rel="noopener" href="https://x.com/DLsiteGlobal" target="_blank" class="twitter_all_en">ALL</a></li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    <div class="footer_section_inner recruit">
+    <div class="label">Informasi Karir(Rekrutmen untuk Grup Perusahaan)</div>
+    <template data-vue-component="footer-recruit-links"></template>
+        <a rel="noopener" href="https://www.eisys.co.jp/recruit" class="recruit_more" target="_blank">Ke Halaman Lowongan Kerja</a>
+      </div>
+  </div>
+<div id="copyright">
+  <div class="container clearfix">
+    <div id="system">Browser yang Direkomendasikan: Versi terbaru Microsoft Edge, Safari, Chrome, Firefox (JavaScript/Cookie diaktifkan)</div>
+    <p>&copy; DLsite</p>
+  </div>
+</div>
+
+<div data-vue-component="thumb-img-popup-in-swiper"></div>
+<div data-vue-component="thumb-img-popup-in-swiper-v2"></div></div><!-- /footer --></div><!-- /container --><div data-vue-component="myrate-dialog" v-cloak></div><!-- script_footer -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "DLsite",
+  "alternateName": "DLsite",
+  "url": "https://www.dlsite.com/"
+}
+</script>
+
+
+<script type="text/javascript" src="/vue/js/pc/vendor.js?cdn_cache=1&v=0.1.2&_=1798620914"></script>
+<script type="text/javascript" src="/vue/js/pc/app.js?cdn_cache=1&v=0.1.2&_=1798620914"></script>
+
+<script type="module" src="/vue/js/main.js"></script>
+
+
+<style>
+div.measure_tag {
+  height: 0 !important;
+  width: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  margin-top: -10000px;
+  margin-left: -10000px;
+  float: left;
+}
+</style>
+
+<div class="measure_tag"></div><!-- /script_footer --><script type="text/javascript">var contents = {"impression":[],"time":1.3828277587890625e-5};</script></body></html>

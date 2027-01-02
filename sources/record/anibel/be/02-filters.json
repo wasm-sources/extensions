@@ -1,0 +1,48 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 2059046293769507394
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Стан",
+   "values": [
+    "Усе",
+    "Выпускаецца",
+    "Завершана"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Тып",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Манга",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Манхва",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Манхуа",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798822934028
+}

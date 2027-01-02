@@ -1,0 +1,1228 @@
+<!DOCTYPE html><html lang="tr" prefix="og: https://ogp.me/ns#"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script>(function(){
+    // Yetişkin site: "Özel Seriler" modu kaldırıldı. Eski çereze (holy_pm=1) takılı kalan
+    // okuyucular hiç seri göremiyordu → çerezi SİL + .holy-pm-on sınıfını KALDIR (herkes görür).
+    try { document.documentElement.classList.remove('holy-pm-on'); document.cookie='holy_pm=0;path=/;max-age=0;SameSite=Lax'; } catch(e){}
+    function syncBtns(on){
+        document.querySelectorAll('.holy-pm-toggle').forEach(function(b){
+            b.classList.toggle('active', on); b.setAttribute('aria-pressed', on?'true':'false');
+        });
+    }
+    window.holyPMEmptyScan = function(){
+        var on = document.documentElement.classList.contains('holy-pm-on');
+        document.querySelectorAll('.holy-grid-layout').forEach(function(grid){
+            var note = grid.querySelector('.holy-pm-empty');
+            if(!note){ note = document.createElement('div'); note.className='holy-pm-empty'; note.textContent='Şu an gösterilecek özel seri yok.'; grid.appendChild(note); }
+            var cards = grid.querySelectorAll('[data-holy-private]');
+            var anyPriv = false; cards.forEach(function(c){ if(c.getAttribute('data-holy-private')==='1') anyPriv = true; });
+            note.classList.toggle('pm-show', on && !anyPriv && cards.length>0);
+        });
+    };
+    window.holyTogglePM = function(){
+        var on = !document.documentElement.classList.contains('holy-pm-on');
+        document.documentElement.classList.toggle('holy-pm-on', on);
+        try { document.cookie = 'holy_pm=' + (on?'1':'0') + ';path=/;max-age=' + (on?31536000:0) + ';SameSite=Lax'; } catch(e){}
+        // Bir seri/bölüm sayfasındaysak ve yeni mod seriyle uyuşmuyorsa → anasayfaya
+        // (özel seri okurken modu kapatınca okumaya devam edemez; tersi de geçerli)
+        if (typeof window.holySeriesPrivate !== 'undefined' &&
+            ((window.holySeriesPrivate && !on) || (!window.holySeriesPrivate && on))) {
+            window.location.replace('https://holyscans.com.tr/');
+            return;
+        }
+        syncBtns(on);
+        if (window.holyPMEmptyScan) window.holyPMEmptyScan();
+        // Yeni görünür olan haftalık trend slider'ını başlat (gizliyken ölçülemiyordu)
+        if (window.holyInitVisibleSliders) setTimeout(window.holyInitVisibleSliders, 30);
+    };
+    document.addEventListener('DOMContentLoaded', function(){
+        var on = document.documentElement.classList.contains('holy-pm-on');
+        syncBtns(on);
+        if (window.holyPMEmptyScan) window.holyPMEmptyScan();
+    });
+})();</script>
+<style>/* Header "Özel Seriler" tuşu (logonun sağında, tüm cihazlarda) */
+.holy-pm-toggle{display:inline-flex;align-items:center;gap:7px;background:#1e1e1e;border:1px solid #333;color:#aaa;
+    font-family:inherit;font-weight:700;font-size:13px;padding:8px 14px;border-radius:30px;cursor:pointer;
+    transition:.22s;white-space:nowrap;line-height:1;}
+.holy-pm-toggle i{font-size:13px;color:#888;transition:.22s;}
+.holy-pm-toggle:hover{border-color:#555;color:#fff;}
+.holy-pm-toggle:hover i{color:#bbb;}
+.holy-pm-toggle.active{background:linear-gradient(135deg,#d32f2f,#8e1616);border-color:#d32f2f;color:#fff;
+    box-shadow:0 0 16px -3px #d32f2f;}
+.holy-pm-toggle.active i{color:#fff;}
+@media (max-width:600px){
+    .holy-pm-toggle{padding:7px 11px;gap:6px;font-size:12px;}
+    .holy-pm-toggle-txt{display:inline;}   /* mobilde de "Özel Seriler" yazısı görünsün (PC ile aynı) */
+    .holy-pm-toggle i{font-size:13px;}
+}
+@media (max-width:360px){
+    /* Çok dar ekranda taşmayı önle: yazı kalsın, boşlukları kıs */
+    .holy-pm-toggle{padding:6px 9px;font-size:11px;}
+}
+/* Yetişkin site: özel mod kaldırıldı → NORMAL kartlar (data-holy-private="0") ASLA gizlenmez (bug buydu).
+   Boş kalan özel KALINTI kapsayıcıları (data-holy-private="1") her zaman gizli (slider/sidebar boş hero vb.);
+   "Özel Seriler" tuşu + boş-durum notu da gizli. */
+[data-holy-private="1"]{display:none !important;}
+.holy-pm-toggle{display:none !important;}
+.holy-pm-empty{display:none !important;}</style>
+<script id="google_gtagjs-js-consent-mode-data-layer">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500});
+window._googlesitekitConsentCategoryMap = {"statistics":["analytics_storage"],"marketing":["ad_storage","ad_user_data","ad_personalization"],"functional":["functionality_storage","security_storage"],"preferences":["personalization_storage"]};
+window._googlesitekitConsents = {"ad_personalization":"denied","ad_storage":"denied","ad_user_data":"denied","analytics_storage":"denied","functionality_storage":"denied","security_storage":"denied","personalization_storage":"denied","region":["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],"wait_for_update":500};</script>
+<script>window.koko_analytics = {"url":"https:\/\/holyscans.com.tr\/","site_url":"https:\/\/holyscans.com.tr","post_id":0,"path":"\/manga\/","method":"cookie","use_cookie":true};</script>
+<title>Tüm Seriler - Türkçe Manga ve Webtoon Arşivi - HolyScans</title><meta name="description" content="HolyScans&#039;te yayınlanan tüm manga ve webtoon serilerini keşfet. Türe ve duruma göre filtrele, en yeni bölümleri Türkçe oku."/><meta name="robots" content="follow, index"/><link rel="canonical" href="https://holyscans.com.tr/manga/" /><link href="https://holyscans.com.tr/manga/page/2/" rel="next"><meta property="og:locale" content="tr_TR" /><meta property="og:type" content="article" /><meta property="og:title" content="Tüm Seriler - Türkçe Manga ve Webtoon Arşivi - HolyScans" /><meta property="og:description" content="HolyScans&#039;te yayınlanan tüm manga ve webtoon serilerini keşfet. Türe ve duruma göre filtrele, en yeni bölümleri Türkçe oku." /><meta property="og:url" content="https://holyscans.com.tr/manga/" /><meta property="og:site_name" content="HolyScans" /><meta property="og:image" content="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image.png" /><meta property="og:image:secure_url" content="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image.png" /><meta property="og:image:width" content="512" /><meta property="og:image:height" content="512" /><meta property="og:image:type" content="image/png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Tüm Seriler - Türkçe Manga ve Webtoon Arşivi - HolyScans" /><meta name="twitter:description" content="HolyScans&#039;te yayınlanan tüm manga ve webtoon serilerini keşfet. Türe ve duruma göre filtrele, en yeni bölümleri Türkçe oku." /><meta name="twitter:image" content="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image.png" />
+<script type="application/ld+json" class="rank-math-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://holyscans.com.tr/#organization","name":"HolyScans"},{"@type":"WebSite","@id":"https://holyscans.com.tr/#website","url":"https://holyscans.com.tr","name":"HolyScans","publisher":{"@id":"https://holyscans.com.tr/#organization"},"inLanguage":"tr"},{"@type":"CollectionPage","@id":"https://holyscans.com.tr/manga/#webpage","url":"https://holyscans.com.tr/manga/","name":"T\u00fcm Seriler - T\u00fcrk\u00e7e Manga ve Webtoon Ar\u015fivi - HolyScans","isPartOf":{"@id":"https://holyscans.com.tr/#website"},"inLanguage":"tr"},{"@type":"BreadcrumbList","@id":"https://holyscans.com.tr/#holy-breadcrumb","itemListElement":[{"@type":"ListItem","position":"1","name":"Anasayfa","item":"https://holyscans.com.tr/"},{"@type":"ListItem","position":"2","name":"Seriler"}]}]}</script><link rel='dns-prefetch' href='//www.googletagmanager.com' /><link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<style id="wp-img-auto-sizes-contain-inline-css">img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */</style> 
+<style id="wp-block-library-inline-css">:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */</style>
+<style id="classic-theme-styles-inline-css">/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */</style><style id="global-styles-inline-css">:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */</style><style id="jetpack-stats-inline-css">img#wpstats{display:none}
+/*# sourceURL=jetpack-stats-inline-css */</style><link rel='stylesheet' id='holyscans-style-css' href='https://holyscans.com.tr/wp-content/themes/HolyTemaV12/style.css?ver=12.9.2' media='all' /><link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?ver=6.4.0" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?ver=6.4.0"></noscript>
+<script id="jquery-core-js" src="https://holyscans.com.tr/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://holyscans.com.tr/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=AW-1477003306" async></script>
+<script id="google_gtagjs-js-after">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "AW-1477003306");
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after</script><link rel="https://api.w.org/" href="https://holyscans.com.tr/wp-json/" /><meta name="generator" content="Site Kit by Google 1.191.0" /><style id="holy-founder-style">.holy-founder-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,0.30);font-weight:800;font-size:10px;letter-spacing:.5px;padding:2px 8px;border-radius:20px;vertical-align:middle;text-transform:uppercase;line-height:1.4;border:1px solid currentColor;text-shadow:0 0 6px currentColor;}.holy-founder-tag i{font-size:9px;}</style><link rel="icon" href="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image-32x32.png" sizes="32x32" /><link rel="icon" href="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image-192x192.png" sizes="192x192" /><link rel="apple-touch-icon" href="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image-180x180.png" /><meta name="msapplication-TileImage" content="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-cropped-image-270x270.png" />
+<style>.search-modal { 
+            display: none; position: fixed; z-index: 10001; 
+            left: 0; top: 0; width: 100%; height: 100%; 
+            background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            align-items: center; justify-content: center;
+        }
+        .search-modal-content { background: transparent; width: 90%; max-width: 600px; text-align: center; color: #fff; position: relative; }
+        .modal-search-form input[type="search"] {
+            width: 100%; background: transparent; border: none; border-bottom: 2px solid rgba(211, 47, 47, 0.3);
+            font-size: 24px; font-weight: 700; color: #fff; padding: 10px 0; text-align: center; outline: none;
+        }
+        .modal-search-form input[type="search"]:focus { border-bottom-color: #d32f2f; }
+        .close-search { position: absolute; top: -70px; right: 0; color: #fff; font-size: 40px; cursor: pointer; transition: 0.3s; }
+        
+        .holy-search-results {
+            max-height: 45vh; overflow-y: auto; background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px; margin-top: 20px; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .holy-live-result-item { display: flex; align-items: center; gap: 15px; padding: 10px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); text-align: left; }
+        .holy-live-result-item img { width: 40px; height: 55px; object-fit: cover; border-radius: 4px; }
+        @keyframes holyPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(211, 47, 47, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+        }
+
+        @media (min-width: 1201px) {
+            .holy-mobile-nav-box { display: none !important; }
+        }
+
+        @media (max-width: 1200px) {
+            .desktop-only { display: none !important; }
+            .holy-logo .text-logo { font-size: 14px; }
+            
+            .holy-mobile-nav-box {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+                gap: 15px !important;
+            }
+        }
+
+        /* VIP menü linki — altın vurgulu */
+        .holy-vip-nav-link, .holy-vip-nav-link i { color: #f0c040 !important; font-weight: 700 !important; }
+        .holy-vip-nav-link:hover, .holy-vip-nav-link:hover i { color: #ffd966 !important; }
+
+        /* Coin bakiye rozeti (header) */
+        .holy-coin-balance-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(232,185,58,0.12); border: 1px solid rgba(232,185,58,0.35); color: #f0c040 !important; font-weight: 700; font-size: 13px; padding: 7px 13px; border-radius: 20px; text-decoration: none; white-space: nowrap; transition: .2s; }
+        .holy-coin-balance-badge:hover { background: rgba(232,185,58,0.2); color: #ffd966 !important; }
+        .holy-coin-balance-badge i { font-size: 12px; }
+        .holy-coin-balance-badge-mobile { display: inline-flex; align-items: center; gap: 4px; background: rgba(232,185,58,0.12); border: 1px solid rgba(232,185,58,0.35); color: #f0c040 !important; font-weight: 700; font-size: 12px; padding: 0 11px; height: 38px; border-radius: 19px; text-decoration: none; white-space: nowrap; flex-shrink: 0; }</style></head><body class="archive post-type-archive post-type-archive-manga wp-custom-logo wp-theme-HolyTemaV12"><header class="holy-header"><div class="holy-container container"><div style="display: flex; align-items: center; gap: 10px;"><div class="holy-logo">
+<a href="https://holyscans.com.tr/" aria-label="Anasayfa">
+<img src="https://holyscans.com.tr/wp-content/uploads/2026/06/cropped-image-294x300.png" width="294" height="300" class="custom-logo" alt="HolyScans" decoding="async">
+</a></div></div><nav class="holy-nav desktop-only" aria-label="Ana Menü"><ul class="holy-menu"><li class="holy-nav-home"><a href="https://holyscans.com.tr/">Anasayfa</a></li><li class="holy-nav-series"><a href="https://holyscans.com.tr/manga/">Seriler</a></li><li class="holy-nav-collections"><a href="https://holyscans.com.tr/koleksiyonlar/"><i class="fa-solid fa-layer-group"></i> Koleksiyonlar</a></li><li class="holy-nav-community"><a href="https://holyscans.com.tr/topluluk/"><i class="fa-solid fa-users"></i> Topluluk</a></li><li class="holy-nav-vip"><a href="https://holyscans.com.tr/vip/" class="holy-vip-nav-link"><i class="fa-solid fa-crown"></i> VIP</a></li><li class="holy-nav-coin"><a href="https://holyscans.com.tr/coin/"><i class="fa-solid fa-coins"></i> Coin</a></li><li class="holy-nav-social"><a href="https://holyscans.com.tr/sosyal-medya/"><i class="fa-solid fa-share-nodes"></i> Sosyal Medya</a></li></ul></nav><div class="holy-actions desktop-only">
+<button class="search-icon-btn" onclick="openSearch()" aria-label="Ara"><i class="fa-solid fa-magnifying-glass"></i></button>
+<a href="https://holyscans.com.tr/giris/" class="login-text">Giriş Yap</a></div><div class="mobile-toggle holy-mobile-nav-box">
+<button onclick="openSearch()" aria-label="Ara" style="background: #1a1a1a; border: 1px solid #333; color: #fff; font-size: 16px; cursor: pointer; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; margin: 0;">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+<button class="hamburger-btn" onclick="toggleMobileOverlay()" aria-label="Menüyü aç" style="position: relative; background: transparent; border: none; color: #fff; font-size: 26px; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0;">
+<i class="fa-solid fa-bars"></i>
+<span class="mobile-notif-dot" style="display:none; position: absolute; top: -2px; right: -4px; width: 12px; height: 12px; background: #d32f2f; border-radius: 50%; border: 2px solid #1a1a1a; animation: holyPulse 2s infinite;"></span>
+</button></div></div></header><div id="mobileOverlay" class="mobile-overlay">
+<button class="close-overlay" onclick="toggleMobileOverlay()" aria-label="Menüyü kapat"><i class="fa-solid fa-xmark"></i></button><div class="mobile-overlay-content"><nav class="mobile-nav-links">
+<a href="https://holyscans.com.tr/" class="m-link"><i class="fa-solid fa-house"></i> Anasayfa</a>
+<a href="https://holyscans.com.tr/manga/" class="m-link"><i class="fa-solid fa-book-open"></i> Seriler</a>
+<a href="https://holyscans.com.tr/koleksiyonlar/" class="m-link"><i class="fa-solid fa-layer-group"></i> Koleksiyonlar</a>
+<a href="https://holyscans.com.tr/topluluk/" class="m-link"><i class="fa-solid fa-users"></i> Topluluk</a>
+<a href="https://holyscans.com.tr/vip/" class="m-link holy-vip-nav-link"><i class="fa-solid fa-crown"></i> VIP</a>
+<a href="https://holyscans.com.tr/coin/" class="m-link"><i class="fa-solid fa-coins"></i> Coin</a>
+<a href="https://holyscans.com.tr/giris/" class="m-link"><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</a>
+<a href="https://holyscans.com.tr/sosyal-medya/" class="m-link"><i class="fa-solid fa-share-nodes"></i> Sosyal Medya</a>
+<a href="https://holyscans.com.tr/kurallar/" class="m-link"><i class="fa-solid fa-scroll"></i> Kurallar</a></nav></div></div><div id="searchModal" class="search-modal"><div class="search-modal-content">
+<button type="button" class="close-search" onclick="closeSearch()" aria-label="Aramayı kapat">&times;</button><form role="search" method="get" action="https://holyscans.com.tr/" class="modal-search-form">
+<input type="hidden" name="post_type" value="manga">
+<input type="search" name="s" class="holy-live-search" id="mainSearchInput" placeholder="Neyi okumak istersin?" autocomplete="off"></form><div class="holy-search-results" style="display:none;"></div></div></div><script>var holySearchOpener = null;
+    function openSearch() {
+        holySearchOpener = document.activeElement; // F29: kapanınca odağı buraya geri ver
+        document.getElementById('searchModal').style.display = 'flex';
+        setTimeout(() => { document.getElementById('mainSearchInput').focus(); }, 100);
+    }
+    function closeSearch() {
+        document.getElementById('searchModal').style.display = 'none';
+        if (holySearchOpener && typeof holySearchOpener.focus === 'function') holySearchOpener.focus();
+    }
+    window.onclick = function(e) { if (e.target == document.getElementById('searchModal')) closeSearch(); }
+
+    // F29 (2026-09-19): Escape ile arama modalı/dropdown'ları kapat, odağı
+    // tetikleyici düğmeye geri ver (klavye kullanıcıları için önceden hiç yoktu).
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var modal = document.getElementById('searchModal');
+        if (modal && modal.style.display === 'flex') { closeSearch(); return; }
+        var dropdown = document.getElementById('dropdownList');
+        if (dropdown && dropdown.classList.contains('show-menu')) {
+            dropdown.classList.remove('show-menu');
+            var avatarBtn = document.querySelector('.profile-avatar');
+            if (avatarBtn) avatarBtn.focus();
+            return;
+        }
+        var notifDd = document.getElementById('holyNotifDropdown');
+        if (notifDd && notifDd.classList.contains('show-menu')) {
+            notifDd.classList.remove('show-menu');
+            var bellBtn = document.querySelector('.holy-notif-bell');
+            if (bellBtn) bellBtn.focus();
+        }
+    });
+
+    jQuery(document).ready(function($) {
+        $('.holy-live-search').on('input', function() {
+            var input = $(this), keyword = input.val(), resultsBox = $('.holy-search-results');
+            if(keyword.length >= 2) {
+                resultsBox.html('<div style="padding:15px; color:#aaa; text-align:center;"><i class="fa-solid fa-circle-notch fa-spin"></i> Aranıyor...</div>').show();
+                $.post(holy_ajax_vars.ajax_url, { action: 'holy_live_search', keyword: keyword }, function(res) {
+                    if(res.success) resultsBox.html(res.data).show();
+                    else resultsBox.html('<div style="padding:15px; color:#aaa; text-align:center;">Sonuç bulunamadı.</div>').show();
+                });
+            } else resultsBox.hide().empty();
+        });
+    });
+    function toggleUserMenu() {
+        const dropdown = document.getElementById('dropdownList');
+        if (dropdown) dropdown.classList.toggle('show-menu');
+        const notifDd = document.getElementById('holyNotifDropdown');
+        if (notifDd) notifDd.classList.remove('show-menu');
+    }
+
+    // Bildirim zili önizleme dropdown'ı (Holy V2 header — zil arama ikonunun yanında)
+    function toggleNotifDropdown() {
+        const notifDd = document.getElementById('holyNotifDropdown');
+        if (notifDd) notifDd.classList.toggle('show-menu');
+        const dropdown = document.getElementById('dropdownList');
+        if (dropdown) dropdown.classList.remove('show-menu');
+    }
+    // "Tümünü Okundu Say" (önizleme) — dropdown açık kalır, sadece unread vurguları
+    // + zildeki nokta kalkar. Tam liste (page-profile.php) kendi markAllRead()'ini kullanır.
+    function holyMarkAllNotifsRead(event) {
+        if (event) event.preventDefault();
+        document.querySelectorAll('.holy-notif-prev-item.unread').forEach(el => el.classList.remove('unread'));
+        document.querySelectorAll('.holy-notif-bell-dot').forEach(el => el.style.display = 'none');
+        if (typeof jQuery !== 'undefined' && typeof holy_ajax_vars !== 'undefined') {
+            jQuery.post(holy_ajax_vars.ajax_url, { action: 'mark_notifications_read', nonce: holy_ajax_vars.nonce });
+        }
+    }
+    // Tek bildirimi okundu işaretle + hedefe git — hem tam liste hem header zil önizlemesi.
+    // (page-profile.php de kendi kopyasını tanımlar; o sayfada sonuncu — kendisininki — kazanır.)
+    function readNotifAndRedirect(btn, mangaId, chapterId, redirectUrl, isPrivate) {
+        if (redirectUrl === '#' || !redirectUrl) return;
+        if (isPrivate) {
+            try {
+                document.cookie = 'holy_pm=1;path=/;max-age=31536000;SameSite=Lax';
+                document.documentElement.classList.add('holy-pm-on');
+            } catch (e) {}
+        }
+        if (typeof jQuery !== 'undefined') {
+            jQuery(btn).closest('.notif-item, .holy-notif-prev-item').removeClass('unread');
+        }
+        var ajaxUrl = (typeof holy_ajax_vars !== 'undefined' && holy_ajax_vars.ajax_url) ? holy_ajax_vars.ajax_url : '/wp-admin/admin-ajax.php';
+        if (typeof jQuery !== 'undefined') {
+            jQuery.ajax({
+                url: ajaxUrl, type: 'POST',
+                data: { action: 'holy_mark_single_notif_read', manga_id: mangaId, chapter_id: chapterId, nonce: (typeof holy_ajax_vars !== 'undefined' && holy_ajax_vars.nonce) ? holy_ajax_vars.nonce : '' },
+                complete: function() { window.location.href = redirectUrl; }
+            });
+        } else {
+            window.location.href = redirectUrl;
+        }
+    }
+
+    function toggleMobileOverlay() {
+        const overlay = document.getElementById('mobileOverlay');
+        if (overlay) {
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : 'auto';
+            if(overlay.classList.contains('active')){
+                jQuery('.mobile-notif-dot').hide();
+            }
+        }
+    }
+
+    window.addEventListener('click', function(e) {
+        if (!e.target.closest('.user-dropdown')) {
+            const dropdown = document.getElementById('dropdownList');
+            if (dropdown && dropdown.classList.contains('show-menu')) {
+                dropdown.classList.remove('show-menu');
+            }
+        }
+        if (!e.target.closest('.holy-notif-wrap')) {
+            const notifDd = document.getElementById('holyNotifDropdown');
+            if (notifDd && notifDd.classList.contains('show-menu')) {
+                notifDd.classList.remove('show-menu');
+            }
+        }
+    });
+
+    // Mobil alt bar → profil bottom-sheet (Holy V2)
+    function holyOpenProfileSheet() {
+        var sheet = document.getElementById('holyProfileSheet');
+        var backdrop = document.getElementById('holyProfileSheetBackdrop');
+        if (!sheet || !backdrop) return;
+        backdrop.classList.add('open');
+        sheet.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function holyCloseProfileSheet() {
+        var sheet = document.getElementById('holyProfileSheet');
+        var backdrop = document.getElementById('holyProfileSheetBackdrop');
+        if (!sheet || !backdrop) return;
+        backdrop.classList.remove('open');
+        sheet.classList.remove('open');
+        document.body.style.overflow = '';
+    }</script>
+<style>/* Sadece Arşiv Sayfası Stilleri */
+    .archive-container { max-width: 1250px; margin: 40px auto; padding: 0 15px; }
+
+    /* ── Açılır (akordeon) filtre çubuğu ── */
+    .filter-bar { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 10px; margin-bottom: 30px; display: flex; flex-direction: column; gap: 9px; }
+    .filter-group { background: #202022; border: 1px solid #2e2e30; border-radius: 9px; overflow: hidden; transition: border-color .2s; }
+    .filter-group.open { border-color: #3a3a3d; }
+    .filter-head { width: 100%; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; color: #fff; font-size: 14.5px; font-weight: 700; font-family: inherit; text-align: left; }
+    .filter-head:hover { background: rgba(255,255,255,0.025); }
+    .fh-title { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .fh-title i { color: #d32f2f; font-size: 14px; }
+    .fh-right { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .fh-summary { color: #ff6b6b; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+    .fh-chevron { color: #888; font-size: 12px; transition: transform .25s ease; flex-shrink: 0; }
+    .filter-group.open .fh-chevron { transform: rotate(180deg); }
+    .filter-panel { max-height: 0; overflow: hidden; transition: max-height .32s ease; }
+    .filter-group.open .filter-panel { max-height: 1000px; }
+    .filter-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 16px 16px; }
+    .filter-item { display: inline-block; padding: 7px 13px; background: #2a2a2c; color: #cfcfd4; font-size: 12.5px; border-radius: 6px; transition: .18s; border: 1px solid #38383b; cursor: pointer; user-select: none; }
+    .filter-item:hover { background: #37373a; color: #fff; }
+    .filter-item.active { background: #d32f2f; color: #fff; border-color: #d32f2f; }
+    .filter-foot { display: flex; justify-content: flex-end; padding: 2px; }
+    #reset-filters { background: transparent; color: #9a9aa6; border: 1px solid #3a3a3d; padding: 9px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: .25s; display: flex; align-items: center; gap: 7px; font-family: inherit; }
+    #reset-filters:hover { border-color: #d32f2f; color: #fff; }
+
+    #ajax-manga-grid { position: relative; transition: opacity 0.3s; min-height: 300px; }
+    .ajax-loader { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; }
+    .ajax-loader i { font-size: 40px; color: #d32f2f; animation: spin 1s infinite linear; }
+    #ajax-manga-grid.loading { opacity: 0.3; pointer-events: none; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Sayfa başlığı (H1) + tanıtım — 14 Kasım 2026 */
+    .holy-arch-head { margin-bottom: 22px; }
+    .holy-arch-head h1 { margin: 0 0 8px; color: #fff; font-size: 1.7rem; font-weight: 800; line-height: 1.25; display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+    .holy-arch-bar { width: 4px; height: 26px; border-radius: 3px; background: var(--holy-accent, #d32f2f); flex-shrink: 0; }
+    .holy-arch-count { padding: 3px 11px; border-radius: 20px; background: rgba(211,47,47,.12); border: 1px solid rgba(211,47,47,.3); color: #ff8a8a; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .holy-arch-head p { color: #a8a8b4; font-size: 14.5px; line-height: 1.75; margin: 0; max-width: 840px; }
+    body.holy-v2 .holy-arch-bar { background: linear-gradient(180deg, #9b5cff, #ff5ca8); }
+    body.holy-v2 .holy-arch-count { background: rgba(155,92,255,.14); border-color: rgba(155,92,255,.35); color: #d7bfff; }
+
+    @media (max-width: 600px) {
+        .holy-arch-head h1 { font-size: 1.35rem; }
+        .holy-arch-head p { font-size: 13.5px; }
+        .archive-container { margin: 20px auto; }
+        .fh-summary { max-width: 110px; }
+        .filter-head { padding: 13px 14px; font-size: 13.5px; }
+        .filter-list { gap: 7px; padding: 2px 13px 14px; }
+        .filter-item { font-size: 12px; padding: 7px 11px; }
+    }</style><div class="archive-container"><header class="holy-arch-head"><h1>
+<span class="holy-arch-bar" aria-hidden="true"></span>
+Türkçe Manga, Manhwa ve Webtoon Serileri
+<span class="holy-arch-count">132 seri</span></h1><p>
+Türkçe çevirisi yapılmış tüm serilerimiz tek sayfada. Türe, seri tipine ve yayın durumuna göre filtreleyebilir;
+son güncellenene, en çok okunana ya da en yüksek puanlıya göre sıralayabilirsin. Bazı bölümler coin ya da VIP üyelikle açılır.</p></header><div class="filter-bar"><div class="filter-group" data-group="genre">
+<button type="button" class="filter-head">
+<span class="fh-title"><i class="fas fa-filter"></i> Türlere Göre Filtrele</span>
+<span class="fh-right"><span class="fh-summary" id="sum-genre">Tümü</span><i class="fas fa-chevron-down fh-chevron"></i></span>
+</button><div class="filter-panel"><div class="filter-list" id="genre-filters">
+<span class="filter-item active" data-slug="all">Tümü</span>
+<span class="filter-item" data-slug="aksiyon">Aksiyon</span><span class="filter-item" data-slug="dogaustu">Doğaüstü</span><span class="filter-item" data-slug="dram">Dram</span><span class="filter-item" data-slug="ecchi">Ecchi</span><span class="filter-item" data-slug="fantazi">Fantazi</span><span class="filter-item" data-slug="gizem">Gizem</span><span class="filter-item" data-slug="harem">Harem</span><span class="filter-item" data-slug="intikam">İntikam</span><span class="filter-item" data-slug="isekai">İsekai</span><span class="filter-item" data-slug="josei">Josei</span><span class="filter-item" data-slug="kiz-aski">Kız Aşkı</span><span class="filter-item" data-slug="komedi">Komedi</span><span class="filter-item" data-slug="macera">Macera</span><span class="filter-item" data-slug="okul">Okul</span><span class="filter-item" data-slug="psikolojik">Psikolojik</span><span class="filter-item" data-slug="romantizm">Romantizm</span><span class="filter-item" data-slug="sansursuz">Sansürsüz</span><span class="filter-item" data-slug="seinen">Seinen</span><span class="filter-item" data-slug="shoujo-ai">Shoujo Ai</span><span class="filter-item" data-slug="shounen">Shounen</span><span class="filter-item" data-slug="slice-of-life">Slice Of Life</span><span class="filter-item" data-slug="smut">Smut</span><span class="filter-item" data-slug="spor">Spor</span><span class="filter-item" data-slug="tarihi">Tarihi</span><span class="filter-item" data-slug="trajedi">Trajedi</span><span class="filter-item" data-slug="yaoi">Yaoi</span><span class="filter-item" data-slug="yetiskin">Yetişkin</span></div></div></div><div class="filter-group" data-group="type">
+<button type="button" class="filter-head">
+<span class="fh-title"><i class="fas fa-book"></i> Seri Tipi</span>
+<span class="fh-right"><span class="fh-summary" id="sum-type">Tümü</span><i class="fas fa-chevron-down fh-chevron"></i></span>
+</button><div class="filter-panel"><div class="filter-list" id="type-filters">
+<span class="filter-item active" data-slug="all">Tümü</span>
+<span class="filter-item" data-slug="manhwa">Webtoon</span>
+<span class="filter-item" data-slug="manga">Manga</span>
+<span class="filter-item" data-slug="manhua">Manhua</span>
+<span class="filter-item" data-slug="novel">Novel</span></div></div></div><div class="filter-group" data-group="status">
+<button type="button" class="filter-head">
+<span class="fh-title"><i class="fas fa-tasks"></i> Durum</span>
+<span class="fh-right"><span class="fh-summary" id="sum-status">Tümü</span><i class="fas fa-chevron-down fh-chevron"></i></span>
+</button><div class="filter-panel"><div class="filter-list" id="status-filters">
+<span class="filter-item active" data-slug="all">Tümü</span>
+<span class="filter-item" data-slug="ongoing">Devam Ediyor</span>
+<span class="filter-item" data-slug="completed">Tamamlandı</span></div></div></div><div class="filter-group" data-group="sort">
+<button type="button" class="filter-head">
+<span class="fh-title"><i class="fas fa-sort"></i> Sıralama</span>
+<span class="fh-right"><span class="fh-summary" id="sum-sort">Son Güncellenen</span><i class="fas fa-chevron-down fh-chevron"></i></span>
+</button><div class="filter-panel"><div class="filter-list" id="sort-filters">
+<span class="filter-item active" data-slug="latest">Son Güncellenen</span>
+<span class="filter-item" data-slug="newest">En Yeni Seri</span>
+<span class="filter-item" data-slug="pop_week">Popüler · Haftalık</span>
+<span class="filter-item" data-slug="pop_month">Popüler · Aylık</span>
+<span class="filter-item" data-slug="pop_all">En Çok Okunan</span>
+<span class="filter-item" data-slug="rating">En Yüksek Puan</span>
+<span class="filter-item" data-slug="az">A → Z</span>
+<span class="filter-item" data-slug="za">Z → A</span></div></div></div><div class="filter-foot">
+<button id="reset-filters"><i class="fas fa-redo-alt"></i> Filtreyi Sıfırla</button></div></div><div class="holy-grid-layout" id="ajax-manga-grid"><div class="ajax-loader"><i class="fas fa-circle-notch"></i></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/annen-baska-seviye/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Annen Başka Seviye!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/annen-baska-seviye/" title="Annen Başka Seviye!">
+Annen Başka Seviye!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/annen-baska-seviye/bolum-25/" title="Bölüm 25" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 25 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/annen-baska-seviye/bolum-24/" title="Bölüm 24" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 24 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/annen-baska-seviye/bolum-23/" title="Bölüm 23" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 23 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/yasak-zindan/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Yasak Zindan" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Final</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/yasak-zindan/" title="Yasak Zindan">
+Yasak Zindan            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/yasak-zindan/bolum-60/" title="Bölüm 60" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 60 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/yasak-zindan/bolum-59/" title="Bölüm 59" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 59</span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/yasak-zindan/bolum-58/" title="Bölüm 58" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 58</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/dunyada-erkek-kalmadi-mi/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Dünyada Erkek Kalmadı mı?!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/dunyada-erkek-kalmadi-mi/" title="Dünyada Erkek Kalmadı mı?!">
+Dünyada Erkek Kalmadı mı?!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/dunyada-erkek-kalmadi-mi/bolum-38/" title="Bölüm 38" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 38 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/dunyada-erkek-kalmadi-mi/bolum-37/" title="Bölüm 37" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 37</span>
+<span class="mc-ch-date">6 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/dunyada-erkek-kalmadi-mi/bolum-36/" title="Bölüm 36" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 36</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/ipler-kimin-elinde/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="İpler Kimin Elinde?" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/ipler-kimin-elinde/" title="İpler Kimin Elinde?">
+İpler Kimin Elinde?            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/ipler-kimin-elinde/bolum-10/" title="Bölüm 10" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 10 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/ipler-kimin-elinde/bolum-9/" title="Bölüm 9" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 9 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">7 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/ipler-kimin-elinde/bolum-8/" title="Bölüm 8" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 8</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/gunahkar-saman/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Günahkâr Şaman" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/gunahkar-saman/" title="Günahkâr Şaman">
+Günahkâr Şaman            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/gunahkar-saman/bolum-13/" title="Bölüm 13" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 13 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/gunahkar-saman/bolum-12/" title="Bölüm 12" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 12 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">6 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/gunahkar-saman/bolum-11/" title="Bölüm 11" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 11 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/apartmandaki-olgun-kadinlar/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Apartmandaki Olgun Kadınlar" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/apartmandaki-olgun-kadinlar/" title="Apartmandaki Olgun Kadınlar">
+Apartmandaki Olgun Kadınlar            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/apartmandaki-olgun-kadinlar/bolum-8/" title="Bölüm 8" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 8</span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/apartmandaki-olgun-kadinlar/bolum-7/" title="Bölüm 7" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 7</span>
+<span class="mc-ch-date">3 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/apartmandaki-olgun-kadinlar/bolum-6/" title="Bölüm 6" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 6</span>
+<span class="mc-ch-date">5 gün önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/beden-egitimi-bolumunun-yildizi/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Beden Eğitimi Bölümünün Yıldızı" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/beden-egitimi-bolumunun-yildizi/" title="Beden Eğitimi Bölümünün Yıldızı">
+Beden Eğitimi Bölümünün Yıldızı            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/beden-egitimi-bolumunun-yildizi/bolum-8/" title="Bölüm 8" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 8</span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/beden-egitimi-bolumunun-yildizi/bolum-7/" title="Bölüm 7" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 7</span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/beden-egitimi-bolumunun-yildizi/bolum-6/" title="Bölüm 6" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 6</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/uvey-kardesimi-yola-getirecegim/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Üvey Kardeşimi Yola Getireceğim" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/uvey-kardesimi-yola-getirecegim/" title="Üvey Kardeşimi Yola Getireceğim">
+Üvey Kardeşimi Yola Getireceğim            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/uvey-kardesimi-yola-getirecegim/bolum-44/" title="Bölüm 44" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 44 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/uvey-kardesimi-yola-getirecegim/bolum-43/" title="Bölüm 43" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 43 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">5 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/uvey-kardesimi-yola-getirecegim/bolum-42/" title="Bölüm 42" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 42</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/sukkubus-kralicesini-30-saatte-dize-getirdim/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Sukkubus Kraliçesini 30 Saatte Dize Getirdim!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/sukkubus-kralicesini-30-saatte-dize-getirdim/" title="Sukkubus Kraliçesini 30 Saatte Dize Getirdim!">
+Sukkubus Kraliçesini 30 Saatte Dize Getirdim!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/sukkubus-kralicesini-30-saatte-dize-getirdim/bolum-4/" title="Bölüm 4" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 4</span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/sukkubus-kralicesini-30-saatte-dize-getirdim/bolum-3/" title="Bölüm 3" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 3</span>
+<span class="mc-ch-date">2 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/sukkubus-kralicesini-30-saatte-dize-getirdim/bolum-2/" title="Bölüm 2" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 2</span>
+<span class="mc-ch-date">3 gün önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/ogretmenimle-ayni-evde/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Öğretmenimle Aynı Evde!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/ogretmenimle-ayni-evde/" title="Öğretmenimle Aynı Evde!">
+Öğretmenimle Aynı Evde!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/ogretmenimle-ayni-evde/bolum-23/" title="Bölüm 23" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 23 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/ogretmenimle-ayni-evde/bolum-22/" title="Bölüm 22" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 22 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">7 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/ogretmenimle-ayni-evde/bolum-21/" title="Bölüm 21" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 21</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/yaramaz-tiyatro/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Yaramaz Tiyatro" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Sezon Finali</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/yaramaz-tiyatro/" title="Yaramaz Tiyatro">
+Yaramaz Tiyatro            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/yaramaz-tiyatro/bolum-23/" title="Bölüm 23" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 23 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/yaramaz-tiyatro/bolum-22/" title="Bölüm 22" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 22</span>
+<span class="mc-ch-date">2 ay önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/yaramaz-tiyatro/bolum-21/" title="Bölüm 21" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 21</span>
+<span class="mc-ch-date">2 ay önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/mezuniyet-gecesi-her-seyi-degistirdi/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Mezuniyet Gecesi Her Şeyi Değiştirdi" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/mezuniyet-gecesi-her-seyi-degistirdi/" title="Mezuniyet Gecesi Her Şeyi Değiştirdi">
+Mezuniyet Gecesi Her Şeyi Değiştirdi            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/mezuniyet-gecesi-her-seyi-degistirdi/bolum-29/" title="Bölüm 29" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 29 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/mezuniyet-gecesi-her-seyi-degistirdi/bolum-28/" title="Bölüm 28" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 28</span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/mezuniyet-gecesi-her-seyi-degistirdi/bolum-27/" title="Bölüm 27" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 27</span>
+<span class="mc-ch-date">3 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/hadi-baska-kapiya/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Hadi Başka Kapıya!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/hadi-baska-kapiya/" title="Hadi Başka Kapıya!">
+Hadi Başka Kapıya!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/hadi-baska-kapiya/bolum-25/" title="Bölüm 25" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 25 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/hadi-baska-kapiya/bolum-24/" title="Bölüm 24" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 24 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/hadi-baska-kapiya/bolum-23/" title="Bölüm 23" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 23</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/sexpediada-seviye-kasiyorum/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Sexpedia&#8217;da Seviye Kasıyorum" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/sexpediada-seviye-kasiyorum/" title="Sexpedia&#8217;da Seviye Kasıyorum">
+Sexpedia&#8217;da Seviye Kasıyorum            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/sexpediada-seviye-kasiyorum/bolum-31/" title="Bölüm 31" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 31 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/sexpediada-seviye-kasiyorum/bolum-30/" title="Bölüm 30" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 30</span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/sexpediada-seviye-kasiyorum/bolum-29/" title="Bölüm 29" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 29</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/arkadasimin-annesine-bulastim/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Arkadaşımın Annesine Bulaştım!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/arkadasimin-annesine-bulastim/" title="Arkadaşımın Annesine Bulaştım!">
+Arkadaşımın Annesine Bulaştım!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/arkadasimin-annesine-bulastim/bolum-20/" title="Bölüm 20" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 20 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date badge-yeni">YENİ</span>
+</a>
+<a href="https://holyscans.com.tr/manga/arkadasimin-annesine-bulastim/bolum-19/" title="Bölüm 19" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 19 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/arkadasimin-annesine-bulastim/bolum-18/" title="Bölüm 18" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 18 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/bu-kesinlikle-planda-yoktu/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Bu Kesinlikle Planda Yoktu!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/bu-kesinlikle-planda-yoktu/" title="Bu Kesinlikle Planda Yoktu!">
+Bu Kesinlikle Planda Yoktu!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/bu-kesinlikle-planda-yoktu/bolum-44/" title="Bölüm 44" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 44 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/bu-kesinlikle-planda-yoktu/bolum-43/" title="Bölüm 43" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 43 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/bu-kesinlikle-planda-yoktu/bolum-42/" title="Bölüm 42" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 42</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/harika-konaklama-icin-tesekkurler-patron/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Harika Konaklama İçin Teşekkürler, Patron" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Yeni</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/harika-konaklama-icin-tesekkurler-patron/" title="Harika Konaklama İçin Teşekkürler, Patron">
+Harika Konaklama İçin Teşekkürler, Patron            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/harika-konaklama-icin-tesekkurler-patron/bolum-16/" title="Bölüm 16" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 16 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/harika-konaklama-icin-tesekkurler-patron/bolum-15/" title="Bölüm 15" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 15 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">3 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/harika-konaklama-icin-tesekkurler-patron/bolum-14/" title="Bölüm 14" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 14 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/annemin-arkadaslari/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Annemin Arkadaşları" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/annemin-arkadaslari/" title="Annemin Arkadaşları">
+Annemin Arkadaşları            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/annemin-arkadaslari/bolum-18/" title="Bölüm 18" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 18 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/annemin-arkadaslari/bolum-17/" title="Bölüm 17" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 17 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/annemin-arkadaslari/bolum-16/" title="Bölüm 16" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 16</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/kalbime-tezahurat-yap/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Kalbime Tezahürat Yap!" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/kalbime-tezahurat-yap/" title="Kalbime Tezahürat Yap!">
+Kalbime Tezahürat Yap!            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/kalbime-tezahurat-yap/bolum-35/" title="Bölüm 35" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 35 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/kalbime-tezahurat-yap/bolum-34/" title="Bölüm 34" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 34</span>
+<span class="mc-ch-date">1 hafta önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/kalbime-tezahurat-yap/bolum-33/" title="Bölüm 33" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 33</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div><div class="manga-card-v2 holy-private-card" data-holy-private="0"><div class="mc-image-box holy-blur-wrap" data-href="https://holyscans.com.tr/manga/belali-kiz/">
+<img src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/locked-cover.png" alt="Belalı Kız" width="300" height="423" loading="lazy" decoding="async"><div class="holy-blur-badge"><div class="holy-blur-badge-icon"><i class="fas fa-eye-slash"></i></div>
+<span class="holy-blur-badge-txt">+18</span></div><span class="mc-badge-top">Güncel</span></div><div class="mc-content"><h4 class="mc-title">
+<a href="https://holyscans.com.tr/manga/belali-kiz/" title="Belalı Kız">
+Belalı Kız            </a></h4><div class="mc-chapters">
+<a href="https://holyscans.com.tr/manga/belali-kiz/bolum-68/" title="Bölüm 68" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 68 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">2 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/belali-kiz/bolum-67/" title="Bölüm 67" class="mc-chapter-row mc-ch-locked">
+<span class="mc-ch-name">Bölüm 67 <i class="fas fa-lock mc-ch-lock"></i></span>
+<span class="mc-ch-date">3 gün önce</span>
+</a>
+<a href="https://holyscans.com.tr/manga/belali-kiz/bolum-66/" title="Bölüm 66" class="mc-chapter-row">
+<span class="mc-ch-name">Bölüm 66</span>
+<span class="mc-ch-date">2 hafta önce</span>
+</a></div></div></div></div><div class="holy-pagination" id="default-pagination">
+<span aria-current="page" class="page-numbers current">1</span>
+<a class="page-numbers" href="https://holyscans.com.tr/manga/page/2/">2</a>
+<a class="page-numbers" href="https://holyscans.com.tr/manga/page/3/">3</a>
+<span class="page-numbers dots">&hellip;</span>
+<a class="page-numbers" href="https://holyscans.com.tr/manga/page/7/">7</a>
+<a class="next page-numbers" href="https://holyscans.com.tr/manga/page/2/"><i class="fas fa-chevron-right"></i></a></div><style>.holy-explore{margin:40px 0 10px;padding:0;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px}
+        .holy-explore-head{display:flex;align-items:center;gap:12px;padding:18px 22px;cursor:pointer;list-style:none}
+        .holy-explore-head::-webkit-details-marker{display:none}
+        .holy-explore-title{display:flex;align-items:center;gap:10px;margin:0;color:#fff;font-size:17px;font-weight:800;line-height:1.3}
+        .holy-explore-title::before{content:"";width:4px;height:20px;border-radius:3px;background:var(--holy-accent,#d32f2f);flex-shrink:0}
+        .holy-explore-hint{color:#8d8d99;font-size:12.5px;font-weight:600}
+        .holy-explore-chev{margin-left:auto;color:#888;font-size:11px;transition:transform .2s}
+        .holy-explore[open] > .holy-explore-head .holy-explore-chev,.holy-explore-az[open] > summary .holy-explore-chev{transform:rotate(180deg)}
+        .holy-explore-body{padding:2px 22px 18px}
+        .holy-explore-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+        .holy-explore-label{flex:0 0 74px;padding-top:8px;color:#8d8d99;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+        .holy-explore-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+        .holy-explore-chips a{display:inline-block;padding:7px 13px;background:#2a2a2c;border:1px solid #38383b;border-radius:8px;color:#cfcfd4 !important;font-size:12.5px;font-weight:600;text-decoration:none;transition:.18s}
+        .holy-explore-chips a:hover{background:#37373a;border-color:var(--holy-accent,#d32f2f);color:#fff !important}
+        .holy-explore-az{margin-top:18px;border-top:1px solid #2a2a2a;padding-top:6px}
+        .holy-explore-az summary{display:flex;align-items:center;gap:10px;padding:12px 4px;cursor:pointer;list-style:none;color:#cfcfd4;font-size:13.5px;font-weight:700;transition:color .18s}
+        .holy-explore-az summary::-webkit-details-marker{display:none}
+        .holy-explore-az summary:hover{color:#fff}
+        .holy-explore-az summary > i:first-child{color:#8d8d99;font-size:13px}
+        .holy-explore-az h3{margin:0;font-size:inherit;font-weight:inherit;color:inherit}
+        .holy-explore-count{padding:3px 10px;border-radius:20px;background:rgba(211,47,47,.12);border:1px solid rgba(211,47,47,.3);color:#ff8a8a;font-size:11.5px;font-weight:700}
+        .holy-explore-az ul{list-style:none;margin:8px 0 4px;padding:0;columns:3 250px;column-gap:18px}
+        .holy-explore-az li{break-inside:avoid;margin:0 0 2px}
+        .holy-explore-az li a{display:block;padding:7px 10px;border-radius:8px;color:#dcdce2 !important;font-size:13.5px;line-height:1.35;text-decoration:none;transition:background .15s}
+        .holy-explore-az li a:hover{background:rgba(255,255,255,.05);color:#fff !important}
+        body.holy-v2 .holy-explore{background:#131019;border-color:rgba(155,92,255,.22)}
+        body.holy-v2 .holy-explore-title::before{background:linear-gradient(180deg,#9b5cff,#ff5ca8)}
+        body.holy-v2 .holy-explore-label,body.holy-v2 .holy-explore-az summary > i:first-child{color:#9a94a8}
+        body.holy-v2 .holy-explore-chips a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);color:#cfcad9 !important}
+        body.holy-v2 .holy-explore-chips a:hover{background:rgba(155,92,255,.15);border-color:rgba(155,92,255,.5);color:#fff !important}
+        body.holy-v2 .holy-explore-az{border-top-color:rgba(155,92,255,.18)}
+        body.holy-v2 .holy-explore-count{background:rgba(155,92,255,.14);border-color:rgba(155,92,255,.35);color:#d7bfff}
+        body.holy-v2 .holy-explore-az li a:hover{background:rgba(155,92,255,.12)}
+        @media (max-width:600px){
+            .holy-explore{margin-top:28px}
+            .holy-explore-head{padding:15px 16px}
+            .holy-explore-body{padding:2px 16px 14px}
+            .holy-explore-hint{display:none}
+            .holy-explore-row{flex-direction:column;gap:8px}
+            .holy-explore-label{flex:none;padding-top:0}
+            .holy-explore-chips a{font-size:12px;padding:7px 11px}
+        }</style>
+<details class="holy-explore">
+<summary class="holy-explore-head"><h2 class="holy-explore-title">Keşfet</h2>
+<span class="holy-explore-hint">Türler ve alfabetik seri listesi</span>
+<i class="fas fa-chevron-down holy-explore-chev" aria-hidden="true"></i>
+</summary><div class="holy-explore-body"><div class="holy-explore-row">
+<span class="holy-explore-label">Türler</span><div class="holy-explore-chips">
+<a href="https://holyscans.com.tr/genre/aksiyon/">Aksiyon</a>
+<a href="https://holyscans.com.tr/genre/dram/">Dram</a>
+<a href="https://holyscans.com.tr/genre/fantazi/">Fantazi</a>
+<a href="https://holyscans.com.tr/genre/harem/">Harem</a>
+<a href="https://holyscans.com.tr/genre/josei/">Josei</a>
+<a href="https://holyscans.com.tr/genre/komedi/">Komedi</a>
+<a href="https://holyscans.com.tr/genre/macera/">Macera</a>
+<a href="https://holyscans.com.tr/genre/romantizm/">Romantizm</a>
+<a href="https://holyscans.com.tr/genre/sansursuz/">Sansürsüz</a>
+<a href="https://holyscans.com.tr/genre/seinen/">Seinen</a>
+<a href="https://holyscans.com.tr/genre/slice-of-life/">Slice Of Life</a>
+<a href="https://holyscans.com.tr/genre/smut/">Smut</a>
+<a href="https://holyscans.com.tr/genre/spor/">Spor</a>
+<a href="https://holyscans.com.tr/genre/yaoi/">Yaoi</a>
+<a href="https://holyscans.com.tr/genre/yetiskin/">Yetişkin</a></div></div>
+<details class="holy-explore-az">
+<summary>
+<i class="fas fa-list" aria-hidden="true"></i><h3>Alfabetik seri listesi</h3>
+<span class="holy-explore-count">132 seri</span>
+<i class="fas fa-chevron-down holy-explore-chev" aria-hidden="true"></i>
+</summary><ul><li><a href="https://holyscans.com.tr/manga/aci-sekerleme/">Acı Şekerleme</a></li><li><a href="https://holyscans.com.tr/manga/adanin-efendisi/">Adanın Efendisi</a></li><li><a href="https://holyscans.com.tr/manga/ahjummanin-gizli-isi/">Ahjumma&#8217;nın Gizli İşi</a></li><li><a href="https://holyscans.com.tr/manga/amerikan-cazibesi/">Amerikan Cazibesi</a></li><li><a href="https://holyscans.com.tr/manga/anne-kizin-yaz-macerasi/">Anne Kızın Yaz Macerası</a></li><li><a href="https://holyscans.com.tr/manga/anne-ya-da-kizi/">Anne Ya Da Kızı</a></li><li><a href="https://holyscans.com.tr/manga/annemin-arkadaslari/">Annemin Arkadaşları</a></li><li><a href="https://holyscans.com.tr/manga/annen-baska-seviye/">Annen Başka Seviye!</a></li><li><a href="https://holyscans.com.tr/manga/annen-tam-benlik/">Annen Tam Benlik!</a></li><li><a href="https://holyscans.com.tr/manga/apartmandaki-olgun-kadinlar/">Apartmandaki Olgun Kadınlar</a></li><li><a href="https://holyscans.com.tr/manga/arkadasimin-annesi-hayalimdeki-kadin/">Arkadaşımın Annesi, Hayalimdeki Kadın</a></li><li><a href="https://holyscans.com.tr/manga/arkadasimin-annesine-bulastim/">Arkadaşımın Annesine Bulaştım!</a></li><li><a href="https://holyscans.com.tr/manga/ask-gachasi/">Aşk Gachası</a></li><li><a href="https://holyscans.com.tr/manga/ask-seferi/">Aşk Seferi</a></li><li><a href="https://holyscans.com.tr/manga/aska-bulastim-basim-belada/">Aşka Bulaştım, Başım Belada!</a></li><li><a href="https://holyscans.com.tr/manga/askin-kullanim-kilavuzu/">Aşkın Kullanım Kılavuzu</a></li><li><a href="https://holyscans.com.tr/manga/asla-unutamadigim-yaz-kampi/">Asla Unutamadığım Yaz Kampı</a></li><li><a href="https://holyscans.com.tr/manga/atesli-servis/">Ateşli Servis</a></li><li><a href="https://holyscans.com.tr/manga/aura-kasiyorum/">Aura Kasıyorum!</a></li><li><a href="https://holyscans.com.tr/manga/babam-kilic-azizi-annem-kilic-tanrisi-ben-ise-sik-kilici-duello-ustasi/">Babam [Kılıç Azizi], Annem [Kılıç Tanrısı], Ben İse [Sik Kılıcı Düello Ustası]</a></li><li><a href="https://holyscans.com.tr/manga/balerin/">Balerin</a></li><li><a href="https://holyscans.com.tr/manga/bana-dokun/">Bana Dokun</a></li><li><a href="https://holyscans.com.tr/manga/basari-garantili-notlar-egitim-kampi/">Başarı Garantili! Notlar Eğitim Kampı</a></li><li><a href="https://holyscans.com.tr/manga/baska-bir-dunyaya-acilan-duvar-deligi/">Başka Bir Dünyaya Açılan Duvar Deliği</a></li><li><a href="https://holyscans.com.tr/manga/bastan-cikarici/">Baştan Çıkarıcı</a></li><li><a href="https://holyscans.com.tr/manga/beden-egitimi-bolumunun-yildizi/">Beden Eğitimi Bölümünün Yıldızı</a></li><li><a href="https://holyscans.com.tr/manga/bekar-baba/">Bekâr Baba</a></li><li><a href="https://holyscans.com.tr/manga/belali-kiz/">Belalı Kız</a></li><li><a href="https://holyscans.com.tr/manga/benim-icin-yap/">Benim İçin Yap</a></li><li><a href="https://holyscans.com.tr/manga/bir-oda-birden-fazla-gelin/">Bir Oda, Birden Fazla Gelin</a></li><li><a href="https://holyscans.com.tr/manga/biri-bana-sponsor-olsun/">Biri Bana Sponsor Olsun!</a></li><li><a href="https://holyscans.com.tr/manga/bu-ekipman-fazla-guclu/">Bu Ekipman Fazla Güçlü!</a></li><li><a href="https://holyscans.com.tr/manga/bu-kesinlikle-planda-yoktu/">Bu Kesinlikle Planda Yoktu!</a></li><li><a href="https://holyscans.com.tr/manga/bu-klanin-tek-erkegi-benim/">Bu Klanın Tek Erkeği Benim?!</a></li><li><a href="https://holyscans.com.tr/manga/buyuk-atis/">Büyük Atış!</a></li><li><a href="https://holyscans.com.tr/manga/cok-esli-ev/">Çok Eşli Ev</a></li><li><a href="https://holyscans.com.tr/manga/dalindaki-seftali-daha-tatli/">Dalındaki Şeftali Daha Tatlı!</a></li><li><a href="https://holyscans.com.tr/manga/dunyada-erkek-kalmadi-mi/">Dünyada Erkek Kalmadı mı?!</a></li><li><a href="https://holyscans.com.tr/manga/dusmus-cicegin-altinda/">Düşmüş Çiçeğin Altında</a></li><li><a href="https://holyscans.com.tr/manga/en-zayif-yetenekle-en-guclu-kadinlari-kendime-asik-ettim/">En Zayıf Yetenekle En Güçlü Kadınları Kendime Âşık Ettim!</a></li><li><a href="https://holyscans.com.tr/manga/evcil-hayvan-diye-aldim-insan-cikti/">Evcil Hayvan Diye Aldım, İnsan Çıktı</a></li><li><a href="https://holyscans.com.tr/manga/finale-bir-kala-seytan-kral-beni-satin-aldi/">Finale Bir Kala Şeytan Kral Beni Satın Aldı!</a></li><li><a href="https://holyscans.com.tr/manga/genc-adamin-karsi-hamlesi/">Genç Adamın Karşı Hamlesi</a></li><li><a href="https://holyscans.com.tr/manga/genc-teyzem/">Genç Teyzem</a></li><li><a href="https://holyscans.com.tr/manga/gizli-bahce/">Gizli Bahçe</a></li><li><a href="https://holyscans.com.tr/manga/gizliklasor-zip/">GizliKlasör.zip</a></li><li><a href="https://holyscans.com.tr/manga/gunah-cikarma/">Günah Çıkarma</a></li><li><a href="https://holyscans.com.tr/manga/gunahkar-saman/">Günahkâr Şaman</a></li><li><a href="https://holyscans.com.tr/manga/gunesten-degil-senden-yandim/">Güneşten Değil, Senden Yandım!</a></li><li><a href="https://holyscans.com.tr/manga/gyarular-imaizuminin-evine-coktu/">Gyarular, Imaizumi&#8217;nin Evine Çöktü!</a></li><li><a href="https://holyscans.com.tr/manga/hadi-baska-kapiya/">Hadi Başka Kapıya!</a></li><li><a href="https://holyscans.com.tr/manga/harem-a-s/">Harem A.Ş.</a></li><li><a href="https://holyscans.com.tr/manga/harem-krali/">Harem Kralı</a></li><li><a href="https://holyscans.com.tr/manga/harika-konaklama-icin-tesekkurler-patron/">Harika Konaklama İçin Teşekkürler, Patron</a></li><li><a href="https://holyscans.com.tr/manga/havuz-tasiyor/">Havuz Taşıyor!</a></li><li><a href="https://holyscans.com.tr/manga/hem-yakisikli-hem-futbolcu/">Hem Yakışıklı Hem Futbolcu!</a></li><li><a href="https://holyscans.com.tr/manga/ideal-tipimi-buldum-ama-annesi-cikti/">İdeal Tipimi Buldum, Ama Annesi Çıktı!</a></li><li><a href="https://holyscans.com.tr/manga/idolumle-kadinlar-tuvaletinde/">İdolümle Kadınlar Tuvaletinde</a></li><li><a href="https://holyscans.com.tr/manga/iffetin-tersine-dondugu-dunyada-istersen-herkesle-yatabildigi-soylenen-ben/">İffetin Tersine Döndüğü Dünyada İstersen Herkesle Yatabildiği Söylenen Ben</a></li><li><a href="https://holyscans.com.tr/manga/iki-adamin-arasinda-kalmak/">İki Adamın Arasında Kalmak</a></li><li><a href="https://holyscans.com.tr/manga/iki-farkli-tat-asistani/">İki Farklı Tat Asistanı</a></li><li><a href="https://holyscans.com.tr/manga/intikam-mesaisi/">İntikam Mesaisi</a></li><li><a href="https://holyscans.com.tr/manga/ipler-kimin-elinde/">İpler Kimin Elinde?</a></li><li><a href="https://holyscans.com.tr/manga/itaat-exe-calistirildi/">İtaat.exe Çalıştırıldı</a></li><li><a href="https://holyscans.com.tr/manga/kadin-sovalye-akademisine-girdim-ve-nedense-kahraman-gibi-karsilandim/">Kadın Şövalye Akademisine Girdim ve Nedense Kahraman Gibi Karşılandım</a></li><li><a href="https://holyscans.com.tr/manga/kahraman-benden-her-seyi-aldi-bu-yuzden-kahramanin-annesiyle-parti-yaptim/">Kahraman benden her şeyi aldı, bu yüzden kahramanın annesiyle parti yaptım!</a></li><li><a href="https://holyscans.com.tr/manga/kalbime-tezahurat-yap/">Kalbime Tezahürat Yap!</a></li><li><a href="https://holyscans.com.tr/manga/kalbimi-hoplatan-s-eslesmesi/">Kalbimi Hoplatan S Eşleşmesi</a></li><li><a href="https://holyscans.com.tr/manga/karim-buyulu-kiz-cikti/">Karım Büyülü Kız Çıktı!</a></li><li><a href="https://holyscans.com.tr/manga/kasabanin-yeni-ogretmeni/">Kasabanın Yeni Öğretmeni</a></li><li><a href="https://holyscans.com.tr/manga/kendi-basina-durabilir-misin/">Kendi Başına Durabilir misin?</a></li><li><a href="https://holyscans.com.tr/manga/kesisim-noktasi/">Kesişim Noktası</a></li><li><a href="https://holyscans.com.tr/manga/kimin-dukkani/">Kim&#8217;in Dükkânı</a></li><li><a href="https://holyscans.com.tr/manga/kiyamet-koptu/">Kıyamet Koptu!</a></li><li><a href="https://holyscans.com.tr/manga/kizlar-ben-gay-degilim/">Kızlar, Ben Gay Değilim!</a></li><li><a href="https://holyscans.com.tr/manga/koparilan-cicek/">Koparılan Çiçek</a></li><li><a href="https://holyscans.com.tr/manga/kotu-aristokrat-anne-kahramanlari-cok-seviyor/">Kötü Aristokrat Anne Kahramanları Çok Seviyor</a></li><li><a href="https://holyscans.com.tr/manga/koye-donen-anne-kiz/">Köye Dönen Anne Kız</a></li><li><a href="https://holyscans.com.tr/manga/koyun-ozel-yasasi/">Köyün Özel Yasası</a></li><li><a href="https://holyscans.com.tr/manga/kraliyet-ailesi/">Kraliyet Ailesi</a></li><li><a href="https://holyscans.com.tr/manga/kudret-yuzugu/">Kudret Yüzüğü</a></li><li><a href="https://holyscans.com.tr/manga/kutsal-hac-yolculugu-coskusu/">Kutsal Hac Yolculuğu Coşkusu</a></li><li><a href="https://holyscans.com.tr/manga/lutfen-buraya-dokun/">Lütfen Buraya Dokun</a></li><li><a href="https://holyscans.com.tr/manga/merry-bad-ending-icin-strateji-rehberi/">Merry Bad Ending İçin Strateji Rehberi</a></li><li><a href="https://holyscans.com.tr/manga/mezuniyet-gecesi-her-seyi-degistirdi/">Mezuniyet Gecesi Her Şeyi Değiştirdi</a></li><li><a href="https://holyscans.com.tr/manga/motelime-gelen-gangster/">Motelime Gelen Gangster</a></li><li><a href="https://holyscans.com.tr/manga/neden-herkes-benim-pesimde/">Neden Herkes Benim Peşimde?!</a></li><li><a href="https://holyscans.com.tr/manga/o-yaz-geri-dondu/">O Yaz Geri Döndü</a></li><li><a href="https://holyscans.com.tr/manga/ogretmenimle-ayni-evde/">Öğretmenimle Aynı Evde!</a></li><li><a href="https://holyscans.com.tr/manga/ogretmenin-telefonundaki-sirlar/">Öğretmenin Telefonundaki Sırlar</a></li><li><a href="https://holyscans.com.tr/manga/olmeden-once-hepsini-yiyecegim/">Ölmeden Önce Hepsini Yiyeceğim!</a></li><li><a href="https://holyscans.com.tr/manga/omurluk-arzu/">Ömürlük Arzu</a></li><li><a href="https://holyscans.com.tr/manga/onlarin-kusursuz-oyuncagi/">Onların Kusursuz Oyuncağı</a></li><li><a href="https://holyscans.com.tr/manga/ortaklik-bugun-bitiyor/">Ortaklık Bugün Bitiyor</a></li><li><a href="https://holyscans.com.tr/manga/ozel-ilgi-gerektiren-asker/">Özel İlgi Gerektiren Asker</a></li><li><a href="https://holyscans.com.tr/manga/paranin-oyunu/">Paranın Oyunu</a></li><li><a href="https://holyscans.com.tr/manga/lucky-mia/">Şanslı Mia!</a></li><li><a href="https://holyscans.com.tr/manga/seni-cok-seviyorum/">Seni Çok Seviyorum</a></li><li><a href="https://holyscans.com.tr/manga/senin-de-dokunaclarin-mi-var/">Senin de Dokunaçların mı Var?!</a></li><li><a href="https://holyscans.com.tr/manga/serseri-bir-kizin-bedenine-girdim/">Serseri Bir Kızın Bedenine Girdim</a></li><li><a href="https://holyscans.com.tr/manga/serseri-kizlarin-egitimi-basliyor/">Serseri Kızların Eğitimi Başlıyor!</a></li><li><a href="https://holyscans.com.tr/manga/sevgili-dusmanim/">Sevgili Düşmanım</a></li><li><a href="https://holyscans.com.tr/manga/sexpediada-seviye-kasiyorum/">Sexpedia&#8217;da Seviye Kasıyorum</a></li><li><a href="https://holyscans.com.tr/manga/sihirli-kiz-asla-kaybetmez/">Sihirli Kız Asla Kaybetmez!</a></li><li><a href="https://holyscans.com.tr/manga/sihirli-kizlar-hizmetinizde/">Sihirli Kızlar Hizmetinizde!</a></li><li><a href="https://holyscans.com.tr/manga/smac-tutkusu/">Smaç Tutkusu</a></li><li><a href="https://holyscans.com.tr/manga/sonsuza-dek-benim/">Sonsuza Dek Benim</a></li><li><a href="https://holyscans.com.tr/manga/spor-diye-girdik-olay-degisti/">Spor Diye Girdik, Olay Değişti!</a></li><li><a href="https://holyscans.com.tr/manga/su-an-cekimde/">Şu An Çekimde</a></li><li><a href="https://holyscans.com.tr/manga/sukkubus-kralicesini-30-saatte-dize-getirdim/">Sukkubus Kraliçesini 30 Saatte Dize Getirdim!</a></li><li><a href="https://holyscans.com.tr/manga/sultanin-odulu/">Sultanın Ödülü</a></li><li><a href="https://holyscans.com.tr/manga/takintili-komsum/">Takıntılı Komşum</a></li><li><a href="https://holyscans.com.tr/manga/tam-bir-pislik/">Tam Bir Pislik</a></li><li><a href="https://holyscans.com.tr/manga/tatli-kacamak/">Tatlı Kaçamak</a></li><li><a href="https://holyscans.com.tr/manga/teklif-skandali/">Teklif Skandalı</a></li><li><a href="https://holyscans.com.tr/manga/terk-edilmis-prens-cephede-bir-dusman-askerini-tedavi-eder-ancak-sonradan-askerin-yedinci-prenses-oldugu-ortaya-cikar/">Terk Edilmiş Prens Cephede Bir Düşman Askerini Tedavi Eder, Ancak Sonradan Askerin Yedinci Prenses Olduğu Ortaya Çıkar.</a></li><li><a href="https://holyscans.com.tr/manga/the-fiancees-live-together/">The Fiancées Live Together</a></li><li><a href="https://holyscans.com.tr/manga/titreyene-kadar-keselemek/">Titreyene Kadar Keselemek</a></li><li><a href="https://holyscans.com.tr/manga/ureme-oyunu-gercek-oldu/">Üreme Oyunu Gerçek Oldu</a></li><li><a href="https://holyscans.com.tr/manga/uvey-annemle-isler-cigirindan-cikti/">Üvey Annemle İşler Çığırından Çıktı!</a></li><li><a href="https://holyscans.com.tr/manga/uvey-kardesimi-yola-getirecegim/">Üvey Kardeşimi Yola Getireceğim</a></li><li><a href="https://holyscans.com.tr/manga/vahsi-dogaya/">Vahşi Doğaya</a></li><li><a href="https://holyscans.com.tr/manga/vahsi-kopek-markisi-ve-prenses/">Vahşi Köpek Markisi ve Prenses</a></li><li><a href="https://holyscans.com.tr/manga/yagma-rotasi/">Yağma Rotası</a></li><li><a href="https://holyscans.com.tr/manga/yan-dairede-bir-gacha-kizi-var/">Yan Dairede Bir Gacha Kızı Var!</a></li><li><a href="https://holyscans.com.tr/manga/yapiskan-kahramanlar/">Yapışkan Kahramanlar</a></li><li><a href="https://holyscans.com.tr/manga/yaramaz-defterde-yazdigi-gibi/">Yaramaz Defterde Yazdığı Gibi</a></li><li><a href="https://holyscans.com.tr/manga/yaramaz-tiyatro/">Yaramaz Tiyatro</a></li><li><a href="https://holyscans.com.tr/manga/yaramazlik-yapmanin-bedeli/">Yaramazlık Yapmanın Bedeli</a></li><li><a href="https://holyscans.com.tr/manga/yasak-ask-ajansi/">Yasak Aşk Ajansı</a></li><li><a href="https://holyscans.com.tr/manga/yasak-zindan/">Yasak Zindan</a></li><li><a href="https://holyscans.com.tr/manga/yilanin-gozu-tavsanda/">Yılanın Gözü Tavşanda!</a></li></ul>
+</details></div>
+</details></div><script>document.addEventListener("DOMContentLoaded", function() {
+    if(typeof jQuery !== 'undefined') {
+        jQuery(document).ready(function($) {
+
+            function fetchFilteredData(pageNumber = 1) {
+                var selectedGenres = [];
+                $('#genre-filters .filter-item.active').each(function() { if($(this).data('slug') !== 'all') selectedGenres.push($(this).data('slug')); });
+                var selectedTypes = [];
+                $('#type-filters .filter-item.active').each(function() { if($(this).data('slug') !== 'all') selectedTypes.push($(this).data('slug')); });
+                var selectedStatus = [];
+                $('#status-filters .filter-item.active').each(function() { if($(this).data('slug') !== 'all') selectedStatus.push($(this).data('slug')); });
+                var selectedSort = $('#sort-filters .filter-item.active').data('slug') || 'latest';
+                var searchTerm = $('#archiveSearchInput').val() || '';
+
+                var container = $('#ajax-manga-grid');
+                var paginationBox = $('#default-pagination');
+                var loader = $('.ajax-loader');
+
+                container.addClass('loading');
+                loader.show();
+                container.find('.holy-pm-empty').removeClass('pm-show'); // yüklenirken "özel seri yok" notunu gizle
+
+                $.ajax({
+                    url: holy_ajax_vars.ajax_url,
+                    type: 'POST',
+                    data: {
+                        action: 'filter_manga_archive',
+                        genres: selectedGenres,
+                        types: selectedTypes,
+                        statuses: selectedStatus,
+                        sort: selectedSort,
+                        search: searchTerm,
+                        paged: pageNumber
+                    },
+                    success: function(response) {
+                        if(response.success) {
+                            container.find('.manga-card-v2, .no-result-msg').remove();
+                            container.append(response.data.content);
+
+                            if(response.data.pagination) {
+                                paginationBox.html(response.data.pagination).fadeIn();
+                            } else {
+                                paginationBox.empty().hide();
+                            }
+                            if (typeof response.data.found !== 'undefined') {
+                                $('#archiveResultsCount').text(response.data.shown + ' / ' + response.data.found + ' sonuç gösteriliyor');
+                            }
+
+                            if(pageNumber > 1) {
+                                $('html, body').animate({scrollTop: container.offset().top - 150}, 500);
+                            }
+                            // Kartlar (özel/normal) yüklendi → "özel seri yok" notunu yeniden değerlendir
+                            if (window.holyPMEmptyScan) window.holyPMEmptyScan();
+                        }
+                        container.removeClass('loading');
+                        loader.hide();
+                    }
+                });
+            }
+
+            // Başlıklardaki seçili özeti güncelle
+            function updateSummaries() {
+                var $g = $('#genre-filters .filter-item.active');
+                var gAll = $g.filter('[data-slug="all"]').length > 0;
+                var sumG;
+                if (gAll || $g.length === 0) { sumG = 'Tümü'; }
+                else if ($g.length <= 2) { sumG = $g.map(function(){ return $(this).text(); }).get().join(', '); }
+                else { sumG = $g.length + ' tür seçili'; }
+                $('#sum-genre').text(sumG);
+                $('#sum-type').text($('#type-filters .filter-item.active').first().text() || 'Tümü');
+                $('#sum-status').text($('#status-filters .filter-item.active').first().text() || 'Tümü');
+                $('#sum-sort').text($('#sort-filters .filter-item.active').first().text() || 'Son Güncellenen');
+            }
+
+            // Açılır/kapanır başlıklar — akordeon (biri açılınca diğerleri kapanır)
+            $(document).on('click', '.filter-head', function() {
+                var grp = $(this).closest('.filter-group');
+                var willOpen = !grp.hasClass('open');
+                $('.filter-group').removeClass('open');
+                if (willOpen) grp.addClass('open');
+            });
+            // Dışarı tıklanınca kapat (V2'nin dropdown görünümü için önemli; V1'in
+            // akordeonuna da zarar vermez, sadece ek bir kapanma yolu sağlar).
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.filter-group').length) {
+                    $('.filter-group').removeClass('open');
+                }
+            });
+
+            $(document).on('click', '.filter-item', function() {
+                var $this = $(this);
+                // Doğrudan üst öğenin id'si kullanılıyor — .filter-list class'ına bağımlı DEĞİL.
+                // V2'nin yatay sıralama çubuğu (.holy-arch-sorttabs#sort-filters) .filter-list
+                // class'ını taşımıyordu; eski .closest('.filter-list') seçici bu yüzden sıralama
+                // tıklamalarında group'u bulamayıp undefined dönüyordu — bu da eski aktif sekmenin
+                // hiç kaldırılmamasına (birden fazla sekme aynı anda "aktif" görünmesine) ve
+                // seçilen sıralamanın sunucuya hiç gitmemesine (her zaman ilk/aktif kalan "latest"
+                // gönderilmesine) yol açıyordu. .parent() her düzende (V1 akordeon + V2 dropdown/
+                // yatay sekme) doğru id'yi taşıyor.
+                var group = $this.parent().attr('id');
+
+                if (group === 'genre-filters') {
+                    if ($this.data('slug') === 'all') {
+                        $('#' + group + ' .filter-item').removeClass('active');
+                        $this.addClass('active');
+                    } else {
+                        $('#' + group + ' .filter-item[data-slug="all"]').removeClass('active');
+                        $this.toggleClass('active');
+                        if ($('#' + group + ' .filter-item.active').length === 0) {
+                            $('#' + group + ' .filter-item[data-slug="all"]').addClass('active');
+                        }
+                    }
+                } else {
+                    $('#' + group + ' .filter-item').removeClass('active');
+                    $this.addClass('active');
+                }
+                fetchFilteredData(1);
+                updateSummaries();
+                // Tekli gruplarda (tip/durum/sıralama) seçince paneli kapat; çoklu tür açık kalsın
+                if (group !== 'genre-filters') { $this.closest('.filter-group').removeClass('open'); }
+            });
+
+            $(document).on('click', '#default-pagination a', function(e) {
+                e.preventDefault();
+                let href = $(this).attr('href');
+                // İlk yüklemede bağlantılar /manga/page/3/ biçimindedir (AJAX sonrası ?paged=3): ikisi de çözülür.
+                let pageMatch = href.match(/[?&]paged=(\d+)/) || href.match(/\/page\/(\d+)/);
+                let targetPage = pageMatch ? pageMatch[1] : 1;
+                fetchFilteredData(targetPage);
+            });
+
+            $('#reset-filters').on('click', function() {
+                $('.filter-item').removeClass('active');
+                $('.filter-list .filter-item[data-slug="all"]').addClass('active');
+                // Sıralamayı varsayılana (Son Güncellenen) döndür
+                $('#sort-filters .filter-item[data-slug="latest"]').addClass('active');
+                $('#archiveSearchInput').val('');
+                fetchFilteredData(1);
+                updateSummaries();
+            });
+
+            // Seri arama kutusu (V2) — yazarken 400ms bekleyip AJAX'ı tetikler.
+            var archiveSearchTimer = null;
+            $(document).on('input', '#archiveSearchInput', function() {
+                clearTimeout(archiveSearchTimer);
+                archiveSearchTimer = setTimeout(function() { fetchFilteredData(1); }, 400);
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            let hasUrlFilter = false;
+
+            if (urlParams.has('genre')) {
+                let genreSlug = urlParams.get('genre');
+                let genreBtn = $('#genre-filters .filter-item[data-slug="' + genreSlug + '"]');
+                if (genreBtn.length > 0) {
+                    $('#genre-filters .filter-item[data-slug="all"]').removeClass('active');
+                    genreBtn.addClass('active');
+                    hasUrlFilter = true;
+                }
+            }
+
+            if (urlParams.has('status')) {
+                let statusVal = urlParams.get('status');
+                let statusBtn = $('#status-filters .filter-item[data-slug="' + statusVal + '"]');
+                if (statusBtn.length > 0) {
+                    $('#status-filters .filter-item[data-slug="all"]').removeClass('active');
+                    statusBtn.addClass('active');
+                    hasUrlFilter = true;
+                }
+            }
+            
+            if (urlParams.has('type')) {
+                let typeVal = urlParams.get('type');
+                let typeBtn = $('#type-filters .filter-item[data-slug="' + typeVal + '"]');
+                if (typeBtn.length > 0) {
+                    $('#type-filters .filter-item[data-slug="all"]').removeClass('active');
+                    typeBtn.addClass('active');
+                    hasUrlFilter = true;
+                }
+            }
+
+            // Özel Seriler modu açıkken (çerez) arşiv özel kapsamı göstersin (ilk render normal kapsamdı)
+            var pmOnInit = document.cookie.indexOf('holy_pm=1') !== -1;
+            if (hasUrlFilter || pmOnInit) {
+                fetchFilteredData(1);
+            }
+
+            // "Özel Seriler" tuşuna basınca arşivi doğru kapsamla yeniden çek (boşluk/karışıklık olmaz)
+            var _holyOrigTogglePM = window.holyTogglePM;
+            window.holyTogglePM = function() {
+                if (typeof _holyOrigTogglePM === 'function') { _holyOrigTogglePM(); }
+                fetchFilteredData(1);
+            };
+
+            updateSummaries();
+
+        });
+    }
+});</script><footer id="colophon" class="site-footer" style="background: #0f0f0f; color: #828282; padding: 40px 0; margin-top: 50px; border-top: 1px solid #222; font-size: 14px; font-family: 'Poppins', sans-serif;"><div class="footer-container" style="max-width: 1300px; margin: 0 auto; padding: 0 20px; text-align: center;"><div class="site-info" style="margin-bottom: 15px;">
+&copy; 2027
+<span style="color: #fff; font-weight: bold; font-size: 16px;">HolyScans</span>.
+Tüm hakları saklıdır.</div><div class="footer-links" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+<a href="https://holyscans.com.tr/gizlilik-politikasi/" class="footer-link" style="color: #828282; text-decoration: none; transition: 0.3s; font-weight: 500;">Gizlilik Politikası</a>
+<a href="https://holyscans.com.tr/iletisim/" class="footer-link" style="color: #828282; text-decoration: none; transition: 0.3s; font-weight: 500;">İletişim</a>
+<a href="https://holyscans.com.tr/dmca/" class="footer-link" style="color: #828282; text-decoration: none; transition: 0.3s; font-weight: 500;">DMCA</a></div></div></footer><style>.holy-blur-wrap { position: relative; cursor: pointer; overflow: hidden; }
+.holy-blur-wrap img {
+    filter: blur(10px) brightness(0.6);
+    transform: scale(1.08);
+    transition: filter 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+.holy-blur-wrap.holy-revealed img { filter: none; transform: scale(1); }
+.holy-blur-badge {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; z-index: 2; pointer-events: none; transition: opacity 0.25s ease;
+}
+.holy-blur-wrap.holy-revealed .holy-blur-badge { opacity: 0; }
+.holy-blur-badge-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: #fff; border: 1px solid rgba(255,255,255,0.15);
+}
+.holy-blur-badge-txt {
+    font-size: 10px; color: rgba(255,255,255,0.8);
+    font-weight: 600; letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* ── Holy V2 — anasayfa rayları + profil kapakları ──
+   V2 anasayfası (holy-v2-home.php) astrea'dan port edildiği için .holy-blur-wrap
+   markup'ı yok; kapaklar background-image / <img>. Aynı NSFW korumasını
+   backdrop-filter'lı bir ::after katmanı + "+18" yazısı + tıkla-göster ile
+   ekliyoruz. .holy-cv-revealed ile açılır (ilk tık göster, ikinci tık gider).
+   NOT (düzeltme 1): "Editörün Seçimi" yığınında ::after önceden yalnızca .front
+   kapağına uygulanıyordu — yelpazede kenardan gözüken 2 arka kapak (behind-left/
+   behind-right) hiç bulanıklaştırılmıyordu. .front koşulu kaldırıldı, üç kapak da
+   (aktif + kenardan gözükenler) aynı korumayı alıyor.
+   NOT (düzeltme 2 — yelpaze konumlanma bug'ı): .holy-ep-stack-cover BURADA da
+   "position: relative" alıyordu; holy-v2.css'te aynı seçici zaten
+   "position: absolute" veriyor (yelpaze/fan yerleşimi buna dayanır — top/left:50%
+   + translate(-50%,-50%) merkezleme). İkisi TAM AYNI özgüllükte olduğu için
+   (body.holy-v2 .holy-ep-stack-cover) ve bu <style> sayfanın SONUNDA (footer)
+   yüklendiği için buradaki "relative" kazanıyordu — kapaklar normal akışa göre
+   konumlanıp DOM sırasına göre katlanarak aşağı kayıyordu (3. kapak container'ın
+   2 katından fazla dışına taşıyordu). .holy-ep-stack-cover bu listeden çıkarıldı;
+   diğer sınıflar (holy-v2.css'te position vermeyen, normal akış elemanları)
+   etkilenmedi, onlar için "relative" hâlâ gerekli/doğru. */
+
+/* ── Holy V2 — anasayfa rayları + profil kapakları — BLUR AÇIK/KAPALI'DAN BAĞIMSIZ ──
+   NOT (düzeltme 5 — KRİTİK BUG): bu blok önceden yukarıdaki "else" (blur açık) dalının
+   İÇİNDEYDİ. Kullanıcı Hesabım > Özelleştirme'den "Kapak Bulanıklığını Kaldır"ı
+   seçtiğinde ($blur_off=true) bu blok HİÇ render edilmiyordu — görseli gösteren
+   ::before'un "background-image:var(--cv-bg)" kuralı da onunla birlikte kayboluyordu,
+   yani kapaklar bulanık DEĞİL, tamamen BOŞ/SİYAH görünüyordu (V1'in .holy-blur-wrap
+   img'i gerçek bir <img> olduğu için bu sorunu hiç yaşamıyordu — o her zaman DOM'da,
+   blur_off sadece filter:none yapıyor). Çözüm: görsel gösterme kuralı ("::before" var
+   varlığı + background-image) artık if/else DIŞINDA, HER ZAMAN render ediliyor;
+   yalnızca gerçek bulanıklaştırma (filter) ve "+18" rozeti $blur_off'a göre
+   koşullu. */
+body.holy-v2 .holy-progress-cover,
+body.holy-v2 .rh-cover,
+body.holy-v2 .lib-image-box { position: relative; }
+body.holy-v2 .holy-progress-cover::after,
+body.holy-v2 .rh-cover::after,
+body.holy-v2 .lib-image-box::after {
+    content: "+18";
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.82); text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px) brightness(0.75);
+    -webkit-backdrop-filter: blur(10px) brightness(0.75);
+    border-radius: inherit;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+body.holy-v2 .holy-cv-revealed::after { opacity: 0; pointer-events: none; }
+
+body.holy-v2 .holy-cover:not(.holy-progress-cover),
+body.holy-v2 .holy-update-cover,
+body.holy-v2 .holy-pop-card-cover { position: relative; }
+body.holy-v2 .holy-cover:not(.holy-progress-cover)::before,
+body.holy-v2 .holy-update-cover::before,
+body.holy-v2 .holy-pop-card-cover::before,
+body.holy-v2 .holy-ep-stack-cover::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background-image: var(--cv-bg);
+    background-size: cover; background-position: center;
+    border-radius: inherit;
+    filter: blur(10px) brightness(0.75);
+    transition: filter 0.3s ease;
+}
+body.holy-v2 .holy-cover:not(.holy-progress-cover)::after,
+body.holy-v2 .holy-update-cover::after,
+body.holy-v2 .holy-pop-card-cover::after,
+body.holy-v2 .holy-ep-stack-cover::after {
+    content: "+18";
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.82); text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    border-radius: inherit;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+body.holy-v2 .holy-cv-revealed::before { filter: none; }
+.manga-card-v2.holy-private-card { cursor: default; }</style>
+<script>(function () {
+    'use strict';
+    var blurOff = false;
+    // data-href yalnız http(s) ya da kök-göreli adres olabilir (javascript:, data:, //host, ters eğik çizgi ve
+    // kontrol karakteri reddedilir). Kapak kutusu işaretlemesi wp_kses_post'tan geçen içerikte de yazılabildiği için
+    // adres kullanılmadan önce doğrulanır.
+    function safeHref(h) {
+        h = String(h || '');
+        return (/^(https?:\/\/|\/(?![\/\\]))/i.test(h) && !/[\u0000-\u001f\\]/.test(h)) ? h : '';
+    }
+    function initBlurCards() {
+        document.querySelectorAll('.holy-blur-wrap').forEach(function (box) {
+            if (box.dataset.holyBlurInit) return;
+            box.dataset.holyBlurInit = '1';
+            var card = box.closest('.manga-card-v2');
+            var href = safeHref(box.dataset.href);
+            if (card) { card.removeAttribute('onclick'); card.style.cursor = 'default'; }
+            box.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (blurOff) { if (href) window.location.href = href; return; }
+                // İlk tık: bulanıklığı aç; ikinci tık: seriye git (her modda aynı — eski davranış)
+                if (!box.classList.contains('holy-revealed')) {
+                    box.classList.add('holy-revealed');
+                } else {
+                    if (href) window.location.href = href;
+                }
+            });
+        });
+    }
+    // V2 anasayfa/profil background-image kapakları — tıkla-göster (yakalama fazında,
+    // <a> yönlendirmesinden önce). İlk tık: bulanıklığı kaldır; sonraki tıklar geçer.
+    if (!blurOff) {
+        document.addEventListener('click', function (e) {
+            if (!document.body.classList.contains('holy-v2')) return;
+            var cov = e.target.closest('.holy-cover,.holy-progress-cover,.holy-update-cover,.holy-pop-card-cover,.rh-cover,.lib-image-box,.holy-ep-stack-cover.front');
+            if (!cov || cov.classList.contains('holy-cv-revealed')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            cov.classList.add('holy-cv-revealed');
+        }, true);
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBlurCards);
+    } else { initBlurCards(); }
+    new MutationObserver(function () { initBlurCards(); }).observe(document.body, { childList: true, subtree: true });
+})();</script>
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/HolyTemaV12/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}</script>
+<script>document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('form').forEach(function(form) {
+            // AJAX formları kendi butonlarını yönetir — genel "tıklanamaz yap" mantığından MUAF.
+            // (Aksi halde hatalı giriş/kayıt sonrası buton pointer-events:none ile kilitli kalıyordu → F5 gerekiyordu.)
+            if (['holyChatForm','holy-login-form','holy-register-form'].indexOf(form.id) !== -1) return;
+
+            form.addEventListener('submit', function() {
+                const btn = this.querySelector('button[type="submit"]');
+                if(btn && !btn.hasAttribute('data-clicked')) {
+                    btn.setAttribute('data-clicked', 'true');
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+                    btn.style.opacity = '0.7';
+                    btn.style.pointerEvents = 'none';
+                }
+            });
+        });
+    });</script>
+<script>(()=>{var e=window.koko_analytics,s=["utm_source","utm_medium","utm_campaign"],d=/bot|crawl|spider|seo|lighthouse|facebookexternalhit|preview|prerender|headless|phantom|scrapy|python|curl|wget|go-http|okhttp|node-fetch|axios|java\/|libwww|http[-_]?client|monitor|uptime|pingdom|statuscake|validator|scanner/i;function u(){let t={},n=new URLSearchParams(window.location.search),c=new URLSearchParams(window.location.hash.substring(1));return s.forEach(a=>{let o=n.get(a)||c.get(a);o&&(t[a]=o)}),t}function h(t,n){if(typeof navigator.sendBeacon=="function"){navigator.sendBeacon(t,n);return}fetch(t,{method:"POST",body:n,keepalive:!0,credentials:"same-origin"}).catch(()=>{})}e.trackPageview=function(t,n){if(d.test(navigator.userAgent)||window._phantom||window.__nightmare||window.navigator.webdriver||window.Cypress){console.debug("Koko Analytics: Ignoring call to trackPageview because user agent is a bot or this is a headless browser.");return}h(e.url,new URLSearchParams({action:"koko_analytics_collect",pa:t,po:n,r:document.referrer.indexOf(e.site_url)==0?"":document.referrer,m:e.use_cookie?"c":e.method[0],...u()}))};function r(){e.trackPageview(e.path,e.post_id)}function i(){e.autotracked||(r(),e.autotracked=!0)}document.prerendering?document.addEventListener("prerenderingchange",i,{once:!0}):document.visibilityState==="hidden"||document.visibilityState==="prerender"?document.addEventListener("visibilitychange",()=>{document.visibilityState==="visible"&&i()}):i();window.addEventListener("pageshow",t=>{t.persisted&&r()});})();</script><script id="holyscans-main-js-js-extra">var holy_ajax_vars = {"ajax_url":"https://holyscans.com.tr/wp-admin/admin-ajax.php","nonce":"d59a9d900d","devtoolsGuard":"0","homeUrl":"https://holyscans.com.tr/","userLoggedIn":"0","chat_state_url":"https://holyscans.com.tr/wp-content/uploads/chat-state/state.json"};
+//# sourceURL=holyscans-main-js-js-extra</script>
+<script id="holyscans-main-js-js" src="https://holyscans.com.tr/wp-content/themes/HolyTemaV12/assets/js/main.js?ver=12.9.2"></script>
+<script id="googlesitekit-consent-mode-js" src="https://holyscans.com.tr/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-consent-mode-5ef17bce870a966299fc.js"></script>
+<script id="googlesitekit-events-provider-content-events-js-before">window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":0,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before</script>
+<script id="googlesitekit-events-provider-content-events-js" src="https://holyscans.com.tr/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js" defer></script>
+<script id="jetpack-stats-js-before">_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"228348156","post":"0","tz":"3","srv":"holyscans.com.tr","arch_results":"16","j":"1:16.4"} ]);
+_stq.push([ "clickTrackerInit", "228348156", "0" ]);
+//# sourceURL=jetpack-stats-js-before</script>
+<script data-wp-strategy="defer" defer fetchpriority="low" id="jetpack-stats-js" src="https://stats.wp.com/e-202753.js"></script><script>// Tüm Sitede Geçerli Tekilleştirilmiş AKILLI Bildirim Kontrolcüsü
+jQuery(document).ready(function($) {
+    if (typeof holy_ajax_vars !== 'undefined' && false) {
+        let notifTimer, notifBusy = false;
+
+        function checkGlobalNotifications() {
+            if (notifBusy) return; // sunucu yavaşken istekler üst üste yığılmasın
+            notifBusy = true;
+            $.post(holy_ajax_vars.ajax_url, { action: 'check_live_notifications' }, function(res) {
+                // DM rozeti de bu yanıtla gelir (holy-dm.js dinler; ayrı istek gitmez).
+                if (res && res.success && res.data && res.data.dm_unread !== null && typeof res.data.dm_unread !== 'undefined') {
+                    $(document).trigger('holy:dm-unread', [res.data.dm_unread]);
+                }
+                if (res.success && res.data.unread > 0) {
+                    let unread = res.data.unread;
+                    // NOT: yalnızca .notif-count-badge hedeflenir — .badge-count sınıfı
+                    // Mesajlar (DM) rozetleriyle de paylaşılıyor; genel bildirim buraya
+                    // yazarsa gerçek özel mesaj gelmiş gibi görünüyordu (bkz. holy-dm.js).
+                    $('.notif-count-badge').text(unread).show();
+                    // İŞTE BURASI MOBİL NOKTAYI TETİKLİYOR!
+                    $('.notif-badge-dot, .mobile-notif-dot').show();
+                } else {
+                    $('.notif-badge-dot, .mobile-notif-dot, .notif-count-badge').hide();
+                }
+            }).always(function () { notifBusy = false; });
+        }
+        
+        // Zamanlayıcıyı Başlatma Fonksiyonu
+        function startNotifTimer() {
+            clearInterval(notifTimer);
+            // 30 sn (2026-10-08: 45 sn'den indi; DM rozeti de bununla geliyor, ayrı 20 sn'lik
+            // DM yoklaması kalktı — toplam istek sekme başına dakikada ~4,3'ten 2'ye düştü)
+            notifTimer = setInterval(checkGlobalNotifications, 30000); 
+        }
+
+        // AKILLI UYKU MODU: Sekme odağına göre sistemi yönet
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                clearInterval(notifTimer); // Sekme kapalıyken sunucuyu yorma
+            } else {
+                checkGlobalNotifications(); // Sekmeye dönüldüğü an "beklemeden" kontrol et
+                startNotifTimer(); // Periyodik kontrolü tekrar başlat
+            }
+        });
+
+        // İlk açılışta çalıştır
+        checkGlobalNotifications();
+        startNotifTimer();
+    }
+});</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7a0655757b5b49a68f3522d25ba39226","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73374ca8a216ce9',t:'MTc5ODgyNjc2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73374ca8a216ce9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+<!-- Page optimized by LiteSpeed Cache @2027-01-01 18:32:36 -->
+
+<!-- Page cached by LiteSpeed Cache 7.9.3 on 2027-01-01 18:32:36 -->

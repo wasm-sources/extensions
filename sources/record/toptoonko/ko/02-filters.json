@@ -1,0 +1,58 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 3623504491708260792
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "정렬",
+   "values": [
+    "주간 인기",
+    "업데이트",
+    "신작",
+    "조회수",
+    "별점",
+    "제목"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Select",
+   "name": "연재 상태",
+   "values": [
+    "전체",
+    "연재중",
+    "완결"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "연재 요일",
+   "values": [
+    "전체",
+    "월",
+    "화",
+    "수",
+    "목",
+    "금",
+    "토",
+    "일"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798823470468
+}

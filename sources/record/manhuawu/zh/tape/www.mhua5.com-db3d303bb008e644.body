@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>漫画大全 - 漫画分类检索 - 漫画屋-漫画大全-免费漫画在线看-最好看的漫画</title>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" >
+<meta name="keywords" content="漫画屋,动漫屋,在线漫画,漫画大全,免费漫画,漫画在线看,手机看漫画,手机漫画,日漫,国漫,韩漫">
+<meta name="description" content="漫画屋&#40;www.mhua5.com&#41;为您提供优质的漫画阅读体验，日本漫画,港台漫画,韩国漫画,欧美漫画,好漫画。热门漫画：火影忍者、海贼王、死神、一拳超人、古惑仔等漫画阅读网站，就在漫画屋">
+<!-- Mccms core JS build, must be loaded -->
+<script>var Mcpath = {url:'www.mhua5.com',web:'/',basepath:'/packs/',tpl:'/template/pc/default/',istel:1};</script>
+<link rel="stylesheet" href="/packs/layui/css/layui.css">
+<script src="/packs/layui/layui.all.js"></script>
+<script src="/packs/mccms/base.js"></script>
+<!-- //Mccms core JS build, must be loaded -->
+
+<!-- This template needs to be built -->
+<link rel="shortcut icon" href="/template/pc/default/images/favicon.ico" type="image/x-icon"/>
+<link rel="Bookmark" href="/template/pc/default/images/favicon.ico"/>
+<link rel="stylesheet" href="/template/pc/default/css/common_home.css">
+<link rel="stylesheet" href="/template/pc/default/css/home.css">
+<script src="/template/pc/default/js/jquery.lazyload.min.js"></script>
+<script src="/template/pc/default/js/jquery.SuperSlide.2.1.3.js"></script>
+<script src="/template/pc/default/js/index.js"></script>
+<!--[if lt IE 9]>
+	<script src="/template/pc/default/js/respond.js"></script>
+<![endif]-->
+<script>
+window._bd_share_config = {"common" : {"bdSnsKey" : {},"bdText" : document.title,"bdUrl" : window.location.href,"bdDesc":'',"bdMini" : "2","bdMiniList" : false,"bdStyle" : "0","bdSize" : "32",},"share" : {}};
+with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+</script>
+
+</head>
+<body class="p-index">
+<div style='display:none;'><img src='/template/pc/default/images/app_logo.png' /></div>
+<div class="in-header">
+	<div class="in-header__wrap container--response">
+    	<a class="in-header__logo" href="https://www.mhua5.com/"></a>
+    	<div class="in-header__nav">
+      		<ul class="clearfix">
+		        <li id="nav_index" class="nav-item">
+		        	<a href="https://www.mhua5.com/">首页</a>
+		        	<div class="underline"></div>
+		        </li>
+		        <li id="nav_update" class="nav-item">
+			        <a href="/index.php/custom/update">更新</a>
+			        <div class="underline"></div>
+		        </li>
+		        <li id="nav_hot" class="nav-item">
+		        	<a href="/index.php/custom/top">排行</a>
+		        	<div class="underline"></div>
+		        </li>
+		        <li id="nav_type" class="nav-item">
+		        	<a href="/index.php/category/order/addtime">分类</a>
+		        	<div class="underline"></div>
+		        </li>
+             <!--   <li id="nav_book" class="nav-item">
+                    <a href="/index.php/book">小说</a>
+                    <div class="underline"></div>
+                    <img class="new" src="/template/pc/default/images/ic_nav_newxs.png" alt="new">
+                </li>-->
+      		</ul>
+        </div>
+        <div class="in-header__search">
+            <input class="input j-header-input" type="text" placeholder="请输入漫画标题或者作者名">
+            <span class="button"></span>
+            <i class="iconfont icon-ic_head_search"></i>
+            <div class="in-dialog--search hide">
+                <div class="search-hot-wr">
+                    <p class="dialog-title">今日热搜</p>
+                    <div class="search-hot">
+                        <script class="hot-search-tpl" type="text/html">
+                          {{#layui.each(d, function(index, item) { }}
+                            <div class="search-hot__item {{ index == 0 ? 'active' : '' }}">
+                                <p class="search-item__name">
+                                    <span class="num {{ index < 3 ? 'num--' + (index + 1) : '' }}">{{ index + 1 }}</span>
+                                    <span class="comic-title">{{ item.name }}</span>
+                                </p>
+                                <a class="search-item__detail fl" href="{{ item.url }}">
+                                    <span class="num {{ index < 3 ? 'num--' + (index + 1) : '' }}">{{ index + 1 }}</span>
+                                    <span class="cover"><img src="{{ item.pic}}" alt="{{ item.name }}"></span>
+                                    <p class="title">{{ item.name }}</p>
+                                    <p class="text">作者：{{ item.author }}</p>
+                                    <p class="text">{{ item.text}}</p>
+                                </a>
+                            </div>
+                          {{# }) }}
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="in-header__user">
+            <ul class="fl clearfix">
+                <li class="user-item j-user-msg">
+                    <a href="/index.php/user/message" rel="nofollow">
+                        <i class="iconfont icon-ic_head_inform"></i>
+                        <span class="item-text">消息</span>
+                    </a>
+                </li>
+                <li class="user-item j-header-his">
+                    <a href="/index.php/user/read" rel="nofollow">
+                        <i class="iconfont icon-ic_head_footprint"></i>
+                        <span class="item-text">历史</span>
+                    </a>
+                    <div class="in-dialog--his hide">
+                        <p class="in-dialog__title">我看过的<a class="more" href="/index.php/user/read">查看全部></a></p>
+                        <p class="in-dialog__offline">登录同步看到各端数据，<a class="hl" href="/index.php/user/login">请登录</a></p>
+                        <ul class="in-dialog__user-list hide"></ul>
+                        <script class="header-his-tpl" type="text/html">
+                            {{# layui.each(d, function(index, item) { }}
+                            <li class="list-item">
+                                <a class="cover" href="{{ item.url }}"><img src="{{ item.pic}}" alt="{{ item.name }}"></a>
+                                <p class="comic-title"><a href="{{ item.url }}">{{ item.name }}</a></p>
+                                <p class="read-at">读至：<a href="{{ item.chapter_url }}">{{ item.chapter_name }}</a></p>
+                                <p class="update">更至：<a class="hl" href="{{ item.chapter_xurl }}">{{ item.chapter_xname }}</a></p>
+                                <a class="read" href="{{ item.chapter_url }}">续看></a>
+                            </li>
+                            {{# }) }}
+                        </script>
+                        <div class="in-dialog__empty">还没有看过的漫画，<a class="hl" href="/index.php/category/order/addtime">去追一部</a></div>
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                    </div>
+                </li>
+                <li class="user-item j-header-coll">
+                    <a href="/index.php/user/fav" rel="nofollow">
+                        <i class="iconfont icon-ic_head_coll"></i>
+                        <span class="item-text">收藏</span>
+                    </a>
+                    <div class="in-dialog--coll hide">
+                        <p class="in-dialog__title">我收藏的<a class="more" href="/index.php/user/fav">查看全部></a></p>
+                        <ul class="in-dialog__user-list">
+                        <script class="header-coll-tpl" type="text/html">
+                        {{# layui.each(d, function(index, item) { }}
+                            <li class="list-item">
+                                <a class="cover" href="{{ item.url }}"><img src="{{ item.pic}}" alt="{{ item.name }}"></a>
+                                <p class="comic-title"><a href="{{ item.url }}">{{ item.name }}</a></p>
+                                <p class="read-at">读至：<a href="{{ item.chapter_url }}">{{ item.chapter_name }}</a></p>
+                                <p class="update">更至：<a class="hl" href="{{ item.chapter_xurl }}">{{ item.chapter_xname }}</a></p>
+                                <a class="read" href="{{ item.chapter_url }}">续看></a>
+                            </li>
+                        {{# }) }}
+                        </script>
+                        </ul>
+                        <div class="in-dialog__empty coll hide">还没有收藏的漫画，<a class="hl" href="/index.php/category/order/addtime">去追一部</a></div>
+                        <div class="in-dialog__empty offline">登录查看收藏记录，<a class="hl" href="/index.php/user/login">去登录</a></div>
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                    </div>
+                </li>
+                <li class="user-item">
+                    <a href="/index.php/author/comic/add">
+                        <i class="iconfont icon-ic_head_tg"></i>
+                        <span class="item-text">投稿</span>
+                    </a>
+                </li>
+                <!--
+                <li class="user-item j-header-down">
+                    <a href="" rel="nofollow">
+                        <i class="iconfont icon-ic_head_app"></i>
+                        <span class="item-text">下载APP</span>
+                    </a>
+                    <div class="in-dialog--download hide">
+                        <img class="qr-code" src="/template/pc/default/images/pic_screen1_ewm.png" alt="下载二维码">
+                        <p class="text"><i class="iconfont icon-ic_nav_app_"></i> 海量免费漫画</p>
+                        <p class="text"><i class="iconfont icon-ic_nav_app_1"></i> 流畅阅读体验</p>
+                        <p class="text"><i class="iconfont icon-ic_nav_app_2"></i> 无码高清画质</p>
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                    </div>
+                </li>
+            	-->
+            </ul>
+            <div class="j-header-avatar in-header__avatar fl">
+                <a href="/index.php/user"><img class="j-user-avatar" src="/template/pc/default/images/pic_login_defaulthead.png" alt="用户头像"></a>
+                <div class="j-dialog-avatar dialog__header-avatar hide">
+                    <div class="in-dialog--avatar">
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                        <div class="j-dialog-tourist row-1">
+                            <p class="base-info">
+                                <a class="j-user-name nickname" href="/index.php/user/login">游客</a>
+                                <i class="vip-tag icon icon-vip-tag"></i>
+                                <a class="j-user-logout logout" href="/index.php/user/login">登录领更多</a>
+                            </p>
+                            <p class="expire">VIP到期：<span class="j-user-vip-time">体验已到期</span></p>
+                        </div>
+                        <div class="row-2">
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yb"></i></div>
+                                <div class="fund-item__info">金币<br><span class="j-user-gold">0</span></div>
+                            </div>
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yp"></i></div>
+                                <div class="fund-item__info">月票<br><span class="j-user-ticket">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <script class="userinfo" type="text/html">
+                        <span class="triangle"><i class="iconfont icon-ic_nav_toast_sj"></i></span>
+                        <div class="j-dialog-user row-1">
+                            <p class="base-info">
+                                <a class="j-user-name nickname" href="/index.php/user">{{d.nichen}}</a>
+                                <i class="j-user-vip vip-tag icon-vip-tag icon-vip-type2"></i>
+                                <a class="j-user-logout logout" href="javascript:;">退出登录</a>
+                            </p>
+                            <p class="expire">VIP到期：<span class="j-user-vip-time">{{d.viptime}}</span></p>
+                            <a class="j-agin-buy-vip buy-vip" href="javascript:;">续费VIP</a>
+                        </div>
+                        <div class="row-2">
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yb"></i></div>
+                                <div class="fund-item__info">金币<br><span class="j-user-gold">{{d.cion}}</span></div>
+                            </div>
+                            <div class="fund-item">
+                                <div class="fund-item__icon"><i class="icon-user-yp"></i></div>
+                                <div class="fund-item__info">月票<br><span class="j-user-ticket">{{d.ticket}}</span></div>
+                            </div>
+                        </div>
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>$('#nav_type').addClass('active');</script>
+<div class="cate-top-wr">
+    <div class="cate-selector tags-box" style="position:relative;overflow:hidden;">
+      	<div class="cate-col clearfix">
+        	<p class="fl cate-title">分类：</p>
+        	<ul class="cate-list clearfix">
+          		<li class="cate-item"><a href="/index.php/category/order/addtime">全部</a></li>
+        		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/list/1">少年漫画</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/list/2">少女漫画</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/list/3">青年漫画</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/list/4">少儿漫画</a></li>
+          		
+          	</ul>
+      	</div>
+      	
+      	<div class="cate-col clearfix">
+        	<p class="fl cate-title">标签：</p>
+        	<ul class="cate-list clearfix">
+          		<li class="cate-item"><a href="/index.php/category/order/addtime">全部</a></li>
+        		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/6">热血</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/7">冒险</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/8">科幻</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/9">霸总</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/10">玄幻</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/11">校园</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/12">修真</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/13">搞笑</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/14">穿越</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/15">后宫</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/16">耽美</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/17">恋爱</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/18">悬疑</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/19">恐怖</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/20">战争</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/21">动作</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/22">同人</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/23">竞技</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/24">励志</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/25">架空</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/26">灵异</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/27">百合</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/28">古风</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/29">生活</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/30">真人</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/31">都市</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/48">其他</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/49">日常</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/50">其它</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/51">纯爱</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/52">推理</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/53">奇幻</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/54">格斗</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/55">大女主</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/56">剧情</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/57">总裁</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/58">武侠</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/59">异能</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/60">少年</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/61">韩漫</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/62">冒險</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/63">熱血</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/64">熱血</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/65">異能</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/66">戀愛</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/67">古風</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/68">武俠</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/69">劇情</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/70">韓漫</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/71">格鬥</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/72">戰爭</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/73">純愛</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/74">懸疑</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/75">總裁</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/tags/76">後宮</a></li>
+          		
+          	</ul>
+      	</div>
+      	
+      	<div class="cate-col clearfix">
+        	<p class="fl cate-title">地区：</p>
+        	<ul class="cate-list clearfix">
+          		<li class="cate-item"><a href="/index.php/category/order/addtime">全部</a></li>
+        		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/city/42">内地</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/city/43">港台</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/city/44">韩国</a></li>
+          		
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/city/45">日本</a></li>
+          		
+          	</ul>
+      	</div>
+      	
+      	<div class="cate-col clearfix">
+        	<p class="fl cate-title">进度：</p>
+        	<ul class="cate-list clearfix">
+          		<li class="cate-item"><a href="/index.php/category/order/addtime">全部</a></li>
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/finish/1">连载</a></li>
+          		<li class="cate-item"><a href="/index.php/category/order/addtime/finish/2">完结</a></li>
+        	</ul>
+      	</div>
+        <div data-id="1" class="tags-more" title="收起" style="position: absolute;bottom: 0;left: 50%;cursor: pointer;"><i class="layui-icon">&#xe619;</i></div>
+        <script type="text/javascript">
+            $('.cate-list').each(function(){
+                if(!$(this).children('li').hasClass('active')){
+                    $(this).children('li').eq(0).addClass('active');
+                }
+            });
+            if(mccms.get_cookie('more') == '1'){
+                $('.tags-more').attr('title','展开').attr('data-id','2');
+                $('.tags-more').children('i').html('&#xe61a;');
+                $('.tags-box').css('height','220px');
+            }
+            $('.tags-more').click(function(){
+                var id = $(this).attr('data-id');
+                if(id == 1){
+                    mccms.set_cookie('more','1');
+                    $(this).attr('title','展开').attr('data-id','2');
+                    $(this).children('i').html('&#xe61a;');
+                    $('.tags-box').animate({height:'220px'},500);
+                }else{
+                    mccms.set_cookie('more','2');
+                    $(this).attr('title','收起').attr('data-id','1');
+                    $(this).children('i').html('&#xe619;');
+                    $('.tags-box').css('height','auto');
+                }
+            });
+        </script>
+    </div>
+</div>
+<div class="cate-container">
+   	<div class="cate-container__title clearfix">
+		<a class="btn btn--hot" href="/index.php/category/order/hits">热门人气</a>
+        <a class="btn btn--hot active" href="/index.php/category/order/addtime">更新时间</a>
+		<p class="fr">共 <span class="hl">137373</span> 条筛选结果</p>
+    </div>
+    <div class="cate-comic-list clearfix">
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/nietuzaishang" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20180828/5b851e0f63368-600x800.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="孽徒在上">
+              <p class="comic-feature">浪荡不羁撩妹指数满点...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/nietuzaishang" target="_blank">孽徒在上</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440821" target="_blank">预告</a></p>
+            <p class="comic-count">人气：2870</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/chongainantaopianzhigushaogaolengqi" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190925/5d8ac1ee6b684-750x999.JPG!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="宠爱难逃:偏执顾少高冷妻">
+              <p class="comic-feature">一个是未来的国之栋梁...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/chongainantaopianzhigushaogaolengqi" target="_blank">宠爱难逃:偏执顾少高冷妻</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/145758" target="_blank">最终话</a></p>
+            <p class="comic-count">人气：1.3 万</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/jintiankaishidangshoufu" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20230106/63b79274aa80d-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="今天开始当首富">
+              <p class="comic-feature">屌丝大学生林天，过着...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/jintiankaishidangshoufu" target="_blank">今天开始当首富</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/19837" target="_blank">第320话 让我看看是谁在炫富！</a></p>
+            <p class="comic-count">人气：6424</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/diwangpapafeiyaozuoyongtianxia" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190107/5c33451354510-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="帝王怕怕·妃要坐拥天下">
+              <p class="comic-feature">现代女杀手，在一次刺...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/diwangpapafeiyaozuoyongtianxia" target="_blank">帝王怕怕·妃要坐拥天下</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440818" target="_blank">请假条</a></p>
+            <p class="comic-count">人气：3393</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/yinengkuangshi" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190809/5d4d1dbc7be1a-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="异能狂师">
+              <p class="comic-feature">宁凡重生归来，本是最...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/yinengkuangshi" target="_blank">异能狂师</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/19250" target="_blank">第272话 进攻</a></p>
+            <p class="comic-count">人气：6473</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/zuiqiangtaohuayun" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20230106/63b79482ec080-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="最强桃花运">
+              <p class="comic-feature">品学兼优的贫困大学生...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/zuiqiangtaohuayun" target="_blank">最强桃花运</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440814" target="_blank">圣诞福利</a></p>
+            <p class="comic-count">人气：8415</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/xitongxianzunzaidoushi" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190926/5d8c226844080-742x990.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="系统仙尊在都市">
+              <p class="comic-feature">钟马是一个毕业在即却...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/xitongxianzunzaidoushi" target="_blank">系统仙尊在都市</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/90726" target="_blank">最终话 封印一生</a></p>
+            <p class="comic-count">人气：2855</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/wudixuebaxitong" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20210517/60a1d2680f127-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="无敌学霸系统">
+              <p class="comic-feature">富二代陈晨原本过着人...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/wudixuebaxitong" target="_blank">无敌学霸系统</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440810" target="_blank">助力荣誉能量，掏空系统养你</a></p>
+            <p class="comic-count">人气：5766</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/zuiqiangyaonie" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20180914/5b9b6cd9877d8-600x799.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="最强妖孽">
+              <p class="comic-feature">笨蛋学生叶凡高考前见...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/zuiqiangyaonie" target="_blank">最强妖孽</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440808" target="_blank">番外6 带妹子逛街</a></p>
+            <p class="comic-count">人气：3351</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/emobiewenwo" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20230314/641043dbc9712-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="恶魔，别吻我">
+              <p class="comic-feature">“你这个恶毒小三，把...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/emobiewenwo" target="_blank">恶魔，别吻我</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440805" target="_blank">付费公告</a></p>
+            <p class="comic-count">人气：9055</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/zhongjibingwanghundoushi" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190710/5d259c3adf847-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="终极兵王混都市">
+              <p class="comic-feature">隶属于Z国秘密顶级作...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/zhongjibingwanghundoushi" target="_blank">终极兵王混都市</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440803" target="_blank">付费公告</a></p>
+            <p class="comic-count">人气：5497</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/dudanghuanghou" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190201/5c5414bb29136-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="读档皇后">
+              <p class="comic-feature">楚茗神奇外挂读档复活...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/dudanghuanghou" target="_blank">读档皇后</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440802" target="_blank">12月9日供养宣传</a></p>
+            <p class="comic-count">人气：8225</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/juepinyisheng" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20210510/609901f9aa014-750x1000.JPG!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="绝品医圣">
+              <p class="comic-feature">他是拥有天眼神通的医...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/juepinyisheng" target="_blank">绝品医圣</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/25537" target="_blank">第298话 上古器灵</a></p>
+            <p class="comic-count">人气：1.7 万</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/shenjiyufu" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20210113/5ffe561066582-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="神级渔夫">
+              <p class="comic-feature">谁说养殖不能发家？养...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/shenjiyufu" target="_blank">神级渔夫</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440794" target="_blank">付费公告</a></p>
+            <p class="comic-count">人气：7724</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/chaojiweixin" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20200411/5e91903ddc12e-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="超级微信">
+              <p class="comic-feature">【每周一、四更新】楚...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/chaojiweixin" target="_blank">超级微信</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440790" target="_blank">第107话 全灭？</a></p>
+            <p class="comic-count">人气：2516</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/tianminieqing" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190924/5d89b6490aa91-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="甜蜜孽情">
+              <p class="comic-feature">何小婉的母亲病危，需...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/tianminieqing" target="_blank">甜蜜孽情</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440786" target="_blank">新年贺图</a></p>
+            <p class="comic-count">人气：602</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/yijianduzun" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20200918/5f646a2522cf0-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="一剑独尊">
+              <p class="comic-feature">家族长老为争夺矿上开...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/yijianduzun" target="_blank">一剑独尊</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440784" target="_blank">逆天战神预告</a></p>
+            <p class="comic-count">人气：8444</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/shenjishouyou" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190125/5c4a7d3b2da6d-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="神级手游">
+              <p class="comic-feature">【独家/每周四、六更...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/shenjishouyou" target="_blank">神级手游</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440783" target="_blank">付费公告</a></p>
+            <p class="comic-count">人气：3212</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/wangyenitaoyan" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190919/5d8351d4c13df-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="王爷你讨厌">
+              <p class="comic-feature">穿越不可怕，可怕的是...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/wangyenitaoyan" target="_blank">王爷你讨厌</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440780" target="_blank">三周年番外 万画筒三岁了！</a></p>
+            <p class="comic-count">人气：2990</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/shuangmianlaoshideyejianbuxi" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20210112/5ffd46f57274c-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="双面老师的夜间补习">
+              <p class="comic-feature">身负巨债打工赚钱的米...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/shuangmianlaoshideyejianbuxi" target="_blank">双面老师的夜间补习</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440774" target="_blank">7月23日连更通知</a></p>
+            <p class="comic-count">人气：1.2 万</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/tonglingqiyue" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20190717/5d2ed58b76f74-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="通灵契约">
+              <p class="comic-feature">妖王带着残缺的记忆凡...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/tonglingqiyue" target="_blank">通灵契约</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440769" target="_blank">公告</a></p>
+            <p class="comic-count">人气：2795</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/zhanding" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20200628/5ef84117a2217-750x1000.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="战鼎">
+              <p class="comic-feature">鸿蒙古时、混沌初开，...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/zhanding" target="_blank">战鼎</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440766" target="_blank">愚人节番外 圣阶功法</a></p>
+            <p class="comic-count">人气：7484</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/xiuzhenkuangshao" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20181012/5bc05a3d2239b-600x800.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="修真狂少">
+              <p class="comic-feature">改编自小说《修真狂少...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/xiuzhenkuangshao" target="_blank">修真狂少</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440763" target="_blank">番外1 凹凸曼来袭</a></p>
+            <p class="comic-count">人气：2078</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/qiyuelengqibuhaore" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20200118/5e22a5653624a-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="契约冷妻不好惹">
+              <p class="comic-feature">诗夏本是人人羡慕的总...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/qiyuelengqibuhaore" target="_blank">契约冷妻不好惹</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/1930353" target="_blank">最终话 再嫁给我一次</a></p>
+            <p class="comic-count">人气：1.3 万</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/nizhuanxiantu" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20210729/610273b263cd9-750x1000.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="逆转仙途">
+              <p class="comic-feature">太虚大陆崇尚修仙，吴...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/nizhuanxiantu" target="_blank">逆转仙途</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440761" target="_blank">第34话 两种选择</a></p>
+            <p class="comic-count">人气：6576</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/shengyizhongshengjihua" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20230106/63b797004cd77-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="圣医重生计划">
+              <p class="comic-feature">天生废柴死而复生，意...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/shengyizhongshengjihua" target="_blank">圣医重生计划</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440758" target="_blank">预告</a></p>
+            <p class="comic-count">人气：1878</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/rugunuanhun" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20180110/5a5588b228f8a-600x800.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="入骨暖婚">
+              <p class="comic-feature">一场因报恩，而引发的...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/rugunuanhun" target="_blank">入骨暖婚</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440757" target="_blank">活动 七夕活动</a></p>
+            <p class="comic-count">人气：9842</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/xitongbiwozuohuanghou" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20181224/5c20583988f30-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="系统逼我做皇后">
+              <p class="comic-feature">游戏手残莫小西，莫名...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/xitongbiwozuohuanghou" target="_blank">系统逼我做皇后</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440753" target="_blank">动态漫画宣传</a></p>
+            <p class="comic-count">人气：5307</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/tasuixianhe" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20230106/63b799c660068-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="踏碎仙河">
+              <p class="comic-feature">当秦烈意识到尊严只有...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/tasuixianhe" target="_blank">踏碎仙河</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440750" target="_blank">12月16日公告</a></p>
+            <p class="comic-count">人气：482</p>
+        </div>
+    	
+        <div class="common-comic-item">
+            <a class="cover" href="/index.php/comic/zhongshengkongjianhaomenlaqibuhaore" target="_blank">
+              <img class="lazy" data-original="http://oss.mkzcdn.com/comic/cover/20191224/5e017b80be96f-750x999.jpg!cover-400" src="/template/pc/default/images/bg_loadimg_3x4.png" alt="重生空间：豪门辣妻不好惹">
+              <p class="comic-feature">她，鬼医传人，竟然重...</p>
+              <div class="cover__shadow"></div>
+            </a>
+            <p class="comic__title"><a href="/index.php/comic/zhongshengkongjianhaomenlaqibuhaore" target="_blank">重生空间：豪门辣妻不好惹</a></p>
+            <p class="comic-update">更至：<a class="hl" href="/index.php/chapter/3440747" target="_blank">序章 12.26正式上线</a></p>
+            <p class="comic-count">人气：1.3 万</p>
+        </div>
+    	
+    </div>
+    <div id="Pagination">
+    	<div>
+    		<a class="prev" href="/index.php/category/order/addtime">上一页</a>
+    		<a class="first" href="/index.php/category/order/addtime">首页</a>
+    		<a class='on' href='/index.php/category/order/addtime'>1</a><a href='/index.php/category/order/addtime/page/2'>2</a><a href='/index.php/category/order/addtime/page/3'>3</a><a href='/index.php/category/order/addtime/page/4'>4</a><a href='/index.php/category/order/addtime/page/5'>5</a><a href='/index.php/category/order/addtime/page/6'>6</a><a href='/index.php/category/order/addtime/page/7'>7</a><a href='/index.php/category/order/addtime/page/8'>8</a><a href='/index.php/category/order/addtime/page/9'>9</a><a href='/index.php/category/order/addtime/page/10'>10</a><a href='/index.php/category/order/addtime/page/50'>50</a>
+    		<a class="end" href="/index.php/category/order/addtime/page/50">末页</a>
+    		<a class="next" href="/index.php/category/order/addtime/page/2">下一页</a>
+    	</div>
+  	</div>
+</div>
+<div class="footer-wrapper">
+    <!-- footer-bottom -->
+    <div class="container--response">
+        <div class="footer-bottom">
+            <ul class="footer-link clearfix">
+                <li><a href="/index.php/custom/about" target="help" rel="nofollow">关于我们</a></li>
+                <li><a href="/index.php/custom/contact" target="help" rel="nofollow">联系我们</a></li>
+                <li><a href="/index.php/custom/map" target="help" rel="nofollow">网站地图</a></li>
+                <li><a href="/index.php/custom/notice" target="help" rel="nofollow">法律声明</a></li>
+                <li><a href="/index.php/custom/verify" target="help" rel="nofollow">内容审核</a></li>
+                <li>网站统计</li>
+            </ul>
+            <p>
+                <span>京ICP备18000000号</span>
+                漫画屋-漫画大全-免费漫画在线看-最好看的漫画（www.mhua5.com）是一家漫画免费分享以及在线浏览平台
+            </p>
+            <p>
+                <span>Copyright ©2010-2022 <a href="/" rel="nofollow">漫画屋-漫画大全-免费漫画在线看-最好看的漫画</a></span>版权所有
+            </p>
+        </div>
+    </div>
+</div>
+<div class="in-aside-handle">
+    <div class="aside__item qr-code">
+        <i class="iconfont icon-ic_float_ewm"></i>
+        <div class="qr-code-pic hide"></div>
+    </div>
+    <div class="aside__item share">
+        <i class="iconfont icon-ic_float_fx"></i>
+        <ul class="share-full clearfix hide bdsharebuttonbox" id="bdshare" data-tag="share_1">
+            <a class="aside-share__item qq" data-cmd="sqq"></a>
+            <a class="aside-share__item wx" data-cmd="weixin"></a>
+            <a class="aside-share__item wb" data-cmd="tsina"></a>
+            <a class="aside-share__item kj" data-cmd="qzone"></a>
+        </ul>
+    </div>
+    <div class="aside__item feedback j-home-feed">
+        <i class="iconfont icon-ic_float_fk"></i>
+        <a href="tencent://message/?uin=888888&Site=www.mhua5.com&Menu=yes" target="_blank" rel="nofollow">
+        <p class="feed-full hide">在线反馈</p>
+        </a>
+    </div>
+    <div class="aside__item back-top hide">
+        <i class="iconfont icon-ic_float_top"></i>
+        <p class="back-full hide">返回顶部</p>
+    </div>
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5231d262ba8e4fd293ef117cbb43cb73","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

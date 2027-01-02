@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head><meta charset="UTF-8"><script>if(navigator.userAgent.match(/MSIE|Internet Explorer/i)||navigator.userAgent.match(/Trident\/7\..*?rv:11/i)){var href=document.location.href;if(!href.match(/[?&]nowprocket/)){if(href.indexOf("?")==-1){if(href.indexOf("#")==-1){document.location.href=href+"?nowprocket=1"}else{document.location.href=href.replace("#","?nowprocket=1#")}}else{if(href.indexOf("#")==-1){document.location.href=href+"&nowprocket=1"}else{document.location.href=href.replace("#","&nowprocket=1#")}}}}</script><script>(()=>{class RocketLazyLoadScripts{constructor(){this.v="2.0.5",this.userEvents=["keydown","keyup","mousedown","mouseup","mousemove","mouseover","mouseout","touchmove","touchstart","touchend","touchcancel","wheel","click","dblclick","input"],this.attributeEvents=["onblur","onclick","oncontextmenu","ondblclick","onfocus","onmousedown","onmouseenter","onmouseleave","onmousemove","onmouseout","onmouseover","onmouseup","onmousewheel","onscroll","onsubmit"]}async t(){this.i(),this.o(),/iP(ad|hone)/.test(navigator.userAgent)&&this.h(),this.u(),this.l(this),this.m(),this.k(this),this.p(this),this._(),await Promise.all([this.R(),this.L()]),this.lastBreath=Date.now(),this.S(this),this.P(),this.D(),this.O(),this.M(),await this.C(this.delayedScripts.normal),await this.C(this.delayedScripts.defer),await this.C(this.delayedScripts.async),await this.T(),await this.F(),await this.j(),await this.A(),window.dispatchEvent(new Event("rocket-allScriptsLoaded")),this.everythingLoaded=!0,this.lastTouchEnd&&await new Promise(t=>setTimeout(t,500-Date.now()+this.lastTouchEnd)),this.I(),this.H(),this.U(),this.W()}i(){this.CSPIssue=sessionStorage.getItem("rocketCSPIssue"),document.addEventListener("securitypolicyviolation",t=>{this.CSPIssue||"script-src-elem"!==t.violatedDirective||"data"!==t.blockedURI||(this.CSPIssue=!0,sessionStorage.setItem("rocketCSPIssue",!0))},{isRocket:!0})}o(){window.addEventListener("pageshow",t=>{this.persisted=t.persisted,this.realWindowLoadedFired=!0},{isRocket:!0}),window.addEventListener("pagehide",()=>{this.onFirstUserAction=null},{isRocket:!0})}h(){let t;function e(e){t=e}window.addEventListener("touchstart",e,{isRocket:!0}),window.addEventListener("touchend",function i(o){o.changedTouches[0]&&t.changedTouches[0]&&Math.abs(o.changedTouches[0].pageX-t.changedTouches[0].pageX)<10&&Math.abs(o.changedTouches[0].pageY-t.changedTouches[0].pageY)<10&&o.timeStamp-t.timeStamp<200&&(window.removeEventListener("touchstart",e,{isRocket:!0}),window.removeEventListener("touchend",i,{isRocket:!0}),"INPUT"===o.target.tagName&&"text"===o.target.type||(o.target.dispatchEvent(new TouchEvent("touchend",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new MouseEvent("mouseover",{target:o.target,bubbles:!0})),o.target.dispatchEvent(new PointerEvent("click",{target:o.target,bubbles:!0,cancelable:!0,detail:1,clientX:o.changedTouches[0].clientX,clientY:o.changedTouches[0].clientY})),event.preventDefault()))},{isRocket:!0})}q(t){this.userActionTriggered||("mousemove"!==t.type||this.firstMousemoveIgnored?"keyup"===t.type||"mouseover"===t.type||"mouseout"===t.type||(this.userActionTriggered=!0,this.onFirstUserAction&&this.onFirstUserAction()):this.firstMousemoveIgnored=!0),"click"===t.type&&t.preventDefault(),t.stopPropagation(),t.stopImmediatePropagation(),"touchstart"===this.lastEvent&&"touchend"===t.type&&(this.lastTouchEnd=Date.now()),"click"===t.type&&(this.lastTouchEnd=0),this.lastEvent=t.type,t.composedPath&&t.composedPath()[0].getRootNode()instanceof ShadowRoot&&(t.rocketTarget=t.composedPath()[0]),this.savedUserEvents.push(t)}u(){this.savedUserEvents=[],this.userEventHandler=this.q.bind(this),this.userEvents.forEach(t=>window.addEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.addEventListener("visibilitychange",this.userEventHandler,{isRocket:!0})}U(){this.userEvents.forEach(t=>window.removeEventListener(t,this.userEventHandler,{passive:!1,isRocket:!0})),document.removeEventListener("visibilitychange",this.userEventHandler,{isRocket:!0}),this.savedUserEvents.forEach(t=>{(t.rocketTarget||t.target).dispatchEvent(new window[t.constructor.name](t.type,t))})}m(){const t="return false",e=Array.from(this.attributeEvents,t=>"data-rocket-"+t),i="["+this.attributeEvents.join("],[")+"]",o="[data-rocket-"+this.attributeEvents.join("],[data-rocket-")+"]",s=(e,i,o)=>{o&&o!==t&&(e.setAttribute("data-rocket-"+i,o),e["rocket"+i]=new Function("event",o),e.setAttribute(i,t))};new MutationObserver(t=>{for(const n of t)"attributes"===n.type&&(n.attributeName.startsWith("data-rocket-")||this.everythingLoaded?n.attributeName.startsWith("data-rocket-")&&this.everythingLoaded&&this.N(n.target,n.attributeName.substring(12)):s(n.target,n.attributeName,n.target.getAttribute(n.attributeName))),"childList"===n.type&&n.addedNodes.forEach(t=>{if(t.nodeType===Node.ELEMENT_NODE)if(this.everythingLoaded)for(const i of[t,...t.querySelectorAll(o)])for(const t of i.getAttributeNames())e.includes(t)&&this.N(i,t.substring(12));else for(const e of[t,...t.querySelectorAll(i)])for(const t of e.getAttributeNames())this.attributeEvents.includes(t)&&s(e,t,e.getAttribute(t))})}).observe(document,{subtree:!0,childList:!0,attributeFilter:[...this.attributeEvents,...e]})}I(){this.attributeEvents.forEach(t=>{document.querySelectorAll("[data-rocket-"+t+"]").forEach(e=>{this.N(e,t)})})}N(t,e){const i=t.getAttribute("data-rocket-"+e);i&&(t.setAttribute(e,i),t.removeAttribute("data-rocket-"+e))}k(t){Object.defineProperty(HTMLElement.prototype,"onclick",{get(){return this.rocketonclick||null},set(e){this.rocketonclick=e,this.setAttribute(t.everythingLoaded?"onclick":"data-rocket-onclick","this.rocketonclick(event)")}})}S(t){function e(e,i){let o=e[i];e[i]=null,Object.defineProperty(e,i,{get:()=>o,set(s){t.everythingLoaded?o=s:e["rocket"+i]=o=s}})}e(document,"onreadystatechange"),e(window,"onload"),e(window,"onpageshow");try{Object.defineProperty(document,"readyState",{get:()=>t.rocketReadyState,set(e){t.rocketReadyState=e},configurable:!0}),document.readyState="loading"}catch(t){console.log("WPRocket DJE readyState conflict, bypassing")}}l(t){this.originalAddEventListener=EventTarget.prototype.addEventListener,this.originalRemoveEventListener=EventTarget.prototype.removeEventListener,this.savedEventListeners=[],EventTarget.prototype.addEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalAddEventListener.call(this,e,i,o):(t.savedEventListeners.push({target:this,remove:!1,type:e,func:i,options:o}),"mouseenter"!==e&&"mouseleave"!==e||t.originalAddEventListener.call(this,e,t.savedUserEvents.push,o))},EventTarget.prototype.removeEventListener=function(e,i,o){o&&o.isRocket||!t.B(e,this)&&!t.userEvents.includes(e)||t.B(e,this)&&!t.userActionTriggered||e.startsWith("rocket-")||t.everythingLoaded?t.originalRemoveEventListener.call(this,e,i,o):t.savedEventListeners.push({target:this,remove:!0,type:e,func:i,options:o})}}J(t,e){this.savedEventListeners=this.savedEventListeners.filter(i=>{let o=i.type,s=i.target||window;return e!==o||t!==s||(this.B(o,s)&&(i.type="rocket-"+o),this.$(i),!1)})}H(){EventTarget.prototype.addEventListener=this.originalAddEventListener,EventTarget.prototype.removeEventListener=this.originalRemoveEventListener,this.savedEventListeners.forEach(t=>this.$(t))}$(t){t.remove?this.originalRemoveEventListener.call(t.target,t.type,t.func,t.options):this.originalAddEventListener.call(t.target,t.type,t.func,t.options)}p(t){let e;function i(e){return t.everythingLoaded?e:e.split(" ").map(t=>"load"===t||t.startsWith("load.")?"rocket-jquery-load":t).join(" ")}function o(o){function s(e){const s=o.fn[e];o.fn[e]=o.fn.init.prototype[e]=function(){return this[0]===window&&t.userActionTriggered&&("string"==typeof arguments[0]||arguments[0]instanceof String?arguments[0]=i(arguments[0]):"object"==typeof arguments[0]&&Object.keys(arguments[0]).forEach(t=>{const e=arguments[0][t];delete arguments[0][t],arguments[0][i(t)]=e})),s.apply(this,arguments),this}}if(o&&o.fn&&!t.allJQueries.includes(o)){const e={DOMContentLoaded:[],"rocket-DOMContentLoaded":[]};for(const t in e)document.addEventListener(t,()=>{e[t].forEach(t=>t())},{isRocket:!0});o.fn.ready=o.fn.init.prototype.ready=function(i){function s(){parseInt(o.fn.jquery)>2?setTimeout(()=>i.bind(document)(o)):i.bind(document)(o)}return"function"==typeof i&&(t.realDomReadyFired?!t.userActionTriggered||t.fauxDomReadyFired?s():e["rocket-DOMContentLoaded"].push(s):e.DOMContentLoaded.push(s)),this},s("on"),s("one"),s("off"),t.allJQueries.push(o)}e=o}t.allJQueries=[],o(window.jQuery),Object.defineProperty(window,"jQuery",{get:()=>e,set(t){o(t)}})}P(){const t=new Map;document.write=document.writeln=function(e){const i=document.currentScript,o=document.createRange(),s=i.parentElement;let n=t.get(i);void 0===n&&(n=i.nextSibling,t.set(i,n));const c=document.createDocumentFragment();o.setStart(c,0),c.appendChild(o.createContextualFragment(e)),s.insertBefore(c,n)}}async R(){return new Promise(t=>{this.userActionTriggered?t():this.onFirstUserAction=t})}async L(){return new Promise(t=>{document.addEventListener("DOMContentLoaded",()=>{this.realDomReadyFired=!0,t()},{isRocket:!0})})}async j(){return this.realWindowLoadedFired?Promise.resolve():new Promise(t=>{window.addEventListener("load",t,{isRocket:!0})})}M(){this.pendingScripts=[];this.scriptsMutationObserver=new MutationObserver(t=>{for(const e of t)e.addedNodes.forEach(t=>{"SCRIPT"!==t.tagName||!t.src||t.noModule||t.isWPRocket||this.pendingScripts.push({script:t,promise:new Promise(e=>{const i=()=>{const i=this.pendingScripts.findIndex(e=>e.script===t);i>=0&&this.pendingScripts.splice(i,1),e()};t.addEventListener("load",i,{isRocket:!0}),t.addEventListener("error",i,{isRocket:!0}),setTimeout(i,1e3)})})})}),this.scriptsMutationObserver.observe(document,{childList:!0,subtree:!0})}async F(){await this.X(),this.pendingScripts.length?(await this.pendingScripts[0].promise,await this.F()):this.scriptsMutationObserver.disconnect()}D(){this.delayedScripts={normal:[],async:[],defer:[]},document.querySelectorAll("script[type$=rocketlazyloadscript]").forEach(t=>{t.hasAttribute("data-rocket-src")?t.hasAttribute("async")&&!1!==t.async?this.delayedScripts.async.push(t):t.hasAttribute("defer")&&!1!==t.defer||"module"===t.getAttribute("data-rocket-type")?this.delayedScripts.defer.push(t):this.delayedScripts.normal.push(t):this.delayedScripts.normal.push(t)})}async _(){await this.L();let t=[];document.querySelectorAll("script[type$=rocketlazyloadscript][data-rocket-src]").forEach(e=>{let i=e.getAttribute("data-rocket-src");if(i&&!i.startsWith("data:")){i.startsWith("//")&&(i=location.protocol+i);try{const o=new URL(i).origin;o!==location.origin&&t.push({src:o,crossOrigin:e.crossOrigin||"module"===e.getAttribute("data-rocket-type")})}catch(t){}}}),t=[...new Map(t.map(t=>[JSON.stringify(t),t])).values()],this.Y(t,"preconnect")}async G(t){if(await this.K(),!0!==t.noModule||!("noModule"in HTMLScriptElement.prototype))return new Promise(e=>{let i;function o(){(i||t).setAttribute("data-rocket-status","executed"),e()}try{if(navigator.userAgent.includes("Firefox/")||""===navigator.vendor||this.CSPIssue)i=document.createElement("script"),[...t.attributes].forEach(t=>{let e=t.nodeName;"type"!==e&&("data-rocket-type"===e&&(e="type"),"data-rocket-src"===e&&(e="src"),i.setAttribute(e,t.nodeValue))}),t.text&&(i.text=t.text),t.nonce&&(i.nonce=t.nonce),i.hasAttribute("src")?(i.addEventListener("load",o,{isRocket:!0}),i.addEventListener("error",()=>{i.setAttribute("data-rocket-status","failed-network"),e()},{isRocket:!0}),setTimeout(()=>{i.isConnected||e()},1)):(i.text=t.text,o()),i.isWPRocket=!0,t.parentNode.replaceChild(i,t);else{const i=t.getAttribute("data-rocket-type"),s=t.getAttribute("data-rocket-src");i?(t.type=i,t.removeAttribute("data-rocket-type")):t.removeAttribute("type"),t.addEventListener("load",o,{isRocket:!0}),t.addEventListener("error",i=>{this.CSPIssue&&i.target.src.startsWith("data:")?(console.log("WPRocket: CSP fallback activated"),t.removeAttribute("src"),this.G(t).then(e)):(t.setAttribute("data-rocket-status","failed-network"),e())},{isRocket:!0}),s?(t.fetchPriority="high",t.removeAttribute("data-rocket-src"),t.src=s):t.src="data:text/javascript;base64,"+window.btoa(unescape(encodeURIComponent(t.text)))}}catch(i){t.setAttribute("data-rocket-status","failed-transform"),e()}});t.setAttribute("data-rocket-status","skipped")}async C(t){const e=t.shift();return e?(e.isConnected&&await this.G(e),this.C(t)):Promise.resolve()}O(){this.Y([...this.delayedScripts.normal,...this.delayedScripts.defer,...this.delayedScripts.async],"preload")}Y(t,e){this.trash=this.trash||[];let i=!0;var o=document.createDocumentFragment();t.forEach(t=>{const s=t.getAttribute&&t.getAttribute("data-rocket-src")||t.src;if(s&&!s.startsWith("data:")){const n=document.createElement("link");n.href=s,n.rel=e,"preconnect"!==e&&(n.as="script",n.fetchPriority=i?"high":"low"),t.getAttribute&&"module"===t.getAttribute("data-rocket-type")&&(n.crossOrigin=!0),t.crossOrigin&&(n.crossOrigin=t.crossOrigin),t.integrity&&(n.integrity=t.integrity),t.nonce&&(n.nonce=t.nonce),o.appendChild(n),this.trash.push(n),i=!1}}),document.head.appendChild(o)}W(){this.trash.forEach(t=>t.remove())}async T(){try{document.readyState="interactive"}catch(t){}this.fauxDomReadyFired=!0;try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(document,"DOMContentLoaded"),document.dispatchEvent(new Event("rocket-DOMContentLoaded")),await this.K(),this.J(window,"DOMContentLoaded"),window.dispatchEvent(new Event("rocket-DOMContentLoaded"))}catch(t){console.error(t)}}async A(){try{document.readyState="complete"}catch(t){}try{await this.K(),this.J(document,"readystatechange"),document.dispatchEvent(new Event("rocket-readystatechange")),await this.K(),document.rocketonreadystatechange&&document.rocketonreadystatechange(),await this.K(),this.J(window,"load"),window.dispatchEvent(new Event("rocket-load")),await this.K(),window.rocketonload&&window.rocketonload(),await this.K(),this.allJQueries.forEach(t=>t(window).trigger("rocket-jquery-load")),await this.K(),this.J(window,"pageshow");const t=new Event("rocket-pageshow");t.persisted=this.persisted,window.dispatchEvent(t),await this.K(),window.rocketonpageshow&&window.rocketonpageshow({persisted:this.persisted})}catch(t){console.error(t)}}async K(){Date.now()-this.lastBreath>45&&(await this.X(),this.lastBreath=Date.now())}async X(){return document.hidden?new Promise(t=>setTimeout(t)):new Promise(t=>requestAnimationFrame(t))}B(t,e=window){return e===document&&"readystatechange"===t||(e===document&&"DOMContentLoaded"===t||(e===window&&"DOMContentLoaded"===t||(e===window&&"load"===t||e===window&&"pageshow"===t)))}static run(){(new RocketLazyLoadScripts).t()}}RocketLazyLoadScripts.run()})();
+</script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link data-minify="1" rel="stylesheet" href="https://blackarmy.fr/wp-content/cache/min/1/ajax/libs/font-awesome/6.4.0/css/all.min.css?ver=1798725267">
+    <meta name="monetag" content="8039c6d2789fcbcec26625cfe81ec9ba">
+
+    
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Return of the Reaper꞉ Assassin - Chapitre 9 Scan VF - Black Army</title>
+<link data-rocket-preload as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&#038;family=Rajdhani:wght@600;700&#038;family=Inter:wght@400;600;700&#038;family=Montserrat:ital,wght@0,800;0,900;1,900&#038;family=Rajdhani:wght@600;700&#038;display=swap" rel="preload">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&#038;family=Rajdhani:wght@600;700&#038;family=Inter:wght@400;600;700&#038;family=Montserrat:ital,wght@0,800;0,900;1,900&#038;family=Rajdhani:wght@600;700&#038;display=swap" media="print" onload="this.media=&#039;all&#039;" rel="stylesheet">
+<noscript data-wpr-hosted-gf-parameters=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&#038;family=Rajdhani:wght@600;700&#038;family=Inter:wght@400;600;700&#038;family=Montserrat:ital,wght@0,800;0,900;1,900&#038;family=Rajdhani:wght@600;700&#038;display=swap"></noscript>
+	<meta name="description" content="Lisez le scan Return of the Reaper꞉ Assassin - Chapitre 9 en VF sur Black Army. Profitez de ce nouveau chapitre en haute qualité, sans coupure et sur mobile. Sortie rapide !" />
+	<link rel="canonical" href="https://blackarmy.fr/chapitre/return-of-the-reaper꞉-assassin-chapitre-9/" />
+	<meta property="og:locale" content="fr_FR" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Return of the Reaper꞉ Assassin - Chapitre 9 Scan VF - Black Army" />
+	<meta property="og:description" content="Lisez le scan Return of the Reaper꞉ Assassin - Chapitre 9 en VF sur Black Army. Profitez de ce nouveau chapitre en haute qualité, sans coupure et sur mobile. Sortie rapide !" />
+	<meta property="og:url" content="https://blackarmy.fr/chapitre/return-of-the-reaper꞉-assassin-chapitre-9/" />
+	<meta property="og:site_name" content="Black Army" />
+	<meta property="article:modified_time" content="2026-09-30T11:52:46+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/blackarmy.fr\/chapitre\/return-of-the-reaper%ea%9e%89-assassin-chapitre-9\/","url":"https:\/\/blackarmy.fr\/chapitre\/return-of-the-reaper%ea%9e%89-assassin-chapitre-9\/","name":"Return of the Reaper꞉ Assassin - Chapitre 9 Scan VF - Black Army","isPartOf":{"@id":"https:\/\/blackarmy.fr\/#website"},"datePublished":"2026-09-30T11:51:10+00:00","dateModified":"2026-09-30T11:52:46+00:00","description":"Lisez le scan Return of the Reaper꞉ Assassin - Chapitre 9 en VF sur Black Army. Profitez de ce nouveau chapitre en haute qualité, sans coupure et sur mobile. Sortie rapide !","breadcrumb":{"@id":"https:\/\/blackarmy.fr\/chapitre\/return-of-the-reaper%ea%9e%89-assassin-chapitre-9\/#breadcrumb"},"inLanguage":"fr-FR","potentialAction":[{"@type":"ReadAction","target":["https:\/\/blackarmy.fr\/chapitre\/return-of-the-reaper%ea%9e%89-assassin-chapitre-9\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/blackarmy.fr\/chapitre\/return-of-the-reaper%ea%9e%89-assassin-chapitre-9\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https:\/\/blackarmy.fr\/"},{"@type":"ListItem","position":2,"name":"Return of the Reaper꞉ Assassin","item":"https:\/\/blackarmy.fr\/manga\/return-of-the-reaper%ea%9e%89-assassin\/"},{"@type":"ListItem","position":3,"name":"Return of the Reaper꞉ Assassin &#8211; Chapitre 9"}]},{"@type":"WebSite","@id":"https:\/\/blackarmy.fr\/#website","url":"https:\/\/blackarmy.fr\/","name":"Black Army","description":"Vos séries préférés chez la Black Army !","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/blackarmy.fr\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"fr-FR"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="Black Army &raquo; Return of the Reaper꞉ Assassin &#8211; Chapitre 9 Flux des commentaires" href="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-9/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://blackarmy.fr/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblackarmy.fr%2Fchapitre%2Freturn-of-the-reaper%25ea%259e%2589-assassin-chapitre-9%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://blackarmy.fr/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblackarmy.fr%2Fchapitre%2Freturn-of-the-reaper%25ea%259e%2589-assassin-chapitre-9%2F&#038;format=xml" />
+<!-- Black Army SEO & Embeds -->
+<meta property="og:site_name" content="Black Army" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Return of the Reaper꞉ Assassin &#8211; Chapitre 9" />
+<meta property="og:description" content="Lisez le Chapitre 9 de Return of the Reaper꞉ Assassin en ligne sur Black Army !" />
+<meta property="og:url" content="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-9/" />
+<meta property="og:image" content="https://blackarmy.fr/wp-content/uploads/og-images/og-blackarmy-1307531.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Return of the Reaper꞉ Assassin &#8211; Chapitre 9" />
+<meta name="twitter:description" content="Lisez le Chapitre 9 de Return of the Reaper꞉ Assassin en ligne sur Black Army !" />
+<meta name="twitter:image" content="https://blackarmy.fr/wp-content/uploads/og-images/og-blackarmy-1307531.jpg" />
+<meta name="theme-color" content="#ffc107" />
+<!-- /Black Army SEO -->
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link data-minify="1" rel='stylesheet' id='pmpro_frontend_base-css' href='https://blackarmy.fr/wp-content/cache/min/1/wp-content/plugins/paid-memberships-pro/css/frontend/base.css?ver=1798725267' media='all' />
+<link data-minify="1" rel='stylesheet' id='pmpro_frontend_variation_1-css' href='https://blackarmy.fr/wp-content/cache/min/1/wp-content/plugins/paid-memberships-pro/css/frontend/variation_1.css?ver=1798725267' media='all' />
+<link rel='stylesheet' id='black-army-style-css' href='https://blackarmy.fr/wp-content/themes/black-army/style.css?ver=1.0.0' media='all' />
+<link data-minify="1" rel='stylesheet' id='font-awesome-css' href='https://blackarmy.fr/wp-content/cache/min/1/ajax/libs/font-awesome/6.4.0/css/all.min.css?ver=1798725267' media='all' />
+<style id="rocket-lazyload-inline-css">
+.rll-youtube-player{position:relative;padding-bottom:56.23%;height:0;overflow:hidden;max-width:100%;}.rll-youtube-player:focus-within{outline: 2px solid currentColor;outline-offset: 5px;}.rll-youtube-player iframe{position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;background:0 0}.rll-youtube-player img{bottom:0;display:block;left:0;margin:auto;max-width:100%;width:100%;position:absolute;right:0;top:0;border:none;height:auto;-webkit-transition:.4s all;-moz-transition:.4s all;transition:.4s all}.rll-youtube-player img:hover{-webkit-filter:brightness(75%)}.rll-youtube-player .play{height:100%;width:100%;left:0;top:0;position:absolute;background:url(https://blackarmy.fr/wp-content/plugins/wp-rocket/assets/img/youtube.png) no-repeat center;background-color: transparent !important;cursor:pointer;border:none;}
+/*# sourceURL=rocket-lazyload-inline-css */
+</style>
+<script id="cookie-law-info-js-extra" nitro-exclude>
+var _ckyConfig = {"_ipData":[],"_assetsURL":"https://blackarmy.fr/wp-content/plugins/cookie-law-info/lite/frontend/images/","_publicURL":"https://blackarmy.fr","_expiry":"365","_categories":[{"name":"Necessary","slug":"necessary","isNecessary":true,"ccpaDoNotSell":true,"cookies":[],"active":true,"defaultConsent":{"gdpr":true,"ccpa":true}},{"name":"Functional","slug":"functional","isNecessary":false,"ccpaDoNotSell":true,"cookies":[],"active":true,"defaultConsent":{"gdpr":false,"ccpa":false}},{"name":"Analytics","slug":"analytics","isNecessary":false,"ccpaDoNotSell":true,"cookies":[],"active":true,"defaultConsent":{"gdpr":false,"ccpa":false}},{"name":"Performance","slug":"performance","isNecessary":false,"ccpaDoNotSell":true,"cookies":[],"active":true,"defaultConsent":{"gdpr":false,"ccpa":false}},{"name":"Advertisement","slug":"advertisement","isNecessary":false,"ccpaDoNotSell":true,"cookies":[],"active":true,"defaultConsent":{"gdpr":false,"ccpa":false}}],"_activeLaw":"gdpr","_rootDomain":"","_block":"1","_showBanner":"1","_bannerConfig":{"settings":{"type":"box","preferenceCenterType":"popup","position":"bottom-right","applicableLaw":"gdpr"},"behaviours":{"reloadBannerOnAccept":false,"loadAnalyticsByDefault":false,"animations":{"onLoad":"animate","onHide":"sticky"}},"config":{"revisitConsent":{"status":true,"tag":"revisit-consent","position":"bottom-left","meta":{"url":"#"},"styles":{"background-color":"#0056A7"},"elements":{"title":{"type":"text","tag":"revisit-consent-title","status":true,"styles":{"color":"#0056a7"}}}},"preferenceCenter":{"toggle":{"status":true,"tag":"detail-category-toggle","type":"toggle","states":{"active":{"styles":{"background-color":"#1578F7"}},"inactive":{"styles":{"background-color":"#D0D5D2"}}}}},"categoryPreview":{"status":false,"toggle":{"status":true,"tag":"detail-category-preview-toggle","type":"toggle","states":{"active":{"styles":{"background-color":"#1578F7"}},"inactive":{"styles":{"background-color":"#D0D5D2"}}}}},"videoPlaceholder":{"status":true,"styles":{"background-color":"#000000","border-color":"#000000","color":"#ffffff"}},"readMore":{"status":false,"tag":"readmore-button","type":"link","meta":{"noFollow":true,"newTab":true},"styles":{"color":"#609FFF","background-color":"transparent","border-color":"transparent"}},"showMore":{"status":true,"tag":"show-desc-button","type":"button","styles":{"color":"#609FFF"}},"showLess":{"status":true,"tag":"hide-desc-button","type":"button","styles":{"color":"#609FFF"}},"alwaysActive":{"status":true,"tag":"always-active","styles":{"color":"#04B745"}},"manualLinks":{"status":true,"tag":"manual-links","type":"link","styles":{"color":"#609FFF"}},"auditTable":{"status":true},"optOption":{"status":true,"toggle":{"status":true,"tag":"optout-option-toggle","type":"toggle","states":{"active":{"styles":{"background-color":"#1578F7"}},"inactive":{"styles":{"background-color":"#d0d5d2"}}}}}}},"_version":"3.6.1","_logConsent":"1","_tags":[{"tag":"accept-button","styles":{"color":"#FFFFFF","background-color":"#1578F7","border-color":"#1578F7"}},{"tag":"reject-button","styles":{"color":"#FFFFFF","background-color":"#1578F7","border-color":"#1578F7"}},{"tag":"settings-button","styles":{"color":"#d0d0d0","background-color":"transparent","border-color":"#d0d0d0"}},{"tag":"readmore-button","styles":{"color":"#609FFF","background-color":"transparent","border-color":"transparent"}},{"tag":"donotsell-button","styles":{"color":"#609FFF","background-color":"transparent","border-color":"transparent"}},{"tag":"show-desc-button","styles":{"color":"#609FFF"}},{"tag":"hide-desc-button","styles":{"color":"#609FFF"}},{"tag":"cky-always-active","styles":[]},{"tag":"cky-link","styles":[]},{"tag":"accept-button","styles":{"color":"#FFFFFF","background-color":"#1578F7","border-color":"#1578F7"}},{"tag":"revisit-consent","styles":{"background-color":"#0056A7"}}],"_shortCodes":[{"key":"cky_readmore","content":"\u003Ca aria-label=\"Politique relative aux cookies\" class=\"cky-policy\" data-cky-tag=\"readmore-button\" href=\"#\" rel=\"noopener\" target=\"_blank\"\u003EPolitique relative aux cookies\u003C/a\u003E","tag":"readmore-button","status":false,"attributes":{"rel":"nofollow","target":"_blank"}},{"key":"cky_show_desc","content":"\u003Cbutton class=\"cky-show-desc-btn\" data-cky-tag=\"show-desc-button\" aria-label=\"Afficher plus\"\u003EAfficher plus\u003C/button\u003E","tag":"show-desc-button","status":true,"attributes":[]},{"key":"cky_hide_desc","content":"\u003Cbutton class=\"cky-show-desc-btn\" data-cky-tag=\"hide-desc-button\" aria-label=\"Afficher moins\"\u003EAfficher moins\u003C/button\u003E","tag":"hide-desc-button","status":true,"attributes":[]},{"key":"cky_optout_show_desc","content":"[cky_optout_show_desc]","tag":"optout-show-desc-button","status":true,"attributes":[]},{"key":"cky_optout_hide_desc","content":"[cky_optout_hide_desc]","tag":"optout-hide-desc-button","status":true,"attributes":[]},{"key":"cky_category_toggle_label","content":"[cky_{{status}}_category_label] [cky_preference_{{category_slug}}_title]","tag":"","status":true,"attributes":[]},{"key":"cky_enable_category_label","content":"Enable","tag":"","status":true,"attributes":[]},{"key":"cky_disable_category_label","content":"Disable","tag":"","status":true,"attributes":[]},{"key":"cky_video_placeholder","content":"\u003Cdiv class=\"video-placeholder-normal\" data-cky-tag=\"video-placeholder\" id=\"[UNIQUEID]\"\u003E\u003Cp class=\"video-placeholder-text-normal\" data-cky-tag=\"placeholder-title\"\u003EVeuillez accepter les cookies pour acc\u00e9der \u00e0 ce contenu.\u003C/p\u003E\u003C/div\u003E","tag":"","status":true,"attributes":[]},{"key":"cky_enable_optout_label","content":"Enable","tag":"","status":true,"attributes":[]},{"key":"cky_disable_optout_label","content":"Disable","tag":"","status":true,"attributes":[]},{"key":"cky_optout_toggle_label","content":"[cky_{{status}}_optout_label] [cky_optout_option_title]","tag":"","status":true,"attributes":[]},{"key":"cky_optout_option_title","content":"Do Not Sell or Share My Personal Information","tag":"","status":true,"attributes":[]},{"key":"cky_optout_close_label","content":"Close","tag":"","status":true,"attributes":[]},{"key":"cky_preference_close_label","content":"Close","tag":"","status":true,"attributes":[]}],"_rtl":"","_language":"en","_providersToBlock":[]};
+var _ckyStyles = {"css":".cky-overlay{background: #000000; opacity: 0.4; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999999;}.cky-hide{display: none;}.cky-btn-revisit-wrapper{display: flex; align-items: center; justify-content: center; background: #0056a7; width: 45px; height: 45px; border-radius: 50%; position: fixed; z-index: 999999; cursor: pointer;}.cky-revisit-bottom-left{bottom: 15px; left: 15px;}.cky-revisit-bottom-right{bottom: 15px; right: 15px;}.cky-btn-revisit-wrapper .cky-btn-revisit{display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; position: relative; margin: 0; padding: 0;}.cky-btn-revisit-wrapper .cky-btn-revisit img{max-width: fit-content; margin: 0; height: 30px; width: 30px;}.cky-revisit-bottom-left:hover::before{content: attr(data-tooltip); position: absolute; background: #4e4b66; color: #ffffff; left: calc(100% + 7px); font-size: 12px; line-height: 16px; width: max-content; padding: 4px 8px; border-radius: 4px;}.cky-revisit-bottom-left:hover::after{position: absolute; content: \"\"; border: 5px solid transparent; left: calc(100% + 2px); border-left-width: 0; border-right-color: #4e4b66;}.cky-revisit-bottom-right:hover::before{content: attr(data-tooltip); position: absolute; background: #4e4b66; color: #ffffff; right: calc(100% + 7px); font-size: 12px; line-height: 16px; width: max-content; padding: 4px 8px; border-radius: 4px;}.cky-revisit-bottom-right:hover::after{position: absolute; content: \"\"; border: 5px solid transparent; right: calc(100% + 2px); border-right-width: 0; border-left-color: #4e4b66;}.cky-revisit-hide{display: none;}.cky-consent-container{position: fixed; width: 440px; box-sizing: border-box; z-index: 9999999; border-radius: 6px;}.cky-consent-container .cky-consent-bar{background: #ffffff; border: 1px solid; padding: 20px 26px; box-shadow: 0 -1px 10px 0 #acabab4d; border-radius: 6px;}.cky-box-bottom-left{bottom: 40px; left: 40px;}.cky-box-bottom-right{bottom: 40px; right: 40px;}.cky-box-top-left{top: 40px; left: 40px;}.cky-box-top-right{top: 40px; right: 40px;}.cky-custom-brand-logo-wrapper .cky-custom-brand-logo{width: 100px; height: auto; margin: 0 0 12px 0;}.cky-notice .cky-title{color: #212121; font-weight: 700; font-size: 18px; line-height: 24px; margin: 0 0 12px 0;}.cky-notice-des *,.cky-preference-content-wrapper *,.cky-accordion-header-des *,.cky-gpc-wrapper .cky-gpc-desc *{font-size: 14px;}.cky-notice-des{color: #212121; font-size: 14px; line-height: 24px; font-weight: 400;}.cky-notice-des img{height: 25px; width: 25px;}.cky-consent-bar .cky-notice-des p,.cky-gpc-wrapper .cky-gpc-desc p,.cky-preference-body-wrapper .cky-preference-content-wrapper p,.cky-accordion-header-wrapper .cky-accordion-header-des p,.cky-cookie-des-table dd p{color: inherit; margin-top: 0; overflow-wrap: break-word;}.cky-notice-des P:last-child,.cky-preference-content-wrapper p:last-child,.cky-cookie-des-table dd p:last-child,.cky-gpc-wrapper .cky-gpc-desc p:last-child{margin-bottom: 0;}.cky-notice-des a.cky-policy,.cky-notice-des button.cky-policy{font-size: 14px; color: #1863dc; white-space: nowrap; cursor: pointer; background: transparent; border: 1px solid; text-decoration: underline;}.cky-notice-des button.cky-policy{padding: 0;}.cky-notice-des a.cky-policy:focus-visible,.cky-notice-des button.cky-policy:focus-visible,.cky-preference-content-wrapper .cky-show-desc-btn:focus-visible,.cky-accordion-header .cky-accordion-btn:focus-visible,.cky-preference-header .cky-btn-close:focus-visible,.cky-switch input[type=\"checkbox\"]:focus-visible,.cky-footer-wrapper a:focus-visible,.cky-btn:focus-visible{outline: 2px solid #1863dc; outline-offset: 2px;}.cky-btn:focus:not(:focus-visible),.cky-accordion-header .cky-accordion-btn:focus:not(:focus-visible),.cky-preference-content-wrapper .cky-show-desc-btn:focus:not(:focus-visible),.cky-btn-revisit-wrapper .cky-btn-revisit:focus:not(:focus-visible),.cky-preference-header .cky-btn-close:focus:not(:focus-visible),.cky-consent-bar .cky-banner-btn-close:focus:not(:focus-visible){outline: 0;}button.cky-show-desc-btn:not(:hover):not(:active){color: #1863dc; background: transparent;}button.cky-accordion-btn:not(:hover):not(:active),button.cky-banner-btn-close:not(:hover):not(:active),button.cky-btn-revisit:not(:hover):not(:active),button.cky-btn-close:not(:hover):not(:active){background: transparent;}.cky-consent-bar button:hover,.cky-modal.cky-modal-open button:hover,.cky-consent-bar button:focus,.cky-modal.cky-modal-open button:focus{text-decoration: none;}.cky-notice-btn-wrapper{display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; margin-top: 16px;}.cky-notice-btn-wrapper .cky-btn{text-shadow: none; box-shadow: none;}.cky-btn{flex: auto; max-width: 100%; font-size: 14px; font-family: inherit; line-height: 24px; padding: 8px; font-weight: 500; margin: 0 8px 0 0; border-radius: 2px; cursor: pointer; text-align: center; text-transform: none; min-height: 0;}.cky-btn:hover{opacity: 0.8;}.cky-btn-customize{color: #1863dc; background: transparent; border: 2px solid #1863dc;}.cky-btn-reject{color: #1863dc; background: transparent; border: 2px solid #1863dc;}.cky-btn-accept{background: #1863dc; color: #ffffff; border: 2px solid #1863dc;}.cky-btn:last-child{margin-right: 0;}@media (max-width: 576px){.cky-box-bottom-left{bottom: 0; left: 0;}.cky-box-bottom-right{bottom: 0; right: 0;}.cky-box-top-left{top: 0; left: 0;}.cky-box-top-right{top: 0; right: 0;}}@media (max-width: 440px){.cky-box-bottom-left, .cky-box-bottom-right, .cky-box-top-left, .cky-box-top-right{width: 100%; max-width: 100%;}.cky-consent-container .cky-consent-bar{padding: 20px 0;}.cky-custom-brand-logo-wrapper, .cky-notice .cky-title, .cky-notice-des, .cky-notice-btn-wrapper{padding: 0 24px;}.cky-notice-des{max-height: 40vh; overflow-y: scroll;}.cky-notice-btn-wrapper{flex-direction: column; margin-top: 0;}.cky-btn{width: 100%; margin: 10px 0 0 0;}.cky-notice-btn-wrapper .cky-btn-customize{order: 2;}.cky-notice-btn-wrapper .cky-btn-reject{order: 3;}.cky-notice-btn-wrapper .cky-btn-accept{order: 1; margin-top: 16px;}}@media (max-width: 352px){.cky-notice .cky-title{font-size: 16px;}.cky-notice-des *{font-size: 12px;}.cky-notice-des, .cky-btn{font-size: 12px;}}.cky-modal.cky-modal-open{display: flex; visibility: visible; -webkit-transform: translate(-50%, -50%); -moz-transform: translate(-50%, -50%); -ms-transform: translate(-50%, -50%); -o-transform: translate(-50%, -50%); transform: translate(-50%, -50%); top: 50%; left: 50%; transition: all 1s ease;}.cky-modal{box-shadow: 0 32px 68px rgba(0, 0, 0, 0.3); margin: 0 auto; position: fixed; max-width: 100%; background: #ffffff; top: 50%; box-sizing: border-box; border-radius: 6px; z-index: 999999999; color: #212121; -webkit-transform: translate(-50%, 100%); -moz-transform: translate(-50%, 100%); -ms-transform: translate(-50%, 100%); -o-transform: translate(-50%, 100%); transform: translate(-50%, 100%); visibility: hidden; transition: all 0s ease;}.cky-preference-center{max-height: 79vh; overflow: hidden; width: 845px; overflow: hidden; flex: 1 1 0; display: flex; flex-direction: column; border-radius: 6px;}.cky-preference-header{display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; border-bottom: 1px solid;}.cky-preference-header .cky-preference-title{font-size: 18px; font-weight: 700; line-height: 24px;}.cky-preference-header .cky-btn-close{margin: 0; cursor: pointer; vertical-align: middle; padding: 0; background: none; border: none; width: 24px; height: 24px; min-height: 0; line-height: 0; text-shadow: none; box-shadow: none;}.cky-preference-header .cky-btn-close img{margin: 0; height: 10px; width: 10px;}.cky-preference-body-wrapper{padding: 0 24px; flex: 1; overflow: auto; box-sizing: border-box;}.cky-preference-content-wrapper,.cky-gpc-wrapper .cky-gpc-desc{font-size: 14px; line-height: 24px; font-weight: 400; padding: 12px 0;}.cky-preference-content-wrapper{border-bottom: 1px solid;}.cky-preference-content-wrapper img{height: 25px; width: 25px;}.cky-preference-content-wrapper .cky-show-desc-btn{font-size: 14px; font-family: inherit; color: #1863dc; text-decoration: none; line-height: 24px; padding: 0; margin: 0; white-space: nowrap; cursor: pointer; background: transparent; border-color: transparent; text-transform: none; min-height: 0; text-shadow: none; box-shadow: none;}.cky-accordion-wrapper{margin-bottom: 10px;}.cky-accordion{border-bottom: 1px solid;}.cky-accordion:last-child{border-bottom: none;}.cky-accordion .cky-accordion-item{display: flex; margin-top: 10px;}.cky-accordion .cky-accordion-body{display: none;}.cky-accordion.cky-accordion-active .cky-accordion-body{display: block; padding: 0 22px; margin-bottom: 16px;}.cky-accordion-header-wrapper{cursor: pointer; width: 100%;}.cky-accordion-item .cky-accordion-header{display: flex; justify-content: space-between; align-items: center;}.cky-accordion-header .cky-accordion-btn{font-size: 16px; font-family: inherit; color: #212121; line-height: 24px; background: none; border: none; font-weight: 700; padding: 0; margin: 0; cursor: pointer; text-transform: none; min-height: 0; text-shadow: none; box-shadow: none;}.cky-accordion-header .cky-always-active{color: #008000; font-weight: 600; line-height: 24px; font-size: 14px;}.cky-accordion-header-des{font-size: 14px; line-height: 24px; margin: 10px 0 16px 0;}.cky-accordion-chevron{margin-right: 22px; position: relative; cursor: pointer;}.cky-accordion-chevron-hide{display: none;}.cky-accordion .cky-accordion-chevron i::before{content: \"\"; position: absolute; border-right: 1.4px solid; border-bottom: 1.4px solid; border-color: inherit; height: 6px; width: 6px; -webkit-transform: rotate(-45deg); -moz-transform: rotate(-45deg); -ms-transform: rotate(-45deg); -o-transform: rotate(-45deg); transform: rotate(-45deg); transition: all 0.2s ease-in-out; top: 8px;}.cky-accordion.cky-accordion-active .cky-accordion-chevron i::before{-webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); -o-transform: rotate(45deg); transform: rotate(45deg);}.cky-audit-table{background: #f4f4f4; border-radius: 6px;}.cky-audit-table .cky-empty-cookies-text{color: inherit; font-size: 12px; line-height: 24px; margin: 0; padding: 10px;}.cky-audit-table .cky-cookie-des-table{font-size: 12px; line-height: 24px; font-weight: normal; padding: 15px 10px; border-bottom: 1px solid; border-bottom-color: inherit; margin: 0;}.cky-audit-table .cky-cookie-des-table:last-child{border-bottom: none;}.cky-audit-table .cky-cookie-des-table .cky-cookie-des-row{display: flex; padding: 3px 0;}.cky-audit-table .cky-cookie-des-table .cky-cookie-des-row:first-child{padding-top: 0;}.cky-audit-table .cky-cookie-des-table dt{width: 100px; margin: 0; padding: 0; font-family: inherit; font-size: inherit; line-height: inherit; font-style: normal; font-weight: 600; color: inherit; letter-spacing: inherit; text-transform: none; word-break: break-word; word-wrap: break-word;}.cky-audit-table .cky-cookie-des-table dd{flex: 1; margin: 0 0 0 8px; padding: 0; font-family: inherit; font-size: inherit; line-height: inherit; font-style: normal; font-weight: inherit; color: inherit; letter-spacing: inherit; text-transform: none; word-break: break-word; word-wrap: break-word;}.cky-footer-shadow{display: block; width: 100%; height: 40px; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%); position: absolute; bottom: calc(100% - 1px);}.cky-footer-wrapper{position: relative;}.cky-prefrence-btn-wrapper{display: flex; flex-wrap: wrap; align-items: center; justify-content: center; padding: 22px 24px; border-top: 1px solid;}.cky-prefrence-btn-wrapper .cky-btn{flex: auto; max-width: 100%; text-shadow: none; box-shadow: none;}.cky-btn-preferences{color: #1863dc; background: transparent; border: 2px solid #1863dc;}.cky-preference-header,.cky-preference-body-wrapper,.cky-preference-content-wrapper,.cky-accordion-wrapper,.cky-accordion,.cky-accordion-wrapper,.cky-footer-wrapper,.cky-prefrence-btn-wrapper{border-color: inherit;}@media (max-width: 845px){.cky-modal{max-width: calc(100% - 16px);}}@media (max-width: 576px){.cky-modal{max-width: 100%;}.cky-preference-center{max-height: 100vh;}.cky-prefrence-btn-wrapper{flex-direction: column;}.cky-accordion.cky-accordion-active .cky-accordion-body{padding-right: 0;}.cky-prefrence-btn-wrapper .cky-btn{width: 100%; margin: 10px 0 0 0;}.cky-prefrence-btn-wrapper .cky-btn-reject{order: 3;}.cky-prefrence-btn-wrapper .cky-btn-accept{order: 1; margin-top: 0;}.cky-prefrence-btn-wrapper .cky-btn-preferences{order: 2;}}@media (max-width: 425px){.cky-accordion-chevron{margin-right: 15px;}.cky-notice-btn-wrapper{margin-top: 0;}.cky-accordion.cky-accordion-active .cky-accordion-body{padding: 0 15px;}}@media (max-width: 352px){.cky-preference-header .cky-preference-title{font-size: 16px;}.cky-preference-header{padding: 16px 24px;}.cky-preference-content-wrapper *, .cky-accordion-header-des *{font-size: 12px;}.cky-preference-content-wrapper, .cky-preference-content-wrapper .cky-show-more, .cky-accordion-header .cky-always-active, .cky-accordion-header-des, .cky-preference-content-wrapper .cky-show-desc-btn, .cky-notice-des a.cky-policy{font-size: 12px;}.cky-accordion-header .cky-accordion-btn{font-size: 14px;}}.cky-switch{display: flex;}.cky-switch input[type=\"checkbox\"]{position: relative; width: 44px; height: 24px; margin: 0; background: #d0d5d2; -webkit-appearance: none; border-radius: 50px; cursor: pointer; outline: 0; border: none; top: 0;}.cky-switch input[type=\"checkbox\"]:checked{background: #1863dc;}.cky-switch input[type=\"checkbox\"]:before{position: absolute; content: \"\"; height: 20px; width: 20px; left: 2px; bottom: 2px; border-radius: 50%; background-color: white; -webkit-transition: 0.4s; transition: 0.4s; margin: 0;}.cky-switch input[type=\"checkbox\"]:after{display: none;}.cky-switch input[type=\"checkbox\"]:checked:before{-webkit-transform: translateX(20px); -ms-transform: translateX(20px); transform: translateX(20px);}@media (max-width: 425px){.cky-switch input[type=\"checkbox\"]{width: 38px; height: 21px;}.cky-switch input[type=\"checkbox\"]:before{height: 17px; width: 17px;}.cky-switch input[type=\"checkbox\"]:checked:before{-webkit-transform: translateX(17px); -ms-transform: translateX(17px); transform: translateX(17px);}}.cky-consent-bar .cky-banner-btn-close{position: absolute; right: 9px; top: 5px; background: none; border: none; cursor: pointer; padding: 0; margin: 0; min-height: 0; line-height: 0; height: 24px; width: 24px; text-shadow: none; box-shadow: none;}.cky-consent-bar .cky-banner-btn-close img{height: 9px; width: 9px; margin: 0;}.cky-notice-group{font-size: 14px; line-height: 24px; font-weight: 400; color: #212121;}.cky-notice-btn-wrapper .cky-btn-do-not-sell{font-size: 14px; line-height: 24px; padding: 6px 0; margin: 0; font-weight: 500; background: none; border-radius: 2px; border: none; cursor: pointer; text-align: left; color: #1863dc; background: transparent; border-color: transparent; box-shadow: none; text-shadow: none;}.cky-consent-bar .cky-banner-btn-close:focus-visible,.cky-notice-btn-wrapper .cky-btn-do-not-sell:focus-visible,.cky-opt-out-btn-wrapper .cky-btn:focus-visible,.cky-opt-out-checkbox-wrapper input[type=\"checkbox\"].cky-opt-out-checkbox:focus-visible{outline: 2px solid #1863dc; outline-offset: 2px;}@media (max-width: 440px){.cky-consent-container{width: 100%;}}@media (max-width: 352px){.cky-notice-des a.cky-policy, .cky-notice-btn-wrapper .cky-btn-do-not-sell{font-size: 12px;}}.cky-opt-out-wrapper{padding: 12px 0;}.cky-opt-out-wrapper .cky-opt-out-checkbox-wrapper{display: flex; align-items: center;}.cky-opt-out-checkbox-wrapper .cky-opt-out-checkbox-label{font-size: 16px; font-weight: 700; line-height: 24px; margin: 0 0 0 12px; cursor: pointer;}.cky-opt-out-checkbox-wrapper input[type=\"checkbox\"].cky-opt-out-checkbox{background-color: #ffffff; border: 1px solid black; width: 20px; height: 18.5px; margin: 0; -webkit-appearance: none; position: relative; display: flex; align-items: center; justify-content: center; border-radius: 2px; cursor: pointer;}.cky-opt-out-checkbox-wrapper input[type=\"checkbox\"].cky-opt-out-checkbox:checked{background-color: #1863dc; border: none;}.cky-opt-out-checkbox-wrapper input[type=\"checkbox\"].cky-opt-out-checkbox:checked::after{left: 6px; bottom: 4px; width: 7px; height: 13px; border: solid #ffffff; border-width: 0 3px 3px 0; border-radius: 2px; -webkit-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); content: \"\"; position: absolute; box-sizing: border-box;}.cky-opt-out-checkbox-wrapper.cky-disabled .cky-opt-out-checkbox-label,.cky-opt-out-checkbox-wrapper.cky-disabled input[type=\"checkbox\"].cky-opt-out-checkbox{cursor: no-drop;}.cky-gpc-wrapper{margin: 0 0 0 32px;}.cky-footer-wrapper .cky-optout-action-area{padding:0 24px 22px 24px;box-sizing:border-box;border-color:inherit}.cky-footer-wrapper .cky-opt-out-btn-wrapper{padding-top:22px;border-top:1px solid;border-color:inherit}.cky-footer-wrapper .cky-opt-out-btn-wrapper{display: flex; flex-wrap: wrap; align-items: center; justify-content: center;}.cky-opt-out-btn-wrapper .cky-btn{flex: auto; max-width: 100%; text-shadow: none; box-shadow: none;}.cky-opt-out-btn-wrapper .cky-btn-cancel{border: 1px solid #dedfe0; background: transparent; color: #858585;}.cky-opt-out-btn-wrapper .cky-btn-confirm{background: #1863dc; color: #ffffff; border: 1px solid #1863dc;}\n.cky-optout-success{width:798px;max-width:100%;border-radius:8px;padding:8px 12px;margin:0 auto;box-sizing:border-box;outline:none}.cky-optout-success .cky-optout-success-inner{display:flex;flex-direction:column;gap:4px}.cky-optout-success .cky-optout-success-row{display:flex;align-items:flex-start}.cky-optout-success .cky-optout-success-icon{width:20px;flex-shrink:0}.cky-optout-success .cky-optout-success-text{margin:0;margin-inline-start:8px;margin-top:1px;font-weight:400;font-size:13px;line-height:20px}.cky-optout-success .cky-optout-success-text p{margin:0}.cky-optout-success .cky-optout-success-subtext{margin:0;font-weight:400;font-size:12px;line-height:20px}@media (max-width: 352px){.cky-opt-out-checkbox-wrapper .cky-opt-out-checkbox-label{font-size: 14px;}.cky-gpc-wrapper .cky-gpc-desc, .cky-gpc-wrapper .cky-gpc-desc *{font-size: 12px;}.cky-opt-out-checkbox-wrapper input[type=\"checkbox\"].cky-opt-out-checkbox{width: 16px; height: 16px;}.cky-opt-out-checkbox-wrapper input[type=\"checkbox\"].cky-opt-out-checkbox:checked::after{left: 5px; bottom: 4px; width: 3px; height: 9px;}.cky-gpc-wrapper{margin: 0 0 0 28px;}}.video-placeholder-youtube{background-size: 100% 100%; background-position: center; background-repeat: no-repeat; background-color: #b2b0b059; position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%;}.video-placeholder-text-youtube{text-align: center; align-items: center; padding: 10px 16px; background-color: #000000cc; color: #ffffff; border: 1px solid; border-radius: 2px; cursor: pointer;}.video-placeholder-normal{background-image: url(\"/wp-content/plugins/cookie-law-info/lite/frontend/images/placeholder.svg\"); background-size: 80px; background-position: center; background-repeat: no-repeat; background-color: #b2b0b059; position: relative; display: flex; align-items: flex-end; justify-content: center; max-width: 100%;}.video-placeholder-text-normal{align-items: center; padding: 10px 16px; text-align: center; border: 1px solid; border-radius: 2px; cursor: pointer;}.cky-rtl{direction: rtl; text-align: right;}.cky-rtl .cky-banner-btn-close{left: 9px; right: auto;}.cky-rtl .cky-notice-btn-wrapper .cky-btn:last-child{margin-right: 8px;}.cky-rtl .cky-notice-btn-wrapper .cky-btn:first-child{margin-right: 0;}.cky-rtl .cky-notice-btn-wrapper{margin-left: 0; margin-right: 15px;}.cky-rtl .cky-prefrence-btn-wrapper .cky-btn{margin-right: 8px;}.cky-rtl .cky-prefrence-btn-wrapper .cky-btn:first-child{margin-right: 0;}.cky-rtl .cky-accordion .cky-accordion-chevron i::before{border: none; border-left: 1.4px solid; border-top: 1.4px solid; left: 12px;}.cky-rtl .cky-accordion.cky-accordion-active .cky-accordion-chevron i::before{-webkit-transform: rotate(-135deg); -moz-transform: rotate(-135deg); -ms-transform: rotate(-135deg); -o-transform: rotate(-135deg); transform: rotate(-135deg);}@media (max-width: 768px){.cky-rtl .cky-notice-btn-wrapper{margin-right: 0;}}@media (max-width: 576px){.cky-rtl .cky-notice-btn-wrapper .cky-btn:last-child{margin-right: 0;}.cky-rtl .cky-prefrence-btn-wrapper .cky-btn{margin-right: 0;}.cky-rtl .cky-accordion.cky-accordion-active .cky-accordion-body{padding: 0 22px 0 0;}}@media (max-width: 425px){.cky-rtl .cky-accordion.cky-accordion-active .cky-accordion-body{padding: 0 15px 0 0;}}.cky-rtl .cky-opt-out-btn-wrapper .cky-btn{margin-right: 12px;}.cky-rtl .cky-opt-out-btn-wrapper .cky-btn:first-child{margin-right: 0;}.cky-rtl .cky-opt-out-checkbox-wrapper .cky-opt-out-checkbox-label{margin: 0 12px 0 0;}"};
+//# sourceURL=cookie-law-info-js-extra
+</script>
+<script nitro-exclude id="cookie-law-info-js" defer="defer" src="https://blackarmy.fr/wp-content/plugins/cookie-law-info/lite/frontend/js/script.min.js?ver=3.6.1"></script>
+
+<!-- Extrait de code de la balise Google (gtag.js) ajouté par Site Kit -->
+<!-- Extrait Google Analytics ajouté par Site Kit -->
+<script type="text/rocketlazyloadscript" id="google_gtagjs-js" defer="defer" data-rocket-src="https://www.googletagmanager.com/gtag/js?id=GT-5DFPKDJL" async></script>
+<script type="text/rocketlazyloadscript" id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["blackarmy.fr"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "GT-5DFPKDJL", {"googlesitekit_post_type":"chapitre"});
+ window._googlesitekit = window._googlesitekit || {}; window._googlesitekit.throttledEvents = []; window._googlesitekit.gtagEvent = (name, data) => { var key = JSON.stringify( { name, data } ); if ( !! window._googlesitekit.throttledEvents[ key ] ) { return; } window._googlesitekit.throttledEvents[ key ] = true; setTimeout( () => { delete window._googlesitekit.throttledEvents[ key ]; }, 5 ); gtag( "event", name, { ...data, event_source: "site-kit", ...( data && data.user_data ? {"developer_id.dZjRkOT":true} : {} ) } ); }; 
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://blackarmy.fr/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://blackarmy.fr/wp-json/wp/v2/chapitre/1307531" /><style id="cky-style-inline" data-noptimize nitro-exclude>[data-cky-tag]{visibility:hidden;}</style><meta name="generator" content="Site Kit by Google 1.194.0" /><style id="pmpro_colors">:root {
+	--pmpro--color--base: #ffffff;
+	--pmpro--color--contrast: #222222;
+	--pmpro--color--accent: #0c3d54;
+	--pmpro--color--accent--variation: hsl( 199,75%,28.5% );
+	--pmpro--color--border--variation: hsl( 0,0%,91% );
+}</style><style>
+        .ba-auth-form { max-width: 400px; margin: 40px auto; background: var(--surface-color); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .ba-form-group { margin-bottom: 20px; }
+        .ba-form-group label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.9rem; }
+        .ba-form-group input { width: 100%; padding: 12px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 6px; box-sizing: border-box; }
+        .ba-form-group input:focus { border-color: var(--text-primary); outline: none; }
+        .ba-btn { width: 100%; background: var(--text-primary); color: var(--bg-color); border: none; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+        .ba-btn:hover { opacity: 0.8; }
+        .ba-error { background: rgba(220, 53, 69, 0.1); color: #ff4d4d; padding: 10px; border-radius: 6px; margin-bottom: 20px; border: 1px solid rgba(220, 53, 69, 0.3); text-align: center; }
+    </style>    <script type="text/rocketlazyloadscript">(function(s){s.dataset.zone='11697102',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script type="text/rocketlazyloadscript">(function(s){s.dataset.zone='11697155',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    
+<!-- Balises Meta Google AdSense ajoutées par Site Kit -->
+<meta name="google-adsense-platform-account" content="ca-host-pub-2644536267352236">
+<meta name="google-adsense-platform-domain" content="sitekit.withgoogle.com">
+<!-- Fin des balises Meta End Google AdSense ajoutées par Site Kit -->
+<link rel="icon" href="https://blackarmy.fr/wp-content/uploads/2026/07/cropped-Logoversionblanche-32x32.webp" sizes="32x32" />
+<link rel="icon" href="https://blackarmy.fr/wp-content/uploads/2026/07/cropped-Logoversionblanche-192x192.webp" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://blackarmy.fr/wp-content/uploads/2026/07/cropped-Logoversionblanche-180x180.webp" />
+<meta name="msapplication-TileImage" content="https://blackarmy.fr/wp-content/uploads/2026/07/cropped-Logoversionblanche-270x270.webp" />
+<noscript><style id="rocket-lazyload-nojs-css">.rll-youtube-player, [data-lazy-src]{display:none !important;}</style></noscript>    
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --surface-color: #141416;
+            --surface-color-light: #1c1c1f;
+            --text-primary: #ffffff;
+            --text-secondary: #8a8a93;
+            --accent-color: #ffc107;
+            --border-color: #27272a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        #main-content {
+            flex: 1; 
+        }
+
+        .site-header {
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .site-logo-link { display: flex; align-items: center; text-decoration: none; }
+        .site-logo { max-height: 45px; width: auto; object-fit: contain; transition: transform 0.3s ease; }
+        .site-logo-link:hover .site-logo { transform: scale(1.05); }
+
+        .main-nav { display: flex; gap: 30px; align-items: center; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.3s ease; display: flex; align-items: center; gap: 8px; }
+        .nav-link:hover, .nav-link.active { color: var(--text-primary); }
+        .nav-premium { color: var(--accent-color); font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; font-size: 1rem; }
+        .nav-premium:hover { color: #fff; text-shadow: 0 0 10px rgba(255,193,7,0.5); }
+
+        .auth-nav { display: flex; gap: 15px; align-items: center; }
+        .btn-login { color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+        .btn-login:hover { background: var(--surface-color-light); border-color: #444; }
+        .btn-register { background: var(--accent-color); color: #000; text-decoration: none; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; padding: 8px 20px; border-radius: 6px; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; }
+        .btn-register:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255,193,7,0.3); }
+        
+        .btn-profile { display: flex; align-items: center; gap: 10px; background: #111; border: 1px solid #333; padding: 4px 15px 4px 4px; border-radius: 30px; text-decoration: none; color: #fff; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; }
+        .btn-profile:hover { border-color: var(--accent-color); background: #1a1a1a; }
+        
+        /* Conteneur pour l'avatar dans le header */
+        .header-avatar-wrap { position: relative; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+        .header-avatar-wrap img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; }
+        
+        /* Animations VIP identiques au Profil */
+        @keyframes spinGlow { 100% { transform: rotate(360deg); } }
+        .frame-original::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: linear-gradient(45deg, #ffc107, #ff9800, #ffc107); z-index: 1; animation: spinGlow 3s linear infinite; }
+        .frame-glow-gold::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: linear-gradient(45deg, #ffc107, #ff9800, #ffc107); z-index: 1; animation: spinGlow 3s linear infinite; }
+        .frame-cyber::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px dashed #00fff9; z-index: 1; animation: spinCyber 10s linear infinite; }
+        .frame-cyber::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid #ff00c1; z-index: 1; border-top-color: transparent; border-bottom-color: transparent; animation: spinCyber reverse 4s linear infinite; }
+        @keyframes spinCyber { 100% { transform: rotate(360deg); } }
+        .frame-blood::before { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: #ef4444; z-index: 1; filter: blur(3px); animation: pulseBlood 1.5s infinite alternate; }
+        @keyframes pulseBlood { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 1; transform: scale(1.1); } }
+
+        .anim-gold-shine { background: linear-gradient(90deg, currentColor 0%, #ffc107 40%, #ff9800 50%, #ffc107 60%, currentColor 100%); background-size: 200% auto; color: transparent !important; -webkit-background-clip: text; background-clip: text; animation: goldShine 3s linear infinite; }
+        @keyframes goldShine { to { background-position: 200% center; } }
+        .anim-glitch { position: relative; }
+        .anim-glitch::before, .anim-glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8; }
+        .anim-glitch::before { left: 2px; text-shadow: -2px 0 #ff00c1; clip: rect(20px, 450px, 56px, 0); animation: glitch-anim 5s infinite linear alternate-reverse; }
+        .anim-glitch::after { left: -2px; text-shadow: -2px 0 #00fff9; clip: rect(20px, 450px, 56px, 0); animation: glitch-anim2 5s infinite linear alternate-reverse; }
+        @keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 96px, 0); } 20% { clip: rect(62px, 9999px, 12px, 0); } 40% { clip: rect(16px, 9999px, 83px, 0); } 60% { clip: rect(89px, 9999px, 20px, 0); } 80% { clip: rect(32px, 9999px, 67px, 0); } 100% { clip: rect(74px, 9999px, 45px, 0); } }
+        @keyframes glitch-anim2 { 0% { clip: rect(65px, 9999px, 10px, 0); } 20% { clip: rect(15px, 9999px, 80px, 0); } 40% { clip: rect(90px, 9999px, 25px, 0); } 60% { clip: rect(40px, 9999px, 70px, 0); } 80% { clip: rect(80px, 9999px, 30px, 0); } 100% { clip: rect(20px, 9999px, 90px, 0); } }
+        .anim-neon { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; animation: neonPulse 2s infinite alternate; }
+
+        .btn-logout { color: #ef4444; font-size: 1.2rem; text-decoration: none; transition: 0.3s; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); }
+        .btn-logout:hover { background: #ef4444; color: #fff; transform: scale(1.05); }
+
+        .mobile-toggle { display: none; background: transparent; border: 1px solid #333; border-radius: 6px; color: #fff; font-size: 1.2rem; padding: 8px 12px; cursor: pointer; transition: 0.2s; }
+        .mobile-toggle:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        @media (max-width: 900px) {
+            .site-header { padding: 15px 20px; flex-wrap: wrap; }
+            .mobile-toggle { display: block; }
+            .main-nav, .auth-nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; margin-top: 15px; gap: 15px; }
+            .main-nav.active, .auth-nav.active { display: flex; }
+            .auth-nav { border-top: 1px solid var(--border-color); padding-top: 15px; }
+            .btn-login, .btn-register, .btn-profile { width: 100%; justify-content: center; }
+            .btn-logout { width: 100%; }
+        }
+    </style>
+<meta name="generator" content="WP Rocket 3.24" data-wpr-features="wpr_delay_js wpr_defer_js wpr_minify_js wpr_lazyload_images wpr_lazyload_iframes wpr_minify_css wpr_preload_links wpr_desktop" /></head>
+<body class="pmpro-variation_1 wp-singular chapitre-template-default single single-chapitre postid-1307531 wp-theme-black-army pmpro-body-has-access">
+
+<header data-rocket-location-hash="2a89341fefd0155df4d7cfe2b2e54b3a" class="site-header">
+    
+    <a href="https://blackarmy.fr/" class="site-logo-link">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="Black Army Logo" class="site-logo" data-lazy-src="https://blackarmy.scanreader.net/wp-content/uploads/2026/07/cropped-Logoversionblanche.webp"><noscript><img src="https://blackarmy.scanreader.net/wp-content/uploads/2026/07/cropped-Logoversionblanche.webp" alt="Black Army Logo" class="site-logo"></noscript>
+    </a>
+    
+    <button class="mobile-toggle" id="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="main-nav" id="main-nav-links">
+        <a href="https://blackarmy.fr/" class="nav-link"><i class="fas fa-home"></i> Accueil</a>
+        <a href="https://blackarmy.fr/serie/" class="nav-link"><i class="fas fa-book-open"></i> Séries</a>
+        <a href="https://blackarmy.fr/radar/" class="nav-link"><i class="fas fa-satellite-dish"></i> Radar</a>
+        <a href="https://blackarmy.fr/vip/" class="nav-link nav-premium"><i class="fas fa-gem"></i> Premium</a>
+    </nav>
+
+    <div data-rocket-location-hash="3d58f821cc138341ee46f865f2c140d8" class="auth-nav" id="auth-nav-links">
+                    <a href="https://blackarmy.fr/connexion/" class="btn-login">Connexion</a>
+            <a href="https://blackarmy.fr/inscription/" class="btn-register"><i class="fas fa-user-plus"></i> S'enrôler</a>
+            </div>
+</header>
+
+<script type="text/rocketlazyloadscript">
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        document.getElementById('main-nav-links').classList.toggle('active');
+        document.getElementById('auth-nav-links').classList.toggle('active');
+        
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('fa-bars')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+            this.style.color = '#ffc107';
+            this.style.borderColor = '#ffc107';
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+            this.style.color = '#fff';
+            this.style.borderColor = '#333';
+        }
+    });
+</script>
+
+<main data-rocket-location-hash="2c798e95f87bde8bc49fc9961bc42c12" id="main-content">
+
+
+<style>
+    body { overflow-x: clip; width: 100%; margin: 0; padding: 0; }
+    * { box-sizing: border-box !important; }
+    footer { display: none !important; }
+    .reader-container { background-color: #030303; min-height: 100vh; padding-bottom: 50px; width: 100%; position: relative; }
+    .badge-level { background: #222; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; border: 1px solid #444; }
+
+    .reader-nav-wrapper { position: sticky; top: 65px; z-index: 95; width: 100%; pointer-events: none; }
+    .reader-nav { background-color: #0a0a0c; border-bottom: 1px solid #222; padding: 12px 75px 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; transform-origin: top center; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; pointer-events: auto; width: 100%; }
+    .reader-nav.is-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .ba-immersion-btn { position: absolute; top: 8px; right: 20px; background: #111; border: 1px solid #333; color: #fff; width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; pointer-events: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .ba-immersion-btn:hover { background: #222; border-color: #ffc107; color: #ffc107; }
+    .ba-immersion-btn.nav-closed { background: rgba(255,193,7,0.1); color: #ffc107; border-color: #ffc107; }
+
+    .nav-manga-title { color: #fff; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; word-break: break-word; max-width: 100%; }
+    .nav-controls, .reader-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 100%; }
+    .reader-tools { background: #111; padding: 6px 15px; border-radius: 8px; border: 1px solid #333; max-width: 100%; }
+    .reader-select { background-color: transparent; color: #fff; border: none; font-size: 0.9rem; cursor: pointer; outline: none; padding: 5px; max-width: 100%; text-overflow: ellipsis; }
+    .btn-nav, .nav-select-chap { background-color: #111; color: #fff; border: 1px solid #333; padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; text-decoration: none; transition: 0.2s; max-width: 100%; text-overflow: ellipsis; }
+    .btn-nav:hover { background-color: #222; }
+    .btn-nav.disabled { opacity: 0.5; pointer-events: none; }
+    .page-counter { display: none; font-weight: 600; color: #ffc107; padding: 8px 15px; }
+
+    .reader-images { margin: 0 auto; display: flex; flex-direction: column; transition: max-width 0.3s ease; width: 100%; }
+    .reader-images.width-normal { max-width: 800px; }
+    .reader-images.width-large { max-width: 1000px; }
+    .reader-images.width-full { max-width: 100%; padding: 0; }
+    .reader-images img { width: 100%; max-width: 100%; height: auto; display: block; margin: 0; padding: 0; user-select: none; }
+    .reader-images.mode-vertical img { display: block; }
+    .reader-images.mode-paging img { display: none; cursor: ew-resize; }
+    .reader-images.mode-paging img.active-page { display: block; }
+
+    .ba-bottom-nav { display: flex; justify-content: space-between; max-width: 800px; margin: 40px auto 20px; padding: 0 20px; gap: 15px; width: 100%; }
+    .ba-bottom-nav .btn-nav { flex: 1; text-align: center; padding: 15px 20px; font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; background: #0a0a0c; border: 1px solid #222; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .ba-bottom-nav .btn-nav:hover { background: #ffc107; color: #000; border-color: #ffc107; }
+
+    .ba-overlay { position: relative; min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; overflow: hidden; width: 100%; }
+    .ba-overlay-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(40px) brightness(0.2); transform: scale(1.1); z-index: 0; }
+    .ba-hud-interface { position: relative; z-index: 10; width: 100%; max-width: 850px; background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 193, 7, 0.2); border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,0.9); display: flex; flex-direction: column; }
+    .ba-hud-header { background: rgba(0,0,0,0.6); padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); font-family: 'Rajdhani', sans-serif; flex-wrap: wrap; gap: 10px; }
+    .hud-alert { color: #ef4444; font-size: 1.1rem; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; animation: pulseAlert 2s infinite; }
+    @keyframes pulseAlert { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .hud-code { color: #555; font-size: 0.9rem; letter-spacing: 3px; }
+    .ba-hud-body { display: flex; padding: 40px; gap: 40px; align-items: center; }
+    .hud-cover-wrapper { flex: 0 0 220px; position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,0,0,0.8); border: 1px solid #333; }
+    .hud-cover-wrapper img { width: 100%; display: block; filter: grayscale(20%); }
+    .hud-info { flex: 1; text-align: left; }
+    .hud-title { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900; color: #fff; margin: 0 0 15px; text-transform: uppercase; word-break: break-word; }
+    .hud-desc { font-family: 'Inter', sans-serif; color: #aaa; font-size: 1rem; line-height: 1.6; margin-bottom: 30px; }
+    .hud-timer-box { margin-bottom: 35px; }
+    .hud-timer-label { font-family: 'Rajdhani', sans-serif; color: #666; font-size: 0.9rem; text-transform: uppercase; display: block; margin-bottom: 5px; }
+    .hud-timer-value { display: inline-flex; align-items: center; gap: 10px; background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.3); color: #ffc107; padding: 10px 20px; border-radius: 4px; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.2rem; }
+    .hud-actions { display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn-hud-primary { background: #ffc107; color: #000; padding: 15px 30px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; text-decoration: none; border:none; cursor: pointer; transition: 0.3s; }
+    .btn-hud-primary:hover { background: #fff; transform: translateY(-2px); }
+    .btn-hud-secondary { background: transparent; color: #888; border: 1px solid #444; padding: 15px 25px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; text-decoration: none; transition: 0.3s; }
+    .btn-hud-secondary:hover { color: #fff; border-color: #fff; }
+
+    .ba-comments-wrapper { max-width: 850px; margin: 40px auto 0; padding: 0 20px; font-family: 'Inter', sans-serif; width: 100%; }
+    .ba-comments-header { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; color: #fff; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 15px; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
+    .ba-comment-form-box { background: #0a0a0c; border: 1px solid #222; border-radius: 12px; padding: 30px; margin-bottom: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); width: 100%; }
+    .ba-comment-form-box form { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+    .ba-comment-form-box textarea { width: 100%; background: #030303; border: 1px solid #222; color: #fff; border-radius: 8px; padding: 18px; font-family: 'Inter', sans-serif; font-size: 0.95rem; min-height: 120px; resize: vertical; outline: none; transition: all 0.3s ease; }
+    .ba-comment-form-box textarea:focus { border-color: #ffc107; box-shadow: 0 0 15px rgba(255,193,7,0.15); background: #070709; }
+    .btn-ba-submit { background: linear-gradient(135deg, #ffc107, #e0a800); color: #000; padding: 14px 28px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 10px; align-self: flex-start; }
+    .btn-ba-submit:hover { background: #fff; transform: translateY(-3px); }
+    .ba-login-prompt { text-align: center; padding: 40px 20px; background: rgba(0,0,0,0.4); border: 1px dashed #333; border-radius: 8px; width: 100%; }
+    .ba-login-prompt h4 { font-family: 'Montserrat', sans-serif; color: #fff; margin: 0 0 10px 0; text-transform: uppercase; font-size: 1.2rem;}
+    .ba-login-prompt p { color: #888; margin: 0 0 25px 0; font-size: 0.95rem; }
+    .btn-ba-login { display: inline-block; background: #fff; color: #000; padding: 12px 30px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; text-decoration: none; transition: 0.3s; }
+    .btn-ba-login:hover { background: #ffc107; transform: translateY(-2px); }
+    
+    .ba-comment-card { display: flex; gap: 15px; padding: 20px 0; border-bottom: 1px solid #1a1a1a; transition: 0.3s; width: 100%; }
+    .ba-comment-card.is-vip { background: linear-gradient(90deg, rgba(255,193,7,0.03) 0%, transparent 100%); border-left: 2px solid #ffc107; padding-left: 15px; }
+    .ba-comment-card.is-reply { margin-left: 60px; border-left: 2px solid #222; padding-left: 20px; background: transparent; }
+    .ba-comment-avatar-wrap { flex: 0 0 45px; position: relative; display: flex; justify-content: center; height: 45px; }
+    .ba-comment-avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; background: #111; z-index: 2; position: relative; }
+    
+    .ba-comment-content { flex: 1; min-width: 0; }
+    .ba-comment-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; flex-wrap: wrap; }
+    .ba-comment-author { font-weight: 700; font-size: 0.95rem; word-break: break-word; text-decoration: none; transition: 0.2s; }
+    a.ba-comment-author:hover { opacity: 0.8; filter: brightness(1.2); }
+    
+    .ba-comment-date { color: #666; font-size: 0.8rem; }
+    .badge-comment-vip { background: rgba(255,193,7,0.1); color: #ffc107; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; border: 1px solid rgba(255,193,7,0.3); }
+    .ba-comment-text { color: #ddd; font-size: 0.95rem; line-height: 1.5; word-wrap: break-word; overflow-wrap: break-word; }
+    .ba-comment-text p { margin: 0 0 10px; }
+    .ba-comment-actions { display: flex; align-items: center; gap: 15px; margin-top: 10px; flex-wrap: wrap;}
+    .ba-action-btn { background: transparent; border: none; color: #888; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; font-family: 'Inter', sans-serif; padding: 0; }
+    .ba-action-btn:hover { color: #fff; }
+    .ba-action-btn.active { color: #ffc107; }
+    
+    .ba-reply-container { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #222; width: 100%; }
+    .ba-reply-container.active { display: block; animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .ba-mini-reply-form textarea { width: 100%; background: #030303; border: 1px solid #333; color: #fff; border-radius: 6px; padding: 10px; font-family: 'Inter', sans-serif; font-size: 0.9rem; min-height: 60px; resize: vertical; margin-bottom: 10px; outline: none; }
+    .ba-mini-reply-form textarea:focus { border-color: #ffc107; }
+    .btn-ba-submit-small { background: #333; color: #fff; padding: 8px 15px; border-radius: 4px; font-weight: 600; font-size: 0.8rem; border: none; cursor: pointer; transition: 0.2s; }
+    .btn-ba-submit-small:hover { background: #ffc107; color: #000; }
+    .ba-reply-login-msg { color: #ef4444; font-size: 0.85rem; margin: 0; }
+
+    @keyframes spinGlow { 100% { transform: rotate(360deg); } }
+    .frame-original::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: linear-gradient(45deg, #ffc107, #ff9800, #ffc107); z-index: 1; animation: spinGlow 3s linear infinite; }
+    .frame-glow-gold::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: linear-gradient(45deg, #ffc107, #ff9800, #ffc107); z-index: 1; animation: spinGlow 3s linear infinite; }
+    .frame-cyber::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px dashed #00fff9; z-index: 1; animation: spinCyber 10s linear infinite; }
+    .frame-cyber::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid #ff00c1; z-index: 1; border-top-color: transparent; border-bottom-color: transparent; animation: spinCyber reverse 4s linear infinite; }
+    @keyframes spinCyber { 100% { transform: rotate(360deg); } }
+    .frame-blood::before { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: #ef4444; z-index: 1; filter: blur(3px); animation: pulseBlood 1.5s infinite alternate; }
+    @keyframes pulseBlood { 0% { opacity: 0.5; transform: scale(1); } 100% { opacity: 1; transform: scale(1.1); } }
+    .anim-gold-shine { background: linear-gradient(90deg, currentColor 0%, #ffc107 40%, #ff9800 50%, #ffc107 60%, currentColor 100%); background-size: 200% auto; color: transparent !important; -webkit-background-clip: text; background-clip: text; animation: goldShine 3s linear infinite; }
+    @keyframes goldShine { to { background-position: 200% center; } }
+    .anim-neon { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; animation: neonPulse 2s infinite alternate; }
+
+    @media (max-width: 900px) {
+        .ba-hud-body { flex-direction: column; text-align: center; padding: 30px 20px; gap: 20px; }
+        .hud-cover-wrapper { flex: 0 0 auto; max-width: 180px; margin: 0 auto; }
+        .hud-info { text-align: center; }
+        .hud-actions { justify-content: center; }
+    }
+    
+    @media (max-width: 768px) {
+        .reader-nav { flex-direction: column; padding: 15px; padding-right: 60px; align-items: stretch; text-align: center; }
+        .nav-manga-title { justify-content: center; font-size: 0.95rem; }
+        .reader-tools, .nav-controls { width: 100%; justify-content: center; }
+        .reader-select, .nav-select-chap { max-width: 100%; }
+        
+        .ba-immersion-btn { top: 12px; right: 10px; width: 38px; height: 38px; font-size: 1rem; }
+        
+        .ba-bottom-nav { flex-direction: column; }
+        .ba-bottom-nav .btn-nav { width: 100%; }
+
+        .ba-comment-card { padding: 15px 0; }
+        .ba-comment-card.is-reply { margin-left: 15px; padding-left: 10px; }
+        .ba-comment-avatar-wrap { flex: 0 0 35px; height: 35px; }
+        .ba-comment-avatar { width: 35px; height: 35px; }
+        .hud-title { font-size: 1.8rem; }
+    }
+</style>
+
+<div data-rocket-location-hash="17652b59b6515e3d0693f1e402f7618b" class="reader-container">
+    
+    <div data-rocket-location-hash="63225cf2802f0727e4b4c7dc07b2357a" class="reader-nav-wrapper">
+        <div class="reader-nav" id="main-reader-nav">
+            <a href="https://blackarmy.fr/manga/return-of-the-reaper%ea%9e%89-assassin/" class="nav-manga-title">
+                <i class="fas fa-arrow-left"></i> Return of the Reaper꞉ Assassin - Ch. 9            </a>
+
+            <div class="reader-tools" id="reader-tools-container" style="display: none;">
+                <i class="fas fa-cog" style="color: #888;"></i>
+                <select id="reader-mode" class="reader-select">
+                    <option value="vertical">Scrolling</option>
+                    <option value="paging">Page par page</option>
+                </select>
+                <select id="reader-width" class="reader-select">
+                    <option value="normal">Normal</option>
+                    <option value="large">Large</option>
+                    <option value="full">Plein écran</option>
+                </select>
+            </div>
+            
+            <div class="nav-controls">
+                <div id="page-counter-top" class="page-counter"></div>
+                <a href="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-8/" class="btn-nav "><i class="fas fa-chevron-left"></i></a>
+                <select class="nav-select-chap" onchange="window.location.href=this.value;">
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-9/"  selected='selected'>Ch. 9</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-8/" >Ch. 8</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-7/" >Ch. 7</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-6/" >Ch. 6</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-5/" >Ch. 5</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-4/" >Ch. 4</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-3/" >Ch. 3</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-2/" >Ch. 2</option>
+                                            <option value="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-1/" >Ch. 1</option>
+                                    </select>
+                <a href="#" class="btn-nav disabled"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+
+        <button id="nav-toggle" class="ba-immersion-btn" title="Masquer l'interface">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Le texte "Déchiffrement" va clignoter un instant puis disparaître instantanément -->
+    <div data-rocket-location-hash="b0a08b80c54d8653929b40d5cba77217" id="secure-reader-content">
+        <div style="text-align:center; padding: 100px; color: #888;">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p style="margin-top: 15px; font-family: 'Inter', sans-serif;">Déchiffrement des données en cours...</p>
+        </div>
+    </div>
+
+    <div data-rocket-location-hash="5dc01d8b759c29c01f810d2e58eb3caa" id="bottom-nav-container" style="display: none;">
+        <div class="ba-bottom-nav">
+            <a href="https://blackarmy.fr/chapitre/return-of-the-reaper%ea%9e%89-assassin-chapitre-8/" class="btn-nav ">
+                <i class="fas fa-chevron-left"></i> Chapitre Précédent
+            </a>
+            <a href="#" class="btn-nav disabled">
+                Chapitre Suivant <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div data-rocket-location-hash="a7fb9c822baaf032773aa5e20246608c" class="ba-comments-wrapper" id="ba-comments-section" style="display: none;">
+        <div class="ba-comments-header">
+            <i class="fas fa-comments"></i> Transmissions (0)
+        </div>
+
+        <div class="ba-comment-form-box">
+                                                <div class="ba-login-prompt">
+                        <i class="fas fa-lock" style="font-size: 2.5rem; color: #ffc107; margin-bottom: 15px;"></i>
+                        <h4>Accès Restreint</h4>
+                        <p>Vous devez vous identifier pour envoyer une transmission sur le réseau de la Black Army.</p>
+                        <a href="https://blackarmy.fr/profil/" class="btn-ba-login">S'identifier / S'enrôler</a>
+                    </div>
+                                    </div>
+
+        <div class="ba-comments-list">
+            <div style="text-align:center; padding: 40px; color: #555;"><i class="fas fa-wind" style="font-size: 2rem; margin-bottom:15px;"></i><p>Aucune transmission. Soyez le premier !</p></div>        </div>
+    </div>
+</div>
+
+<script type="text/rocketlazyloadscript">
+document.getElementById('nav-toggle').addEventListener('click', function() {
+    const nav = document.getElementById('main-reader-nav');
+    nav.classList.toggle('is-hidden');
+    
+    if (nav.classList.contains('is-hidden')) {
+        this.innerHTML = '<i class="fas fa-bars"></i>';
+        this.classList.add('nav-closed');
+        this.title = "Afficher l'interface";
+    } else {
+        this.innerHTML = '<i class="fas fa-times"></i>';
+        this.classList.remove('nav-closed');
+        this.title = "Masquer l'interface";
+    }
+});
+
+function toggleReplyForm(commentId) {
+    const box = document.getElementById('reply-box-' + commentId);
+    if(box.classList.contains('active')) {
+        box.classList.remove('active');
+    } else {
+        document.querySelectorAll('.ba-reply-container').forEach(b => b.classList.remove('active'));
+        box.classList.add('active');
+        const textarea = box.querySelector('textarea');
+        if(textarea) textarea.focus();
+    }
+}
+
+document.querySelectorAll('.vote-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const isLoggedIn = false;
+        if (!isLoggedIn) {
+            alert("Vous devez être identifié pour voter sur une transmission.");
+            return;
+        }
+
+        const commentId = this.getAttribute('data-comment-id');
+        const action = this.getAttribute('data-action');
+        const isActive = this.classList.contains('active');
+        const container = this.closest('.ba-comment-actions');
+        
+        const formData = new FormData();
+        formData.append('action', 'ba_vote_comment');
+        formData.append('comment_id', commentId);
+        formData.append('vote_action', action);
+        formData.append('is_active', isActive);
+        formData.append('nonce', 'fd65fe2662');
+
+        fetch('https://blackarmy.fr/wp-admin/admin-ajax.php', { method: 'POST', body: formData })
+        .then(res => res.json())
+        .then(response => {
+            if (response.success) {
+                const btnLike = container.querySelector('[data-action="like"]');
+                const btnDislike = container.querySelector('[data-action="dislike"]');
+                
+                btnLike.querySelector('span').textContent = response.data.likes;
+                btnDislike.querySelector('span').textContent = response.data.dislikes;
+                
+                if (action === 'like' && !isActive) {
+                    btnLike.classList.add('active');
+                    btnLike.querySelector('i').classList.replace('far', 'fas');
+                    btnDislike.classList.remove('active');
+                    btnDislike.querySelector('i').classList.replace('fas', 'far');
+                } else if (action === 'dislike' && !isActive) {
+                    btnDislike.classList.add('active');
+                    btnDislike.querySelector('i').classList.replace('far', 'fas');
+                    btnLike.classList.remove('active');
+                    btnLike.querySelector('i').classList.replace('fas', 'far');
+                } else {
+                    this.classList.remove('active');
+                    this.querySelector('i').classList.replace('fas', 'far');
+                }
+            } else {
+                alert(response.data.message || "Erreur lors du vote.");
+            }
+        });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('secure-reader-content');
+    const toolsContainer = document.getElementById('reader-tools-container');
+    const commentsSection = document.getElementById('ba-comments-section');
+    const bottomNav = document.getElementById('bottom-nav-container');
+    
+    const mangaTitle = "Return of the Reaper꞉ Assassin";
+    const mangaCover = "https://blackarmy.fr/wp-content/uploads/2026/07/2026-06-14-05-22-41-1781457761252-724x1024.jpg";
+    const chapterNum = "9";
+    const mangaLink = "https://blackarmy.fr/manga/return-of-the-reaper%ea%9e%89-assassin/";
+
+    const formData = new FormData();
+    formData.append('action', 'check_chapter');
+    formData.append('chapitre_id', '1307531');
+    formData.append('nonce', '2399a31197');
+
+    fetch('https://blackarmy.fr/wp-admin/admin-ajax.php', { method: 'POST', body: formData })
+    .then(res => res.json())
+    .then(response => {
+        if (response.success) {
+            const data = response.data;
+            if (data.locked) {
+                container.innerHTML = `
+                    <div class="ba-overlay">
+                        <div class="ba-overlay-bg" style="background-image: url('${mangaCover}');"></div>
+                        <div class="ba-hud-interface">
+                            <div class="ba-hud-header">
+                                <span class="hud-alert"><i class="fas fa-exclamation-triangle"></i> ACCÈS REFUSÉ</span>
+                                <span class="hud-code">DOSSIER // CH-${chapterNum}</span>
+                            </div>
+                            <div class="ba-hud-body">
+                                <div class="hud-cover-wrapper">
+                                    <img src="${mangaCover}" alt="Cover">
+                                    <div class="hud-scanline"></div>
+                                </div>
+                                <div class="hud-info">
+                                    <h2 class="hud-title">${mangaTitle}</h2>
+                                    <p class="hud-desc">Ce fichier est crypté et protégé par le protocole <strong>Fast Pass</strong>. L'accès est réservé aux VIP.</p>
+                                    <div class="hud-timer-box">
+                                        <span class="hud-timer-label">Déclassification dans :</span>
+                                        <div class="hud-timer-value"><i class="fas fa-clock"></i> ${data.unlock_date}</div>
+                                    </div>
+                                    <div class="hud-actions">
+                                        <a href="/vip/" class="btn-hud-primary"><i class="fas fa-bolt"></i> Obtenir les Accès</a>
+                                        <a href="${mangaLink}" class="btn-hud-secondary">Quitter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                commentsSection.style.display = 'block';
+            } else {
+                let html = '<div id="reader-images-container" class="reader-images width-normal mode-vertical">';
+                data.images.forEach((imgUrl, index) => {
+                    const activeClass = index === 0 ? 'active-page' : '';
+                    html += `<img src="${imgUrl}" class="reader-page ${activeClass}" loading="lazy" data-index="${index}">`;
+                });
+                html += '</div>';
+                container.innerHTML = html;
+                toolsContainer.style.display = 'flex';
+                bottomNav.style.display = 'block'; 
+                commentsSection.style.display = 'block';
+                initReaderTools(data.images.length);
+            }
+        } else {
+            container.innerHTML = `<p style="text-align:center; color:#ef4444; padding:50px;">Erreur de décryptage.</p>`;
+        }
+    });
+
+    function initReaderTools(totalPages) {
+        const modeSelect = document.getElementById('reader-mode');
+        const widthSelect = document.getElementById('reader-width');
+        const imagesContainer = document.getElementById('reader-images-container');
+        const images = imagesContainer.querySelectorAll('img.reader-page');
+        const counterTop = document.getElementById('page-counter-top');
+        let currentPage = 0;
+
+        modeSelect.value = localStorage.getItem('ba_reader_mode') || 'vertical';
+        widthSelect.value = localStorage.getItem('ba_reader_width') || 'normal';
+
+        function applySettings() {
+            imagesContainer.className = `reader-images width-${widthSelect.value} mode-${modeSelect.value}`;
+            localStorage.setItem('ba_reader_mode', modeSelect.value);
+            localStorage.setItem('ba_reader_width', widthSelect.value);
+            counterTop.style.display = modeSelect.value === 'paging' ? 'inline-block' : 'none';
+            if (modeSelect.value === 'paging') showPage(currentPage);
+        }
+
+        function showPage(index) {
+            if (index < 0) index = 0;
+            if (index >= totalPages) index = totalPages - 1;
+            currentPage = index;
+            images.forEach((img, i) => {
+                if (i === currentPage) { img.classList.add('active-page'); if (images[i + 1]) images[i + 1].setAttribute('loading', 'eager'); } 
+                else { img.classList.remove('active-page'); }
+            });
+            counterTop.textContent = `${currentPage + 1} / ${totalPages}`;
+            window.scrollTo(0, 0);
+        }
+
+        images.forEach(img => {
+            img.addEventListener('click', (e) => {
+                if (modeSelect.value !== 'paging') return;
+                const rect = img.getBoundingClientRect();
+                if (e.clientX - rect.left > rect.width / 2) showPage(currentPage + 1);
+                else showPage(currentPage - 1);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (modeSelect.value !== 'paging') return;
+            if (e.key === 'ArrowRight') showPage(currentPage + 1);
+            if (e.key === 'ArrowLeft') showPage(currentPage - 1);
+        });
+
+        modeSelect.addEventListener('change', applySettings);
+        widthSelect.addEventListener('change', applySettings);
+        applySettings();
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const formData = new FormData();
+    formData.append('action', 'save_history');
+    formData.append('manga_id', '563');
+    formData.append('chapitre_id', '1307531');
+    formData.append('chapitre_num', '9');
+    formData.append('nonce', 'fd65fe2662');
+    fetch('https://blackarmy.fr/wp-admin/admin-ajax.php', { method: 'POST', body: formData });
+});
+
+    setInterval(() => {
+        const mode = document.getElementById('reader-mode').value;
+        let pos = '';
+        
+        if (mode === 'paging') {
+            const activePage = document.querySelector('img.active-page');
+            if (activePage) pos = 'page-' + activePage.getAttribute('data-index');
+        } else {
+            pos = 'scroll-' + Math.round(window.scrollY);
+        }
+        
+        const saveState = {
+            url: window.location.href.split('#')[0], 
+            pos: pos
+        };
+        localStorage.setItem('ba_resume_563', JSON.stringify(saveState));
+    }, 2000); 
+
+    window.addEventListener('load', () => {
+        const hash = window.location.hash.substring(1); 
+        
+        if (hash.startsWith('scroll-')) {
+            const pixels = parseInt(hash.replace('scroll-', ''));
+            setTimeout(() => window.scrollTo({ top: pixels, behavior: 'smooth' }), 800);
+            
+        } else if (hash.startsWith('page-')) {
+            const pageIndex = parseInt(hash.replace('page-', ''));
+            const modeSelect = document.getElementById('reader-mode');
+            
+            if (modeSelect) {
+                modeSelect.value = 'paging';
+                modeSelect.dispatchEvent(new Event('change'));
+                
+                setTimeout(() => {
+                    const images = document.querySelectorAll('img.reader-page');
+                    if (images[pageIndex]) {
+                        images.forEach(img => img.classList.remove('active-page'));
+                        images[pageIndex].classList.add('active-page');
+                        document.getElementById('page-counter-top').textContent = `${pageIndex + 1} / ${images.length}`;
+                        window.scrollTo(0, 0);
+                    }
+                }, 500);
+            }
+        }
+    });
+</script>
+
+</main>
+
+<footer data-rocket-location-hash="ac001839e5ed1fd011f8d372f1ddabcf" style="background-color: var(--surface-color); border-top: 1px solid var(--border-color); padding: 20px; text-align: center; margin-top: 50px; color: var(--text-secondary);">
+    &copy; 2027 Black Army. Tous droits réservés.
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/black-army/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="ckyBannerTemplate" type="text/template" nitro-exclude><div class="cky-overlay cky-hide"></div><div class="cky-btn-revisit-wrapper cky-revisit-hide" data-cky-tag="revisit-consent" data-tooltip="Préférences de consentement" style="background-color:#0056A7"> <button aria-label="Préférences de consentement" class="cky-btn-revisit"> <img alt="Revisit consent button" src="https://blackarmy.fr/wp-content/plugins/cookie-law-info/lite/frontend/images/revisit.svg"> </button></div><div class="cky-consent-container cky-hide" tabindex="0"> <div class="cky-consent-bar" data-cky-tag="notice" style="background-color:#121212;border-color:#2a2a2a">  <div class="cky-notice"> <p aria-level="2" class="cky-title" data-cky-tag="title" role="heading" style="color:#d0d0d0">Nous accordons de l'importance à votre vie privée.</p><div class="cky-notice-group"> <div class="cky-notice-des" data-cky-tag="description" style="color:#d0d0d0"> <p><span class="citation-3 citation-end-3">Nous utilisons des cookies pour améliorer votre expérience de navigation, diffuser des publicités ou des contenus personnalisés et analyser notre trafic. En cliquant sur « Tout accepter », vous consentez à notre utilisation des cookie</span>s</p> </div><div class="cky-notice-btn-wrapper" data-cky-tag="notice-buttons"> <button aria-controls="ckyPreferenceCenter" aria-haspopup="true" aria-label="Personnaliser" class="cky-btn cky-btn-customize" data-cky-tag="settings-button" style="color:#d0d0d0;background-color:transparent;border-color:#d0d0d0">Personnaliser</button> <button aria-label="Tout rejeter" class="cky-btn cky-btn-reject" data-cky-tag="reject-button" style="color:#FFFFFF;background-color:#1578F7;border-color:#1578F7">Tout rejeter</button> <button aria-label="Tout accepter" class="cky-btn cky-btn-accept" data-cky-tag="accept-button" style="color:#FFFFFF;background-color:#1578F7;border-color:#1578F7">Tout accepter</button>  </div></div></div></div></div><div class="cky-modal" tabindex="0"> <div class="cky-preference-center" data-cky-tag="detail" id="ckyPreferenceCenter" style="color:#d0d0d0;background-color:#121212;border-color:#2A2A2A"> <div class="cky-preference-header"> <span aria-level="2" class="cky-preference-title" data-cky-tag="detail-title" role="heading" style="color:#d0d0d0">Personnaliser les préférences de consentement</span> <button aria-label="Close" class="cky-btn-close" data-cky-tag="detail-close"> <img alt="" src="https://blackarmy.fr/wp-content/plugins/cookie-law-info/lite/frontend/images/close.svg"> </button> </div><div class="cky-preference-body-wrapper"> <div class="cky-preference-content-wrapper" data-cky-tag="detail-description" style="color:#d0d0d0"> <p>Nous utilisons des cookies pour faciliter votre navigation et vous permettre d'utiliser certaines fonctionnalités. Vous trouverez des informations détaillées sur tous les cookies dans chaque catégorie de consentement ci-dessous.</p>
+<p>Les cookies classés comme « Nécessaires » sont stockés sur votre navigateur car ils sont indispensables au bon fonctionnement des fonctionnalités de base du site.</p>
+<p>Nous utilisons également des cookies tiers qui nous aident à analyser votre utilisation du site, à mémoriser vos préférences et à vous proposer des contenus et des publicités adaptés à vos centres d'intérêt. Ces cookies ne seront stockés sur votre navigateur qu'avec votre consentement préalable.</p>
+<p>Vous pouvez choisir d'activer ou de désactiver tout ou partie de ces cookies ; toutefois, la désactivation de certains d'entre eux pourrait affecter votre expérience de navigation.</p> </div><div class="cky-accordion-wrapper" data-cky-tag="detail-categories"> <div class="cky-accordion" id="ckyDetailCategorynecessary"> <div class="cky-accordion-item"> <div class="cky-accordion-chevron"><i class="cky-chevron-right"></i></div> <div class="cky-accordion-header-wrapper"> <div class="cky-accordion-header"><button aria-label="Necessary" class="cky-accordion-btn" data-cky-tag="detail-category-title" style="color:#d0d0d0">Necessary</button><span class="cky-always-active">Toujours actif</span> <div class="cky-switch" data-cky-tag="detail-category-toggle"><input id="ckySwitchnecessary" type="checkbox"></div> </div> <div class="cky-accordion-header-des" data-cky-tag="detail-category-description" style="color:#d0d0d0"> <p>Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.</p></div> </div> </div> <div class="cky-accordion-body"> <div class="cky-audit-table" data-cky-tag="audit-table" style="color:#d0d0d0;background-color:#2a2a2a;border-color:#474444"><p class="cky-empty-cookies-text">Aucun cookie à afficher.</p></div> </div> </div><div class="cky-accordion" id="ckyDetailCategoryfunctional"> <div class="cky-accordion-item"> <div class="cky-accordion-chevron"><i class="cky-chevron-right"></i></div> <div class="cky-accordion-header-wrapper"> <div class="cky-accordion-header"><button aria-label="Functional" class="cky-accordion-btn" data-cky-tag="detail-category-title" style="color:#d0d0d0">Functional</button><span class="cky-always-active">Toujours actif</span> <div class="cky-switch" data-cky-tag="detail-category-toggle"><input id="ckySwitchfunctional" type="checkbox"></div> </div> <div class="cky-accordion-header-des" data-cky-tag="detail-category-description" style="color:#d0d0d0"> <p>Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features.</p></div> </div> </div> <div class="cky-accordion-body"> <div class="cky-audit-table" data-cky-tag="audit-table" style="color:#d0d0d0;background-color:#2a2a2a;border-color:#474444"><p class="cky-empty-cookies-text">Aucun cookie à afficher.</p></div> </div> </div><div class="cky-accordion" id="ckyDetailCategoryanalytics"> <div class="cky-accordion-item"> <div class="cky-accordion-chevron"><i class="cky-chevron-right"></i></div> <div class="cky-accordion-header-wrapper"> <div class="cky-accordion-header"><button aria-label="Analytics" class="cky-accordion-btn" data-cky-tag="detail-category-title" style="color:#d0d0d0">Analytics</button><span class="cky-always-active">Toujours actif</span> <div class="cky-switch" data-cky-tag="detail-category-toggle"><input id="ckySwitchanalytics" type="checkbox"></div> </div> <div class="cky-accordion-header-des" data-cky-tag="detail-category-description" style="color:#d0d0d0"> <p>Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.</p></div> </div> </div> <div class="cky-accordion-body"> <div class="cky-audit-table" data-cky-tag="audit-table" style="color:#d0d0d0;background-color:#2a2a2a;border-color:#474444"><p class="cky-empty-cookies-text">Aucun cookie à afficher.</p></div> </div> </div><div class="cky-accordion" id="ckyDetailCategoryperformance"> <div class="cky-accordion-item"> <div class="cky-accordion-chevron"><i class="cky-chevron-right"></i></div> <div class="cky-accordion-header-wrapper"> <div class="cky-accordion-header"><button aria-label="Performance" class="cky-accordion-btn" data-cky-tag="detail-category-title" style="color:#d0d0d0">Performance</button><span class="cky-always-active">Toujours actif</span> <div class="cky-switch" data-cky-tag="detail-category-toggle"><input id="ckySwitchperformance" type="checkbox"></div> </div> <div class="cky-accordion-header-des" data-cky-tag="detail-category-description" style="color:#d0d0d0"> <p>Performance cookies are used to understand and analyse the key performance indexes of the website which helps in delivering a better user experience for the visitors.</p></div> </div> </div> <div class="cky-accordion-body"> <div class="cky-audit-table" data-cky-tag="audit-table" style="color:#d0d0d0;background-color:#2a2a2a;border-color:#474444"><p class="cky-empty-cookies-text">Aucun cookie à afficher.</p></div> </div> </div><div class="cky-accordion" id="ckyDetailCategoryadvertisement"> <div class="cky-accordion-item"> <div class="cky-accordion-chevron"><i class="cky-chevron-right"></i></div> <div class="cky-accordion-header-wrapper"> <div class="cky-accordion-header"><button aria-label="Advertisement" class="cky-accordion-btn" data-cky-tag="detail-category-title" style="color:#d0d0d0">Advertisement</button><span class="cky-always-active">Toujours actif</span> <div class="cky-switch" data-cky-tag="detail-category-toggle"><input id="ckySwitchadvertisement" type="checkbox"></div> </div> <div class="cky-accordion-header-des" data-cky-tag="detail-category-description" style="color:#d0d0d0"> <p>Advertisement cookies are used to provide visitors with customised advertisements based on the pages you visited previously and to analyse the effectiveness of the ad campaigns.</p></div> </div> </div> <div class="cky-accordion-body"> <div class="cky-audit-table" data-cky-tag="audit-table" style="color:#d0d0d0;background-color:#2a2a2a;border-color:#474444"><p class="cky-empty-cookies-text">Aucun cookie à afficher.</p></div> </div> </div> </div></div><div class="cky-footer-wrapper"> <span class="cky-footer-shadow"></span> <div class="cky-prefrence-btn-wrapper" data-cky-tag="detail-buttons"> <button aria-label="Tout rejeter" class="cky-btn cky-btn-reject" data-cky-tag="detail-reject-button" style="color:#FFFFFF;background-color:#1578F7;border-color:#1578F7"> Tout rejeter </button> <button aria-label="Enregistrer mes préférences" class="cky-btn cky-btn-preferences" data-cky-tag="detail-save-button" style="color:#FFFFFF;background-color:#1578F7;border-color:#1578F7"> Enregistrer mes préférences </button> <button aria-label="Tout accepter" class="cky-btn cky-btn-accept" data-cky-tag="detail-accept-button" style="color:#FFFFFF;background-color:#1578F7;border-color:#1578F7"> Tout accepter </button> </div></div></div></div></script>		<!-- Memberships powered by Paid Memberships Pro v3.9.5. -->
+	<script type="text/rocketlazyloadscript" id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index.php/)?(.*)wp-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://blackarmy.fr","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script type="text/rocketlazyloadscript" id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script type="text/rocketlazyloadscript" id="googlesitekit-events-provider-content-events-js-before">
+window._googlesitekit = window._googlesitekit || {};
+window._googlesitekit.contentEvents = {"postID":1307531,"isReadableSinglePost":false,"hasVimeoEmbed":false,"wordCount":0,"estimatedReadTimeSeconds":0,"isLastPageOfMultiPagePost":false,"readTimeThresholdPercent":85,"minimumReadTimeSeconds":5};
+//# sourceURL=googlesitekit-events-provider-content-events-js-before
+</script>
+<script type="text/rocketlazyloadscript" id="googlesitekit-events-provider-content-events-js" defer="defer" data-rocket-src="https://blackarmy.fr/wp-content/plugins/google-site-kit/dist/assets/js/googlesitekit-events-provider-content-events-90bacb156ab34fa090db.js"></script>
+<script>window.lazyLoadOptions=[{elements_selector:"img[data-lazy-src],.rocket-lazyload,iframe[data-lazy-src]",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,callback_loaded:function(element){if(element.tagName==="IFRAME"&&element.dataset.rocketLazyload=="fitvidscompatible"){if(element.classList.contains("lazyloaded")){if(typeof window.jQuery!="undefined"){if(jQuery.fn.fitVids){jQuery(element).parent().fitVids()}}}}}},{elements_selector:".rocket-lazyload",data_src:"lazy-src",data_srcset:"lazy-srcset",data_sizes:"lazy-sizes",class_loading:"lazyloading",class_loaded:"lazyloaded",threshold:300,}];window.addEventListener('LazyLoad::Initialized',function(e){var lazyLoadInstance=e.detail.instance;if(window.MutationObserver){var observer=new MutationObserver(function(mutations){var image_count=0;var iframe_count=0;var rocketlazy_count=0;mutations.forEach(function(mutation){for(var i=0;i<mutation.addedNodes.length;i++){if(typeof mutation.addedNodes[i].getElementsByTagName!=='function'){continue}
+if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
+images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
+if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="https://blackarmy.fr/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script><script>function lazyLoadImg(id,l){var s='https://i.ytimg.com/vi/ID/hqdefault.jpg'.replace("ID",id),img=document.createElement("img");if(true&&!l&&false){img.setAttribute("loading","lazy");img.setAttribute("src",s);}else if(true&&!l&&!false){img.setAttribute("data-lazy-src",s);}else{img.setAttribute("src",s);}img.setAttribute("width","480");img.setAttribute("height","360");return img;}function lazyLoadThumb(id,alt,l){if(!/^[A-Za-z0-9_-]{11}$/.test(id)){return null;}var frag=document.createDocumentFragment(),img=lazyLoadImg(id,l);img.setAttribute("alt",alt);frag.appendChild(img);var btn=document.createElement("button");btn.setAttribute("class","play");btn.setAttribute("aria-label","Lire la vidéo Youtube");frag.appendChild(btn);return frag;}function lazyLoadYoutubeIframe(){var src=this.parentNode.dataset.src,url;try{url=new URL(src,"https://www.youtube.com");}catch(err){return;}if("https:"!==url.protocol&&"http:"!==url.protocol){return;}if(["youtube.com","www.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].indexOf(url.hostname)===-1){return;}if(url.username||url.password||url.port){return;}if(!/^\/embed\/[A-Za-z0-9_-]{11}\/?$/.test(url.pathname)){return;}url=new URL("https://"+url.hostname+url.pathname.replace(/\/$/,""));var query=this.parentNode.dataset.query||"";new URLSearchParams(query).forEach(function(v,k){url.searchParams.set(k,v);});url.searchParams.set("autoplay","1");var e=document.createElement("iframe");e.setAttribute("src",url.href);e.setAttribute("frameborder","0");e.setAttribute("allowfullscreen","1");e.setAttribute("allow","accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture");this.parentNode.parentNode.replaceChild(e,this.parentNode);}document.addEventListener("DOMContentLoaded",function(){var exclusions=[];var e,t,frag,u,l,a=document.getElementsByClassName("rll-youtube-player");for(t=0;t<a.length;t++){u='https://i.ytimg.com/vi/ID/hqdefault.jpg'.replace("ID",a[t].dataset.id);l=exclusions.some(function(exclusion){return u.indexOf(exclusion)!==-1;});e=document.createElement("div");e.setAttribute("data-id",a[t].dataset.id);e.setAttribute("data-query",a[t].dataset.query);e.setAttribute("data-src",a[t].dataset.src);frag=lazyLoadThumb(a[t].dataset.id,a[t].dataset.alt,l);if(!frag){continue;}e.appendChild(frag);a[t].appendChild(e);e.querySelector(".play").onclick=lazyLoadYoutubeIframe;}});</script>
+<script type="text/rocketlazyloadscript">
+    // Logique ultra-légère pour le Dark/Light Mode
+    const themeToggle = document.getElementById('theme-toggle');
+    const icon = themeToggle.querySelector('i');
+    const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'light') {
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+    }
+
+    themeToggle.addEventListener('click', () => {
+        let theme = document.documentElement.getAttribute('data-theme');
+        if (theme === 'light') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'dark');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+    });
+</script>
+<script>var rocket_beacon_data = {"ajax_url":"https:\/\/blackarmy.fr\/wp-admin\/admin-ajax.php","nonce":"c898b660b6","url":"https:\/\/blackarmy.fr\/chapitre\/return-of-the-reaper%ea%9e%89-assassin-chapitre-9","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script data-name="wpr-wpr-beacon" src='https://blackarmy.fr/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.min.js' async></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7331e75ddf74097',t:'MTc5ODgyMzIzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7331e75ddf74097',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f612373d95954b1c95d5886e8032f16a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html><!--
+Performance optimized by Redis Object Cache. Learn more: https://wprediscache.com
+
+1487 objets récupérés (739 Ko) depuis Redis grâce à PhpRedis (v6.3.0).
+-->
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1798767531 -->

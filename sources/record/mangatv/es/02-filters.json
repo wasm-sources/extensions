@@ -5,55 +5,84 @@
  },
  "result": [
   {
-   "type": "Separator",
-   "name": ""
-  },
-  {
-   "type": "Text",
-   "name": "Autor",
-   "default": ""
-  },
-  {
-   "type": "Text",
-   "name": "Año",
-   "default": ""
-  },
-  {
-   "type": "Select",
-   "name": "Estado",
-   "values": [
-    "Todos",
-    "En curso",
-    "Completado",
-    "En pausa",
-    "Abandonado"
-   ],
-   "default": 0
-  },
-  {
-   "type": "Select",
-   "name": "Tipo",
-   "values": [
-    "Todos",
-    "Manga",
-    "Manhwa",
-    "Manhua",
-    "Comic"
-   ],
-   "default": 0
-  },
-  {
    "type": "Select",
    "name": "Ordenar por",
    "values": [
-    "Por defecto",
+    "Últimos",
     "A-Z",
     "Z-A",
-    "Última actualización",
-    "Último añadido",
-    "Popular"
+    "Populares"
    ],
    "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "Demografía",
+   "values": [
+    "Todos",
+    "Josei",
+    "Kodomo",
+    "Seinen",
+    "Shoujo",
+    "Shounen"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "Tipo",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Comic",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Doujinshi",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manga",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhua",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Manhwa",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Novela",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Oel",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "One Shot",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "One-Shot",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Webtoon",
+     "default": false
+    }
+   ]
   },
   {
    "type": "Separator",
@@ -64,5 +93,5 @@
    "name": "Pulse 'Restablecer' para cargar los filtros"
   }
  ],
- "recordedAt": 1796499211248
+ "recordedAt": 1798826997128
 }

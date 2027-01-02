@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="zh-Hans-CN">
+<head>
+    <meta charset="utf-8"/>
+    <link rel="preconnect" href="https://k.swiftpipe.net"/>
+    <link rel="preconnect" href="https://k.swiftpipe.net" crossorigin/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" type="image/png" sizes="48x48" href="https://k.swiftpipe.net/static/image/kutoon/favicon-48.png?v=202612311700"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="https://k.swiftpipe.net/static/image/kutoon/apple-touch-icon.png?v=202612311700"/>
+    <link rel="manifest" href="/manifest.json"/>
+    <title>「love」的搜索结果 - 咕咚漫画</title>
+    <meta name="description" content="在咕咚漫画搜索漫画作品、作者，TL漫画、BL漫画、韩漫、日漫免费在线看。"/>
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://www.kutoon.com/search"/>
+    <link rel="preload" href="https://k.swiftpipe.net/static/js/decrypt.worker.js?v=202612311700" as="script"/>
+    <link href="https://k.swiftpipe.net/static/css/theme/dark.css?v=202612311700" rel="stylesheet" type="text/css"/>
+    <link href="https://k.swiftpipe.net/static/css/main.css?v=202612311700" rel="stylesheet" type="text/css" media="all"/>
+    <link href="https://k.swiftpipe.net/static/css/comic/search.css?v=202612311700" rel="stylesheet" type="text/css"/>
+    <link href="https://k.swiftpipe.net/static/css/toastr.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+    <script defer src="https://k.swiftpipe.net/static/js/jquery.min.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/validator.min.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/pubsub.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/toastr.min.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/store2.min.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/template-web.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/common.js?v=202612311700"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/comic/search.js?v=202612311700"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/crypto-js.min.js"></script>
+    <script defer src="https://k.swiftpipe.net/static/js/decrypt.worker.js?v=202612311700"></script>
+</head>
+<body class="search_page">
+<header class="site_head">
+    <div class="wrap">
+        <div class="bar1">
+            <a class="logo" href="/" aria-label="咕咚漫画">
+                <span class="logo_mark"><img src="https://k.swiftpipe.net/static/image/kutoon/logo.svg?v=202612311700" alt=""><span class="logo_name">Kutoon <small>咕咚漫画</small></span></span>
+            </a>
+            <div class="tools">
+                <form class="searchbox" action="/search" method="get" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+                    <input type="search" name="q" maxlength="26" placeholder="搜索作品或作者" aria-label="搜索作品或作者" value="love">
+                </form>
+                <a class="ic m_only" href="/search" aria-label="搜索">    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</a>
+                    <a class="ic" href="/my" aria-label="我的书架" rel="nofollow">    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4zM15.5 4.6l3.8-1 3 15.4-3.8 1z"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</a>
+                    <a class="ic" href="/my" aria-label="我的" rel="nofollow">    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</a>
+            </div>
+        </div>
+        <nav class="bar2" aria-label="主导航">
+    <a class="" href="/">首页</a>
+    <a class="" href="/category">分类</a>
+    <a class="" href="/exclusive">咕咚独家</a>
+    <a class="" href="/new">新作</a>
+    <a class="" href="/schedule">连载</a>
+    <a class="" href="/rank">排行</a>
+    <a class="" href="/free">免费<span class="pill">限免</span></a>
+    <a class="" href="/completed">完结</a>
+            <a class="nav_app" href="/app">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+App 下载</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    <h1 class="sr_only">搜索漫画</h1>
+    <form class="sbar" action="/search" method="get" role="search" id="searchForm">
+        <label class="big">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+            <input type="search" name="q" id="q" value="love" maxlength="26" placeholder="搜索作品或作者" aria-label="搜索作品或作者" autocomplete="off"/>
+            <button type="button" class="clear" id="clearQ" aria-label="清空">    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</button>
+        </label>
+        <button type="submit" class="btn btn_ink">搜索</button>
+    </form>
+
+    <div class="sbox">
+            <div class="rhead">
+                <span>找到 <b>143</b> 部与「love」相关的作品</span>
+                <div class="seg">
+                    <a class="on" href="/search?q=love">综合</a>
+                    <a class="" href="/search?q=love&sort=popular">最热</a>
+                    <a class="" href="/search?q=love&sort=latest">最近更新</a>
+                </div>
+            </div>
+                <a class="res" href="/comic/irresistible-i-love-you" title="不可抗力的I LOVE YOU">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/730f4f6e4e684a7b8a1816a9642bcdbf.webp" alt="不可抗力的I LOVE YOU"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>不可抗力的I <mark>love</mark> YOU</h3>
+                        <div class="by">作者 ほしの瑞希 · 恋爱</div>
+                        <p>前辈你是真的毫无自觉吗！？</p>
+                        <div class="ft">
+                            <span class="mark free">连载中</span>
+                            <span>更新至 43 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+37.6K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/3x-love" title="3XLOVE">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/37a7f51f1e2041e087ecdf1b29bf1317.webp" alt="3XLOVE"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>3X<mark>love</mark></h3>
+                        <div class="by">作者 Pya pya · 恋爱 / TL</div>
+                        <p>又胖又行动迟缓的白起昊，在那场「事件」发生后选择退学，决心改名、彻底忘记过去。原以为能重新开始，却在大学校园里意外遇到青梅竹马─千宝璟。为了不让对方认出自己，白起昊想尽办法闪躲，没想到千宝璟却主动靠近他。阴差阳错之下，两人竟发展成情侣关系。然而这段恋情越甜蜜，白起昊心中的恐惧也越深—他努力掩藏的过去，真的能永远不被揭穿吗？</p>
+                        <div class="ft">
+                            <span class="mark free">连载中</span>
+                            <span>更新至 66 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+23.6K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/nijiyon" title="虹四LoveLive！虹咲学园偶像同好会">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/273dfd19c5f947628e42a0526185090a.webp" alt="虹四LoveLive！虹咲学园偶像同好会"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>虹四<mark>love</mark>Live！虹咲学园偶像同好会</h3>
+                        <div class="by">作者 ミヤコヒト · 舞蹈音乐 / 欢乐向</div>
+                        <p>2018年12月18日开始连载的<mark>love</mark>Live系列全新四格漫画，描绘虹咲学园偶像同好会全员欢乐的偶像日常。</p>
+                        <div class="ft">
+                            <span class="mark free">连载中</span>
+                            <span>更新至 135 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+23.5K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/real-love" title="-Real Love! -">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/bb601a0156d645d7a9c7b3590e016ef7.webp" alt="-Real Love! -"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>-Real <mark>love</mark>! -</h3>
+                        <div class="by">作者 りふる · TL</div>
+                        <p>TL短篇[りふる]-Real <mark>love</mark>! - 前篇</p>
+                        <div class="ft">
+                            <span class="mark free">连载中</span>
+                            <span>更新至 1 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+20.9K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/gun-x-clover" title="GUNxCLOVER">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/61fecff688764b19bd2d9379f7f30430.webp" alt="GUNxCLOVER"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>GUNxC<mark>love</mark>R</h3>
+                        <div class="by">作者 山口ミコト · 格斗 / 热血 / 后宫</div>
+                        <p>奈奈世一叶是一个拥有七重人格的美少女，她不但拥有惊人的语言能力，而且每一个人格都具备特殊技能，因此遭到不明人士觊觎、悬赏要绑架她。于是她就这样转学到三门高中——一所学生全是要人子弟与贴身随扈的特殊学校，负责保护她的则是看来像个弱不禁风的普通高中男生的早间守人。受雇的佣兵趁隙将奈奈世掳走，却万万没想到她的七个人格之一——三叶竟然是个杀人不眨眼的杀人魔。在敌方佣兵被三叶秒杀之后，事态再度朝向无法预料的方向发展了。</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 60 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+14.7K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/million-live-clover" title="THE IDOLM@STER MILLION LIVE! Blooming Clover">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/1ff0986e18fe4f72b6f4a75aa61e9039.webp" alt="THE IDOLM@STER MILLION LIVE! Blooming Clover"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>THE IDOLM@STER MILLION LIVE! Blooming C<mark>love</mark>r</h3>
+                        <div class="by">作者 稻山觉也 · 舞蹈音乐 / 欢乐向</div>
+                        <p>THE IDOLM@STER MILLION LIVE! Blooming C<mark>love</mark>r漫画 ，14岁的北沢志保，成为了765PRO剧场组的新人偶像。但不想输给任何人的她，即便是在同一事务所的偶像伙伴面前，也无法露出笑容。在那裡，志保最终遇到的是……由稻山觉也老师绘制的“偶像大师 百万现场！”新视角作品，堂堂登场！</p>
+                        <div class="ft">
+                            <span class="mark free">连载中</span>
+                            <span>更新至 76 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+13.7K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/lovers-high" title="Lovers High~我配对到了闺蜜的男友~">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/c71bd83baa1b4dc79b69f9214cba4a62.webp" alt="Lovers High~我配对到了闺蜜的男友~"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3><mark>love</mark>rs High~我配对到了闺蜜的男友~</h3>
+                        <div class="by">作者 安斋かりん · 恋爱 / TL</div>
+                        <p>就算看穿了谎言也不说的话，这段恋爱就不会结束。 没有恋人，找工作也不顺利的大四学生光。好朋友也有了第一个男朋友，越来越著急的光开始了一个匹配的应用程序。竟然和帅哥社会人健太搭配！意气相投，就这样一起度过了一夜。——他的真身是朋友的男友！？ 不能背叛，不能暴露。明明知道，却无法从关係中脱离出来…？</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 10 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+9.78K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/strategic-lovers" title="strategic lovers">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/7691d8b5337e493fbbd1987fa5fe2401.webp" alt="strategic lovers"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>strategic <mark>love</mark>rs</h3>
+                        <div class="by">作者 三色網戶 · 校园</div>
+                        <p>16岁的高中生东山浩太，经常遭到同学的霸凌。为了过上平静的校园生活而选择保持沉默的他，于某一天，突然成为了巨头企业东山集团的继承人。而他需要做的事，就是在集团提供的这座“盆景”里，培养「东山的女人」以及爱的世界。就这样，东山浩太与5名美少女之间围绕着计谋展开的充满色情欲望的生存游戏，就此拉开帷幕！</p>
+                        <div class="ft">
+                            <span class="mark free">连载中</span>
+                            <span>更新至 39 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+9.73K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/zero-lover" title="ZERO LOVER">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/0905f44df80543d891fea1df6d2324da.webp" alt="ZERO LOVER"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>ZERO <mark>love</mark>R</h3>
+                        <div class="by">作者 ヒロハルヨシ · BL</div>
+                        <p>本质是阿宅的牛郎和肌肉男网黄谈恋爱的故事。</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 6 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+9.66K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/nipple-game" title="乳头养成游戏 ‐LOVEMODE‐">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/7891ae6222cc4d52ba26f82f4bc4ea42.webp" alt="乳头养成游戏 ‐LOVEMODE‐"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>乳头养成游戏 ‐<mark>love</mark>MODE‐</h3>
+                        <div class="by">作者 紅芋たると · BL</div>
+                        <p>乳头养成游戏是一款能让萤幕画面中的乳头与自己的进行连动的不可思议的游戏（将游戏内的乳头养成到一定等级后，会与自己的乳头连动。能量值充满了之后会自动开启让乳头变得超级敏感的FeverTime。玩家则会在此期间靠乳头疯狂的高潮。连续发生了许多玩家在有了乳头高潮体验后，因无法忘怀而沉迷于此的事例。在火车里的Play、户外Play、乳头自慰Play等，游戏准备了许许多多不同的任务。）沉迷于此的江崎（普通的公司职员，沉迷于乳头养成游戏，高等玩家。个性温柔但对快感毫无抵抗力，容易随波逐流。对市谷也是毫无抵抗，答应一起进行游戏。）居然在来送货的宅配业者市谷（在江崎游戏时来送货的宅配业者，神经很粗基本上不为事情所动摇，喜欢动物。对乳头养成游戏很感兴趣的样子，似乎已经知道江崎的事情了…？）的面前靠乳头高潮了。觉得很有趣的市谷居然提出了要协助江崎完成任务？ ！乳头高潮奇作！ ！第二弹！ ！停不下来的乳头高潮和恋爱？ ！</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 1 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+9.53K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/3-love-dk" title="3LoveDK-放荡不羁的同居生活-">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/f93db3da01134ca08484a3749d5fa1de.webp" alt="3LoveDK-放荡不羁的同居生活-"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>3<mark>love</mark>DK-放荡不羁的同居生活-</h3>
+                        <div class="by">作者 ふじや奈央 · TL</div>
+                        <p>“很棒喔，继续抵抗吧。”我被他脱去衣服，玩弄胸部和下体——……刚上东京打拼的我，居然碰上火灾，租屋处被烧个精光，因此沦落成街友！？当我走投无路之际，居然被帅哥兄弟档捡回家…。我和成熟稳重又帅气的上班族哥哥．树和担任读者模特儿的弟弟．泉开始了同居生活。不过喝醉的树和以“杀时间”为藉口的泉居然对我上下起手！对我做了满满色情之事！？我们的同居生活…究竟会变怎样啊——…！？</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 37 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+8.95K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/pygmalion-savior" title="皮格马利翁救世主是头精神年龄7岁的BIG LOVE怪兽。">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/7994ab2c40be4a429d4a951e93f55c08.webp" alt="皮格马利翁救世主是头精神年龄7岁的BIG LOVE怪兽。"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>皮格马利翁救世主是头精神年龄7岁的BIG <mark>love</mark>怪兽。</h3>
+                        <div class="by">作者 愛沢アンジ · TL</div>
+                        <p>过著独居生活的主人公某天，为了一扫忧愁苦闷的日子带来的阴霾制作起身材高大的美男子的纸粘土雕塑，正当她为此奋斗时，遭遇歹徒，深陷绝境。就在这时，谜一样的绝世美男子现身，击退歹徒。美青年“雪”似乎是主人公打造的雕塑中拥有了灵魂，筑成的存在，据说是，由于感知到创作者遇到生命危险突然能动了。雪长的那样，性格却十分幼稚，顺带爱意不断流露根本停不下来…？！精神年龄7岁的全面肯定<mark>love</mark>大猩猩×离职期间的小姐姐之间的，奇怪的故事。※带有爱的强制·天然淫语攻※含有部分，普通杂志刊载程度的伤害·暴力描写，但仅为轻度，不含血腥。※含有断面图·明确的私处描写。</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 1 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+8.23K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/yuri-love-slave" title="YURI LOVE SLAVE～放学后的二人世界">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/522d568bb502423383abc24a613c5e7f.webp" alt="YURI LOVE SLAVE～放学后的二人世界"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>YURI <mark>love</mark> SLAVE～放学后的二人世界</h3>
+                        <div class="by">作者 鈴音れな / あらおし悠 · 校园 / 百合</div>
+                        <p>一本正经的班长背地裡居然是这种人，放学后得留下来好好教导一下。</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 18 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+7.41K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/love-gym" title="LOVE GYM">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/7ba94b4f7b3f4f019b819e25294f6b9d.webp" alt="LOVE GYM"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3><mark>love</mark> GYM</h3>
+                        <div class="by">作者 Muhandae · BL</div>
+                        <p>「不管是健身，还是接吻，教练都是我的第一个对象。所以也希望你能够成为我的第一个恋爱对象。」那个之前圆滚滚的男人，竟然变成帅气的肌肉男!!「教练！跟我谈恋爱吧。」两个充满魅力的性感男子的爱情故事，就此展开～!</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 54 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+6.41K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/love-theory" title="LOVE理论">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/73014fa5f06447aba5c7d8a713534b86.webp" alt="LOVE理论"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3><mark>love</mark>理论</h3>
+                        <div class="by">作者 佐藤正基 / 水野敬也 · 爱情</div>
+                        <p>【<mark>love</mark>理论】讲述了大学1年生(复读2年)的光棍,屋良畑寛 ,被在天国的爷爷在天国的新宿占卜说到【如果直到大学毕业前还找不到女朋友，家系就会绝后！！！】，被爷爷在灵界派过来自称生前阅览过200册以上的恋爱指南的&quot;恋爱体育教师-吾乃爱也&quot;来培养废柴男主成为比EXILE还要受欢迎的男人！！吾乃爱自主研发的超级无敌究极之作《恋爱理论》是否能让废柴男主脱胎换骨呢！？搞笑又青春追寻恋爱的故事开始了哦！！！</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 37 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+6.24K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/not-your-fated-mate" title="偏爱Love&amp;Hate～我不是你命中注定的伴侣！ ～">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/0579b0f3d79541f2b0cc35eb648038e1.webp" alt="偏爱Love&amp;Hate～我不是你命中注定的伴侣！ ～"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>偏爱<mark>love</mark>&amp;Hate～我不是你命中注定的伴侣！ ～</h3>
+                        <div class="by">作者 龍華哲 · BL / ABO</div>
+                        <p>美人α×凶脸Ω，不协调的两人所谱出的恋情！山本葵是个穷困飞特族，身为发情期时症状很严重的Ω，他为了赚钱购买抑制剂而天天忙着打工。不过就在某日，一位美男子突然出现并袭击了葵。虽然葵乍看之下与β无异，但这个极品α——仁科朔弥还是一眼就看穿他的第二性别；更胆大包天地笑着抱住葵，称他为「命中注定的伴侣」…… ！ ？由大受欢迎的《发情Give＆Take～朝淫乱Ω开发中～》衍生而出，讲述朔弥与葵之间发生的故事！ ！</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 5 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+6.02K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/wild-storm-love-me" title="野性风暴-Love me baby！-">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/dba523edd96648b99e1ee8ba532c43d7.webp" alt="野性风暴-Love me baby！-"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>野性风暴-<mark>love</mark> me baby！-</h3>
+                        <div class="by">作者 黒井モリー · BL</div>
+                        <p>这个世界里存在著一般人类，和同性之间可以怀孕的特殊生态的兽属两个人种。专门医治兽属的医生晶，遇到了被本能驱使且傲慢地活著的兽属宗吾，经过一番曲折迂迴，两人终于结为夫妻，还生下了三个可爱的儿子们，而原本过著幸福的日子的晶跟宗吾，没想到某一晚，满脸忧愁的和久来到了城嶋家－－！医院理事长×幼保师的新年首次嘿咻番外篇，另外收录“both ticking〈宗司与优的情况〉”！</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 6 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+5.63K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/cos-lover" title="コスLOVER">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/b419996f36d34dab86c05b6bc4b0b08c.webp" alt="コスLOVER"/>
+                        <span class="badge r18">18+</span>
+                    </span>
+                    <div class="tx">
+                        <h3>コス<mark>love</mark>R</h3>
+                        <div class="by">作者 飛燕 · 同人 / 巨乳 / 口交 / 丝袜 / 辣妹 / 兔女郎 / 中出</div>
+                        <p>コス<mark>love</mark>R</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 1 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+5.62K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/love-selection" title="Love Selection">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/c59257d41b124a0a974985f19b2cb0fa.webp" alt="Love Selection"/>
+                        <span class="badge r18">18+</span>
+                    </span>
+                    <div class="tx">
+                        <h3><mark>love</mark> Selection</h3>
+                        <div class="by">作者 如月群真 · 无修正 / 3P·群交 / 制服·JK / 口交 / 泳装</div>
+                        <p><mark>love</mark> Selection</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 1 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+5.56K</span>
+                        </div>
+                    </div>
+                </a>
+                <a class="res" href="/comic/love-me-no-matter" title="我会XXXX的一定要爱我哦">
+                    <span class="th">
+                        <img class="encrypted-image" loading="lazy" src="https://k.swiftpipe.net/static/image/cover_loading.svg" data-src="https://k.swiftpipe.net/image/cover/8fc6c269c3ed42639c04d2bf6bd09b08.webp" alt="我会XXXX的一定要爱我哦"/>
+                        
+                    </span>
+                    <div class="tx">
+                        <h3>我会XXXX的一定要爱我哦</h3>
+                        <div class="by">作者 <mark>love</mark>RY PEACH · TL</div>
+                        <p>我会XXXX的一定要爱我哦</p>
+                        <div class="ft">
+                            <span class="mark bought">已完结</span>
+                            <span>全 1 话</span>
+                            <span class="sp">    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+4.76K</span>
+                        </div>
+                    </div>
+                </a>
+        <nav class="pager" aria-label="分页">
+                <span class="nav disabled">    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</span>
+            <a class="num on" href="/search?q=love">1</a>
+            
+            <a class="num pc" href="/search?q=love&page=2">2</a><a class="num pc" href="/search?q=love&page=3">3</a><a class="num pc" href="/search?q=love&page=4">4</a><a class="num pc" href="/search?q=love&page=5">5</a>
+            <span class="dots pc">…</span>
+            
+            <a class="num m" href="/search?q=love&page=2">2</a>
+            <span class="dots m">…</span>
+            <a class="num" href="/search?q=love&page=8">8</a>
+                <a class="nav" href="/search?q=love&page=2" rel="next" aria-label="下一页">    
+    
+    
+    
+    
+    
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</a>
+            <form class="jump" onsubmit="return pagerJump(this, '\/search?q=love', 8)">跳至<input type="number" min="1" max="8" name="page" aria-label="页码">页</form>
+        </nav>
+    </div>
+</main>
+
+<footer class="site_foot">
+    <div class="wrap">
+        <div class="logo_row">
+            <a class="logo" href="/" aria-label="咕咚漫画">
+                <span class="logo_mark"><img src="https://k.swiftpipe.net/static/image/kutoon/logo.svg?v=202612311700" alt=""><span class="logo_name">Kutoon <small>咕咚漫画</small></span></span>
+            </a>
+            <p class="slogan">心之所向，咕咚作响</p>
+        </div>
+        <nav>
+            <div>
+                <a href="/category/boys">少男漫画</a>
+                <a href="/category/girls">少女漫画</a>
+                <a href="/category/korea">韩国漫画</a>
+                <a href="/completed">完结漫画</a>
+                <a href="/rank">排行榜</a>
+            </div>
+            <div>
+                <a href="/contact" rel="nofollow">联系我们</a>
+                <a href="/app">下载 App</a>
+                <a href="/join">汉化组招募</a>
+                <a href="/terms">用户协议</a>
+                <a href="/privacy">隐私政策</a>
+            </div>
+        </nav>
+        <div class="switchers">
+            <div class="theme_seg" role="radiogroup" aria-label="界面主题">
+                <button type="button" role="radio" aria-checked="true" onclick="switchTheme(this, 'auto', '')">跟随系统</button>
+                <button type="button" role="radio" aria-checked="false" onclick="switchTheme(this, 'light', '')">浅色</button>
+                <button type="button" role="radio" aria-checked="false" onclick="switchTheme(this, 'dark', '')">深色</button>
+            </div>
+            <span class="lang">        <a href="/zh-hant/search?q=love" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+</span>
+        </div>
+        <p class="copyright">版权声明：本站作品由各汉化组汉化并上传，作品版权归原作者及版权方所有。如权利人认为本站内容侵犯其合法权益，请发送邮件至 <a href="/cdn-cgi/l/email-protection#e88b8798919a818f809ca8839d9c878786c68b8785" rel="nofollow"><span class="__cf_email__" data-cfemail="4a29253a3338232d223e0a213f3e25252464292527">[email&#160;protected]</span></a>，并附权属证明及相关链接，本站核实后将尽快删除。详见<a href="/terms#s6" rel="nofollow">《用户协议》第 6 条</a>。</p>
+        © 2027 Kutoon 咕咚漫画
+    </div>
+</footer>
+
+<div class="dialog_mask"></div>
+<div class="mask sheet hide network_setting_box" onclick="if (event.target === this) toggleNetWork()">
+    <form class="dialog" onsubmit="setNetWork(event, '')">
+        <button type="button" class="x" aria-label="关闭" onclick="toggleNetWork()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3>切换线路</h3>
+        <p class="desc">图片加载慢时可以换一条线路，可在「我的」页随时切换</p>
+        <ul class="lines" id="network_ul">
+                <li check_url="https://k.swiftpipe.net/static/image/speedtest.webp">
+                    <label class="line"><input name="network" type="radio" value="1" checked/><span class="tx"><b>全球加速</b><small class="status">检测中</small></span><i class="indicator"></i></label>
+                </li>
+                <li check_url="https://thnn.fjqwm.cn/static/image/speedtest.webp">
+                    <label class="line"><input name="network" type="radio" value="2" /><span class="tx"><b>大陆优化</b><small class="status">检测中</small></span><i class="indicator"></i></label>
+                </li>
+        </ul>
+        <button type="submit" class="btn btn_brand block lg">保存设置</button>
+        <a class="app_tip" href="/app">图片还是很慢？试试咕咚漫画 App ›</a>
+    </form>
+</div>
+<div class="mask sheet hide login_box" onclick="if (event.target === this) toggleLogin()">
+    <form class="dialog acc" onsubmit="login(event, '')" novalidate>
+        <button type="button" class="x" aria-label="关闭" onclick="toggleLogin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="logo_c"><img src="https://k.swiftpipe.net/static/image/kutoon/mascot.png?v=202612311700" alt=""/></div>
+        <h3>登录咕咚漫画</h3>
+        <p class="desc">书架、阅读记录和 K币多设备同步</p>
+        <div class="stack">
+            <label class="field"><input name="login_name" type="email" placeholder="邮箱" autocomplete="email"/></label>
+            <label class="field"><input name="login_password" type="password" placeholder="密码" autocomplete="current-password"/><button type="button" class="eye" aria-label="显示密码" onclick="showPassword(this, 'login_password')"><svg class="eye_off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6C3.7 9.4 2 12 2 12s3.6 6 10 6a9.6 9.6 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg class="eye_on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+            <button type="submit" class="btn btn_brand block lg">登录</button>
+            <div class="row3">
+                <a href="javascript:;" onclick="toggleLogin(); publish({code: 3});">忘记密码</a>
+                <span>还没有账号？<a class="b" href="javascript:;" onclick="toggleLogin(); publish({code: 2});">免费注册</a></span>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="mask sheet hide regist_box" onclick="if (event.target === this) toggleRegist()">
+    <form class="dialog acc" onsubmit="regist(event, '')" novalidate>
+        <button type="button" class="x" aria-label="关闭" onclick="toggleRegist()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3>注册咕咚漫画</h3>
+        <p class="desc">用邮箱注册，30 秒完成</p>
+        <div class="stack">
+            <label class="field"><input name="regist_name" type="email" placeholder="邮箱" autocomplete="email"/></label>
+            <label class="field"><input name="regist_check_code" inputmode="numeric" maxlength="6" placeholder="验证码" autocomplete="one-time-code"/><button type="button" class="send" id="regist_code_btn" onclick="sendCode('regist_name', 'regist_code_btn', 1, '', 'https://k.swiftpipe.net/static', 'regist')">获取验证码</button></label>
+            <label class="field"><input name="regist_password" type="password" placeholder="设置密码（6-18 位）" autocomplete="new-password"/><button type="button" class="eye" aria-label="显示密码" onclick="showPassword(this, 'regist_password')"><svg class="eye_off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6C3.7 9.4 2 12 2 12s3.6 6 10 6a9.6 9.6 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg class="eye_on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+            <label class="field"><input name="recommend_number" placeholder="邀请码（选填）" autocomplete="off"/></label>
+            <button type="submit" class="btn btn_brand block lg">注册</button>
+            <div class="agree">注册即表示同意<a href="/terms" target="_blank" rel="noopener">《用户协议》</a>和<a href="/privacy" target="_blank" rel="noopener">《隐私政策》</a></div>
+            <div class="row3"><span></span><span>已有账号？<a class="b" href="javascript:;" onclick="toggleRegist(); publish({code: 1});">去登录</a></span></div>
+        </div>
+    </form>
+</div>
+<div class="mask hide register_award_box">
+    <div class="dialog tip_d">
+        <button type="button" class="x" aria-label="关闭" onclick="closeRegistAward()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="bigic"><img src="https://k.swiftpipe.net/static/image/vip_icon.svg?v=202612311700" alt=""/></div>
+        <h3>新人礼包</h3>
+        <p class="desc">注册成功，送你以下优惠券</p>
+        <ul class="coupons"></ul>
+        <button type="button" class="btn btn_brand block lg" onclick="receive()">立即领取</button>
+    </div>
+</div>
+<div class="mask sheet hide forget_box" onclick="if (event.target === this) toggleForget()">
+    <form class="dialog acc" onsubmit="forget(event)" novalidate>
+        <button type="button" class="x" aria-label="关闭" onclick="toggleForget()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3>找回密码</h3>
+        <p class="desc">验证码会发送到你的注册邮箱</p>
+        <div class="stack">
+            <label class="field"><input name="forget_name" type="email" placeholder="邮箱" autocomplete="email"/></label>
+            <label class="field"><input name="forget_check_code" inputmode="numeric" maxlength="6" placeholder="验证码" autocomplete="one-time-code"/><button type="button" class="send" id="forget_code_btn" onclick="sendCode('forget_name', 'forget_code_btn', 1, '', 'https://k.swiftpipe.net/static')">获取验证码</button></label>
+            <label class="field"><input name="forget_password" type="password" placeholder="新密码（6-18 位）" autocomplete="new-password"/><button type="button" class="eye" aria-label="显示密码" onclick="showPassword(this, 'forget_password')"><svg class="eye_off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6C3.7 9.4 2 12 2 12s3.6 6 10 6a9.6 9.6 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg class="eye_on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
+            <label class="field"><input name="forget_repassword" type="password" placeholder="确认新密码" autocomplete="new-password"/></label>
+            <button type="submit" class="btn btn_brand block lg">重置密码</button>
+            <div class="row3"><span></span><span>想起来了？<a class="b" href="javascript:;" onclick="toggleForget(); publish({code: 1});">去登录</a></span></div>
+        </div>
+    </form>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-9G14CN2ZC1');
+    window.addEventListener('load', function () {
+        var s = document.createElement('script');
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-9G14CN2ZC1";
+        document.body.appendChild(s);
+    });
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9af6f8b808ba458aa03cb7dd50ee78de","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

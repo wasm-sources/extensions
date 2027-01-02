@@ -361,6 +361,7 @@ impl Source for KissLove {
                         slug,
                         dto::double(chapter.number)
                     ),
+                    chapter_number: chapter.number.to_string().parse().unwrap_or(-1.0),
                     number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
                     name: chapter.chapter_name(),
                     date_upload: chapter.last_update.as_deref().map_or(0, |raw| {

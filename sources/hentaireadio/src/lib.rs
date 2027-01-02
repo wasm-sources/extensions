@@ -62,6 +62,7 @@ impl HentaiReadio {
     }
 
     async fn document(&self, url: String) -> Result<(Html, Url), SourceError> {
+        let url = Url::parse(&url).map(String::from).unwrap_or(url);
         let response = self
             .net
             .send(Request::get(url).header("Referer", REFERER).header(
@@ -161,7 +162,7 @@ impl Source for HentaiReadio {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
+        chapters: Vec<SChapter>,
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
@@ -169,9 +170,21 @@ impl Source for HentaiReadio {
             return Err(SourceError::Other("getMangaUpdate called with nothing to fetch (fetchDetails=false, fetchChapters=false)".to_owned()));
         }
         let (doc, base) = self.document(format!("{BASE}{}", manga.url)).await?;
+        let updated = if fetch_details {
+            let mut details = parse_details(&doc, &base)?;
+            details.url = manga.url;
+            details
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            parse_chapters(&doc)?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
-            manga: parse_details(&doc, &base)?,
-            chapters: parse_chapters(&doc)?,
+            manga: updated,
+            chapters,
             related: None,
         })
     }
@@ -231,7 +244,7 @@ impl Source for HentaiReadio {
 }
 
 fn browse_url(page: i32, sort: &str) -> String {
-    format!("{BASE}/?act=search&f[status]=all&f[sortby]={sort}&pageNum={page}")
+    format!("{BASE}/?act=search&f%5Bstatus%5D=all&f%5Bsortby%5D={sort}&pageNum={page}")
 }
 
 fn select_filter(name: &str, choices: &[(&str, &str)]) -> Filter {
@@ -246,8 +259,8 @@ fn select_filter(name: &str, choices: &[(&str, &str)]) -> Filter {
 }
 
 fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> Result<String, SourceError> {
-    let mut url = format!("{BASE}/?act=search&pageNum={page}");
-    if !query.is_empty() {
+    let mut url = format!("{BASE}/?act=search");
+    if !query.trim().is_empty() {
         let encoded = utf8_percent_encode(query, QUERY_COMPONENT);
         let _formatted = write!(url, "&f%5Bkeyword%5D={encoded}");
     }
@@ -271,6 +284,7 @@ fn search_url(page: i32, query: &str, changes: &[FilterChange]) -> Result<String
             let _formatted = write!(url, "&{name}={value}");
         }
     }
+    let _formatted = write!(url, "&pageNum={page}");
     Ok(url)
 }
 
@@ -391,12 +405,11 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         Some("pause" | "on hiatus") => 6,
         _ => 0,
     };
-    manga.genre = Some(
-        doc.select(&selector(".kind p.col-8 a")?)
-            .map(text)
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genres = doc
+        .select(&selector(".kind p.col-8 a")?)
+        .map(text)
+        .filter(|g| !g.is_empty())
+        .collect();
     let mut desc = MarkdownDescription::default();
     if let Some(summary) = doc.select(&selector("#summary_shortened")?).next() {
         desc.description_html(&summary.inner_html(), base.as_str(), false);
@@ -528,9 +541,9 @@ mod tests {
         assert_eq!(
             search_url(3, "A + B/~", &[]).unwrap(),
             format!(
-                "{BASE}/?act=search&pageNum=3&f%5Bkeyword%5D=A%20%2B%20B%2F%7E&f%5Bstatus%5D=all&f%5Bsortby%5D=lastest-chap"
+                "{BASE}/?act=search&f%5Bkeyword%5D=A%20%2B%20B%2F%7E&f%5Bstatus%5D=all&f%5Bsortby%5D=lastest-chap&pageNum=3"
             ),
         );
-        assert!(browse_url(3, "hot").ends_with("f[status]=all&f[sortby]=hot&pageNum=3"));
+        assert!(browse_url(3, "hot").ends_with("f%5Bstatus%5D=all&f%5Bsortby%5D=hot&pageNum=3"));
     }
 }

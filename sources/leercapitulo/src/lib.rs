@@ -409,16 +409,9 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     {
         description.push_str(&body);
     }
-    if let Some(names) = alt.as_deref().and_then(strip_blank) {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Alt name(s): ");
-        description.push_str(&names);
-    }
 
     let genre = selector("a.badge[href^='/manga/?genre='], a.badge[href^='/manga/?theme=']")
-        .map_or_default(|sel| doc.select(&sel).map(text).collect::<Vec<_>>().join(", "));
+        .map_or_default(|sel| doc.select(&sel).map(text).collect::<Vec<_>>());
 
     let status = fact(doc, "Estado");
 
@@ -428,10 +421,9 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         thumbnail_url,
         artist: fact(doc, "Dibujo"),
         author: fact(doc, "Autor"),
-        alt_titles: first_text(doc, "h1 + p.lc-muted")
-            .map_or_else(Vec::new, |v| v.split(" · ").map(str::to_owned).collect()),
+        alt_titles: alt.map_or_else(Vec::new, |v| v.split(" · ").map(str::to_owned).collect()),
         description: Some(description),
-        genre: Some(genre),
+        genres: genre,
         status: html_to_status(status.as_deref()),
         initialized: true,
         ..SManga::default()
@@ -518,13 +510,21 @@ impl Source for LeerCapitulo {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.get_doc(Self::manga_url(&manga)).await?;
-        let details = parse_manga_details(&doc, &base)?;
-        let chapters = parse_chapters(&doc, &base)?;
+        let details = if fetch_details {
+            parse_manga_details(&doc, &base)?
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            parse_chapters(&doc, &base)?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga: details,
             chapters,

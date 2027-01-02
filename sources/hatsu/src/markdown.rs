@@ -85,31 +85,6 @@ fn escape_syntax(text: &str) -> String {
     out
 }
 
-#[must_use]
-pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "clamped to 0..=10 half stars"
-    )]
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    )
-}
-
-fn rating_number(value: f64) -> String {
-    let formatted = format!("{value:.2}");
-    formatted
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
-}
-
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
     last_is_inline: bool,
@@ -158,18 +133,6 @@ impl MarkdownDescription {
         self
     }
 
-    pub(crate) fn rating(self, rating: Option<f64>) -> Self {
-        let Some(value) = rating.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let text = format!("{} {}", rating_stars(value, 10.0), rating_number(value));
-        let this = self.add(Some(text));
-        Self {
-            last_is_rating: true,
-            ..this
-        }
-    }
-
     pub(crate) fn info(self, fact: Option<&str>) -> Self {
         self.add_inline(fact.map(|fact| escape(fact.trim())))
     }
@@ -180,25 +143,6 @@ impl MarkdownDescription {
 
     pub(crate) fn description_html(self, html: Option<&str>) -> Self {
         self.add(html.map(description_markdown))
-    }
-
-    pub(crate) fn alt_titles<'a>(self, titles: impl IntoIterator<Item = &'a str>) -> Self {
-        let mut seen: Vec<&str> = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if !title.is_empty() && !seen.contains(&title) {
-                seen.push(title);
-            }
-        }
-        if seen.is_empty() {
-            return self;
-        }
-        let mut list = format!("**{}:**", escape("Alternative Names"));
-        for title in seen {
-            list.push_str("\n- ");
-            list.push_str(&escape(title));
-        }
-        self.add(Some(list))
     }
 
     #[must_use]
@@ -482,47 +426,4 @@ fn collapse_inner_spaces(text: &str) -> String {
         }
     }
     collapsed
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rating_uses_half_stars() {
-        assert_eq!(rating_stars(7.6, 10.0), "★★★★☆");
-        assert_eq!(rating_stars(10.0, 10.0), "★★★★★");
-        assert_eq!(rating_stars(0.0, 10.0), "☆☆☆☆☆");
-        assert_eq!(rating_number(7.6), "7.6");
-        assert_eq!(rating_number(8.0), "8");
-    }
-
-    #[test]
-    fn builder_puts_the_info_under_the_rating() {
-        let description = MarkdownDescription::builder()
-            .rating(Some(7.6))
-            .info(Some("MANHUA"))
-            .separator()
-            .description_html(Some("<p>Body</p>"))
-            .build();
-        assert_eq!(
-            description.as_deref(),
-            Some("★★★★☆ 7.6\nMANHUA\n\n---\n\nBody")
-        );
-    }
-
-    #[test]
-    fn builder_drops_a_trailing_separator() {
-        let description = MarkdownDescription::builder()
-            .description_html(Some("<p>Body</p>"))
-            .separator()
-            .build();
-        assert_eq!(description.as_deref(), Some("Body"));
-    }
-
-    #[test]
-    fn paragraphs_are_escaped() {
-        let markdown = description_markdown("<p>Tom's *great* day</p>");
-        assert_eq!(markdown, "Tom's \\*great\\* day");
-    }
 }

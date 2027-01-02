@@ -362,8 +362,6 @@ impl Koi {
         if post.content.protected {
             return Err(SourceError::Other("Chương này yêu cầu mật khẩu".to_owned()));
         }
-        let base_http = Url::parse(&base_url)
-            .map_err(|err| SourceError::Other(format!("invalid base url: {err}")))?;
         let doc = Html::parse_fragment(&post.content.rendered);
         let img_sel = parse_selector("img")?;
         let mut pages = Vec::new();
@@ -371,16 +369,9 @@ impl Koi {
             let Some(src) = img.value().attr("src") else {
                 continue;
             };
-            let Ok(mut img_url) = parsed.join(src) else {
+            let Ok(img_url) = parsed.join(src) else {
                 continue;
             };
-            if img_url.set_scheme(base_http.scheme()).is_err()
-                || base_http
-                    .host_str()
-                    .is_some_and(|host| img_url.set_host(Some(host)).is_err())
-            {
-                continue;
-            }
             let index = i32::try_from(pages.len()).unwrap_or(i32::MAX);
             pages.push(Page {
                 index,

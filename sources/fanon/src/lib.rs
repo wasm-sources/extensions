@@ -378,7 +378,6 @@ fn set_fanfic(
     if contains_ai {
         genres.push("AI-generated".to_owned());
     }
-    manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
     manga.genres = genres;
 }
 
@@ -400,7 +399,6 @@ fn to_smanga_card(card: &FanficCardDto) -> SManga {
     );
     let mut builder = Builder::default();
     builder.description(card.description.as_deref());
-    builder.field("What if", card.what_if.as_deref());
     manga.extra_info = [("What if", card.what_if.clone())]
         .into_iter()
         .filter_map(|(label, value)| {
@@ -436,15 +434,8 @@ fn to_smanga_page(page: &FanficPageDto) -> SManga {
         .map(|episode| episode.views.unwrap_or(0.0))
         .sum();
     let mut builder = Builder::default();
-    builder.info(&[
-        Some(format!("{} episodes", page.comic_episodes().len())),
-        (views > 0.0).then(|| format!("{} views", to_long(views))),
-        page.followers
-            .map(|followers| format!("{followers} followers")),
-    ]);
+    builder.info(&[Some(format!("{} episodes", page.comic_episodes().len()))]);
     builder.description(fanfic.description.as_deref());
-    builder.field("What if", fanfic.what_if.as_deref());
-    builder.links(&[("Adapted from", fanfic.adapted_from.as_deref())]);
     manga.extra_info = [("What if", fanfic.what_if.clone())]
         .into_iter()
         .filter_map(|(label, value)| {

@@ -136,7 +136,7 @@ pub(crate) fn details(url: &str, document: &Html, base: &Url) -> Result<SManga, 
         title: Some(title),
         thumbnail_url: thumbnail,
         description: markdown.build(),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status,
         ..smanga(url.to_owned())
     })

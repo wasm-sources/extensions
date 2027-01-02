@@ -117,7 +117,7 @@ fn stats(m: &mut SManga, status: &Value) -> String {
 
 fn description(m: &mut SManga, v: &Value) -> Option<String> {
     let mut desc = MarkdownDescription::default();
-    desc.info(&stats(m, &v["pageStatus"]));
+    let _ = stats(m, &v["pageStatus"]);
     if let Some(html) = v["description"].as_str() {
         desc.description_html(html, BASE, true);
     }
@@ -130,15 +130,12 @@ fn description(m: &mut SManga, v: &Value) -> Option<String> {
         ("Magazine", &v["magazine"]),
     ] {
         if let Some(value) = scalar(value).filter(|s| !s.is_empty()) {
-            desc.field(label, Some(&value));
             m.extra_info.push(ExtraInfo {
                 label: label.into(),
                 value,
             });
         }
     }
-    desc.alt_titles(&m.alt_titles, "Alternative Names");
-    let mut links = vec![];
     for (tracker, key, label, host) in [
         (MangaTracker::AniList, "aniListId", "AniList", "anilist.co"),
         (
@@ -150,7 +147,6 @@ fn description(m: &mut SManga, v: &Value) -> Option<String> {
     ] {
         if let Some(id) = scalar(&v[key]).filter(|s| !s.is_empty()) {
             let url = format!("https://{host}/manga/{id}");
-            links.push((label.into(), url.clone()));
             m.external_links.push(ExternalLink {
                 label: label.into(),
                 url,
@@ -159,7 +155,6 @@ fn description(m: &mut SManga, v: &Value) -> Option<String> {
             m.trackers.insert(tracker, id);
         }
     }
-    desc.links(&links, "Links");
     desc.build()
 }
 
@@ -217,7 +212,7 @@ fn manga(v: &Value) -> Result<SManga, SourceError> {
             m.genres.push(name);
         }
     }
-    m.genre = (!m.genres.is_empty()).then(|| m.genres.join(", "));
+
     if let Some(items) = v["relatedMangas"].as_array() {
         m.memo.insert(
             "relatedMangas".into(),
@@ -268,6 +263,7 @@ fn chapter(
         .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
         .map_or(0, |d| d.timestamp_millis());
     let mut c = SChapter {
+        number: Some(raw.clone()),
         chapter_number: raw.parse().map_err(error)?,
         url: slug.map_or_else(
             || raw.clone(),

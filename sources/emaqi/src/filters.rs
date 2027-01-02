@@ -11,7 +11,7 @@ pub(crate) const GENRES: &[(&str, &str)] = &[
     ("Adventure", "adventure"),
     ("Drama", "drama"),
     ("Slice of Life", "slice-of-life"),
-    ("Girls Love", "girls-love"),
+    ("Yuri", "yuri"),
     ("Sports", "sports"),
     ("Dark Drama", "dark-drama"),
     ("Sci-Fi", "sci-fi"),

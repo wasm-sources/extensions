@@ -260,7 +260,7 @@ fn parse_manga_details(doc: &Html, path: &str) -> Result<SManga, SourceError> {
         description,
         author,
         artist,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status: parse_status(status.as_deref()),
         thumbnail_url,
         initialized: true,

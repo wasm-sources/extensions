@@ -1,5 +1,3 @@
-use std::fmt::Write;
-
 use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
 use ext_common::metadata::chapter_number_string;
 use serde::Deserialize;
@@ -65,16 +63,7 @@ pub(crate) struct Series {
 impl Series {
     #[must_use]
     pub(crate) fn into_manga(self) -> SManga {
-        let mut description = self.description.unwrap_or_default();
-        if let Some(aliases) = self.aliases.as_ref()
-            && !aliases.is_empty()
-        {
-            let _formatted = write!(
-                description,
-                "\n\nAlternative titles:\n{}",
-                aliases.join("\n")
-            );
-        }
+        let description = self.description.unwrap_or_default();
         let title_trimmed = self.title.trim();
         let mut alt_titles = Vec::new();
         for alias in self.aliases.unwrap_or_default() {
@@ -103,11 +92,12 @@ impl Series {
             url: self.slug,
             title: Some(self.title),
             thumbnail_url: Some(self.cover),
-            description: Some(description),
+            description: (!description.is_empty()).then_some(description),
             alt_titles,
             author: self.authors.map(|list| list.join(", ")),
             artist: self.artists.map(|list| list.join(", ")),
-            genre: self.categories.map(|list| list.join(", ")),
+            genre: None,
+            genres: self.categories.unwrap_or_default(),
             status,
             ..SManga::default()
         }
@@ -144,7 +134,8 @@ impl Chapter {
             number: Some(chapter_number_string(self.number)),
             volume: self.volume.map(|value| value.to_string()),
             date_upload,
-            scanlator: Some(self.groups.join(", ")),
+            scanlator: None,
+            scanlators: self.groups,
             ..SChapter::default()
         })
     }
@@ -216,13 +207,11 @@ mod tests {
             "categories": ["Drama", "Sci-Fi"]
         }"#;
         let manga = parse_series(json).unwrap();
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Summary.\n\nAlternative titles:\nAlt 1\nAlt 2")
-        );
+        assert_eq!(manga.description.as_deref(), Some("Summary."));
         assert_eq!(manga.author.as_deref(), Some("A, B"));
         assert_eq!(manga.artist.as_deref(), Some("C"));
-        assert_eq!(manga.genre.as_deref(), Some("Drama, Sci-Fi"));
+        assert_eq!(manga.genre, None);
+        assert_eq!(manga.genres, vec!["Drama", "Sci-Fi"]);
         assert_eq!(manga.status, STATUS_CANCELLED);
     }
 
@@ -237,7 +226,7 @@ mod tests {
         }"#;
         let manga = parse_series(json).unwrap();
         assert_eq!(manga.status, STATUS_LICENSED);
-        assert_eq!(manga.description.as_deref(), Some(""));
+        assert_eq!(manga.description, None);
     }
 
     #[test]
@@ -255,9 +244,10 @@ mod tests {
         assert_eq!(chapters.first().unwrap().url, "42");
         assert_eq!(chapters.first().unwrap().name, "Ch. 10.5: Finale [END]");
         assert_eq!(chapters.first().unwrap().date_upload, 1_574_871_689_000);
+        assert_eq!(chapters.first().unwrap().scanlator, None);
         assert_eq!(
-            chapters.first().unwrap().scanlator.as_deref(),
-            Some("G1, G2")
+            chapters.first().unwrap().scanlators,
+            vec!["G1".to_owned(), "G2".to_owned()]
         );
     }
 }

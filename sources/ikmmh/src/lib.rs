@@ -4,10 +4,10 @@ mod wasm;
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use chrono::{Local, NaiveDate, TimeZone};
+use chrono::{FixedOffset, NaiveDate, TimeZone};
 use ext_common::api::{
     Fetched, Filter, FilterChange, MangaUpdate, MangasPage, Page, PrefValue, Preference, SChapter,
-    SManga, Source, SourceError, SourceInfo, TriState, UpdateStrategy,
+    SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
 use ext_common::{Net, Request, Response};
 use scraper::{ElementRef, Html, Selector};
@@ -33,6 +33,8 @@ const AREAS: &[(&str, &str); 5] = &[
     ("5", "韩漫"),
     ("6", "未分类"),
 ];
+
+const STATUSES: &[(&str, &str); 3] = &[("3", "全部"), ("1", "连载中"), ("4", "已完结")];
 
 const TAGS: &[&str; 40] = &[
     "全部",
@@ -273,10 +275,22 @@ fn meta_content(doc: &Html, property: &str) -> Result<Option<String>, SourceErro
 fn parse_details(manga: &SManga, doc: &Html) -> Result<SManga, SourceError> {
     let title = meta_content(doc, "og:title")?.or_else(|| manga.title.clone());
     let thumbnail_url = meta_content(doc, "og:image")?;
-    let description = meta_content(doc, "og:description")?;
-    let genre = meta_content(doc, "og:cartoon:category")?;
-    let author = meta_content(doc, "og:cartoon:author")?.map(|value| value.replace("\\,", ","));
-    let status = match meta_content(doc, "og:cartoon:status")?
+    let desc_sel = parse_selector("#js_desc_content")?;
+    let description = doc
+        .select(&desc_sel)
+        .next()
+        .map(jsoup_text)
+        .filter(|text| !text.is_empty());
+    let genres: Vec<String> = meta_content(doc, "og:novel:category")?.map_or_default(|value| {
+        value
+            .split(',')
+            .map(str::trim)
+            .filter(|item| !item.is_empty())
+            .map(str::to_owned)
+            .collect()
+    });
+    let author = meta_content(doc, "og:novel:author")?.map(|value| value.replace("\\,", ","));
+    let status = match meta_content(doc, "og:novel:status")?
         .as_deref()
         .map(str::trim)
     {
@@ -291,7 +305,7 @@ fn parse_details(manga: &SManga, doc: &Html) -> Result<SManga, SourceError> {
         artist: author.clone(),
         author,
         description,
-        genre,
+        genres,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
@@ -338,15 +352,19 @@ fn parse_chapter_date(text: Option<&str>) -> i64 {
     let Some(text) = text else {
         return 0;
     };
+    let Some(tz) = FixedOffset::east_opt(8 * 3600) else {
+        return 0;
+    };
     NaiveDate::parse_from_str(text.trim(), "%Y/%m/%d")
         .ok()
         .and_then(|date| date.and_hms_opt(0, 0, 0))
-        .and_then(|naive| Local.from_local_datetime(&naive).earliest())
+        .and_then(|naive| tz.from_local_datetime(&naive).earliest())
         .map_or(0, |date| date.timestamp_millis())
 }
 
 #[expect(
     clippy::as_conversions,
+    clippy::cast_possible_truncation,
     clippy::cast_precision_loss,
     reason = "chapter counts stay far below the f32 exact integer range"
 )]
@@ -362,7 +380,7 @@ fn chapters_from(dto: &ChapterListDto) -> Vec<SChapter> {
                 || (total - index).to_string(),
                 ext_common::metadata::chapter_number_string,
             )),
-            chapter_number: (total - index) as f32,
+            chapter_number: chapter.num.map_or((total - index) as f32, |n| n as f32),
             scanlator: None,
             date_upload: parse_chapter_date(chapter.stime.as_deref()),
             memo: Map::new(),
@@ -414,9 +432,13 @@ fn build_filters() -> Vec<Filter> {
             values: TAGS.iter().map(|tag| (*tag).to_owned()).collect(),
             default: 0,
         },
-        Filter::TriState {
+        Filter::Select {
             name: "状态".to_owned(),
-            default: TriState::Ignore,
+            values: STATUSES
+                .iter()
+                .map(|(_, name)| (*name).to_owned())
+                .collect(),
+            default: 0,
         },
     ]
 }
@@ -442,11 +464,11 @@ fn browse_selection(changes: &[FilterChange]) -> (&'static str, &'static str, &'
                 }
             }
             3 => {
-                status = match change.tri_state {
-                    Some(TriState::Include) => "1",
-                    Some(TriState::Exclude) => "4",
-                    _ => "3",
-                };
+                if let Ok(state) = usize::try_from(change.select_state.unwrap_or(0))
+                    && let Some((value, _)) = STATUSES.get(state)
+                {
+                    status = value;
+                }
             }
             _ => {}
         }
@@ -578,14 +600,25 @@ impl Source for Ikmmh {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let (aid, cid) = chapter_ids(&chapter.url)?;
-        self.warmup_session().await;
+        let chapter_url = format!("{BASE_URL}{}", chapter.url);
+        let chapter_response = self.send(self.request(chapter_url.clone())).await?;
+        let ctok = chapter_response
+            .headers
+            .iter()
+            .find(|(name, _)| name.eq_ignore_ascii_case("x-mk-ctok"))
+            .map(|(_, value)| value.clone())
+            .ok_or_else(|| SourceError::Other("未获取到章节令牌，请重试".to_owned()))?;
         let mut pages: Vec<Page> = Vec::new();
         let mut offset: i64 = 0;
         while pages.len() < MAX_PAGES {
-            let body = format!("id={cid}&aid={aid}&offset={offset}&limit=10");
+            let body = format!(
+                "id={cid}&aid={aid}&offset={offset}&limit=10&ctok={}",
+                encode(&ctok)
+            );
             let response = self
                 .send(
-                    self.post_request(format!("{BASE_URL}/api/comic/read/pics"), body.into_bytes()),
+                    self.post_request(format!("{BASE_URL}/api/comic/read/pics"), body.into_bytes())
+                        .header("Referer", &chapter_url),
                 )
                 .await?;
             let parsed: PicsDto = serde_json::from_slice(&response.body)
@@ -702,7 +735,7 @@ mod tests {
         };
         let chapters = chapters_from(&dto);
         assert_eq!(chapters.first().unwrap().number.as_deref(), Some("2.5"));
-        assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
+        assert_eq!(chapters.first().unwrap().chapter_number, 2.5);
         assert_eq!(chapters.get(1).unwrap().chapter_number, 1.0);
         assert_eq!(chapters.get(1).unwrap().date_upload, 0);
     }
@@ -711,7 +744,8 @@ mod tests {
     fn chapter_dates_use_the_local_midnight() {
         let date = parse_chapter_date(Some("2026/12/06"));
         assert!(date > 0);
-        let local = Local.timestamp_millis_opt(date).single().unwrap();
+        let tz = FixedOffset::east_opt(8 * 3600).unwrap();
+        let local = tz.timestamp_millis_opt(date).single().unwrap();
         assert_eq!((local.hour(), local.minute()), (0, 0));
         assert_eq!(local.day(), 6);
     }
@@ -732,7 +766,7 @@ mod tests {
             },
             FilterChange {
                 position: 3,
-                tri_state: Some(TriState::Exclude),
+                select_state: Some(2),
                 ..FilterChange::default()
             },
         ];

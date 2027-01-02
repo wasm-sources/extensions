@@ -22,9 +22,8 @@ pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 const BASE_URL: &str = "https://despair-world.com";
 const SOURCE_ID: i64 = 886_527_590_434_722_171;
 const ANON_KEY: &str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzkwMzczMDE4LCJleHAiOjE5NDgwNTMwMTh9.xYgAlC_9SuUCdzdff6wBYGWzYFmAI9apP_mk4DCPaVI";
-const WORK_COLUMNS: &str =
-    "id,slug,title_ar,title_en,cover_url,genres,synopsis,status,author_or_studio";
-const CHAPTER_COLUMNS: &str = "id,chapter_number,title,is_free,created_at";
+const WORK_COLUMNS: &str = "id,slug,title_ar,title_en,cover_url,genres,synopsis,status,author_or_studio,release_year,views_count,likes_count,rating_avg,rating_count";
+const CHAPTER_COLUMNS: &str = "id,chapter_number,title,team,is_free,created_at,views_count";
 const PAGE_SIZE: usize = 24;
 const WORK_ID: &str = "workId";
 const CHAPTER_ID: &str = "id";
@@ -156,7 +155,7 @@ impl DespairManga {
         let mut url = Self::api_url("manga_works")?;
         url.query_pairs_mut()
             .append_pair("select", WORK_COLUMNS)
-            .append_pair("slug", &format!("eq.{slug}"))
+            .append_pair("or", &format!("(slug.eq.\"{slug}\",id.eq.\"{slug}\")"))
             .append_pair("limit", "1");
         let works: Vec<WorkDto> = self.get_json(url).await?;
         Ok(works.into_iter().next())
@@ -205,20 +204,11 @@ impl WorkDto {
             .filter(|title| !title.trim().is_empty())
             .or(self.title_en.as_deref())
             .unwrap_or_default();
-        let mut description = String::new();
-        if let Some(synopsis) = &self.synopsis {
-            description.push_str(synopsis);
-        }
-        if let Some(title_en) = self.title_en.as_deref()
-            && !title_en.trim().is_empty()
-            && title_en != main_title
-        {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("أسماء أخرى:\n");
-            description.push_str(title_en);
-        }
+        let description = self
+            .synopsis
+            .as_deref()
+            .map_or_default(str::trim)
+            .to_owned();
         let status = match self.status.as_deref() {
             Some("مستمر") => ONGOING_STATUS,
             Some("مكتمل") => COMPLETED_STATUS,
@@ -256,7 +246,6 @@ impl WorkDto {
                 .clone()
                 .filter(|author| !author.trim().is_empty()),
             description: Some(description),
-            genre: self.genres.as_ref().map(|list| list.join(", ")),
             genres,
             rating,
             extra_info,
@@ -267,7 +256,7 @@ impl WorkDto {
             },
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
-            initialized: false,
+            initialized: true,
             memo: work_memo(&self.id),
             ..Default::default()
         }
@@ -302,11 +291,7 @@ impl ChapterDto {
             .map_or_else(|| format!("الفصل {number}"), str::to_owned);
         SChapter {
             url: format!("/series/{slug}/main/ch/{number}"),
-            name: if self.is_free == Some(false) {
-                format!("🔒 {name}")
-            } else {
-                name
-            },
+            name,
             chapter_number: self.chapter_number as f32,
             number: Some(chapter_number_string(self.chapter_number)),
             scanlator: None,
@@ -519,8 +504,8 @@ mod tests {
     fn builds_the_description_from_synopsis_and_english_title() {
         let manga = work().to_manga();
         assert_eq!(manga.title.as_deref(), Some("اسم عربي"));
-        assert_eq!(manga.description.as_deref(), Some("أسماء أخرى:\nSome Slug"));
-        assert_eq!(manga.genre.as_deref(), Some("دراما, أكشن"));
+        assert_eq!(manga.description.as_deref(), Some(""));
+        assert_eq!(manga.genres, vec!["دراما", "أكشن"]);
         assert_eq!(manga.status, COMPLETED_STATUS);
         assert_eq!(
             manga.memo.get(WORK_ID).and_then(Value::as_str),
@@ -541,7 +526,7 @@ mod tests {
         };
         let parsed = chapter.to_chapter("slug");
         assert_eq!(parsed.url, "/series/slug/main/ch/208");
-        assert_eq!(parsed.name, "🔒 الفصل 208");
+        assert_eq!(parsed.name, "الفصل 208");
         assert_eq!(parsed.chapter_number, 208.0);
         assert_eq!(
             parsed.memo.get(CHAPTER_ID).and_then(Value::as_str),

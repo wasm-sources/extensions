@@ -1,5 +1,4 @@
 mod html;
-mod markdown;
 mod parse;
 mod unpacker;
 

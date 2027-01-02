@@ -16,8 +16,6 @@ const UNSUPPORTED_HOSTS: [&str; 4] = [
     "dumbingofage.com",
 ];
 
-pub(crate) type BlockParser = fn(ElementRef<'_>, &Url) -> Result<SManga, SourceError>;
-
 fn missing(what: &str) -> SourceError {
     SourceError::Other(format!("missing {what}"))
 }
@@ -68,7 +66,7 @@ fn manga(url: String, block: ElementRef<'_>, base: &Url) -> Result<SManga, Sourc
         artist: Some(artist.clone()),
         author: Some(artist),
         description: Some(description),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genres,
         status: 0,
         thumbnail_url: Some(thumbnail_url),
         update_strategy: UpdateStrategy::AlwaysUpdate,

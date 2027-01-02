@@ -155,8 +155,8 @@ impl Source for HuakaComic {
         let id = memo(&manga.memo, "id")?.to_owned();
         if fetch_details {
             manga = self.details(&id).await?;
+            manga.initialized = true;
         }
-        manga.initialized = true;
         if fetch_chapters {
             chapters = self
                 .all::<Episode>(&format!("episodes?comicId={id}&sortOrder=desc&pageSize=25"))
@@ -418,20 +418,16 @@ impl Comic {
         .filter_map(|(n, name)| n.map(|v| format!("{v} {name}")))
         .collect::<Vec<_>>()
         .join(" · ");
-        desc.info(&info);
+        let _ = info;
         if let Some(s) = &self.description {
             desc.description_text(s);
         }
-        desc.field("花号", Some(&self.hua_code));
-        desc.field("汉化组", Some(&self.translation_teams.join(", ")));
-        desc.field("骑士", creator);
         let langs = self
             .languages
             .iter()
             .map(|s| LANGS.iter().find(|v| v.0 == s).map_or(s.as_str(), |v| v.1))
             .collect::<Vec<_>>()
             .join(", ");
-        desc.field("语言", Some(&langs));
         let mut seen = HashSet::new();
         let genres = self
             .categories
@@ -473,7 +469,6 @@ impl Comic {
             author: Some(self.authors.join(", ")).filter(|s| !s.is_empty()),
             thumbnail_url: self.thumbnail_url.map(|s| s.replace("_thumb.", "_read.")),
             description: desc.build(),
-            genre: Some(genres).filter(|s| !s.is_empty()),
             status: if self.finished { 2 } else { 1 },
             memo: [("id".into(), self.id.into())].into_iter().collect(),
             ..SManga::default()

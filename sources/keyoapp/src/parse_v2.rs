@@ -129,7 +129,6 @@ pub(crate) fn parse_details_v2(
         .map(jsoup_text)
         .filter(|t| !t.is_empty())
         .collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
     let byline = doc
         .select(&byline_sel)
         .next()
@@ -154,7 +153,8 @@ pub(crate) fn parse_details_v2(
         title: Some(title),
         description,
         thumbnail_url,
-        genre,
+        genre: None,
+        genres,
         author,
         artist,
         status: parse_status(status_el),
@@ -236,6 +236,7 @@ pub(crate) fn parse_chapters_v2(
             url: strip_domain(&abs_url(base, row, "href")),
             name,
             date_upload,
+            number: Some("nan".to_owned()),
             thumbnail,
             ..SChapter::default()
         });
@@ -353,7 +354,8 @@ Line 2</div>
         assert_eq!(manga.author.as_deref(), Some("Alice"));
         assert_eq!(manga.artist.as_deref(), Some("Bob, Carol"));
         assert_eq!(manga.status, 1);
-        assert_eq!(manga.genre.as_deref(), Some("Action, Drama"));
+        assert_eq!(manga.genre, None);
+        assert_eq!(manga.genres, vec!["Action", "Drama"]);
         assert_eq!(manga.description.as_deref(), Some("Line 1\nLine 2"));
         Ok(())
     }

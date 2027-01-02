@@ -114,12 +114,7 @@ pub(crate) struct ProductDetailsDto {
 
 impl ProductDetailsDto {
     pub(crate) fn to_smanga(&self) -> SManga {
-        let genre = self
-            .genres
-            .iter()
-            .map(GenreDto::name)
-            .collect::<Vec<_>>()
-            .join(", ");
+        let genres: Vec<String> = self.genres.iter().map(GenreDto::name).collect();
         let update_strategy = if self.extraits.is_empty() {
             UpdateStrategy::AlwaysUpdate
         } else {
@@ -135,7 +130,8 @@ impl ProductDetailsDto {
                 self.description.as_deref(),
                 self.original_title.as_deref(),
             ),
-            genre: (!genre.is_empty()).then_some(genre),
+            genre: None,
+            genres,
             thumbnail_url: self.images.cover(),
             update_strategy,
             initialized: true,
@@ -167,6 +163,7 @@ impl ProductDetailsDto {
             name: "Extrait".to_owned(),
             date_upload: parse_paris_date(self.release_date.as_deref()),
             memo,
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         }]
     }

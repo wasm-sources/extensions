@@ -1,5 +1,4 @@
 mod dto;
-mod markdown;
 mod nextjs;
 mod preferences;
 mod scramble;
@@ -20,7 +19,8 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::dto::{
-    ChapterDto, ComicDto, ComicListDto, GenreDto, GenresDto, ReaderDto, ReaderPropsDto, ResponseDto,
+    ChallengeDto, ChapterDto, ComicDto, ComicListDto, GenreDto, GenresDto, ManifestRequestDto,
+    ReaderDto, ResponseDto,
 };
 use crate::nextjs::extract_nextjs_response;
 use crate::preferences::{Settings, http_url};
@@ -465,27 +465,35 @@ impl Source for Aesir {
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         let chapter_id = self.chapter_id(chapter)?;
         let chapter_url = self.chapter_url(chapter)?;
-        let doc_response = self
+        let challenge_url = format!("{}/api/reader/challenge", self.base_url());
+        let challenge_res = self
             .net
-            .send(Request::get(chapter_url.as_str()))
+            .send(Request::get(challenge_url).header("Referer", chapter_url.as_str()))
             .await?
             .success()?;
-        let props_value =
-            extract_nextjs_response(content_type(&doc_response), &doc_response.text(), &|el| {
-                el.as_object()
-                    .is_some_and(|obj| obj.contains_key("readerTicket"))
-            })?
-            .ok_or_else(|| SourceError::Other("Reader ticket not found".to_owned()))?;
-        let props: ReaderPropsDto = serde_json::from_value(props_value)
-            .map_err(|error| SourceError::Other(format!("invalid reader props: {error}")))?;
-        let ticket = props.reader_ticket;
-
-        let reader_url = format!("{}/api/reader/{chapter_id}/pages", self.base_url());
-        let request = Request::get(reader_url)
-            .header("x-reader-ticket", ticket.as_str())
-            .header("Referer", chapter_url.as_str());
-        let reader_response = self.net.send(request).await?.success()?;
-        let dto = serde_json::from_slice::<ResponseDto<ReaderDto>>(&reader_response.body)
+        let challenge = serde_json::from_slice::<ResponseDto<ChallengeDto>>(&challenge_res.body)
+            .map_err(|error| SourceError::Other(format!("invalid challenge json: {error}")))?
+            .data;
+        let nonce = challenge
+            .solve()
+            .ok_or_else(|| SourceError::Other("failed to solve reader challenge".to_owned()))?;
+        let manifest_body = serde_json::to_vec(&ManifestRequestDto {
+            chapter_id,
+            challenge: &challenge.challenge,
+            pow_nonce: &nonce,
+        })
+        .map_err(|error| SourceError::Other(format!("invalid manifest body: {error}")))?;
+        let manifest_url = format!("{}/api/reader/manifest", self.base_url());
+        let manifest_res = self
+            .net
+            .send(
+                Request::post(manifest_url, manifest_body)
+                    .header("Referer", chapter_url.as_str())
+                    .header("Content-Type", "application/json"),
+            )
+            .await?
+            .success()?;
+        let dto = serde_json::from_slice::<ResponseDto<ReaderDto>>(&manifest_res.body)
             .map_err(|error| SourceError::Other(format!("invalid reader json: {error}")))?
             .data;
         if dto.locked {
@@ -496,19 +504,18 @@ impl Source for Aesir {
         pages.sort_by_key(|page| page.order);
         let mut result = Vec::with_capacity(pages.len());
         for (index, page) in pages.into_iter().enumerate() {
-            let mut image_url =
-                Url::parse(&format!("{}/media/chapter/deliver", self.config.api_url))
-                    .map_err(|error| SourceError::Other(format!("invalid media url: {error}")))?;
+            let mut image_url = Url::parse(&format!("{}/api/reader/media", self.base_url()))
+                .map_err(|error| SourceError::Other(format!("invalid media url: {error}")))?;
             image_url
                 .query_pairs_mut()
                 .append_pair("token", &page.token);
             if let Some(seed) = &page.scramble_seed {
-                let decrypted = decrypt_seed(seed, &ticket, chapter_id)?;
+                let decrypted = decrypt_seed(seed, &dto.reader_ticket, chapter_id)?;
                 image_url.set_fragment(Some(&decrypted));
             }
             result.push(Page {
                 index: i32::try_from(index).unwrap_or(i32::MAX),
-                url: String::new(),
+                url: chapter_url.clone(),
                 image_url: Some(image_url.into()),
                 music_key: None,
             });

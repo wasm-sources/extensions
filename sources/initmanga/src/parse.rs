@@ -212,7 +212,6 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SMang
 
     let genre_sel = parse_selector("div#genre-tags a:not(.uk-disabled)")?;
     let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
 
     let status = parse_status(doc)?;
 
@@ -233,7 +232,8 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SMang
         description,
         author,
         artist,
-        genre,
+        genre: None,
+        genres,
         status,
         thumbnail_url,
         alt_titles,
@@ -241,28 +241,13 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, site: &Site) -> Result<SMang
     })
 }
 
-fn parse_description(doc: &Html, alt_title_label: &str) -> Result<Option<String>, SourceError> {
+fn parse_description(doc: &Html, _alt_title_label: &str) -> Result<Option<String>, SourceError> {
     let desc_sel = parse_selector("div#manga-description")?;
-    let block_sel = parse_selector("p, h1, h2, h3, h4, h5, h6, li")?;
-    let other_sel = parse_selector("span#comic-othername")?;
-
-    let mut out = String::new();
-    if let Some(el) = doc.select(&desc_sel).next() {
-        let blocks: Vec<ElementRef<'_>> = el.select(&block_sel).collect();
-        let parts: Vec<String> = if blocks.is_empty() {
-            text_or_null(el).into_iter().collect()
-        } else {
-            blocks.into_iter().filter_map(text_or_null).collect()
-        };
-        out.push_str(&parts.join("\n\n"));
-    }
-    if let Some(other) = doc.select(&other_sel).next().and_then(text_or_null) {
-        out.push_str("\n\n");
-        out.push_str(alt_title_label);
-        out.push_str(": ");
-        out.push_str(&other);
-    }
-    let trimmed = out.trim();
+    let Some(el) = doc.select(&desc_sel).next() else {
+        return Ok(None);
+    };
+    let md = ext_common::markdown::html_to_markdown(&el.inner_html(), "", false);
+    let trimmed = md.trim();
     Ok((!trimmed.is_empty()).then(|| trimmed.to_owned()))
 }
 
@@ -354,9 +339,6 @@ pub(crate) fn build_chapters(
         let url = format!("{manga_path}/{slug}/");
         let title = chapter.title.as_deref().map_or("", str::trim);
         let mut name = String::new();
-        if is_locked {
-            name.push_str("🔒 ");
-        }
         let lower = title.to_lowercase();
         if lower.starts_with("bölüm") || lower.starts_with("chapter") {
             name.push_str(title);

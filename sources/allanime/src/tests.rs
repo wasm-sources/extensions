@@ -214,7 +214,11 @@ fn filters_exclude_include_and_omit_defaults() {
 #[test]
 fn order_titles_and_legacy_urls() {
     let update=parse::update(&json!({"manga":{"_id":"abc","name":"Title","availableChaptersDetail":{"sub":["2","1.50"]},"pageStatus":{"userScoreCount":2,"userScoreAverValue":8.6}},"episodeInfos":[{"episodeIdNum":"1.5","notes":"Part 1.5"},{"episodeIdNum":2,"notes":"Finale"}]}),"abc",Some("slug")).unwrap();
-    assert_eq!(update.manga.description.as_deref(), Some("★★★★✬ 8.6 (2)"));
+    assert_eq!(update.manga.description, None);
+    assert_eq!(
+        update.manga.rating.as_ref().map(|r| (r.score, r.votes)),
+        Some((86, Some(2)))
+    );
     assert_eq!(update.chapters.first().unwrap().name, "Chapter 2: Finale");
     assert_eq!(update.chapters.get(1).unwrap().name, "Chapter 1.5");
     assert_eq!(

@@ -409,10 +409,15 @@ impl InitManga {
                 text: Some(current),
             });
         }
+        let hide_title = if self.config.lang == "tr" {
+            "Kilitli bölümleri gizle"
+        } else {
+            "Hide locked chapters"
+        };
         prefs.push(Preference::SwitchPreference {
             key: Some(PREF_HIDE_LOCKED_KEY.to_owned()),
-            title: Some("Hide locked chapters".to_owned()),
-            summary: Some("Hide chapters that need coins or a login to read".to_owned()),
+            title: Some(hide_title.to_owned()),
+            summary: None,
             visible: true,
             enabled: true,
             current_value: Some(self.hide_locked()),
@@ -687,22 +692,34 @@ impl Source for InitManga {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        _fetch_details: bool,
+        fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let manga_url = self.manga_url(&manga);
-        let (mut details, manga_id) = {
+        let cached_post_id = manga
+            .memo
+            .get("postId")
+            .and_then(serde_json::Value::as_str)
+            .map(str::to_owned);
+        let (details, manga_id) = if fetch_details || cached_post_id.is_none() {
             let (doc, base) = self.get_doc(manga_url.clone()).await?;
-            let details = parse_details(&doc, &base, &self.config)?;
-            let manga_id = if fetch_chapters {
-                Some(extract_post_id(&doc)?)
+            let post_id = extract_post_id(&doc)?;
+            let mut details = if fetch_details {
+                let mut parsed = parse_details(&doc, &base, &self.config)?;
+                parsed.url = manga.url;
+                parsed.initialized = true;
+                parsed
             } else {
-                None
+                manga
             };
-            (details, manga_id)
+            details.memo.insert(
+                "postId".to_owned(),
+                serde_json::Value::String(post_id.clone()),
+            );
+            (details, if fetch_chapters { Some(post_id) } else { None })
+        } else {
+            (manga, if fetch_chapters { cached_post_id } else { None })
         };
-        details.url = manga.url;
-        details.initialized = true;
         let chapter_list = if let Some(manga_id) = manga_id {
             self.get_chapter_list(&manga_id, &manga_url).await?
         } else {

@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -54,21 +52,6 @@ impl MarkdownBuilder {
         self.last_is_rating = false;
     }
 
-    pub(crate) fn rating(&mut self, rating: Option<f64>, votes: Option<i32>) -> &mut Self {
-        let Some(value) = rating.filter(|v| v.is_finite()) else {
-            return self;
-        };
-        let number = format_rating_number(value);
-        let stars = rating_stars(value, 10.0);
-        let mut text = format!("{stars} {number}");
-        if let Some(count) = votes {
-            let _formatted = write!(text, " ({count})");
-        }
-        self.add(Some(text));
-        self.last_is_rating = true;
-        self
-    }
-
     pub(crate) fn info(&mut self, facts: &[Option<String>]) -> &mut Self {
         let joined: Vec<String> = facts
             .iter()
@@ -77,17 +60,6 @@ impl MarkdownBuilder {
             .collect();
         if !joined.is_empty() {
             self.add_inline(Some(joined.join(" · ")));
-        }
-        self
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
-        if let Some(v) = value.map(str::trim).filter(|s| !s.is_empty()) {
-            self.add_inline(Some(format!(
-                "**{}:** {}",
-                escape_markdown(label),
-                escape_markdown(v)
-            )));
         }
         self
     }
@@ -111,23 +83,6 @@ impl MarkdownBuilder {
         self
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) -> &mut Self {
-        let mut seen = HashSet::new();
-        let mut lines = Vec::new();
-        for t in titles {
-            let trimmed = t.trim();
-            if !trimmed.is_empty() && seen.insert(trimmed.to_owned()) {
-                lines.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if !lines.is_empty() {
-            let mut out = "**Alternative Names:**\n".to_owned();
-            out.push_str(&lines.join("\n"));
-            self.add(Some(out));
-        }
-        self
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let mut kept: Vec<String> = Vec::new();
         for section in self.sections {
@@ -146,31 +101,6 @@ impl MarkdownBuilder {
             Some(kept.join("\n\n"))
         }
     }
-}
-
-fn format_rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let s = format!("{rounded:.2}");
-    s.trim_end_matches('0').trim_end_matches('.').to_owned()
-}
-
-pub(crate) fn rating_stars(rating: f64, max: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "Preserve the upstream numeric rounding and conversion rules"
-    )]
-    let halves = ((rating * 10.0 / max - 0.5).ceil() as i32).clamp(0, 10) as usize;
-    let full = halves / 2;
-    let half = halves % 2;
-    let empty = 5usize.saturating_sub(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
 }
 
 pub(crate) fn escape_markdown(text: &str) -> String {
@@ -382,16 +312,4 @@ fn collapse_spaces_with_newlines(input: &str) -> String {
         }
     }
     out
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn formats_stars_and_description() {
-        assert_eq!(rating_stars(9.13, 10.0), "★★★★✬");
-        assert_eq!(rating_stars(10.0, 10.0), "★★★★★");
-        assert_eq!(rating_stars(0.0, 10.0), "☆☆☆☆☆");
-    }
 }

@@ -135,14 +135,24 @@ fn details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
                 .or(info(buttons, "Auteur")?),
         );
         if let Some(kind) = info(buttons, "Type")?.or(info(buttons, "النوع")?) {
+            manga.original_language =
+                ext_common::metadata::comic_type_language(&kind).map(str::to_owned);
             genres.insert(0, kind);
         }
     }
-    manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+    manga.genres = genres;
+    manga.alt_titles = child_opt(
+        main,
+        "div.flex > h1 + div > span.text-sm, div.flex > h2 + div > span.text-sm",
+    )?
+    .map(text)
+    .filter(|title| !title.is_empty())
+    .into_iter()
+    .collect();
     Ok(manga)
 }
 
-fn description(document: &Html, main: ElementRef<'_>) -> Result<String, SourceError> {
+fn description(document: &Html, _main: ElementRef<'_>) -> Result<String, SourceError> {
     let mut description = String::new();
     let block = document
         .select(&css("p#description")?)
@@ -151,16 +161,6 @@ fn description(document: &Html, main: ElementRef<'_>) -> Result<String, SourceEr
         .and_then(ElementRef::wrap);
     if let Some(block) = block {
         description.push_str(&text_without(block, is_removed_from_description));
-    }
-    let alternative = child_opt(
-        main,
-        "div.flex > h1 + div > span.text-sm, div.flex > h2 + div > span.text-sm",
-    )?
-    .map(text)
-    .filter(|title| !title.is_empty());
-    if let Some(alternative) = alternative {
-        description.push_str("\n\nAlternative Title: ");
-        description.push_str(&alternative);
     }
     Ok(description.trim().to_owned())
 }

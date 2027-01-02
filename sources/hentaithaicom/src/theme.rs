@@ -7,7 +7,6 @@ use scraper::{ElementRef, Html, Selector};
 use url::Url;
 
 use crate::layer::layered_image_url;
-use crate::markdown::MarkdownDescription;
 
 pub(crate) const POPULAR_TAG_ID: &str = "3";
 const ARTIST: &str = "Artist";
@@ -300,7 +299,6 @@ where
         .filter(|(cat, _)| !matches!(cat.as_deref(), Some(ARTIST | GROUP)))
         .flat_map(|(_, list)| list)
         .collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
 
     let page_sel = parse_selector(page_selector)?;
     let thumbnail_url = doc
@@ -310,12 +308,11 @@ where
         .filter(|s| !s.is_empty());
 
     let card_text_sel = parse_selector("p.card-text")?;
-    let synopsis = details.select(&card_text_sel).next().map(jsoup_text);
-    let mut md = MarkdownDescription::default();
-    md.description(synopsis.as_deref());
-    if let Some(alt) = alt_title {
-        md.alt_titles(&[alt]);
-    }
+    let description = details.select(&card_text_sel).next().and_then(|el| {
+        let mut md = ext_common::markdown::MarkdownDescription::default();
+        md.description_html(&el.inner_html(), base.as_str(), false);
+        md.build()
+    });
 
     Ok(SManga {
         url,
@@ -323,8 +320,9 @@ where
         author: artists.clone().or(groups),
         artist: artists,
         thumbnail_url,
-        description: md.build(),
-        genre,
+        description,
+        genres,
+        alt_titles: alt_title.into_iter().collect(),
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         initialized: true,
         ..SManga::default()

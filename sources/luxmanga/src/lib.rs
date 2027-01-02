@@ -129,9 +129,9 @@ impl Luxmanga {
     }
 
     async fn details(&self, id: &str) -> Result<SManga, SourceError> {
-        let (work, metadata, genres): (Work, Metadata, Data<Genre>) = tokio::try_join!(
-            self.get(api(&["works", id], &[])?),
+        let (metadata, work, genres): (Metadata, Work, Data<Genre>) = tokio::try_join!(biased;
             self.get(api(&["works", id, "metadata"], &[])?),
+            self.get(api(&["works", id], &[])?),
             self.get(api(&["works", id, "genres"], &[])?),
         )?;
         let mut manga = work.into_manga(&api(&[], &[])?, Some(metadata), genres.data);
@@ -170,7 +170,7 @@ impl Luxmanga {
             key: Some("show_paid_chapters".to_owned()),
             title: Some("Show paid chapters".to_owned()),
             summary: Some(
-                "List chapters the site sells for points, marked 🔒. They can't be read here."
+                "List chapters the site sells for points, shown as locked. They can't be read here."
                     .to_owned(),
             ),
             visible: true,
@@ -335,8 +335,8 @@ impl Source for Luxmanga {
         };
         if let Some(details) = details {
             manga = details;
+            manga.initialized = true;
         }
-        manga.initialized = true;
         Ok(MangaUpdate {
             manga,
             chapters,

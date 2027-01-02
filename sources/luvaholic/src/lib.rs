@@ -304,14 +304,11 @@ fn parse_details(
         }
     }
     let genre_selector = parse_selector("main a.badge[href*=\"/category/\"]")?;
-    manga.genre = Some(
-        document
-            .select(&genre_selector)
-            .map(jsoup_text)
-            .map(|name| name.trim().to_owned())
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genres = document
+        .select(&genre_selector)
+        .map(jsoup_text)
+        .map(|name| name.trim().to_owned())
+        .collect();
     let heading_selector = parse_selector("main h3")?;
     let desc_container = document
         .select(&heading_selector)

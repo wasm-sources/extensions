@@ -314,7 +314,7 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
             genres.extend(sibling.select(&links).map(jsoup_text));
         }
     }
-    manga.genre = Some(genres.join(", "));
+    manga.genres = genres;
     let synopsis = main
         .select(&selector("h2")?)
         .find(|heading| jsoup_text(*heading).to_lowercase().contains("sinopsis"))
@@ -338,11 +338,6 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         .filter(|text| !text.is_empty())
         .filter(|text| Some(text) != manga.title.as_ref())
     {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Título original: ");
-        description.push_str(&original);
         manga.alt_titles = vec![original];
     }
     manga.description = Some(description).filter(|text| !text.is_empty());
@@ -701,7 +696,7 @@ impl Source for LectorTmoUnoriginal {
             .filter(|text| !text.is_empty());
         let mut chapters = Self::chapter_list(&doc, &base)?;
         for chapter in &mut chapters {
-            chapter.scanlator.clone_from(&scanlator);
+            chapter.scanlators = scanlator.iter().cloned().collect();
         }
         let mut manga = details(&doc, &base, manga)?;
         manga.initialized = true;

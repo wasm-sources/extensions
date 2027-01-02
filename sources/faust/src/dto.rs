@@ -82,16 +82,6 @@ pub(crate) struct SMangaDto {
 impl SMangaDto {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
-        let mut description = String::new();
-        description.push_str(self.description.as_deref().unwrap_or("null"));
-        description.push_str("\n\nАльтернативні назви: ");
-        description.push_str(self.english_name.as_deref().unwrap_or("null"));
-        description.push_str("\nРейтинг: ");
-        description.push_str(&fixed(self.average_rating.unwrap_or(0.0), 2));
-        description.push_str("/5 (");
-        description.push_str(&number(self.votes_count.unwrap_or(0)));
-        description.push_str("), В закладках: ");
-        description.push_str(&number(self.bookmarks_count.unwrap_or(0)));
         let mut genre: Vec<String> = Vec::new();
         if let Some(bracket) = self.age_bracket.as_deref().and_then(age_bracket) {
             genre.push(bracket.to_owned());
@@ -166,8 +156,7 @@ impl SMangaDto {
                     ),
                 },
             ],
-            description: Some(description),
-            genre: Some(genre.join(", ")),
+            description: self.description.as_deref().map(escape_markdown),
             genres: genre,
             status: match self.translation_status.as_deref() {
                 Some("Inactive") => 7,
@@ -241,9 +230,9 @@ impl ChaptersListDto {
             format!("Том {volume} Розділ {chapter} {}", self.name)
         };
         let time = self
-            .updated_date
+            .created_date
             .as_deref()
-            .or(self.created_date.as_deref())
+            .or(self.updated_date.as_deref())
             .unwrap_or("");
         SChapter {
             url: format!("{}/{manga_slug}", self.slug),
@@ -261,13 +250,6 @@ impl ChaptersListDto {
                 likes: self.likes,
             },
             chapter_number: self.number,
-            scanlator: self.translation_teams.as_ref().map(|teams| {
-                teams
-                    .iter()
-                    .map(|team| team.name.clone())
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            }),
             date_upload: chrono::DateTime::parse_from_rfc3339(time)
                 .map_or(0, |date| date.timestamp_millis()),
             memo: memo([("age", json!(age))]),
@@ -322,32 +304,43 @@ fn age_bracket(kind: &str) -> Option<&'static str> {
 }
 
 fn join_people(people: Option<&[Person]>) -> Option<String> {
-    people
-        .map(|people| {
-            people
-                .iter()
-                .map(|person| {
-                    format!(
-                        "{} {}",
-                        person.first_name.as_deref().unwrap_or(""),
-                        person.last_name.as_deref().unwrap_or("")
-                    )
-                    .trim()
-                    .to_owned()
-                })
-                .collect::<Vec<_>>()
-                .join(", ")
-        })
-        .filter(|joined| !joined.is_empty())
+    people.map(|people| {
+        people
+            .iter()
+            .map(|person| {
+                format!(
+                    "{} {}",
+                    person.first_name.as_deref().unwrap_or(""),
+                    person.last_name.as_deref().unwrap_or("")
+                )
+                .trim()
+                .to_owned()
+            })
+            .collect::<Vec<_>>()
+            .join(", ")
+    })
 }
 
-fn number(value: i32) -> String {
-    value.to_string()
-}
-
-fn fixed(value: f32, precision: usize) -> String {
-    let value = f64::from(value);
-    format!("{value:.precision$}").replace('.', ",")
+fn escape_markdown(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for line in text.split('\n') {
+        if !out.is_empty() {
+            out.push('\n');
+        }
+        let mut chars = line.chars().peekable();
+        if let Some(&first) = chars.peek()
+            && matches!(first, '#' | '>' | '-' | '+' | '*')
+        {
+            out.push('\\');
+        }
+        for ch in chars {
+            if matches!(ch, '\\' | '*' | '_' | '[' | ']' | '`' | '~' | '<') {
+                out.push('\\');
+            }
+            out.push(ch);
+        }
+    }
+    out
 }
 
 #[expect(
@@ -388,13 +381,10 @@ mod tests {
         }))
         .expect("dto");
         let manga = dto.to_smanga();
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("D\n\nАльтернативні назви: EN\nРейтинг: 4,95/5 (70), В закладках: 435")
-        );
-        assert_eq!(manga.genre.as_deref(), Some("0+, Манхва, Романтика"));
+        assert_eq!(manga.description.as_deref(), Some("D"));
+        assert_eq!(manga.genres, vec!["0+", "Манхва", "Романтика"]);
         assert_eq!(manga.author.as_deref(), Some("Kim Roa"));
-        assert_eq!(manga.artist, None);
+        assert_eq!(manga.artist.as_deref(), Some(""));
         assert_eq!(manga.status, 1);
     }
 
@@ -406,13 +396,7 @@ mod tests {
             "slug": "s"
         }))
         .expect("dto");
-        assert!(
-            dto.to_smanga()
-                .description
-                .as_deref()
-                .unwrap_or_default()
-                .starts_with("null")
-        );
+        assert_eq!(dto.to_smanga().description, None);
     }
 
     #[test]
@@ -429,7 +413,7 @@ mod tests {
         let parsed = chapter.to_schapter("manga", Some("FitForAll"));
         assert_eq!(parsed.url, "tom-1-rozdil-0/manga");
         assert_eq!(parsed.name, "Том 1 Розділ 0 ");
-        assert_eq!(parsed.scanlator.as_deref(), Some("Chimu team "));
+        assert_eq!(parsed.scanlators, vec!["Chimu team "]);
         assert_eq!(parsed.chapter_number, 0.0);
         assert_eq!(parsed.memo.get("age"), Some(&json!("FitForAll")));
         assert!(parsed.date_upload > 0);

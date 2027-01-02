@@ -30,7 +30,7 @@ const API_URL: &str = "https://api.emaqi.com/graphql";
 const LOGIN_URL: &str = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword";
 const REFRESH_URL: &str = "https://securetoken.googleapis.com/v1/token";
 const LOGIN_KEY: &str = "AIzaSyC6NaQ5vOOartIGTPJHGgSP1OBjpSNKrZo";
-const SEARCH_LIMIT: i32 = 50;
+const SEARCH_LIMIT: i32 = 40;
 const HIDE_LOCKED_PREF_KEY: &str = "hide_locked";
 const EMAIL_PREF_KEY: &str = "email_pref";
 const PASSWORD_PREF_KEY: &str = "password_pref";
@@ -476,7 +476,7 @@ impl Source for Emaqi {
         let result: SearchResponse = self
             .post_graphql(
                 SEARCH_QUERY,
-                "Search",
+                "SearchResultComics",
                 SearchVariables {
                     input: SearchInput {
                         keyword: query.to_owned(),
@@ -488,14 +488,14 @@ impl Source for Emaqi {
             )
             .await?;
         let mangas: Vec<SManga> = result
-            .search
+            .search_comics
+            .comics
             .iter()
             .map(crate::dto::Comic::to_smanga)
             .collect();
-        let has_next_page = mangas.len() == usize::try_from(SEARCH_LIMIT).unwrap_or(0);
         Ok(MangasPage {
             mangas,
-            has_next_page,
+            has_next_page: result.search_comics.has_next_page,
         })
     }
 
@@ -643,9 +643,9 @@ impl Source for Emaqi {
 }
 
 fn credentials_error() -> SourceError {
-    SourceError::Other(
-        "Enter your credentials in Settings and purchase this chapter to read.".to_owned(),
-    )
+    SourceError::Io {
+        host_unreachable: false,
+    }
 }
 
 #[cfg(test)]
@@ -683,7 +683,7 @@ mod tests {
     #[test]
     fn search_body_shape() {
         let body = serde_json::to_string(&Body {
-            operation_name: "Search",
+            operation_name: "SearchResultComics",
             query: SEARCH_QUERY,
             variables: SearchVariables {
                 input: SearchInput {
@@ -696,7 +696,7 @@ mod tests {
         })
         .expect("body");
         assert!(body.ends_with(
-            r#""variables":{"input":{"keyword":"love","tagSlugGroups":[],"page":1,"limit":50}}}"#
+            r#""variables":{"input":{"keyword":"love","tagSlugGroups":[],"page":1,"limit":40}}}"#
         ));
     }
 }

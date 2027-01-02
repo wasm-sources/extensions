@@ -471,23 +471,24 @@ impl ObraDto {
             .chain(self.genres.iter().flatten().map(|v| v.name.clone()))
             .chain(self.themes.iter().flatten().map(|v| v.name.clone()))
             .collect();
-        let genre = (!genres.is_empty()).then(|| genres.join(", "));
         let mut builder = markdown::MarkdownDescription::default();
         let demographic = self
             .demographic
             .as_deref()
             .filter(|demographic| *demographic != "Not Applicable")
             .map(str::to_owned);
-        builder.info(&[self.year.map(|year| year.to_string()), demographic.clone()]);
         builder.description(self.synopsis.as_deref());
-        let titles: Vec<String> = self
+        let mut titles: Vec<String> = Vec::new();
+        for name in self
             .other_titles
             .unwrap_or_default()
             .iter()
             .filter_map(OtherTitleDto::name)
-            .map(str::to_owned)
-            .collect();
-        builder.alt_titles(&titles, "Títulos alternativos");
+        {
+            if !name.eq_ignore_ascii_case(&self.title) && !titles.iter().any(|t| t == name) {
+                titles.push(name.to_owned());
+            }
+        }
         SManga {
             url: format!("/obras/{}", self.id),
             title: Some(self.title),
@@ -514,7 +515,6 @@ impl ObraDto {
                     })
             })
             .collect(),
-            genre,
             status: status_code(self.status.as_deref()),
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -637,7 +637,6 @@ impl ChapterDto {
             .flatten()
             .map(|group| group.name.clone())
             .collect();
-        let scanlator = (!scanlators.is_empty()).then(|| scanlators.join(", "));
         SChapter {
             url: format!("/obras/{obra_id}/{}/1", self.id),
             name,
@@ -646,7 +645,6 @@ impl ChapterDto {
             )),
             scanlators,
             chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
-            scanlator,
             date_upload: self
                 .created_at
                 .as_deref()

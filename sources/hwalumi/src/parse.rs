@@ -120,7 +120,6 @@ pub(crate) fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SM
     let tahun = sidebar_field(doc, "tahun")?;
     let mut description = MarkdownDescription::default();
     description.description_text(summary.as_deref().unwrap_or_default());
-    description.field("Tahun", tahun.as_deref());
     let extra_info = tahun
         .filter(|value| !value.trim().is_empty())
         .map(|value| ExtraInfo {
@@ -156,7 +155,8 @@ pub(crate) fn parse_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SM
         description: description.build(),
         author,
         artist,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genre: None,
+        genres,
         status,
         initialized: true,
         extra_info,
@@ -216,6 +216,7 @@ pub(crate) fn parse_chapters(
                 url,
                 name,
                 chapter_number: -1.0,
+                number: Some("nan".to_owned()),
                 date_upload,
                 ..SChapter::default()
             })

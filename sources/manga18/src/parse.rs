@@ -70,7 +70,7 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     let genre_sel = parse_selector("div.info_value > a[href*=\"/manga-list/\"]")?;
     let thumb_sel = parse_selector("div.detail_avatar > img")?;
     let title = elements_text(doc.select(&title_sel));
-    let description = build_description(doc, &desc_sel, info)?;
+    let description = build_description(doc, &desc_sel);
     let status = match item_value_text(info, "status")?.as_str() {
         "On Going" => 1,
         "Completed" => 2,
@@ -79,12 +79,11 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     let author =
         adjacent_info_value(info, &["author", "autor"])?.filter(|value| value != "Updating");
     let artist = adjacent_info_value(info, &["artist"])?.filter(|value| value != "Updating");
-    let genre = info
+    let genres: Vec<String> = info
         .select(&genre_sel)
         .map(jsoup_text)
         .filter(|text| !text.is_empty())
-        .collect::<Vec<_>>()
-        .join(", ");
+        .collect();
     let thumbnail_url = doc
         .select(&thumb_sel)
         .next()
@@ -99,8 +98,9 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         title: Some(title),
         artist,
         author,
-        description: Some(description),
-        genre: Some(genre),
+        description: (!description.is_empty()).then_some(description),
+        genre: None,
+        genres,
         status,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -111,27 +111,13 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     })
 }
 
-fn build_description(
-    doc: &Html,
-    desc_sel: &Selector,
-    info: ElementRef<'_>,
-) -> Result<String, SourceError> {
-    let mut description = String::new();
-    for element in doc.select(desc_sel) {
-        let text = jsoup_text(element);
-        if !text.is_empty() {
-            description.push_str(&text);
-            description.push_str("\n\n");
-        }
-    }
-    if let Some(alt_name) = first_item_value(info, "other name")?
-        && alt_name != "Updating"
-        && !alt_name.is_empty()
-    {
-        description.push_str("Alternative Names:\n");
-        description.push_str(&alt_name);
-    }
-    Ok(description)
+fn build_description(doc: &Html, desc_sel: &Selector) -> String {
+    let parts: Vec<String> = doc
+        .select(desc_sel)
+        .map(jsoup_text)
+        .filter(|text| !text.is_empty())
+        .collect();
+    parts.join("\n\n")
 }
 
 fn first_item_value(info: ElementRef<'_>, needle: &str) -> Result<Option<String>, SourceError> {
@@ -189,6 +175,7 @@ pub(crate) fn parse_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapter>, So
             url: strip_domain(&abs_url(base, link, "href")),
             name: jsoup_text(link),
             date_upload: parse_date(date_text.as_deref()),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -321,11 +308,9 @@ mod tests {
         assert_eq!(manga.author, None);
         assert_eq!(manga.artist.as_deref(), Some("Wang Kang Cheol"));
         assert_eq!(manga.status, 1);
-        assert_eq!(manga.genre.as_deref(), Some("Harem, Mature"));
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Synopsis here.\n\nAlternative Names:\nAlt Title")
-        );
+        assert_eq!(manga.genre, None);
+        assert_eq!(manga.genres, vec!["Harem", "Mature"]);
+        assert_eq!(manga.description.as_deref(), Some("Synopsis here."));
         assert_eq!(
             manga.thumbnail_url.as_deref(),
             Some("https://18porncomic.com/cover.jpg")

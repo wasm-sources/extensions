@@ -112,23 +112,6 @@ impl Kirakira {
         let list: ComicListDto = self.get_json(&url).await?;
         Ok(list.to_mangas_page())
     }
-
-    fn chapter_name(&self, chapter: &crate::dto::ChapterDto) -> Option<String> {
-        let title = chapter.name.clone()?;
-        let locked = chapter.coin_price.unwrap_or(0) > 0;
-        if !locked || self.is_auto_unlock() {
-            return Some(title);
-        }
-        let unlock = chapter.unlock_at.as_deref().and_then(format_unlock_date);
-        let mut name = String::from("🔒 ");
-        name.push_str(&title);
-        if let Some(unlock) = unlock {
-            name.push_str(" [Mở khóa: ");
-            name.push_str(&unlock);
-            name.push(']');
-        }
-        Some(name)
-    }
 }
 
 fn api_request(url: &str) -> Request {
@@ -288,7 +271,7 @@ impl Source for Kirakira {
         let mut chapters = Vec::new();
         for chapter in &payload.chapters {
             let Some(id) = chapter.id else { continue };
-            let Some(name) = self.chapter_name(chapter) else {
+            let Some(name) = chapter.name.clone() else {
                 continue;
             };
             let locked = chapter.coin_price.unwrap_or(0) > 0;
@@ -488,7 +471,7 @@ fn comic_details(payload: &ComicDetailsDto, slug: &str, teams: &[String]) -> SMa
         .iter()
         .filter_map(|g| g.name.clone())
         .collect();
-    let genre = Some(genres.join(", ")).filter(|joined| !joined.is_empty());
+
     SManga {
         url: format!("/comics/{slug}"),
         title: Some(payload.title.clone()),
@@ -521,7 +504,7 @@ fn comic_details(payload: &ComicDetailsDto, slug: &str, teams: &[String]) -> SMa
             .into_iter()
             .collect(),
         description: payload.description.clone(),
-        genre,
+        genre: None,
         status: parse_status(payload.status.as_deref()),
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,

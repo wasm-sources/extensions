@@ -322,7 +322,7 @@ impl MangaBox {
                     next_td_links_after_own_text(info, &td_sel, &a_sel, "genres")
                 };
                 if !genres.is_empty() {
-                    manga.genre = Some(genres.join(", "));
+                    manga.genres = genres;
                 }
             } else {
                 let span_sel = sel("aside span")?;
@@ -337,7 +337,7 @@ impl MangaBox {
                     .map(jsoup_text)
                     .collect();
                 if !genres.is_empty() {
-                    manga.genre = Some(genres.join(", "));
+                    manga.genres = genres;
                 }
             }
         } else if let Some(body) = doc.select(&sel("body")?).next()
@@ -393,10 +393,6 @@ impl MangaBox {
             .map(str::trim)
             .filter(|s| !s.is_empty())
         {
-            sections.push(format!(
-                "**Alternative Names:**\n- {}",
-                escape_markdown(alt)
-            ));
             let main = manga.title.as_deref().unwrap_or_default().trim();
             if !alt.eq_ignore_ascii_case(main) {
                 manga.alt_titles = vec![alt.to_owned()];
@@ -460,7 +456,8 @@ impl MangaBox {
                 name: ch_name,
                 date_upload: parse_chapter_date(ch.updated_at.as_deref()),
                 chapter_number,
-                scanlator: Some(scanlator.clone()),
+                scanlator: None,
+                scanlators: vec![scanlator.clone()],
                 memo: Map::new(),
                 number: ch.chapter_num.map(chapter_number_string),
                 ..Default::default()
@@ -663,14 +660,13 @@ impl Source for MangaBox {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let mut updated_manga = if fetch_details {
+        let updated_manga = if fetch_details {
             let url = self.checked_manga_url(&mut manga)?;
             let (doc, base) = self.get_doc(url).await?;
             self.parse_manga_details(&doc, &base)?
         } else {
             manga.clone()
         };
-        updated_manga.initialized = true;
         let mut for_chapters = updated_manga.clone();
         let updated_chapters = if fetch_chapters {
             self.fetch_chapters(&mut for_chapters).await?

@@ -120,22 +120,7 @@ fn to_smanga_details(series: &Series) -> Result<SManga, SourceError> {
         .map(|name| name.trim())
         .filter(|name| !name.is_empty())
         .collect();
-    let mut description = synopsis;
-    if !alt_names.is_empty() {
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Alternative Names:");
-        for name in alt_names {
-            description.push_str("\n- ");
-            description.push_str(name);
-        }
-    }
-    let description = if description.is_empty() {
-        None
-    } else {
-        Some(description)
-    };
+    let description = (!synopsis.is_empty()).then_some(synopsis);
 
     let mut genres: Vec<String> = vec![series.kind.clone()];
     for tag in series.tags.as_deref().unwrap_or_default() {
@@ -149,9 +134,8 @@ fn to_smanga_details(series: &Series) -> Result<SManga, SourceError> {
         title: Some(series.title.clone()),
         thumbnail_url: Some(thumbnail_url(series, id)),
         description,
-        genre: Some(genres.join(", ")),
         genres,
-        alt_titles: series.alt_titles.clone().unwrap_or_default(),
+        alt_titles: alt_names.into_iter().map(str::to_owned).collect(),
         author: series.author.as_ref().map(|authors| authors.join(", ")),
         artist: series.artist.as_ref().map(|artists| artists.join(", ")),
         status: status_of(series),
@@ -462,11 +446,8 @@ mod tests {
             popularity_rank: None,
         };
         let manga = to_smanga_details(&series).unwrap();
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Hello\n\nAlternative Names:\n- A")
-        );
-        assert_eq!(manga.genre.as_deref(), Some("Manhwa, Action"));
+        assert_eq!(manga.description.as_deref(), Some("Hello"));
+        assert_eq!(manga.genres, vec!["Manhwa", "Action"]);
         assert_eq!(manga.author.as_deref(), Some("A, B"));
         assert_eq!(manga.artist, None);
         assert_eq!(manga.status, 1);

@@ -60,7 +60,7 @@ fn manga(v: &Value) -> SManga {
         description: field(v, "synopsis"),
         author: field(v, "author"),
         artist: field(v, "artist"),
-        genre: Some(genres.join(", ")),
+        genre: None,
         genres,
         original_language: v["type"]
             .as_str()

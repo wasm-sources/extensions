@@ -129,7 +129,6 @@ impl Detail {
                 genres.push(named.name.clone());
             }
         }
-        let genre = genres.join(", ");
         ext_common::api::SManga {
             url: manga_url.to_owned(),
             title: Some(pick(&self.name, &self.title)),
@@ -159,7 +158,6 @@ impl Detail {
             .filter(|s| !s.is_empty())
             .or(self.author)
             .filter(|author| !author.trim().is_empty() && author != "Đang cập nhật"),
-            genre: (!genre.is_empty()).then_some(genre),
             description: self.description.as_deref().map(html_text),
             ..ext_common::api::SManga::default()
         }
@@ -310,7 +308,7 @@ mod tests {
         )
         .unwrap();
         let manga = detail.into_smanga("/truyen-tranh/a-1");
-        assert_eq!(manga.genre.as_deref(), Some("Manga, Hentai, Adult"));
+        assert_eq!(manga.genres, vec!["Manga", "Hentai", "Adult"]);
         assert_eq!(manga.status, COMPLETED);
         assert_eq!(manga.author, None);
         assert_eq!(manga.url, "/truyen-tranh/a-1");

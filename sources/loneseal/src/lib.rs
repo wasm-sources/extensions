@@ -237,12 +237,9 @@ impl LoneSeal {
         let rating = json_as_f64(detail.rating_average.as_ref())
             .filter(|&r| r > 0.0 && rating_count.unwrap_or(0) > 0);
         let alt_titles = parse_alt_titles(detail.alternative_titles.as_ref());
-        md.rating(rating, rating_count)
-            .info(&[subtype, detail.age_rating.clone(), year])
-            .field("Publisher", detail.publisher_name.as_deref())
+        md.info(&[subtype, detail.age_rating.clone(), year])
             .separator()
-            .description_html(detail.synopsis.as_deref(), true)
-            .alt_titles(&alt_titles);
+            .description_html(detail.synopsis.as_deref(), true);
 
         let mut seen = HashSet::new();
         let mut genres = Vec::new();
@@ -256,11 +253,7 @@ impl LoneSeal {
                 genres.push(g.name.clone());
             }
         }
-        let genre = if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        };
+
         let extra_info = detail
             .publisher_name
             .as_deref()
@@ -279,7 +272,8 @@ impl LoneSeal {
             author: detail.author_name.clone(),
             artist: detail.artist_name.clone(),
             description: md.build(),
-            genre,
+            genre: None,
+            genres,
             status: parse_status(detail.comic_status.as_deref()),
             thumbnail_url: detail
                 .poster_image_url

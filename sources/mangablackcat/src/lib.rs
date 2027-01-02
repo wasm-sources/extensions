@@ -118,28 +118,6 @@ fn path_of(base: &Url, el: ElementRef<'_>) -> String {
         })
 }
 
-fn format_rating(score: f64, votes: i32) -> String {
-    let clamped = score.clamp(0.0, 5.0);
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "Preserve the upstream numeric rounding and conversion rules"
-    )]
-    let filled = clamped.round() as usize;
-    let empty = 5usize.saturating_sub(filled);
-    let stars = format!("{}{}", "★".repeat(filled), "☆".repeat(empty));
-    let rounded = (clamped * 100.0).round() / 100.0;
-    let num = if (rounded - rounded.trunc()).abs() < 1e-9 {
-        format!("{rounded:.0}")
-    } else if ((rounded * 10.0) - (rounded * 10.0).trunc()).abs() < 1e-9 {
-        format!("{rounded:.1}")
-    } else {
-        format!("{rounded:.2}")
-    };
-    format!("{stars} {num} ({votes})")
-}
-
 fn aside_value(doc: &Html, label: &str) -> Result<Option<String>, SourceError> {
     let dt_sel = css("aside dl dt")?;
     for dt in doc.select(&dt_sel) {
@@ -205,7 +183,7 @@ fn parse_manga_card(row: ElementRef<'_>, base: &Url) -> Result<Option<SManga>, S
         url: path_of(base, link),
         title,
         thumbnail_url: Some(abs(base, image, "src")),
-        genre,
+        genres: genre.into_iter().collect(),
         ..SManga::default()
     }))
 }
@@ -245,7 +223,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
     let mut md = MarkdownDescription::default();
     if let Some(r) = rating {
         manga.rating = ext_common::metadata::rating_from_scale(r.average, 5.0, Some(r.count));
-        md.info(&format_rating(r.average, r.count));
     }
     if let Some(desc_el) = doc
         .select(&css(
@@ -255,10 +232,8 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
     {
         md.description_html(&desc_el.inner_html(), base.as_str(), false);
     }
-    md.separator();
     let views = aside_value(doc, "ยอดวิว")?;
     manga.stats.views = views.as_deref().and_then(parse_count);
-    md.field("ยอดวิว", views.as_deref());
     manga.description = md.build();
 
     let mut genre_els: Vec<(bool, String)> = doc
@@ -274,7 +249,6 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Result<(), Sourc
         .collect();
     genre_els.sort_by_key(|(is_type, _)| !*is_type);
     let genres: Vec<String> = genre_els.into_iter().map(|(_, g)| g).collect();
-    manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
     manga.genres = genres;
     manga.initialized = true;
     Ok(())

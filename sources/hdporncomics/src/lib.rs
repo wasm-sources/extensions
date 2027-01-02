@@ -122,7 +122,7 @@ fn clean_title(title: &str) -> String {
     )
 }
 
-fn text_list(document: &Html, css: &str, distinct: bool) -> Result<String, SourceError> {
+fn text_items(document: &Html, css: &str, distinct: bool) -> Result<Vec<String>, SourceError> {
     let mut seen = HashSet::new();
     let mut texts = Vec::new();
     for element in document.select(&selector(css)?) {
@@ -132,7 +132,11 @@ fn text_list(document: &Html, css: &str, distinct: bool) -> Result<String, Sourc
         }
         texts.push(text);
     }
-    Ok(texts.join(", "))
+    Ok(texts)
+}
+
+fn text_list(document: &Html, css: &str, distinct: bool) -> Result<String, SourceError> {
+    Ok(text_items(document, css, distinct)?.join(", "))
 }
 
 fn list_url(path: &str, page: i32) -> String {
@@ -174,7 +178,7 @@ fn comic_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     let title = document.select(&selector("h1")?).next().ok_or_else(npe)?;
     let title = clean_title(&jsoup_text(title));
     let author = text_list(document, "a[href*=\"/artist/\"][rel=\"tag\"]", true)?;
-    let genre = text_list(document, "a[href*=\"/tag/\"][rel=\"tag\"]", false)?;
+    let genres = text_items(document, "a[href*=\"/tag/\"][rel=\"tag\"]", false)?;
     let thumbnail_url = document
         .select(&selector("figure[itemprop=\"associatedMedia\"] img")?)
         .next()
@@ -184,7 +188,7 @@ fn comic_details(document: &Html, base: &Url) -> Result<SManga, SourceError> {
     Ok(SManga {
         title: Some(title),
         author: Some(author),
-        genre: Some(genre),
+        genres,
         thumbnail_url,
         status: if ongoing { 1 } else { 2 },
         update_strategy: if ongoing {

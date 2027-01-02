@@ -303,12 +303,18 @@ impl Source for AstraManga {
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = manga.url.clone();
-        let mut updated = if fetch_details || memo_id(&manga).is_none() {
-            self.fetch_details(&slug).await?
+        let updated = if fetch_details {
+            let mut updated = self.fetch_details(&slug).await?;
+            updated.initialized = true;
+            updated
+        } else if memo_id(&manga).is_none() {
+            let fetched = self.fetch_details(&slug).await?;
+            let mut updated = manga;
+            updated.memo = fetched.memo;
+            updated
         } else {
             manga
         };
-        updated.initialized = true;
         let chapters = if fetch_chapters {
             let title_id = memo_id(&updated)
                 .ok_or_else(|| SourceError::Other("missing title id in manga memo".to_owned()))?;

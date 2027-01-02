@@ -1,5 +1,4 @@
 mod layer;
-mod markdown;
 mod theme;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -404,15 +403,12 @@ mod tests {
         );
         let manga = manga_details_parse(&doc, &base, "t77".to_owned()).unwrap();
         assert_eq!(manga.title.as_deref(), Some("Main Title"));
-        assert_eq!(manga.genre.as_deref(), Some("Tag One, Tag Two"));
+        assert_eq!(manga.genres, vec!["Tag One", "Tag Two"]);
         assert_eq!(
             manga.thumbnail_url.as_deref(),
             Some("https://cdn/1.webp#https://cdn/1.png")
         );
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Synopsis text\n\n**Alternative Names:**\n- Original JP Title")
-        );
+        assert_eq!(manga.description.as_deref(), Some("Synopsis text"));
     }
 
     #[test]

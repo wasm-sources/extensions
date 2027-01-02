@@ -377,7 +377,7 @@ impl Comicomoe {
             .append_pair("mangaId", atsu_manga_id)
             .append_pair("chapterId", atsu_chapter_id);
         let atsu: AtsuDto = self.get_json(atsu_url).await?;
-        let cdn = Url::parse("https://atsu.moe/static/")
+        let cdn = Url::parse("https://cdn.atsu.moe/static/")
             .map_err(|error| SourceError::Other(format!("invalid atsu cdn: {error}")))?;
         let mut items = atsu.read_chapter.pages;
         items.sort_by_key(|page| page.number);

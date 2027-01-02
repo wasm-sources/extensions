@@ -164,8 +164,9 @@ impl SeriesDto {
             title: Some(self.title.clone()),
             artist: self.studio.as_deref().and_then(to_credit_or_null),
             author: self.author.as_deref().and_then(to_credit_or_null),
-            description: Some(self.build_description()),
-            genre: Some(genres.join(", ")),
+            description: self.build_description(),
+            genre: None,
+            genres,
             status: self.status.as_deref().map_or(0, status_to_code),
             thumbnail_url,
             initialized: false,
@@ -206,76 +207,10 @@ impl SeriesDto {
         )
     }
 
-    fn build_description(&self) -> String {
-        let mut out = String::new();
-
-        if let Some(raw) = &self.description {
-            let parsed = parse_html_description(raw);
-            if !parsed.is_empty() && parsed != "-" {
-                out.push_str(&parsed);
-            }
-        }
-
-        let info = self.build_info_lines();
-        if !info.is_empty() {
-            if !out.is_empty() {
-                out.push_str("\n\n");
-            }
-            out.push_str(&info.join("\n"));
-        }
-
-        if let Some(alt_raw) = &self.alternative_names {
-            let alt_names: Vec<&str> = alt_raw
-                .split('|')
-                .map(str::trim)
-                .filter(|name| !name.is_empty() && *name != self.title)
-                .collect();
-            if !alt_names.is_empty() {
-                if !out.is_empty() {
-                    out.push_str("\n\n");
-                }
-                out.push_str("Alternative names:\n");
-                for (index, name) in alt_names.iter().enumerate() {
-                    if index > 0 {
-                        out.push('\n');
-                    }
-                    let _formatted = write!(out, "- {name}");
-                }
-            }
-        }
-
-        out
-    }
-
-    fn build_info_lines(&self) -> Vec<String> {
-        let mut info = Vec::new();
-        if let Some(rating) = self.rating {
-            let mut line = format!("Rating: {rating:.2}");
-            if let Some(count) = self.ratings_count {
-                let _formatted = write!(line, " ({count} ratings)");
-            }
-            info.push(line);
-        }
-        if self.status.as_deref() == Some("Ongoing")
-            && let Some(schedule) = &self.release_schedule
-        {
-            let mut days: Vec<(u8, &'static str)> = schedule
-                .iter()
-                .filter(|(_, enabled)| **enabled)
-                .filter_map(|(key, _)| weekday_entry(key))
-                .collect();
-            days.sort_by_key(|(order, _)| *order);
-            if !days.is_empty() {
-                let names: Vec<&str> = days.into_iter().map(|(_, name)| name).collect();
-                info.push(format!("Updates: {}", names.join(", ")));
-            }
-        }
-        if let Some(year) = &self.release_year
-            && !year.trim().is_empty()
-        {
-            info.push(format!("Released: {year}"));
-        }
-        info
+    fn build_description(&self) -> Option<String> {
+        let raw = self.description.as_deref()?;
+        let parsed = parse_html_description(raw);
+        (!parsed.is_empty() && parsed != "-").then_some(parsed)
     }
 }
 
@@ -301,6 +236,7 @@ pub(crate) struct ChapterDto {
     pub slug: String,
     pub created_at: Option<String>,
     pub price: Option<i32>,
+    #[serde(rename = "chapter_thumbnail")]
     pub thumbnail: Option<String>,
 }
 
@@ -336,6 +272,7 @@ impl ChapterDto {
             date_upload,
             chapter_number: -1.0,
             scanlator: None,
+            number: Some("nan".to_owned()),
             memo: Map::new(),
             thumbnail: self
                 .thumbnail
@@ -398,7 +335,7 @@ fn status_to_code(status: &str) -> i32 {
     match status {
         "Ongoing" => 1,
         "Completed" | "Finished" => 2,
-        "Dropped" => 5,
+        "Dropped" => 7,
         "Hiatus" => 6,
         _ => 0,
     }

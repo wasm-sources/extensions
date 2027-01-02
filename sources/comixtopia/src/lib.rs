@@ -1,7 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::fmt::Write as _;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -106,10 +105,6 @@ struct MangaFull {
 
 impl MangaFull {
     fn to_smanga(&self) -> SManga {
-        let mut description = String::new();
-        if let Some(original_name) = &self.original_name {
-            let _formatted = writeln!(description, "**Оригінальна назва**: {original_name}");
-        }
         let mut rating = None;
         if let Some(ratings) = self.votes.as_ref().filter(|votes| !votes.is_empty()) {
             let count = ratings.len();
@@ -122,18 +117,8 @@ impl MangaFull {
             let average = total as f64 / count as f64;
             rating =
                 ext_common::metadata::rating_from_scale(average, 5.0, i32::try_from(count).ok());
-            let _formatted = writeln!(
-                description,
-                "**Рейтинг**: {average:.2}/5 (Голосів: {count})"
-            );
         }
 
-        if let Some(release_year) = &self.release_year {
-            let _formatted = writeln!(description, "**Рік випуску**: {release_year}");
-        }
-        if let Some(source) = &self.description {
-            description.push_str(source);
-        }
         let mut genre = Vec::new();
         if let Some(age_limit) = self.age_limit {
             genre.push(format!("{age_limit}+"));
@@ -149,10 +134,9 @@ impl MangaFull {
             url: self.slug.clone(),
             title: Some(self.ukrainian_name.clone()),
             thumbnail_url: Some(format!("{IMG_HOST}/{}", self.cover)),
-            description: Some(description),
+            description: self.description.clone(),
             author: self.authors.as_ref().map(|authors| names(authors)),
             artist: self.publishers.as_ref().map(|publishers| names(publishers)),
-            genre: Some(genre.join(", ")),
             genres: genre,
             alt_titles: self.original_name.iter().cloned().collect(),
             rating,
@@ -210,7 +194,6 @@ impl ChapterDto {
             chapter_number: chapter_number_f32(self.issue_no),
             date_upload: DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
-            scanlator: Some(self.translator.clone()).filter(|value| !value.trim().is_empty()),
             memo,
             ..Default::default()
         }
@@ -665,13 +648,8 @@ mod tests {
             issues: None,
         };
         let smanga = manga.to_smanga();
-        assert_eq!(
-            smanga.description.as_deref(),
-            Some(
-                "**Оригінальна назва**: The Boys\n**Рейтинг**: 4.50/5 (Голосів: 2)\n**Рік випуску**: 2006\nОпис"
-            )
-        );
-        assert_eq!(smanga.genre.as_deref(), Some("18+, Бойовик"));
+        assert_eq!(smanga.description.as_deref(), Some("Опис"));
+        assert_eq!(smanga.genres, vec!["18+", "Бойовик"]);
         assert_eq!(smanga.author.as_deref(), Some("Автор"));
         assert_eq!(smanga.artist.as_deref(), Some("Видавець"));
         assert_eq!(smanga.status, 2);

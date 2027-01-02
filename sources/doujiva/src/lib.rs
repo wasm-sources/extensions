@@ -161,7 +161,6 @@ fn to_smanga(dto: &MangaDto) -> Option<SManga> {
         thumbnail_url: non_blank(dto.cover_url.as_deref()).map(str::to_owned),
         description: build_description(dto),
         language: dto.language.clone().filter(|s| !s.trim().is_empty()),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
         genres,
         author: (!authors.is_empty()).then(|| authors.join(", ")),
         status: parse_status(dto.status.as_deref()),

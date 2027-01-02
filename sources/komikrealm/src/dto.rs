@@ -119,12 +119,10 @@ impl Series {
         };
         let genre = std::iter::once(self.type_name.clone())
             .chain(names_for("genre").unwrap_or_default())
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         manga.author = names_for("author").map(|names| names.join(", "));
         manga.artist = names_for("artist").map(|names| names.join(", "));
-        manga.genre = Some(genre);
-        manga.genres = manga.effective_genres();
+        manga.genres = genre;
         manga.alt_titles = self.alter.iter().cloned().collect();
         manga.original_language =
             ext_common::metadata::comic_type_language(&self.type_name).map(str::to_owned);
@@ -391,7 +389,7 @@ mod tests {
             ]),
         ));
         let details = series(fields).to_details();
-        assert_eq!(details.genre.as_deref(), Some("Manhwa, Drama"));
+        assert_eq!(details.genres, ["Manhwa", "Drama"]);
         assert_eq!(details.author.as_deref(), Some("Wang"));
         assert_eq!(details.artist.as_deref(), Some("Mina"));
         assert_eq!(details.description, None);

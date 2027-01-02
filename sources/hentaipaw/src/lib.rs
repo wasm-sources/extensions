@@ -1,7 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-mod markdown;
 mod nextjs;
 mod query;
 
@@ -19,7 +18,6 @@ use serde_json::Map;
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::markdown::Description;
 use crate::nextjs::extract;
 use crate::query::query_encode;
 
@@ -183,16 +181,6 @@ fn joined(tags: &[(String, Vec<String>)], name: &str) -> Option<String> {
     if value.is_empty() { None } else { Some(value) }
 }
 
-fn details_description(tags: &[(String, Vec<String>)]) -> Option<String> {
-    let mut description = Description::default();
-    description.field("Parodies", tag(tags, "Parodies"));
-    description.field("Characters", tag(tags, "Characters"));
-    description.field("Groups", tag(tags, "Groups"));
-    description.field("Language", tag(tags, "Language"));
-    description.field("Category", tag(tags, "Category"));
-    description.build()
-}
-
 fn jsoup_text(element: ElementRef<'_>) -> String {
     let raw: String = element.text().collect();
     raw.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -323,8 +311,7 @@ impl Source for HentaiPaw {
                     })
                 })
                 .collect(),
-                description: details_description(&tags),
-                genre: joined(&tags, "Tags"),
+                description: None,
                 status: STATUS_COMPLETED,
                 update_strategy: UpdateStrategy::OnlyFetchOnce,
                 initialized: true,
@@ -456,18 +443,6 @@ mod tests {
                 ("Artists".to_owned(), Vec::new()),
                 ("Parodies".to_owned(), vec!["original".to_owned()]),
             ]
-        );
-    }
-
-    #[test]
-    fn description_skips_tags_the_site_does_not_send() {
-        let tags = vec![
-            ("Parodies".to_owned(), vec!["original".to_owned()]),
-            ("Language".to_owned(), vec!["日本語".to_owned()]),
-        ];
-        assert_eq!(
-            details_description(&tags),
-            Some("**Parodies:** original · **Language:** 日本語".to_owned())
         );
     }
 

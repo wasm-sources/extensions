@@ -295,23 +295,6 @@ impl Builder {
         self.add(text);
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines = Vec::new();
-        for title in titles {
-            let trimmed = title.trim();
-            if !trimmed.is_empty() && !seen.contains(&trimmed) {
-                seen.push(trimmed);
-                lines.push(format!("- {}", escape_markdown(trimmed)));
-            }
-        }
-        if !lines.is_empty() {
-            let mut out = format!("**{}:**\n", escape_markdown("Alternative Names"));
-            out.push_str(&lines.join("\n"));
-            self.add(Some(out));
-        }
-    }
-
     pub(crate) fn build(&self) -> Option<String> {
         let mut kept: Vec<&str> = Vec::new();
         for section in &self.sections {
@@ -329,10 +312,6 @@ impl Builder {
             Some(kept.join("\n\n"))
         }
     }
-}
-
-pub(crate) fn escape_markdown(text: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(text))
 }
 
 fn collapse_whitespace(input: &str) -> String {

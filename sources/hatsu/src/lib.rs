@@ -234,11 +234,9 @@ fn detail_manga(detail: &MangaDetailDto) -> SManga {
             .collect()
     });
     let description = MarkdownDescription::builder()
-        .rating(score)
         .info(type_label.as_deref())
         .separator()
         .description_html(detail.description.as_deref())
-        .alt_titles(alt_titles.iter().copied())
         .build();
     SManga {
         url: detail.slug.clone(),
@@ -258,7 +256,6 @@ fn detail_manga(detail: &MangaDetailDto) -> SManga {
             .into_iter()
             .flat_map(|m| m.genre.iter().map(|g| g.name.clone()))
             .collect(),
-        genre: metadata.map(|metadata| join(&metadata.genre)),
         status: match detail.status.as_deref() {
             Some("ONGOING") => 1,
             Some("COMPLETED") => 2,

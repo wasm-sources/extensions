@@ -181,12 +181,17 @@ fn parse_details(
                 .map_or_else(String::new, extra_src)
         });
     let author = select_info(brief, "作者：")?.or(select_info(brief, "社團：")?);
-    let genre = select_info(brief, "分類：")?;
+    let genres = select_info(brief, "分類：")?.map_or_default(|s| {
+        s.split(", ")
+            .filter(|v| !v.is_empty())
+            .map(str::to_owned)
+            .collect()
+    });
     Ok(SManga {
         url: url.to_owned(),
         title,
         author,
-        genre,
+        genres,
         thumbnail_url,
         ..SManga::default()
     })

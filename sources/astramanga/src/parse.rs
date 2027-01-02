@@ -83,7 +83,6 @@ pub(crate) fn to_smanga_details(title: &Title, media_url: &str) -> SManga {
                     })
             })
             .collect(),
-        genre: Some(genres.join(", ")),
         genres,
         status: parse_status(title.status.as_deref()),
         initialized: true,
@@ -93,25 +92,11 @@ pub(crate) fn to_smanga_details(title: &Title, media_url: &str) -> SManga {
 }
 
 fn description(title: &Title) -> String {
-    let mut out = String::new();
-    if let Some(secondary) = title.secondary_name.as_deref()
-        && !secondary.trim().is_empty()
-    {
-        let _formatted = writeln!(out, "Альт. название: {secondary}");
-    }
-    if let Some(names) = title.alternative_names.as_ref()
-        && !names.is_empty()
-    {
-        let _formatted = writeln!(out, "Другие названия: {}", names.join(", "));
-    }
-    if let Some(year) = title.year {
-        let _formatted = writeln!(out, "Год выпуска: {year}");
-    }
-    if !out.is_empty() {
-        out.push('\n');
-    }
-    out.push_str(title.description.as_deref().map_or("", str::trim));
-    out.trim().to_owned()
+    title
+        .description
+        .as_deref()
+        .map_or("", str::trim)
+        .to_owned()
 }
 
 fn genres(title: &Title) -> Vec<String> {
@@ -199,9 +184,6 @@ pub(crate) fn to_schapter(chapter: &Chapter, slug: &str, translator: Option<&str
             .map(str::to_owned)
             .collect(),
         chapter_number: number,
-        scanlator: translator
-            .filter(|value| !value.trim().is_empty())
-            .map(str::to_owned),
         date_upload: instant_millis(chapter.published_at.as_deref()),
         ..SChapter::default()
     }
@@ -231,10 +213,7 @@ mod tests {
             "year": 2021,
             "description": "  body  ",
         }));
-        assert_eq!(
-            description(&parsed),
-            "Альт. название: Alt\nДругие названия: A, B\nГод выпуска: 2021\n\nbody"
-        );
+        assert_eq!(description(&parsed), "body");
         assert_eq!(title(json!({"id":1,"slug":"s","name":"n"})).year, None);
         assert_eq!(
             description(&title(json!({"id":1,"slug":"s","name":"n"}))),
@@ -278,14 +257,14 @@ mod tests {
         let built = to_schapter(&plain, "slug", Some("Fourth Wall"));
         assert_eq!(built.url, "slug/176/7");
         assert_eq!(built.name, "Том 4 Глава 176");
-        assert_eq!(built.scanlator.as_deref(), Some("Fourth Wall"));
+        assert_eq!(built.scanlators, vec!["Fourth Wall"]);
         assert!((built.chapter_number - 176.0).abs() < f32::EPSILON);
 
         let extra = chapter(json!({"id": 1, "number": 12.5, "name": "Finale"}));
         let built = to_schapter(&extra, "slug", Some("  "));
         assert_eq!(built.url, "slug/12.5/1");
         assert_eq!(built.name, "Глава 12.5 — Finale");
-        assert_eq!(built.scanlator, None);
+        assert_eq!(built.scanlators, Vec::<String>::new());
     }
 
     #[test]

@@ -200,7 +200,7 @@ impl ChapterDto {
         {
             parts.push(title.to_owned());
         }
-        let name = format!("{}{}", if locked { "🔒 " } else { "" }, parts.join(": "));
+        let name = parts.join(": ");
         SChapter {
             url: format!("/ler/{}", self.slug),
             name,
@@ -209,6 +209,7 @@ impl ChapterDto {
             } else {
                 ext_common::api::ContentAccess::Open
             },
+            number: Some(number.to_string()),
             chapter_number: number as f32,
             scanlator: None,
             date_upload: parse_instant(
@@ -267,9 +268,9 @@ impl WorkDetailsDto {
             title: Some(self.titulo.clone()),
             thumbnail_url: self.capa_vertical_path.clone(),
             author: self.usuarios.as_ref().map(|author| author.nome.clone()),
-            description: markdown::description(self.descricao.as_deref(), &alt_titles),
+            description: markdown::description(self.descricao.as_deref()),
             alt_titles,
-            genre: (!genre.is_empty()).then(|| genre.join(", ")),
+            genres: genre,
             status: parse_status(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: true,
@@ -718,7 +719,7 @@ mod tests {
             prices,
         );
         let chapters = page.to_schapter_list(0);
-        assert_eq!(chapters.first().unwrap().name, "🔒 Capítulo 2");
+        assert_eq!(chapters.first().unwrap().name, "Capítulo 2");
         assert_eq!(chapters.get(1).unwrap().name, "Capítulo 1");
     }
 

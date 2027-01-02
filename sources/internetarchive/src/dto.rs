@@ -62,8 +62,7 @@ impl ItemDto {
         manga.url.clone_from(&metadata.identifier);
         manga.title = Some(metadata.title.clone());
         manga.author = joined(&strings(&metadata.creator));
-        manga.genre =
-            Some(distinct_subjects(&strings(&metadata.subject))).filter(|genre| !genre.is_empty());
+        manga.genres = distinct_subject_list(&strings(&metadata.subject));
         manga.thumbnail_url = Some(thumbnail_url(base_url, &metadata.identifier));
 
         let stars: Vec<i32> = self
@@ -103,12 +102,8 @@ impl ItemDto {
         })
         .collect();
         manga.description = MarkdownDescription::default()
-            .rating(average, 5, Some(stars.len()))
-            .info(&[metadata.date.as_deref(), language.as_deref()])
+            .info(&[language.as_deref()])
             .text(description_from_html(&description, base_url))
-            .field("Publisher", &strings(&metadata.publisher))
-            .field("Contributor", &strings(&metadata.contributor))
-            .field("Notes", &strings(&metadata.notes))
             .links(&[("License", metadata.licenseurl.as_deref())])
             .build();
         manga
@@ -129,7 +124,7 @@ impl ItemDto {
                 url: entry.url.clone(),
                 name: entry.name.clone(),
                 chapter_number: -1.0,
-                scanlator: scanlator_of(&entry.path),
+                scanlators: scanlator_of(&entry.path).into_iter().collect(),
                 date_upload: entry.date,
                 memo: Map::new(),
                 ..Default::default()
@@ -249,17 +244,17 @@ fn joined(values: &[String]) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
-fn distinct_subjects(values: &[String]) -> String {
-    let mut seen: Vec<&str> = Vec::new();
+fn distinct_subject_list(values: &[String]) -> Vec<String> {
+    let mut seen: Vec<String> = Vec::new();
     for subject in values {
         for part in subject.split(';') {
             let part = part.trim();
-            if !part.is_empty() && !seen.contains(&part) {
-                seen.push(part);
+            if !part.is_empty() && !seen.iter().any(|existing| existing == part) {
+                seen.push(part.to_owned());
             }
         }
     }
-    seen.join(", ")
+    seen
 }
 
 fn strings(values: &[Value]) -> Vec<String> {
@@ -444,7 +439,7 @@ mod tests {
         let value: Value = serde_json::from_str(r#"["a", "b"]"#).unwrap();
         let values = as_list(value);
         assert_eq!(strings(&values), vec!["a".to_owned(), "b".to_owned()]);
-        assert_eq!(distinct_subjects(&strings(&values)), "a, b");
+        assert_eq!(distinct_subject_list(&strings(&values)), vec!["a", "b"]);
     }
 
     #[test]

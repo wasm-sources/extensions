@@ -53,7 +53,6 @@ fn escape_backticks(input: &str) -> String {
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_inline: bool,
 }
 
 impl MarkdownDescription {
@@ -65,33 +64,6 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let formatted = value
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value)));
-        self.add_inline(formatted);
     }
 
     pub(crate) fn description(&mut self, text: Option<&str>) {
@@ -131,15 +103,9 @@ mod tests {
     }
 
     #[test]
-    fn joins_fields_on_one_line_after_a_description() {
+    fn builds_escaped_description() {
         let mut builder = MarkdownDescription::default();
-        builder.description(Some("Plain text"));
-        builder.field("Origin", Some("South Korea"));
-        builder.field("Color", Some(" "));
-        builder.field("Censorship", Some("Uncensored"));
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Plain text\n\n**Origin:** South Korea · **Censorship:** Uncensored")
-        );
+        builder.description(Some("Plain *text*"));
+        assert_eq!(builder.build().as_deref(), Some("Plain \\*text\\*"));
     }
 }

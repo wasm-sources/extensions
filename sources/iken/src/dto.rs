@@ -8,6 +8,7 @@ use ext_common::api::{
 };
 use ext_common::metadata::comic_type_language;
 use regex::Regex;
+#[cfg(test)]
 use scraper::{ElementRef, Html, Node};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -121,7 +122,8 @@ impl Manga {
                 .map(str::to_owned)
                 .into_iter()
                 .collect(),
-            genre: Some(self.genre_string()),
+            genre: None,
+            genres: self.genre_list(),
             original_language: self
                 .series_type
                 .as_deref()
@@ -134,19 +136,15 @@ impl Manga {
     }
 
     fn description(&self) -> String {
-        let mut out = String::new();
-        if let Some(content) = self.post_content.as_deref()
-            && !content.is_empty()
-        {
-            out.push_str(&jsoup_parse_text(&content.replace('\n', "<br>")));
+        let Some(content) = self.post_content.as_deref() else {
+            return String::new();
+        };
+        if content.is_empty() {
+            return String::new();
         }
-        if let Some(alt) = self.alternative_titles.as_deref()
-            && !alt.is_empty()
-        {
-            out.push_str("\n\nAlternative Names: ");
-            out.push_str(alt);
-        }
-        out.trim().to_owned()
+        ext_common::markdown::html_to_markdown(&content.replace('\n', "<br>"), "", false)
+            .trim()
+            .to_owned()
     }
 
     fn status_code(&self) -> i32 {
@@ -160,7 +158,7 @@ impl Manga {
         }
     }
 
-    fn genre_string(&self) -> String {
+    fn genre_list(&self) -> Vec<String> {
         let mut seen = HashSet::new();
         let mut out = Vec::new();
         let series_label = match self.series_type.as_deref() {
@@ -172,14 +170,14 @@ impl Manga {
         if let Some(label) = series_label
             && seen.insert(label)
         {
-            out.push(label);
+            out.push(label.to_owned());
         }
         for genre in &self.genres {
             if seen.insert(genre.name.as_str()) {
-                out.push(genre.name.as_str());
+                out.push(genre.name.clone());
             }
         }
-        out.join(", ")
+        out
     }
 }
 
@@ -269,6 +267,7 @@ impl Chapter {
                     aspect_ratio: 1.0,
                 }),
             memo,
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         })
     }
@@ -325,6 +324,7 @@ pub(crate) fn sort_pages(mut images: Vec<PageParseDto>, sort_by_filename: bool) 
         .collect()
 }
 
+#[cfg(test)]
 fn is_block_tag(name: &str) -> bool {
     matches!(
         name,
@@ -355,6 +355,7 @@ fn is_block_tag(name: &str) -> bool {
     )
 }
 
+#[cfg(test)]
 fn collect_jsoup_text(el: ElementRef<'_>, out: &mut String) {
     let block = is_block_tag(el.value().name());
     if block {
@@ -380,6 +381,7 @@ fn collect_jsoup_text(el: ElementRef<'_>, out: &mut String) {
     }
 }
 
+#[cfg(test)]
 #[must_use]
 pub(crate) fn jsoup_parse_text(html: &str) -> String {
     let doc = Html::parse_document(html);
@@ -498,11 +500,9 @@ mod tests {
         assert_eq!(smanga.title.as_deref(), Some("Test Title"));
         assert_eq!(smanga.author, None);
         assert_eq!(smanga.artist.as_deref(), Some("Artist A"));
-        assert_eq!(
-            smanga.description.as_deref(),
-            Some("Line one Line two\n\nAlternative Names: Alt One / Alt Two")
-        );
-        assert_eq!(smanga.genre.as_deref(), Some("Manhwa, Action"));
+        assert_eq!(smanga.description.as_deref(), Some("Line one\n\nLine two"));
+        assert_eq!(smanga.genre, None);
+        assert_eq!(smanga.genres, vec!["Manhwa", "Action"]);
         assert_eq!(smanga.status, STATUS_ONGOING);
     }
 }

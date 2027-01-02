@@ -316,12 +316,10 @@ fn parse_manga(doc: &Html, _base: &Url, response_url: &str) -> Result<MangaUpdat
     let tag_sel = parse_selector("span.tag a")?;
     let tag_count =
         Regex::new(r"\s*\([0-9,]+\)$").map_err(|error| SourceError::Other(error.to_string()))?;
-    let genre = table
+    let genres: Vec<String> = table
         .select(&tag_sel)
         .map(|tag| tag_count.replace(&jsoup_text(tag), "").into_owned())
-        .collect::<Vec<_>>()
-        .join(", ");
-    let genre = if genre.is_empty() { None } else { Some(genre) };
+        .collect();
 
     let thumbnail_url = doc
         .select(&parse_selector("figure.image img")?)
@@ -348,7 +346,7 @@ fn parse_manga(doc: &Html, _base: &Url, response_url: &str) -> Result<MangaUpdat
         artist: Some(artist),
         author: Some(author),
         description: Some(parse_description(table)),
-        genre,
+        genres,
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         thumbnail_url,

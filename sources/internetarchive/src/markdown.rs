@@ -1,5 +1,3 @@
-use std::fmt::Write as _;
-
 use scraper::{ElementRef, Html, Node, Selector};
 use url::Url;
 
@@ -475,20 +473,6 @@ impl MarkdownDescription {
     }
 
     #[must_use]
-    pub(crate) fn rating(mut self, rating: Option<f64>, max: i32, votes: Option<usize>) -> Self {
-        let Some(value) = rating.filter(|value| value.is_finite()) else {
-            return self;
-        };
-        let mut text = format!("{} {}", rating_stars(value, max), trimmed_number(value));
-        if let Some(count) = votes {
-            let _formatted = write!(text, " ({count})");
-        }
-        self = self.add(Some(text));
-        self.last_is_rating = true;
-        self
-    }
-
-    #[must_use]
     pub(crate) fn info(self, facts: &[Option<&str>]) -> Self {
         let parts: Vec<String> = facts
             .iter()
@@ -502,24 +486,6 @@ impl MarkdownDescription {
     #[must_use]
     pub(crate) fn description(self, element: Option<ElementRef<'_>>, base: Option<&Url>) -> Self {
         self.add(element.map(|element| to_markdown(element, base)))
-    }
-
-    #[must_use]
-    pub(crate) fn field(self, label: &str, values: &[String]) -> Self {
-        let joined = values
-            .iter()
-            .filter(|value| !value.trim().is_empty())
-            .map(|value| value.trim())
-            .collect::<Vec<_>>()
-            .join(", ");
-        let text = (!joined.is_empty()).then(|| {
-            format!(
-                "**{}:** {}",
-                escape_markdown(label),
-                escape_markdown(&joined)
-            )
-        });
-        self.add_inline(text)
     }
 
     #[must_use]
@@ -549,35 +515,6 @@ impl MarkdownDescription {
         let text = self.sections.join("\n\n");
         (!text.is_empty()).then_some(text)
     }
-}
-
-fn trimmed_number(value: f64) -> String {
-    let mut text = format!("{value:.2}");
-    while text.ends_with('0') {
-        text.pop();
-    }
-    if text.ends_with('.') {
-        text.pop();
-    }
-    text
-}
-
-fn rating_stars(rating: f64, max: i32) -> String {
-    let halves = (rating * 10.0 / f64::from(max) - 0.5)
-        .ceil()
-        .clamp(0.0, 10.0);
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10"
-    )]
-    let halves = halves as i32;
-    let mut stars = "★".repeat(usize::try_from(halves / 2).unwrap_or(0));
-    if halves % 2 == 1 {
-        stars.push('✬');
-    }
-    stars.push_str(&"☆".repeat(usize::try_from(5 - (halves + 1) / 2).unwrap_or(0)));
-    stars
 }
 
 fn escape_markdown(text: &str) -> String {

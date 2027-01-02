@@ -2,8 +2,6 @@ use chrono::DateTime;
 use ext_common::api::{SChapter, SManga};
 use serde::Deserialize;
 
-use crate::markdown::Description;
-
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct BrowseDto {
@@ -79,14 +77,6 @@ pub(crate) struct MangaDetailsDto {
 impl MangaDetailsDto {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
-        let mut description = Description::default();
-        description.description(self.description.as_deref());
-        description.alt_titles(
-            self.alternative_name
-                .as_deref()
-                .map_or_else(Vec::new, |name| name.split(", ").collect::<Vec<_>>()),
-        );
-        let genre = self.genres.join(", ");
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
@@ -100,8 +90,12 @@ impl MangaDetailsDto {
                 .into_iter()
                 .flat_map(|v| v.split(", ").map(str::to_owned))
                 .collect(),
-            description: description.build(),
-            genre: (!genre.is_empty()).then_some(genre),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|text| !text.is_empty())
+                .map(str::to_owned),
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
                 Some("ongoing") => 1,
                 Some("completed") => 2,
@@ -199,12 +193,9 @@ mod tests {
         assert_eq!(manga.url, "all-or-nothing");
         assert_eq!(manga.author, None);
         assert_eq!(manga.artist, None);
-        assert_eq!(manga.genre.as_deref(), Some("Adult, Mature"));
+        assert_eq!(manga.genres, vec!["Adult", "Mature"]);
         assert_eq!(manga.status, 1);
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Summary\n\n**Alternative Names:**\n- 못먹어도")
-        );
+        assert_eq!(manga.description.as_deref(), Some("Summary"));
         Ok(())
     }
 

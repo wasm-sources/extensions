@@ -233,14 +233,11 @@ impl MangaDetailDto {
                         })
                 })
                 .collect(),
-            genre: Some(
-                self.tags
-                    .iter()
-                    .map(|tag| tag.name.clone())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            ),
-            description: self.full_description.as_deref().and_then(to_plain_text),
+            description: self.full_description.as_deref().and_then(|html| {
+                let mut md = ext_common::markdown::MarkdownDescription::default();
+                md.description_html(html, "https://cuutruyen.net", false);
+                md.build()
+            }),
             status: self.status(),
             initialized: true,
             ..SManga::default()
@@ -273,31 +270,6 @@ impl MangaDetailDto {
     }
 }
 
-pub(crate) fn to_plain_text(html: &str) -> Option<String> {
-    let fragment = scraper::Html::parse_fragment(html);
-    let mut text = String::new();
-    append_whole_text(fragment.root_element(), &mut text);
-    (!text.is_empty()).then_some(text)
-}
-
-fn append_whole_text(el: scraper::ElementRef<'_>, out: &mut String) {
-    for child in el.children() {
-        match child.value() {
-            scraper::Node::Text(text) => out.push_str(&text.text),
-            scraper::Node::Element(element) if element.name() == "br" => out.push('\n'),
-            scraper::Node::Document
-            | scraper::Node::Fragment
-            | scraper::Node::Doctype(_)
-            | scraper::Node::Comment(_)
-            | scraper::Node::Element(_)
-            | scraper::Node::ProcessingInstruction(_) => {}
-        }
-        if let Some(child_el) = scraper::ElementRef::wrap(child) {
-            append_whole_text(child_el, out);
-        }
-    }
-}
-
 impl ChapterDto {
     pub(crate) fn sort_order(&self) -> i64 {
         self.order.unwrap_or(self.id)
@@ -312,6 +284,7 @@ impl ChapterDto {
         memo.insert("mangaId".to_owned(), Value::String(manga_id.to_owned()));
         SChapter {
             url: self.id.to_string(),
+            chapter_number: self.number.parse::<f32>().unwrap_or(-1.0),
             number: Some(ext_common::metadata::chapter_number_string(
                 self.number.parse::<f64>().unwrap_or(f64::NAN),
             )),
@@ -364,19 +337,6 @@ mod tests {
             normalize_storage_url("https://storage-bravo.cuutruyen.net/file/a.jpg"),
             "https://storage-bravo.cuutruyen.net/file/a.jpg"
         );
-    }
-
-    #[test]
-    fn descriptions_keep_the_whole_text_with_breaks_as_newlines() {
-        assert_eq!(
-            to_plain_text("<p>first</p><p>second<br>third</p>").as_deref(),
-            Some(
-                "firstsecond
-third"
-            )
-        );
-        assert_eq!(to_plain_text(""), None);
-        assert_eq!(to_plain_text("<p></p>"), None);
     }
 
     #[test]

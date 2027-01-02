@@ -20,7 +20,7 @@ use serde_json::{Map, Value};
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::markdown::{element_to_markdown, escape_markdown};
+use crate::markdown::element_to_markdown;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -323,7 +323,6 @@ impl Kanman {
                 })
                 .into_iter()
                 .collect(),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
             genres,
             description: description(intro, &base),
             status: match meta("novel:status").as_deref() {
@@ -355,12 +354,10 @@ impl Kanman {
                 .next()
                 .ok_or_else(|| SourceError::Other("Missing chapter name".to_owned()))?;
             let mut memo = Map::new();
-            let prefix = if is_locked {
+            if is_locked {
                 memo.insert(LOCKED_MEMO.to_owned(), Value::from(true));
-                "🔒 "
-            } else {
-                ""
-            };
+            }
+            let prefix = "";
             chapters.push(SChapter {
                 url: href.path().to_owned(),
                 name: format!("{prefix}{}", jsoup_text(name)),
@@ -430,14 +427,7 @@ fn description(intro: Option<ElementRef<'_>>, base: &Url) -> Option<String> {
             sections.push(text);
         }
     }
-    if let Ok(update_selector) = Selector::parse(".update-date")
-        && let Some(update) = intro.select(&update_selector).next()
-    {
-        let text = jsoup_text(update);
-        if !text.is_empty() {
-            sections.push(format!("**更新:** {}", escape_markdown(&text)));
-        }
-    }
+
     let joined = sections.join("\n\n");
     (!joined.trim().is_empty()).then_some(joined)
 }

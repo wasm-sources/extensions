@@ -162,11 +162,8 @@ impl MangaDto {
         if let Some(rels) = &self.relationships {
             all_genres.extend(rels.iter().map(|n| n.name.as_str()));
         }
-        manga.genre = if all_genres.is_empty() {
-            None
-        } else {
-            Some(all_genres.join(", "))
-        };
+        manga.genre = None;
+        manga.genres = all_genres.into_iter().map(str::to_owned).collect();
 
         manga.status = match self.status.as_deref() {
             Some("ongoing" | "onhold") => 1,
@@ -187,14 +184,9 @@ impl MangaDto {
             manga.alt_titles = vec![alt.to_owned()];
         }
         let parts: Vec<String> = [
-            ("Alternative Title", self.alternative_title.as_deref()),
-            ("Groups", groups_str.as_deref()),
             ("Description", self.description.as_deref()),
-            ("Pages", pages_str.as_deref()),
             ("Category", self.category.as_ref().map(|c| c.name.as_str())),
             ("Language", self.language.as_ref().map(|l| l.name.as_str())),
-            ("Parodies", parodies_str.as_deref()),
-            ("Characters", characters_str.as_deref()),
         ]
         .into_iter()
         .filter_map(|(label, val)| {

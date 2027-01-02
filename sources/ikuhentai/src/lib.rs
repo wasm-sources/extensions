@@ -143,11 +143,11 @@ impl Ikuhentai {
 
         let author = html::elements_text(info.select(&author_selector));
         let artist = html::elements_text(info.select(&artist_selector));
-        let genre = info
+        let genres: Vec<String> = info
             .select(&genre_selector)
             .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
+            .filter(|g| !g.is_empty())
+            .collect();
         let status_text = info
             .select(&item_selector)
             .find(|item| {
@@ -167,7 +167,7 @@ impl Ikuhentai {
             title: manga.title.clone(),
             author: Some(author),
             artist: Some(artist),
-            genre: Some(genre),
+            genres,
             status: parse_status(&status_text),
             description: Some(description),
             thumbnail_url,

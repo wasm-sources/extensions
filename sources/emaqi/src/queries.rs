@@ -21,35 +21,24 @@ pub(crate) const SERIES_QUERY: &str = r"query FetchHomeSection($slug: String!, $
   }
 }";
 
-pub(crate) const SEARCH_QUERY: &str = r"query Search($input: SearchInput!) {
-  search(input: $input) {
-    comicId
-    slug
-    title
-    cover {
-      url
+pub(crate) const SEARCH_QUERY: &str = r"query SearchResultComics($input: SearchInput!) {
+  searchComics(input: $input) {
+    comics {
+      comicId
+      slug
+      title
+      cover {
+        url
+      }
     }
+    hasNextPage
   }
 }";
 
 pub(crate) const COMIC_QUERY: &str = r"query FetchComicData($comicId: String!) {
   comicVolumes(comicId: $comicId) {
     comic {
-      slug
-      title
-      synopsis
-      rating
-      creators
-      publisher
-      completed
-      cover {
-        url
-      }
-      genres {
-        ... on Tag {
-          name
-        }
-      }
+      ...ComicDetails
     }
     volumes {
       comicId
@@ -57,6 +46,9 @@ pub(crate) const COMIC_QUERY: &str = r"query FetchComicData($comicId: String!) {
       eisbn
       slug
       name
+      cover {
+        url
+      }
       trialPage
       purchased
       free
@@ -67,10 +59,35 @@ pub(crate) const COMIC_QUERY: &str = r"query FetchComicData($comicId: String!) {
   chapters(comicId: $comicId) {
     comicId
     chapterNumber
+    linkVolumeNumber
     name
+    cover {
+      url
+    }
     purchased
     free
     releasesAt
+  }
+}
+fragment ComicDetails on Comic {
+  comicId
+  slug
+  title
+  titleJa
+  titleSearchLatin
+  synopsis
+  rating
+  creators
+  publisher
+  completed
+  totalLikes
+  cover {
+    url
+  }
+  genres {
+    ... on Tag {
+      name
+    }
   }
 }";
 

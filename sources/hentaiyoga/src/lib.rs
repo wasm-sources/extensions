@@ -248,7 +248,7 @@ fn parse_details(
     let description_sel = selector(".manga-description")?;
     let description = doc.select(&description_sel).next().map(jsoup_text);
     let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+
     let status = parse_status(doc)?;
     let mut extra_info = Vec::new();
     for label in ["Color", "Censorship", "Origin"] {
@@ -261,9 +261,7 @@ fn parse_details(
     }
     let mut builder = MarkdownDescription::default();
     builder.description(description.as_deref());
-    builder.field("Origin", info_value(doc, "Origin")?.as_deref());
-    builder.field("Color", info_value(doc, "Color")?.as_deref());
-    builder.field("Censorship", info_value(doc, "Censorship")?.as_deref());
+
     let update_strategy = if status == 2 || (path.starts_with("/manga/") && chapter_count == 1) {
         UpdateStrategy::OnlyFetchOnce
     } else {
@@ -278,7 +276,6 @@ fn parse_details(
             .map(|img| abs_url(base, img, "src")),
         author: info_value(doc, "author")?,
         artist: info_value(doc, "artist")?,
-        genre,
         status,
         genres,
         extra_info,

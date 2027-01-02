@@ -558,7 +558,7 @@ async fn genres_appear_on_reset() {
     let tape = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../record/ikiru/id/tape");
     let source = Ikiru::new("id", Net::Tape(tape), Arc::new(|| 0));
     source
-        .set_preference(0, PrefValue::Text("https://v1.ikiru.wtf".into()))
+        .set_preference(0, PrefValue::Text("https://v1.ikiru.ws".into()))
         .await
         .unwrap();
     assert!(matches!(

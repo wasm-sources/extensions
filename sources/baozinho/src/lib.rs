@@ -55,7 +55,7 @@ impl Preferences {
             Preference::SwitchPreference {
                 key: Some("hide_paid_chapters".into()),
                 title: Some("Ocultar capítulos pagos".into()),
-                summary: Some("Esconde da lista os capítulos com 🔒 que a sua conta não liberou. Vale a partir da próxima atualização da obra.".into()),
+                summary: Some("Esconde da lista os capítulos pagos que a sua conta não liberou. Vale a partir da próxima atualização da obra.".into()),
                 visible: true,
                 enabled: true,
                 current_value: Some(self.hide_paid),
@@ -273,9 +273,13 @@ impl Source for Baozinho {
             (Some(work), chapters)
         };
         if let Some(work) = work {
-            manga = work.into_manga();
+            if fetch_details {
+                manga = work.into_manga();
+                manga.initialized = true;
+            } else {
+                manga.memo = work.into_manga().memo;
+            }
         }
-        manga.initialized = true;
         Ok(MangaUpdate {
             manga,
             chapters,

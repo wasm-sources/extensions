@@ -117,6 +117,7 @@ impl Mangago {
             .lock()
             .is_ok_and(|prefs| prefs.remove_title_version);
         let mut manga = empty_manga();
+        manga.title = Some(String::new());
         if let Some(title) = doc.select(&selector(".w-title h1")?).next().map(jsoup_text) {
             manga.title = Some(if remove_version {
                 TITLE_VERSION.as_ref().map_or_else(
@@ -158,12 +159,11 @@ impl Mangago {
             });
         let (released, alt_names) = Self::apply_info_rows(&mut manga, info)?;
         let mut description = MarkdownDescription::default();
-        description.rating(rating, votes);
-        description.field("Released", released.as_deref());
         description.description(summary.as_deref());
-        description.alt_titles(&alt_names);
-        manga.alt_titles = alt_names;
-        manga.genres = manga.effective_genres();
+        manga.alt_titles = alt_names
+            .into_iter()
+            .filter(|v| !v.trim().is_empty())
+            .collect();
         manga.rating = rating.and_then(|v| {
             ext_common::metadata::rating_from_scale(
                 v,
@@ -240,13 +240,7 @@ impl Mangago {
                         });
                 }
                 "genre(s):" => {
-                    manga.genre = Some(
-                        element
-                            .select(&links)
-                            .map(jsoup_text)
-                            .collect::<Vec<_>>()
-                            .join(", "),
-                    );
+                    manga.genres = element.select(&links).map(jsoup_text).collect();
                 }
                 _ => {}
             }
@@ -305,8 +299,8 @@ impl Mangago {
                 url: stable_chapter_id(date, &name, scanlator.as_deref()),
                 name,
                 chapter_number: -1.0,
-                scanlators: vec![scanlator.clone().unwrap_or_else(|| "Unknown".to_owned())],
-                scanlator: Some(scanlator.unwrap_or_else(|| "Unknown".to_owned())),
+                scanlators: vec![scanlator.unwrap_or_else(|| "Unknown".to_owned())],
+                scanlator: None,
                 date_upload: date,
                 memo,
                 ..Default::default()
@@ -727,15 +721,24 @@ impl Source for Mangago {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let url = format!("{BASE_URL}{}", manga.url);
         let (doc, response_url) = self.fetch_doc(&url).await?;
-        let mut details = self.parse_details(&doc, &response_url)?;
-        details.initialized = true;
-        let chapters = self.parse_chapters(&doc, &response_url)?;
+        let details = if fetch_details {
+            let mut details = self.parse_details(&doc, &response_url)?;
+            details.initialized = true;
+            details
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            self.parse_chapters(&doc, &response_url)?
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga: details,
             chapters,

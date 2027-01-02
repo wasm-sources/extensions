@@ -197,7 +197,7 @@ impl Source for DaoMeoDen {
         let Some(id) = manga_id(&manga) else {
             return Ok(MangaUpdate {
                 manga: SManga {
-                    initialized: true,
+                    initialized: fetch_details || manga.initialized,
                     ..manga
                 },
                 chapters,
@@ -205,7 +205,9 @@ impl Source for DaoMeoDen {
             });
         };
         let details = if fetch_details {
-            self.detail(id).await?.into_smanga(&manga.url)
+            let mut updated = self.detail(id).await?.into_smanga(&manga.url);
+            updated.initialized = true;
+            updated
         } else {
             manga
         };
@@ -215,10 +217,7 @@ impl Source for DaoMeoDen {
             chapters
         };
         Ok(MangaUpdate {
-            manga: SManga {
-                initialized: true,
-                ..details
-            },
+            manga: details,
             chapters: updated_chapters,
             related: None,
         })

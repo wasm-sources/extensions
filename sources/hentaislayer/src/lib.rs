@@ -215,7 +215,8 @@ impl Source for HentaiSlayer {
         let (text, base) = self.fetch(format!("{BASE_URL}{}", manga.url)).await?;
         let origin = base.to_string();
         let now = (self.now)();
-        let series = parse::series(&text, &base, now)?;
+        let mut series = parse::series(&text, &base, now)?;
+        series.manga.url = manga.url;
         let mut chapters = series.chapters;
         let mut more = series.more;
         let mut number = 1;

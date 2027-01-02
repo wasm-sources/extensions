@@ -190,6 +190,9 @@ fn chapter(number: i32, slug: &str) -> SChapter {
         url: format!("/{slug}/{number}"),
         name: format!("Chapter {number}"),
         chapter_number: number as f32,
+        number: Some(ext_common::metadata::chapter_number_string(f64::from(
+            number,
+        ))),
         ..SChapter::default()
     }
 }

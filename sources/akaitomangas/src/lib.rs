@@ -306,7 +306,9 @@ fn details_from(dto: MangaPageDto) -> SManga {
         author: details.author,
         artist: details.artist,
         description: details.description,
-        genre: details.genre,
+        genres: details
+            .genre
+            .map_or_default(|g| g.split(", ").map(str::to_owned).collect()),
         status: details.status,
         initialized: true,
         ..SManga::default()
@@ -476,15 +478,24 @@ impl Source for AkaitoMangas {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let manga_url = manga.url.clone();
         let dto = self.manga_page(&manga_url).await?;
-        let chapters = chapters_from(&dto, &manga_url);
+        let chapters = if fetch_chapters {
+            chapters_from(&dto, &manga_url)
+        } else {
+            chapters
+        };
+        let manga = if fetch_details {
+            details_from(dto)
+        } else {
+            manga
+        };
         Ok(MangaUpdate {
-            manga: details_from(dto),
+            manga,
             chapters,
             related: None,
         })

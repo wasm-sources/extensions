@@ -950,23 +950,29 @@ impl Source for Kemono {
         }
 
         let mut updated_manga = if fetch_details {
-            self.fetch_creator_details(&manga, service, user).await?
+            let mut detailed = self.fetch_creator_details(&manga, service, user).await?;
+            detailed.initialized = true;
+            detailed
         } else {
             manga.clone()
         };
-        updated_manga.initialized = true;
 
         let updated_chapters = if fetch_chapters {
             let (new_chapters, fetched_pages) = self
                 .fetch_chapter_list(&manga, service, user, &chapters, &prefs)
                 .await?;
-            if let Some(pages) = fetched_pages {
+            if let Some(pages) = fetched_pages
+                && !new_chapters.is_empty()
+            {
                 updated_manga
                     .memo
                     .insert(FETCHED_PAGES_MEMO.to_owned(), Value::from(pages));
                 updated_manga
                     .memo
                     .insert(FETCHED_DATE_MEMO.to_owned(), Value::from(prefs.post_date));
+                updated_manga
+                    .memo
+                    .insert("fetchedVersion".to_owned(), Value::from(2_i32));
             }
             new_chapters
         } else {

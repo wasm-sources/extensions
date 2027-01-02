@@ -325,7 +325,11 @@ fn parse_date(value: Option<&str>) -> i64 {
         .filter(|text| !text.is_empty())
         .and_then(|text| NaiveDate::parse_from_str(text, "%Y-%m-%d").ok())
         .and_then(|date| date.and_hms_opt(0, 0, 0))
-        .and_then(|naive| Local.from_local_datetime(&naive).earliest())
+        .and_then(|naive| {
+            chrono::FixedOffset::east_opt(8 * 3600)?
+                .from_local_datetime(&naive)
+                .single()
+        })
         .map_or(0, |date| date.timestamp_millis())
 }
 
@@ -535,16 +539,25 @@ fn manga_details(document: &Html) -> Result<SManga, SourceError> {
                 .map(own_text)
         })
         .or_else(|| author.clone());
-    let genre = Some(header.map_or_default(|header| {
+    let genres: Vec<String> = header.map_or_default(|header| {
         header
             .select(genre_selector)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ")
-    }));
+            .flat_map(|el| {
+                jsoup_text(el)
+                    .split(' ')
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>()
+            })
+            .collect()
+    });
     let description = aside
         .and_then(|aside| aside.select(summary_selector).next())
-        .map(jsoup_text);
+        .and_then(|el| {
+            let mut md = ext_common::markdown::MarkdownDescription::default();
+            md.description_html(&el.inner_html(), BASE_URL, false);
+            md.build()
+        });
     let thumbnail_url = document
         .select(body_selector)
         .next()
@@ -565,7 +578,7 @@ fn manga_details(document: &Html) -> Result<SManga, SourceError> {
         title: Some(title),
         author,
         artist,
-        genre,
+        genres,
         description,
         status: status(aside)?,
         thumbnail_url,
@@ -776,9 +789,8 @@ mod tests {
 
     #[test]
     fn dates_are_the_start_of_the_local_day() {
-        let expected = Local
-            .with_ymd_and_hms(2025, 11, 16, 0, 0, 0)
-            .earliest()
+        let expected = chrono::FixedOffset::east_opt(8 * 3600)
+            .and_then(|tz| tz.with_ymd_and_hms(2025, 11, 16, 0, 0, 0).single())
             .map(|date| date.timestamp_millis());
         assert_eq!(Some(parse_date(Some(" 2025-11-16 "))), expected);
         assert_eq!(parse_date(Some("16/11/2025")), 0);

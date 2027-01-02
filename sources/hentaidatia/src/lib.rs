@@ -187,14 +187,12 @@ fn escape_markdown(text: &str) -> String {
 
 struct MarkdownDescription {
     sections: Vec<String>,
-    last_inline: bool,
 }
 
 impl MarkdownDescription {
     fn new() -> Self {
         Self {
             sections: Vec::new(),
-            last_inline: false,
         }
     }
 
@@ -203,22 +201,6 @@ impl MarkdownDescription {
             return;
         };
         self.sections.push(section);
-        self.last_inline = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text.filter(|text| !text.trim().is_empty()) else {
-            return;
-        };
-        if self.last_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_inline = true;
     }
 
     fn description(&mut self, element: Option<ElementRef<'_>>) {
@@ -226,14 +208,6 @@ impl MarkdownDescription {
             element
                 .map(jsoup_text)
                 .map(|text| escape_markdown(text.trim())),
-        );
-    }
-
-    fn field(&mut self, label: &str, value: Option<&str>) {
-        let value = value.map(str::trim).filter(|value| !value.is_empty());
-        self.add_inline(
-            value
-                .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value))),
         );
     }
 
@@ -341,18 +315,14 @@ fn apply_details(manga: &mut SManga, document: &Html, base: &Url) -> Result<(), 
         .map(|image| original_image_url(base, image));
     let author = post_item(document, "Autor")?.join(", ");
     manga.author = (!author.is_empty()).then_some(author);
-    let mut genre = post_item(document, "Categorias")?;
-    genre.extend(post_item(document, "Tags")?);
-    let genre = genre.join(", ");
-    manga.genre = (!genre.is_empty()).then_some(genre);
+    let mut genres = post_item(document, "Categorias")?;
+    genres.extend(post_item(document, "Tags")?);
+    manga.genres = genres;
     let mut description = MarkdownDescription::new();
     description.description(document.select(&selector(".post-texto > p")?).next());
     let original = original_title(document)?;
-    description.field("Título original", original.as_deref());
     let parody = post_item(document, "Paródia")?.join(", ");
-    description.field("Paródia", Some(&parody));
     let translator = post_item(document, "Tradutor")?.join(", ");
-    description.field("Tradutor", Some(&translator));
     manga.alt_titles = original.into_iter().collect();
     manga.extra_info = [("Paródia", Some(parody)), ("Tradutor", Some(translator))]
         .into_iter()
@@ -578,18 +548,6 @@ mod tests {
         assert_eq!(
             regex.replace_all("https://x/a-001.webp", "$1").into_owned(),
             "https://x/a-001.webp"
-        );
-    }
-
-    #[test]
-    fn fields_merge_on_one_line_but_stay_apart_from_descriptions() {
-        let mut description = MarkdownDescription::new();
-        description.add(Some("A [plot]".to_owned()));
-        description.field("Paródia", Some("Original"));
-        description.field("Tradutor", Some("HQ"));
-        assert_eq!(
-            description.build().as_deref(),
-            Some("A [plot]\n\n**Paródia:** Original · **Tradutor:** HQ")
         );
     }
 

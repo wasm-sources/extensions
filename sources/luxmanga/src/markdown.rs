@@ -60,28 +60,6 @@ impl MarkdownDescription {
         self.add(text.map(|value| escape_markdown(value.trim())));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen: Vec<&str> = Vec::new();
-        let mut lines: Vec<String> = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if title.is_empty() || seen.contains(&title) {
-                continue;
-            }
-            seen.push(title);
-            lines.push(escape_markdown(title));
-        }
-        if lines.is_empty() {
-            return;
-        }
-        let mut list = format!("**{}:**", escape_markdown(label));
-        for line in lines {
-            list.push_str("\n- ");
-            list.push_str(&line);
-        }
-        self.add(Some(list));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join("\n\n");
         (!joined.is_empty()).then_some(joined)

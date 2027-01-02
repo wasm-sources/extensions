@@ -278,10 +278,10 @@ pub(crate) fn parse_details(
     } else {
         find_div_meta(doc, "Type")?.map(jsoup_text)
     };
-    let genre = collect_genres(doc, type_text.as_deref(), is_livewire)?;
+    let genres = collect_genres(doc, type_text.as_deref(), is_livewire)?;
     let desc_sel = parse_selector("#expand_content p")?;
     let alt_titles = collect_alt_titles(doc, is_livewire)?;
-    let description = build_description(doc.select(&desc_sel).next(), base, false, &alt_titles);
+    let description = build_description(doc.select(&desc_sel).next(), base, false, &[]);
     let main_title = title.trim().to_owned();
     let mut cleaned_alts = Vec::new();
     for alt in alt_titles {
@@ -301,7 +301,8 @@ pub(crate) fn parse_details(
         status: parse_status(status_el),
         author,
         artist,
-        genre: Some(genre),
+        genre: None,
+        genres,
         description,
         alt_titles: cleaned_alts,
         original_language: type_text
@@ -352,7 +353,7 @@ fn collect_genres(
     doc: &Html,
     type_text: Option<&str>,
     is_livewire: bool,
-) -> Result<String, SourceError> {
+) -> Result<Vec<String>, SourceError> {
     let mut items = Vec::new();
     if let Some(t) = type_text {
         let mut chars = t.chars();
@@ -388,7 +389,7 @@ fn collect_genres(
             }
         }
     }
-    Ok(items.join(", "))
+    Ok(items)
 }
 
 fn collect_alt_titles(doc: &Html, is_livewire: bool) -> Result<Vec<String>, SourceError> {
@@ -482,6 +483,7 @@ pub(crate) fn parse_chapters(
             url: strip_domain(&abs_url(base, link, "href")),
             name,
             date_upload,
+            number: Some("nan".to_owned()),
             thumbnail,
             ..SChapter::default()
         });

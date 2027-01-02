@@ -234,16 +234,16 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
             .next()
             .map_or_else(String::new, jsoup_text);
         let genres: Vec<String> = hero.select(&chip_sel).map(jsoup_text).collect();
-        let genre = (!genres.is_empty()).then(|| genres.join(", "));
+
         let thumbnail_url = hero
             .select(&cover_sel)
             .next()
             .map(|img| image_attr(base, img));
         return Ok(SManga {
+            title: Some(String::new()),
             description: doc.select(&desc_sel).next().map(jsoup_text),
             thumbnail_url,
             author,
-            genre,
             genres,
             status: parse_status(&status),
             ..SManga::default()
@@ -263,13 +263,13 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let status = series
         .and_then(|series| info_dd(series, "Status:"))
         .map_or_else(String::new, jsoup_text);
-    let genre = series
+    let genres = series
         .and_then(|series| info_dd(series, "Genres:"))
         .and_then(|dd| {
             let sel = Selector::parse("a").ok()?;
-            let names: Vec<String> = dd.select(&sel).map(jsoup_text).collect();
-            (!names.is_empty()).then(|| names.join(", "))
-        });
+            Some(dd.select(&sel).map(jsoup_text).collect())
+        })
+        .unwrap_or_default();
     let thumbnail_url = series
         .and_then(|series| {
             let sel = Selector::parse("img").ok()?;
@@ -277,10 +277,11 @@ fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         })
         .map(|img| image_attr(base, img));
     Ok(SManga {
+        title: Some(String::new()),
         description: info.select(&description_sel).next().map(jsoup_text),
         thumbnail_url,
         author,
-        genre,
+        genres,
         status: parse_status(&status),
         ..SManga::default()
     })

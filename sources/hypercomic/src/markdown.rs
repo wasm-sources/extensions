@@ -1,6 +1,5 @@
 pub(crate) struct Builder {
     sections: Vec<String>,
-    last_is_inline: bool,
 }
 
 impl Builder {
@@ -8,7 +7,6 @@ impl Builder {
     pub(crate) const fn new() -> Self {
         Self {
             sections: Vec::new(),
-            last_is_inline: false,
         }
     }
 
@@ -19,26 +17,6 @@ impl Builder {
             .map(escape_markdown);
         if let Some(text) = text {
             self.sections.push(text);
-            self.last_is_inline = false;
-        }
-        self
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
-        let text = value
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-            .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value)));
-        if let Some(text) = text {
-            if self.last_is_inline {
-                if let Some(last) = self.sections.last_mut() {
-                    last.push_str(" · ");
-                    last.push_str(&text);
-                }
-            } else {
-                self.sections.push(text);
-            }
-            self.last_is_inline = true;
         }
         self
     }
@@ -137,24 +115,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_description_and_a_field_are_separate_sections() {
+    fn description_builds_a_section() {
         let mut builder = Builder::new();
-        builder
-            .description(Some("A synopsis."))
-            .field("Publisher", Some("MSTORYHUB"));
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("A synopsis.\n\n**Publisher:** MSTORYHUB")
-        );
-    }
-
-    #[test]
-    fn a_field_alone_is_one_section() {
-        let mut builder = Builder::new();
-        builder
-            .description(Some("  "))
-            .field("Publisher", Some("X"));
-        assert_eq!(builder.build().as_deref(), Some("**Publisher:** X"));
+        builder.description(Some("A synopsis."));
+        assert_eq!(builder.build().as_deref(), Some("A synopsis."));
     }
 
     #[test]

@@ -427,8 +427,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     let genre = genre_names
         .into_iter()
         .filter(|name| !name.is_empty())
-        .collect::<Vec<_>>()
-        .join(", ");
+        .collect::<Vec<_>>();
     let status_slug = classes
         .iter()
         .find_map(|class| class.strip_prefix("manga-status-"));
@@ -442,7 +441,7 @@ fn parse_manga_details(doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         stats: metadata.stats,
         alt_titles: metadata.alt_titles,
         extra_info: metadata.extra_info,
-        genre: (!genre.is_empty()).then_some(genre),
+        genres: genre,
         status: parse_status(status_slug),
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -497,25 +496,8 @@ fn build_description(doc: &Html, article: Option<ElementRef<'_>>) -> SManga {
         followers: followers.as_deref().and_then(parse_count),
         likes: None,
     };
-    let mut parts = Vec::new();
-    if let Some(synopsis) = synopsis {
-        parts.push(synopsis);
-    }
-    if let Some(value) = lookup("Alternative") {
-        parts.push(format!("Alternative: {value}"));
-    }
-    if let Some(value) = lookup("Realized in") {
-        parts.push(format!("Year: {value}"));
-    }
-    if let Some(value) = followers {
-        parts.push(value);
-    }
-    if let Some(value) = views {
-        parts.push(value);
-    }
-    let joined = parts.join("\n\n");
     SManga {
-        description: (!joined.is_empty()).then_some(joined),
+        description: synopsis,
         stats,
         alt_titles: lookup("Alternative").into_iter().collect(),
         extra_info: [("Year", lookup("Realized in"))]

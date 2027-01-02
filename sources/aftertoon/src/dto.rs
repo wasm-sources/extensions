@@ -1,10 +1,7 @@
 use chrono::{NaiveDate, TimeZone};
 use chrono_tz::Europe::Istanbul;
 use ext_common::api::{SChapter, SManga};
-use rust_decimal::{Decimal, RoundingStrategy};
 use serde::Deserialize;
-
-use crate::markdown::escape_markdown;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -84,13 +81,13 @@ impl Series {
             rating: self
                 .rating
                 .and_then(|v| ext_common::metadata::rating_from_scale(v, 10., None)),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
             genres,
-            description: description(
-                self.rating,
-                self.description.as_deref(),
-                self.alt_title.as_deref(),
-            ),
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|summary| !summary.is_empty())
+                .map(str::to_owned),
             initialized: true,
             ..manga(&self.slug, self.title, self.cover_url)
         };
@@ -105,50 +102,6 @@ fn manga(slug: &str, title: String, cover_url: Option<String>) -> SManga {
         thumbnail_url: cover_url,
         ..SManga::default()
     }
-}
-
-fn description(
-    rating: Option<f64>,
-    summary: Option<&str>,
-    alt_title: Option<&str>,
-) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(rating) = rating.filter(|rating| rating.is_finite()) {
-        sections.push(rating_text(rating));
-    }
-    if let Some(summary) = summary.map(str::trim).filter(|summary| !summary.is_empty()) {
-        sections.push(escape_markdown(summary));
-    }
-    if let Some(alt_title) = alt_title.map(str::trim).filter(|title| !title.is_empty()) {
-        sections.push(format!(
-            "**Alternative Names:**\n- {}",
-            escape_markdown(alt_title)
-        ));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
-}
-
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "the half-star count is clamped to 0 through 10"
-)]
-fn rating_text(rating: f64) -> String {
-    let halves = (rating - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    let number = rating.to_string();
-    let rounded = number.parse::<Decimal>().map_or(number, |value| {
-        value
-            .round_dp_with_strategy(2, RoundingStrategy::MidpointAwayFromZero)
-            .normalize()
-            .to_string()
-    });
-    format!(
-        "{}{}{} {rounded}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    )
 }
 
 #[derive(Deserialize)]

@@ -233,7 +233,6 @@ pub(crate) fn element_to_markdown(element: ElementRef<'_>, skip_first_heading_p:
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_inline: bool,
 }
 
 impl MarkdownDescription {
@@ -248,24 +247,7 @@ impl MarkdownDescription {
         let text = element_to_markdown(element, skip_first_heading_p);
         if !text.trim().is_empty() {
             self.sections.push(text);
-            self.last_is_inline = false;
         }
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let Some(value) = value.map(str::trim).filter(|value| !value.is_empty()) else {
-            return;
-        };
-        let formatted = format!("**{}:** {}", escape_markdown(label), escape_markdown(value));
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&formatted);
-            }
-        } else {
-            self.sections.push(formatted);
-        }
-        self.last_is_inline = true;
     }
 
     pub(crate) fn build(self) -> Option<String> {

@@ -197,9 +197,9 @@ pub(crate) struct SessionDto {
 impl MangaDto {
     pub(crate) fn to_smanga(&self, base: &Url, metadata: Option<&MetadataDto>) -> SManga {
         let genres = self.genre_list(metadata);
-        let genre = (!genres.is_empty()).then(|| genres.join(", "));
         let all_links = self.links_for(metadata);
-        let trackers = parse_trackers(all_links.iter().map(|(_, url)| url.as_str()));
+        let mut trackers = parse_trackers(all_links.iter().map(|(_, url)| url.as_str()));
+        trackers.remove(&ext_common::api::MangaTracker::Comick);
         let external_links = all_links
             .into_iter()
             .map(|(label, url)| ExternalLink {
@@ -240,7 +240,6 @@ impl MangaDto {
             author: join_role(&self.authors, "author"),
             artist: join_role(&self.authors, "artist"),
             description: self.description_text(metadata),
-            genre,
             genres,
             original_language: self
                 .original_language
@@ -299,19 +298,9 @@ impl MangaDto {
 
     fn description_text(&self, metadata: Option<&MetadataDto>) -> Option<String> {
         let mut text = Description::default();
-        let votes = metadata.and_then(|meta| meta.rating_count);
-        let rating = metadata
-            .and_then(|meta| meta.rating)
-            .filter(|_| votes.unwrap_or(0) > 0);
-        text.rating(rating, votes);
         text.info(&[
-            self.year.map(|year| year.to_string()),
             Some(capitalize(&self.content_rating)),
             self.original_language.as_deref().map(language_name),
-            metadata.map(|meta| meta.publishers.join(", ")),
-            metadata
-                .and_then(|meta| meta.follow_count)
-                .map(|count| format!("{count} follows")),
         ]);
         text.description(
             metadata
@@ -319,17 +308,20 @@ impl MangaDto {
                 .filter(|description| !description.trim().is_empty())
                 .or(self.description.as_deref()),
         );
-        text.alt_titles(&self.alt_titles_for(metadata));
-        text.links(&self.links_for(metadata));
         text.build()
     }
 
     fn alt_titles_for(&self, metadata: Option<&MetadataDto>) -> Vec<String> {
-        if self.alt_titles.is_empty() {
+        let raw = if self.alt_titles.is_empty() {
             metadata.map_or_else(Vec::new, |meta| titles(&meta.alt_titles))
         } else {
             titles(&self.alt_titles)
-        }
+        };
+        distinct(
+            raw.into_iter()
+                .filter(|t| !t.eq_ignore_ascii_case(&self.title))
+                .collect(),
+        )
     }
 
     fn links_for(&self, metadata: Option<&MetadataDto>) -> Vec<(String, String)> {
@@ -367,7 +359,6 @@ impl MangaDto {
 impl ChapterDto {
     pub(crate) fn to_schapter(&self, provider: &str) -> SChapter {
         let scanlators = self.scanlator_list(provider);
-        let scanlator = (!scanlators.is_empty()).then(|| scanlators.join(", "));
         SChapter {
             url: self.id.clone(),
             name: self.chapter_name(),
@@ -391,7 +382,6 @@ impl ChapterDto {
                 .as_deref()
                 .and_then(|date| DateTime::parse_from_rfc3339(date).ok())
                 .map_or(0, |date| date.timestamp_millis()),
-            scanlator,
             scanlators,
             stats: ChapterStats {
                 views: self.view_count,

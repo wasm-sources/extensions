@@ -266,9 +266,7 @@ fn parse_details(document: &Html, url: &str) -> Result<SManga, SourceError> {
     let mut description = MarkdownDescription::default();
     description.description_element(document.select(&selector("div.mg-plot")?).next(), true);
     let alt_name = info_row(document, "Tên khác:").and_then(row_plain_span);
-    description.field("Tên khác", alt_name.as_deref());
     let group = info_row(document, "Nhóm dịch:").and_then(join_links_text);
-    description.field("Nhóm dịch", group.as_deref());
     let status_text = info_row(document, "Tình trạng:").and_then(|row| {
         let link_selector = Selector::parse("a").ok()?;
         row.select(&link_selector).next().map(jsoup_text)
@@ -291,7 +289,6 @@ fn parse_details(document: &Html, url: &str) -> Result<SManga, SourceError> {
         url: url.to_owned(),
         title: Some(title),
         author,
-        genre,
         thumbnail_url,
         alt_titles,
         original_language: genres
@@ -780,13 +777,11 @@ mod tests {
         let doc = Html::parse_document(html);
         let manga = parse_details(&doc, "/truyen/test").expect("details");
         assert_eq!(manga.author.as_deref(), Some("Author A, Author B"));
-        assert_eq!(manga.genre.as_deref(), Some("Action, Drama"));
+        assert_eq!(manga.genres, vec!["Action", "Drama"]);
         assert_eq!(manga.status, 1);
         assert_eq!(
             manga.description.as_deref(),
-            Some(
-                "First line.\n\nSecond \\*line\\*.\n\n**Tên khác:** Alt Title · **Nhóm dịch:** Group One"
-            )
+            Some("First line.\n\nSecond \\*line\\*.")
         );
     }
 }

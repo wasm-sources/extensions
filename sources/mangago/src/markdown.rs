@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -46,50 +45,9 @@ fn escape_backticks(input: &str) -> String {
     out
 }
 
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before cast"
-)]
-fn rating_stars(rating: f64, max: f64) -> String {
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    let full = halves / 2;
-    let half = halves % 2;
-    let empty = 5usize.saturating_sub(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn format_rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let formatted = format!("{rounded:.2}");
-    let trimmed = formatted.trim_end_matches('0').trim_end_matches('.');
-    trimmed.to_owned()
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items.iter().filter(|s| !s.trim().is_empty()).collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl MarkdownDescription {
@@ -101,70 +59,10 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    pub(crate) fn rating(&mut self, value: Option<f64>, votes: Option<i64>) {
-        let Some(value) = value.filter(|v| v.is_finite()) else {
-            return;
-        };
-        let votes = votes.map_or_else(String::new, |count| format!(" ({count})"));
-        let text = format!(
-            "{} {}{votes}",
-            rating_stars(value, 10.0),
-            format_rating_number(value)
-        );
-        self.add(Some(text));
-        self.last_is_rating = true;
     }
 
     pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
-    }
-
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        let formatted = value
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-            .map(|v| format!("**{}:** {}", escape_markdown(label), escape_markdown(v)));
-        self.add_inline(formatted);
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|t| t.trim())
-            .filter(|t| !t.is_empty())
-            .filter(|t| seen.insert((*t).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list("Alternative Names", &items));
     }
 
     pub(crate) fn build(self) -> Option<String> {

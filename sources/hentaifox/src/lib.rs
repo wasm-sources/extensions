@@ -160,7 +160,7 @@ impl HentaiFox {
 
     async fn get_manga_by_id(&self, id: &str) -> Result<SManga, SourceError> {
         let (doc, base, _) = self.get_doc(format!("{BASE_URL}/gallery/{id}")).await?;
-        let mut manga = parse_manga_details(&doc, &base, self.is_short_title())?;
+        let mut manga = parse_manga_details(&doc, &base, &self.info.lang, self.is_short_title())?;
         manga.url = format!("/gallery/{id}/");
         Ok(manga)
     }
@@ -444,7 +444,7 @@ impl Source for HentaiFox {
         _fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base, _) = self.get_doc(Self::manga_url(&manga)).await?;
-        let details = parse_manga_details(&doc, &base, self.is_short_title())?;
+        let details = parse_manga_details(&doc, &base, &self.info.lang, self.is_short_title())?;
         let chapters = parse_chapters(&doc, base.path(), (self.now)())?;
         Ok(MangaUpdate {
             manga: details,

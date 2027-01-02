@@ -316,7 +316,6 @@ impl Source for FMReader {
         let (details, inline_chapters) = {
             let (doc, base, _) = self.get_doc(self.manga_url(&manga)).await?;
             let mut details = parse_details(&self.config, &doc, &base)?;
-            details.url.clone_from(&manga.url);
             details.title.clone_from(&manga.title);
             details.initialized = true;
             let inline = if self.config.has(Quirk::ControllerChaptersByMid)

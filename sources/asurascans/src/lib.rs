@@ -297,9 +297,9 @@ impl Source for Asurascans {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _details: bool,
-        _chapters_requested: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let url = Self::manga_url(&manga);
         let mut response = self.net.send(Request::get(url.clone())).await?;
@@ -310,26 +310,38 @@ impl Source for Asurascans {
             response = self.net.send(Request::get(stripped)).await?.success()?;
         }
         let document = Html::parse_document(&response.text());
-        let mut updated =
-            astro::extract_typed::<MangaDetailsDto>(&document, &["title", "description"])?
-                .to_smanga_details();
+        let mut url_holder = SManga::default();
         astro::extract_typed::<MangaUrlDto>(&document, &["publicUrl"])?
-            .apply(&mut updated, BASE_URL);
-        let random_slug = updated
+            .apply(&mut url_holder, BASE_URL);
+        let random_slug = url_holder
             .memo
             .get("slug")
             .and_then(serde_json::Value::as_str)
             .unwrap_or_default()
             .to_owned();
-        let hide_premium = self.hide_premium();
-        let now = (self.now)();
-        let chapters = astro::extract_typed::<ChapterListDto>(&document, &["chapters"])?
-            .chapters
-            .unwrap_or_default()
-            .iter()
-            .filter(|chapter| !hide_premium || !chapter.is_locked(now))
-            .map(|chapter| chapter.to_schapter(&random_slug, now))
-            .collect();
+        let updated = if fetch_details {
+            let mut updated =
+                astro::extract_typed::<MangaDetailsDto>(&document, &["title", "description"])?
+                    .to_smanga_details();
+            updated.url = url_holder.url;
+            updated.memo = url_holder.memo;
+            updated
+        } else {
+            manga
+        };
+        let chapters = if fetch_chapters {
+            let hide_premium = self.hide_premium();
+            let now = (self.now)();
+            astro::extract_typed::<ChapterListDto>(&document, &["chapters"])?
+                .chapters
+                .unwrap_or_default()
+                .iter()
+                .filter(|chapter| !hide_premium || !chapter.is_locked(now))
+                .map(|chapter| chapter.to_schapter(&random_slug, now))
+                .collect()
+        } else {
+            chapters
+        };
         Ok(MangaUpdate {
             manga: updated,
             chapters,

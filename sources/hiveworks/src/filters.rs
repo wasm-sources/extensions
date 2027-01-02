@@ -101,18 +101,18 @@ pub(crate) static SORT: UriSelect = UriSelect {
     values: &[("none", "None"), ("a-z", "A-Z"), ("z-a", "Z-A")],
 };
 
-pub(crate) const ORIGINALS: i32 = 9;
-pub(crate) const KIDS: i32 = 10;
-pub(crate) const COMPLETED: i32 = 11;
-pub(crate) const HIATUS: i32 = 12;
+pub(crate) const ORIGINALS: i32 = 7;
+pub(crate) const KIDS: i32 = 8;
+pub(crate) const COMPLETED: i32 = 9;
+pub(crate) const HIATUS: i32 = 10;
 
 pub(crate) fn select_at(position: i32) -> Option<&'static UriSelect> {
     match position {
-        2 => Some(&UPDATE_DAY),
-        3 => Some(&RATING),
-        4 => Some(&GENRE),
-        5 => Some(&TITLE),
-        6 => Some(&SORT),
+        0 => Some(&UPDATE_DAY),
+        1 => Some(&RATING),
+        2 => Some(&GENRE),
+        3 => Some(&TITLE),
+        4 => Some(&SORT),
         _ => None,
     }
 }
@@ -150,15 +150,13 @@ fn header(name: &str) -> Filter {
 
 pub(crate) fn filter_list() -> Vec<Filter> {
     vec![
-        header("Only one filter can be used at a time"),
-        separator(),
         select_filter(&UPDATE_DAY),
         select_filter(&RATING),
         select_filter(&GENRE),
         select_filter(&TITLE),
         select_filter(&SORT),
         separator(),
-        header("Extra Lists"),
+        header("Extra Lists (only Sort By applies to these lists)"),
         checkbox("Original Comics"),
         checkbox("Kids Comics"),
         checkbox("Completed Comics"),

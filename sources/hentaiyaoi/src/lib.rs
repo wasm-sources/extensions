@@ -299,20 +299,13 @@ fn parse_manga(doc: &Html, base: &str) -> Result<SManga, SourceError> {
     genre.extend(post_item(doc, "Tags")?);
     let mut description = MarkdownDescription::default();
     description.description_element(doc.select(&selector(".post-texto > p")?).next(), false);
-    description.field_values("Paródia", &post_item(doc, "Paródia")?);
-    description.field_values("Cor", &post_item(doc, "Cor")?);
-    description.field_values("Tradutor", &post_item(doc, "Tradutor")?);
+
     Ok(SManga {
         title: Some(text(title)),
         thumbnail_url: doc
             .select(&selector(".post-capa img")?)
             .next()
             .map(|img| abs_url(base, img, "src")),
-        genre: if genre.is_empty() {
-            None
-        } else {
-            Some(genre.join(", "))
-        },
         genres: genre,
         extra_info: [
             ("Paródia", Some(post_item(doc, "Paródia")?.join(", "))),

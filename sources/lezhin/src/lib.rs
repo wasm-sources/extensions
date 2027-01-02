@@ -15,15 +15,13 @@ use ext_common::{Net, Request};
 use tokio::sync::mpsc::Sender;
 use url::Url;
 
-use crate::dto::{
-    ApiResult, Content, DetailsBody, Episode, EpisodeData, Search, SeriesPageContent,
-};
+use crate::dto::{ApiResult, Content, DetailsBody, Episode, EpisodeData, Search};
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
-const PAGE_SIZE: i32 = 30;
+const PAGE_SIZE: i32 = 100;
 const PREF_SHOW_PAID: &str = "show_paid";
-const SORTS: &[&str; 2] = &["POPULAR", "LATEST"];
+const SORTS: &[&str; 3] = &["POPULAR", "LATEST", "LATEST_BOM"];
 
 const SOURCE_ID_ES: i64 = 8_262_325_273_690_516_375;
 const SOURCE_ID_FR: i64 = 4_022_871_548_881_758_868;
@@ -43,6 +41,9 @@ struct Texts {
     show_paid_title: &'static str,
     show_paid_summary: &'static str,
     sort: &'static str,
+    sort_new: &'static str,
+    schedule: &'static str,
+    days: &'static [&'static str],
     sort_popular: &'static str,
     sort_latest: &'static str,
     free_only: &'static str,
@@ -50,6 +51,20 @@ struct Texts {
 }
 
 static TEXTS_EN: Texts = Texts {
+    sort_new: "New series",
+    schedule: "Schedule",
+    days: &[
+        "All",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+        "Every ten days",
+        "Completed",
+    ],
     series_unavailable: "Series not found. Check it in WebView",
     episode_unavailable: "Episode not found. Check it in WebView",
     login_required: "Log in via WebView to read this episode",
@@ -64,6 +79,20 @@ static TEXTS_EN: Texts = Texts {
 };
 
 static TEXTS_DE: Texts = Texts {
+    sort_new: "Neue Serien",
+    schedule: "Erscheinungstag",
+    days: &[
+        "Alle",
+        "Montag",
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag",
+        "Samstag",
+        "Sonntag",
+        "Alle zehn Tage",
+        "Abgeschlossen",
+    ],
     series_unavailable: "Serie nicht gefunden. Prüfe sie in der WebView",
     episode_unavailable: "Folge nicht gefunden. Prüfe sie in der WebView",
     login_required: "Melde dich in der WebView an, um diese Folge zu lesen",
@@ -78,6 +107,20 @@ static TEXTS_DE: Texts = Texts {
 };
 
 static TEXTS_ES: Texts = Texts {
+    sort_new: "Nuevas series",
+    schedule: "Publicación",
+    days: &[
+        "Todas",
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado",
+        "Domingo",
+        "Cada diez días",
+        "Completadas",
+    ],
     series_unavailable: "Serie no encontrada. Compruébala en WebView",
     episode_unavailable: "Episodio no encontrado. Compruébalo en WebView",
     login_required: "Inicia sesión en WebView para leer este episodio",
@@ -92,6 +135,20 @@ static TEXTS_ES: Texts = Texts {
 };
 
 static TEXTS_FR: Texts = Texts {
+    sort_new: "Nouvelles séries",
+    schedule: "Parution",
+    days: &[
+        "Toutes",
+        "Lundi",
+        "Mardi",
+        "Mercredi",
+        "Jeudi",
+        "Vendredi",
+        "Samedi",
+        "Dimanche",
+        "Tous les dix jours",
+        "Terminées",
+    ],
     series_unavailable: "Série introuvable. Vérifiez-la dans la WebView",
     episode_unavailable: "Épisode introuvable. Vérifiez-le dans la WebView",
     login_required: "Connectez-vous dans la WebView pour lire cet épisode",
@@ -106,6 +163,20 @@ static TEXTS_FR: Texts = Texts {
 };
 
 static TEXTS_TH: Texts = Texts {
+    sort_new: "เรื่องใหม่",
+    schedule: "วันอัปเดต",
+    days: &[
+        "ทั้งหมด",
+        "วันจันทร์",
+        "วันอังคาร",
+        "วันพุธ",
+        "วันพฤหัสบดี",
+        "วันศุกร์",
+        "วันเสาร์",
+        "วันอาทิตย์",
+        "ทุกสิบวัน",
+        "จบแล้ว",
+    ],
     series_unavailable: "ไม่พบเรื่องนี้ ลองเปิดดูใน WebView",
     episode_unavailable: "ไม่พบตอนนี้ ลองเปิดดูใน WebView",
     login_required: "เข้าสู่ระบบใน WebView เพื่ออ่านตอนนี้",
@@ -215,8 +286,9 @@ impl Lezhin {
         page: i32,
         sort: &str,
         free_only: bool,
+        schedule: Option<&str>,
     ) -> Result<MangasPage, SourceError> {
-        let ids = self.browse_ids(sort, free_only).await?;
+        let ids = self.browse_ids(sort, free_only, schedule).await?;
         let offset = (page - 1)
             .checked_mul(PAGE_SIZE)
             .ok_or_else(|| SourceError::Other("page out of range".to_owned()))?;
@@ -260,26 +332,38 @@ impl Lezhin {
         })
     }
 
-    async fn browse_ids(&self, sort: &str, free_only: bool) -> Result<Vec<i64>, SourceError> {
+    async fn browse_ids(
+        &self,
+        sort: &str,
+        free_only: bool,
+        schedule: Option<&str>,
+    ) -> Result<Vec<i64>, SourceError> {
         let mut url = self.api_url(&["contents", "tab", "genre", "COMIC"])?;
-        url.query_pairs_mut()
-            .append_pair("adultToggle", "false")
-            .append_pair("sort", sort);
+        url.query_pairs_mut().append_pair("sort", sort);
         let ids: ApiResult<Vec<i64>> = self.get_json(&url, None).await?;
-        if !free_only {
-            return Ok(ids.data);
+        let mut ids = ids.data;
+        for url in [
+            free_only
+                .then(|| self.api_url(&["contents", "tab", "free", "comic"]))
+                .transpose()?,
+            schedule
+                .map(|day| {
+                    self.api_url(&["contents", "tab", "schedule", "comic"])
+                        .map(|mut url| {
+                            url.query_pairs_mut().append_pair("groupMenu", day);
+                            url
+                        })
+                })
+                .transpose()?,
+        ]
+        .into_iter()
+        .flatten()
+        {
+            let tab: ApiResult<Vec<i64>> = self.get_json(&url, None).await?;
+            let allowed: std::collections::HashSet<_> = tab.data.into_iter().collect();
+            ids.retain(|id| allowed.contains(id));
         }
-        let mut free_url = self.api_url(&["contents", "tab", "free", "comic"])?;
-        free_url
-            .query_pairs_mut()
-            .append_pair("adultToggle", "false");
-        let free: ApiResult<Vec<i64>> = self.get_json(&free_url, None).await?;
-        let free_ids: std::collections::HashSet<i64> = free.data.into_iter().collect();
-        Ok(ids
-            .data
-            .into_iter()
-            .filter(|id| free_ids.contains(id))
-            .collect())
+        Ok(ids)
     }
 
     fn cursor(&self) -> Option<String> {
@@ -311,12 +395,11 @@ impl Lezhin {
             pairs
                 .append_pair("searchText", query)
                 .append_pair("isIncludeAdult", "true")
-                .append_pair("page", &(page - 1).to_string())
                 .append_pair("size", &PAGE_SIZE.to_string())
                 .append_pair("isCheckDevice", "true")
                 .append_pair("contentsThumbnailType", "MAIN")
-                .append_pair("searchMethod", "click")
-                .append_pair("sort", "POPULAR");
+                .append_pair("sort", "POPULAR")
+                .append_pair("page", if page == 1 { "0" } else { "1" });
         }
         let url = match self.cursor() {
             Some(cursor) => Url::parse(&format!("{url}&nextPagination={cursor}"))
@@ -337,10 +420,10 @@ impl Lezhin {
     }
 
     async fn api_content(&self, alias: &str) -> Result<Content, SourceError> {
-        let mut url = self.api_url(&["contents", alias])?;
-        url.query_pairs_mut()
-            .append_pair("isNotLoginAdult", "false")
-            .append_pair("isPorch", "false");
+        let mut segments = vec!["contents"];
+        segments.extend(alias.split('/'));
+        let mut url = self.api_url(&segments)?;
+        url.query_pairs_mut().append_pair("isNotLoginAdult", "true");
         let result: ApiResult<Option<Content>> = self
             .get_json(&url, Some(&format!("/detail/{alias}")))
             .await?;
@@ -349,18 +432,39 @@ impl Lezhin {
             .ok_or_else(|| SourceError::Other(self.texts().series_unavailable.to_owned()))
     }
 
-    async fn page_content(&self, manga: &SManga) -> Result<SeriesPageContent, SourceError> {
+    async fn unlocked_episodes(
+        &self,
+        manga: &SManga,
+    ) -> Result<std::collections::HashSet<String>, SourceError> {
+        let session_url = Url::parse(&format!("{}/api/auth/session", self.base_url))
+            .map_err(|error| SourceError::Other(error.to_string()))?;
+        let session: serde_json::Map<String, serde_json::Value> =
+            self.get_json(&session_url, None).await?;
+        if session.is_empty() {
+            return Ok(std::collections::HashSet::new());
+        }
         let url = self.manga_url(manga)?;
-        let response = self
-            .net
-            .send(self.api_request(url.as_str(), Some(&format!("/detail/{}", manga.url))))
-            .await?
-            .success()?;
-        nextjs::extract_next_data(&response.text(), "ssrDetail")
-            .ok_or_else(|| SourceError::Other(self.texts().series_unavailable.to_owned()))
+        let response = self.net.send(Request::get(url.as_str())).await?.success()?;
+        let content: dto::SeriesPageContent =
+            nextjs::extract_next_data(&response.text(), "ssrDetail")
+                .ok_or_else(|| SourceError::Other(self.texts().series_unavailable.to_owned()))?;
+        Ok(content
+            .episodes
+            .into_iter()
+            .filter(|episode| !episode.is_paid())
+            .map(|episode| episode.alias)
+            .collect())
     }
 
     async fn episode(&self, chapter_url: &str) -> Result<Episode, SourceError> {
+        let mut segments = vec!["contents", "viewer"];
+        segments.extend(chapter_url.split('/'));
+        let mut api = self.api_url(&segments)?;
+        api.query_pairs_mut().append_pair("isNotLoginAdult", "true");
+        let response: ApiResult<Option<Episode>> = self.get_json(&api, None).await?;
+        if let Some(episode) = response.data {
+            return Ok(episode);
+        }
         let url = self.chapter_url(chapter_url)?;
         let response = self.net.send(Request::get(url.as_str())).await?.success()?;
         let data: Option<EpisodeData> = nextjs::extract_next_data(&response.text(), "episodeData");
@@ -439,12 +543,21 @@ impl Source for Lezhin {
         Ok(vec![
             Filter::Select {
                 name: texts.sort.to_owned(),
-                values: vec![texts.sort_popular.to_owned(), texts.sort_latest.to_owned()],
+                values: vec![
+                    texts.sort_popular.to_owned(),
+                    texts.sort_latest.to_owned(),
+                    texts.sort_new.to_owned(),
+                ],
                 default: 0,
             },
             Filter::CheckBox {
                 name: texts.free_only.to_owned(),
                 default: false,
+            },
+            Filter::Select {
+                name: texts.schedule.to_owned(),
+                values: texts.days.iter().map(|v| (*v).to_owned()).collect(),
+                default: 0,
             },
             Filter::Separator {
                 name: String::new(),
@@ -474,11 +587,11 @@ impl Source for Lezhin {
     }
 
     async fn popular(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.browse(page, "POPULAR", false).await
+        self.browse(page, "POPULAR", false, None).await
     }
 
     async fn latest(&self, page: i32) -> Result<MangasPage, SourceError> {
-        self.browse(page, "LATEST", false).await
+        self.browse(page, "LATEST", false, None).await
     }
 
     async fn search(
@@ -492,6 +605,7 @@ impl Source for Lezhin {
         }
         let mut sort = SORTS[0];
         let mut free_only = false;
+        let mut schedule = None;
         for change in filters {
             match change.position {
                 0 => {
@@ -507,10 +621,32 @@ impl Source for Lezhin {
                         free_only = value;
                     }
                 }
+                2 => {
+                    schedule = change
+                        .select_state
+                        .and_then(|i| usize::try_from(i).ok())
+                        .and_then(|i| {
+                            [
+                                "",
+                                "MONDAY",
+                                "TUESDAY",
+                                "WEDNESDAY",
+                                "THURSDAY",
+                                "FRIDAY",
+                                "SATURDAY",
+                                "SUNDAY",
+                                "TEN",
+                                "COMPLETE",
+                            ]
+                            .get(i)
+                            .copied()
+                        })
+                        .filter(|v| !v.is_empty());
+                }
                 _ => {}
             }
         }
-        self.browse(page, sort, free_only).await
+        self.browse(page, sort, free_only, schedule).await
     }
 
     async fn manga_update(
@@ -520,21 +656,29 @@ impl Source for Lezhin {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let mut updated = if fetch_details {
-            let content = self.api_content(&manga.url).await?;
-            content.to_smanga(&manga.memo)
+        let content = self.api_content(&manga.url).await?;
+        let updated = if fetch_details {
+            content.to_smanga(&manga.memo, self.texts().schedule)
         } else {
             manga.clone()
         };
-        updated.initialized = true;
+
         let chapters = if fetch_chapters {
             let show_paid = self.is_show_paid();
-            let content = self.page_content(&manga).await?;
+            let unlocked = self.unlocked_episodes(&manga).await?;
             let mut list: Vec<SChapter> = content
                 .episodes
                 .iter()
-                .filter(|episode| show_paid || !episode.is_paid())
-                .map(|episode| episode.to_schapter(&manga.url))
+                .filter(|episode| {
+                    show_paid || !episode.is_paid() || unlocked.contains(&episode.alias)
+                })
+                .map(|episode| {
+                    episode.to_schapter(
+                        &manga.url,
+                        &content.title,
+                        unlocked.contains(&episode.alias),
+                    )
+                })
                 .collect();
             list.reverse();
             list

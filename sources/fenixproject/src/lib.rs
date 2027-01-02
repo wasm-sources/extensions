@@ -166,6 +166,9 @@ fn detail_chapter(card: ElementRef<'_>) -> Option<SChapter> {
     };
     if let Some(value) = number {
         chapter.chapter_number = value;
+        chapter.number = Some(ext_common::metadata::chapter_number_string(f64::from(
+            value,
+        )));
     }
     Some(chapter)
 }
@@ -300,12 +303,7 @@ fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) {
     manga.artist = field(&fields, "Artista").map(str::to_owned);
     manga.status = parse_status(field(&fields, "Status"));
     if let Ok(sel) = Selector::parse("a[href*='genero=']") {
-        let genre = doc
-            .select(&sel)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
-        manga.genre = if genre.is_empty() { None } else { Some(genre) };
+        manga.genres = doc.select(&sel).map(jsoup_text).collect();
     }
     manga.description = selector("h2").ok().and_then(|sel| {
         doc.select(&sel)
@@ -392,6 +390,9 @@ fn full_chapters(doc: &Html, dates: &[(String, i64)]) -> Result<Vec<SChapter>, S
             };
             if let Some(value) = number {
                 chapter.chapter_number = value;
+                chapter.number = Some(ext_common::metadata::chapter_number_string(f64::from(
+                    value,
+                )));
             }
             chapter
         })

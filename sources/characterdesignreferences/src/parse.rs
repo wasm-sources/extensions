@@ -318,7 +318,7 @@ pub(crate) fn parse_details(
         url: manga.url.clone(),
         title: Some(title),
         author,
-        genre: Some(distinct(genres).join(", ")),
+        genres: distinct(genres),
         extra_info: [("Artists", Some(distinct(captions).join(", ")))]
             .into_iter()
             .filter_map(|(label, value)| {

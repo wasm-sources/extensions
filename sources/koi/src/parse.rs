@@ -225,7 +225,6 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
 
     let genre_sel = parse_selector(".comic-info .tags a[href*=\"/the-loai/\"]")?;
     let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
 
     let status_sel = parse_selector("span.comic-stt")?;
     let status = parse_status(doc.select(&status_sel).next().map(jsoup_text).as_deref());
@@ -256,7 +255,8 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         title: Some(title),
         thumbnail_url,
         author,
-        genre,
+        genre: None,
+        genres,
         status,
         description,
         alt_titles,
@@ -308,6 +308,7 @@ pub(crate) fn parse_chapters_page(
             url: strip_domain(&abs_url(base, link, "href")),
             name,
             date_upload: parse_chapter_date(date_text.as_deref()),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -471,7 +472,6 @@ pub(crate) fn parse_medam_details(doc: &Html, base: &Url) -> Result<SManga, Sour
             t.strip_prefix('#').unwrap_or(&t).to_owned()
         })
         .collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
 
     let status_sel = parse_selector("span.comic-stt")?;
     let status = parse_status(doc.select(&status_sel).next().map(jsoup_text).as_deref());
@@ -493,7 +493,8 @@ pub(crate) fn parse_medam_details(doc: &Html, base: &Url) -> Result<SManga, Sour
         title: Some(title),
         thumbnail_url,
         author,
-        genre,
+        genre: None,
+        genres,
         status,
         description,
         ..SManga::default()
@@ -531,15 +532,25 @@ pub(crate) fn parse_medam_chapters(doc: &Html, base: &Url) -> Result<Vec<SChapte
             .select(&meta_sel)
             .next()
             .map_or(0, |el| parse_medam_chapter_date(&jsoup_text(el)));
-        let chapter_number = MEDAM_CHAPTER_NUM_RE
+        let parsed_num = MEDAM_CHAPTER_NUM_RE
             .as_ref()
             .and_then(|re| re.find(&name))
-            .and_then(|m| m.as_str().replace(',', ".").parse::<f32>().ok())
-            .unwrap_or(-1.0);
+            .and_then(|m| m.as_str().replace(',', ".").parse::<f64>().ok())
+            .filter(|n| n.is_finite());
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "SChapter.chapter_number is f32"
+        )]
+        let chapter_number = parsed_num.map_or(-1.0, |n| n as f32);
+        let number = Some(ext_common::metadata::chapter_number_string(
+            parsed_num.unwrap_or(f64::NAN),
+        ));
         chapters.push(SChapter {
             url,
             name,
             chapter_number,
+            number,
             date_upload,
             ..SChapter::default()
         });
@@ -653,10 +664,11 @@ pub(crate) fn apply_tusach_details(doc: &Html, manga: &mut SManga) -> Result<(),
         likes: None,
         followers: None,
     };
-    if let Some(genre_str) = manga.genre.as_deref() {
-        manga.original_language = genre_str
-            .split(", ")
-            .find_map(comic_type_language)
+    if !manga.genres.is_empty() {
+        manga.original_language = manga
+            .genres
+            .iter()
+            .find_map(|genre| comic_type_language(genre))
             .map(str::to_owned);
     }
     Ok(())

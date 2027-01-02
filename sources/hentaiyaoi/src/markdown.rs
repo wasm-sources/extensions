@@ -17,10 +17,6 @@ static MARKDOWN_INNER_SPACE: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\S)[ \t]{2,}").ok());
 static MARKDOWN_BLANK_LINES: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"\n{3,}").ok());
 
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_backticks(&escape_markdown_syntax(input))
-}
-
 fn escape_markdown_syntax(input: &str) -> String {
     let s = MARKDOWN_INDENT.as_ref().map_or_else(
         || input.to_owned(),
@@ -281,7 +277,6 @@ fn keep_indent(after_spaces: &str) -> bool {
 #[derive(Default)]
 pub(crate) struct MarkdownDescription {
     sections: Vec<String>,
-    last_is_inline: bool,
 }
 
 impl MarkdownDescription {
@@ -293,41 +288,6 @@ impl MarkdownDescription {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-    }
-
-    pub(crate) fn field_values(&mut self, label: &str, values: &[String]) {
-        let joined: Vec<&str> = values
-            .iter()
-            .map(|value| value.trim())
-            .filter(|value| !value.is_empty())
-            .collect();
-        if joined.is_empty() {
-            return;
-        }
-        self.add_inline(Some(format!(
-            "**{}:** {}",
-            escape_markdown(label),
-            escape_markdown(&joined.join(", "))
-        )));
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
     }
 
     pub(crate) fn description_element(&mut self, element: Option<ElementRef<'_>>, skip_h3: bool) {

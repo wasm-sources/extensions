@@ -134,22 +134,6 @@ impl MarkdownBuilder {
     }
 
     #[must_use]
-    pub(crate) fn field(mut self, label: &str, value: &str) -> Self {
-        let value = value.trim();
-        let text = if value.is_empty() {
-            None
-        } else {
-            Some(format!(
-                "**{}:** {}",
-                escape_markdown(label),
-                escape_markdown(value)
-            ))
-        };
-        self.add_inline(text);
-        self
-    }
-
-    #[must_use]
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
@@ -177,16 +161,12 @@ mod tests {
     }
 
     #[test]
-    fn builder_joins_info_and_fields_on_one_line() {
+    fn builder_joins_info_on_one_line() {
         let built = MarkdownBuilder::default()
             .info(Some("English"))
-            .field("Publisher", "One Pack")
-            .field("Length", "192")
+            .info(Some("192 pages"))
             .build();
-        assert_eq!(
-            built.as_deref(),
-            Some("English · **Publisher:** One Pack · **Length:** 192")
-        );
+        assert_eq!(built.as_deref(), Some("English · 192 pages"));
     }
 
     #[test]

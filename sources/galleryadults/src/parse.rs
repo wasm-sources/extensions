@@ -180,14 +180,13 @@ pub(crate) fn parse_manga_details(
     })?;
     let title = manga_title(top, "h1", site, short_title)?.unwrap_or_default();
     let thumbnail_url = get_cover(top, base, site)?;
-    let genre = get_info(top, "Tags", site)?;
+    let genres = get_info_list(top, "Tags", site)?;
     let artists = get_info(top, "Artists", site)?;
     let author = if artists.is_empty() {
         get_info(top, "Groups", site)?
     } else {
         artists
     };
-    let description = get_description(top, doc, site, short_title)?;
     let extra_info = get_extra_info(top, doc, site)?;
     let alt_titles = get_alt_titles(top, site, short_title, &title)?;
     let language = if site.lang == "all" {
@@ -201,8 +200,9 @@ pub(crate) fn parse_manga_details(
         title: Some(title),
         artist: None,
         author: Some(author),
-        description: Some(description),
-        genre: Some(genre),
+        description: None,
+        genre: None,
+        genres,
         status: 2,
         thumbnail_url,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -222,9 +222,9 @@ pub(crate) fn parse_chapters(
     now_ms: i64,
 ) -> Result<Vec<SChapter>, SourceError> {
     let top_sel = parse_selector(&site.manga_detail_info_selector)?;
-    let scanlator = match doc.select(&top_sel).next() {
-        Some(top) => Some(get_info(top, "Groups", site)?),
-        None => None,
+    let scanlators = match doc.select(&top_sel).next() {
+        Some(top) => get_info_list(top, "Groups", site)?,
+        None => Vec::new(),
     };
     let date_upload = get_time(doc, site, now_ms)?;
     let mut url = strip_domain(encoded_path);
@@ -236,7 +236,9 @@ pub(crate) fn parse_chapters(
         name: "Chapter".to_owned(),
         date_upload,
         chapter_number: -1.0,
-        scanlator,
+        scanlator: None,
+        scanlators,
+        number: Some("nan".to_owned()),
         memo: Map::new(),
         ..Default::default()
     }])
@@ -965,46 +967,6 @@ fn get_info_pages(top: ElementRef<'_>, doc: &Html, site: &Site) -> Result<String
             .map_or_default(|t| t.strip_prefix("Pages ").unwrap_or(&t).to_owned()));
     }
     total_pages(doc, site)
-}
-
-fn get_description(
-    top: ElementRef<'_>,
-    doc: &Html,
-    site: &Site,
-    short_title: bool,
-) -> Result<String, SourceError> {
-    let mut parts = Vec::new();
-    for tag in [
-        "Parodies",
-        "Characters",
-        "Groups",
-        "Languages",
-        "Categories",
-        "Category",
-    ] {
-        let val = get_info(top, tag, site)?;
-        if !val.trim().is_empty() {
-            parts.push(format!("**{tag}**: {val}"));
-        }
-    }
-    let pages = get_info_pages(top, doc, site)?;
-    if !pages.trim().is_empty() {
-        parts.push(format!("**Pages**: {pages}"));
-    }
-    let alt_sel = parse_selector("h1 + h2, .subtitle")?;
-    if let Some(alt_el) = top.select(&alt_sel).next() {
-        let alt = own_text(alt_el);
-        if !alt.trim().is_empty() {
-            parts.push(format!("**Alternative title**: {alt}"));
-        }
-    }
-    if short_title
-        && let Some(full) = manga_full_title(top, "h1", site)?
-        && !full.trim().is_empty()
-    {
-        parts.push(format!("**Full title**: {full}"));
-    }
-    Ok(parts.join("\n\n"))
 }
 
 fn get_time(doc: &Html, site: &Site, now_ms: i64) -> Result<i64, SourceError> {

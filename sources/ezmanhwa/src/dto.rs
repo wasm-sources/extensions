@@ -90,32 +90,23 @@ fn trimmed_non_empty(value: Option<&str>) -> Option<String> {
 impl SeriesDto {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
-        let mut desc = String::new();
-        if let Some(raw_desc) = self.description.as_deref() {
-            desc.push_str(&jsoup_doc_text(raw_desc));
-        }
-        if let Some(alt) = self.alternative_titles.as_deref()
-            && !alt.trim().is_empty()
-        {
-            desc.push_str("\n\nAlternative Titles: ");
-            desc.push_str(alt);
-        }
-        let description = trimmed_non_empty(Some(&desc));
+        let description = self
+            .description
+            .as_deref()
+            .map(jsoup_doc_text)
+            .and_then(|text| trimmed_non_empty(Some(&text)));
         let alt_titles = trimmed_non_empty(self.alternative_titles.as_deref())
             .filter(|alt| !alt.eq_ignore_ascii_case(self.title.trim()))
             .into_iter()
             .collect();
-        let genre = self.genres.as_ref().map(|items| {
-            items
-                .iter()
-                .map(|item| item.name.as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        });
+        let genres = self
+            .genres
+            .as_ref()
+            .map_or_default(|items| items.iter().map(|item| item.name.clone()).collect());
         let status = match self.status.as_deref() {
             Some("ONGOING" | "MASS_RELEASED") => 1,
             Some("COMPLETED") => 2,
-            Some("DROPPED") => 5,
+            Some("DROPPED") => 7,
             Some("HIATUS") => 6,
             _ => 0,
         };
@@ -126,7 +117,8 @@ impl SeriesDto {
             author: trimmed_non_empty(self.author.as_deref()),
             artist: trimmed_non_empty(self.artist.as_deref()),
             description,
-            genre,
+            genre: None,
+            genres,
             status,
             alt_titles,
             original_language: self
@@ -212,10 +204,10 @@ impl ChapterDto {
             name: format_chapter_name(self.number, self.title.as_deref(), self.requires_purchase),
             chapter_number,
             date_upload: parse_iso_date(date_str),
-            thumbnail: self
-                .cover
-                .as_deref()
-                .and_then(|url| ChapterThumbnail::clamped(url, 1.0)),
+            thumbnail: self.cover.as_ref().map(|url| ChapterThumbnail {
+                url: url.clone(),
+                aspect_ratio: 1.0,
+            }),
             number: Some(chapter_number_string(self.number.unwrap_or(f64::NAN))),
             content_access: if self.requires_purchase == Some(true) {
                 ContentAccess::Locked
@@ -294,10 +286,8 @@ mod tests {
         assert_eq!(manga.status, 1);
         assert_eq!(manga.author.as_deref(), Some("Alice"));
         assert_eq!(manga.artist, None);
-        assert_eq!(manga.genre.as_deref(), Some("Action, Drama"));
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Hello World\n\nAlternative Titles: Alt Title")
-        );
+        assert_eq!(manga.genre, None);
+        assert_eq!(manga.genres, vec!["Action", "Drama"]);
+        assert_eq!(manga.description.as_deref(), Some("Hello World"));
     }
 }

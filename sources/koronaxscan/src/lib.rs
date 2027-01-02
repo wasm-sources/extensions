@@ -104,22 +104,19 @@ impl MangaDto {
         if let Some(text) = trimmed(self.description.as_deref()) {
             description.push_str(text);
         }
-        if let Some(alt) = trimmed(self.title_alt.as_deref()) {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Alternative title:\n- ");
-            description.push_str(alt);
-        }
+
         SManga {
             url: self.slug.clone(),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover_image_url.as_deref().map(to_image_url),
             author: trimmed(self.author.as_deref()).map(str::to_owned),
             artist: trimmed(self.artist.as_deref()).map(str::to_owned),
-            alt_titles: self.title_alt.clone().into_iter().collect(),
+            alt_titles: trimmed(self.title_alt.as_deref())
+                .map(str::to_owned)
+                .into_iter()
+                .collect(),
             description: Some(description),
-            genre: Some(join_genres(self.kind.as_deref(), &self.genres)),
+            genres: collect_genres(self.kind.as_deref(), &self.genres),
             status: status_code(self.status.as_deref()),
             ..SManga::default()
         }
@@ -131,11 +128,7 @@ impl ChapterDto {
         let number = chapter_number_text(self.chapter_number);
         SChapter {
             url: format!("{slug}/{number}"),
-            name: if self.is_premium {
-                format!("🔒 Chapter {number}")
-            } else {
-                format!("Chapter {number}")
-            },
+            name: format!("Chapter {number}"),
             number: Some(self.chapter_number.to_string()),
             content_access: if self.is_premium {
                 ext_common::api::ContentAccess::Locked
@@ -215,10 +208,10 @@ fn to_image_url(url: &str) -> String {
     }
 }
 
-fn join_genres(kind: Option<&str>, genres: &[GenreDto]) -> String {
+fn collect_genres(kind: Option<&str>, genres: &[GenreDto]) -> Vec<String> {
     let mut names: Vec<&str> = kind.into_iter().collect();
     names.extend(genres.iter().map(|genre| genre.name.as_str()));
-    names.join(", ")
+    names.into_iter().map(str::to_owned).collect()
 }
 
 fn status_code(status: Option<&str>) -> i32 {

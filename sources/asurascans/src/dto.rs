@@ -104,7 +104,7 @@ impl MangaDetailsDto {
                 .iter()
                 .flat_map(|t| t.split(if t.contains('•') { '•' } else { ',' }))
                 .map(str::trim)
-                .filter(|t| !t.is_empty())
+                .filter(|t| !t.is_empty() && !t.eq_ignore_ascii_case(&self.title))
                 .map(str::to_owned)
                 .collect(),
             rating: self
@@ -123,7 +123,6 @@ impl MangaDetailsDto {
                 .into_iter()
                 .collect(),
             description: Some(self.parse_description()),
-            genre: Some(genres.join(", ")),
             genres,
             status: self.parse_status(),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -134,52 +133,7 @@ impl MangaDetailsDto {
     }
 
     fn parse_description(&self) -> String {
-        let metadata: Vec<String> = [
-            self.popularity_rank.map(|rank| format!("Rank: #{rank}")),
-            self.rating
-                .map(|rating| format!("Rating: {}", fixed(rating, 2))),
-            self.bookmark_count
-                .map(|count| format!("Bookmarks: {}", bookmark_count(count))),
-        ]
-        .into_iter()
-        .flatten()
-        .collect();
-        let mut description = String::new();
-        if !metadata.is_empty() {
-            description.push_str(&metadata.join(" • "));
-        }
-        if let Some(text) = self
-            .description
-            .as_ref()
-            .map(|html| fragment_text(html))
-            .filter(|text| !text.is_empty())
-        {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str(&text);
-        }
-        let alternative = self.alternative_titles.as_ref().map(|titles| {
-            titles
-                .split(if titles.contains('•') { '•' } else { ',' })
-                .map(|title| title.trim().to_owned())
-                .filter(|title| !title.is_empty())
-                .collect::<Vec<_>>()
-        });
-        if let Some(alternatives) = alternative.filter(|titles| !titles.is_empty()) {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Alternative Titles:\n");
-            description.push_str(
-                &alternatives
-                    .iter()
-                    .map(|title| format!("- {title}"))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
-            );
-        }
-        description
+        self.description.as_deref().map_or_default(fragment_text)
     }
 
     fn parse_status(&self) -> i32 {
@@ -274,7 +228,7 @@ impl ChapterDto {
             } else {
                 ext_common::api::ContentAccess::Open
             },
-            chapter_number: -1.0,
+            chapter_number: self.number,
             scanlator: None,
             date_upload: chrono::DateTime::parse_from_rfc3339(&self.created_at)
                 .map_or(0, |date| date.timestamp_millis()),
@@ -340,25 +294,6 @@ fn number_str(number: f32) -> String {
     }
 }
 
-fn fixed(value: f64, precision: usize) -> String {
-    format!("{value:.precision$}").replace('.', ",")
-}
-
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_precision_loss,
-    reason = "the site's bookmark count is small enough for an exact f64"
-)]
-fn bookmark_count(count: i64) -> String {
-    if count >= 1_000_000 {
-        format!("{}M", fixed(count as f64 / 1_000_000.0, 1))
-    } else if count >= 1_000 {
-        format!("{}K", fixed(count as f64 / 1_000.0, 1))
-    } else {
-        count.to_string()
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -367,14 +302,6 @@ mod tests {
     fn number_strings_drop_the_fraction() {
         assert_eq!(number_str(103.0), "103");
         assert_eq!(number_str(103.5), "103.5");
-    }
-
-    #[test]
-    fn decimal_formatting_uses_the_recorded_separator() {
-        assert_eq!(fixed(9.591_412_742_382_271, 2), "9,59");
-        assert_eq!(bookmark_count(92_786), "92,8K");
-        assert_eq!(bookmark_count(1_500_000), "1,5M");
-        assert_eq!(bookmark_count(999), "999");
     }
 
     #[test]
@@ -393,13 +320,8 @@ mod tests {
         }))
         .expect("details");
         let manga = details.to_smanga_details();
-        assert_eq!(
-            manga.description.as_deref(),
-            Some(
-                "Rank: #1 • Rating: 9,50 • Bookmarks: 1,2K\n\nHello\n\nAlternative Titles:\n- A\n- B"
-            )
-        );
-        assert_eq!(manga.genre.as_deref(), Some("Manhwa, Action"));
+        assert_eq!(manga.description.as_deref(), Some("Hello"));
+        assert_eq!(manga.genres, vec!["Manhwa", "Action"]);
         assert_eq!(manga.status, 1);
     }
 

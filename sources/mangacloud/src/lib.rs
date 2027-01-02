@@ -92,14 +92,10 @@ impl Manga {
             url: id.to_owned(),
             title: Some(title.clone()),
             thumbnail_url: self.cover_image.clone(),
-            description: markdown::build(
-                self.description.as_deref(),
-                Some(&title),
-                &self.alternative_titles,
-            ),
+            description: markdown::build(self.description.as_deref()),
             author: self.author.clone(),
             artist: self.artist.clone(),
-            genre: Some(self.genres.join(", ")),
+            genres: self.genres.clone(),
             status: match self.status.as_deref() {
                 Some("مستمر") => STATUS_ONGOING,
                 Some("مكتمل") => STATUS_COMPLETED,

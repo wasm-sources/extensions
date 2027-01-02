@@ -86,7 +86,6 @@ impl Work {
             .collect::<Vec<_>>();
         let mut description = MarkdownDescription::default();
         description.description(self.description.as_deref());
-        description.alt_titles(&alt_titles, "Also known as");
         let mut seen = HashSet::new();
         let genre = genres
             .into_iter()
@@ -124,7 +123,7 @@ impl Work {
                 .filter(|s| !s.is_empty())
                 .map(str::to_owned)
                 .collect(),
-            genre: (!genre.is_empty()).then_some(genre),
+            genre: None,
             status,
             ..SManga::default()
         }

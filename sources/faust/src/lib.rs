@@ -37,6 +37,8 @@ struct SearchBody<'a> {
     search_query: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     page: Option<i32>,
+    #[serde(rename = "pageSize", skip_serializing_if = "Option::is_none")]
+    page_size: Option<i32>,
     #[serde(rename = "sortBy", skip_serializing_if = "Option::is_none")]
     sort_by: Option<String>,
     #[serde(rename = "mangaType", skip_serializing_if = "Option::is_none")]
@@ -248,6 +250,7 @@ impl Source for Faust {
         let mut body = SearchBody {
             search_query: Some(""),
             page: Some(page),
+            page_size: Some(30),
             sort_by: None,
             manga_type: None,
             translation_status: None,
@@ -273,6 +276,7 @@ impl Source for Faust {
         let mut body = SearchBody {
             search_query: Some(""),
             page: Some(page),
+            page_size: Some(30),
             sort_by: None,
             manga_type: None,
             translation_status: None,
@@ -316,6 +320,7 @@ impl Source for Faust {
         let mut body = SearchBody {
             search_query: Some(query),
             page: Some(page),
+            page_size: Some(30),
             sort_by: Some(sort_by),
             manga_type: selected_value(filters::CATEGORIES, select_state(filters, 2)),
             translation_status: selected_value(
@@ -473,6 +478,7 @@ mod tests {
         let body = serde_json::to_string(&SearchBody {
             search_query: Some(""),
             page: Some(1),
+            page_size: Some(30),
             sort_by: Some("-popularity".to_owned()),
             manga_type: None,
             translation_status: None,
@@ -490,7 +496,7 @@ mod tests {
         .expect("body");
         assert_eq!(
             body,
-            r#"{"searchQuery":"","page":1,"sortBy":"-popularity"}"#
+            r#"{"searchQuery":"","page":1,"pageSize":30,"sortBy":"-popularity"}"#
         );
     }
 

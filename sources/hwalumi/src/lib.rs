@@ -340,11 +340,27 @@ impl Source for Hwalumi {
     async fn manga_update(
         &self,
         manga: SManga,
-        _chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        self.fetch_update(manga).await
+        if !fetch_details && !fetch_chapters {
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
+        }
+        let fetched = self.fetch_update(manga.clone()).await?;
+        Ok(MangaUpdate {
+            manga: if fetch_details { fetched.manga } else { manga },
+            chapters: if fetch_chapters {
+                fetched.chapters
+            } else {
+                chapters
+            },
+            related: None,
+        })
     }
 
     async fn urls(

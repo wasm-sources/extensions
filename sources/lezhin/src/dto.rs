@@ -46,6 +46,8 @@ pub(crate) struct Creator {
 
 #[derive(Deserialize)]
 pub(crate) struct Tag {
+    #[serde(rename = "type")]
+    kind: String,
     name: String,
 }
 
@@ -53,7 +55,8 @@ pub(crate) struct Tag {
 pub(crate) struct Content {
     id: i64,
     alias: String,
-    title: String,
+    pub title: String,
+    pub episodes: Vec<ContentEpisode>,
     #[serde(rename = "type", default)]
     kind: Option<String>,
     #[serde(rename = "isEpub", default)]
@@ -90,7 +93,9 @@ pub(crate) struct SeriesPageContent {
 
 #[derive(Deserialize)]
 pub(crate) struct ContentEpisode {
-    alias: String,
+    #[serde(rename = "isAdult", default)]
+    is_adult: bool,
+    pub alias: String,
     title: String,
     #[serde(rename = "subTitle")]
     sub_title: Option<String>,
@@ -165,7 +170,7 @@ impl ListItem {
         memo.insert(MEMO_ID.to_owned(), Value::from(self.id));
         SManga {
             url: self.alias.clone(),
-            title: Some(self.title.clone()),
+            title: Some(self.title.trim().to_owned()),
             author: self.creators.clone(),
             thumbnail_url: cover(&self.thumbnails),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -176,10 +181,25 @@ impl ListItem {
 }
 
 impl Content {
-    pub(crate) fn to_smanga(&self, previous_memo: &Map<String, Value>) -> SManga {
+    pub(crate) fn to_smanga(&self, previous_memo: &Map<String, Value>, schedule: &str) -> SManga {
         let mut memo = previous_memo.clone();
         memo.insert(MEMO_ID.to_owned(), Value::from(self.id));
-        let genres: Vec<String> = self.tags.iter().map(|tag| tag.name.clone()).collect();
+        let mut genres = Vec::new();
+        let mut days = Vec::new();
+        for tag in &self.tags {
+            if tag.kind.contains("SCHEDULE") {
+                days.push(tag.name.clone());
+            } else if tag.kind != "FREETIME" && !genres.contains(&tag.name) {
+                genres.push(tag.name.clone());
+            }
+        }
+        let extra_info = joined(days.into_iter())
+            .map(|value| ext_common::api::ExtraInfo {
+                label: schedule.to_owned(),
+                value,
+            })
+            .into_iter()
+            .collect();
         let banner = self
             .thumbnails
             .iter()
@@ -187,7 +207,7 @@ impl Content {
             .map(|thumbnail| thumbnail.image_path.clone());
         SManga {
             url: self.alias.clone(),
-            title: Some(self.title.clone()),
+            title: Some(self.title.trim().to_owned()),
             author: joined(
                 self.creators
                     .iter()
@@ -201,11 +221,14 @@ impl Content {
                     .map(|creator| creator.name.clone()),
             ),
             description: self.synopsis.as_deref().and_then(description),
-            genre: joined(genres.iter().cloned()),
+            genre: None,
+            extra_info,
+            initialized: true,
             genres,
             banner,
-            content_rating: self.is_adult.then_some(ContentRating::Adults),
-            reading_mode: (self.kind.as_deref() == Some("WEBTOON") && !self.is_epub)
+            content_rating: (self.is_adult || self.episodes.iter().any(|ep| ep.is_adult))
+                .then_some(ContentRating::Adults),
+            reading_mode: (self.kind.as_deref() == Some("COMIC") && !self.is_epub)
                 .then_some(ReadingMode::LongStrip),
             stats: MangaStats {
                 views: self.view_count,
@@ -241,18 +264,36 @@ impl ContentEpisode {
                 .is_none_or(|status| status == "NONE")
     }
 
-    pub(crate) fn to_schapter(&self, content_alias: &str) -> SChapter {
-        let mut name = String::new();
-        if self.is_paid() {
-            name.push_str("🔒 ");
-        }
-        name.push_str(&self.title);
-        if let Some(subtitle) = self.sub_title.as_deref()
-            && !subtitle.is_empty()
-        {
-            name.push_str(" - ");
-            name.push_str(subtitle);
-        }
+    pub(crate) fn to_schapter(
+        &self,
+        content_alias: &str,
+        content_title: &str,
+        unlocked: bool,
+    ) -> SChapter {
+        let name = [
+            self.title.trim(),
+            self.sub_title.as_deref().unwrap_or_default().trim(),
+        ]
+        .into_iter()
+        .filter(|v| !v.is_empty())
+        .collect::<Vec<_>>()
+        .join(" - ");
+        let label = self.title.trim();
+        let label = label
+            .strip_prefix(content_title.trim())
+            .unwrap_or(label)
+            .trim();
+        let number = episode_number(label);
+        let chapter_number = number
+            .as_deref()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or_else(|| {
+                if name.chars().any(char::is_numeric) {
+                    -2.0
+                } else {
+                    -1.0
+                }
+            });
         let thumbnail = self
             .thumbnails
             .iter()
@@ -260,12 +301,16 @@ impl ContentEpisode {
             .and_then(|thumbnail| ChapterThumbnail::clamped(&thumbnail.image_path, 460.0 / 280.0));
         let content_access = if !self.is_login && !self.is_paid() {
             ContentAccess::Open
+        } else if unlocked {
+            ContentAccess::Unlocked
         } else {
             ContentAccess::Locked
         };
         SChapter {
             url: format!("{content_alias}/{}", self.alias),
             name,
+            number,
+            chapter_number,
             date_upload: self.opened_at,
             thumbnail,
             content_access,
@@ -274,6 +319,32 @@ impl ContentEpisode {
     }
 }
 
+fn episode_number(label: &str) -> Option<String> {
+    let label = label.strip_prefix(['(', '（', '【']).unwrap_or(label);
+    let label = ["CAP", "Ép.", "ตอนที่", "제", "第", "Vol."]
+        .iter()
+        .find_map(|prefix| label.strip_prefix(prefix))
+        .unwrap_or(label)
+        .trim();
+    let end = label
+        .find(|c: char| !c.is_ascii_digit() && c != '.')
+        .unwrap_or(label.len());
+    let suffix = label.get(end..)?.trim_start();
+    if !suffix.is_empty()
+        && !suffix.starts_with(['화', '話', '巻', '<', '(', '（', ')', '）', '【', ':'])
+        && suffix
+            .strip_prefix('-')
+            .and_then(|v| v.trim().chars().next())
+            .is_none_or(|v| v.is_ascii_digit())
+    {
+        return None;
+    }
+    label
+        .get(..end)?
+        .parse()
+        .ok()
+        .map(ext_common::metadata::chapter_number_string)
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -285,6 +356,7 @@ mod tests {
             sub_title: Some(String::new()),
             opened_at: 1_700_000_000_000,
             is_login: false,
+            is_adult: false,
             possession_coin: possession,
             event_possession_coin: event,
             purchase_status: status.map(str::to_owned),
@@ -301,16 +373,32 @@ mod tests {
     }
 
     #[test]
+    fn paid_episodes_keep_their_title_and_access_state() {
+        let mut item = episode(30, None, None);
+        item.title = "Series CAP 4.5".into();
+        let locked = item.to_schapter("series", "Series", false);
+        assert_eq!(locked.number.as_deref(), Some("4.5"));
+        assert_eq!(locked.name, "Series CAP 4.5");
+        assert!(matches!(locked.content_access, ContentAccess::Locked));
+        assert!(matches!(
+            item.to_schapter("series", "Series", true).content_access,
+            ContentAccess::Unlocked
+        ));
+        assert_eq!(episode_number("SS1"), None);
+        assert_eq!(episode_number("ตอนที่ 1").as_deref(), Some("1"));
+    }
+
+    #[test]
     fn chapter_url_and_name() {
-        let chapter = episode(30, None, Some("NONE")).to_schapter("dad_2000382");
+        let chapter = episode(30, None, Some("NONE")).to_schapter("dad_2000382", "", false);
         assert_eq!(chapter.url, "dad_2000382/n1");
-        assert_eq!(chapter.name, "🔒 Pause");
+        assert_eq!(chapter.name, "Pause");
         assert_eq!(chapter.date_upload, 1_700_000_000_000);
 
         let mut chapter = episode(0, None, Some("NONE"));
         chapter.sub_title = Some("Special".to_owned());
         assert_eq!(
-            chapter.to_schapter("a").name,
+            chapter.to_schapter("a", "", false).name,
             "Pause - Special",
             "free chapters carry the subtitle"
         );

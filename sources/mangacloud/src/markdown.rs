@@ -112,42 +112,11 @@ fn escape_backticks(text: &str) -> String {
     out
 }
 
-pub(crate) fn build(
-    description: Option<&str>,
-    title: Option<&str>,
-    alternative_titles: &[String],
-) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(description) = description {
-        let trimmed = description.trim();
-        if !trimmed.is_empty() {
-            sections.push(escape_markdown(trimmed));
-        }
-    }
-    let mut names: Vec<String> = Vec::new();
-    for name in alternative_titles {
-        if Some(name.as_str()) == title {
-            continue;
-        }
-        let trimmed = name.trim();
-        if trimmed.is_empty() || names.iter().any(|seen| seen == trimmed) {
-            continue;
-        }
-        names.push(trimmed.to_owned());
-    }
-    if !names.is_empty() {
-        let items: Vec<String> = names.iter().map(|name| escape_markdown(name)).collect();
-        sections.push(format!(
-            "**Alternative Names:**\n{}",
-            items
-                .iter()
-                .map(|item| format!("- {item}"))
-                .collect::<Vec<_>>()
-                .join("\n")
-        ));
-    }
-    let joined = sections.join("\n\n");
-    (!joined.is_empty()).then_some(joined)
+pub(crate) fn build(description: Option<&str>) -> Option<String> {
+    description
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(escape_markdown)
 }
 
 #[cfg(test)]
@@ -165,17 +134,9 @@ mod tests {
     }
 
     #[test]
-    fn joins_description_and_alternative_names() {
-        let built = build(
-            Some("Plain text."),
-            Some("Title"),
-            &["Other".to_owned(), "Title".to_owned(), "Other".to_owned()],
-        );
-        assert_eq!(
-            built.as_deref(),
-            Some("Plain text.\n\n**Alternative Names:**\n- Other")
-        );
-        assert_eq!(build(None, None, &[]), None);
-        assert_eq!(build(Some("  "), None, &[]), None);
+    fn trims_description() {
+        assert_eq!(build(Some(" Plain text. ")).as_deref(), Some("Plain text."));
+        assert_eq!(build(None), None);
+        assert_eq!(build(Some("  ")), None);
     }
 }

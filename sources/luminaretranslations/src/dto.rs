@@ -226,17 +226,13 @@ pub(crate) fn details(slug: &str, document: &Html, base: &Url) -> Result<SManga,
             .and_then(|s| s.parse().ok())
             .and_then(|score| ext_common::metadata::rating_from_scale(score, 5.0, votes)),
         description: description(info, base)?,
-        genre: non_empty(&genres.join(", ")),
+        genres,
         status,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: false,
         memo: Map::new(),
         ..Default::default()
     })
-}
-
-fn non_empty(text: &str) -> Option<String> {
-    (!text.is_empty()).then(|| text.to_owned())
 }
 
 fn facts(document: &Html) -> Result<HashMap<String, String>, SourceError> {

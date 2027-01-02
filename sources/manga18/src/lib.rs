@@ -295,7 +295,6 @@ impl Source for Manga18 {
     ) -> Result<MangaUpdate, SourceError> {
         let (doc, base) = self.get_doc(self.manga_url(&manga)).await?;
         let mut details = parse_details(&doc, &base)?;
-        details.url.clone_from(&manga.url);
         details.initialized = true;
         let chapters = parse_chapters(&doc, &base)?;
         Ok(MangaUpdate {

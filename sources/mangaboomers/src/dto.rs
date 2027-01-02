@@ -67,8 +67,7 @@ impl MangaInfoDto {
             .iter()
             .map(|genre| genre.name.clone())
             .chain(self.kind.clone().filter(|kind| !kind.trim().is_empty()))
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         let mut description = String::new();
         if let Some(html) = self
             .description
@@ -85,25 +84,6 @@ impl MangaInfoDto {
         .flatten()
         .filter(|name| !name.trim().is_empty())
         .collect();
-        if !alt_names.is_empty() {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Alternativní názvy: ");
-            description.push_str(&alt_names.join(", "));
-        }
-        if let Some(state) = self
-            .state
-            .as_deref()
-            .map(str::trim)
-            .filter(|state| !state.is_empty())
-        {
-            if !description.is_empty() {
-                description.push_str("\n\n");
-            }
-            description.push_str("Stav originálu: ");
-            description.push_str(state);
-        }
         let extra_info = self
             .state
             .as_deref()
@@ -126,7 +106,7 @@ impl MangaInfoDto {
                 .author
                 .clone()
                 .filter(|author| !author.trim().is_empty()),
-            genre: (!genre.is_empty()).then_some(genre),
+            genres: genre,
             status: crate::parse::status_code(self.translate_state.as_deref()),
             description: (!description.is_empty()).then_some(description),
             alt_titles: alt_names.into_iter().map(str::to_owned).collect(),

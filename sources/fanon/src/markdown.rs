@@ -1,4 +1,3 @@
-use std::fmt::Write;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -49,13 +48,6 @@ fn escape_backticks(input: &str) -> String {
 
 pub(crate) fn escape_markdown(input: &str) -> String {
     escape_backticks(&escape_syntax(input))
-}
-
-pub(crate) fn encode_url(url: &str) -> String {
-    url.replace(' ', "%20")
-        .replace('(', "%28")
-        .replace(')', "%29")
-        .replace('`', "%60")
 }
 
 #[derive(Default)]
@@ -113,30 +105,6 @@ impl Builder {
         self.add(text.map(|value| escape_markdown(value.trim())));
     }
 
-    pub(crate) fn field(&mut self, label: &str, value: Option<&str>) {
-        self.add_inline(
-            value
-                .map(str::trim)
-                .filter(|value| !value.is_empty())
-                .map(|value| format!("**{}:** {}", escape_markdown(label), escape_markdown(value))),
-        );
-    }
-
-    pub(crate) fn links(&mut self, links: &[(&str, Option<&str>)]) {
-        let mut items = Vec::new();
-        for (label, url) in links {
-            let Some(url) = url.filter(|url| !url.trim().is_empty()) else {
-                continue;
-            };
-            let mut item = String::new();
-            let _formatted = write!(item, "- [{}]({})", escape_markdown(label), encode_url(url));
-            items.push(item);
-        }
-        if !items.is_empty() {
-            self.add(Some(format!("**Links:**\n{}", items.join("\n"))));
-        }
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         (!self.sections.is_empty()).then(|| self.sections.join("\n\n"))
     }
@@ -159,7 +127,7 @@ mod tests {
     }
 
     #[test]
-    fn builds_info_description_and_link_sections() {
+    fn builds_info_and_description_sections() {
         let mut builder = Builder::default();
         builder.info(&[
             Some("5 episodes".to_owned()),
@@ -167,16 +135,9 @@ mod tests {
             None,
         ]);
         builder.description(Some("  We all know cupcakes.  "));
-        builder.field("What if", Some("Rainbow Dash survived?"));
-        builder.links(&[(
-            "Adapted from",
-            Some("https://en.wikipedia.org/wiki/My_Little_Pony:_Friendship_Is_Magic"),
-        )]);
         assert_eq!(
             builder.build().as_deref(),
-            Some(
-                "5 episodes · 513111 views\n\nWe all know cupcakes.\n\n**What if:** Rainbow Dash survived?\n\n**Links:**\n- [Adapted from](https://en.wikipedia.org/wiki/My_Little_Pony:_Friendship_Is_Magic)"
-            )
+            Some("5 episodes · 513111 views\n\nWe all know cupcakes.")
         );
     }
 }

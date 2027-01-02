@@ -11,7 +11,6 @@ use crate::html::{
     abs_url, encode_query_component, jsoup_text, own_text, parse_selector, strip_domain,
     substring_after, substring_before,
 };
-use crate::markdown::MarkdownDescription;
 use crate::unpacker::unpack;
 
 static CHAPTER_ID_REGEX: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"(\d+)/?$").ok());
@@ -125,7 +124,8 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
         .map(jsoup_text)
         .filter(|text| !text.is_empty())
         .collect();
-    manga.genre = (!genres.is_empty()).then(|| genres.join(", "));
+    manga.genre = None;
+    manga.genres = genres;
 
     let rating = details
         .select(&sel_score)
@@ -138,10 +138,11 @@ pub(crate) fn parse_details(doc: &Html, base: &Url, manga: &mut SManga) -> Resul
         }
         text
     });
-    let mut description = MarkdownDescription::default();
-    description.rating(rating);
-    description.description(content.as_deref());
-    manga.description = description.build();
+    manga.description = content
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned);
     manga.rating = rating.and_then(|value| rating_from_scale(value, 10.0, None));
 
     manga.status = match details
@@ -208,7 +209,9 @@ pub(crate) fn parse_chapters(
             chapters.push(SChapter {
                 url: strip_domain(&abs_url(base, link, "href")),
                 name,
-                scanlator: titles.get(idx).cloned(),
+                scanlator: None,
+                scanlators: titles.get(idx).cloned().into_iter().collect(),
+                number: Some("nan".to_owned()),
                 date_upload,
                 ..SChapter::default()
             });

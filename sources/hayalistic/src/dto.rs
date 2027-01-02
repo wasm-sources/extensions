@@ -1,6 +1,6 @@
 use chrono::DateTime;
 use ext_common::api::{ChapterThumbnail, SChapter, SManga, SourceError, UpdateStrategy};
-use ext_common::markdown::{MarkdownDescription, escape_markdown, html_to_markdown};
+use ext_common::markdown::html_to_markdown;
 use serde::Deserialize;
 use serde_json::{Map, Value};
 
@@ -126,7 +126,20 @@ impl SeriesDto {
             author: non_empty(names_joined(&self.authors)),
             artist: non_empty(names_joined(&self.artists)),
             description: self.build_description(),
-            alt_titles: self.alternative_titles.clone(),
+            alt_titles: self
+                .alternative_titles
+                .iter()
+                .map(|t| t.trim().to_owned())
+                .filter(|t| {
+                    !t.is_empty()
+                        && t.chars()
+                            .map(|c| c.to_lowercase().next().unwrap_or(c))
+                            .ne(self
+                                .title
+                                .chars()
+                                .map(|c| c.to_lowercase().next().unwrap_or(c)))
+                })
+                .collect(),
             rating: self.rating.as_ref().and_then(|r| {
                 ext_common::metadata::rating_from_scale(r.average?, 10., r.count.try_into().ok())
             }),
@@ -142,7 +155,6 @@ impl SeriesDto {
                 })
             })
             .collect(),
-            genre: non_empty(genres.join(", ")),
             genres,
             status: status_code(&self.status),
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -153,45 +165,9 @@ impl SeriesDto {
     }
 
     fn build_description(&self) -> Option<String> {
-        let rating = self.rating.as_ref().and_then(rating_line);
-        let description = Some(strip_invisible(&self.description))
+        Some(strip_invisible(&self.description))
             .map(|html| html_to_markdown(&html, BASE_URL, true))
-            .filter(|text| !text.trim().is_empty());
-        let fields = self.team_fields();
-        let mut alternatives = MarkdownDescription::default();
-        alternatives.alt_titles(&self.alternative_titles, "Alternatif İsimler");
-        let mut sections = Vec::new();
-        let mut fields_placed = false;
-        if let Some(rating) = rating {
-            match (&description, &fields) {
-                (None, Some(fields)) => {
-                    sections.push(format!("{rating}\n{fields}"));
-                    fields_placed = true;
-                }
-                _ => sections.push(rating),
-            }
-        }
-        sections.extend(description);
-        if !fields_placed {
-            sections.extend(fields);
-        }
-        sections.extend(alternatives.build());
-        (!sections.is_empty()).then(|| sections.join("\n\n"))
-    }
-
-    fn team_fields(&self) -> Option<String> {
-        let fields: Vec<String> = [("Çevirmen", "TRANSLATOR"), ("Editör", "EDITOR")]
-            .into_iter()
-            .filter_map(|(label, role)| {
-                let names = self.team_names(role)?;
-                Some(format!(
-                    "**{}:** {}",
-                    escape_markdown(label),
-                    escape_markdown(&names)
-                ))
-            })
-            .collect();
-        (!fields.is_empty()).then(|| fields.join(" · "))
+            .filter(|text| !text.trim().is_empty())
     }
 
     fn team_names(&self, role: &str) -> Option<String> {
@@ -227,7 +203,6 @@ impl ChapterDto {
                 reason = "The legacy chapter_number field requires f32 alongside the full precision number"
             )]
             chapter_number: self.number as f32,
-            scanlator: self.volume.as_ref().map(|volume| volume.name.clone()),
             date_upload: self
                 .published_at
                 .as_deref()
@@ -302,62 +277,9 @@ fn parse_millis(text: &str) -> Option<i64> {
         .map(|date| date.timestamp_millis())
 }
 
-fn rating_line(rating: &RatingDto) -> Option<String> {
-    let average = rating.average.filter(|value| value.is_finite())?;
-    Some(format!(
-        "{} {} ({})",
-        rating_stars(average),
-        rating_number(average),
-        rating.count
-    ))
-}
-
-fn rating_number(rating: f64) -> String {
-    let text = format!("{rating:.2}");
-    let trimmed = text.trim_end_matches('0').trim_end_matches('.');
-    if trimmed.is_empty() {
-        "0".to_owned()
-    } else {
-        trimmed.to_owned()
-    }
-}
-
-fn rating_stars(rating: f64) -> String {
-    let scaled = (rating - 0.5).ceil();
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        reason = "the value is clamped to 0..=10 right after"
-    )]
-    let halves = (scaled as i32).clamp(0, 10);
-    let full = usize::try_from(halves / 2).unwrap_or(0);
-    let half = usize::try_from(halves % 2).unwrap_or(0);
-    let empty = usize::try_from(5 - (halves + 1) / 2).unwrap_or(0);
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn rating_stars_follow_half_steps() {
-        assert_eq!(rating_stars(9.5), "★★★★✬");
-        assert_eq!(rating_stars(10.0), "★★★★★");
-        assert_eq!(rating_stars(0.0), "☆☆☆☆☆");
-    }
-
-    #[test]
-    fn rating_number_trims_trailing_zeros() {
-        assert_eq!(rating_number(9.5), "9.5");
-        assert_eq!(rating_number(9.45), "9.45");
-        assert_eq!(rating_number(10.0), "10");
-    }
 
     #[test]
     fn publish_dates_parse_to_millis() {

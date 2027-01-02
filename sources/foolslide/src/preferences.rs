@@ -76,8 +76,8 @@ impl Settings {
         }
         preferences.push(Preference::CheckBoxPreference {
             key: Some("adult".to_owned()),
-            title: None,
-            summary: Some("Show adult content".to_owned()),
+            title: Some("Show adult content".to_owned()),
+            summary: None,
             visible: true,
             enabled: true,
             current_value: Some(self.adult()),

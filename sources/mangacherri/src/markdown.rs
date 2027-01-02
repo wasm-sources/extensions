@@ -1,4 +1,3 @@
-use std::fmt::Write;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -419,54 +418,9 @@ fn is_block_tag(tag: &str) -> bool {
     )
 }
 
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "clamped to 0..=10 before cast"
-)]
-fn rating_stars(rating: f64, max: f64) -> String {
-    let halves = (rating * 10.0 / max - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    let half = halves % 2;
-    let empty = 5usize.saturating_sub(halves.div_ceil(2));
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn format_rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    let formatted = format!("{rounded:.2}");
-    formatted
-        .trim_end_matches('0')
-        .trim_end_matches('.')
-        .to_owned()
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items
-        .iter()
-        .filter(|item| !item.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-
 #[derive(Default)]
 pub(crate) struct Builder {
     sections: Vec<String>,
-    last_is_inline: bool,
-    last_is_rating: bool,
 }
 
 impl Builder {
@@ -478,48 +432,6 @@ impl Builder {
             return;
         }
         self.sections.push(section);
-        self.last_is_inline = false;
-        self.last_is_rating = false;
-    }
-
-    fn add_inline(&mut self, text: Option<String>) {
-        let Some(text) = text else {
-            return;
-        };
-        if text.trim().is_empty() {
-            return;
-        }
-        if self.last_is_rating {
-            if let Some(last) = self.sections.last_mut() {
-                last.push('\n');
-                last.push_str(&text);
-            }
-        } else if self.last_is_inline {
-            if let Some(last) = self.sections.last_mut() {
-                last.push_str(" · ");
-                last.push_str(&text);
-            }
-        } else {
-            self.sections.push(text);
-        }
-        self.last_is_inline = true;
-        self.last_is_rating = false;
-    }
-
-    pub(crate) fn rating(&mut self, value: Option<f64>, max: f64, votes: Option<i64>) {
-        let Some(value) = value.filter(|value| value.is_finite()) else {
-            return;
-        };
-        let mut text = format!(
-            "{} {}",
-            rating_stars(value, max),
-            format_rating_number(value)
-        );
-        if let Some(votes) = votes {
-            let _formatted = write!(text, " ({votes})");
-        }
-        self.add(Some(text));
-        self.last_is_rating = true;
     }
 
     pub(crate) fn info(&mut self, facts: &[Option<&str>]) {
@@ -531,25 +443,11 @@ impl Builder {
             .map(escape_markdown)
             .collect::<Vec<_>>()
             .join(" · ");
-        self.add_inline(Some(joined));
+        self.add(Some(joined));
     }
 
     pub(crate) fn description(&mut self, element: Option<ElementRef<'_>>, base: &Url) {
         self.add(element.map(|element| element_to_markdown(element, base)));
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String]) {
-        let mut seen = Vec::new();
-        let mut items = Vec::new();
-        for title in titles {
-            let title = title.trim();
-            if title.is_empty() || seen.contains(&title) {
-                continue;
-            }
-            seen.push(title);
-            items.push(escape_markdown(title));
-        }
-        self.add(markdown_list("Alternative Names", &items));
     }
 
     pub(crate) fn build(self) -> Option<String> {
@@ -591,12 +489,8 @@ mod tests {
     #[test]
     fn builds_sections_in_order() {
         let mut builder = Builder::default();
-        builder.rating(Some(4.0), 5.0, Some(12));
+
         builder.info(&[Some("2020"), Some(" manga ")]);
-        builder.alt_titles(&["A".to_owned(), "A".to_owned(), "B".to_owned()]);
-        assert_eq!(
-            builder.build().unwrap(),
-            "★★★★☆ 4 (12)\n2020 · manga\n\n**Alternative Names:**\n- A\n- B"
-        );
+        assert_eq!(builder.build().unwrap(), "2020 · manga");
     }
 }

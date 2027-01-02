@@ -219,15 +219,7 @@ impl Baozimanhua {
             Some("已完结" | "已完結") => 2,
             _ => 0,
         };
-        let genre = if tags.len() > 1 {
-            Some(
-                tags.get(1..)
-                    .ok_or_else(|| SourceError::Other("invalid tags index".to_owned()))?
-                    .join(", "),
-            )
-        } else {
-            None
-        };
+        let genres = tags.into_iter().skip(1).collect();
         Ok(SManga {
             url: String::new(),
             title: Some(title),
@@ -235,7 +227,7 @@ impl Baozimanhua {
             artist: None,
             author,
             description,
-            genre,
+            genres,
             status,
             update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,
             initialized: true,

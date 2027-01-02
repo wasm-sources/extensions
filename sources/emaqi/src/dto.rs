@@ -1,5 +1,3 @@
-use std::fmt::Write as _;
-
 use ext_common::api::{
     ChapterThumbnail, ContentAccess, ContentRating, ExtraInfo, MangaStats, SChapter, SManga,
 };
@@ -84,7 +82,15 @@ pub(crate) struct Cover {
 
 #[derive(Deserialize)]
 pub(crate) struct SearchResponse {
-    pub search: Vec<Comic>,
+    #[serde(rename = "searchComics")]
+    pub search_comics: SearchResult,
+}
+
+#[derive(Deserialize)]
+pub(crate) struct SearchResult {
+    pub comics: Vec<Comic>,
+    #[serde(rename = "hasNextPage")]
+    pub has_next_page: bool,
 }
 
 #[derive(Deserialize)]
@@ -102,6 +108,8 @@ pub(crate) struct ComicVolumes {
 
 #[derive(Deserialize)]
 pub(crate) struct ComicDetails {
+    #[serde(rename = "comicId")]
+    id: String,
     pub slug: String,
     title: String,
     #[serde(rename = "titleJa", default)]
@@ -122,13 +130,12 @@ pub(crate) struct ComicDetails {
 impl ComicDetails {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
-        let mut description = self.synopsis.clone().unwrap_or_default();
-        if let Some(publisher) = self.publisher.as_ref().filter(|value| !value.is_empty()) {
-            let _formatted = write!(description, "\n\nPublisher: {publisher}");
-        }
-        if let Some(rating) = self.rating {
-            let _formatted = write!(description, "\n\nAge limit: {rating}+");
-        }
+        let description = self
+            .synopsis
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned);
         let alt_titles: Vec<String> =
             [self.title_ja.as_deref(), self.title_search_latin.as_deref()]
                 .into_iter()
@@ -154,14 +161,14 @@ impl ComicDetails {
             });
         }
         SManga {
-            url: String::new(),
+            url: self.id.clone(),
             title: Some(self.title.clone()),
             alt_titles,
             thumbnail_url: self.cover.as_ref().and_then(|cover| cover.url.clone()),
             artist: None,
             author: self.creators.as_ref().map(|creators| creators.join(", ")),
-            description: Some(description),
-            genre: self.genres.as_ref().map(|_| genres.join(", ")),
+            description,
+            genre: None,
             genres,
             original_language: Some("ja".to_owned()),
             content_rating: match self.rating {
@@ -197,6 +204,8 @@ pub(crate) struct Chapter {
     comic_id: String,
     #[serde(rename = "chapterNumber")]
     number: i32,
+    #[serde(rename = "linkVolumeNumber", default)]
+    link_volume_number: Option<i32>,
     name: String,
     purchased: Option<bool>,
     free: Option<bool>,
@@ -214,11 +223,16 @@ impl Chapter {
 
     #[must_use]
     pub(crate) fn to_schapter(&self, comic_slug: &str) -> SChapter {
-        let lock = if self.is_locked() { "\u{1f512} " } else { "" };
+        let name = if self.name.is_empty() {
+            format!("Chapter {}", self.number)
+        } else {
+            self.name.clone()
+        };
         SChapter {
             url: self.number.to_string(),
-            name: format!("{lock}{}", self.name),
+            name,
             chapter_number: chapter_number(self.number),
+            volume: self.link_volume_number.map(|value| value.to_string()),
             number: Some(self.number.to_string()),
             content_access: if self.is_locked() {
                 ContentAccess::Locked
@@ -273,7 +287,6 @@ impl Volume {
 
     #[must_use]
     pub(crate) fn to_schapter(&self, comic_slug: &str) -> SChapter {
-        let lock = if self.is_locked() { "\u{1f512} " } else { "" };
         let preview = if self.is_preview() { "(Preview) " } else { "" };
         let name = if self.name.is_empty() {
             "Oneshot"
@@ -290,9 +303,10 @@ impl Volume {
                 .eisbn
                 .clone()
                 .unwrap_or_else(|| self.number.to_string()),
-            name: format!("{lock}{preview}{name}"),
+            name: format!("{preview}{name}"),
             chapter_number: chapter_number(self.number),
             volume: Some(self.number.to_string()),
+            number: Some(self.number.to_string()),
             content_access: if self.is_locked() {
                 ContentAccess::Locked
             } else {
@@ -370,30 +384,30 @@ mod tests {
     }
 
     #[test]
-    fn details_description_appends_publisher_and_rating() {
+    fn details_sets_metadata_and_extra_info() {
         let details: ComicDetails = serde_json::from_str(
-            r#"{"slug":"s","title":"T","synopsis":"S","rating":16,"publisher":"P","completed":true,"genres":[{"name":"A"},{"name":"B"}]}"#,
+            r#"{"comicId":"id","slug":"s","title":"T","synopsis":"S","rating":16,"publisher":"P","completed":true,"genres":[{"name":"A"},{"name":"B"}]}"#,
         )
         .expect("details");
         let manga = details.to_smanga();
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("S\n\nPublisher: P\n\nAge limit: 16+")
-        );
-        assert_eq!(manga.genre.as_deref(), Some("A, B"));
+        assert_eq!(manga.url, "id");
+        assert_eq!(manga.description.as_deref(), Some("S"));
+        assert_eq!(manga.genre, None);
+        assert_eq!(manga.genres, vec!["A", "B"]);
         assert_eq!(manga.status, 2);
         assert_eq!(manga.author, None);
     }
 
     #[test]
-    fn locked_chapter_gets_the_lock_prefix() {
+    fn locked_chapter_sets_content_access() {
         let chapter: Chapter = serde_json::from_str(
             r#"{"comicId":"c","chapterNumber":119,"name":"MISCHIEF","purchased":false,"free":false,"releasesAt":"2026-07-17T00:00:00Z"}"#,
         )
         .expect("chapter");
         let parsed = chapter.to_schapter("slug");
         assert_eq!(parsed.url, "119");
-        assert_eq!(parsed.name, "\u{1f512} MISCHIEF");
+        assert_eq!(parsed.name, "MISCHIEF");
+        assert_eq!(parsed.content_access, ContentAccess::Locked);
         assert_eq!(parsed.chapter_number, 119.0);
         assert!(parsed.date_upload > 0);
         assert_eq!(parsed.memo.get("type"), Some(&json!("chapter")));
@@ -407,7 +421,7 @@ mod tests {
         .expect("volume");
         let parsed = volume.to_schapter("comic");
         assert_eq!(parsed.url, "1");
-        assert_eq!(parsed.name, "\u{1f512} (Preview) Oneshot");
+        assert_eq!(parsed.name, "(Preview) Oneshot");
         assert_eq!(parsed.memo.get("slug"), Some(&json!("comic-vol-1")));
         assert_eq!(parsed.memo.get("volumeNumber"), Some(&json!(1)));
     }

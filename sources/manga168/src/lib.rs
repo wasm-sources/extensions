@@ -108,6 +108,7 @@ fn to_schapter(series: &SeriesDto, chapter: &SeriesChapterDto) -> Option<SChapte
     memo.insert("mangaId".to_owned(), Value::from(series.id.clone()));
     memo.insert("number".to_owned(), Value::from(number));
     Some(SChapter {
+        number: Some(ext_common::metadata::chapter_number_string(number)),
         url: format!("/manga/{}/chapter/{}", series.slug, chapter.id),
         name: chapter
             .title
@@ -266,8 +267,8 @@ impl Source for Manga168 {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        _fetch_details: bool,
-        _fetch_chapters: bool,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let slug = manga
             .url
@@ -286,11 +287,20 @@ impl Source for Manga168 {
                     details.title.clone_from(&manga.title);
                 }
                 let chapter_list = Self::chapter_list(&series);
-                (details, chapter_list)
+                (
+                    if fetch_details { details } else { manga },
+                    if fetch_chapters {
+                        chapter_list
+                    } else {
+                        chapters
+                    },
+                )
             }
             None => (manga, chapters),
         };
-        details.initialized = true;
+        if fetch_details {
+            details.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: details,
             chapters: chapter_list,

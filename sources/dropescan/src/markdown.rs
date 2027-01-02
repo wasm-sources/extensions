@@ -61,46 +61,8 @@ impl MarkdownDescription {
         }
     }
 
-    pub(crate) fn info(&mut self, facts: &[Option<String>]) {
-        let joined: Vec<String> = facts
-            .iter()
-            .flatten()
-            .map(|fact| escape_markdown(fact.trim()))
-            .filter(|fact| !fact.is_empty())
-            .collect();
-        if !joined.is_empty() {
-            self.add(Some(joined.join(" · ")));
-        }
-    }
-
     pub(crate) fn description(&mut self, text: Option<&str>) {
         self.add(text.map(|text| escape_markdown(text.trim())));
-    }
-
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut names: Vec<String> = titles
-            .iter()
-            .map(|title| title.trim().to_owned())
-            .filter(|title| !title.is_empty())
-            .collect();
-        let mut seen = Vec::new();
-        names.retain(|name| {
-            if seen.contains(name) {
-                false
-            } else {
-                seen.push(name.clone());
-                true
-            }
-        });
-        if names.is_empty() {
-            return;
-        }
-        let lines = names
-            .iter()
-            .map(|name| format!("- {}", escape_markdown(name)))
-            .collect::<Vec<_>>()
-            .join("\n");
-        self.add(Some(format!("**{}:**\n{lines}", escape_markdown(label))));
     }
 
     pub(crate) fn build(self) -> Option<String> {
@@ -114,14 +76,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn builds_the_same_section_layout_as_keiyoushi() {
+    fn escapes_markdown_in_description() {
         let mut builder = MarkdownDescription::default();
-        builder.info(&[Some("2020".to_owned()), None]);
         builder.description(Some("a *b*"));
-        builder.alt_titles(&["c".to_owned(), "c".to_owned()], "Títulos alternativos");
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("2020\n\na \\*b\\*\n\n**Títulos alternativos:**\n- c")
-        );
+        assert_eq!(builder.build().as_deref(), Some("a \\*b\\*"));
     }
 }

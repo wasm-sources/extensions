@@ -314,7 +314,7 @@ impl ComicDto {
             description: md.build(),
             genres: genres.clone(),
             alt_titles: self.title_alternative.iter().cloned().collect(),
-            genre: Some(genres.join(", ")),
+            genre: None,
             status,
             initialized: true,
             ..SManga::default()
@@ -338,7 +338,7 @@ impl ComicDto {
                 )),
                 chapter_number: ch.chapter_number.to_string().parse().unwrap_or(-1.0),
                 scanlators: vec![scan.scan_group.name.clone()],
-                scanlator: Some(scan.scan_group.name.clone()),
+                scanlator: None,
                 date_upload: parse_instant(ch.release_date.as_deref()),
                 ..SChapter::default()
             })

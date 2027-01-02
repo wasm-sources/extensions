@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use scraper::{ElementRef, Node};
 use url::Url;
 
@@ -69,18 +67,6 @@ impl MarkdownBuilder {
         self
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: Vec<String>, label: &str) -> &mut Self {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .into_iter()
-            .map(|t| t.trim().to_owned())
-            .filter(|t| !t.is_empty() && seen.insert(t.clone()))
-            .map(|t| escape_markdown(&t))
-            .collect();
-        self.add(markdown_list(label, &items));
-        self
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         let joined = self.sections.join(
             "
@@ -91,25 +77,6 @@ impl MarkdownBuilder {
     }
 }
 
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&str> = items
-        .iter()
-        .map(String::as_str)
-        .filter(|line| !line.trim().is_empty())
-        .collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
-}
-pub(crate) fn escape_markdown(input: &str) -> String {
-    escape_markdown_backticks(&escape_markdown_syntax(input))
-}
 fn escape_markdown_syntax(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     for (idx, line) in input.split('\n').enumerate() {
@@ -538,16 +505,8 @@ mod tests {
             .unwrap();
         let base = Url::parse("https://example.org/").unwrap();
         let mut builder = MarkdownBuilder::new();
-        builder
-            .description_html(Some(body), &base, false)
-            .alt_titles(
-                vec!["Alt A".to_owned(), "Alt A".to_owned()],
-                "Alternative Names",
-            );
-        assert_eq!(
-            builder.build().as_deref(),
-            Some("Hello **world**\n\n**Alternative Names:**\n- Alt A")
-        );
+        builder.description_html(Some(body), &base, false);
+        assert_eq!(builder.build().as_deref(), Some("Hello **world**"));
     }
 
     #[test]
@@ -559,6 +518,6 @@ mod tests {
 
     #[test]
     fn escapes_markdown_syntax() {
-        assert_eq!(escape_markdown("# Title *x*"), r"\# Title \*x\*");
+        assert_eq!(escape_markdown_syntax("# Title *x*"), r"\# Title \*x\*");
     }
 }

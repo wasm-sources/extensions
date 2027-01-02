@@ -141,6 +141,17 @@ pub(crate) fn resolve(base: &Url, raw: &str) -> String {
         .map_or_else(|_| String::new(), |url| url.as_str().replace(&marker, " "))
 }
 
+pub(crate) fn resolve_encoded(base: &Url, raw: &str) -> String {
+    let raw = raw.trim();
+    if raw.is_empty() {
+        return String::new();
+    }
+    if let Ok(url) = Url::parse(raw) {
+        return url.into();
+    }
+    base.join(raw).map_or_default(Into::into)
+}
+
 pub(crate) fn strip_domain(raw: &str) -> String {
     let Ok(url) = Url::parse(raw) else {
         return raw.to_owned();

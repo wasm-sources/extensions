@@ -4,7 +4,6 @@ mod flight;
 mod wasm;
 
 use std::{
-    fmt::Write,
     sync::{Arc, LazyLock},
     time::{Duration, Instant},
 };
@@ -49,10 +48,6 @@ const LISTS: &[(&str, &str)] = &[
 ];
 
 static DIGITS: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"^\p{Nd}+$").ok());
-static MARKDOWN_START: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"^(?:>|#{1,6}(?: |$)|[-+](?: |$)|~{3}|[-=:|~][-=:|~ ]*$)").ok());
-static MARKDOWN_LIST: LazyLock<Option<Regex>> =
-    LazyLock::new(|| Regex::new(r"^([0-9]{1,9})([.)])(?: |$)").ok());
 
 pub struct HentaiOne {
     info: SourceInfo,
@@ -500,7 +495,7 @@ fn parse_update(doc: &Html, base: &Url, path: &str) -> Result<MangaUpdate, Sourc
     details.author = joined(names("groups")?).or_else(|| details.artist.clone());
     let mut genres = names("categories")?;
     genres.extend(names("tags")?);
-    details.genre = joined(genres);
+    details.genres = genres;
     let pages = doc
         .select(&selector("a[href^='/viewer'] > div[role=button]")?)
         .count();
@@ -513,11 +508,7 @@ fn parse_update(doc: &Html, base: &Url, path: &str) -> Result<MangaUpdate, Sourc
             });
         }
     }
-    details.description = Some(description(
-        pages,
-        &names("parodies")?,
-        &names("characters")?,
-    ));
+    details.description = Some(format!("{pages}ページ"));
     details.initialized = true;
     details.status = 2;
     details.update_strategy = UpdateStrategy::OnlyFetchOnce;
@@ -536,46 +527,6 @@ fn parse_update(doc: &Html, base: &Url, path: &str) -> Result<MangaUpdate, Sourc
     })
 }
 
-fn description(pages: usize, parodies: &[String], characters: &[String]) -> String {
-    let mut description = format!("{pages}ページ");
-    for (label, names) in [("原作", parodies), ("キャラクター", characters)] {
-        let value = names
-            .iter()
-            .map(|name| name.trim())
-            .filter(|name| !name.is_empty())
-            .collect::<Vec<_>>()
-            .join(", ");
-        if !value.is_empty() {
-            let _formatted = write!(description, " · **{label}:** {}", escape_markdown(&value));
-        }
-    }
-    description
-}
-
-fn escape_markdown(value: &str) -> String {
-    let list_marker = MARKDOWN_LIST
-        .as_ref()
-        .and_then(|regex| regex.captures(value))
-        .and_then(|captures| captures.get(2))
-        .map(|marker| marker.start());
-    let block = MARKDOWN_START
-        .as_ref()
-        .is_some_and(|regex| regex.is_match(value));
-    let last_tick = value.rfind('`');
-    let mut escaped = String::new();
-    for (index, ch) in value.char_indices() {
-        if matches!(ch, '\\' | '*' | '_' | '[' | ']' | '<')
-            || (ch == '`' && last_tick != Some(index))
-            || (index == 0 && block)
-            || list_marker == Some(index)
-        {
-            escaped.push('\\');
-        }
-        escaped.push(ch);
-    }
-    escaped
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -586,14 +537,6 @@ mod tests {
         assert_eq!(
             listing_page(url, 5).as_str(),
             format!("{BASE_URL}/tags/9?keyword=a%20b&sort=recent&page=5"),
-        );
-    }
-
-    #[test]
-    fn descriptions_escape_site_text_and_skip_empty_fields() {
-        assert_eq!(
-            description(12, &["[Original]".to_owned()], &[" ".to_owned()]),
-            r"12ページ · **原作:** \[Original\]",
         );
     }
 }

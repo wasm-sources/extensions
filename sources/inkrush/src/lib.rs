@@ -369,7 +369,6 @@ fn details(doc: &Html, base: &Url, url: String) -> Result<SManga, SourceError> {
         artist,
         status: status.unwrap_or_default(),
         description: md.build(),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
         genres,
         initialized: true,
         ..SManga::default()
@@ -442,7 +441,6 @@ impl Source for Inkwell {
                     reason = "The legacy chapter number is f32"
                 )]
                 chapter_number: c.number as f32,
-                scanlator: c.scanlator,
                 date_upload: c.uploaded_at.unwrap_or_default(),
                 ..SChapter::default()
             })

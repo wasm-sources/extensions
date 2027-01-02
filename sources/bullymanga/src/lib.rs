@@ -178,15 +178,13 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         .select(&css("dl.facts div")?)
         .find(|row| row.select(&dt).any(|el| text(el).contains("แนว")))
         .and_then(|row| row.select(&dd).next());
-    manga.genre = Some(
-        doc.select(&css("a.d-type")?)
-            .next()
-            .into_iter()
-            .chain(genre)
-            .map(text)
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genres = doc
+        .select(&css("a.d-type")?)
+        .next()
+        .into_iter()
+        .chain(genre)
+        .map(text)
+        .collect();
     manga.original_language = doc
         .select(&css("a.d-type")?)
         .next()

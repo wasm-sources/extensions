@@ -1,5 +1,4 @@
 mod dto;
-mod markdown;
 
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -16,7 +15,6 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::dto::{BookDto, SearchDto};
-use crate::markdown::Description;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
@@ -143,14 +141,6 @@ impl CinBlue {
 }
 
 fn to_manga(book: &BookDto, lang: &str) -> Result<SManga, SourceError> {
-    let mut description = Description::default();
-    description.field("Parodies", &book.tag_names("parody"));
-    description.field("Characters", &book.tag_names("character"));
-    description.field("Groups", &book.tag_names("group"));
-    description.field("Languages", &book.tag_names("language"));
-    description.field("Categories", &book.tag_names("category"));
-    description.field("Pages", &[book.num_pages().to_string()]);
-    description.alt_titles(&book.title().others());
     Ok(SManga {
         url: book.id().to_string(),
         title: Some(book.title().main()?.to_owned()),
@@ -186,8 +176,6 @@ fn to_manga(book: &BookDto, lang: &str) -> Result<SManga, SourceError> {
                 })
         })
         .collect(),
-        genre: book.genre(),
-        description: description.build(),
         status: 2,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
         ..SManga::default()

@@ -152,48 +152,12 @@ fn capitalize_first(value: &str) -> String {
     }
 }
 
-fn format_rating_value(value: f32) -> String {
-    let formatted = format!("{value:.1}");
-    formatted
-        .strip_suffix(".0")
-        .unwrap_or(&formatted)
-        .to_owned()
-}
-
 fn build_description(dto: &MangaDetailsDto) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(avg) = dto.rating_average.filter(|_| dto.rating_count != Some(0)) {
-        #[expect(
-            clippy::as_conversions,
-            clippy::cast_possible_truncation,
-            clippy::cast_sign_loss,
-            reason = "Preserve the upstream numeric rounding and conversion rules"
-        )]
-        let filled = (avg.round().clamp(0.0, 5.0)) as usize;
-        let stars = format!("{}{}", "★".repeat(filled), "☆".repeat(5 - filled));
-        let score = format_rating_value(avg);
-        let line = match dto.rating_count {
-            Some(votes) => format!("{stars} {score} ({votes})"),
-            None => format!("{stars} {score}"),
-        };
-        sections.push(line);
-    }
-    if let Some(desc) = dto.description.as_deref().map(str::trim)
-        && !desc.is_empty()
-    {
-        sections.push(desc.to_owned());
-    }
-    let alt_lines: Vec<String> = dto
-        .alternative_titles
-        .iter()
-        .map(|title| title.trim())
-        .filter(|title| !title.is_empty())
-        .map(|title| format!("- {title}"))
-        .collect();
-    if !alt_lines.is_empty() {
-        sections.push(format!("**Alternatif isimler:**\n{}", alt_lines.join("\n")));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+    dto.description
+        .as_deref()
+        .map(str::trim)
+        .filter(|desc| !desc.is_empty())
+        .map(str::to_owned)
 }
 
 fn join_people(people: &[PersonDto], fallback: Option<&str>) -> Option<String> {
@@ -227,11 +191,6 @@ fn details_to_smanga(dto: &MangaDetailsDto) -> SManga {
     for genre in &dto.genres {
         genre_parts.push(genre.name.clone());
     }
-    let genre = if genre_parts.is_empty() {
-        None
-    } else {
-        Some(genre_parts.join(", "))
-    };
 
     SManga {
         url: dto.slug.clone(),
@@ -255,7 +214,7 @@ fn details_to_smanga(dto: &MangaDetailsDto) -> SManga {
                 ext_common::metadata::rating_from_scale(f64::from(v), 5.0, dto.rating_count)
             }),
         description: build_description(dto),
-        genre,
+        genres: genre_parts,
         status: parse_status(dto.status.as_deref()),
         initialized: true,
         memo: Map::new(),

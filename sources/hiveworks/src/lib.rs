@@ -19,13 +19,12 @@ use tokio::sync::mpsc::Sender;
 use url::Url;
 
 use crate::html::select_all;
-use crate::parse::{BlockParser, UNSUPPORTED};
+use crate::parse::UNSUPPORTED;
 
 pub type Clock = Arc<dyn Fn() -> i64 + Send + Sync>;
 
 const BASE_URL: &str = "https://hiveworkscomics.com";
 const LICENSED: i32 = 3;
-const SEARCH_SELECTOR: &str = "div.comicblock, div.originalsblock";
 
 pub struct Hiveworks {
     info: SourceInfo,
@@ -73,27 +72,6 @@ impl Hiveworks {
             )));
         }
         parse_response(&response)
-    }
-
-    async fn search_list(
-        &self,
-        url: String,
-        query: &str,
-        transform: BlockParser,
-    ) -> Result<MangasPage, SourceError> {
-        let (doc, base) = self.get_document(url).await?;
-        let needle = query.to_lowercase();
-        let mut mangas = Vec::new();
-        for block in select_all(&doc, SEARCH_SELECTOR)? {
-            let matches = query.is_empty() || html::text(block).to_lowercase().contains(&needle);
-            if matches {
-                mangas.push(transform(block, &base)?);
-            }
-        }
-        Ok(MangasPage {
-            mangas,
-            has_next_page: false,
-        })
     }
 
     async fn fetch_manga_details(&self, manga: &SManga) -> Result<SManga, SourceError> {
@@ -216,9 +194,11 @@ impl Source for Hiveworks {
         query: &str,
         filters: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        let mut uri = format!("{BASE_URL}/home");
         let mut changes: Vec<&FilterChange> = filters.iter().collect();
         changes.sort_by_key(|change| change.position);
+        let mut extra_targets: Vec<(String, bool)> = Vec::new();
+        let mut uri_parts: Vec<(&str, &str)> = Vec::new();
+        let mut sort_value: Option<&str> = None;
         for change in changes {
             if let Some(select) = filters::select_at(change.position) {
                 let state = change
@@ -229,26 +209,81 @@ impl Source for Hiveworks {
                     let (value, _) = select.values.get(state).ok_or_else(|| {
                         SourceError::Other(format!("{} state {state} out of range", select.name))
                     })?;
-                    uri = format!("{uri}/{}/{value}", select.param);
+                    if change.position == 4 {
+                        sort_value = Some(*value);
+                    }
+                    uri_parts.push((select.param, *value));
                 }
                 continue;
             }
-            let checked = change.check_box_state.unwrap_or(false);
-            let extra: Option<(&str, BlockParser)> = match change.position {
-                filters::ORIGINALS if checked => Some(("originals", parse::original_block)),
-                filters::KIDS if checked => Some(("kids", parse::block_manga)),
-                filters::COMPLETED if checked => Some(("completed", parse::block_manga)),
-                filters::HIATUS if checked => Some(("hiatus", parse::block_manga)),
-                _ => None,
-            };
-            if let Some((path, transform)) = extra {
-                return self
-                    .search_list(format!("{BASE_URL}/{path}"), "", transform)
-                    .await;
+            if change.check_box_state.unwrap_or(false) {
+                match change.position {
+                    filters::ORIGINALS => {
+                        extra_targets.push((format!("{BASE_URL}/originals"), true));
+                    }
+                    filters::KIDS => extra_targets.push((format!("{BASE_URL}/kids"), false)),
+                    filters::COMPLETED => {
+                        extra_targets.push((format!("{BASE_URL}/completed"), false));
+                    }
+                    filters::HIATUS => extra_targets.push((format!("{BASE_URL}/hiatus"), false)),
+                    _ => {}
+                }
             }
         }
-        self.search_list(request_url(&uri), query, parse::block_manga)
-            .await
+        let has_extra = !extra_targets.is_empty();
+        let targets = if has_extra {
+            extra_targets
+        } else if !uri_parts.is_empty() {
+            let mut uri = format!("{BASE_URL}/home");
+            for (param, value) in uri_parts {
+                uri = format!("{uri}/{param}/{value}");
+            }
+            vec![(request_url(&uri), false)]
+        } else {
+            vec![
+                (format!("{BASE_URL}/"), false),
+                (format!("{BASE_URL}/completed"), false),
+                (format!("{BASE_URL}/hiatus"), false),
+                (format!("{BASE_URL}/kids"), false),
+                (format!("{BASE_URL}/originals"), true),
+            ]
+        };
+        let needle = query.to_lowercase();
+        let mut seen = std::collections::HashSet::new();
+        let mut mangas = Vec::new();
+        for (url, is_originals) in targets {
+            let (doc, base) = self.get_document(url).await?;
+            let selector = if is_originals {
+                "div.originalsblock"
+            } else {
+                "div.comicblock"
+            };
+            for block in select_all(&doc, selector)? {
+                if query.is_empty() || html::text(block).to_lowercase().contains(&needle) {
+                    let manga = if is_originals {
+                        parse::original_block(block, &base)?
+                    } else {
+                        parse::block_manga(block, &base)?
+                    };
+                    if seen.insert(manga.url.clone()) {
+                        mangas.push(manga);
+                    }
+                }
+            }
+        }
+        if sort_value.is_none() || has_extra {
+            let descending = sort_value == Some("z-a");
+            mangas.sort_by(|a, b| {
+                let ta = a.title.as_deref().unwrap_or_default().to_lowercase();
+                let tb = b.title.as_deref().unwrap_or_default().to_lowercase();
+                let ord = if descending { tb.cmp(&ta) } else { ta.cmp(&tb) };
+                ord.then_with(|| a.url.cmp(&b.url))
+            });
+        }
+        Ok(MangasPage {
+            mangas,
+            has_next_page: false,
+        })
     }
 
     async fn manga_update(

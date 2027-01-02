@@ -134,7 +134,7 @@ mod tests {
     #[test]
     fn descriptors_carry_site_overrides() {
         let tusach = site("tusachxinhxinh").unwrap();
-        assert!(!tusach.custom_base_url);
+        assert!(tusach.custom_base_url);
         assert_eq!(tusach.manga_path, "truyen-tranh");
         assert_eq!(tusach.popular_path, "nhieu-xem-nhat");
 

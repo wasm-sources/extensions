@@ -600,30 +600,14 @@ fn details_from_document(doc: &Html, base: &Url) -> Result<SManga, SourceError> 
         .select(&selector(".detail-info-right-tag-list > a")?)
         .map(jsoup_text)
         .collect();
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+
     let score = info
         .select(&selector(".item-score")?)
         .next()
         .and_then(|el| jsoup_text(el).parse::<f64>().ok())
         .filter(|v| *v > 0.0);
     let mut md = ext_common::markdown::MarkdownDescription::default();
-    if let Some(score) = score {
-        let clamped = score.clamp(0.0, 5.0);
-        let mut stars = String::new();
-        for i in 0..5u8 {
-            let rem = clamped - f64::from(i);
-            if rem >= 0.75 {
-                stars.push('★');
-            } else if rem >= 0.25 {
-                stars.push('✬');
-            } else {
-                stars.push('☆');
-            }
-        }
-        let num = format!("{score:.2}");
-        let num = num.trim_end_matches('0').trim_end_matches('.');
-        md.info(&format!("{stars} {num}"));
-    }
+
     if let Some(body) = info
         .select(&selector(".fullcontent")?)
         .next()
@@ -652,7 +636,7 @@ fn details_from_document(doc: &Html, base: &Url) -> Result<SManga, SourceError> 
         author,
         genres,
         rating: score.and_then(|v| ext_common::metadata::rating_from_scale(v, 5., None)),
-        genre,
+        genre: None,
         description,
         thumbnail_url,
         status,

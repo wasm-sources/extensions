@@ -65,10 +65,6 @@ impl BookDto {
         self.artist().or_else(|| join(&self.tag_names("group")))
     }
 
-    pub(crate) fn genre(&self) -> Option<String> {
-        join(&self.tag_names("tag"))
-    }
-
     pub(crate) fn tag_names(&self, kind: &str) -> Vec<String> {
         self.tags
             .iter()

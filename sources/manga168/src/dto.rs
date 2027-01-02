@@ -120,20 +120,20 @@ impl SeriesDto {
             .iter()
             .filter(|genre| !genre.trim().is_empty())
             .cloned()
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
         SManga {
             url: format!("/manga/{}", self.slug),
             title: Some(self.title.clone()),
             thumbnail_url: self.cover_image.clone().filter(|cover| !cover.is_empty()),
             author: self.author.clone().filter(|author| !author.is_empty()),
             description: self.description.clone().filter(|text| !text.is_empty()),
-            genre: if genre.is_empty() { None } else { Some(genre) },
+            genres: genre,
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
                 Some("ongoing") => ONGOING,
                 Some("completed") => COMPLETED,
                 Some("hiatus") => ON_HIATUS,
-                Some("dropped" | "cancelled") => CANCELLED,
+                Some("dropped") => 7,
+                Some("cancelled") => CANCELLED,
                 _ => 0,
             },
             ..SManga::default()
@@ -213,8 +213,8 @@ mod tests {
             parse(r#"{"id":"1","slug":"s","title":"t","status":"dropped","genres":["A"," ","B"]}"#)
                 .unwrap();
         let manga = series.to_smanga_details();
-        assert_eq!(manga.status, 5);
-        assert_eq!(manga.genre.as_deref(), Some("A, B"));
+        assert_eq!(manga.status, 7);
+        assert_eq!(manga.genres, ["A", "B"]);
     }
 
     #[test]

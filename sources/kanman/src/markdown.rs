@@ -180,10 +180,6 @@ fn is_block_tag(tag: &str) -> bool {
     )
 }
 
-pub(crate) fn escape_markdown(text: &str) -> String {
-    escape_markdown_syntax(text)
-}
-
 pub(crate) fn element_to_markdown(el: ElementRef<'_>, base: &Url) -> String {
     let mut raw = String::new();
     append_markdown_children(el, false, base, &mut raw);

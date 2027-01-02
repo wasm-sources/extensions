@@ -1,5 +1,4 @@
 mod layer;
-mod markdown;
 mod theme;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
@@ -472,15 +471,12 @@ mod tests {
         assert_eq!(manga.title.as_deref(), Some("Main Title"));
         assert_eq!(manga.author.as_deref(), Some("Alice"));
         assert_eq!(manga.artist.as_deref(), Some("Alice"));
-        assert_eq!(manga.genre.as_deref(), Some("Comedy, Original"));
+        assert_eq!(manga.genres, vec!["Comedy", "Original"]);
         assert_eq!(
             manga.thumbnail_url.as_deref(),
             Some("https://s2.example/1.webp#https://s2.example/1-text.png")
         );
-        assert_eq!(
-            manga.description.as_deref(),
-            Some("Some synopsis\n\n**Alternative Names:**\n- Alt Title")
-        );
+        assert_eq!(manga.description.as_deref(), Some("Some synopsis"));
     }
 
     #[test]

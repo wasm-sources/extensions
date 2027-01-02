@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -46,19 +45,6 @@ fn escape_backticks(input: &str) -> String {
         out.push(ch);
     }
     out
-}
-
-fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let lines: Vec<&String> = items.iter().filter(|s| !s.trim().is_empty()).collect();
-    if lines.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in lines {
-        out.push_str("\n- ");
-        out.push_str(line);
-    }
-    Some(out)
 }
 
 #[derive(Default)]
@@ -113,18 +99,6 @@ impl MarkdownDescription {
         self.add(text.map(|s| escape_markdown(s.trim())));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], label: &str) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .map(|t| t.trim())
-            .filter(|t| !t.is_empty())
-            .filter(|t| seen.insert((*t).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        self.add(markdown_list(label, &items));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
@@ -152,13 +126,6 @@ mod tests {
         let mut md = MarkdownDescription::default();
         md.info(&[Some("日本"), None, Some(" 一般向 "), Some("")]);
         md.description(Some("  brief  "));
-        md.alt_titles(
-            &["Alt One".to_owned(), " Alt One".to_owned(), String::new()],
-            "別名",
-        );
-        assert_eq!(
-            md.build().as_deref(),
-            Some("日本 · 一般向\n\nbrief\n\n**別名:**\n- Alt One")
-        );
+        assert_eq!(md.build().as_deref(), Some("日本 · 一般向\n\nbrief"));
     }
 }

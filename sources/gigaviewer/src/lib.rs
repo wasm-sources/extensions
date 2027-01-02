@@ -548,15 +548,8 @@ impl Source for GigaViewer {
         let viewer: ViewerDto = serde_json::from_str(&raw_json)
             .map_err(|error| SourceError::Other(format!("parse viewer json: {error}")))?;
         let Some(page_structure) = viewer.readable_product.page_structure else {
-            return Err(SourceError::Other(
-                "This chapter is either unavailable or must be purchased.".to_owned(),
-            ));
+            return Ok(Vec::new());
         };
-        if page_structure.pages.is_empty() {
-            return Err(SourceError::Other(
-                "This chapter is either unavailable or must be purchased.".to_owned(),
-            ));
-        }
         let is_scrambled = page_structure.cho_ju_giga == "baku";
         let mut pages = Vec::new();
         for page in page_structure

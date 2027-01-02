@@ -223,12 +223,7 @@ fn thumbnail(doc: &Html, base: &Url) -> Result<Option<String>, SourceError> {
     Ok(thumbnail_url)
 }
 
-fn manga_details(
-    manga: &SManga,
-    doc: &Html,
-    base: &Url,
-    show_all: bool,
-) -> Result<SManga, SourceError> {
+fn manga_details(doc: &Html, base: &Url, show_all: bool) -> Result<SManga, SourceError> {
     let heading = doc
         .select(&parse_selector("h1.font-semibold")?)
         .next()
@@ -250,31 +245,20 @@ fn manga_details(
         .map(jsoup_text)
         .collect::<Vec<_>>()
         .join(" ");
-    let genre = elements_each_text(doc.select(&parse_selector("a[href*='/tags/']")?));
+    let genres = doc
+        .select(&parse_selector("a[href*='/tags/']")?)
+        .map(jsoup_text)
+        .collect();
     let author = if authors.is_empty() {
         artists.clone()
     } else {
         authors
     };
-    let categories = elements_text(doc.select(&parse_selector("a[href*='/categories/']")?));
-    let parodies = elements_text(doc.select(&parse_selector("a[href*='/parodies/']")?));
-    let circles = elements_text(doc.select(&parse_selector("a[href*='/circles/']")?));
     let page_rows = elements_text(rows_containing(doc, "page")?.into_iter());
     let view_rows = elements_text(rows_containing(doc, "view")?.into_iter());
-    let description = build_description(&DescriptionParts {
-        alternatives: titles.get(1).map(String::as_str),
-        altit: &altit,
-        categories: &categories,
-        parodies: &parodies,
-        circles: &circles,
-        page_rows: &page_rows,
-        view_rows: &view_rows,
-        main_series: &main_series,
-        show_all,
-    });
     let thumbnail_url = thumbnail(doc, base)?;
     Ok(SManga {
-        url: manga.url.clone(),
+        url: String::new(),
         title: Some(title),
         thumbnail_url,
         artist: Some(artists),
@@ -321,60 +305,13 @@ fn manga_details(
             })
         })
         .collect(),
-        description: Some(description),
-        genre: Some(genre),
+        description: Some(page_rows),
+        genres,
         status: COMPLETED,
         update_strategy: UpdateStrategy::AlwaysUpdate,
         initialized: true,
         ..SManga::default()
     })
-}
-
-struct DescriptionParts<'a> {
-    alternatives: Option<&'a str>,
-    altit: &'a str,
-    categories: &'a str,
-    parodies: &'a str,
-    circles: &'a str,
-    page_rows: &'a str,
-    view_rows: &'a str,
-    main_series: &'a str,
-    show_all: bool,
-}
-
-fn build_description(parts: &DescriptionParts<'_>) -> String {
-    let mut description = String::new();
-    if let Some(alternative) = parts.alternatives {
-        description.push_str("Alternative Titles: \n");
-        description.push_str("- ");
-        description.push_str(alternative);
-        description.push('\n');
-        if !parts.altit.trim().is_empty() {
-            description.push_str("- ");
-            description.push_str(parts.altit);
-            description.push('\n');
-        }
-        description.push('\n');
-    }
-    description.push_str("Categories: ");
-    description.push_str(parts.categories);
-    description.push('\n');
-    description.push_str("Parodies: ");
-    description.push_str(parts.parodies);
-    description.push('\n');
-    description.push_str("Circles: ");
-    description.push_str(parts.circles);
-    description.push_str("\n\n");
-    description.push_str(parts.page_rows);
-    description.push('\n');
-    description.push_str(parts.view_rows);
-    description.push('\n');
-    if !parts.main_series.trim().is_empty() && parts.show_all {
-        description.push_str("\nMain Series: ");
-        description.push_str(parts.main_series);
-        description.push('\n');
-    }
-    description
 }
 
 fn rows_containing<'a>(doc: &'a Html, needle: &str) -> Result<Vec<ElementRef<'a>>, SourceError> {
@@ -568,7 +505,7 @@ impl Source for Mangahen {
         let (doc, base) = self.get_doc(&Self::manga_url(&manga)).await?;
         let available = doc.select(&parse_selector("div.gap-1 > ul")?).next();
         let details = if fetch_details {
-            manga_details(&manga, &doc, &base, show_all)?
+            manga_details(&doc, &base, show_all)?
         } else {
             manga.clone()
         };

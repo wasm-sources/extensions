@@ -123,22 +123,10 @@ impl Details {
         out
     }
 
-    fn build_description(&self) -> Option<String> {
-        let mut builder = ext_common::markdown::MarkdownDescription::default();
-        if let Some(synopsis) = &self.synopsis {
-            builder.description_text(synopsis);
-        }
-        let alts = self.alt_titles();
-        if !alts.is_empty() {
-            builder.alt_titles(&alts, "Titres alternatifs");
-        }
-        builder.build()
-    }
-
     fn to_manga(&self, base_url: &str) -> SManga {
         let mut memo = Map::new();
         memo.insert("id".to_owned(), Value::String(self.id.clone()));
-        let genres: Vec<&str> = self.genres.iter().map(|g| g.name.as_str()).collect();
+        let genres: Vec<String> = self.genres.iter().map(|g| g.name.clone()).collect();
         let status = match self.status.as_deref().map(str::to_lowercase).as_deref() {
             Some("ongoing") => 1,
             Some("completed") => 2,
@@ -152,11 +140,16 @@ impl Details {
                 .cover
                 .as_deref()
                 .map(|src| resolve_image(base_url, src)),
-            description: self.build_description(),
+            description: self.synopsis.as_deref().and_then(|synopsis| {
+                let mut builder = ext_common::markdown::MarkdownDescription::default();
+                builder.description_text(synopsis);
+                builder.build()
+            }),
             alt_titles: self.alt_titles(),
             author: self.author.clone(),
             artist: self.artist.clone(),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genre: None,
+            genres,
             status,
             content_rating: self.adult_content.then_some(ContentRating::Adults),
             initialized: true,
@@ -230,7 +223,8 @@ impl Chapter {
             url: self.id.clone(),
             name,
             chapter_number,
-            scanlator,
+            scanlator: None,
+            scanlators: scanlator.into_iter().collect(),
             date_upload: self
                 .published_at
                 .as_deref()

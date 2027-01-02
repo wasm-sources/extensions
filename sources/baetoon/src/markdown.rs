@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -99,27 +98,6 @@ impl MarkdownDescription {
         self.add(text.map(|value| escape_markdown(value.trim())));
     }
 
-    pub(crate) fn alt_titles(&mut self, titles: &[String], title: &str) {
-        let mut seen = HashSet::new();
-        let items: Vec<String> = titles
-            .iter()
-            .filter(|value| value.as_str() != title)
-            .map(|value| value.trim())
-            .filter(|value| !value.is_empty())
-            .filter(|value| seen.insert((*value).to_owned()))
-            .map(escape_markdown)
-            .collect();
-        if items.is_empty() {
-            return;
-        }
-        let mut section = "**Alternative Names:**".to_owned();
-        for item in items {
-            section.push_str("\n- ");
-            section.push_str(&item);
-        }
-        self.add(Some(section));
-    }
-
     pub(crate) fn build(self) -> Option<String> {
         if self.sections.is_empty() {
             None
@@ -141,17 +119,13 @@ mod tests {
     }
 
     #[test]
-    fn facts_description_and_alt_titles_share_sections() {
+    fn facts_and_description_share_sections() {
         let mut builder = MarkdownDescription::default();
         builder.info(&[Some("2023"), Some("Official translation")]);
         builder.description(Some(" Body "));
-        builder.alt_titles(
-            &["A".to_owned(), "A".to_owned(), "Title".to_owned()],
-            "Title",
-        );
         assert_eq!(
             builder.build().as_deref(),
-            Some("2023 · Official translation\n\nBody\n\n**Alternative Names:**\n- A")
+            Some("2023 · Official translation\n\nBody")
         );
     }
 }

@@ -141,7 +141,6 @@ fn parse_details(document: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         url: manga.url.clone(),
         title: Some(jsoup_text(title)),
         author,
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
         genres,
         thumbnail_url: thumbnail,
         description,
@@ -184,9 +183,7 @@ fn description(document: &Html) -> Result<(Option<String>, Option<String>), Sour
         .map(own_text);
     let text = paragraphs.join("\n\n");
     let mut builder = MarkdownBuilder::new();
-    builder
-        .description(Some(&text))
-        .field("Publisher", publisher.as_deref());
+    builder.description(Some(&text));
     Ok((builder.build(), publisher))
 }
 
@@ -231,7 +228,7 @@ fn chapters_of(document: &Html, series_id: &str) -> Result<Vec<SChapter>, Source
                 } else {
                     ext_common::api::ContentAccess::Open
                 },
-                name: if locked { format!("🔒 {name}") } else { name },
+                name,
                 memo: if locked {
                     Map::from_iter([("locked".to_owned(), Value::Bool(true))])
                 } else {
@@ -396,7 +393,7 @@ impl Source for Hypercomic {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
-        _fetch_details: bool,
+        fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let id = manga.url.split('/').nth(3).unwrap_or_default().to_owned();
@@ -404,7 +401,11 @@ impl Source for Hypercomic {
             let (document, base) = self
                 .get_doc(&format!("{BASE_URL}/Webtoon/episode/{id}/1/"))
                 .await?;
-            let details = parse_details(&document, &base, &manga)?;
+            let details = if fetch_details {
+                parse_details(&document, &base, &manga)?
+            } else {
+                manga
+            };
             let planned = if fetch_chapters {
                 Some((chapters_of(&document, &id)?, page_count(&document)?))
             } else {
@@ -533,7 +534,7 @@ mod tests {
             chapters.first().unwrap().url,
             "/Webtoon/episodeview/138/38318/1/1/asc"
         );
-        assert_eq!(chapters.first().unwrap().name, "🔒 Ep.66");
+        assert_eq!(chapters.first().unwrap().name, "Ep.66");
         assert_eq!(
             chapters.first().unwrap().memo.get("locked"),
             Some(&Value::Bool(true))

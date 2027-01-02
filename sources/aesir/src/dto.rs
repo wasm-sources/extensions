@@ -1,11 +1,10 @@
 use chrono::DateTime;
 use ext_common::api::{ContentAccess, ExtraInfo, SChapter, SManga, UpdateStrategy};
 use ext_common::metadata::{chapter_number_string, comic_type_language};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Map;
+use sha2::{Digest, Sha256};
 use url::Url;
-
-use crate::markdown::MarkdownDescription;
 
 #[derive(Deserialize)]
 pub(crate) struct ResponseDto<T> {
@@ -54,11 +53,7 @@ pub(crate) struct ComicDto {
 
 impl ComicDto {
     pub(crate) fn to_smanga(&self, cdn_url: &str) -> SManga {
-        let mut md = MarkdownDescription::default();
-        md.description(self.description.as_deref());
         let year_str = self.year.map(|year| year.to_string());
-        md.field("Year", year_str.as_deref());
-        md.alt_titles(&self.alt_titles);
         let extra_info = year_str
             .into_iter()
             .map(|value| ExtraInfo {
@@ -85,11 +80,6 @@ impl ComicDto {
         for genre in &self.genres {
             tags.push(genre.name.clone());
         }
-        let genre = if tags.is_empty() {
-            None
-        } else {
-            Some(tags.join(", "))
-        };
 
         let status = match self.status.as_deref() {
             Some("ONGOING") => 1,
@@ -108,8 +98,14 @@ impl ComicDto {
                 .and_then(|cover| cdn_cover_url(cdn_url, cover)),
             author: self.author.clone(),
             artist: self.artist.clone(),
-            description: md.build(),
-            genre,
+            description: self
+                .description
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .map(str::to_owned),
+            genre: None,
+            genres: tags,
             status,
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -200,14 +196,69 @@ impl ChapterDto {
 }
 
 #[derive(Deserialize)]
+pub(crate) struct ChallengeDto {
+    pub challenge: String,
+    salt: String,
+    difficulty: usize,
+}
+
+fn to_base36(mut n: u32) -> String {
+    const DIGITS: &[u8; 36] = b"0123456789abcdefghijklmnopqrstuvwxyz";
+    if n == 0 {
+        return "0".to_owned();
+    }
+    let mut buf = Vec::new();
+    while n > 0 {
+        let rem = usize::try_from(n % 36).unwrap_or(0);
+        if let Some(&ch) = DIGITS.get(rem) {
+            buf.push(ch);
+        }
+        n /= 36;
+    }
+    buf.reverse();
+    String::from_utf8(buf).unwrap_or_default()
+}
+
+impl ChallengeDto {
+    pub(crate) fn solve(&self) -> Option<String> {
+        for n in 0_u32..200_000 {
+            let nonce = to_base36(n);
+            let mut hasher = Sha256::new();
+            hasher.update(self.salt.as_bytes());
+            hasher.update(b":");
+            hasher.update(nonce.as_bytes());
+            let digest = hasher.finalize();
+            let ok = (0..self.difficulty).all(|digit| {
+                digest.get(digit / 2).is_some_and(|&byte| {
+                    let nibble = if digit % 2 == 0 {
+                        byte >> 4
+                    } else {
+                        byte & 0x0F
+                    };
+                    nibble == 0
+                })
+            });
+            if ok {
+                return Some(nonce);
+            }
+        }
+        None
+    }
+}
+
+#[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) struct ReaderPropsDto {
-    pub reader_ticket: String,
+pub(crate) struct ManifestRequestDto<'a> {
+    pub chapter_id: &'a str,
+    pub challenge: &'a str,
+    pub pow_nonce: &'a str,
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub(crate) struct ReaderDto {
     pub locked: bool,
+    pub reader_ticket: String,
     pub pages: Vec<PageDto>,
 }
 

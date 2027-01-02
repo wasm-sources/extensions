@@ -179,7 +179,8 @@ impl BookDto {
             Some("FROZEN") => 6,
             _ => 0,
         };
-        manga.genre = Some(self.genres().join(", "));
+        manga.genre = None;
+        manga.genres = self.genres();
         manga.original_language = match self.country.as_deref() {
             Some("JAPAN") => Some("ja".to_owned()),
             Some("KOREA") => Some("ko".to_owned()),
@@ -188,7 +189,7 @@ impl BookDto {
             _ => None,
         };
         let title = manga.title.as_deref().unwrap_or_default().to_owned();
-        manga.description = self.build_description(&title);
+        manga.description = self.build_description();
         let votes = self.rating_votes_count.and_then(|v| i32::try_from(v).ok());
         manga.rating = self
             .average_rating
@@ -278,51 +279,11 @@ impl BookDto {
         out
     }
 
-    fn build_description(&self, title: &str) -> Option<String> {
+    fn build_description(&self) -> Option<String> {
         let mut md = MarkdownDescription::default();
-        let rating = self
-            .average_rating
-            .filter(|_| self.rating_votes_count != Some(0));
-        md.rating(rating, self.rating_votes_count);
-
-        let year = self.year.map(|y| y.to_string());
         let country = self.country.as_deref().and_then(|c| lookup(COUNTRIES, c));
-        let views = format!("Просмотры {}", compact(self.views_count));
-        let likes = format!("Лайки {}", compact(self.likes_count));
-        md.info(&[year.as_deref(), country, Some(&views), Some(&likes)]);
-
+        md.info(&[country]);
         md.description(self.description.as_deref());
-        md.field("Журнал", publishers(&self.relations, "MAGAZINE").as_deref());
-        md.field(
-            "Издатель",
-            publishers(&self.relations, "PUBLISHER").as_deref(),
-        );
-
-        let alts: Vec<String> = self
-            .name
-            .all()
-            .into_iter()
-            .chain(self.alt_names.iter().map(|a| a.name.as_str()))
-            .filter(|n| *n != title)
-            .map(ToOwned::to_owned)
-            .collect();
-        md.alt_titles(&alts, "Другие названия");
-
-        let links: Vec<(String, String)> = self
-            .external_links
-            .iter()
-            .filter_map(|link| {
-                let url = Url::parse(link).ok()?;
-                if !matches!(url.scheme(), "http" | "https") {
-                    return None;
-                }
-                let host = url.host_str()?;
-                let stripped = host.strip_prefix("www.").unwrap_or(host);
-                let name = lookup(TRACKERS, stripped).unwrap_or(stripped).to_owned();
-                Some((name, link.clone()))
-            })
-            .collect();
-        md.links(&links, "Внешние трекеры");
         md.build()
     }
 }
@@ -347,6 +308,7 @@ fn lookup<'a>(table: &'a [(&str, &str)], key: &str) -> Option<&'a str> {
     table.iter().find(|(k, _)| *k == key).map(|(_, v)| *v)
 }
 
+#[cfg(test)]
 #[expect(
     clippy::as_conversions,
     clippy::cast_precision_loss,
@@ -492,7 +454,15 @@ impl ChapterDto {
             url: self.id.clone(),
             name,
             chapter_number: self.number as f32,
-            scanlator: self.publisher_names.clone(),
+            scanlator: None,
+            scanlators: self.publisher_names.as_deref().map_or_default(|names| {
+                names
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned)
+                    .collect()
+            }),
             date_upload,
             memo,
             volume,

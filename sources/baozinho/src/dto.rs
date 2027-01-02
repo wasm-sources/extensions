@@ -57,21 +57,26 @@ impl Work {
             .collect::<Vec<_>>();
         SManga {
             url: self.slug,
-            title: Some(self.nome),
+            title: Some(self.nome.clone()),
             thumbnail_url: self.imagem.map(|image| format!("{CDN_URL}/{image}")),
             author: self.autor.map(|author| author.nome),
             artist: self.arte,
-            description: description(
-                self.descricao.as_deref(),
-                self.titulos_alternativos.as_deref(),
-            ),
-            alt_titles: self
-                .titulos_alternativos
-                .as_deref()
-                .into_iter()
-                .flat_map(|v| v.split('|').map(str::to_owned))
-                .collect(),
-            genre: Some(genre.join(", ")),
+            description: description(self.descricao.as_deref(), None),
+            alt_titles: {
+                let mut seen = Vec::new();
+                if let Some(raw) = self.titulos_alternativos.as_deref() {
+                    for part in raw.split('|') {
+                        let trimmed = part.trim();
+                        if !trimmed.is_empty()
+                            && !trimmed.eq_ignore_ascii_case(&self.nome)
+                            && !seen.iter().any(|existing: &String| existing == trimmed)
+                        {
+                            seen.push(trimmed.to_owned());
+                        }
+                    }
+                }
+                seen
+            },
             genres: genre,
             status: match self.status.as_deref() {
                 Some("em_lancamento") => 1,
@@ -101,11 +106,7 @@ impl Chapter {
     pub(crate) fn into_chapter(self, slug: &str) -> SChapter {
         SChapter {
             url: format!("{slug}/capitulo-{}", chapter_number(self.numero)),
-            name: if self.free {
-                self.nome
-            } else {
-                format!("🔒 {}", self.nome)
-            },
+            name: self.nome,
             number: Some(self.numero.to_string()),
             content_access: if self.free {
                 ext_common::api::ContentAccess::Open

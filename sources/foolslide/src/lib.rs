@@ -171,11 +171,7 @@ impl FoolSlide {
                     .and_then(|page| page.image_url)
             }
         };
-        Ok(if self.site.quirks.contains(&Quirk::FullSizeDetailsCover) {
-            cover.map(|url| url.replace("/thumb_", "/"))
-        } else {
-            cover
-        })
+        Ok(cover.map(|url| url.replace("/thumb_", "/")))
     }
 
     async fn search_by_url(&self, base: &str, url: &Url) -> Result<MangasPage, SourceError> {

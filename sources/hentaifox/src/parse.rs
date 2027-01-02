@@ -146,6 +146,7 @@ pub(crate) fn parse_random_entry(
 pub(crate) fn parse_manga_details(
     doc: &Html,
     base: &Url,
+    lang: &str,
     short_title: bool,
 ) -> Result<SManga, SourceError> {
     let top_sel = parse_selector(".gallery_top")?;
@@ -155,21 +156,34 @@ pub(crate) fn parse_manga_details(
         .ok_or_else(|| SourceError::Other("missing .gallery_top".to_owned()))?;
     let title = manga_title(top, "h1", short_title)?.unwrap_or_default();
     let thumbnail_url = get_cover(top, base)?;
-    let genre = get_info(top, "Tags")?;
+    let genres = get_info_list(top, "Tags")?;
     let artists = get_info(top, "Artists")?;
     let author = if artists.is_empty() {
         get_info(top, "Groups")?
     } else {
         artists
     };
-    let description = get_description(top, doc, short_title)?;
+    let extra_info = get_extra_info(top, doc)?;
+    let alt_titles = get_alt_titles(top, short_title)?;
+    let language = if lang == "all" {
+        ext_common::metadata::to_manga_language(
+            get_info_list(top, "Languages")?
+                .iter()
+                .filter_map(|value| language_tag(value)),
+        )
+    } else {
+        None
+    };
     Ok(SManga {
         url: String::new(),
         title: Some(title),
         artist: None,
         author: Some(author),
-        description: Some(description),
-        genre: Some(genre),
+        description: None,
+        genres,
+        alt_titles,
+        extra_info,
+        language,
         status: 2,
         thumbnail_url,
         update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -185,9 +199,9 @@ pub(crate) fn parse_chapters(
     now_ms: i64,
 ) -> Result<Vec<SChapter>, SourceError> {
     let top_sel = parse_selector(".gallery_top")?;
-    let scanlator = match doc.select(&top_sel).next() {
-        Some(top) => Some(get_info(top, "Groups")?),
-        None => None,
+    let scanlators = match doc.select(&top_sel).next() {
+        Some(top) => get_info_list(top, "Groups")?,
+        None => Vec::new(),
     };
     let date_upload = get_time(doc, now_ms)?;
     Ok(vec![SChapter {
@@ -195,7 +209,7 @@ pub(crate) fn parse_chapters(
         name: "Chapter".to_owned(),
         date_upload,
         chapter_number: -1.0,
-        scanlator,
+        scanlators,
         memo: Map::new(),
         ..Default::default()
     }])
@@ -374,7 +388,7 @@ fn get_cover(el: ElementRef<'_>, base: &Url) -> Result<Option<String>, SourceErr
     Ok(el.select(&sel).next().map(|img| img_attr(base, img)))
 }
 
-fn get_info(el: ElementRef<'_>, tag: &str) -> Result<String, SourceError> {
+fn get_info_list(el: ElementRef<'_>, tag: &str) -> Result<Vec<String>, SourceError> {
     let sel = parse_selector(&format!("ul.{} a", tag.to_lowercase()))?;
     let split_sel = parse_selector(".split_tag")?;
     let mut items = Vec::new();
@@ -390,15 +404,34 @@ fn get_info(el: ElementRef<'_>, tag: &str) -> Result<String, SourceError> {
         }
     }
     items.sort();
-    Ok(items.join(", "))
+    Ok(items)
 }
 
-fn get_description(
+fn get_info(el: ElementRef<'_>, tag: &str) -> Result<String, SourceError> {
+    Ok(get_info_list(el, tag)?.join(", "))
+}
+
+fn language_tag(name: &str) -> Option<&'static str> {
+    match name.trim().to_lowercase().as_str() {
+        "english" => Some("en"),
+        "japanese" => Some("ja"),
+        "chinese" => Some("zh"),
+        "korean" => Some("ko"),
+        "spanish" => Some("es"),
+        "russian" => Some("ru"),
+        "french" => Some("fr"),
+        "german" => Some("de"),
+        "italian" => Some("it"),
+        "portuguese" => Some("pt"),
+        _ => None,
+    }
+}
+
+fn get_extra_info(
     top: ElementRef<'_>,
     doc: &Html,
-    short_title: bool,
-) -> Result<String, SourceError> {
-    let mut parts = Vec::new();
+) -> Result<Vec<ext_common::api::ExtraInfo>, SourceError> {
+    let mut extra = Vec::new();
     for tag in [
         "Parodies",
         "Characters",
@@ -409,30 +442,41 @@ fn get_description(
     ] {
         let val = get_info(top, tag)?;
         if !val.trim().is_empty() {
-            parts.push(format!("**{tag}**: {val}"));
+            extra.push(ext_common::api::ExtraInfo {
+                label: tag.to_owned(),
+                value: val,
+            });
         }
     }
     let pages = input_id_value(doc, "load_pages")?;
     if !pages.trim().is_empty() {
-        parts.push(format!("**Pages**: {pages}"));
+        extra.push(ext_common::api::ExtraInfo {
+            label: "Pages".to_owned(),
+            value: pages,
+        });
     }
+    Ok(extra)
+}
+
+fn get_alt_titles(top: ElementRef<'_>, short_title: bool) -> Result<Vec<String>, SourceError> {
+    let mut titles = Vec::new();
     let alt_sel = parse_selector("h1 + h2, .subtitle")?;
     if let Some(alt_el) = top.select(&alt_sel).next() {
         let alt = own_text(alt_el);
         if !alt.trim().is_empty() {
-            parts.push(format!("**Alternative title**: {alt}"));
+            titles.push(alt);
         }
     }
     if short_title {
         let h1_sel = parse_selector("h1")?;
         if let Some(h1_el) = top.select(&h1_sel).next() {
             let full = jsoup_text(h1_el);
-            if !full.trim().is_empty() {
-                parts.push(format!("**Full title**: {full}"));
+            if !full.trim().is_empty() && !titles.contains(&full) {
+                titles.push(full);
             }
         }
     }
-    Ok(parts.join("\n\n"))
+    Ok(titles)
 }
 
 fn get_time(doc: &Html, now_ms: i64) -> Result<i64, SourceError> {

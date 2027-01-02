@@ -198,18 +198,11 @@ fn parse_details(doc: &Html) -> Result<SManga, SourceError> {
         .map(jsoup_text)
         .collect::<Vec<_>>()
         .join(" ");
-    let description = if alt_title.is_empty() {
-        description
-    } else if description.is_empty() {
-        format!("Alternative Title: {alt_title}")
-    } else {
-        format!("{description}\n\nAlternative Title: {alt_title}")
-    };
+
     Ok(SManga {
         title: Some(title),
         thumbnail_url,
         author,
-        genre: (!genre.is_empty()).then(|| genre.join(", ")),
         genres: genre,
         alt_titles: vec![alt_title],
         description: Some(description),

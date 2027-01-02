@@ -49,14 +49,13 @@ fn parse_entry(element: ElementRef<'_>, base: &Url) -> Result<SManga, SourceErro
         .filter(|src| !src.is_empty());
     let genre_sel = parse_selector(".genres a")?;
     let genres: Vec<String> = element.select(&genre_sel).map(jsoup_text).collect();
-    let genre = Some(genres.join(", ")).filter(|value| !value.is_empty());
     Ok(SManga {
         url,
         title: Some(title),
         artist: None,
         author: None,
         description: None,
-        genre,
+        genres,
         status: 0,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -82,7 +81,6 @@ pub(crate) fn parse_details(doc: &Html, mut manga: SManga) -> Result<SManga, Sou
     let author = Some(authors.join(", ")).filter(|value| !value.is_empty());
     let genre_sel = parse_selector(r#".genres a[href*="/tag/"]"#)?;
     let genres: Vec<String> = doc.select(&genre_sel).map(jsoup_text).collect();
-    let genre = Some(genres.join(", ")).filter(|value| !value.is_empty());
     let thumb_sel = parse_selector(".thumbs .wrap_item img")?;
     let thumbnail = doc
         .select(&thumb_sel)
@@ -95,7 +93,7 @@ pub(crate) fn parse_details(doc: &Html, mut manga: SManga) -> Result<SManga, Sou
     manga.title = Some(raw_title);
     manga.artist.clone_from(&author);
     manga.author = author;
-    manga.genre = genre;
+    manga.genres = genres;
     manga.status = 2;
     Ok(manga)
 }
@@ -152,6 +150,9 @@ pub(crate) fn parse_chapters(
         chapters.push(SChapter {
             url,
             name: format!("Chapter {label}"),
+            number: Some(ext_common::metadata::chapter_number_string(f64::from(
+                number,
+            ))),
             chapter_number: number,
             date_upload: date,
             ..SChapter::default()

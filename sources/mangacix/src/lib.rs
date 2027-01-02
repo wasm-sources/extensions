@@ -320,11 +320,7 @@ impl TitleDetailsDto {
                 Some(false) => STATUS_ONGOING,
                 None => STATUS_UNKNOWN,
             },
-            genre: if genres.is_empty() {
-                None
-            } else {
-                Some(genres.join(", "))
-            },
+            genres,
             author: self.author_names(),
             ..SManga::default()
         }
@@ -405,12 +401,9 @@ impl EpisodeDto {
         SChapter {
             url: format!("{}/{}", self.title_id, number_text(self.episode_number)),
             name,
+            number: Some(self.episode_number.to_string()),
             chapter_number: self.episode_number,
-            scanlator: if scanlators.is_empty() {
-                None
-            } else {
-                Some(scanlators.join(", "))
-            },
+            scanlators,
             date_upload: parse_instant(self.release_date.as_deref()),
             ..SChapter::default()
         }
@@ -694,7 +687,7 @@ mod tests {
     #[test]
     fn details_deduplicate_genres_and_pick_writers() {
         let manga = sample_details().to_manga();
-        assert_eq!(manga.genre.as_deref(), Some("Romance, School"));
+        assert_eq!(manga.genres, ["Romance", "School"]);
         assert_eq!(manga.author.as_deref(), Some("Writer"));
         assert_eq!(manga.status, 1);
     }
@@ -739,10 +732,7 @@ mod tests {
         assert_eq!(chapters.first().unwrap().name, "Second");
         assert_eq!(chapters.get(1).unwrap().name, "1. Bölüm");
         assert_eq!(chapters.get(1).unwrap().url, "13519/1");
-        assert_eq!(
-            chapters.get(1).unwrap().scanlator.as_deref(),
-            Some("Kikka Fansub")
-        );
+        assert_eq!(chapters.get(1).unwrap().scanlators, ["Kikka Fansub"]);
         assert_eq!(chapters.get(1).unwrap().date_upload, 1_787_221_646_121);
         assert_eq!(chapters.first().unwrap().chapter_number, 2.0);
     }

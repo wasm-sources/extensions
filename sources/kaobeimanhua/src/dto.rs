@@ -117,14 +117,13 @@ impl ComicDto {
                 Some(joined)
             }
         };
-        let genre = join(
-            &mut self
-                .theme
-                .iter()
-                .chain(&self.females)
-                .chain(&self.males)
-                .map(|tag| tag.name.as_str()),
-        );
+        let genres = self
+            .theme
+            .iter()
+            .chain(&self.females)
+            .chain(&self.males)
+            .map(|tag| tag.name.clone())
+            .collect();
         let author = join(&mut self.author.iter().map(|tag| tag.name.as_str()));
         let alt_titles = self
             .alias
@@ -141,13 +140,12 @@ impl ComicDto {
             self.restrict.as_ref().map(|value| value.display.as_str()),
         ]);
         description.description(self.brief.as_deref());
-        description.alt_titles(&alt_titles, "別名");
         SManga {
             url: self.path_word.clone(),
             title: Some(self.name.clone()),
             thumbnail_url: self.cover.as_deref().map(strip_cover_size),
             author,
-            genre,
+            genres,
             status: match self.status.as_ref().map(|value| value.value) {
                 Some(0) => ONGOING,
                 Some(1) => COMPLETED,

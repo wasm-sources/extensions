@@ -245,7 +245,6 @@ pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SMang
         .into_iter()
         .map(jsoup_text)
         .collect();
-    let genre = Some(genres.join(", "));
     let status_text = select_jsoup(info_el, &site.status_selector)?
         .into_iter()
         .next()
@@ -275,13 +274,6 @@ pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SMang
     {
         let alt = own_text(alt_el);
         if !alt.to_lowercase().contains("updating") {
-            if !alt.trim().is_empty() {
-                if description.trim().is_empty() {
-                    description = format!("{}{alt}", site.alt_name);
-                } else {
-                    description = format!("{description}\n\n{}{alt}", site.alt_name);
-                }
-            }
             let cleaned = alt.strip_prefix(':').unwrap_or(&alt);
             for part in cleaned.split(',') {
                 let trimmed = part.trim();
@@ -293,9 +285,10 @@ pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SMang
     }
     Ok(SManga {
         author,
-        genre,
+        genre: None,
+        genres,
         status: manga_status,
-        description: Some(description),
+        description: Some(description).filter(|value| !value.is_empty()),
         thumbnail_url,
         alt_titles,
         ..SManga::default()
@@ -373,6 +366,7 @@ fn parse_nihonkuni_chapters(
                 site.date_word_index,
                 false,
             ),
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -403,6 +397,7 @@ fn parse_chapter_row(
             url: strip_domain(&abs_url(base, el, "href")),
             name: el.attr("title").unwrap_or_default().to_owned(),
             date_upload,
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -427,6 +422,7 @@ fn parse_chapter_row(
                 .trim()
                 .to_owned(),
             date_upload,
+            number: Some("nan".to_owned()),
             ..SChapter::default()
         });
     }
@@ -469,6 +465,7 @@ fn parse_chapter_row(
         url,
         name,
         date_upload,
+        number: Some("nan".to_owned()),
         ..SChapter::default()
     })
 }

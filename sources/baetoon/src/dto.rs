@@ -35,7 +35,7 @@ impl TitleDto {
             title: Some(self.title.clone()),
             thumbnail_url: self.cover_normal.clone(),
             author: self.author.clone().filter(|name| !is_placeholder(name)),
-            genre: non_empty(self.tags.join(", ")),
+            genres: self.tags.clone(),
             status: parse_status(self.status.as_deref()),
             ..ext_common::api::SManga::default()
         }
@@ -75,11 +75,10 @@ impl DetailDto {
         genre_parts.extend(self.tags.iter().cloned());
         genre_parts.extend(self.keywords.iter().cloned());
         let mut seen = std::collections::HashSet::new();
-        let genre = genre_parts
+        let genres = genre_parts
             .into_iter()
             .filter(|part| seen.insert(part.clone()))
-            .collect::<Vec<_>>()
-            .join(", ");
+            .collect::<Vec<_>>();
 
         let mut description = MarkdownDescription::default();
         let year = self
@@ -92,7 +91,6 @@ impl DetailDto {
             self.anime_adaptation.then_some("Anime adaptation"),
         ]);
         description.description(self.description.as_deref());
-        description.alt_titles(&self.alternative_names, &self.title);
 
         ext_common::api::SManga {
             url: self.id.clone(),
@@ -100,7 +98,7 @@ impl DetailDto {
             thumbnail_url: self.cover_normal.clone(),
             author: self.author.clone().filter(|name| !is_placeholder(name)),
             artist: self.artist.clone().filter(|name| !is_placeholder(name)),
-            genre: non_empty(genre),
+            genres,
             status: parse_status(self.status.as_deref()),
             alt_titles: self
                 .alternative_names
@@ -141,7 +139,7 @@ impl UploadDto {
                 .map(ext_common::metadata::chapter_number_string),
             url: self.id.clone(),
             name: chapter.title.clone(),
-            scanlator: Some(label.to_owned()),
+            scanlators: vec![label.to_owned()],
             date_upload: parse_instant(self.datetime.as_deref()),
             ..SChapter::default()
         };
@@ -155,10 +153,6 @@ impl UploadDto {
 #[derive(Deserialize)]
 pub(crate) struct ReaderDto {
     pub pages: Vec<String>,
-}
-
-fn non_empty(value: String) -> Option<String> {
-    (!value.is_empty()).then_some(value)
 }
 
 fn is_placeholder(name: &str) -> bool {

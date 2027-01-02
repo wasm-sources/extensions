@@ -48,34 +48,10 @@ fn escape_backticks(input: &str) -> String {
 }
 
 #[must_use]
-pub(crate) fn markdown_list(label: &str, items: &[String]) -> Option<String> {
-    let mut seen: Vec<&str> = Vec::new();
-    for item in items.iter().map(|item| item.trim()) {
-        if !item.is_empty() && !seen.contains(&item) {
-            seen.push(item);
-        }
-    }
-    if seen.is_empty() {
-        return None;
-    }
-    let mut out = format!("**{}:**", escape_markdown(label));
-    for line in seen {
-        out.push_str("\n- ");
-        out.push_str(&escape_markdown(line));
-    }
-    Some(out)
-}
-
-#[must_use]
-pub(crate) fn description(description: Option<&str>, alt_titles: &[String]) -> Option<String> {
-    let mut sections = Vec::new();
-    if let Some(text) = description.map(str::trim).filter(|text| !text.is_empty()) {
-        sections.push(escape_markdown(text));
-    }
-    if let Some(list) = markdown_list("Alternative Names", alt_titles) {
-        sections.push(list);
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+pub(crate) fn description(text: Option<&str>) -> Option<String> {
+    text.map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(escape_markdown)
 }
 
 #[cfg(test)]
@@ -90,11 +66,8 @@ mod tests {
     }
 
     #[test]
-    fn builds_description_and_alt_titles() {
-        assert_eq!(
-            description(Some(" Plain "), &["Alt".to_owned()]).as_deref(),
-            Some("Plain\n\n**Alternative Names:**\n- Alt")
-        );
-        assert_eq!(description(None, &[]), None);
+    fn trims_description() {
+        assert_eq!(description(Some(" Plain ")).as_deref(), Some("Plain"));
+        assert_eq!(description(None), None);
     }
 }

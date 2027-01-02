@@ -95,7 +95,6 @@ impl SeriesDto {
                 genres.push(genre.clone());
             }
         }
-        let genre = genres.join(", ");
         ext_common::api::SManga {
             url: value_string(&self.id),
             title: Some(self.title.clone()),
@@ -107,17 +106,12 @@ impl SeriesDto {
                 .as_deref()
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
-            alt_titles: self.alt_names.clone().into_iter().collect(),
+            alt_titles: clean(self.alt_names.as_deref()).into_iter().collect(),
             genres,
             rating: self
                 .rating
                 .and_then(|v| ext_common::metadata::rating_from_scale(v, 5.0, None)),
-            description: build_description(
-                self.rating,
-                self.description.as_deref(),
-                self.alt_names.as_deref(),
-            ),
-            genre: (!genre.is_empty()).then_some(genre),
+            description: build_description(None, self.description.as_deref(), None),
             status: status_code(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -391,13 +385,11 @@ mod tests {
         }"#;
         let dto: SeriesDetailsDto = serde_json::from_str(json).unwrap();
         let manga = dto.series.to_smanga();
-        assert_eq!(manga.genre.as_deref(), Some("Manhua, Fantasy"));
+        assert_eq!(manga.genres, vec!["Manhua", "Fantasy"]);
         assert_eq!(manga.status, STATUS_CANCELLED);
         assert_eq!(
             manga.description.as_deref(),
-            Some(
-                "★★★★✬ 4.5\n\nLine one\n\\# heading\n\nindented \\*star\\*\n\n**Alternative Names:**\n- First, Second , , Third"
-            )
+            Some("Line one\n\\# heading\n\nindented \\*star\\*")
         );
     }
 

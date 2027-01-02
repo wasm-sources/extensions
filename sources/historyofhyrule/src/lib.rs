@@ -201,7 +201,7 @@ fn parse_details(
         .iter()
         .find(|(label, _)| AUTHOR_LABEL.as_ref().is_some_and(|re| re.is_match(label)))
         .map(|(_, value)| value.clone());
-    let mut builder = MarkdownBuilder::default().info(version);
+    let builder = MarkdownBuilder::default().info(version);
     let mut extra_info = Vec::new();
     for (label, value) in &all_fields {
         if label == "Title" || AUTHOR_LABEL.as_ref().is_some_and(|re| re.is_match(label)) {
@@ -211,7 +211,6 @@ fn parse_details(
             label: label.clone(),
             value: value.clone(),
         });
-        builder = builder.field(label, value);
     }
     Ok(SManga {
         url: url.to_owned(),

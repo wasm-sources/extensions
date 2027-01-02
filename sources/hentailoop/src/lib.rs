@@ -214,7 +214,6 @@ impl HentaiLoop {
                 .filter(|v| !v.is_empty())
                 .map(str::to_owned)
                 .collect(),
-            genre: Some(genre),
             ..manga.clone()
         };
         let date = published_date(&document)?;
@@ -348,50 +347,8 @@ fn text_of(document: &Html, css: &str) -> Result<Option<String>, SourceError> {
 }
 
 fn details_description(document: &Html) -> Result<String, SourceError> {
-    let mut description = String::new();
-    if let Some(subtitle) = text_of(document, ".manga-subtitle")? {
-        description.push_str("Alternative Name: ");
-        description.push_str(&subtitle);
-        description.push('\n');
-    }
-    for css in [
-        ".pre-meta .counter",
-        ".pre-meta .manga-views",
-        ".pre-meta .manga-updated",
-    ] {
-        if let Some(text) = text_of(document, css)? {
-            description.push_str(&text);
-            description.push('\n');
-        }
-    }
-    if let Some(text) = text_of(document, ".rating-buttons span#likes")? {
-        description.push_str("Dislikes: ");
-        description.push_str(&text);
-        description.push('\n');
-    }
-    if let Some(text) = text_of(document, ".rating-buttons span#dislikes")? {
-        description.push_str("Likes: ");
-        description.push_str(&text);
-        description.push('\n');
-    }
+    let mut lines = Vec::new();
     for content in document.select(&selector(".manga-term-content")?) {
-        let tagged = content.children().any(|child| match child.value() {
-            scraper::Node::Element(element) => {
-                element.name() == "a"
-                    && element
-                        .attr("href")
-                        .is_some_and(|href| href.contains("/tag"))
-            }
-            scraper::Node::Document
-            | scraper::Node::Fragment
-            | scraper::Node::Doctype(_)
-            | scraper::Node::Comment(_)
-            | scraper::Node::Text(_)
-            | scraper::Node::ProcessingInstruction(_) => false,
-        });
-        if tagged {
-            continue;
-        }
         let Some(name) = content
             .prev_sibling_element()
             .filter(|sibling| {
@@ -404,15 +361,17 @@ fn details_description(document: &Html) -> Result<String, SourceError> {
         else {
             continue;
         };
-        let Some(value) = content.select(&selector("a")?).next().map(jsoup_text) else {
+        let Some(link) = content.select(&selector("a")?).next() else {
             continue;
         };
-        description.push_str(&name);
-        description.push_str(": ");
-        description.push_str(&value);
-        description.push('\n');
+        if link
+            .attr("href")
+            .is_some_and(|href| href.contains("/languages/"))
+        {
+            lines.push(format!("{name}: {}", jsoup_text(link)));
+        }
     }
-    Ok(description)
+    Ok(lines.join("\n"))
 }
 
 fn genre(document: &Html) -> Result<String, SourceError> {

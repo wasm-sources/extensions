@@ -119,7 +119,6 @@ fn to_smanga(title: &TitleDto) -> SManga {
             .and_then(|body| doc.select(&body).next());
         markdown.description_html(body, &base, true);
     }
-    markdown.alt_titles(title.alt_titles.clone(), "Alternative Names");
     SManga {
         url: title.url.clone(),
         title: Some(title.title.clone()),
@@ -129,7 +128,7 @@ fn to_smanga(title: &TitleDto) -> SManga {
         alt_titles: title.alt_titles.clone(),
         genres: genre_text(title)
             .map_or_else(Vec::new, |s| s.split(", ").map(str::to_owned).collect()),
-        genre: genre_text(title),
+        genre: None,
         description: markdown.build(),
         status: status_code(title.status.as_deref()),
         ..SManga::default()
@@ -143,7 +142,7 @@ fn to_schapter(chapter: &ChapterDto, manga_url: &str) -> SChapter {
         number: Some(ext_common::metadata::chapter_number_string(chapter.number)),
         scanlators: chapter.source.iter().cloned().collect(),
         chapter_number: chapter_number(chapter.number),
-        scanlator: chapter.source.clone(),
+        scanlator: None,
         date_upload: chapter_timestamp(&chapter.id),
         ..SChapter::default()
     }
@@ -453,7 +452,7 @@ mod tests {
         assert_eq!(manga.thumbnail_url.as_deref(), Some("https://x/1.webp"));
         assert_eq!(manga.author.as_deref(), Some("Updating"));
         assert_eq!(manga.artist, None);
-        assert_eq!(manga.genre.as_deref(), Some("Manhwa, Drama"));
+        assert_eq!(manga.genres, ["Manhwa", "Drama"]);
         assert_eq!(manga.status, 1);
         assert_eq!(manga.description.as_deref(), Some("Hello"));
     }
@@ -470,7 +469,7 @@ mod tests {
         assert_eq!(parsed.url, "/title/demo/chapter/6b0d8fb24ed36e481ab61a79");
         assert_eq!(parsed.name, "Chapter 8");
         assert_eq!(parsed.chapter_number, 8.0);
-        assert_eq!(parsed.scanlator.as_deref(), Some("MANGAHUB"));
+        assert_eq!(parsed.scanlators, ["MANGAHUB"]);
         assert_eq!(parsed.date_upload, 1_796_050_866_000);
     }
 

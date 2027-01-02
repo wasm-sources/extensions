@@ -91,17 +91,15 @@ impl KemonoCreatorDto {
             .filter(|t| !t.is_empty() && seen.insert((*t).to_owned()))
             .collect();
         if !genre_list.is_empty() {
-            manga.genre = Some(genre_list.join(", "));
+            manga.genres = genre_list.into_iter().map(str::to_owned).collect();
         }
 
         let mut md = MarkdownDescription::default();
         let svc = service_name(&self.service);
-        md.field("Service", Some(&svc));
         let handle = self
             .public_id
             .as_deref()
             .filter(|id| !id.eq_ignore_ascii_case(&self.name));
-        md.field("Handle", handle);
         let mut extra_info = vec![ExtraInfo {
             label: "Service".to_owned(),
             value: svc,

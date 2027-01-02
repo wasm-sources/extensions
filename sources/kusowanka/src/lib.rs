@@ -246,7 +246,10 @@ impl Source for Kusowanka {
         let artist = joined_text(&doc, ".artists_list a");
         manga.artist.clone_from(&artist);
         manga.author = artist;
-        manga.genre = joined_text(&doc, ".tags_list a");
+        manga.genres = doc
+            .select(&selector(".tags_list a")?)
+            .map(jsoup_text)
+            .collect();
         manga.extra_info = [
             (
                 "Parodies",
@@ -265,7 +268,7 @@ impl Source for Kusowanka {
             })
         })
         .collect();
-        manga.description = description(&doc);
+        manga.description = None;
         manga.thumbnail_url = post_image(&doc, &base).or_else(|| manga.thumbnail_url.clone());
         manga.status = 2;
         manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
@@ -489,34 +492,6 @@ fn post_image(doc: &Html, base: &Url) -> Option<String> {
     first(doc, ".preview_image img").map(|img| abs_url(base, img, "data-src"))
 }
 
-fn description(doc: &Html) -> Option<String> {
-    let parodies = field_values(doc, ".parodies_list a");
-    let characters = field_values(doc, ".characters_list a");
-    let mut sections: Vec<String> = Vec::new();
-    for (label, values) in [("Parodies", parodies), ("Characters", characters)] {
-        if values.is_empty() {
-            continue;
-        }
-        let value = values.join(", ");
-        if value.trim().is_empty() {
-            continue;
-        }
-        let text = format!(
-            "**{}:** {}",
-            escape_markdown(label),
-            escape_markdown(value.trim())
-        );
-        if let Some(last) = sections.last_mut() {
-            last.push_str(" · ");
-            last.push_str(&text);
-        } else {
-            sections.push(text);
-        }
-    }
-    let joined = sections.join("\n\n");
-    (!joined.is_empty()).then_some(joined)
-}
-
 fn field_values(doc: &Html, css: &str) -> Vec<String> {
     let Ok(sel) = Selector::parse(css) else {
         return Vec::new();
@@ -537,61 +512,6 @@ fn words(text: &str) -> String {
         )
         .trim()
         .to_owned()
-}
-
-fn escape_markdown(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for (index, line) in text.lines().enumerate() {
-        if index > 0 {
-            out.push('\n');
-        }
-        let line = line.trim_start_matches([' ', '\t']);
-        if starts_block(line) {
-            out.push('\\');
-        }
-        out.push_str(&escape_inline(line));
-    }
-    out
-}
-
-fn starts_block(line: &str) -> bool {
-    let chars: Vec<char> = line.chars().collect();
-    match chars.first() {
-        Some('>') => true,
-        Some('#') => {
-            let hashes = chars.iter().take_while(|c| **c == '#').count();
-            hashes <= 6 && chars.get(hashes).is_none_or(|c| c.is_whitespace())
-        }
-        Some('-' | '+') => chars.get(1).is_none_or(|c| c.is_whitespace()),
-        Some('~') => {
-            line.starts_with("~~~")
-                || chars
-                    .iter()
-                    .all(|c| matches!(c, '-' | '=' | ':' | '|' | '~' | ' ' | '\t'))
-        }
-        Some('=' | ':' | '|') => chars
-            .iter()
-            .all(|c| matches!(c, '-' | '=' | ':' | '|' | '~' | ' ' | '\t')),
-        _ => false,
-    }
-}
-
-fn escape_inline(line: &str) -> String {
-    let mut out = String::with_capacity(line.len());
-    for (index, character) in line.char_indices() {
-        match character {
-            '\\' | '*' | '_' | '[' | ']' | '<' => {
-                out.push('\\');
-                out.push(character);
-            }
-            '`' if line[index + 1..].contains('`') => {
-                out.push('\\');
-                out.push(character);
-            }
-            _ => out.push(character),
-        }
-    }
-    out
 }
 
 fn decode_entities(text: &str) -> String {
@@ -664,15 +584,6 @@ mod tests {
         assert_eq!(decode_entities("A &amp; B"), "A & B");
         assert_eq!(decode_entities("&#65;&#x42;"), "AB");
         assert_eq!(decode_entities("alone & well"), "alone & well");
-    }
-
-    #[test]
-    fn markdown_is_escaped_like_the_description_helper() {
-        assert_eq!(
-            escape_markdown("ender lilies: quietus"),
-            "ender lilies: quietus"
-        );
-        assert_eq!(escape_markdown("a *b* [c]"), "a \\*b\\* \\[c\\]");
     }
 
     #[test]

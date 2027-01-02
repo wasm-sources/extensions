@@ -511,7 +511,7 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         .next()
         .map(|img| abs_url(base, img, "src"));
     let genres = parse_genres_vec(doc)?;
-    let genre = (!genres.is_empty()).then(|| genres.join(", "));
+
     let content_rating = genres
         .iter()
         .any(|g| matches!(g.as_str(), "Adult" | "Smut" | "18+" | "19+" | "Hentai"))
@@ -538,7 +538,7 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
         artist: None,
         author: None,
         description: parse_description(doc, base)?,
-        genre,
+        genres,
         original_language,
         content_rating,
         stats: ext_common::api::MangaStats {
@@ -718,7 +718,10 @@ fn parse_chapters(
             url: without_domain(&abs_url(base, link, "href"), site),
             name: chapter_name,
             date_upload: parse_relative_date(date.as_deref(), now_ms),
-            chapter_number: -1.0,
+            chapter_number: number
+                .as_deref()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(-1.0),
             number,
             scanlator: None,
             memo: Map::new(),

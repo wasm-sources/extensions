@@ -253,25 +253,15 @@ fn project_section(document: &Html) -> Result<ElementRef<'_>, SourceError> {
         .ok_or_else(|| SourceError::Other("missing project section".to_owned()))
 }
 
-fn project_description(
-    section: ElementRef<'_>,
-    base: &Url,
-    title: Option<&str>,
-) -> Result<Option<String>, SourceError> {
+fn project_description(section: ElementRef<'_>, base: &Url) -> Option<String> {
     let mut builder = Builder::new();
     for child in section.children().filter_map(ElementRef::wrap) {
         if child.value().name() == "p" {
             builder.description(Some(element_to_markdown(child, base)));
         }
     }
-    let heading_selector = selector("h2")?;
-    if let Some(heading) = section.select(&heading_selector).next() {
-        let heading = jsoup_text(heading);
-        if Some(heading.as_str()) != title {
-            builder.alt_titles(&[heading]);
-        }
-    }
-    Ok(builder.build())
+
+    builder.build()
 }
 
 #[async_trait]
@@ -363,7 +353,7 @@ impl Source for ComplexBowler {
                 .filter(|t| Some(t) != project.title.as_ref())
                 .into_iter()
                 .collect(),
-            description: project_description(section, &base, project.title.as_deref())?,
+            description: project_description(section, &base),
             thumbnail_url: project.thumbnail_url.clone(),
             status: project.status,
             update_strategy: if project.status == 2 {

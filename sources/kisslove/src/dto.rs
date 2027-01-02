@@ -1,5 +1,5 @@
 use ext_common::api::SManga;
-use scraper::{ElementRef, Html, Node};
+
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -37,8 +37,8 @@ impl Manga {
             artist: self.artists.clone(),
             author: self.authors.clone(),
             alt_titles: self.other_name.iter().cloned().collect(),
-            description: Some(description(&self.description, self.other_name.as_deref())),
-            genre: self.genres.as_deref().map(split_genres),
+            description: Some(html_text(&self.description)),
+            genres: self.genres.as_deref().map_or_else(Vec::new, split_genres),
             status: status(self.m_status),
             ..SManga::default()
         }
@@ -78,8 +78,8 @@ impl MangaEntry {
             artist: self.artists.clone(),
             author: self.authors.clone(),
             alt_titles: self.other_name.iter().cloned().collect(),
-            description: Some(description(&self.description, self.other_name.as_deref())),
-            genre: self.genres.as_deref().map(join_genres),
+            description: Some(html_text(&self.description)),
+            genres: self.genres.as_deref().map_or_else(Vec::new, trim_genres),
             status: status(self.m_status),
             ..SManga::default()
         }
@@ -117,114 +117,8 @@ pub(crate) struct Genre {
     pub name: String,
 }
 
-pub(crate) fn html_text(raw: &str) -> String {
-    let doc = Html::parse_document(raw);
-    let mut text = String::new();
-    append_text(doc.root_element(), &mut text);
-    collapse(&text)
-}
-
-fn is_html_space(ch: char) -> bool {
-    matches!(
-        ch,
-        ' ' | '\t' | '\n' | '\r' | '\u{0c}' | '\u{1c}'..='\u{1f}' | '\u{a0}'
-    )
-}
-
-fn is_block(tag: &str) -> bool {
-    matches!(
-        tag,
-        "address"
-            | "article"
-            | "aside"
-            | "blockquote"
-            | "caption"
-            | "dd"
-            | "details"
-            | "dialog"
-            | "div"
-            | "dl"
-            | "dt"
-            | "fieldset"
-            | "figcaption"
-            | "figure"
-            | "footer"
-            | "form"
-            | "h1"
-            | "h2"
-            | "h3"
-            | "h4"
-            | "h5"
-            | "h6"
-            | "header"
-            | "hr"
-            | "li"
-            | "main"
-            | "menu"
-            | "nav"
-            | "ol"
-            | "p"
-            | "pre"
-            | "section"
-            | "summary"
-            | "table"
-            | "tbody"
-            | "td"
-            | "th"
-            | "thead"
-            | "tfoot"
-            | "tr"
-            | "ul"
-    )
-}
-
-fn append_text(element: ElementRef<'_>, text: &mut String) {
-    for node in element.children() {
-        match node.value() {
-            Node::Text(node) => {
-                text.extend(
-                    node.text
-                        .chars()
-                        .filter(|ch| !matches!(ch, '\u{200b}' | '\u{ad}' | '\u{feff}')),
-                );
-            }
-            Node::Element(tag) if !matches!(tag.name(), "script" | "style") => {
-                let block = is_block(tag.name()) || tag.name() == "br";
-                if block {
-                    text.push(' ');
-                }
-                if let Some(child) = ElementRef::wrap(node) {
-                    append_text(child, text);
-                }
-                if block {
-                    text.push(' ');
-                }
-            }
-            Node::Document
-            | Node::Fragment
-            | Node::Doctype(_)
-            | Node::Comment(_)
-            | Node::Element(_)
-            | Node::ProcessingInstruction(_) => {}
-        }
-    }
-}
-
-fn collapse(raw: &str) -> String {
-    let mut out = String::with_capacity(raw.len());
-    let mut pending_space = false;
-    for ch in raw.chars() {
-        if is_html_space(ch) {
-            pending_space = true;
-            continue;
-        }
-        if pending_space && !out.is_empty() {
-            out.push(' ');
-        }
-        pending_space = false;
-        out.push(ch);
-    }
-    out
+fn html_text(raw: &str) -> String {
+    ext_common::markdown::html_to_markdown(raw, crate::BASE_URL, false)
 }
 
 pub(crate) fn double(value: f64) -> String {
@@ -235,24 +129,16 @@ pub(crate) fn double(value: f64) -> String {
     }
 }
 
-fn description(raw: &str, other_name: Option<&str>) -> String {
-    format!("{}\n\n{}", html_text(raw), other_name.unwrap_or_default())
-}
-
 fn status(m_status: i64) -> i32 {
     if m_status == 1 { 2 } else { 1 }
 }
 
-fn split_genres(raw: &str) -> String {
-    join_genres(&raw.split(',').map(str::to_owned).collect::<Vec<_>>())
+fn split_genres(raw: &str) -> Vec<String> {
+    trim_genres(&raw.split(',').map(str::to_owned).collect::<Vec<_>>())
 }
 
-fn join_genres(genres: &[String]) -> String {
-    genres
-        .iter()
-        .map(|genre| genre.trim().to_owned())
-        .collect::<Vec<_>>()
-        .join(", ")
+fn trim_genres(genres: &[String]) -> Vec<String> {
+    genres.iter().map(|genre| genre.trim().to_owned()).collect()
 }
 
 #[cfg(test)]
@@ -260,25 +146,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn text_collapse_follows_jsoup_whitespace() {
-        assert_eq!(collapse("  a \t\n b  "), "a b");
-        assert_eq!(collapse("a\u{a0}b"), "a b");
-        assert_eq!(collapse("a\u{3000}b"), "a\u{3000}b");
+    fn html_paragraphs_become_markdown() {
         assert_eq!(
             html_text("<p>first</p><p>second<br>third</p>"),
-            "first second third"
+            "first\n\nsecond\nthird"
         );
         assert_eq!(html_text("plain &amp; simple"), "plain & simple");
     }
 
     #[test]
-    fn descriptions_collapse_html_and_append_the_other_name() {
+    fn descriptions_keep_emphasis() {
         assert_eq!(
-            description("First line\nand <b>second</b>  ", Some("Alt")),
-            "First line and second\n\nAlt"
+            html_text("First line\nand <b>second</b>  "),
+            "First line and **second**"
         );
-        assert_eq!(description("", Some("")), "\n\n");
-        assert_eq!(description("", None), "\n\n");
     }
 
     #[test]
@@ -302,14 +183,14 @@ mod tests {
     }
 
     #[test]
-    fn genres_are_trimmed_and_joined_with_commas() {
+    fn genres_are_trimmed() {
         assert_eq!(
             split_genres("Action, Drama ,Romance"),
-            "Action, Drama, Romance"
+            ["Action", "Drama", "Romance"]
         );
         assert_eq!(
-            join_genres(&["Action".to_owned(), " Drama".to_owned()]),
-            "Action, Drama"
+            trim_genres(&["Action".to_owned(), " Drama".to_owned()]),
+            ["Action", "Drama"]
         );
     }
 

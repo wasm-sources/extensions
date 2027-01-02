@@ -7,7 +7,7 @@
     "headers": [
         [
             "date",
-            "Mon, 14 Dec 2026 13:08:09 GMT"
+            "Fri, 01 Jan 2027 18:05:40 GMT"
         ],
         [
             "content-type",
@@ -27,7 +27,11 @@
         ],
         [
             "content-security-policy-report-only",
-            "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://nova.hayalistic.online https://hayalistic.online https://media.hayalistic.online wss://nova.hayalistic.online wss://hayalistic.online wss://socket.hayalistic.online https://socket.hayalistic.online; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+            "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://nova.hayalistic.online https://hayalistic.online https://media.hayalistic.online wss://nova.hayalistic.online wss://hayalistic.online wss://socket.hayalistic.online https://socket.hayalistic.online; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; media-src 'self' https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+        ],
+        [
+            "content-security-policy-report-only",
+            "script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=2BrBSr456i9G_bTcJ518RROfSbuk5E9n.HIiFaKoHwk-1798826739.6654198-1.0.1.1-Y0dsg2eSfakBndxUxag6n3_ZYHQ2sQtKKygBSFcwFTo2v70UPH.ZJemKdrH_d6eSDUz7qh3CKitZzLm81nlntD1n9oZu8yoXL0HXZuNyv7oSduLncwbqkx4mCbdO89nDKMlRlCZfG03i00xN9NySh2_QYvKK.Xo0t6aGrRFYRc1lJYjaeszBaEDGI68TN1LL; report-to cf-csp-endpoint"
         ],
         [
             "x-frame-options",
@@ -55,23 +59,27 @@
         ],
         [
             "report-to",
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=05bg7Xx1AQLWqP69G69QijHfejkbO4ZeK2uU4jVCjrSUXhiG59tUJMYYiBForFxy%2BPYA9nGzSIeYJYu1HiAz%2FZqBlTigh4%2Bzy8gnlzcuy0FQHBiB5IvtczNs6M%2BbwQEmpUjj4sK%2Fn1qS3I8J2Zwf2w%3D%3D\"}]}"
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dvrru0xklODcpQ4dlP%2F1DQQV%2FHRnNRrJ%2BwcuZYlK3rNo9zWUytjoyErE8UWf%2F7Kvyxye6RWgSVCCBDdQ%2Fqt1dE327LfRfcIqRoFhO1NWtmtX%2Br77S0qXGNU5oidmITe3W2tMhg%3D%3D\"}]}"
+        ],
+        [
+            "report-to",
+            "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=2BrBSr456i9G_bTcJ518RROfSbuk5E9n.HIiFaKoHwk-1798826739.6654198-1.0.1.1-Y0dsg2eSfakBndxUxag6n3_ZYHQ2sQtKKygBSFcwFTo2v70UPH.ZJemKdrH_d6eSDUz7qh3CKitZzLm81nlntD1n9oZu8yoXL0HXZuNyv7oSduLncwbqkx4mCbdO89nDKMlRlCZfG03i00xN9NySh2_QYvKK.Xo0t6aGrRFYRc1lJYjaeszBaEDGI68TN1LL\"}]}"
         ],
         [
             "nel",
             "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
         ],
         [
+            "reporting-endpoints",
+            "cf-csp-endpoint=\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=2BrBSr456i9G_bTcJ518RROfSbuk5E9n.HIiFaKoHwk-1798826739.6654198-1.0.1.1-Y0dsg2eSfakBndxUxag6n3_ZYHQ2sQtKKygBSFcwFTo2v70UPH.ZJemKdrH_d6eSDUz7qh3CKitZzLm81nlntD1n9oZu8yoXL0HXZuNyv7oSduLncwbqkx4mCbdO89nDKMlRlCZfG03i00xN9NySh2_QYvKK.Xo0t6aGrRFYRc1lJYjaeszBaEDGI68TN1LL\""
+        ],
+        [
             "cf-ray",
-            "a69d6f81e85bfd2c-SIN"
+            "a7337412ed6edf9e-SIN"
         ],
         [
             "alt-svc",
             "h3=\":443\"; ma=86400"
-        ],
-        [
-            "server-timing",
-            "earlyhints"
         ]
     ]
 }

@@ -7,7 +7,7 @@
     "headers": [
         [
             "date",
-            "Sat, 12 Dec 2026 14:39:46 GMT"
+            "Fri, 01 Jan 2027 18:27:01 GMT"
         ],
         [
             "content-type",
@@ -19,7 +19,11 @@
         ],
         [
             "content-security-policy",
-            "default-src 'self'; script-src 'self' 'nonce-MDRhNjA4MzUtNTQxYi00MmYwLWE5YmYtZmNkMjg2Nzk0ZGUz' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+            "default-src 'self'; script-src 'self' 'nonce-MDZmNWQzZDUtYzQzNC00ZGQyLTkzOTctYzM0YzljZDFkN2U2' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        ],
+        [
+            "cross-origin-opener-policy",
+            "same-origin"
         ],
         [
             "permissions-policy",
@@ -28,6 +32,10 @@
         [
             "referrer-policy",
             "strict-origin-when-cross-origin"
+        ],
+        [
+            "strict-transport-security",
+            "max-age=31536000; includeSubDomains"
         ],
         [
             "x-content-type-options",
@@ -50,12 +58,16 @@
             "private, no-cache, no-store, max-age=0, must-revalidate"
         ],
         [
-            "nel",
-            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            "report-to",
+            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=FELHFGBBInpbNKNB2hX1Fh0%2FFNpOFdSVumZC71tQM8Qi%2BIXdR38QeYzRELx1fe%2FOsuypQcacq02%2Fbm0OLH%2B5vegCkV0xHMi5MR6UcoQiuf1SWE9q2%2FlHQgNfoQa4yg%3D%3D\"}]}"
         ],
         [
             "cf-cache-status",
             "DYNAMIC"
+        ],
+        [
+            "nel",
+            "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
         ],
         [
             "server-timing",
@@ -63,15 +75,11 @@
         ],
         [
             "server-timing",
-            "cfEdge;dur=6,cfOrigin;dur=32"
-        ],
-        [
-            "report-to",
-            "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ccjkr3q0hWtzEq%2BX0pjnF%2BClonwvw4zDrXMJ3D278DEBunXAmUvRxQjfYqiduGog08ek%2Fl%2FCUCHiIWwFSsdu7w77eCslhKIsft5CW4aYaG4IhRVwFnbuhRg2WaXj%2FQ%3D%3D\"}]}"
+            "cfEdge;dur=13,cfOrigin;dur=102"
         ],
         [
             "cf-ray",
-            "a68d7afb1e3af8c8-SIN"
+            "a73393606f2e68b7-SIN"
         ],
         [
             "alt-svc",

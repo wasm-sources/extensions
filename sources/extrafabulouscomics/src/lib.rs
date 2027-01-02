@@ -184,6 +184,7 @@ impl ExtraFabulousComics {
             .map(|(index, post)| SChapter {
                 url: format!("/{}", post.slug),
                 name: post.title,
+                number: Some((count - index).to_string()),
                 chapter_number: chapter_number(count - index),
                 scanlator: None,
                 date_upload: parse_date(&post.first_published_date),
@@ -274,12 +275,13 @@ impl Source for ExtraFabulousComics {
         fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
-        let mut details = if fetch_details {
-            self.create_manga()
+        let details = if fetch_details {
+            let mut details = self.create_manga();
+            details.initialized = true;
+            details
         } else {
             manga
         };
-        details.initialized = true;
         let chapters = if fetch_chapters {
             self.fetch_chapter_list().await?
         } else {

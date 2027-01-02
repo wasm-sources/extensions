@@ -98,7 +98,7 @@ impl HentaiClub {
             });
             mangas.push(SManga {
                 url: strip_domain(&abs_url(&base, link, "href")),
-                title: Some(title),
+                title: Some(title.replace('\u{200b}', "")),
                 artist: None,
                 author: None,
                 description: None,
@@ -155,7 +155,6 @@ impl HentaiClub {
             content.select(&tag_sel).map(jsoup_text).collect()
         });
         let author = tags.first().cloned();
-        let genre = tags.join(", ");
         let views = content.map_or_else(String::new, jsoup_text);
         let count = VIEWS_RE
             .as_ref()
@@ -178,7 +177,6 @@ impl HentaiClub {
                 ..Default::default()
             },
             description,
-            genre: if genre.is_empty() { None } else { Some(genre) },
             status,
             thumbnail_url,
             update_strategy: UpdateStrategy::OnlyFetchOnce,
@@ -292,8 +290,6 @@ impl Source for HentaiClub {
     ) -> Result<MangaUpdate, SourceError> {
         let chapter = Self::chapter(&manga);
         if !fetch_details {
-            let mut manga = manga;
-            manga.initialized = true;
             return Ok(MangaUpdate {
                 manga,
                 chapters: vec![chapter],

@@ -204,7 +204,7 @@ impl KomikAV {
             .map(str::to_owned);
         let mut genres: Vec<String> = manga_type.into_iter().collect();
         genres.extend(doc.select(&genre_sel).map(jsoup_text));
-        manga.genre = Some(genres.join(", "));
+        manga.genres = genres;
         let status_sel = parse_selector("div.rounded-r-full")?;
         manga.status = match doc
             .select(&status_sel)

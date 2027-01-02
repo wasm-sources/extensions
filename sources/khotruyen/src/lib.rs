@@ -474,17 +474,7 @@ impl StoryDto {
             Some(authors.join(", "))
         };
         let artist = (!artists.is_empty()).then(|| artists.join(", "));
-        let genre = if genres.is_empty() {
-            None
-        } else {
-            Some(
-                genres
-                    .iter()
-                    .map(|genre| genre.name.as_str())
-                    .collect::<Vec<_>>()
-                    .join(", "),
-            )
-        };
+
         let mut memo = Map::new();
         if let Some(first) = genres.first() {
             memo.insert(GENRE_MEMO.to_owned(), Value::String(first.slug.clone()));
@@ -530,7 +520,7 @@ impl StoryDto {
                         })
                 })
                 .collect(),
-            genre,
+            genre: None,
             status: status_code(self.status.as_deref()),
             thumbnail_url: self.cover.map(|cover| format!("{asset_base}{cover}")),
             update_strategy: UpdateStrategy::AlwaysUpdate,

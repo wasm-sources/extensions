@@ -75,17 +75,6 @@ pub(crate) struct SMangaDto {
 impl SMangaDto {
     #[must_use]
     pub(crate) fn to_smanga(&self) -> SManga {
-        let mut description = self
-            .description
-            .clone()
-            .unwrap_or_else(|| "null".to_owned());
-        description.push_str("\n\nАльтернативні назви: ");
-        description.push_str(
-            &self
-                .alternative_titles
-                .as_ref()
-                .map_or_else(|| "null".to_owned(), |titles| titles.join(",")),
-        );
         let author = self.author_ref.as_deref().map(staff_names);
         let artist = self.illustrator_ref.as_deref().map(staff_names);
         let mut genres = Vec::new();
@@ -103,10 +92,9 @@ impl SMangaDto {
             url: self.id.clone(),
             title: Some(self.title.clone()),
             thumbnail_url: Some(self.cover.clone()),
-            description: Some(description),
+            description: self.description.clone(),
             author: author.filter(|name| !name.trim().is_empty()),
             artist: artist.filter(|name| !name.trim().is_empty()),
-            genre: Some(genres.join(", ")),
             genres,
             alt_titles: self
                 .metadata
@@ -260,7 +248,6 @@ impl ChapterResponseDto {
                     .or(self.updated_at.as_deref())
                     .unwrap_or(""),
             ),
-            scanlator: self.teams.as_ref().map(|teams| staff_names(teams)),
             ..SChapter::default()
         }
     }
@@ -320,7 +307,7 @@ mod tests {
         assert_eq!(s_chapter.name, "Том 2 Розділ 66 Хто кому чоловік?");
         assert_eq!(s_chapter.url, "abc/66/work");
         assert_eq!(s_chapter.chapter_number, 66.0);
-        assert_eq!(s_chapter.scanlator.as_deref(), Some("Морська Солянка"));
+        assert_eq!(s_chapter.scanlators, vec!["Морська Солянка"]);
         assert_eq!(s_chapter.date_upload, 1_796_395_655_388);
     }
 
@@ -362,11 +349,8 @@ mod tests {
             age_rating: Some("16+".to_owned()),
         };
         let smanga = manga.to_smanga();
-        assert_eq!(smanga.genre.as_deref(), Some("16+, Маньхва, Драма, Магія"));
+        assert_eq!(smanga.genres, vec!["16+", "Маньхва", "Драма", "Магія"]);
         assert_eq!(smanga.status, 1);
-        assert_eq!(
-            smanga.description.as_deref(),
-            Some("d\n\nАльтернативні назви: A,B")
-        );
+        assert_eq!(smanga.description.as_deref(), Some("d"));
     }
 }

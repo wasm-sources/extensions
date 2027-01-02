@@ -483,8 +483,14 @@ impl Source for InkStory {
         } else {
             chapters
         };
-        let mut updated = details.unwrap_or(manga);
-        updated.initialized = true;
+        let mut updated = if fetch_details {
+            details.unwrap_or(manga)
+        } else {
+            manga
+        };
+        if fetch_details {
+            updated.initialized = true;
+        }
         Ok(MangaUpdate {
             manga: updated,
             chapters: chapter_list,

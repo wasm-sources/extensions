@@ -147,7 +147,7 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         .ok_or_else(|| SourceError::Other("missing manga title".to_owned()))?;
     let author = row_value(doc, "Tác giả")?;
     let genres = genre(doc)?;
-    let genre = genres.join(", ");
+
     let thumbnail_url = doc
         .select(&parse_selector(
             ".info-cover img.main-img, .info-cover img:not(.blur-bg), img.cover-image",
@@ -156,12 +156,7 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
         .map(|img| normalize_thumbnail(&abs_url(base, img, "src")));
     let alt_name = alt_name(doc)?;
     let description_text = description_text(doc)?;
-    let description = match &alt_name {
-        Some(alt_name) if !alt_name.is_empty() => {
-            format!("Tên khác: {alt_name}\n{description_text}")
-        }
-        _ => description_text,
-    };
+    let description = ext_common::markdown::escape_markdown(description_text.trim());
     let status = row_value(doc, "Tình trạng")?.map_or(0, |text| status_from(&text));
     Ok(SManga {
         url: strip_domain(&manga.url),
@@ -192,7 +187,7 @@ pub(crate) fn details(doc: &Html, base: &Url, manga: &SManga) -> Result<SManga, 
                 })
             })
             .collect(),
-        genre: Some(genre),
+        genre: None,
         status,
         thumbnail_url,
         update_strategy: UpdateStrategy::AlwaysUpdate,

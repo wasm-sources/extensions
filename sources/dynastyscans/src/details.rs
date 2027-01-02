@@ -39,7 +39,7 @@ fn chapter(ch: &Chapter, name: String) -> SChapter {
     SChapter {
         url: format!("/chapters/{}", ch.permalink),
         name,
-        scanlator: (!groups.is_empty()).then(|| groups.join(", ")),
+        scanlators: groups.into_iter().map(str::to_owned).collect(),
         chapter_number: -1.0,
         date_upload: chrono::NaiveDate::parse_from_str(&ch.released_on, "%Y-%m-%d")
             .ok()
@@ -170,13 +170,7 @@ impl<'a> Metadata<'a> {
             }
         }
     }
-    fn manga(
-        mut self,
-        title: &str,
-        kind: &str,
-        mut sections: Vec<String>,
-        aliases: &[String],
-    ) -> SManga {
+    fn manga(mut self, title: &str, kind: &str, sections: &[String], aliases: &[String]) -> SManga {
         let mut author = self.authors.iter().map(|a| a.0).collect::<Vec<_>>();
         if kind != "Chapter" && author.len() > 15 {
             for &name in &author {
@@ -188,27 +182,27 @@ impl<'a> Metadata<'a> {
         if author.len() < self.authors.len() {
             byline.push_str("...");
         }
-        let mut fields = vec![format!("**Type:** {kind}")];
-        for (k, v) in self.fields {
-            fields.push(format!("**{}:** {}", escape(k), escape(&v.join(", "))));
-        }
-        sections.push(fields.join(" · "));
-        let mut titles = vec![];
-        for s in aliases.iter().map(|s| s.trim()).filter(|s| !s.is_empty()) {
-            push_unique(&mut titles, escape(s));
-        }
-        if !titles.is_empty() {
-            sections.push(format!("**Aliases:**\n- {}", titles.join("\n- ")));
-        }
+        let mut extra_info: Vec<ext_common::api::ExtraInfo> = self
+            .fields
+            .into_iter()
+            .map(|(k, v)| ext_common::api::ExtraInfo {
+                label: k.to_owned(),
+                value: v.join(", "),
+            })
+            .collect();
+        extra_info.push(ext_common::api::ExtraInfo {
+            label: "Type".to_owned(),
+            value: kind.to_owned(),
+        });
         let status = [
             ("Ongoing", 1),
             ("Completed", 2),
             ("On Hiatus", 6),
             ("Licensed", 3),
-            ("Dropped", 5),
+            ("Dropped", 7),
+            ("Abandoned", 7),
             ("Cancelled", 5),
             ("Not Updated", 5),
-            ("Abandoned", 5),
             ("Removed", 5),
         ]
         .into_iter()
@@ -218,8 +212,10 @@ impl<'a> Metadata<'a> {
             title: Some(title.into()),
             author: Some(byline.clone()),
             artist: Some(byline),
-            genre: Some(self.genres.join(", ")),
-            description: Some(sections.join("\n\n")),
+            genres: self.genres.into_iter().map(str::to_owned).collect(),
+            alt_titles: aliases.to_vec(),
+            extra_info,
+            description: (!sections.is_empty()).then(|| sections.join("\n\n")),
             status,
             initialized: true,
             ..SManga::default()
@@ -235,7 +231,7 @@ fn individual(ch: &Chapter) -> Result<MangaUpdate> {
     let mut meta = Metadata::default();
     meta.collect(&ch.tags, false);
     meta.field("Released", &ch.released_on);
-    let mut manga = meta.manga(&ch.title, "Chapter", vec![], &[]);
+    let mut manga = meta.manga(&ch.title, "Chapter", &[], &[]);
     manga.status = 2;
     manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
     manga.thumbnail_url = Some(cover(
@@ -265,7 +261,7 @@ fn details(data: &Series, limit: usize) -> SManga {
             sections.push(text);
         }
     }
-    meta.manga(&data.name, &data.kind, sections, &data.aliases)
+    meta.manga(&data.name, &data.kind, &sections, &data.aliases)
 }
 
 impl DynastyScans {

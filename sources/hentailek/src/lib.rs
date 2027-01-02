@@ -283,7 +283,6 @@ fn parse_details(doc: &Html, base: &Url, manga_url: &str) -> Result<SManga, Sour
             .as_deref()
             .and_then(ext_common::metadata::comic_type_language)
             .map(str::to_owned),
-        genre: Some(names.join(", ")),
         status,
         thumbnail_url: thumbnail,
         update_strategy: ext_common::api::UpdateStrategy::AlwaysUpdate,

@@ -248,14 +248,9 @@ fn parse_page_objects(html: &str) -> Result<DetailsResponse, SourceError> {
 }
 
 fn chapter_from_episode(episode: &dto::Episode) -> SChapter {
-    let lock = if episode.is_locked() {
-        "\u{1f512} "
-    } else {
-        ""
-    };
     SChapter {
         url: episode.id.to_string(),
-        name: format!("{lock}Chapter {}", episode.number),
+        name: format!("Chapter {}", episode.number),
         date_upload: date::parse_start_of_day(episode.start_at.as_deref()),
         number: episode
             .number
@@ -280,9 +275,7 @@ fn manga_from_title(title: &dto::Title) -> SManga {
     if let Some(summary) = &title.summary {
         description.description_text(summary);
     }
-    description.field("Publisher", title.agency.as_deref());
     let mature = title.is_mature == Some(true);
-    description.field("Rating", mature.then_some("18+"));
     let genres = title.genres();
     SManga {
         title: Some(title.name.clone()),
@@ -307,7 +300,6 @@ fn manga_from_title(title: &dto::Title) -> SManga {
         })
         .collect(),
         content_rating: mature.then_some(ext_common::api::ContentRating::Adults),
-        genre: Some(genres.join(", ")),
         genres,
         status: if title.is_completed == Some(true) {
             2

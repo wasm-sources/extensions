@@ -8,7 +8,7 @@ use serde_json::Value;
 use url::Url;
 
 use crate::date::chapter_date;
-use crate::html::{own_text, required, resolve, selector, strip_domain, text};
+use crate::html::{own_text, required, resolve, resolve_encoded, selector, strip_domain, text};
 use crate::sites::{Quirk, Site};
 
 static CHAPTER_NUMBER: LazyLock<Option<Regex>> =
@@ -82,7 +82,14 @@ pub(crate) fn directory_dates(doc: &Html, site: &Site, now: i64) -> Result<Vec<i
 }
 
 pub(crate) fn details(doc: &Html, site: &Site) -> Result<SManga, SourceError> {
+    let title_sel = selector("title")?;
+    let title = doc.select(&title_sel).next().map(|el| {
+        let raw = text(el);
+        raw.rsplit_once(" :: ")
+            .map_or_else(|| raw.clone(), |(before, _)| before.to_owned())
+    });
     let mut details = SManga {
+        title,
         initialized: true,
         ..SManga::default()
     };
@@ -178,7 +185,7 @@ pub(crate) fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter
             let link = required(row, &links)?;
             let date = required(row, &dates)?;
             let url = strip_domain(link.attr("href").unwrap_or_default());
-            let (volume, number) = CHAPTER_PATH
+            let (volume, parsed_number) = CHAPTER_PATH
                 .as_ref()
                 .and_then(|regex| regex.captures(&url))
                 .map_or((None, None), |captures| {
@@ -187,16 +194,22 @@ pub(crate) fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter
                         .and_then(|m| m.as_str().parse::<i32>().ok())
                         .filter(|&v| v > 0)
                         .map(|v| v.to_string());
-                    let number = captures.get(2).and_then(|major| {
+                    let parsed = captures.get(2).and_then(|major| {
                         let minor = captures.get(3).map_or("0", |m| m.as_str());
                         format!("{}.{minor}", major.as_str())
                             .parse::<f64>()
                             .ok()
                             .filter(|&n| n > 0.0)
-                            .map(chapter_number_string)
                     });
-                    (volume, number)
+                    (volume, parsed)
                 });
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32"
+            )]
+            let chapter_number = parsed_number.map_or(-1.0, |n| n as f32);
+            let number = parsed_number.map(chapter_number_string);
             let scanlators = date
                 .select(&anchors)
                 .map(text)
@@ -206,6 +219,7 @@ pub(crate) fn chapters(doc: &Html, site: &Site, now: i64) -> Result<Vec<SChapter
                 name: text(link),
                 date_upload: chapter_date(&text(date), now),
                 url,
+                chapter_number,
                 volume,
                 number,
                 scanlators,
@@ -251,7 +265,7 @@ pub(crate) fn pages(doc: &Html, base: &Url) -> Result<Vec<Page>, SourceError> {
             Ok(Page {
                 index,
                 url: String::new(),
-                image_url: Some(resolve(base, &url)),
+                image_url: Some(resolve_encoded(base, &url)),
                 music_key: None,
             })
         })
@@ -274,11 +288,11 @@ mod tests {
         let pages = pages(&doc, &base).unwrap();
         assert_eq!(
             pages.first().unwrap().image_url.as_deref(),
-            Some("https://example.invalid/a b%20c.png")
+            Some("https://example.invalid/a%20b%20c.png")
         );
         assert_eq!(
             pages.get(1).unwrap().image_url.as_deref(),
-            Some("https://images.invalid/a b.png")
+            Some("https://images.invalid/a%20b.png")
         );
     }
 

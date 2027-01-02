@@ -141,7 +141,7 @@ impl MangaCherri {
                     .select(&selector("img")?)
                     .next()
                     .map(|image| abs_url(&base, image, "src")),
-                genre: genres_of(card, ".cherri-detail__chips a")?,
+                genres: genres_of(card, ".cherri-detail__chips a")?,
                 status: to_status(
                     card.select(&selector("small.eyebrow")?)
                         .next()
@@ -293,7 +293,7 @@ impl Source for MangaCherri {
             .select(&selector(".cherri-detail__copy > p > strong")?)
             .next()
             .map(jsoup_text);
-        manga.genre = genres_of(details, ".cherri-detail__chips a")?;
+        manga.genres = genres_of(details, ".cherri-detail__chips a")?;
         manga.status = to_status(
             details
                 .select(&selector(".cherri-detail__copy > p.eyebrow")?)
@@ -313,7 +313,7 @@ impl Source for MangaCherri {
             None
         };
         let mut description = Builder::default();
-        description.rating(rating, 5.0, votes);
+
         description.info(&[first_bloomed(&doc)?.as_deref()]);
         description.description(
             details
@@ -322,7 +322,6 @@ impl Source for MangaCherri {
             &base,
         );
         manga.alt_titles = alt_titles(details, &title)?;
-        description.alt_titles(&manga.alt_titles);
         manga.rating = rating.and_then(|v| {
             ext_common::metadata::rating_from_scale(
                 v,
@@ -520,13 +519,12 @@ fn to_status(text: Option<&str>) -> i32 {
     }
 }
 
-fn genres_of(parent: ElementRef<'_>, css: &str) -> Result<Option<String>, SourceError> {
+fn genres_of(parent: ElementRef<'_>, css: &str) -> Result<Vec<String>, SourceError> {
     let genres = parent
         .select(&selector(css)?)
         .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
-    Ok((!genres.is_empty()).then_some(genres))
+        .collect::<Vec<_>>();
+    Ok(genres)
 }
 
 fn stat(details: ElementRef<'_>, label: &str) -> Result<Option<String>, SourceError> {

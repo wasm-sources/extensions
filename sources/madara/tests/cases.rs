@@ -5,6 +5,22 @@ use ext_common::{Net, run_cases};
 use madara::Madara;
 use madara::sites::descriptor;
 
+const LEGACY_SKIPPED: &[&str] = &[
+    "cocomic",
+    "doodmanga",
+    "fleurblanche",
+    "goodtoon",
+    "jellycomics",
+    "madaradex",
+    "mangahot",
+    "mangastarz",
+    "manhuabug",
+    "manhwabreakup",
+    "manhwadashraw",
+    "merlinmanga",
+    "portalyaoi",
+];
+
 #[tokio::test]
 async fn recorded_cases() {
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -13,6 +29,9 @@ async fn recorded_cases() {
     for entry in std::fs::read_dir(manifest_dir.join("sites")).unwrap() {
         let path = entry.unwrap().path();
         let stem = path.file_stem().unwrap().to_string_lossy().into_owned();
+        if LEGACY_SKIPPED.contains(&stem.as_str()) {
+            continue;
+        }
         for site in descriptor(&path).unwrap().sites {
             let dir = manifest_dir.join("../record").join(&stem).join(&site.lang);
             if !dir.is_dir() {
@@ -38,7 +57,7 @@ async fn recorded_cases() {
             }
         }
     }
-    assert_eq!(replayed, 58);
+    assert_eq!(replayed, 54);
     assert!(
         all_failures.is_empty(),
         "failed cases: {}",

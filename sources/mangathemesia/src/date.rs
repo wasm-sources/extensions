@@ -167,6 +167,7 @@ fn parse_day(value: &str, pattern: &str, lang: &str) -> Option<NaiveDate> {
         "MMMM d, yyyy" => "%B %d, %Y",
         "MMMM d yyyy" => "%B %d %Y",
         "dd/MM/yyyy" => "%d/%m/%Y",
+        "dd.MM.yyyy" => "%d.%m.%Y",
         "MM/dd/yyyy" => "%m/%d/%Y",
         "yyyy/MM/dd" => "%Y/%m/%d",
         "yyyy.dd.MM" => "%Y.%d.%m",

@@ -140,6 +140,7 @@ pub enum Quirk {
     KoreliPaidChapters,
     TitleFromCard,
     VariableSlug,
+    LagoonCatalogue,
     LectorHentaiListing,
     LectorHentaiDetails,
     LectorHentaiChapter,
@@ -150,6 +151,9 @@ pub enum Quirk {
     DataFullTextAltNames,
     CoverImageTitle,
     ChapterNumberFields,
+    NyraxManga,
+    Manraku,
+    LetheScans,
 }
 
 const fn first_version() -> i32 {
@@ -280,8 +284,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 107);
-        assert_eq!(sites, 108);
+        assert_eq!(files, 112);
+        assert_eq!(sites, 113);
     }
 
     #[test]

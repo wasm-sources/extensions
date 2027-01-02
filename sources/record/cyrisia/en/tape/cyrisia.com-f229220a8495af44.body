@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-H655NEGW89"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H655NEGW89');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>series not found - cyrisia</title>
+<link rel="icon" href="/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   cyrisia site themes — shared engine (reader + account service)
+
+   Single source of truth for the theme list + apply/persist logic + the
+   dropdown that lives inside the account popup. Inlined by both servers
+   (see THEMES_JS constants). Popup builders call CyrisiaThemes.mount(el).
+
+   Per-theme palettes are separate files (theme-<id>.css). The engine sets
+   html[data-site-theme="X"] and, for dark themes, also the shared
+   html.theme-dark class that deep chrome overrides key on.
+   ═══════════════════════════════════════════════════════════════════════════ */
+window.CyrisiaThemes = (function () {
+  'use strict';
+
+  var THEMES = [
+    { id: 'light',          label: 'light',          dark: false, dot: '#8b6f47' },
+    { id: 'dark',           label: 'dark',           dark: true,  dot: '#8b6f47' },
+    { id: 'solarized-light',label: 'solarized light',dark: false, dot: '#268bd2' },
+    { id: 'catppuccin',     label: 'catppuccin',     dark: true,  dot: '#cba6f7' },
+    { id: 'dracula',        label: 'dracula',        dark: true,  dot: '#bd93f9' },
+    { id: 'monokai',        label: 'monokai',        dark: true,  dot: '#a6e22e' }
+  ];
+  var DEFAULT_ID = 'light';
+  var KEY = 'cyrisia-site-theme';
+  var LEGACY = 'cyrisia-dark-mode';
+  var MASCOT_KEY = 'cyrisia-mascot';  // the mascot beside the navbar logo: shown unless 'off'
+
+  function meta(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return null;
+  }
+
+  function current() {
+    var v = document.documentElement.getAttribute('data-site-theme');
+    return meta(v) ? v : DEFAULT_ID;
+  }
+
+  function apply(id) {
+    var m = meta(id);
+    if (!m) { id = DEFAULT_ID; m = meta(id); }
+    document.documentElement.setAttribute('data-site-theme', id);
+    document.documentElement.classList.toggle('theme-dark', !!m.dark);
+    try { localStorage.setItem(KEY, id); localStorage.removeItem(LEGACY); } catch (e) {}
+    syncAll();
+  }
+
+  function syncAll() {
+    var id = current(), m = meta(id);
+    var lbl = m ? m.label : id;
+    var dot = m ? m.dot : '#8b6f47';
+    var i, els;
+    els = document.querySelectorAll('[data-site-theme-label]');
+    for (i = 0; i < els.length; i++) {
+      els[i].textContent = lbl;
+      var d = els[i].querySelector('.theme-dot');
+      if (d) d.style.background = dot;
+    }
+    els = document.querySelectorAll('[data-site-theme-option]');
+    for (i = 0; i < els.length; i++) {
+      els[i].classList.toggle('active', els[i].getAttribute('data-site-theme-option') === id);
+    }
+    els = document.querySelectorAll('.site-theme-dd.open');
+    for (i = 0; i < els.length; i++) els[i].classList.remove('open');
+  }
+
+  function dropdownHTML() {
+    var id = current(), m = meta(id);
+    var opts = '';
+    for (var i = 0; i < THEMES.length; i++) {
+      var t = THEMES[i];
+      opts += '<button type="button" class="site-theme-option' + (t.id === id ? ' active' : '') +
+        '" data-site-theme-option="' + t.id + '">' + t.label + '</button>';
+    }
+    return '<div class="site-theme-dd">' +
+      '<button type="button" class="site-theme-current" data-site-theme-label>' +
+      (m ? m.label : 'theme') + '</button>' +
+      '<div class="site-theme-menu">' + opts + '</div></div>';
+  }
+
+  function mascotOn() {
+    try { return localStorage.getItem(MASCOT_KEY) !== 'off'; } catch (e) { return true; }
+  }
+
+  function setMascot(on) {
+    document.documentElement.classList.toggle('no-mascot', !on);
+    try { localStorage.setItem(MASCOT_KEY, on ? 'on' : 'off'); } catch (e) {}
+    var els = document.querySelectorAll('[data-site-mascot]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = 'mascot: ' + (on ? 'on' : 'off');
+      els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  // opts.mascot === false leaves the mascot switch out (the readers have no navbar mascot)
+  function mount(container, opts) {
+    if (!container) return;
+    var on = mascotOn();
+    container.innerHTML = dropdownHTML() + (opts && opts.mascot === false ? '' :
+      '<button type="button" class="site-mascot-toggle" data-site-mascot aria-pressed="' + on + '">mascot: ' +
+      (on ? 'on' : 'off') + '</button>');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var mascot = t && t.closest ? t.closest('[data-site-mascot]') : null;
+    if (mascot) { setMascot(!mascotOn()); return; }
+    var opt = t && t.closest ? t.closest('[data-site-theme-option]') : null;
+    if (opt) { apply(opt.getAttribute('data-site-theme-option')); return; }
+    var cur = t && t.closest ? t.closest('.site-theme-current') : null;
+    if (cur) {
+      var dd = cur.closest('.site-theme-dd');
+      if (dd) dd.classList.toggle('open');
+      return;
+    }
+    var open = document.querySelectorAll('.site-theme-dd.open');
+    for (var i = 0; i < open.length; i++) open[i].classList.remove('open');
+  });
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved) {
+      try { if (localStorage.getItem(LEGACY) === '1') saved = 'dark'; } catch (e) {}
+    }
+    apply(saved || DEFAULT_ID);
+    document.documentElement.classList.toggle('no-mascot', !mascotOn());
+  }
+
+  return { init: init, apply: apply, current: current, mount: mount, dropdownHTML: dropdownHTML, THEMES: THEMES };
+})();
+
+// Supporter name fonts (account_service/supporters.py): load the Google font for
+// every styled name the server drew into the page.
+(function () {
+  function load() {
+    var seen = {}, names = [];
+    document.querySelectorAll('.cy-nm[style*="--nf"]').forEach(function (el) {
+      var f = (el.style.getPropertyValue('--nf') || '').replace(/['"]/g, '').trim();
+      if (f && /^[A-Za-z0-9 ]+$/.test(f) && !seen[f]) { seen[f] = 1; names.push(f); }
+    });
+    if (!names.length) return;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?' + names.map(function (n) { return 'family=' + n.replace(/ /g, '+'); }).join('&') + '&display=swap';
+    document.head.appendChild(l);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+})();
+
+</script>
+<script>CyrisiaThemes.init();</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--st-bg,#f4f4f5);color:var(--st-fg,#18181b);font:13px/1.6 "JetBrains Mono",monospace}
+main,footer div{width:100%;max-width:600px;margin:auto}
+main{flex:1;padding:72px 24px;text-align:center}h1{font-size:20px;margin:0 0 8px}p{color:#52525b;margin:0 0 24px}.td-meta{display:block;font-size:11px;color:var(--st-muted,#71717a);margin-top:4px}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.button{border:1px solid var(--st-acct-border,#c4a87c);border-radius:7px;padding:8px 14px;background:var(--st-acct-btn,#f5f0e8);color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000);font:inherit;text-decoration:none;cursor:pointer}
+.button.primary{background:var(--st-accent-strong,#8b6f47);border-color:var(--st-accent-strong,#8b6f47);color:var(--st-on-accent,#fff)}.button:hover{opacity:.85}#random-status{min-height:21px;margin-top:12px;font-size:11px;color:#52525b}
+footer{border-top:1px solid var(--st-border,#e5e7eb);background:var(--st-header,#fafafa);padding:20px;text-align:center;color:#71717a}footer a{color:#71717a;text-decoration:none}footer a:hover{color:var(--st-accent-strong,#8b6f47)}
+/* ═══════════════════════════════════════════════════════════════════════════
+   cyrisia site themes — base (shared chrome + dropdown styles)
+
+   Per-theme palettes live in their own files: theme-<id>.css (see the
+   server-side concat in reader_server/render_common.py + routes/themes.py).
+   The engine (themes.js) sets html[data-site-theme="X"] plus a shared
+   html.theme-dark class for every dark theme (deep chrome overrides key on
+   that class so all dark themes share them).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── theme dropdown (rendered inside the account popup) ── */
+.site-theme-dd{margin:2px 0}
+.site-mascot-toggle{display:block;width:100%;background:none;border:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;padding:8px 16px;text-align:left}
+.site-mascot-toggle:hover{background:color-mix(in srgb,var(--st-accent,#8b6f47) 10%,transparent)}
+/* the mascot peeking beside the navbar logo (cy-peek.webp; master cy-peek-master.png) */
+.cy-peek{height:34px;width:auto;display:block;align-self:flex-end;margin:0 6px -6px -4px;pointer-events:none;user-select:none}
+html.no-mascot .cy-peek{display:none}
+@media(max-width:420px){.cy-peek{height:28px;margin-right:2px}}
+.site-theme-current{display:flex;align-items:center;gap:6px;width:100%;background:none;border:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;padding:8px 16px;text-align:left}
+.site-theme-current::after{content:"▼";margin-left:4px;font-size:14px;line-height:1;opacity:.75;color:var(--st-faint,#a1a1aa);transition:transform .15s}
+.site-theme-dd.open .site-theme-current::after{transform:rotate(180deg)}
+.site-theme-current:hover{background:color-mix(in srgb,var(--st-accent,#8b6f47) 10%,transparent)}
+.site-theme-menu{display:none;padding:0 8px 6px}
+.site-theme-dd.open .site-theme-menu{display:block}
+.site-theme-option{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;cursor:pointer;font-family:inherit;font-size:12px;color:inherit;text-align:left;padding:6px 10px;border-radius:6px}
+.site-theme-option:hover{background:color-mix(in srgb,var(--st-accent,#8b6f47) 12%,transparent)}
+.site-theme-option.active{background:color-mix(in srgb,var(--st-accent,#8b6f47) 18%,transparent);font-weight:600}
+
+/* ── the site owner's name and the cyrisia tag: an old-web rainbow. Every
+   letter (one <i>, --i = its index) jumps through 18 full-saturation colours,
+   each a step ahead of the one before, with a glow of its own colour. The
+   server decides who gets it (account id 1, the admin-given "cyrisia" tag). ── */
+@keyframes cy-rb{0%{color:#ff0000}5.556%{color:#ff5500}11.11%{color:#ffaa00}16.67%{color:#ffff00}22.22%{color:#aaff00}27.78%{color:#55ff00}33.33%{color:#00ff00}38.89%{color:#00ff55}44.44%{color:#00ffaa}50%{color:#00ffff}55.56%{color:#00aaff}61.11%{color:#0055ff}66.67%{color:#0000ff}72.22%{color:#5500ff}77.78%{color:#aa00ff}83.33%{color:#ff00ff}88.89%{color:#ff00aa}94.44%{color:#ff0055}100%{color:#ff0000}}
+@keyframes cy-rb-border{0%{border-color:#ff0000}5.556%{border-color:#ff5500}11.11%{border-color:#ffaa00}16.67%{border-color:#ffff00}22.22%{border-color:#aaff00}27.78%{border-color:#55ff00}33.33%{border-color:#00ff00}38.89%{border-color:#00ff55}44.44%{border-color:#00ffaa}50%{border-color:#00ffff}55.56%{border-color:#00aaff}61.11%{border-color:#0055ff}66.67%{border-color:#0000ff}72.22%{border-color:#5500ff}77.78%{border-color:#aa00ff}83.33%{border-color:#ff00ff}88.89%{border-color:#ff00aa}94.44%{border-color:#ff0055}100%{border-color:#ff0000}}
+.cy-rainbow{font-family:"MS PGothic","MS UI Gothic",Tahoma,Verdana,sans-serif;font-weight:700;letter-spacing:0;white-space:nowrap}
+.cy-rainbow>i{font-style:normal;display:inline-block;color:#ff0000;text-shadow:currentColor 0 0 3px;
+  animation:cy-rb 1.62s step-end infinite;animation-delay:calc(var(--i,0) * -.09s)}
+/* the class is repeated so the pill wins over the plain tag chip rules it sits beside */
+.cy-rainbow-tag.cy-rainbow-tag.cy-rainbow-tag{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 10px;
+  border:1.5px solid #ff0000;background:var(--st-card,#fff);animation:cy-rb-border 1.62s step-end infinite}
+@media (prefers-reduced-motion:reduce){.cy-rainbow>i,.cy-rainbow-tag{animation:none}}
+/* supporter perks (account_service/supporters.py): name colour/gradient/animation/font, avatar shape and ring */
+.cy-nm{color:var(--n1,inherit)}
+.cy-nm[style*="--nf"]{font-family:var(--nf),sans-serif}
+.cy-nm-grad,.cy-nm-shimmer{background:linear-gradient(90deg,var(--n1),var(--n2,#fff),var(--n1));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.cy-nm-shimmer:not(.cy-nm-grad){background-image:linear-gradient(90deg,var(--n1) 35%,color-mix(in srgb,var(--n1) 30%,#fff) 50%,var(--n1) 65%)}
+.cy-nm-shimmer{animation:cy-nm-slide 3s linear infinite}
+@keyframes cy-nm-slide{to{background-position:-200% center}}
+.cy-nm-glow{animation:cy-nm-glow 2.4s ease-in-out infinite}
+@keyframes cy-nm-glow{50%{filter:drop-shadow(0 0 5px var(--n1))}}
+.cy-nm-wave>i{display:inline-block;font-style:normal;animation:cy-nm-wave 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.08s)}
+.cy-nm-wave.cy-nm-grad>i{background:inherit;background-size:200% auto;-webkit-background-clip:text;background-clip:text}
+@keyframes cy-nm-wave{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}
+.cy-av.cy-av-circle{border-radius:50%!important}
+.cy-av.cy-av-rounded{border-radius:24%!important}
+.cy-av.cy-av-square{border-radius:3px!important}
+.cy-av.cy-av-hexagon{border-radius:0!important;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.cy-av.cy-av-ring{padding:2px!important;background:linear-gradient(135deg,var(--b1),var(--b2,var(--b1)))!important;border:0!important;box-sizing:border-box;object-fit:cover}
+.cy-av.cy-av-hexagon.cy-av-ring{padding:3px!important}
+@media (prefers-reduced-motion:reduce){.cy-nm,.cy-nm>i{animation:none!important}}
+
+/* ── scrollbars: transparent track, a thin thumb from the theme's text colour ── */
+*:not(html){scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--st-fg,#18181b) 22%,transparent) transparent}
+*:not(html)::-webkit-scrollbar{width:8px;height:8px;background:transparent}
+*:not(html)::-webkit-scrollbar-track,*:not(html)::-webkit-scrollbar-corner{background:transparent}
+*:not(html)::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--st-fg,#18181b) 22%,transparent);border-radius:4px}
+*:not(html)::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--st-fg,#18181b) 38%,transparent)}
+/* rows that scroll without a bar */
+.acct-nav,.bio-bar,.lib-tabs,.ppl-row,.adm-tabs{scrollbar-width:none}
+
+/* cyrisia site theme — Catppuccin Mocha */
+html[data-site-theme="catppuccin"]{--st-bg:#1e1e2e;--st-fg:#cdd6f4;--st-muted:#a6adc8;--st-card:#181825;--st-border:#313244;--st-accent:#89b4fa;--st-accent-2:#cba6f7;--st-on-accent:#1e1e2e;--st-accent-strong:#89b4fa;--st-link:#89b4fa;--st-danger:#f38ba8;--st-header:#181825;--st-input:#313244;--st-secondary:#cdd6f4;--st-faint:#a6adc8;--st-popup:#181825;--st-popup-hover:#313244;--st-popup-sep:#313244;--st-acct-btn:#313244;--st-acct-border:#89b4fa;--st-acct-hover:#313244;--st-acct-fg:#cba6f7;--st-goal-bg-1:#26263a;--st-goal-bg-2:#0e0e17;--st-goal-border:#313244;--st-goal-fill-1:#89b4fa;--st-goal-fill-2:#cba6f7;--st-soft:#313244;--st-input-border:#313244;--st-hm-0:#45475a;--st-hm-1:#585b70;--st-hm-2:#6c7086;--st-hm-3:#89b4fa;--st-hm-4:#7287fd}
+
+/* cyrisia site theme — original dark */
+html[data-site-theme="dark"]{--st-bg:#1c1c1f;--st-fg:#e4e4e7;--st-muted:#9999a0;--st-card:#2a2a2e;--st-border:#3f3f46;--st-accent:#8b6f47;--st-accent-2:#a08b6f;--st-on-accent:#fff;--st-accent-strong:#8b6f47;--st-link:#a58f6f;--st-danger:#f87171;--st-header:#232326;--st-input:#27272a;--st-secondary:#d4d4d8;--st-faint:#909097;--st-popup:#2a2a2e;--st-popup-hover:#27272a;--st-popup-sep:#3f3f46;--st-acct-btn:#27272a;--st-acct-border:#3f3f46;--st-acct-hover:#2a2a2e;--st-acct-fg:#a49075;--st-goal-bg-1:#34343a;--st-goal-bg-2:#19191c;--st-goal-border:#3f3f46;--st-goal-fill-1:#8b6f47;--st-goal-fill-2:#a08b6f;--st-soft:#3f3f46;--st-input-border:#3f3f46;--st-hm-0:#3a3a3f;--st-hm-1:#6b5a44;--st-hm-2:#8b6f47;--st-hm-3:#a08b6f;--st-hm-4:#c4a87c}
+
+/* cyrisia site theme — Dracula */
+html[data-site-theme="dracula"]{--st-bg:#282a36;--st-fg:#f8f8f2;--st-muted:#8e99bb;--st-card:#21222c;--st-border:#44475a;--st-accent:#bd93f9;--st-accent-2:#9d6fe3;--st-on-accent:#21222c;--st-accent-strong:#bd93f9;--st-link:#bd93f9;--st-danger:#ff6e6e;--st-header:#21222c;--st-input:#191a21;--st-secondary:#f8f8f2;--st-faint:#8491b6;--st-popup:#21222c;--st-popup-hover:#191a21;--st-popup-sep:#44475a;--st-acct-btn:#191a21;--st-acct-border:#bd93f9;--st-acct-hover:#21222c;--st-acct-fg:#bd93f9;--st-goal-bg-1:#33344a;--st-goal-bg-2:#16171f;--st-goal-border:#44475a;--st-goal-fill-1:#bd93f9;--st-goal-fill-2:#9d6fe3;--st-soft:#44475a;--st-input-border:#44475a;--st-hm-0:#31333f;--st-hm-1:#44475a;--st-hm-2:#6272a4;--st-hm-3:#bd93f9;--st-hm-4:#ff79c6}
+
+/* cyrisia site theme — original light (default) */
+html[data-site-theme="light"]{--st-bg:#ffffff;--st-fg:#18181b;--st-muted:#6e6e77;--st-card:#ffffff;--st-border:#e5e7eb;--st-accent:#8b6f47;--st-accent-2:#a08b6f;--st-on-accent:#fff;--st-accent-strong:#8b6f47;--st-link:#816742;--st-danger:#dc2626;--st-header:#fafafa;--st-input:#f4f4f5;--st-secondary:#52525b;--st-faint:#75757c;--st-popup:#fff;--st-popup-hover:#f5f0e8;--st-popup-sep:#f4f4f5;--st-acct-btn:#f5f0e8;--st-acct-border:#c4a87c;--st-acct-hover:#ede3d5;--st-acct-fg:#6b5235;--st-goal-bg-1:#f6f0e3;--st-goal-bg-2:#eee5d2;--st-goal-border:#dccfae;--st-goal-fill-1:#c4a87c;--st-goal-fill-2:#d4b896;--st-soft:#f0ece4;--st-input-border:#e5e7eb;--st-hm-0:#ece8e0;--st-hm-1:#d9cbb4;--st-hm-2:#b89a6f;--st-hm-3:#8b6f47;--st-hm-4:#5d4830}
+
+/* cyrisia site theme — Monokai */
+html[data-site-theme="monokai"]{--st-bg:#272822;--st-fg:#f8f8f2;--st-muted:#9a9787;--st-card:#1e1f1c;--st-border:#3e3d32;--st-accent:#a6e22e;--st-accent-2:#f92672;--st-on-accent:#1e1f1c;--st-accent-strong:#a6e22e;--st-link:#a6e22e;--st-danger:#ff6188;--st-header:#1e1f1c;--st-input:#1e1f1c;--st-secondary:#f8f8f2;--st-faint:#928f7f;--st-popup:#1e1f1c;--st-popup-hover:#272822;--st-popup-sep:#3e3d32;--st-acct-btn:#1e1f1c;--st-acct-border:#a6e22e;--st-acct-hover:#272822;--st-acct-fg:#a6e22e;--st-goal-bg-1:#32332c;--st-goal-bg-2:#12130f;--st-goal-border:#3e3d32;--st-goal-fill-1:#a6e22e;--st-goal-fill-2:#f92672;--st-soft:#3e3d32;--st-input-border:#3e3d32;--st-hm-0:#3e3d32;--st-hm-1:#49483e;--st-hm-2:#75715e;--st-hm-3:#a6e22e;--st-hm-4:#f92672}
+
+/* cyrisia site theme — Solarized Light */
+html[data-site-theme="solarized-light"]{--st-bg:#fdf6e3;--st-fg:#50646a;--st-muted:#586e75;--st-card:#fdf6e3;--st-border:#eee8d5;--st-accent:#268bd2;--st-accent-2:#2aa198;--st-on-accent:#fff;--st-accent-strong:#2178b5;--st-link:#1e6ba2;--st-danger:#c41f1f;--st-header:#eee8d5;--st-input:#eee8d5;--st-secondary:#50646a;--st-faint:#5f747b;--st-popup:#fdf6e3;--st-popup-hover:#eee8d5;--st-popup-sep:#eee8d5;--st-acct-btn:#eee8d5;--st-acct-border:#268bd2;--st-acct-hover:#e0d9b8;--st-acct-fg:#1d6ba2;--st-goal-bg-1:#ddd5b8;--st-goal-bg-2:#d0c7a5;--st-goal-border:#657b83;--st-goal-fill-1:#268bd2;--st-goal-fill-2:#2aa198;--st-soft:#eee8d5;--st-input-border:#657b83;--st-hm-0:#e0d9b8;--st-hm-1:#9cc7e8;--st-hm-2:#5ba3dd;--st-hm-3:#268bd2;--st-hm-4:#155a8f}
+
+/* ── shared navbar (all pages except reader) ──
+   Single stylesheet for the site-wide navbar: logo, search, sort/filter,
+   count, account popup, sign-in modal. Uses --st-* theme vars (themes.css). */
+.sticky-nav{position:sticky;top:0;z-index:20}
+.header{
+  border-bottom:1px solid var(--st-border,#e5e7eb);
+  padding:16px 24px;
+  background:var(--st-header,#fafafa)
+}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto;flex-shrink:0;white-space:nowrap}
+.header .count{font-size:13px;color:var(--st-faint,#a1a1aa);white-space:nowrap}
+
+.search-input{
+  background:var(--st-input,#f4f4f5);border:1px solid var(--st-input-border,#e5e7eb);border-radius:8px;
+  padding:6px 12px;font-size:13px;font-family:inherit;color:var(--st-fg,#18181b);outline:none;
+  flex:1;max-width:240px;min-width:100px;
+  transition:border-color .15s,background .15s
+}
+.search-input:focus{border-color:var(--st-accent-strong,#8b6f47);background:var(--st-input,#fff)}
+.search-input::placeholder{color:var(--st-faint,#a1a1aa)}
+
+.filter-wrap{position:relative;flex-shrink:0}
+.filter-btn{background:var(--st-input,#f4f4f5);border:1px solid var(--st-input-border,#e5e7eb);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--st-secondary,#52525b);cursor:pointer;font-family:inherit;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:all .1s}
+.filter-btn:hover{background:var(--st-acct-btn,#f5f0e8);border-color:var(--st-acct-border,#c4a87c);color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000)}
+.filter-btn.active{background:var(--st-acct-btn,#f5f0e8);border-color:var(--st-acct-border,#c4a87c);color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000)}
+.filter-dropdown{position:absolute;top:100%;right:0;margin-top:4px;background:var(--st-popup,#fff);border:1px solid var(--st-border,#e5e7eb);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.1);padding:12px;z-index:30;width:min(280px,calc(100vw - 32px))}
+.filter-section{margin-bottom:12px}
+.filter-section:last-child{margin-bottom:0}
+.filter-section label{display:block;font-size:11px;color:var(--st-muted,#71717a);margin-bottom:6px;font-weight:500}
+.filter-link{display:block;font-size:12px;color:var(--st-accent-strong,#8b6f47);text-decoration:none;margin-top:4px}
+.filter-link:hover{text-decoration:underline}
+.sort-select{width:100%;padding:6px 8px;border:1px solid var(--st-input-border,#e5e7eb);border-radius:6px;font-size:12px;font-family:inherit;color:var(--st-fg,#18181b);background:var(--st-card,#fff);cursor:pointer}
+.sort-select:focus{border-color:var(--st-accent-strong,#8b6f47);outline:none}
+.genre-list{display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow-y:auto;padding:2px 0}
+.genre-list::-webkit-scrollbar{width:6px}
+.genre-list::-webkit-scrollbar-track{background:var(--st-soft,#f4f4f5);border-radius:3px}
+.genre-list::-webkit-scrollbar-thumb{background:var(--st-faint,#a1a1aa);border-radius:3px}
+.genre-list::-webkit-scrollbar-thumb:hover{background:var(--st-muted,#71717a)}
+.genre-list{scrollbar-width:thin;scrollbar-color:var(--st-faint,#a1a1aa) var(--st-soft,#f4f4f5)}
+.filter-dropdown .genre-chip{padding:2px 9px;border-radius:999px;border:1px solid var(--st-input-border,#e5e7eb);font-size:10.5px;line-height:1.5;white-space:nowrap;color:var(--st-secondary,#52525b);cursor:pointer;transition:all .1s;background:var(--st-card,#fff);user-select:none}
+.genre-chip:hover{border-color:var(--st-acct-border,#c4a87c);color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000)}
+.genre-chip.active{background:var(--st-accent-strong,#8b6f47);color:var(--st-on-accent,#fff);border-color:var(--st-accent-strong,#8b6f47)}
+.genre-chip.excluded{background:#fef2f2;color:#dc2626;border-color:#fca5a5;text-decoration:line-through}
+.genre-chip.tag-chip{border-color:#d4d8f0;color:#5252a3}
+.genre-chip.tag-chip:hover{border-color:#8b8fc4;color:#3b3b8b}
+.genre-chip.tag-chip.active{background:#5252a3;color:#fff;border-color:#5252a3}
+.genre-chip.tag-chip.excluded{background:#fef2f2;color:#dc2626;border-color:#fca5a5}
+@media(max-width:640px){.filter-btn{font-size:11px;padding:5px 8px}.filter-dropdown{right:0;left:auto}}
+@media(max-width:500px){
+  .header{padding:12px 16px}
+  .header-inner{flex-wrap:wrap;gap:6px}
+  .header-inner>a:first-child{order:1}
+  .header-actions{order:2;margin-left:auto}
+  .header-inner .search-input{order:3;flex:1 1 auto;min-width:0;max-width:none;flex-basis:calc(100% - 92px)}
+  .header-inner .filter-wrap{order:3;flex:0 0 auto}
+  .header .count{display:none}
+  .search-input{font-size:12px;padding:5px 10px}
+}
+@media(max-width:400px){
+  .header-inner{gap:4px}
+  .header-actions{gap:2px}
+  .search-input{font-size:11px;padding:4px 8px}
+}
+
+/* ── account popup (navbar) ── */
+.acct-wrap{position:relative;flex-shrink:0}
+.acct-btn{background:var(--st-acct-btn,#f5f0e8);border:1px solid var(--st-acct-border,#c4a87c);border-radius:50%;width:32px;height:32px;padding:0;cursor:pointer;color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000);transition:all .1s;font-family:inherit;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acct-btn:hover{background:var(--st-acct-hover,#ede3d5);border-color:var(--st-accent-strong,#8b6f47)}
+.acct-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;display:block}
+.acct-avatar-thumb{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 4px}
+.acct-name{font-weight:700;font-size:13px;padding:0 16px;color:var(--st-fg,#18181b)}
+.acct-username{font-size:11px;color:var(--st-faint,#a1a1aa);padding:0 16px 4px}
+.acct-verify-resend{font-size:10px;color:#2563eb;cursor:pointer;background:none;border:none;padding:0 16px 4px;text-align:left;text-decoration:underline;font-family:inherit;display:block}
+.acct-verify-resend:hover{color:#1d4ed8}
+.acct-verify-sent{font-size:10px;color:#16a34a;padding:0 16px 4px}
+.acct-popup{display:none;position:absolute;top:100%;right:0;margin-top:6px;background:var(--st-popup,#fff);border:1px solid var(--st-border,#e5e7eb);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.1);z-index:35;min-width:180px;padding:4px 0;overflow:hidden}
+.acct-popup.active{display:block}
+.acct-popup a,.acct-popup button{display:flex;align-items:center;gap:8px;width:100%;padding:10px 16px;font-size:12px;color:var(--st-secondary,#52525b);text-decoration:none;border:none;background:none;cursor:pointer;font-family:inherit;text-align:left;transition:background .1s}
+.acct-popup a:hover,.acct-popup button:hover{background:var(--st-popup-hover,#f5f0e8);color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000)}
+.acct-popup .acct-sep{border-top:1px solid var(--st-popup-sep,#f4f4f5);margin:4px 0}
+.acct-popup .acct-email{font-size:10px;color:var(--st-faint,#a1a1aa);padding:4px 16px 8px;border-bottom:1px solid var(--st-popup-sep,#f4f4f5);margin-bottom:4px}
+.acct-popup .acct-verify{font-size:10px;color:#ef4444;padding:2px 16px 8px;border-bottom:1px solid var(--st-popup-sep,#f4f4f5);margin-bottom:4px}
+@media(max-width:500px){
+  .acct-popup{min-width:150px;max-width:calc(100vw - 20px);right:-8px}
+  .acct-popup a,.acct-popup button{padding:10px 14px;font-size:13px;min-height:42px}
+  .acct-popup .acct-email{font-size:9px;padding:4px 14px 6px}
+  .acct-popup .acct-verify{font-size:9px;padding:4px 14px 6px}
+}
+
+/* ── sign-in modal (navbar) ── */
+.auth-modal-overlay{display:none;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.4);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:20px}
+.auth-modal-overlay.active{display:flex}
+.auth-modal{background:var(--st-card,#fff);border-radius:14px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2);padding:24px;animation:modalIn .2s ease-out;position:relative}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.auth-modal h2{font-size:16px;font-weight:600;color:var(--st-fg,#18181b);margin-bottom:16px}
+.auth-modal label{display:block;font-size:11px;color:var(--st-muted,#71717a);margin-bottom:4px;font-weight:500}
+.auth-modal input{width:100%;padding:8px 12px;border:1px solid var(--st-border,#e5e7eb);border-radius:6px;font-size:13px;font-family:inherit;margin-bottom:12px;outline:none;transition:border-color .15s}
+.auth-modal input:focus{border-color:var(--st-accent-strong,#8b6f47)}
+.auth-modal .auth-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.auth-modal button{padding:8px 16px;border-radius:6px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;border:1px solid var(--st-border,#e5e7eb);background:var(--st-card,#fff);color:var(--st-secondary,#52525b)}
+.auth-modal button.auth-submit{background:var(--st-accent-strong,#8b6f47);color:var(--st-on-accent,#fff);border-color:var(--st-accent-strong,#8b6f47);font-weight:500}
+.auth-modal button.auth-submit:hover{background:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000)}
+.auth-modal button:hover:not(.auth-submit){background:var(--st-input,#f4f4f5)}
+.auth-modal .auth-toggle{font-size:11px;color:var(--st-accent-strong,#8b6f47);cursor:pointer;margin-top:8px;text-align:center}
+.auth-modal .auth-toggle:hover{color:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 75%,#000)}
+.auth-modal .auth-error{font-size:11px;color:#ef4444;margin-bottom:8px;display:none}
+.auth-modal .auth-error.active{display:block}
+.auth-modal .auth-close{position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;color:var(--st-faint,#a1a1aa);cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.auth-modal .auth-close:hover{background:var(--st-input,#f4f4f5);color:var(--st-fg,#18181b)}
+@media(max-width:500px){
+  .auth-modal-overlay{padding:12px}
+  .auth-modal{border-radius:12px;padding:18px;max-height:92vh;overflow-y:auto}
+  .auth-modal h2{font-size:14px;padding-right:32px}
+  .auth-modal input{font-size:16px;padding:10px 12px}
+  .auth-modal button{padding:10px 14px;font-size:12px}
+  .auth-close{width:36px;height:36px;font-size:24px}
+}
+
+/* ── dark overrides (navbar) ── */
+html.theme-dark .header{background:var(--st-header,#232326)!important;border-color:var(--st-border,#3f3f46)!important}
+html.theme-dark .header-actions a[href*="ko-fi"],html.theme-dark .header-actions a.hdr-sup{background:var(--st-input,#27272a)!important;border-color:var(--st-border,#3f3f46)!important;color:var(--st-accent-2,#a08b6f)!important}
+html.theme-dark .header .count{color:var(--st-muted,#a1a1aa)}
+html.theme-dark .search-input{background:var(--st-input,#27272a);border-color:var(--st-border,#3f3f46);color:var(--st-fg,#e4e4e7)}
+html.theme-dark .search-input:focus{background:var(--st-bg,#1c1c1f);border-color:var(--st-accent-2,#a08b6f)}
+html.theme-dark .search-input::placeholder{color:var(--st-muted,#71717a)}
+html.theme-dark .filter-btn{background:var(--st-input,#27272a);border-color:var(--st-border,#3f3f46);color:var(--st-muted,#a1a1aa)}
+html.theme-dark .filter-btn:hover{background:var(--st-card,#2a2a2e);border-color:var(--st-accent-strong,#8b6f47);color:var(--st-accent,#c4a87c)}
+html.theme-dark .filter-dropdown{background:var(--st-card,#2a2a2e);border-color:var(--st-border,#3f3f46)}
+html.theme-dark .sort-select{background:var(--st-bg,#1c1c1f);border-color:var(--st-border,#3f3f46);color:var(--st-fg,#e4e4e7)}
+html.theme-dark .genre-chip{background:var(--st-bg,#1c1c1f);border-color:var(--st-border,#3f3f46);color:var(--st-muted,#a1a1aa)}
+html.theme-dark .genre-chip.active{background:var(--st-accent-strong,#8b6f47);color:var(--st-on-accent,#fff);border-color:var(--st-accent-strong,#8b6f47)}
+html.theme-dark .genre-chip.excluded{background:#2f1a1a;border-color:#5c2a2a}
+html.theme-dark .acct-btn{background:var(--st-input,#27272a);border-color:var(--st-border,#3f3f46);color:var(--st-muted,#a1a1aa)}
+html.theme-dark .acct-btn:hover{background:var(--st-card,#2a2a2e);border-color:var(--st-accent-strong,#8b6f47)}
+html.theme-dark .acct-popup{background:var(--st-card,#2a2a2e);border-color:var(--st-border,#3f3f46)}
+html.theme-dark .acct-popup a,html.theme-dark .acct-popup button{color:var(--st-fg,#d4d4d8)}
+html.theme-dark .acct-popup a:hover,html.theme-dark .acct-popup button:hover{background:var(--st-input,#27272a);color:var(--st-fg,#e4e4e7)}
+html.theme-dark .acct-popup .acct-sep{border-color:var(--st-border,#3f3f46)}
+html.theme-dark .acct-name{color:var(--st-fg,#e4e4e7)}
+html.theme-dark .auth-modal{background:var(--st-card,#2a2a2e)}
+
+/* ── search suggestions (autocomplete under the navbar search) ── */
+.search-suggest{position:fixed;z-index:120;background:var(--st-popup,#fff);border:1px solid var(--st-border,#e5e7eb);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden;padding:4px 0;max-height:340px;overflow-y:auto}
+.search-suggest-item{display:block;width:100%;padding:8px 12px;font-size:12px;color:var(--st-fg,#18181b);text-decoration:none;cursor:pointer;border:none;background:none;text-align:left;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-suggest-item:hover,.search-suggest-item.active{background:var(--st-popup-hover,#f5f0e8)}
+.search-suggest-empty{padding:8px 12px;font-size:12px;color:var(--st-faint,#a1a1aa)}
+.search-suggest-more{display:block;width:100%;padding:8px 12px;font-size:12px;font-weight:600;color:var(--st-accent-strong,#8b6f47);cursor:pointer;border:none;background:none;text-align:left;font-family:inherit;border-top:1px solid var(--st-popup-sep,#f4f4f5)}
+.search-suggest-more:hover{background:var(--st-popup-hover,#f5f0e8)}
+html.theme-dark .search-suggest{background:var(--st-card,#2a2a2e);border-color:var(--st-border,#3f3f46)}
+html.theme-dark .search-suggest-item{color:var(--st-fg,#e4e4e7)}
+html.theme-dark .search-suggest-more{color:var(--st-accent-2,#a08b6f);border-color:var(--st-border,#3f3f46)}
+/* narrow phones: the donate link is just its icon, so the buttons stay on one row */
+@media(max-width:400px){.hdr-txt{display:none}#curate-link{padding:4px 7px!important}}
+.filter-done{display:block;width:100%;margin:2px 0 8px;padding:7px 10px;border:0;border-radius:6px;background:var(--st-accent-strong,#8b6f47);color:var(--st-on-accent,#fff);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.filter-done:hover{background:color-mix(in srgb,var(--st-accent-strong,#8b6f47) 80%,#000)}
+/* phones: logo + icons on one row, search on the next. Text labels shrink to
+   icons and the about link moves into the account menu so a signed-in staff
+   bar (curate, support, bell, avatar) still fits in one row. */
+@media(max-width:500px){.hdr-txt{display:none}#curate-link{padding:4px 7px!important}.header-actions>a[href="/info"]{display:none}.header-actions{gap:2px}}
+
+html.theme-dark body{background:var(--st-bg,#1c1c1f);color:var(--st-fg,#e4e4e7)}html.theme-dark footer{background:var(--st-header,#232326);border-color:var(--st-border,#3f3f46)}html.theme-dark p{color:var(--st-muted,#a1a1aa)}html.theme-dark .button{background:var(--st-input,#27272a);border-color:#52525b;color:var(--st-accent,#c4a87c)}html.theme-dark #random-status{color:#d4d4d8}
+</style>
+</head>
+<body>
+<div class="sticky-nav">
+<div class="header">
+  <div class="header-inner">
+    <a href="/" style="display:flex;align-items:center;text-decoration:none"><img src="/cyrisia-wordmark.webp" width="74" height="32" alt="cyrisia.com" style="height:32px;display:block;padding-right:10px"><img class="cy-peek" src="/cy-peek.webp" width="44" height="34" alt="" decoding="async"></a>
+    <input type="text" id="search" class="search-input" placeholder="search series..." spellcheck="false" autocomplete="off">
+    <div class="filter-wrap">
+      <button id="filter-btn" class="filter-btn" type="button" title="filter & sort">▾ filter</button>
+      <div id="filter-dropdown" class="filter-dropdown" style="display:none">
+        <div class="filter-section">
+          <label for="type-select">type</label>
+          <select id="type-select" class="sort-select">
+            <option value="all">everything</option>
+            <option value="ln">light novels</option>
+            <option value="webnovel">web novels</option>
+            <option value="comic">comics</option>
+          </select>
+        </div>
+        <div class="filter-section">
+          <label for="status-select">status</label>
+          <select id="status-select" class="sort-select">
+            <option value="">any</option>
+            <option value="completed">completed</option>
+            <option value="ongoing">ongoing</option>
+          </select>
+        </div>
+        <div class="filter-section">
+          <label for="sort-select">sort</label>
+          <select id="sort-select" class="sort-select">
+            <option value="popular">popular</option>
+            <option value="rated">top rated</option>
+            <option value="trending">trending this week</option>
+            <option value="views">most read</option>
+            <option value="bookmarked">most bookmarked</option>
+            <option value="az">A-Z</option>
+            <option value="za">Z-A</option>
+            <option value="updated">recently updated</option>
+            <option value="most">most volumes/chapters</option>
+            <option value="fewest">fewest volumes/chapters</option>
+          </select>
+        </div>
+        <div class="filter-section"><label>genres</label><div id="genre-list" class="genre-list"></div></div>
+        <div class="filter-section"><label>tags</label><div id="tag-list" class="genre-list"></div></div>
+        <a class="filter-link" href="/updates">recently updated →</a><a class="filter-link" href="/community">community →</a><a class="filter-link" href="/downloads">downloads →</a>
+        <button type="button" id="filter-done" class="filter-done">show results</button>
+        </div>
+    </div>
+    <div class="count" id="count"></div><nav class="hdr-nav" aria-label="community"><a href="/forums">forums</a><a href="/groups">groups</a><a href="/chat">chat</a></nav><a class="hdr-cm" href="/community" title="community" aria-label="community"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></a>
+    <div class="header-actions"><a href="/info" style="font-size:13px;color:var(--st-faint,#a1a1aa);text-decoration:none;padding:2px 6px;border-radius:4px" title="about">(i)</a><a class="hdr-dl" href="/downloads" title="downloads" aria-label="downloads" style="display:flex;align-items:center;color:var(--st-faint,#a1a1aa);padding:4px;border-radius:4px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg></a><a id="curate-link" href="/curate" style="display:none;font-size:11px;color:var(--st-acct-fg,#6b5235);text-decoration:none;white-space:nowrap;padding:4px 10px;border-radius:6px;border:1px solid var(--st-acct-border,#c4a87c)" title="curation workspace">curate</a><a class="hdr-sup" href="/supporter" title="support cyrisia, get perks" style="font-size:11px;color:var(--st-acct-fg,#6b5235);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:4px;background:var(--st-acct-btn,#f5f0e8);padding:4px 10px;border-radius:6px;border:1px solid var(--st-acct-border,#c4a87c)">♡<span class="hdr-txt"> support</span></a><div class="acct-wrap"><button class="acct-btn" id="acct-btn" title="account"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button><div class="acct-popup" id="acct-popup"></div></div></div>
+  </div>
+</div>
+</div>
+<style>.hdr-nav{display:flex;gap:2px;margin-left:6px}.hdr-nav a{font-size:12px;color:var(--st-secondary,#52525b);text-decoration:none;padding:4px 8px;border-radius:6px;white-space:nowrap}.hdr-nav a:hover,.hdr-nav a[aria-current]{background:var(--st-acct-btn,#f5f0e8);color:var(--st-fg,#18181b)}html.theme-dark .hdr-nav a:hover,html.theme-dark .hdr-nav a[aria-current]{background:var(--st-input,#27272a)}.hdr-cm{display:none;align-items:center;color:var(--st-faint,#a1a1aa);padding:4px;border-radius:4px}.hdr-cm:hover{color:var(--st-fg,#18181b)}@media(max-width:860px){.hdr-nav{display:none}.hdr-cm{display:flex}}@media(max-width:500px){.hdr-cm{order:1;margin-left:auto}.hdr-cm~.header-actions{margin-left:0}}</style><script>(function(){var p=location.pathname;document.querySelectorAll(".hdr-nav a").forEach(function(a){var h=a.getAttribute("href");if(p===h||p.indexOf(h+"/")===0)a.setAttribute("aria-current","page");});})();</script><script src="/acct-menu.js?v=2"></script><script src="/alerts.js?v=6"></script>
+
+<main>
+<h1>series not found</h1><p>That series is not on the bookshelf.</p>
+<div class="actions"><a class="button primary" href="/">back to library</a><button class="button" id="random-series" type="button">random series</button></div>
+<div id="random-status" role="status" aria-live="polite"></div>
+</main>
+<footer><div><a href="/info">about</a> &middot; <a href="/privacy">privacy</a> &middot; <a href="/terms">terms</a> &middot; <a href="/takedown">dmca / takedown</a></div></footer>
+<script>
+document.getElementById("random-series").addEventListener("click",async function(){
+ var status=document.getElementById("random-status");this.disabled=true;status.textContent="";
+ try{var response=await fetch("/api/random-series");var data=await response.json();if(!response.ok||!data.ok||!data.series_name)throw new Error();location.href="/series/"+encodeURIComponent(data.series_name)}
+ catch(error){status.textContent="Unable to find a random series. Try the library instead.";this.disabled=false}
+});
+</script>
+<script>/* ═══════════════════════════════════════════════════════════════════════════
+   cyrisia site themes — shared engine (reader + account service)
+
+   Single source of truth for the theme list + apply/persist logic + the
+   dropdown that lives inside the account popup. Inlined by both servers
+   (see THEMES_JS constants). Popup builders call CyrisiaThemes.mount(el).
+
+   Per-theme palettes are separate files (theme-<id>.css). The engine sets
+   html[data-site-theme="X"] and, for dark themes, also the shared
+   html.theme-dark class that deep chrome overrides key on.
+   ═══════════════════════════════════════════════════════════════════════════ */
+window.CyrisiaThemes = (function () {
+  'use strict';
+
+  var THEMES = [
+    { id: 'light',          label: 'light',          dark: false, dot: '#8b6f47' },
+    { id: 'dark',           label: 'dark',           dark: true,  dot: '#8b6f47' },
+    { id: 'solarized-light',label: 'solarized light',dark: false, dot: '#268bd2' },
+    { id: 'catppuccin',     label: 'catppuccin',     dark: true,  dot: '#cba6f7' },
+    { id: 'dracula',        label: 'dracula',        dark: true,  dot: '#bd93f9' },
+    { id: 'monokai',        label: 'monokai',        dark: true,  dot: '#a6e22e' }
+  ];
+  var DEFAULT_ID = 'light';
+  var KEY = 'cyrisia-site-theme';
+  var LEGACY = 'cyrisia-dark-mode';
+  var MASCOT_KEY = 'cyrisia-mascot';  // the mascot beside the navbar logo: shown unless 'off'
+
+  function meta(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return null;
+  }
+
+  function current() {
+    var v = document.documentElement.getAttribute('data-site-theme');
+    return meta(v) ? v : DEFAULT_ID;
+  }
+
+  function apply(id) {
+    var m = meta(id);
+    if (!m) { id = DEFAULT_ID; m = meta(id); }
+    document.documentElement.setAttribute('data-site-theme', id);
+    document.documentElement.classList.toggle('theme-dark', !!m.dark);
+    try { localStorage.setItem(KEY, id); localStorage.removeItem(LEGACY); } catch (e) {}
+    syncAll();
+  }
+
+  function syncAll() {
+    var id = current(), m = meta(id);
+    var lbl = m ? m.label : id;
+    var dot = m ? m.dot : '#8b6f47';
+    var i, els;
+    els = document.querySelectorAll('[data-site-theme-label]');
+    for (i = 0; i < els.length; i++) {
+      els[i].textContent = lbl;
+      var d = els[i].querySelector('.theme-dot');
+      if (d) d.style.background = dot;
+    }
+    els = document.querySelectorAll('[data-site-theme-option]');
+    for (i = 0; i < els.length; i++) {
+      els[i].classList.toggle('active', els[i].getAttribute('data-site-theme-option') === id);
+    }
+    els = document.querySelectorAll('.site-theme-dd.open');
+    for (i = 0; i < els.length; i++) els[i].classList.remove('open');
+  }
+
+  function dropdownHTML() {
+    var id = current(), m = meta(id);
+    var opts = '';
+    for (var i = 0; i < THEMES.length; i++) {
+      var t = THEMES[i];
+      opts += '<button type="button" class="site-theme-option' + (t.id === id ? ' active' : '') +
+        '" data-site-theme-option="' + t.id + '">' + t.label + '</button>';
+    }
+    return '<div class="site-theme-dd">' +
+      '<button type="button" class="site-theme-current" data-site-theme-label>' +
+      (m ? m.label : 'theme') + '</button>' +
+      '<div class="site-theme-menu">' + opts + '</div></div>';
+  }
+
+  function mascotOn() {
+    try { return localStorage.getItem(MASCOT_KEY) !== 'off'; } catch (e) { return true; }
+  }
+
+  function setMascot(on) {
+    document.documentElement.classList.toggle('no-mascot', !on);
+    try { localStorage.setItem(MASCOT_KEY, on ? 'on' : 'off'); } catch (e) {}
+    var els = document.querySelectorAll('[data-site-mascot]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = 'mascot: ' + (on ? 'on' : 'off');
+      els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  // opts.mascot === false leaves the mascot switch out (the readers have no navbar mascot)
+  function mount(container, opts) {
+    if (!container) return;
+    var on = mascotOn();
+    container.innerHTML = dropdownHTML() + (opts && opts.mascot === false ? '' :
+      '<button type="button" class="site-mascot-toggle" data-site-mascot aria-pressed="' + on + '">mascot: ' +
+      (on ? 'on' : 'off') + '</button>');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var mascot = t && t.closest ? t.closest('[data-site-mascot]') : null;
+    if (mascot) { setMascot(!mascotOn()); return; }
+    var opt = t && t.closest ? t.closest('[data-site-theme-option]') : null;
+    if (opt) { apply(opt.getAttribute('data-site-theme-option')); return; }
+    var cur = t && t.closest ? t.closest('.site-theme-current') : null;
+    if (cur) {
+      var dd = cur.closest('.site-theme-dd');
+      if (dd) dd.classList.toggle('open');
+      return;
+    }
+    var open = document.querySelectorAll('.site-theme-dd.open');
+    for (var i = 0; i < open.length; i++) open[i].classList.remove('open');
+  });
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved) {
+      try { if (localStorage.getItem(LEGACY) === '1') saved = 'dark'; } catch (e) {}
+    }
+    apply(saved || DEFAULT_ID);
+    document.documentElement.classList.toggle('no-mascot', !mascotOn());
+  }
+
+  return { init: init, apply: apply, current: current, mount: mount, dropdownHTML: dropdownHTML, THEMES: THEMES };
+})();
+
+// Supporter name fonts (account_service/supporters.py): load the Google font for
+// every styled name the server drew into the page.
+(function () {
+  function load() {
+    var seen = {}, names = [];
+    document.querySelectorAll('.cy-nm[style*="--nf"]').forEach(function (el) {
+      var f = (el.style.getPropertyValue('--nf') || '').replace(/['"]/g, '').trim();
+      if (f && /^[A-Za-z0-9 ]+$/.test(f) && !seen[f]) { seen[f] = 1; names.push(f); }
+    });
+    if (!names.length) return;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?' + names.map(function (n) { return 'family=' + n.replace(/ /g, '+'); }).join('&') + '&display=swap';
+    document.head.appendChild(l);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+})();
+</script><script>CyrisiaThemes.init();</script><script>var BM_OUTLINE="<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>";
+var BM_FILLED="<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>";
+var PERSON_SVG="<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg>";
+var SUN_SVG="<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42\"/></svg>";
+var MOON_SVG="<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg>";
+window.deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.deferredPrompt=e;});
+window.addEventListener('appinstalled',function(){window.deferredPrompt=null;});
+(function(){
+var acctBtn=document.getElementById('acct-btn');
+var acctPopup=document.getElementById('acct-popup');
+var acctState=null;
+window.acctState=null;
+function closeAcctPopup(){acctPopup.classList.remove('active');}
+acctBtn.onclick=function(e){e.stopPropagation();renderAcctPopup();acctPopup.classList.toggle('active');};
+document.addEventListener('click',function(e){if(acctPopup.classList.contains('active')&&!acctBtn.contains(e.target)&&!acctPopup.contains(e.target))closeAcctPopup();});
+function renderAcctPopup(){
+if(!acctState||!acctState.user||!acctState.user.authenticated){
+acctPopup.innerHTML='<a href="#" id="acct-signin">sign in</a><a href="#" id="acct-register">register</a><a href="/info">about cyrisia</a><div class="acct-sep"></div><div id="acct-theme-dd"></div>'+(window.deferredPrompt?'<div class="acct-sep"></div><button id="acct-install">install app</button>':'');
+if(window.CyrisiaThemes)window.CyrisiaThemes.mount(document.getElementById('acct-theme-dd'));
+acctPopup.querySelector('#acct-signin').onclick=function(e){e.preventDefault();closeAcctPopup();openAuthModal('signin');};
+acctPopup.querySelector('#acct-register').onclick=function(e){e.preventDefault();closeAcctPopup();openAuthModal('register');};
+var instal=acctPopup.querySelector('#acct-install');if(instal)instal.onclick=function(){if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(){window.deferredPrompt=null;});}};
+return;}
+if(window.CyrisiaAcctMenu){window.CyrisiaAcctMenu.render(acctPopup,acctState.user,{canInstall:!!window.deferredPrompt,onInstall:function(){if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(){window.deferredPrompt=null;});}}});return;}
+var email=(acctState.user||{}).email||'';
+var verified=(acctState.user||{}).is_verified!==false;
+var h='';
+if(email)h+='<div class="acct-email">'+email+'</div>';
+if(!verified)h+='<div class="acct-verify">\u26a0 email not verified</div>';
+h+='<a href="/users/'+encodeURIComponent((acctState.user||{}).username||'')+'">profile</a>';
+h+='<a href="/users/'+encodeURIComponent((acctState.user||{}).username||'')+'/library">library</a>';
+h+='<a href="/feed">feed</a>';
+h+='<a href="/lists">reading lists</a>';
+h+='<a href="/forums">forums</a>';
+h+='<a href="/chat">chat</a>';h+='<a href="/groups">groups</a>';
+h+='<a href="/settings">settings</a>';h+='<a href="/supporter">supporter perks</a>';
+if(window.deferredPrompt){h+='<button id="acct-install">install app</button>';}
+h+='<div class="acct-sep"></div><div id="acct-theme-dd"></div>';
+h+='<div class="acct-sep"></div>';
+h+='<button id="acct-signout">sign out</button>';
+acctPopup.innerHTML=h;
+if(window.CyrisiaThemes)window.CyrisiaThemes.mount(document.getElementById('acct-theme-dd'));
+var so=acctPopup.querySelector('#acct-signout');
+if(so)so.onclick=function(){fetch('/api/account/csrf').then(function(r){return r.json();}).then(function(csrfData){var headers={};if(csrfData&&csrfData.csrf){headers['x-csrf-token']=csrfData.csrf;}return fetch('/api/account/logout',{method:'POST',headers:headers});}).then(function(){window.location.reload();});};
+var instal=acctPopup.querySelector('#acct-install');if(instal)instal.onclick=function(){if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(function(){window.deferredPrompt=null;});}};
+}
+function refreshAcct(){
+fetch('/api/account/session').then(function(r){return r.ok?r.json():null;}).then(function(s){
+acctState=s;
+window.acctState=s;
+var authed = (s&&s.user&&s.user.authenticated)||(s&&s.authenticated);
+if(authed){acctBtn.classList.add('logged-in');acctBtn.title=(s.user&&s.user.display_name)|| (s.user&&s.user.username)||'account';if(s.user&&s.user.avatar_url){acctBtn.innerHTML='<img class="acct-avatar" src="'+s.user.avatar_url+'" alt="avatar">';}else{acctBtn.innerHTML=PERSON_SVG;}renderAcctPopup();if(typeof refreshVolFavs==='function')refreshVolFavs();if(typeof onAcctRefresh==='function')onAcctRefresh();}
+else{acctBtn.classList.remove('logged-in');acctBtn.title='sign in';acctBtn.innerHTML=PERSON_SVG;}
+/* pages that react to sign-in state (the homepage's favorites) set window.onAcctChange */
+window.acctAuthed=!!authed;if(typeof window.onAcctChange==='function')window.onAcctChange(!!authed,s);
+}).catch(function(){});
+}
+/* -- auth modal -- */
+var authOverlay,authTitle,authForm,authError,authToggle,authSubmit,authMode='signin';
+function ensureAuthModal(){
+if(authOverlay)return;
+var d=document.createElement('div');d.className='auth-modal-overlay';d.id='auth-modal-overlay';
+d.innerHTML='<div class="auth-modal" style="position:relative"><button class="auth-close" id="auth-close">\u2715</button><h2 id="auth-title">sign in</h2><div class="auth-error" id="auth-error"></div><form id="auth-form" autocomplete="on"><label for="auth-email">email</label><input type="email" id="auth-email" name="email" required autocomplete="email"><label for="auth-password">password</label><input type="password" id="auth-password" name="password" required minlength="8" autocomplete="current-password"><a href="/account/forgot-password" id="auth-forgot" style="display:block;font-size:11px;margin:-4px 0 10px;text-align:right;color:inherit;opacity:.65;text-decoration:none">forgot password?</a><label for="auth-username" id="auth-username-label" style="display:none">username</label><input type="text" id="auth-username" name="username" style="display:none" minlength="3" maxlength="30" autocomplete="username"><div class="auth-btns"><button type="button" id="auth-cancel">cancel</button><button type="submit" class="auth-submit" id="auth-submit">sign in</button></div></form><div class="auth-toggle" id="auth-toggle">create an account \u2192</div></div>';
+document.body.appendChild(d);
+authOverlay=d;
+authTitle=d.querySelector('#auth-title');authForm=d.querySelector('#auth-form');authError=d.querySelector('#auth-error');authToggle=d.querySelector('#auth-toggle');authSubmit=d.querySelector('#auth-submit');
+var authUsernameLabel=d.querySelector('#auth-username-label');var authUsername=d.querySelector('#auth-username');
+d.querySelector('#auth-close').onclick=closeAuthModal;
+d.querySelector('#auth-cancel').onclick=closeAuthModal;
+d.onclick=function(e){if(e.target===d)closeAuthModal();};
+authToggle.onclick=function(){openAuthModal(authMode==='signin'?'register':'signin');};
+authForm.onsubmit=function(e){
+e.preventDefault();
+var email=document.getElementById('auth-email').value.trim();
+var password=document.getElementById('auth-password').value;
+var username=document.getElementById('auth-username').value.trim();
+if(!email||!password){authError.textContent='email and password are required';authError.classList.add('active');return;}
+if(authMode==='register'&&(!username||username.length<3)){authError.textContent='username must be at least 3 characters';authError.classList.add('active');return;}
+var endpoint=authMode==='register'?'/api/account/register':'/api/account/login';
+var body={email:email,password:password};
+if(authMode==='register')body.username=username;
+fetch('/api/account/csrf').then(function(r){return r.json();}).then(function(csrfData){
+var hdrs={'Content-Type':'application/json'};
+if(csrfData&&csrfData.csrf){hdrs['x-csrf-token']=csrfData.csrf;}
+return fetch(endpoint,{method:'POST',headers:hdrs,body:JSON.stringify(body)});}).then(function(r){return r.json().then(function(data){return{ok:r.ok,status:r.status,data:data};});}).then(function(res){
+if(res.ok){closeAuthModal();window.location.reload();}
+else{var errMap={invalid_credentials:'wrong email or password',rate_limited:'too many attempts - try again in a few minutes',csrf_required:'session error - refresh and try again',password_too_short:'password too short'};authError.textContent=res.data.detail||errMap[res.data.error]||res.data.error||'an error occurred';authError.classList.add('active');}
+}).catch(function(){authError.textContent='network error';authError.classList.add('active');});
+};
+}
+function openAuthModal(mode){
+ensureAuthModal();
+authMode=mode;
+var d=authOverlay;
+if(mode==='register'){
+authTitle.textContent='register';authSubmit.textContent='register';authToggle.innerHTML='\u2190 sign in';
+d.querySelector('#auth-username-label').style.display='block';
+d.querySelector('#auth-username').style.display='block';
+d.querySelector('#auth-username').required=true;
+d.querySelector('#auth-forgot').style.display='none';
+d.querySelector('input[name="password"]').setAttribute('autocomplete','new-password');
+}else{
+authTitle.textContent='sign in';authSubmit.textContent='sign in';authToggle.innerHTML='create an account \u2192';
+d.querySelector('#auth-username-label').style.display='none';
+d.querySelector('#auth-username').style.display='none';
+d.querySelector('#auth-username').required=false;
+d.querySelector('#auth-forgot').style.display='block';
+d.querySelector('input[name="password"]').setAttribute('autocomplete','current-password');
+}
+authError.classList.remove('active');authError.textContent='';
+authForm.reset();
+authOverlay.classList.add('active');
+}
+function closeAuthModal(){authOverlay&&authOverlay.classList.remove('active');}
+var vOverlay=document.getElementById('verify-modal-overlay');
+function openVerifyModal(){if(vOverlay)vOverlay.classList.add('active');}
+function closeVerifyModal(){if(vOverlay)vOverlay.classList.remove('active');}
+if(vOverlay){
+document.getElementById('verify-modal-close').onclick=closeVerifyModal;
+document.getElementById('verify-modal-cancel').onclick=closeVerifyModal;
+vOverlay.onclick=function(e){if(e.target===vOverlay)closeVerifyModal();};
+document.getElementById('verify-resend-btn').onclick=function(){
+var btn=this;
+fetch('/api/account/csrf').then(function(r){return r.json();}).then(function(csrfData){
+var headers={};
+if(csrfData&&csrfData.csrf){headers['x-csrf-token']=csrfData.csrf;}
+return fetch('/api/account/request-verify-token',{method:'POST',headers:headers});
+}).then(function(r){
+if(r.ok){
+btn.textContent='sent!';btn.disabled=true;
+document.getElementById('verify-sent').classList.add('active');
+}else{btn.textContent='try again';}
+}).catch(function(){btn.textContent='try again';});
+};
+}
+window.openAuthModal=openAuthModal;window.closeAuthModal=closeAuthModal;window.openVerifyModal=openVerifyModal;
+refreshAcct();
+})();
+</script><script>/* Shared navbar behavior for non-home pages: search / type / sort / status /
+   genre / tag navigate to the homepage with query params, where the bookshelf
+   applies them (?q= ?type= ?sort= ?status= ?genre= ?tag=). Search, type, sort and status travel
+   together, so picking one keeps the others. Genre/tag chips are built from
+   /api/metadata-all so the dropdown works on every page. */
+(function () {
+  'use strict';
+
+  var searchInput = document.getElementById('search');
+  var typeSelect = document.getElementById('type-select');
+  var sortSelect = document.getElementById('sort-select');
+  var statusSelect = document.getElementById('status-select');
+
+  function go(params) {
+    params = Object.assign({
+      q: searchInput ? searchInput.value.trim() : '',
+      type: typeSelect ? typeSelect.value : '',
+      sort: sortSelect ? sortSelect.value : '',
+      status: statusSelect ? statusSelect.value : ''
+    }, params);
+    var qs = [];
+    for (var k in params) {
+      var v = params[k];
+      // the homepage's defaults ('all' types, 'popular') need no parameter
+      if (v && !(k === 'type' && v === 'all') && !(k === 'sort' && v === 'popular')) qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+    }
+    window.location.href = '/?' + qs.join('&');
+  }
+
+  // search: Enter navigates to the homepage with the query
+  if (searchInput) {
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') go({});
+    });
+  }
+
+  // sort dropdown toggle + outside click close
+  var filterBtn = document.getElementById('filter-btn');
+  var filterDropdown = document.getElementById('filter-dropdown');
+  if (filterBtn && filterDropdown) {
+    filterBtn.onclick = function (e) {
+      e.stopPropagation();
+      var open = filterDropdown.style.display !== 'none';
+      filterDropdown.style.display = open ? 'none' : 'block';
+      filterBtn.classList.toggle('active', !open);
+    };
+    document.addEventListener('click', function (e) {
+      if (filterDropdown.style.display !== 'none' &&
+          !(e.target && e.target.closest && e.target.closest('.filter-wrap'))) {
+        filterDropdown.style.display = 'none';
+        filterBtn.classList.remove('active');
+      }
+    });
+  }
+
+  // type / sort selects → navigate (with the search and the other select)
+  [typeSelect, sortSelect, statusSelect].forEach(function (sel) {
+    if (sel) sel.addEventListener('change', function () { go({}); });
+  });
+
+  var doneBtn = document.getElementById('filter-done');
+  if (doneBtn) doneBtn.addEventListener('click', function () { go({}); });
+
+  // genre / tag chips → navigate (built from shared metadata API)
+  function buildChips(el, paramName, chipClass) {
+    if (!el) return;
+    fetch('/api/metadata-all').then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (metadata) {
+        if (!metadata) return;
+        var counts = {};
+        for (var k in metadata) {
+          var m = metadata[k];
+          if (!m) continue;
+          var list = paramName === 'tag' ? (m.tags || []) : (m.genres || []);
+          list.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+        }
+        Object.keys(counts).sort().forEach(function (v) {
+          var c = document.createElement('span');
+          c.className = 'genre-chip' + (chipClass ? ' ' + chipClass : '');
+          c.textContent = v + ' (' + counts[v] + ')';
+          c.dataset.genre = v;
+          c.onclick = function () { var p = { q: '' }; p[paramName] = v; go(p); };
+          el.appendChild(c);
+        });
+      }).catch(function () {});
+  }
+  buildChips(document.getElementById('genre-list'), 'genre', '');
+  buildChips(document.getElementById('tag-list'), 'tag', 'tag-chip');
+})();
+
+
+// curate nav link: visible to contributors and staff (roles from the account service)
+(function () {
+  var link = document.getElementById('curate-link');
+  if (!link) return;
+  fetch('/api/account/curate/me').then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (data && data.contributor) link.style.display = '';
+    }).catch(function () {});
+})();
+</script><script src="/search-suggest.js?v=5" defer></script><script src="/mature.js?v=2"></script>
+</body>
+</html>

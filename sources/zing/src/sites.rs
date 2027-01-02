@@ -9,6 +9,7 @@ use serde::Deserialize;
 pub enum Quirk {
     ChapterNameFromSpan,
     PopularUsesLatestGrid,
+    SkipTorrentDescription,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
@@ -112,6 +113,6 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 2);
+        assert_eq!(count, 3);
     }
 }

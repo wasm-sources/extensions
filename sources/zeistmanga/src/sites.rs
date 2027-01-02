@@ -115,6 +115,8 @@ pub struct Site {
 #[serde(rename_all = "camelCase")]
 pub enum Quirk {
     AesirChapterLabel,
+    SnscoeurDetails,
+    SoloScanlator,
     AesirLinks,
     ChapterDataLabel,
     DecodeChapterFeed,
@@ -395,7 +397,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(count, 34);
+        assert_eq!(count, 36);
     }
 
     #[test]

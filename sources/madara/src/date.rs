@@ -148,7 +148,7 @@ const EN: [&str; 12] = [
     "December",
 ];
 
-const LOCALIZED_MONTHS: [(&str, [&str; 12]); 8] = [
+const LOCALIZED_MONTHS: [(&str, [&str; 12]); 10] = [
     (
         "ar",
         [
@@ -275,6 +275,40 @@ const LOCALIZED_MONTHS: [(&str, [&str; 12]); 8] = [
             "tháng 12",
         ],
     ),
+    (
+        "it",
+        [
+            "gennaio",
+            "febbraio",
+            "marzo",
+            "aprile",
+            "maggio",
+            "giugno",
+            "luglio",
+            "agosto",
+            "settembre",
+            "ottobre",
+            "novembre",
+            "dicembre",
+        ],
+    ),
+    (
+        "ro",
+        [
+            "ianuarie",
+            "februarie",
+            "martie",
+            "aprilie",
+            "mai",
+            "iunie",
+            "iulie",
+            "august",
+            "septembrie",
+            "octombrie",
+            "noiembrie",
+            "decembrie",
+        ],
+    ),
 ];
 
 fn localized_months(locale: &str) -> Option<[&'static str; 12]> {
@@ -284,19 +318,29 @@ fn localized_months(locale: &str) -> Option<[&'static str; 12]> {
 }
 
 fn normalize_month(input: &str, locale: &str, short: bool) -> String {
-    let Some(months) = localized_months(locale.split('-').next().unwrap_or(locale)) else {
+    let lang = locale.split('-').next().unwrap_or(locale);
+    let Some(months) = localized_months(lang) else {
         return input.to_owned();
     };
-    let value = input.to_lowercase();
+    let case_sensitive = (lang == "es" && short) || lang == "it";
+    let value = if case_sensitive {
+        input.to_owned()
+    } else {
+        input.to_lowercase()
+    };
     for (month, english) in months.into_iter().zip(EN).rev() {
-        let lower = month.to_lowercase();
-        let short_name: String = lower.chars().take(3).collect();
+        let needle = if case_sensitive {
+            month.to_owned()
+        } else {
+            month.to_lowercase()
+        };
+        let short_name: String = needle.chars().take(3).collect();
         if let Some(pos) = value
-            .find(&lower)
+            .find(&needle)
             .or_else(|| short.then(|| value.find(&short_name)).flatten())
         {
-            let len = if value[pos..].starts_with(&lower) {
-                lower.len()
+            let len = if value[pos..].starts_with(&needle) {
+                needle.len()
             } else {
                 short_name.len()
             };
@@ -309,6 +353,9 @@ fn normalize_month(input: &str, locale: &str, short: bool) -> String {
             let replacement = if short { &english[..3] } else { english };
             return format!("{}{replacement}{rest}", &value[..pos]);
         }
+    }
+    if case_sensitive {
+        return String::new();
     }
     input.to_owned()
 }

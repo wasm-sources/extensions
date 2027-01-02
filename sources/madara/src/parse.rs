@@ -189,7 +189,12 @@ fn absolute_image(doc: &Document, src: &str) -> String {
         .map_or_else(|_| String::new(), Into::into)
 }
 
-fn thumbnail(doc: &Document, el: ElementRef<'_>, site: &Site, from_search: bool) -> Option<String> {
+pub(crate) fn thumbnail(
+    doc: &Document,
+    el: ElementRef<'_>,
+    site: &Site,
+    from_search: bool,
+) -> Option<String> {
     let url = image_url(doc, el, site)?;
     if from_search && url.is_empty() && site.has(Quirk::BackgroundImages) {
         return Some(doc.location.to_string());
@@ -206,7 +211,8 @@ fn thumbnail(doc: &Document, el: ElementRef<'_>, site: &Site, from_search: bool)
         let suffix = if from_search { "-193x278" } else { "-175x238" };
         return Some(url.replacen(suffix, "", 1));
     }
-    if site.quirks.contains(&Quirk::OriginalThumbnails)
+    if (site.quirks.contains(&Quirk::OriginalThumbnails)
+        || (!from_search && site.has(Quirk::CapibaraDetails)))
         && let Some(regex) = WORDPRESS_SIZE.as_ref()
     {
         return Some(regex.replace(&url, "$1").into_owned());
@@ -548,6 +554,17 @@ pub(crate) fn status(value: &str, site: &Site) -> i32 {
             return 5;
         }
     }
+    if site.has(Quirk::HebrewStatuses) {
+        if value.contains("הושלם") || value.contains("חד פעמי") {
+            return 2;
+        }
+        if value.contains("פעיל") {
+            return 1;
+        }
+        if value.contains("הופסק") {
+            return 5;
+        }
+    }
     0
 }
 
@@ -579,7 +596,7 @@ pub(crate) fn details(
             let placeholder = updating(alt)
                 || (site.has(Quirk::ExcludeSeriesTypeGenre) && alt.contains("G\u{fc}ncelleme"))
                 || (site.has(Quirk::EmbeddedPostId) && alt.eq_ignore_ascii_case("TBA"));
-            alt != &title && !placeholder
+            !alt.is_empty() && alt != &title && !placeholder
         });
     let genres = crate::site_parse::detail_genres(doc, site);
     let state = doc
@@ -591,7 +608,7 @@ pub(crate) fn details(
         .map(text)
         .filter(|value| !value.is_empty());
     let mut seen = HashSet::new();
-    let genre = genres
+    let genre_list: Vec<String> = genres
         .iter()
         .map(|route| route.name.clone())
         .chain(
@@ -600,9 +617,8 @@ pub(crate) fn details(
                 .map(text),
         )
         .chain(series_type.clone())
-        .filter(|name| seen.insert(name.to_lowercase()))
-        .collect::<Vec<_>>()
-        .join(", ");
+        .filter(|name| !name.is_empty() && seen.insert(name.to_lowercase()))
+        .collect();
     let mut manga = SManga {
         url: if site.supports_post_id {
             legacy.unwrap_or(id)
@@ -614,21 +630,17 @@ pub(crate) fn details(
         author: names(doc, &site.manga_details_selector_author),
         artist: names(doc, &site.manga_details_selector_artist),
         description: if site.has(Quirk::SearchQueryPage) {
-            crate::site_parse::seo_description(doc, site, &title, alternative.as_deref())
+            crate::site_parse::seo_description(doc, site, &title)
         } else {
-            markdown::description(
-                doc,
-                &site.manga_details_selector_description,
-                alternative.as_deref(),
-                &site.lang,
-            )
+            markdown::description(doc, &site.manga_details_selector_description)
         },
         alt_titles: alternative.into_iter().collect(),
         thumbnail_url: doc
             .first(&site.manga_details_selector_thumbnail)
             .and_then(|el| thumbnail(doc, el, site, false)),
         status: state,
-        genre: nonblank(&genre).then_some(genre),
+        genre: None,
+        genres: genre_list,
         original_language: series_type
             .as_deref()
             .and_then(comic_type_language)
@@ -702,10 +714,11 @@ pub(crate) fn chapters(
                 url: slug.to_owned(),
                 name,
                 date_upload: chapter_date(doc, el, site, now),
+                number: Some("nan".to_owned()),
                 memo: Map::from_iter([("mangaPath".to_owned(), json!(path))]),
                 ..SChapter::default()
             };
-            crate::site_parse::chapter_metadata(&mut chapter, el, link, site);
+            crate::site_parse::chapter_metadata(&mut chapter, doc, el, link, site);
             Some(chapter)
         })
         .collect();

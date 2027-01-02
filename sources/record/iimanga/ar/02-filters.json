@@ -1,0 +1,292 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 230017529540228175
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "الترتيب",
+   "values": [
+    "عدد الأصوات",
+    "التقييم",
+    "عدد الفصول",
+    "الأحدث"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Group",
+   "name": "النوع",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "مانجا",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "مانهوا",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "مانها",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "رواية",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "الحالة",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "مستمرة",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "مكتملة",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "متوقّفة مؤقتًا",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "ملغاة",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "التصنيف العمري",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "للجميع",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "12+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "13+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "15+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "16+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "18+",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "21+",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "name": "سنة الإصدار",
+   "default": ""
+  },
+  {
+   "type": "Group",
+   "name": "التصنيفات",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "أكشن",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "للبالغين",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "مغامرة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "كوميديا",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "دوجينشي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "دراما",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "إتشي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "فانتازيا",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "تبديل الجنس",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "حريم",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "تاريخي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "رعب",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "جوسي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "فنون قتالية",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "ناضج",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "ميكا",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "غموض",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "نفسي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "رومانسي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "حياة مدرسية",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "خيال علمي",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "سينين",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "شوجو",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shoujo Ai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "شونين",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Shounen Ai",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "شريحة من الحياة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "إثارة جنسية",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "رياضة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "خارق للطبيعة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "مأساة",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "ياوي",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "CheckBox",
+   "name": "كل التصنيفات المختارة معًا",
+   "default": false
+  }
+ ],
+ "recordedAt": 1798822899315
+}

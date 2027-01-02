@@ -171,6 +171,9 @@ fn genre_group(site: &Site, genres: &Genres) -> Filter {
 }
 
 pub(crate) fn build(site: &Site, genres: Option<&Genres>) -> Vec<Filter> {
+    if site.has(Quirk::CatalogQuerySearch) {
+        return crate::mangatv::filters(genres);
+    }
     if site.has(Quirk::EmptyFilterList) {
         return Vec::new();
     }

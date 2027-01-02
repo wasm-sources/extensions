@@ -11,7 +11,22 @@
       "id": 7925933833035450162,
       "name": "Lagoon Scans",
       "lang": "en",
-      "baseUrl": "https://lagoonscans.net"
+      "baseUrl": "https://lagoonscans.com",
+      "seriesDetailsSelector": "div#lgs",
+      "seriesTitleSelector": "#ti h1",
+      "seriesArtistSelector": "dl div:contains(Artist) > dd",
+      "seriesAuthorSelector": "dl div:contains(Author) > dd",
+      "seriesDescriptionSelector": "#syn",
+      "seriesAltNameSelector": "#ti .al",
+      "seriesGenreSelector": "#ti .gn a",
+      "seriesTypeSelector": "dl div:contains(Type) > dd",
+      "seriesStatusSelector": "dl div:contains(Status) > dd",
+      "seriesThumbnailSelector": "img.cvr",
+      "chapterListSelector": "#cl li",
+      "quirks": [
+        "omitAuthorYearFilters",
+        "lagoonCatalogue"
+      ]
     }
   ]
 }

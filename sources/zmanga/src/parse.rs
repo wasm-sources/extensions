@@ -154,26 +154,22 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
     let status_sel = parse_selector(".series-infoz .status")?;
     let status = parse_status(doc.select(&status_sel).next().map(own_text).as_deref());
     let synops_sel = parse_selector("div.series-synops")?;
-    let mut description = elements_text(doc.select(&synops_sel));
+    let description = elements_text(doc.select(&synops_sel));
     let genre_sel = parse_selector("div.series-genres a")?;
-    let mut genre = doc
+    let mut genres: Vec<String> = doc
         .select(&genre_sel)
         .map(jsoup_text)
-        .collect::<Vec<_>>()
-        .join(", ");
+        .filter(|g| !g.is_empty())
+        .collect();
     let type_sel = parse_selector("div.block span.type")?;
     let mut original_language = None;
     if let Some(series_type) = doc.select(&type_sel).next().map(own_text) {
         original_language = comic_type_language(&series_type).map(str::to_owned);
         if !series_type.is_empty()
             && series_type != "-"
-            && !genre.to_lowercase().contains(&series_type.to_lowercase())
+            && !genres.iter().any(|g| g.eq_ignore_ascii_case(&series_type))
         {
-            if genre.is_empty() {
-                genre = series_type;
-            } else {
-                genre = format!("{genre}, {series_type}");
-            }
+            genres.push(series_type);
         }
     }
     let alt_sel = parse_selector(".series-title span")?;
@@ -182,13 +178,6 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .next()
         .map(own_text)
         .filter(|name| !name.is_empty());
-    if let Some(name) = &alt_name {
-        if description.is_empty() {
-            description = format!("Alternative Name: {name}");
-        } else {
-            description = format!("{description}\n\nAlternative Name: {name}");
-        }
-    }
     let alt_titles: Vec<String> = alt_name
         .as_deref()
         .map(str::trim)
@@ -198,12 +187,13 @@ pub(crate) fn parse_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         .collect();
     Ok(SManga {
         url: String::new(),
-        title: None,
+        title: Some(String::new()),
         artist: Some(artist),
         author: Some(author),
         description: Some(description),
         alt_titles,
-        genre: Some(genre),
+        genre: None,
+        genres,
         original_language,
         status,
         thumbnail_url: Some(thumb_url),
@@ -248,18 +238,18 @@ pub(crate) fn shiro_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
             .map(jsoup_text))
     };
     let mut seen = std::collections::HashSet::new();
-    let genre = doc
+    let genres: Vec<String> = doc
         .select(&parse_selector(".series-genres a")?)
         .map(jsoup_text)
         .chain(first(".series-badges .type")?)
-        .filter(|s| seen.insert(s.to_lowercase()))
-        .collect::<Vec<_>>()
-        .join(", ");
-    let description = first(".series-synopsis p")?
+        .filter(|s| !s.is_empty() && seen.insert(s.to_lowercase()))
+        .collect();
+    let description = first(".series-synopsis p")?.unwrap_or_default();
+    let alt_titles: Vec<String> = first(".series-native-title")?
         .into_iter()
-        .chain(first(".series-native-title")?.map(|s| format!("Alternative Name: {s}")))
-        .collect::<Vec<_>>()
-        .join("\n\n");
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty())
+        .collect();
     Ok(SManga {
         title: Some(
             first(".series-main-title")?
@@ -273,7 +263,9 @@ pub(crate) fn shiro_details(doc: &Html, base: &Url) -> Result<SManga, SourceErro
         artist: meta("Artist")?,
         status: parse_status(first(".series-badges .status")?.as_deref()),
         description: Some(description),
-        genre: Some(genre).filter(|s| !s.is_empty()),
+        alt_titles,
+        genre: None,
+        genres,
         initialized: true,
         ..SManga::default()
     })
@@ -307,6 +299,7 @@ pub(crate) fn parse_chapters(
     let span_sel = parse_selector(if shiro { "strong" } else { "span" })?;
     let date_sel = parse_selector(if shiro { "span" } else { "span.date" })?;
     let thai = config.has_quirk(Quirk::ThaiMonths);
+    let harem = config.has_quirk(Quirk::HaremManga);
     let mut chapters = Vec::new();
     for el in doc.select(&chapter_sel) {
         let name_el = el
@@ -314,20 +307,45 @@ pub(crate) fn parse_chapters(
             .next()
             .ok_or_else(|| SourceError::Other("missing chapter name span".to_owned()))?;
         let date_text = elements_text(el.select(&date_sel));
+        let name = if shiro {
+            jsoup_text(name_el)
+        } else {
+            own_text(name_el)
+        };
+        let (chapter_number, number) = if harem {
+            parse_trailing_number(&name)
+        } else {
+            (-1.0, Some("nan".to_owned()))
+        };
         chapters.push(SChapter {
             url: strip_domain(&abs_url(base, el, "href")),
-            name: if shiro {
-                jsoup_text(name_el)
-            } else {
-                own_text(name_el)
-            },
+            name,
+            chapter_number,
             date_upload: if shiro {
                 crate::date::relative(&date_text, now).unwrap_or_default()
             } else {
                 parse_date(&date_text, &config.date_format, &config.date_locale, thai)
             },
+            number,
             ..SChapter::default()
         });
+    }
+    if harem
+        && let (Some(first), Some(last)) = (chapters.first(), chapters.last())
+        && let (Some(f), Some(l)) = (
+            first
+                .number
+                .as_deref()
+                .and_then(|v| v.parse::<f64>().ok())
+                .filter(|v| v.is_finite()),
+            last.number
+                .as_deref()
+                .and_then(|v| v.parse::<f64>().ok())
+                .filter(|v| v.is_finite()),
+        )
+        && f < l
+    {
+        chapters.reverse();
     }
     Ok(chapters)
 }
@@ -448,6 +466,22 @@ fn strip_photon_prefix(url: &str) -> String {
         return format!("https://{tail}");
     }
     url.to_owned()
+}
+
+fn parse_trailing_number(name: &str) -> (f32, Option<String>) {
+    let tail = name.rsplit_once(' ').map_or(name, |(_, rest)| rest);
+    match tail.parse::<f64>() {
+        Ok(value) if value.is_finite() => {
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "chapter_number is f32 in protocol"
+            )]
+            let legacy = value as f32;
+            (legacy, Some(format!("{value}")))
+        }
+        _ => (-1.0, Some("nan".to_owned())),
+    }
 }
 
 #[cfg(test)]

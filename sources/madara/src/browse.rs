@@ -325,9 +325,6 @@ impl Madara {
                 .map(|genre| genre.path.clone())
         };
         let direct_search = genre_path.is_none() && !query.trim().is_empty();
-        if direct_search && page > 1 && self.site.supports_post_id {
-            return Ok(MangasPage::default());
-        }
         let url = if direct_search || popular_from_home {
             self.base()?
         } else if let Some(path) = genre_path {
@@ -377,7 +374,7 @@ impl Madara {
             }
             return Ok(MangasPage {
                 mangas: self.resolve_cards(query, cards).await?,
-                has_next_page: false,
+                has_next_page,
             });
         }
         Ok(MangasPage {
@@ -433,13 +430,11 @@ impl Madara {
                 break;
             }
         }
-        let complete = cards.iter().all(|card| ids.contains_key(&card.url));
         let mut mangas = Vec::new();
         for mut card in cards {
-            let id = if complete {
-                ids.remove(&card.url)
-            } else {
-                self.resolve_post_id(&card.url).await?
+            let id = match ids.remove(&card.url) {
+                Some(id) => Some(id),
+                None => self.resolve_post_id(&card.url).await?,
             };
             if let Some(id) = id {
                 card.url = id;
@@ -461,6 +456,7 @@ impl Madara {
         let mut form = Form::new();
         form.add("post_type", "wp-manga");
         form.add("s", query);
+        form.add("orderby", "relevance");
         form.add("paged", page.to_string());
         url.set_query(Some(form.as_str()));
         let response = self
@@ -498,12 +494,15 @@ fn html_browse_has_next(
     page: i32,
     count: usize,
 ) -> bool {
+    if direct_search && !site.supports_search_paging {
+        return false;
+    }
     if site.has(Quirk::ArchiveTotalCount) {
         archive_total_has_next(doc, page)
     } else if site.has(Quirk::ArchivePageThreshold) && !matches!(mode, Browse::Search) {
         count >= site.page_size
     } else {
-        (!direct_search || !site.supports_post_id) && doc.first(&site.next_page_selector).is_some()
+        doc.first(&site.next_page_selector).is_some()
     }
 }
 

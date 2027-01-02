@@ -89,6 +89,8 @@ pub struct Site {
     #[serde(default = "enabled")]
     pub supports_post_id: bool,
     #[serde(default = "enabled")]
+    pub supports_search_paging: bool,
+    #[serde(default = "enabled")]
     pub supports_latest: bool,
     #[serde(default = "enabled")]
     pub supports_filter_fetching: bool,
@@ -235,6 +237,12 @@ pub enum Quirk {
     SovleImageTiles,
     DataSrcsetImage,
     ComicToMangaPath,
+    HebrewStatuses,
+    CapibaraDetails,
+    RoMangaDetails,
+    ThaiVolumePath,
+    ManhwaToonsDetails,
+    BlazeArchive,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -421,8 +429,8 @@ mod tests {
                 sites += 1;
             }
         }
-        assert_eq!(files, 207);
-        assert_eq!(sites, 215);
+        assert_eq!(files, 215);
+        assert_eq!(sites, 223);
     }
 
     #[test]

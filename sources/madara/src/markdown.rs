@@ -228,12 +228,7 @@ pub(crate) fn markdown(doc: &Document, el: ElementRef<'_>) -> String {
     escape_backticks(&lines.join("\n"))
 }
 
-pub(crate) fn description(
-    doc: &Document,
-    css: &str,
-    alternative: Option<&str>,
-    lang: &str,
-) -> Option<String> {
+pub(crate) fn description(doc: &Document, css: &str) -> Option<String> {
     let mut sections = Vec::new();
     if let Some(el) = doc.first(css)
         && let Ok(selector) = Selector::parse("p")
@@ -245,18 +240,6 @@ pub(crate) fn description(
             sections.extend(paragraphs.map(|p| markdown(doc, p)));
         }
     }
-    if let Some(alt) = alternative.map(str::trim).filter(|alt| !alt.is_empty()) {
-        sections.push(alternative_section(alt, lang));
-    }
     sections.retain(|section| !section.is_empty());
     (!sections.is_empty()).then(|| sections.join("\n\n"))
-}
-
-pub(crate) fn alternative_section(alt: &str, lang: &str) -> String {
-    let label = match lang {
-        "tr" => "Di\u{11f}er Adlar",
-        "pt-BR" => "Nomes alternativos",
-        _ => "Alternative Names",
-    };
-    format!("**{label}:**\n- {}", escape_backticks(&escape(alt)))
 }

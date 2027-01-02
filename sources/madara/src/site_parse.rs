@@ -3,13 +3,17 @@ use std::sync::LazyLock;
 
 use base64::{Engine, engine::general_purpose::STANDARD};
 use chrono::{DateTime, Datelike, Months, NaiveDate, Utc};
-use ext_common::api::{Page, SChapter, SManga};
+use ext_common::api::{
+    ChapterStats, ChapterThumbnail, ContentAccess, ContentRating, ExtraInfo, MangaStats, Page,
+    ReadingMode, SChapter, SManga,
+};
+use ext_common::metadata::{chapter_number_string, rating_from_scale, to_manga_language};
 use regex::Regex;
 use scraper::{CaseSensitivity, ElementRef, Selector};
 use serde_json::json;
 
 use crate::html::{Document, own_text, text};
-use crate::parse::{GenreRoute, genre_route, status};
+use crate::parse::{GenreRoute, genre_route, status, thumbnail};
 use crate::sites::{Quirk, Site};
 use crate::{date, markdown, url};
 
@@ -30,7 +34,7 @@ pub(crate) fn archive_metadata(
     site: &Site,
 ) {
     if site.has(Quirk::VipEarlyAccess) {
-        manga.genre = joined(item, ".manga-genre-list a, .mg_genres a");
+        manga.genres = joined_list(item, ".manga-genre-list a, .mg_genres a");
         manga.status = Selector::parse(".mg_status .summary-content")
             .ok()
             .and_then(|css| item.select(&css).next())
@@ -39,13 +43,17 @@ pub(crate) fn archive_metadata(
 }
 
 pub(crate) fn joined(item: ElementRef<'_>, css: &str) -> Option<String> {
-    let selector = Selector::parse(css).ok()?;
-    let value = item
-        .select(&selector)
-        .map(text)
-        .collect::<Vec<_>>()
-        .join(", ");
+    let value = joined_list(item, css).join(", ");
     (!value.is_empty()).then_some(value)
+}
+
+pub(crate) fn joined_list(item: ElementRef<'_>, css: &str) -> Vec<String> {
+    Selector::parse(css).ok().map_or_default(|selector| {
+        item.select(&selector)
+            .map(text)
+            .filter(|value| !value.is_empty())
+            .collect()
+    })
 }
 
 pub(crate) fn detail_genres(doc: &Document, site: &Site) -> Vec<GenreRoute> {
@@ -98,103 +106,88 @@ fn rating(doc: &Document) -> Option<(f64, Option<i32>)> {
     Some((score, count))
 }
 
-fn rating_line(score: f64, votes: Option<i32>) -> String {
-    let stars = rating_stars(score);
-    let score = format!("{score:.1}");
-    let score = score.strip_suffix(".0").unwrap_or(&score);
-    votes.map_or_else(
-        || format!("{stars} {score}"),
-        |count| format!("{stars} {score} ({count})"),
-    )
-}
-
-fn rating_stars(score: f64) -> String {
-    (0..5)
-        .map(|position| {
-            let delta = score - f64::from(position);
-            if delta > 0.75 {
-                '\u{2605}'
-            } else if delta > 0.25 {
-                '\u{272c}'
-            } else {
-                '\u{2606}'
-            }
-        })
-        .collect()
-}
-
-fn highlighted_description(doc: &Document, site: &Site) -> Option<String> {
-    let mut pieces = Vec::new();
+fn apply_highlighted_details(manga: &mut SManga, doc: &Document) {
     if let Some((score, Some(count))) =
         rating(doc).filter(|(_, count)| count.is_some_and(|v| v > 0))
     {
-        pieces.push(format!(
-            "{} {score:.1} ({count} ratings)",
-            rating_stars(score)
-        ));
+        manga.rating = rating_from_scale(score, 5.0, Some(count));
     }
-    if let Some(year) = doc.first("div.summary-content-release a").map(text) {
-        pieces.push(format!("**Year:** {year}"));
+    if let Some(year) = doc
+        .first("div.summary-content-release a")
+        .map(text)
+        .filter(|year| !year.is_empty())
+    {
+        manga.extra_info.push(ExtraInfo {
+            label: "Year".to_owned(),
+            value: year,
+        });
     }
     let synopsis = doc
         .all("div.summary__content h2:contains(Highlights) ~ p")
         .into_iter()
         .map(|p| markdown::markdown(doc, p))
+        .filter(|section| !section.is_empty())
         .collect::<Vec<_>>()
         .join("\n\n");
-    if !synopsis.is_empty() {
-        pieces.push(synopsis);
-    }
-    if let Some(names) = doc
-        .first(&site.alt_name_selector)
-        .map(own_text)
-        .filter(|names| !names.is_empty() && !names.to_lowercase().contains("updating"))
-    {
-        pieces.push(format!("**Alternative Names:** {names}"));
-    }
-    (!pieces.is_empty()).then(|| pieces.join("\n\n"))
+    manga.description = (!synopsis.is_empty()).then_some(synopsis);
 }
 
-fn rated_summary(doc: &Document, site: &Site) -> Option<String> {
+fn apply_rated_summary(manga: &mut SManga, doc: &Document, site: &Site) {
+    if let Some((score, votes)) = rating(doc) {
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
+    if let Some(release) = field(doc, "Release") {
+        manga.extra_info.push(ExtraInfo {
+            label: "Release".to_owned(),
+            value: release,
+        });
+    }
+    manga.alt_titles = manga
+        .alt_titles
+        .iter()
+        .flat_map(|alt| alt.split(", "))
+        .map(str::trim)
+        .filter(|alt| !alt.is_empty())
+        .map(str::to_owned)
+        .collect();
     let mut sections = Vec::new();
-    let synopsis = markdown::description(
-        doc,
-        &site.manga_details_selector_description,
-        None,
-        &site.lang,
-    );
-    if let Some(synopsis) = synopsis {
+    if let Some(synopsis) = markdown::description(doc, &site.manga_details_selector_description) {
         sections.push(synopsis);
     }
-    let mut info = rating(doc)
-        .map(|(score, votes)| rating_line(score, votes))
-        .into_iter()
-        .collect::<Vec<_>>();
-    let release_and_type = [field(doc, "Release"), field(doc, "Type")]
-        .into_iter()
-        .flatten()
-        .collect::<Vec<_>>()
-        .join(" \u{b7} ");
-    if !release_and_type.is_empty() {
-        info.push(release_and_type);
+    if let Some(kind) = field(doc, "Type") {
+        sections.push(kind);
     }
-    if !info.is_empty() {
-        sections.push(info.join("\n"));
-    }
-    if let Some(alt) =
-        field(doc, "Alternative").filter(|alt| !alt.to_lowercase().contains("updating"))
-    {
-        let label = if site.has(Quirk::AdvancedSearchOnly) {
-            "Associated Name(s)"
-        } else {
-            "Alternative Name(s)"
-        };
-        sections.push(format!(
-            "**{label}:**\n- {}",
-            alt.split(", ").collect::<Vec<_>>().join("\n- ")
-        ));
-    }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
+    manga.description = (!sections.is_empty()).then(|| sections.join("\n\n"));
+}
+
+fn nhentaiyaoi_language(doc: &Document, site: &Site) -> Option<String> {
+    let container = doc.first(&site.series_type_selector)?;
+    let link_selector = Selector::parse("a[href*='/manga-author/']").ok()?;
+    let langs: Vec<&str> = container
+        .select(&link_selector)
+        .filter_map(|el| {
+            let url = doc.url(el, "href")?;
+            let slug = url.path_segments()?.nth(1)?;
+            let decoded = url::form_urlencoded::parse(format!("k={slug}").as_bytes())
+                .next()
+                .map_or_else(|| slug.to_owned(), |(_, v)| v.into_owned());
+            match decoded.as_str() {
+                "english" => Some("en"),
+                "espanol" => Some("es"),
+                "francais" => Some("fr"),
+                "italiano" => Some("it"),
+                "portugues" => Some("pt"),
+                "tieng-viet" => Some("vi"),
+                "русский" => Some("ru"),
+                "ไทย" => Some("th"),
+                "中文" => Some("zh"),
+                "日本" => Some("ja"),
+                "한국인" => Some("ko"),
+                _ => None,
+            }
+        })
+        .collect();
+    to_manga_language(langs)
 }
 
 fn apply_topcomicporno_details(manga: &mut SManga, doc: &Document, site: &Site) {
@@ -207,20 +200,15 @@ fn apply_topcomicporno_details(manga: &mut SManga, doc: &Document, site: &Site) 
         }
     }
     if let Some(eyebrow) = doc.first("header.mq-series-heading p.mq-eyebrow") {
-        let mut existing: Vec<String> = manga
-            .genre
-            .take()
-            .map_or_default(|g| g.split(", ").map(str::to_owned).collect());
         for part in text(eyebrow)
             .split(',')
             .map(str::trim)
             .filter(|s| !s.is_empty())
         {
-            if !existing.iter().any(|e| e.eq_ignore_ascii_case(part)) {
-                existing.push(part.to_owned());
+            if !manga.genres.iter().any(|e| e.eq_ignore_ascii_case(part)) {
+                manga.genres.push(part.to_owned());
             }
         }
-        manga.genre = (!existing.is_empty()).then(|| existing.join(", "));
     }
     if let Some(desc) = manga.description.take() {
         let filtered: Vec<&str> = desc
@@ -246,18 +234,15 @@ fn apply_topcomicporno_details(manga: &mut SManga, doc: &Document, site: &Site) 
 }
 
 pub(crate) fn detail_metadata(manga: &mut SManga, doc: &Document, site: &Site) {
-    if site.has(Quirk::PlainRatingPrefix) {
-        let prefix = doc
+    if site.has(Quirk::PlainRatingPrefix)
+        && let Some(score) = doc
             .first("div.post-total-rating span.score")
-            .and_then(|el| text(el).parse::<f32>().ok())
-            .map(|score| {
-                let first = format!("{score:.1}");
-                format!("Rating: {}/5", first.strip_suffix(".0").unwrap_or(&first))
-            });
-        manga.description = append_section(prefix, manga.description.take());
+            .and_then(|el| text(el).parse::<f64>().ok())
+    {
+        manga.rating = rating_from_scale(score, 5.0, None);
     }
     if site.has(Quirk::HighlightSynopsis) {
-        manga.description = highlighted_description(doc, site);
+        apply_highlighted_details(manga, doc);
     }
     if site.has(Quirk::OpenGraphThumbnail) || site.has(Quirk::VipEarlyAccess) {
         manga.thumbnail_url = doc
@@ -266,44 +251,47 @@ pub(crate) fn detail_metadata(manga: &mut SManga, doc: &Document, site: &Site) {
             .map(str::to_owned);
     }
     if site.has(Quirk::RatedSummaryRows) {
-        manga.description = rated_summary(doc, site);
+        apply_rated_summary(manga, doc, site);
+    }
+    if site.has(Quirk::LanguageArchiveFilters) {
+        manga.language = nhentaiyaoi_language(doc, site);
     }
     if site.has(Quirk::ExcludeSeriesTypeGenre) {
-        let genre = doc
+        manga.genres = doc
             .all(&site.manga_details_selector_genre)
             .into_iter()
             .map(text)
-            .collect::<Vec<_>>()
-            .join(", ");
-        manga.genre = (!genre.is_empty()).then_some(genre);
+            .filter(|genre| !genre.is_empty())
+            .collect();
     }
     if site.has(Quirk::RatedSummaryRows)
         && !site.has(Quirk::AdvancedSearchOnly)
         && let Some(kind) = field(doc, "Type")
     {
-        manga.genre = manga
-            .genre
-            .take()
-            .map(|genres| {
-                genres
-                    .split(", ")
-                    .filter(|genre| *genre != kind)
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            })
-            .filter(|genres| !genres.is_empty());
+        manga.genres.retain(|genre| genre != &kind);
     }
     if site.has(Quirk::TopComicPornoDetails) {
         apply_topcomicporno_details(manga, doc, site);
+    }
+    if site.has(Quirk::JsonGenreRoutes) {
+        apply_allporncomic_details(manga, doc);
     }
     if site.has(Quirk::RecommendationArchive) {
         manga.status = doc
             .first(&site.manga_details_selector_status)
             .map_or(0, |el| status(&text(el), site));
-        manga.genre = doc
+        manga.genres = doc
             .first("div.manga-summary-genres")
             .map(text)
-            .filter(|genre| !genre.is_empty());
+            .filter(|genre| !genre.is_empty())
+            .map_or_default(|genre| {
+                genre
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned)
+                    .collect()
+            });
         if let Some(desc) = &mut manga.description {
             *desc = desc.replace('\u{200b}', "");
         }
@@ -314,24 +302,34 @@ pub(crate) fn detail_metadata(manga: &mut SManga, doc: &Document, site: &Site) {
             .map(own_text)
             .filter(|s| !s.is_empty());
     }
-    if site.has(Quirk::DeduplicateChapterPreference) {
-        let prefix = rating(doc).map(|(score, votes)| rating_line(score, votes));
-        manga.description = append_section(prefix, manga.description.take());
+    if site.has(Quirk::DeduplicateChapterPreference)
+        && let Some((score, votes)) = rating(doc)
+    {
+        manga.rating = rating_from_scale(score, 5.0, votes);
     }
     if site.has(Quirk::RatingBeforeSynopsis) {
+        if let Some((score, votes)) = rating(doc) {
+            manga.rating = rating_from_scale(score, 5.0, votes);
+        }
         let year = if site.has(Quirk::OpenGraphThumbnail) {
             field(doc, "Y\u{131}l")
         } else {
             doc.first(".mgcr-modern-card__fact:has(span:containsOwn(Yay\u{131}n Tarihi)) strong")
                 .map(text)
         };
-        let prefix = rating(doc)
-            .map(|(score, votes)| rating_line(score, votes))
-            .into_iter()
-            .chain(year)
-            .collect::<Vec<_>>()
-            .join("\n");
-        manga.description = append_section(Some(prefix), manga.description.take());
+        manga.description = append_section(year, manga.description.take());
+    }
+    if site.has(Quirk::CapibaraDetails) {
+        apply_capibara_details(manga, doc);
+    }
+    if site.has(Quirk::RoMangaDetails) {
+        apply_romanga_details(manga, doc);
+    }
+    if site.has(Quirk::ManhwaToonsDetails) {
+        apply_manhwatoons_details(manga, doc);
+    }
+    if site.has(Quirk::BlazeArchive) {
+        apply_blaze_details(manga, doc);
     }
 }
 
@@ -339,10 +337,28 @@ static CHAPTER_NUMBER: LazyLock<Option<Regex>> =
     LazyLock::new(|| Regex::new(r"(\d+(?:\.\d+)?)\u{d654}").ok());
 pub(crate) fn chapter_metadata(
     chapter: &mut SChapter,
+    doc: &Document,
     el: ElementRef<'_>,
     link: ElementRef<'_>,
     site: &Site,
 ) {
+    if site.has(Quirk::JsonGenreRoutes) {
+        chapter.thumbnail = doc
+            .inside(el, ".mdr-ct-thumb img")
+            .and_then(|img| thumbnail(doc, img, site, false))
+            .map(|url| ChapterThumbnail {
+                url,
+                aspect_ratio: 2.0 / 3.0,
+            });
+        chapter.note = doc
+            .inside(el, ".mdr-ct-pages")
+            .map(text)
+            .filter(|v| !v.is_empty());
+        chapter.stats = ChapterStats {
+            views: el.attr("data-views").and_then(|v| v.parse().ok()),
+            likes: None,
+        };
+    }
     if site.has(Quirk::RecommendationArchive) {
         let name = own_text(link);
         if !name.is_empty() {
@@ -365,7 +381,16 @@ pub(crate) fn chapter_metadata(
                 .value()
                 .has_class("mp-locked", CaseSensitivity::CaseSensitive))
     {
-        chapter.name.insert_str(0, "\u{1f512} ");
+        chapter.content_access = ContentAccess::Locked;
+    }
+    if site.has(Quirk::CapibaraDetails) {
+        apply_capibara_chapter(chapter, doc, el);
+    }
+    if site.has(Quirk::RoMangaDetails) {
+        apply_romanga_chapter(chapter);
+    }
+    if site.has(Quirk::ThaiVolumePath) {
+        apply_thai_volume(chapter, doc, link);
     }
 }
 
@@ -485,6 +510,7 @@ pub(crate) fn standalone_chapters(
                 url: slug.to_owned(),
                 name,
                 date_upload: dates.get(&url).copied().unwrap_or(0),
+                number: Some("nan".to_owned()),
                 ..SChapter::default()
             })
         })
@@ -520,6 +546,7 @@ pub(crate) fn comic_link_chapters(doc: &Document, path: &str, site: &Site) -> Ve
             Some(SChapter {
                 url: (*slug).to_owned(),
                 name,
+                number: Some("nan".to_owned()),
                 memo: serde_json::Map::from_iter([("mangaPath".to_owned(), json!(path))]),
                 ..SChapter::default()
             })
@@ -570,17 +597,12 @@ pub(crate) fn page_metadata(pages: &mut Vec<Page>, doc: &Document, site: &Site) 
     }
 }
 
-pub(crate) fn seo_description(
-    doc: &Document,
-    site: &Site,
-    title: &str,
-    alt: Option<&str>,
-) -> Option<String> {
+pub(crate) fn seo_description(doc: &Document, site: &Site, title: &str) -> Option<String> {
     let openings = [
         format!("Read manga {title}"),
         format!("Read {title} Manhua"),
     ];
-    let mut sections: Vec<_> = doc
+    let sections: Vec<_> = doc
         .first(&site.manga_details_selector_description)
         .and_then(|el| Some((el, Selector::parse("p").ok()?)))
         .into_iter()
@@ -610,8 +632,339 @@ pub(crate) fn seo_description(
         .filter(|section| !section.is_empty() && section != title)
         .map(|section| markdown::escape(&section))
         .collect();
-    if let Some(alt) = alt.filter(|alt| !alt.is_empty()) {
-        sections.push(markdown::alternative_section(alt, &site.lang));
-    }
+
     (!sections.is_empty()).then(|| sections.join("\n\n"))
+}
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let text = raw.trim();
+    let regex = Regex::new(r"(\d+(?:[.,]\d+)*)\s*([KkMmBb])?").ok()?;
+    let caps = regex.captures(text)?;
+    let num_raw = caps.get(1)?.as_str();
+    let suffix = caps.get(2).map(|m| m.as_str().to_ascii_lowercase());
+    let mult: f64 = match suffix.as_deref() {
+        Some("k") => 1_000.0,
+        Some("m") => 1_000_000.0,
+        Some("b") => 1_000_000_000.0,
+        _ => 1.0,
+    };
+    let normalized = if suffix.is_some() {
+        num_raw.replace(',', ".")
+    } else if num_raw.contains(',') || num_raw.contains('.') {
+        num_raw.replace([',', '.'], "")
+    } else {
+        num_raw.to_owned()
+    };
+    let value: f64 = normalized.parse().ok()?;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count fits in i64"
+    )]
+    Some((value * mult).round() as i64)
+}
+
+fn apply_allporncomic_details(manga: &mut SManga, doc: &Document) {
+    manga.alt_titles = doc
+        .all(".mdr-ci-alt")
+        .into_iter()
+        .map(text)
+        .filter(|v| !v.is_empty())
+        .collect();
+    let score = doc
+        .first(".is-rating b")
+        .and_then(|el| own_text(el).parse::<f64>().ok());
+    let votes = doc
+        .first(".is-rating > span")
+        .and_then(|el| parse_count(&text(el)))
+        .and_then(|v| i32::try_from(v).ok());
+    if let Some(score) = score {
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
+    manga.stats = MangaStats {
+        followers: doc
+            .first(".mdc-lib-stat b")
+            .and_then(|el| parse_count(&text(el))),
+        ..MangaStats::default()
+    };
+    let labels = ["Series", "Characters", "Groups", "Uploaded by"];
+    let mut extras = Vec::new();
+    for label in labels {
+        let mut values = Vec::new();
+        for dt in doc.all(".mdr-ci-details dt") {
+            if !text(dt).contains(label) {
+                continue;
+            }
+            let mut next = dt.next_sibling();
+            while let Some(node) = next {
+                if let Some(el) = ElementRef::wrap(node) {
+                    if el.value().name() == "dd" {
+                        values.extend(joined_list(el, "a"));
+                    }
+                    break;
+                }
+                next = node.next_sibling();
+            }
+        }
+        if !values.is_empty() {
+            extras.push(ExtraInfo {
+                label: label.to_owned(),
+                value: values.join(", "),
+            });
+        }
+    }
+    manga.extra_info = extras;
+}
+
+static CAPIBARA_VOLUME: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?i)(?:tomo|vol[u\u{fa}]men) (\d+)").ok());
+static CAPIBARA_UPLOAD_SUFFIX: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"(?:-scaled)?(\.\w+)$").ok());
+static ROMANGA_CHAPTER_NUMBER: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r"^(?:(?:Capitolul|Cap|Episodul|Act|Partea|Cursa) )?(\d+(?:\.\d+)?)\b").ok()
+});
+static THAI_VOLUME: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"^\u{e40}\u{e25}\u{e48}\u{e21}(\d+)$").ok());
+
+fn apply_capibara_details(manga: &mut SManga, doc: &Document) {
+    if doc.first(".manga-title-badges.adult").is_some() {
+        manga.content_rating = Some(ContentRating::Adults);
+    }
+    if let Some((score, votes)) = rating(doc) {
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
+    let views = doc
+        .all(".post-content_item")
+        .into_iter()
+        .find(|item| text(*item).contains("Rango"))
+        .and_then(|item| doc.inside(item, ".summary-content"))
+        .map(text)
+        .and_then(|raw| raw.split_once("tiene").map(|(_, rest)| rest.to_owned()))
+        .and_then(|rest| parse_count(&rest));
+    if views.is_some() {
+        manga.stats = MangaStats {
+            views,
+            ..MangaStats::default()
+        };
+    }
+    if let Some(released) = doc
+        .first(".post-content_item a[href*='/manga-release/']")
+        .map(text)
+        .filter(|v| !v.is_empty())
+    {
+        manga.extra_info.push(ExtraInfo {
+            label: "Lanzamiento".to_owned(),
+            value: released,
+        });
+    }
+    manga.reading_mode = if manga.genres.iter().any(|g| g == "Lectura oriental") {
+        Some(ReadingMode::RightToLeft)
+    } else if manga.genres.iter().any(|g| g == "Lectura occidental") {
+        Some(ReadingMode::LeftToRight)
+    } else if manga.genres.iter().any(|g| g == "Webtoon") {
+        Some(ReadingMode::LongStrip)
+    } else {
+        None
+    };
+}
+
+fn apply_capibara_chapter(chapter: &mut SChapter, doc: &Document, el: ElementRef<'_>) {
+    let mut current = el.parent();
+    while let Some(node) = current {
+        if let Some(parent) = ElementRef::wrap(node)
+            && parent.value().name() == "li"
+            && parent
+                .value()
+                .has_class("parent", CaseSensitivity::CaseSensitive)
+        {
+            if let Some(label) = doc.inside(parent, "a.has-child").map(text)
+                && let Some(vol) = CAPIBARA_VOLUME
+                    .as_ref()
+                    .and_then(|re| re.captures(&label))
+                    .and_then(|caps| caps.get(1))
+                    .and_then(|m| m.as_str().parse::<i32>().ok())
+            {
+                chapter.volume = Some(vol.to_string());
+            }
+            break;
+        }
+        current = node.parent();
+    }
+    if let Some(img) = doc.inside(el, "img.thumb")
+        && let Some(src) = doc.url(img, "src")
+        && let Some(regex) = CAPIBARA_UPLOAD_SUFFIX.as_ref()
+    {
+        let thumb_url = regex.replace(src.as_str(), "-175x238$1").into_owned();
+        chapter.thumbnail = Some(ChapterThumbnail {
+            url: thumb_url,
+            aspect_ratio: 175.0 / 238.0,
+        });
+    }
+}
+
+fn apply_romanga_details(manga: &mut SManga, doc: &Document) {
+    if let Some((score, votes)) = rating(doc)
+        && votes != Some(0)
+    {
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
+    if let Some(released) = doc
+        .all(".post-content_item")
+        .into_iter()
+        .find(|item| {
+            doc.inside(*item, "h5")
+                .is_some_and(|h| text(h).contains("Release"))
+        })
+        .and_then(|item| doc.inside(item, ".summary-content"))
+        .map(text)
+        .filter(|v| !v.is_empty())
+    {
+        manga.extra_info.push(ExtraInfo {
+            label: "Anul apari\u{21b}iei".to_owned(),
+            value: released,
+        });
+    }
+}
+
+fn apply_romanga_chapter(chapter: &mut SChapter) {
+    if let Some(value) = ROMANGA_CHAPTER_NUMBER
+        .as_ref()
+        .and_then(|re| re.captures(&chapter.name))
+        .and_then(|caps| caps.get(1))
+        .and_then(|m| m.as_str().parse::<f64>().ok())
+    {
+        #[expect(
+            clippy::as_conversions,
+            clippy::cast_possible_truncation,
+            reason = "chapter number fits in f32"
+        )]
+        let number = value as f32;
+        chapter.chapter_number = number;
+        chapter.number = Some(chapter_number_string(value));
+    } else {
+        chapter.chapter_number = -2.0;
+        chapter.number = None;
+    }
+}
+
+fn apply_thai_volume(chapter: &mut SChapter, doc: &Document, link: ElementRef<'_>) {
+    let Some(href) = doc.url(link, "href") else {
+        return;
+    };
+    let Some(segments) = href.path_segments() else {
+        return;
+    };
+    for seg in segments {
+        let decoded = ::url::form_urlencoded::parse(format!("k={seg}").as_bytes())
+            .next()
+            .map_or_default(|(_, value)| value.into_owned());
+        if let Some(vol) = THAI_VOLUME
+            .as_ref()
+            .and_then(|re| re.captures(&decoded))
+            .and_then(|caps| caps.get(1))
+            .and_then(|m| m.as_str().parse::<i32>().ok())
+        {
+            chapter.volume = Some(vol.to_string());
+            break;
+        }
+    }
+}
+
+fn apply_manhwatoons_details(manga: &mut SManga, doc: &Document) {
+    if let Some(alt_text) = doc.first(".mt-alternative p").map(text) {
+        manga.alt_titles = alt_text
+            .split(" / ")
+            .map(str::trim)
+            .filter(|part| !part.is_empty() && *part != "N/A")
+            .map(str::to_owned)
+            .collect();
+    }
+    if let Some(released) = doc
+        .all(".mt-information dt")
+        .into_iter()
+        .find(|dt| own_text(*dt).contains("Released"))
+        .and_then(|dt| {
+            let mut node = dt.next_sibling();
+            while let Some(sib) = node {
+                if let Some(el) = ElementRef::wrap(sib) {
+                    return (el.value().name() == "dd" && !own_text(el).contains("Updating"))
+                        .then_some(el);
+                }
+                node = sib.next_sibling();
+            }
+            None
+        })
+        .map(text)
+        .filter(|v| !v.is_empty())
+    {
+        manga.extra_info.push(ExtraInfo {
+            label: "Released".to_owned(),
+            value: released,
+        });
+    }
+    let views = doc
+        .all(".mt-detail-pills span")
+        .into_iter()
+        .find(|el| text(*el).contains("views"))
+        .and_then(|el| parse_count(&text(el)));
+    if views.is_some() {
+        manga.stats = MangaStats {
+            views,
+            ..MangaStats::default()
+        };
+    }
+    if let Some(score) = doc
+        .first(".mt-detail-rating strong")
+        .and_then(|el| text(el).parse::<f64>().ok())
+        .filter(|&value| value > 0.0)
+    {
+        let votes = doc
+            .first(".mt-detail-rating strong + span")
+            .and_then(|el| parse_count(&text(el)))
+            .and_then(|v| i32::try_from(v).ok());
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
+    if let Some(desc) = &mut manga.description {
+        let marker = "Discover and read your favorite doujinshi";
+        let trimmed: Vec<&str> = desc
+            .split("\n\n")
+            .map(|para| para.split(marker).next().unwrap_or(para).trim_end())
+            .filter(|para| !para.is_empty())
+            .collect();
+        *desc = trimmed.join("\n\n");
+    }
+}
+
+fn apply_blaze_details(manga: &mut SManga, doc: &Document) {
+    manga.alt_titles = doc
+        .all(".halt-tag")
+        .into_iter()
+        .map(text)
+        .filter(|v| !v.is_empty())
+        .collect();
+    let views = doc
+        .all(".hinfo .hi")
+        .into_iter()
+        .find(|el| text(*el).contains("view"))
+        .and_then(|el| doc.inside(el, "b"))
+        .and_then(|el| parse_count(&text(el)));
+    if views.is_some() {
+        manga.stats = MangaStats {
+            views,
+            ..MangaStats::default()
+        };
+    }
+    if let Some(released) = doc
+        .all(".sir")
+        .into_iter()
+        .find(|el| text(*el).contains("Released"))
+        .and_then(|el| doc.inside(el, ".v"))
+        .map(text)
+        .filter(|v| !v.is_empty())
+    {
+        manga.extra_info.push(ExtraInfo {
+            label: "Released".to_owned(),
+            value: released,
+        });
+    }
 }

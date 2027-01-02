@@ -449,6 +449,8 @@ struct ReaderBlob {
 struct ReaderImages {
     #[serde(default)]
     p: Vec<String>,
+    #[serde(default)]
+    s: Vec<usize>,
 }
 
 fn decrypt_images(blob: &str) -> Result<Vec<String>, SourceError> {
@@ -474,7 +476,13 @@ fn decrypt_images(blob: &str) -> Result<Vec<String>, SourceError> {
     .ok_or_else(|| error("could not decrypt reader images"))?;
     let images: ReaderImages =
         serde_json::from_slice(&plaintext).map_err(|err| error(err.to_string()))?;
-    Ok(images.p)
+    Ok(images
+        .p
+        .into_iter()
+        .enumerate()
+        .filter(|(i, _)| !images.s.contains(i))
+        .map(|(_, url)| url)
+        .collect())
 }
 
 pub(crate) fn packed_pages(doc: &Html) -> Result<Vec<Page>, SourceError> {

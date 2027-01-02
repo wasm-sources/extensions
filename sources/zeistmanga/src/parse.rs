@@ -1,13 +1,14 @@
 use std::collections::{HashMap, HashSet};
 
-use ext_common::api::{ExtraInfo, MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy};
-use ext_common::metadata::comic_type_language;
+use ext_common::api::{
+    ContentRating, ExtraInfo, MangasPage, Page, SChapter, SManga, SourceError, UpdateStrategy,
+};
+use ext_common::metadata::{comic_type_language, rating_from_scale};
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 use scraper::{ElementRef, Html, Node};
 use url::Url;
 
 use crate::feed::Entry;
-use crate::filters::message;
 use crate::html::{
     abs_url, elements_text, first, has_class, jsoup_text, own_text, raw_text, regex, required,
     select, strip_domain,
@@ -165,6 +166,13 @@ pub(crate) fn parse_popular(
             }
         }
     }
+    if site.has(Quirk::SoloScanlator) {
+        for manga in &mut mangas {
+            if let Some((path, _)) = manga.url.split_once('?') {
+                manga.url = path.to_owned();
+            }
+        }
+    }
     Ok(MangasPage {
         mangas,
         has_next_page: false,
@@ -210,6 +218,18 @@ pub(crate) fn blogger_original_size(url: &str) -> Result<String, SourceError> {
         .into_owned())
 }
 
+fn to_original_size(url: &str) -> Result<String, SourceError> {
+    if !regex(r"^https?://[^/]+\.(?:blogspot|googleusercontent)\.com/")?.is_match(url) {
+        return Ok(url.to_owned());
+    }
+    if regex(r"/img/a/[^/=]+$")?.is_match(url) {
+        return Ok(format!("{url}=s0"));
+    }
+    Ok(regex(r"([/=])[swh]\d+(?:-[a-z]+\d*)*(/|/)?([^/]*)$")?
+        .replace(url, "${1}s0${2}${3}")
+        .into_owned())
+}
+
 pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
     if site.has(Quirk::ReuoDetails) {
         return parse_reuo_details(doc, base);
@@ -233,6 +253,12 @@ pub(crate) fn parse_details(site: &Site, doc: &Html, base: &Url) -> Result<SMang
     if site.has(Quirk::LightsaberDetails) {
         apply_lightsaber_details(site, doc, base, &mut manga)?;
     }
+    if site.has(Quirk::SoloScanlator) {
+        apply_solo_scanlator_details(site, doc, base, &mut manga)?;
+    }
+    if site.has(Quirk::SnscoeurDetails) {
+        apply_snscoeur_details(doc, &mut manga)?;
+    }
     Ok(manga)
 }
 
@@ -245,15 +271,12 @@ fn parse_default_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, 
         first(profile, &site.manga_details_selector_thumbnail)?,
         "manga thumbnail",
     )?;
-    let desc_body = elements_text(select(profile, &site.manga_details_selector_description)?);
-    let mut description = format!("{desc_body}\n\n");
+    let description = elements_text(select(profile, &site.manga_details_selector_description)?);
     let mut alt_titles = Vec::new();
     if let Some(alt_el) = first(profile, &site.manga_details_selector_alt_name)? {
         let alt = jsoup_text(alt_el);
         if !alt.trim().is_empty() {
-            alt_titles.push(alt.clone());
-            description.push_str(message(&site.lang, "alternative_names"));
-            description.push_str(&alt);
+            alt_titles.push(alt);
         }
     }
     let genres: Vec<String> = select(profile, &site.manga_details_selector_genres)?
@@ -304,9 +327,10 @@ fn parse_default_details(site: &Site, doc: &Html, base: &Url) -> Result<SManga, 
         }
     }
     Ok(SManga {
+        title: Some(String::new()),
         thumbnail_url: Some(abs_url(base, thumb, "src")),
         description: Some(description.trim().to_owned()),
-        genre: Some(genres.join(", ")),
+        genre: None,
         genres,
         alt_titles,
         original_language,
@@ -961,7 +985,7 @@ fn parse_default_pages(site: &Site, doc: &Html, base: &Url) -> Result<Vec<Page>,
     for container in select(doc.root_element(), &site.page_list_selector)? {
         for img in select(container, "img[src]")? {
             if seen.insert(img.id()) {
-                urls.push(abs_url(base, img, "src"));
+                urls.push(to_original_size(&abs_url(base, img, "src"))?);
             }
         }
     }
@@ -1039,6 +1063,103 @@ pub(crate) fn hibon_chapter_label(
         .max_by_key(|(_, count)| *count)
         .map(|(label, _)| label.to_owned());
     Ok(best)
+}
+
+fn known_value(value: Option<String>) -> Option<String> {
+    value.filter(|s| {
+        let trimmed = s.trim();
+        !trimmed.is_empty() && trimmed != "?"
+    })
+}
+
+fn apply_solo_scanlator_details(
+    site: &Site,
+    doc: &Html,
+    base: &Url,
+    manga: &mut SManga,
+) -> Result<(), SourceError> {
+    let root = doc.root_element();
+    let id_re = regex("(?i)^(sinop|synop|descri)")?;
+    let syn_el = select(root, "[id]")?
+        .into_iter()
+        .filter(|el| el.attr("id").is_some_and(|id| id_re.is_match(id)))
+        .last();
+    let mut md = MarkdownBuilder::new();
+    md.description_html(syn_el, base, false);
+    manga.description = md.build();
+    manga.author = known_value(manga.author.take());
+    manga.artist = known_value(manga.artist.take());
+    manga.alt_titles = first(root, "#extra-info > :contains(Alternativo)")?
+        .map(|el| select(el, &site.manga_details_selector_info_description))
+        .transpose()?
+        .map(elements_text)
+        .filter(|text| !text.is_empty())
+        .into_iter()
+        .collect();
+    manga.rating = first(root, "[itemprop=ratingValue]")?
+        .and_then(|el| jsoup_text(el).parse::<f64>().ok())
+        .and_then(|score| rating_from_scale(score, 10.0, None));
+    let pub_re = regex("^(Publi|Lançamento)")?;
+    let mut pub_elements = Vec::new();
+    for el in select(root, "#extra-info > *")? {
+        if pub_re.is_match(&jsoup_text(el)) {
+            pub_elements.extend(select(el, &site.manga_details_selector_info_description)?);
+        }
+    }
+    manga.extra_info = known_value(Some(elements_text(pub_elements)))
+        .map(|value| ExtraInfo {
+            label: "Publicado".to_owned(),
+            value,
+        })
+        .into_iter()
+        .collect();
+    Ok(())
+}
+
+fn apply_snscoeur_details(doc: &Html, manga: &mut SManga) -> Result<(), SourceError> {
+    let root = doc.root_element();
+    let mut info = HashMap::new();
+    for el in select(root, "#extra-info .y6x11p")? {
+        let key = own_text(el);
+        let value = elements_text(select(el, ".dt")?);
+        info.insert(key, value);
+    }
+    manga.genres = info.get("Tür:").map_or_default(|raw| {
+        raw.split(',')
+            .map(|part| part.trim().to_owned())
+            .filter(|part| !part.is_empty())
+            .collect()
+    });
+    manga.original_language = manga
+        .genres
+        .iter()
+        .find_map(|g| comic_type_language(g))
+        .map(str::to_owned);
+    manga.content_rating = manga
+        .genres
+        .iter()
+        .any(|g| g == "Yetişkin")
+        .then_some(ContentRating::Adults);
+    manga.rating = first(root, ".rating .num")?
+        .and_then(|el| {
+            jsoup_text(el)
+                .strip_prefix("Score ")
+                .map_or_else(|| jsoup_text(el), str::to_owned)
+                .parse::<f64>()
+                .ok()
+        })
+        .and_then(|score| rating_from_scale(score, 10.0, None));
+    manga.extra_info = info
+        .get("Yükleme Tarihi:")
+        .map(|v| v.trim())
+        .filter(|v| !v.is_empty())
+        .map(|value| ExtraInfo {
+            label: "Yükleme Tarihi".to_owned(),
+            value: value.to_owned(),
+        })
+        .into_iter()
+        .collect();
+    Ok(())
 }
 
 #[cfg(test)]

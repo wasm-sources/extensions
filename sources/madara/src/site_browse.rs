@@ -104,6 +104,19 @@ pub(crate) fn filters(site: &Site, genres: Option<&[GenreRoute]>) -> Option<Vec<
             Vec::new()
         });
     }
+    if site.has(Quirk::BlazeArchive) {
+        let mut filters = vec![
+            select("Sort", ["Latest", "Popular", "Top rated", "Newest", "A-Z"]),
+            select("Status", ["All", "Ongoing", "Completed"]),
+        ];
+        if has_genres {
+            filters.push(select(
+                "Genre",
+                std::iter::once("All").chain(genre_labels()),
+            ));
+        }
+        return Some(filters);
+    }
     if site.has(Quirk::LanguageArchiveFilters)
         || site.has(Quirk::MatureCookie)
         || site.has(Quirk::TagPageFilters)
@@ -632,6 +645,7 @@ impl Madara {
                     Quirk::TagPageFilters,
                     Quirk::SearchQueryPage,
                     Quirk::LanguageArchiveFilters,
+                    Quirk::BlazeArchive,
                 ]
                 .into_iter()
                 .any(|quirk| site.has(quirk)));
@@ -648,9 +662,6 @@ impl Madara {
         query: &str,
         changes: &[FilterChange],
     ) -> Result<MangasPage, SourceError> {
-        if self.site.has(Quirk::LocalizedArchivePath) && !query.trim().is_empty() && page > 1 {
-            return Ok(MangasPage::default());
-        }
         let routes = self.cached_genres().unwrap_or_default();
         let url = self
             .site_archive_url(page, mode, query, changes, &routes)
@@ -704,8 +715,7 @@ impl Madara {
                 .search_card_details(mangas, has_next_page && page < 100)
                 .await;
         }
-        let has_next_page = has_next_page
-            && (!self.site.has(Quirk::LocalizedArchivePath) || query.trim().is_empty());
+
         Ok(MangasPage {
             mangas,
             has_next_page,
@@ -768,6 +778,31 @@ impl Madara {
                 page,
             );
             crate::url(&self.archive_root().await?)?
+        } else if search && site.has(Quirk::BlazeArchive) {
+            const BLAZE_SORTS: &[&str] = &["", "popular", "rating", "new", "alphabet"];
+            const BLAZE_STATUSES: &[&str] = &["", "ongoing", "completed"];
+            let trimmed = query.trim();
+            if !trimmed.is_empty() {
+                form.add(&site.search_query_parameter, trimmed);
+            }
+            if let Some(sort) = BLAZE_SORTS.get(index(changes, 0)).copied()
+                && !sort.is_empty()
+            {
+                form.add(&site.order_query_parameter, sort);
+            }
+            if let Some(status) = BLAZE_STATUSES.get(index(changes, 1)).copied()
+                && !status.is_empty()
+            {
+                form.add("status", status);
+            }
+            if let Some(genre_idx) = index(changes, 2).checked_sub(1)
+                && let Some(route) = routes.get(genre_idx)
+                && !route.slug.is_empty()
+            {
+                form.add("genre", &route.slug);
+            }
+            let base_path = format!("/{}/", site.manga_sub_string);
+            html_page_url(self.resolve(&base_path)?, page)
         } else if search && site.has(Quirk::MatureCookie) {
             self.slug_search_url(page, query, changes, routes, &mut form)?
         } else if site.has(Quirk::QueryPageArchive) {

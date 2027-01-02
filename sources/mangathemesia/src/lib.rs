@@ -3,7 +3,9 @@ mod filters;
 mod goonscans;
 mod hijala;
 mod html;
+mod lagoonscans;
 mod lector;
+mod mangatv;
 mod parse;
 mod preferences;
 pub mod sites;
@@ -162,6 +164,28 @@ impl MangaThemesia {
         changes: &[FilterChange],
         genres: &Genres,
     ) -> Result<String, SourceError> {
+        if self.site.has(Quirk::CatalogQuerySearch) {
+            return Ok(mangatv::search_url(
+                &self.base_url(),
+                &self.site.manga_url_directory,
+                page,
+                query,
+                order,
+                changes,
+                genres,
+            ));
+        }
+        if self.site.has(Quirk::RootQuerySearch)
+            && order.is_none()
+            && !query.is_empty()
+            && changes.is_empty()
+        {
+            return Ok(format!(
+                "{}/page/{page}/?s={}",
+                self.base_url(),
+                query_component(query)
+            ));
+        }
         if let Some(url) = self.special_list_url(page, query, order, changes, genres)? {
             return Ok(url);
         }
@@ -182,8 +206,7 @@ impl MangaThemesia {
                 .path_segments_mut()
                 .map_err(|()| error("cannot extend site URL"))?;
             path.pop_if_empty();
-            let root_query = site.has(Quirk::RootQuerySearch)
-                || (site.has(Quirk::RootTextQuerySearch) && !query.is_empty());
+            let root_query = site.has(Quirk::RootTextQuerySearch) && !query.is_empty();
             if sushi {
                 path.extend(["page", &page]);
             } else if !root_query {
@@ -196,16 +219,10 @@ impl MangaThemesia {
             path.push("");
         }
         let mut pairs = Vec::new();
-        if advanced
-            || sushi
-            || !query.is_empty()
-            || site.has(Quirk::RootQuerySearch)
-            || site.has(Quirk::CatalogQuerySearch)
-        {
+        if advanced || sushi || !query.is_empty() || site.has(Quirk::CatalogQuerySearch) {
             let key = if advanced {
                 "name"
             } else if sushi
-                || site.has(Quirk::RootQuerySearch)
                 || site.has(Quirk::RootTextQuerySearch)
                 || site.has(Quirk::CatalogQuerySearch)
             {
@@ -327,6 +344,54 @@ impl MangaThemesia {
         if self.site.has(Quirk::LectorHentaiListing) {
             return lector::by_url(self, &url).await;
         }
+        if self.site.has(Quirk::LetheScans) {
+            let base = Url::parse(&self.base_url()).map_err(|err| error(err.to_string()))?;
+            if url.host_str() != base.host_str() {
+                return Ok(MangasPage::default());
+            }
+            if url.path_segments().and_then(|mut s| s.next()) != Some("manga") {
+                let target = {
+                    let doc = self.get_doc(url.into()).await?;
+                    first(
+                        doc.html.root_element(),
+                        ".ts-breadcrumb a[href*=\"/manga/\"]",
+                    )?
+                    .and_then(|el| el.attr("href"))
+                    .map(|href| abs(&doc.base, href))
+                };
+                let Some(target) = target else {
+                    return Ok(MangasPage::default());
+                };
+                url = Url::parse(&target).map_err(|err| error(err.to_string()))?;
+            }
+        }
+        if self.site.has(Quirk::CatalogQuerySearch)
+            && url.path_segments().and_then(|mut s| s.next()) == Some("leer")
+        {
+            let target = {
+                let doc = self.get_doc(url.into()).await?;
+                first(
+                    doc.html.root_element(),
+                    ".ts-breadcrumb a[href*=\"/manga/\"]",
+                )?
+                .and_then(|el| el.attr("href"))
+                .map(|href| abs(&doc.base, href))
+            };
+            if let Some(target) = target {
+                let doc = self.get_doc(target).await?;
+                if let Some(root) = parse::details_root(&doc.html, &self.site)?
+                    && first(root, &self.site.series_title_selector)?.is_some()
+                {
+                    let mut manga = parse_details(&doc.html, &doc.location, &doc.base, &self.site)?;
+                    manga.initialized = true;
+                    return Ok(MangasPage {
+                        mangas: vec![manga],
+                        has_next_page: false,
+                    });
+                }
+            }
+            return Ok(MangasPage::default());
+        }
         let base = Url::parse(&self.base_url()).map_err(|err| error(err.to_string()))?;
         if url.host_str() != base.host_str() {
             if !self.site.has(Quirk::SameDomainDeeplinks)
@@ -373,6 +438,12 @@ impl MangaThemesia {
                 .get_doc(format!("{}/tipo/all", self.base_url()))
                 .await?;
             return lector::genres(&doc.html);
+        }
+        if self.site.has(Quirk::CatalogQuerySearch) {
+            return mangatv::fetch_genres(self).await;
+        }
+        if self.site.has(Quirk::LagoonCatalogue) {
+            return lagoonscans::fetch_genres(self).await;
         }
         if self.site.has(Quirk::SearchPathAndGenreLinks) {
             let doc = self.get_doc(format!("{}/", self.base_url())).await?;
@@ -447,32 +518,69 @@ impl MangaThemesia {
         Ok(())
     }
 
-    async fn fetch_update(&self, manga: SManga) -> Result<MangaUpdate, SourceError> {
+    async fn fetch_update(
+        &self,
+        manga: SManga,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
+    ) -> Result<MangaUpdate, SourceError> {
+        if !fetch_details && !fetch_chapters {
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
+        }
         self.refresh_slugs().await?;
         let previous_id = manga.memo.get("postId").and_then(serde_json::Value::as_str);
         let send_previous = self.site.send_view_count && previous_id.is_some();
         if send_previous {
             self.send_view(previous_id).await;
         }
-        let (mut details, chapters, id) = {
-            let doc = self.get_doc(self.manga_url(&manga)).await?;
-            (
-                parse_details(&doc.html, &doc.location, &doc.base, &self.site)?,
-                self.document_chapters(&doc)?,
-                post_id(&doc.html)?,
-            )
+        let (details, chapters, id) = {
+            let raw_url = self.manga_url(&manga);
+            let req_url = Url::parse(&raw_url).map_or(raw_url, String::from);
+            let doc = self.get_doc(req_url).await?;
+            let details = if fetch_details {
+                Some(parse_details(
+                    &doc.html,
+                    &doc.location,
+                    &doc.base,
+                    &self.site,
+                )?)
+            } else {
+                None
+            };
+            let chapters = if fetch_chapters {
+                self.document_chapters(&doc)?
+            } else {
+                chapters
+            };
+            (details, chapters, post_id(&doc.html)?)
         };
-        if send_previous {
-            details.memo = manga.memo;
-        } else {
-            self.send_view(id.as_deref()).await;
-            if let Some(id) = id {
-                details.memo.insert("postId".to_owned(), id.into());
+        let mut manga = if let Some(mut details) = details {
+            if send_previous {
+                details.memo = manga.memo;
+            } else {
+                self.send_view(id.as_deref()).await;
+                if let Some(id) = id {
+                    details.memo.insert("postId".to_owned(), id.into());
+                }
             }
+            details.initialized = true;
+            details
+        } else {
+            if !send_previous {
+                self.send_view(id.as_deref()).await;
+            }
+            manga
+        };
+        if !fetch_details {
+            manga.initialized = false;
         }
-        details.initialized = true;
         Ok(MangaUpdate {
-            manga: details,
+            manga,
             chapters,
             related: None,
         })
@@ -608,6 +716,9 @@ impl Source for MangaThemesia {
         if self.site.has(Quirk::HomepageBrowseSections) {
             return self.homepage_browse(1, "Popular").await;
         }
+        if self.site.has(Quirk::LagoonCatalogue) {
+            return lagoonscans::search(self, page, "", Some("popular"), &[], &Vec::new()).await;
+        }
         self.fetch_browse(page, "popular").await
     }
 
@@ -616,7 +727,12 @@ impl Source for MangaThemesia {
         if self.site.has(Quirk::HomepageBrowseSections) {
             return self.homepage_browse(page, "Latest").await;
         }
-        let order = if self.site.has(Quirk::LectorHentaiListing) {
+        if self.site.has(Quirk::LagoonCatalogue) {
+            return lagoonscans::search(self, page, "", Some("update"), &[], &Vec::new()).await;
+        }
+        let order = if self.site.has(Quirk::LectorHentaiListing)
+            || self.site.has(Quirk::CatalogQuerySearch)
+        {
             "latest"
         } else {
             "update"
@@ -645,6 +761,9 @@ impl Source for MangaThemesia {
             .ok()
             .and_then(|slot| slot.as_ref().map(|cache| cache.data.clone()))
             .unwrap_or_default();
+        if self.site.has(Quirk::LagoonCatalogue) {
+            return lagoonscans::search(self, page, query, None, filters, &genres).await;
+        }
         let url = self.list_url(page, query, None, filters, &genres)?;
         self.fetch_list(url).await
     }
@@ -691,7 +810,8 @@ impl Source for MangaThemesia {
                 .encoded_update(manga, chapters, fetch_details, fetch_chapters)
                 .await;
         }
-        self.fetch_update(manga).await
+        self.fetch_update(manga, chapters, fetch_details, fetch_chapters)
+            .await
     }
 
     async fn urls(
@@ -707,6 +827,31 @@ impl Source for MangaThemesia {
 
     async fn page_list(&self, chapter: &SChapter) -> Result<Vec<Page>, SourceError> {
         self.resolve_base().await;
+        if self.site.has(Quirk::LetheScans) {
+            let raw_url = self.chapter_url(chapter);
+            let req_url = Url::parse(&raw_url).map_or(raw_url, String::from);
+            let (script_url, referer) = {
+                let doc = self.get_doc(req_url).await?;
+                let script_url = first(
+                    doc.html.root_element(),
+                    "script[data-src*=\"/litespeed/js/\"]",
+                )?
+                .and_then(|el| el.attr("data-src"))
+                .map(|src| abs(&doc.base, src))
+                .ok_or_else(|| error("missing litespeed script"))?;
+                (script_url, doc.location.to_string())
+            };
+            let response = self
+                .send(
+                    Request::get(script_url)
+                        .header("Referer", referer)
+                        .header("Sec-Fetch-Dest", "script")
+                        .header("Sec-Fetch-Mode", "no-cors"),
+                )
+                .await?;
+            let script = response.text();
+            return parse::parse_script_pages(&script);
+        }
         if self.site.has(Quirk::RefreshReaderImageTokens) {
             let (post, pages) = {
                 let doc = self.post_reader(self.chapter_url(chapter)).await?;
@@ -719,7 +864,9 @@ impl Source for MangaThemesia {
             return pages;
         }
         let (post, pages, area) = {
-            let doc = self.get_doc(self.chapter_url(chapter)).await?;
+            let raw_url = self.chapter_url(chapter);
+            let req_url = Url::parse(&raw_url).map_or(raw_url, String::from);
+            let doc = self.get_doc(req_url).await?;
             let post = post_id(&doc.html)?;
             if self.site.has(Quirk::AreaChapterApi) {
                 let id = first(doc.html.root_element(), "#comment_post_ID")?

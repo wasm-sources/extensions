@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Last Update: 26/04/2026 -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+
+        
+
+		<link rel="alternate" type="application/rss+xml" title="RSS" href="/rss/" />
+		
+		<title>Capìbara_Comic - Archive</title>
+
+        <style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin:0;
+    padding:0;
+    word-wrap:break-word;
+    word-break:break-word;
+
+        background: #8AC08D url("https://capibaracomics.thecomicseries.com/files/imagen_de_whatsapp_2024-12-09_a_las_11.43.03_.jpg") right bottom repeat;
+
+}
+
+body {
+    margin:0;
+    padding:0;
+}
+
+a:link {
+    transition:color ease-in 200ms,background ease-in 200ms;
+}
+
+h1, h2, h3 {
+    margin:0;
+    padding:0;
+    font-weight:normal;
+}
+
+h2:not(:last-child) {
+    margin-bottom:15px;
+}
+
+h3:not(:last-child) {
+    margin-bottom:10px;
+}
+
+img {
+    border:0;
+}
+
+select {
+    max-width:25vw;
+    max-width:max(25vw, 250px);
+}
+
+
+.comicnav {
+    margin:auto;
+    text-align:center;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:nowrap;
+}
+
+
+.comicnavlink {
+    display:inline-block;
+    min-width:45px;
+    margin-left:15px;
+    margin-right:15px;
+}
+
+
+.comicnavlink img {
+    max-width:100%;
+    max-height:100px;
+    width:auto;
+    height:auto;
+}
+
+.comicnavlink-grayedout {
+    opacity:0.1;
+    pointer-events: none;
+}
+
+.comic-options {
+    display:flex;
+    align-items:flex-end;
+    justify-content:stretch;
+}
+
+.comic-options div {
+    flex:1 1 auto;
+}
+
+
+#saveplace {
+    min-width:100px;
+    text-align:right;
+}
+#saveplace a {
+    margin-left:15px;
+}
+#saveplace img {
+    max-width:35px;
+    max-height:35px;
+}
+.loadplace-inactive {
+    opacity:0.1;
+}
+.saveplace-saved {
+    filter: drop-shadow(0 3px 0 #00cc11);
+}
+
+#comicrating {
+    text-align:left;
+}
+
+.clear {
+    clear:both;
+}
+
+.comment-wrap:not(:last-of-type) {
+    padding-bottom:10px;
+}
+
+
+.reply-depth1 {
+    margin-left:25px;
+}
+
+.reply-depth2 {
+    margin-left:50px;
+}
+
+.reply-depth3 {
+    margin-left:75px;
+}
+
+.reply-depth4 {
+    margin-left:100px;
+}
+
+.reply-depth5,
+.reply-depth-above5 {
+    margin-left:125px;
+}
+
+.comment-wrap img {
+    height:auto;
+    max-width:100%;
+}
+
+.avatar {
+    float:left;
+    margin-right:10px;
+}
+
+.avatar img {
+    display:block;
+}
+
+.commentcontent {
+    padding:15px;
+}
+
+.commentdata {
+    padding:10px 15px;
+}
+
+.authordata {
+    margin-right:15px;
+}
+
+.comment-posttime {
+    display:inline-block;
+}
+
+.comment-option-links {
+    display:flex;
+    justify-content:flex-end;
+    padding:10px;
+}
+.comment-option-links a {
+    margin-left:15px;
+}
+
+.site-nav ul li {
+    display:inline-block;
+    list-style:none;
+}
+.site-nav ul li a {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:24px;
+    padding-top:3px;
+    padding-bottom:3px;
+    word-break:normal;
+}
+
+.site-nav ul {
+    display:flex;
+    flex-wrap:wrap;
+    flex-direction:row;
+    padding:0;
+    margin:0;
+}
+
+.site-nav + #content-start,
+.site-nav + .merged {
+    /* if the nav bar is the top of another box, give some extra spacing to separate the contents more*/
+    margin-top: 20px;
+}
+
+#comicdate {
+    font-size:0.9em;
+}
+
+.merged #comicdate {
+    margin-top:-10px;
+}
+
+.comicimagewrap {
+    margin:auto;
+    text-align:center;
+}
+
+#sitetitle a:link {
+    font-size:2rem;
+}
+
+.banner-link + #sitetitle {
+    margin-top:12px;
+}
+
+#slogan {
+    margin-top:12px;
+}
+
+h1 + #slogan {
+    margin-top:6px;
+}
+
+
+.box {
+    max-width:100%;
+}
+
+.merged:not(:first-child) {
+    margin-top:15px;
+}
+
+.leftal {
+    text-align:left;
+}
+
+.rightal {
+    text-align:right;
+}
+
+.centeral {
+    text-align:center;
+}
+
+h1 {
+    font-size:2rem;
+}
+
+h2 {
+    font-size:1.6em;
+}
+
+h2:not(:only-child) {
+    /* this is to counteract the additional whitespace caused by the font - because the exact amount depends on the font and size, this is not a perfect solution */
+    margin-top: -5px;
+}
+
+.merged > h2:not(:only-child) {
+    margin-top: 0;
+}
+
+h3 {
+    font-size:1.4em;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ffffff99;
+}
+
+.blog + hr {
+    margin-bottom: 20px;
+}
+
+header img {
+    max-width: 100%;
+    height: auto;
+}
+
+footer div:not(:last-of-type) {
+    margin-bottom:10px;
+}
+
+
+footer ul {
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:inline-flex;
+    flex-wrap: wrap;
+}
+footer li {
+    list-style:none;
+    margin-left:7px;
+    margin-right:7px;
+}
+
+footer li:first-of-type {
+    margin-left:0;
+}
+
+footer li:last-of-type {
+    margin-right:0;
+}
+
+
+.hostedby {
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content: center;
+}
+
+.hostedby a {
+    display:inline-flex;
+    align-items:center;
+    word-wrap:normal;
+    word-break:keep-all;
+}
+
+.hostedby a img {
+    width:auto;
+    margin-left:0.5em;
+    margin-right:5px;
+}
+
+.authordata {
+    font-weight:bold;
+}
+
+.permalinkcode {
+    padding:5px;
+    margin-right:8px;
+}
+
+.postcomment {
+    margin:3px;
+    margin-top:6px;
+    margin-bottom:6px;
+}
+
+#archive {
+    width:100%;
+    margin-bottom:10px;
+}
+
+#archive h3 {
+    margin-bottom:0;
+}
+
+
+#archive .chaptertitle:not(:first-child) {
+    padding-top:25px;
+}
+
+#archive .chaptertitleinner {
+    padding:10px;
+    margin-bottom:10px;
+}
+
+
+#archive .archivechapter {
+    margin:0;
+    padding:3px;
+    font-size:1.1em;
+}
+
+#archive .chapterdescription {
+    padding:4px 0;
+    padding-top:8px;
+    font-size:0.85em;
+}
+
+#archive .archivecomic {
+    display:flex;
+    align-items:center;
+    flex-wrap:nowrap;
+    text-align:left;
+    padding-left:10px;
+    padding-right:10px;
+}
+
+#archive .comicnumber,
+#archive .comicposttime,
+#archive .archivecomictitle {
+    padding-top:5px;
+    padding-bottom:5px;
+}
+
+
+#archive .comicnumber {
+    padding-right:5px;
+    min-width:40px;
+    word-wrap:normal;
+    word-break:keep-all;
+}
+
+#archive .comicposttime {
+    margin-top:4px;
+    font-size:0.8em;
+    text-align:right;
+    width:calc(30% - 40px);
+}
+
+#archive .archivecomictitle {
+    flex:1 1 70%;
+}
+
+#archive-chapters {
+    text-align:left;
+}
+
+#archive-chapters .chapter {
+    display:flex;
+    margin-bottom:35px;
+}
+
+#archive-chapters .chapter-cover {
+    margin-right:15px;
+}
+
+.chapter-cover img {
+    max-width:100%;
+    height:auto;
+}
+
+#archive-chapters .chapter-data {
+    flex:1 1 0%;
+}
+
+#archive-chapters h3 {
+    margin:0;
+    margin-bottom:6px;
+}
+
+#archive-chapters .chapterdescription {
+    margin-bottom:8px;
+}
+
+#archive-chapters .chapter-more {
+    font-size:14px;
+}
+
+
+.archive-back-link {
+    margin-bottom:15px;
+    margin-top:15px;
+}
+
+.archive-back-link:last-child {
+    margin-bottom:0;
+}
+
+
+#thumbnail-preview-box,
+.chapter-cover a {
+    background-color:#ffffff;
+    box-shadow: 0 2px 2px rgba(0,0,0,0.15);
+    transition:opacity 200ms linear;
+    display:block;
+}
+
+#thumbnail-preview-box img,
+.chapter-cover a img {
+    display:block;
+}
+
+#errormessage {
+    margin:10px;
+}
+
+#blogs {
+    margin-top:10px;
+}
+
+.blogauthor {
+    margin-bottom:10px;
+    font-size:0.85em;
+}
+
+.blogtitle:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+.blogcontent {
+    margin-bottom:20px;
+    margin-top:15px;
+}
+
+.blog:not(.displayblog):last-of-type .blogcontent {
+    margin-bottom:0;
+}
+
+.blogcontent img,
+#extrapage img {
+    max-width:100%;
+    /*using !important because the WYSIWYG-editor sometimes applies widths and heights as an inline style, which could cause squishy images otherwise*/
+    height:auto !important;
+}
+
+.blogcontent table,
+#extrapage table {
+    max-width:100%;
+}
+
+.blogcontent table img,
+#extrapage table img {
+    /* we cannot use the 100% rule in tables, since it causes columns with text to take up all the space and make images tiny.
+       this rule will only work with tables that have up to 3 image columns next to one another (or two images and text),
+       wider tables will end up stretching the page*/
+    max-width:27vw;
+}
+
+.blognav {
+    margin-bottom:5px;
+    display:table;
+    width:100%;
+}
+
+.prevblog, .nextblog {
+    display:table-cell;
+    width:50%;
+}
+
+.prevblog {
+    text-align:left;
+}
+
+.nextblog {
+    text-align:right;
+}
+
+#blogarchive {
+    padding:0;
+    margin:10px;
+}
+
+#blogarchive li {
+    margin-left:20px;
+}
+
+#blogarchive .bahead {
+    list-style:none;
+    font-size:1.2em;
+    font-weight:bold;
+    margin:0;
+}
+
+.blogmeta {
+    margin-top:5px;
+    text-align:right;
+}
+
+.blogfooter {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap: 10px;
+}
+
+.blogfooter .blogauthor {
+    margin-bottom:0;
+    flex:1 1 auto;
+}
+
+.blogarchivelink {
+    text-align:right;
+}
+
+#searchbox {
+    margin:10px;
+}
+
+.searchbar {
+    display:flex;
+    max-width:100%;
+}
+#searchbox input[type="text"] {
+    flex:1 1 auto;
+    border:0;
+    padding:10px 20px;
+    background-color:rgba(255,255,255, 0.5);
+    border:1px solid rgba(0, 0, 0, 0.3);
+    border-right:0;
+    border-top-left-radius:6px;
+    border-bottom-left-radius:6px;
+    min-width:30px;
+    width:70%;
+}
+
+#searchbox input[type="submit"] {
+    flex:0 0 auto;
+    border:1px solid rgba(0, 0, 0, 0.3);
+    border-left:0;
+    padding:10px 20px;
+    background-color:rgba(255, 255, 255, 0.7);
+    border-top-right-radius:6px;
+    border-bottom-right-radius:6px;
+}
+
+.browse-tagged {
+    margin-bottom:10px;
+}
+
+#comicimage, #latestcomicimage, #main_banner, .postcomment img {
+    height:auto;
+    width:auto;
+    max-width:100%;
+}
+
+#main_banner {
+    display:block;
+}
+
+.centeral #main_banner {
+    margin:auto;
+}
+
+.rightal #main_banner {
+    margin-left:auto;
+}
+
+.cfbanner {
+    margin:auto;
+    text-align:center;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.cfbanner img {
+    max-width:100%;
+    height:auto;
+}
+
+.cflink {
+    margin:auto;
+    text-align:center;
+    margin-top:10px;
+    margin-bottom:10px;
+    line-height: 0;
+}
+
+.cflink img {
+    max-width:min(100%, 225px);
+    height:auto;
+}
+
+.comicsegments {
+    line-height:0; /*this is to prevent there from being space between the images on multi-image pages*/
+}
+.comicsegments .textcontent {
+    line-height:normal;
+}
+.comicsegmentimage {
+    height:auto;
+    max-width:100%;
+}
+.segmentcontainer {
+    text-align:center;
+}
+
+.browsing-tags-note {
+    text-align: center;
+    margin-top:5px;
+}
+
+.browse-all-link {
+    margin-top:5px;
+}
+
+#tags {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#transcript {
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+#transcript summary {
+    user-select: none;
+    cursor: pointer;
+    width: fit-content;
+    margin: auto;
+    width: fit-content;
+    margin: auto;
+    padding: 5px 10px;
+}
+
+#transcript-text {
+    text-align: left;
+    margin: auto;
+    margin-top:15px;
+    margin-bottom:30px;
+}
+
+.box {
+    border: 2px solid #5A995A;
+    border-radius: 15px;
+    color:#000000;
+    font-size:14px;
+    font-family:"Gill Sans","Gill Sans MT", sans-serif;
+    background: #FFFFFF;
+    width: 1150px;
+    margin: 20px auto;
+    padding: 15px 15px;
+}
+
+.box a:link, .box a:visited {
+    color:#4D73A2;
+    text-decoration: none;
+    font-weight: normal;
+    font-variant: normal;
+}
+
+.box a:link:not(.secondary-link, .secondary-info-text), .box a:visited:not(.secondary-link, .secondary-info-text) {
+    font-size:14px;
+}
+
+.box a:hover {
+    color:#79A2D5;
+    text-decoration: none;
+    font-weight: normal;
+    font-variant: normal;
+}
+
+.box .sub-element-head {
+    background-color:rgba(238, 238, 238, 1);
+}
+
+.box .sub-element-body {
+    background-color:rgba(245, 245, 245, 1);
+}
+
+.box .secondary-info-text,
+.box a:link.secondary-info-text,
+.box a:visited.secondary-info-text,
+.box a:hover.secondary-info-text {
+    color:#7f7f7f;
+}
+
+.box .secondary-info-text a:link,
+.box .secondary-info-text a:visited {
+    color:#7797be;
+}
+
+.box .secondary-info-text a:hover {
+    color:#abc5e4;
+}
+
+.box hr {
+    border-color:#a5a5a5;
+}
+
+
+
+.postcomment a:link:not(.secondary-link, .secondary-info-text),
+.box a:visited:not(.secondary-link, .secondary-info-text) {
+    font-size:1.4em;
+}
+
+.box .pagelabel {
+    font-size:16px;
+}
+
+.box .pagelink, .box .pagelink:visited, .box .pagelink:link, .box .pageskip {
+    display:inline-block;
+    font-size:24px;
+    margin-left:20px;
+    margin-top:4px;
+    margin-bottom:4px;
+    padding:8px 16px;
+    opacity:0.7;
+}
+.box .pagelink:hover {
+    opacity:0.85;
+}
+
+.box .currentpage {
+    opacity:1;
+}
+
+.box:empty {
+    display:none;
+}
+
+.box:-moz-only-whitespace {
+    display:none;
+}
+
+.site-nav ul {
+    justify-content:center;
+    gap: 12px;
+}
+
+.site-nav ul li a {
+    padding: 3px 6px;
+}
+
+
+
+#archive-chapters .chapter-title a:link,
+#archive-chapters .chapter-title a:visited {
+    font-size:100%;
+}
+
+#blogs .blogtitle a:link,
+#blogs .blogtitle a:visited {
+    font-size:100%;
+}
+
+/*rules for smaller screens*/
+
+@media (max-width:1000px) {
+    .comicnav {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+    .comicnav .quicknav {
+        width:100%;
+        order:10; /*the default order is 0, so this will make it the last (for small screens)*/
+        margin-top:15px;
+    }
+    .comicnavlink img {
+        max-width:110px;
+    }
+
+}
+@media (max-width:800px) {
+    .box {
+        min-width:90%;
+    }
+    h1, #sitetitle a:link {
+        font-size:1.8rem;
+    }
+
+    h2 {
+        font-size:1.4em;
+    }
+
+    h3 {
+        font-size:1.2em;
+    }
+
+    .comicnavlink img {
+        max-width:95px;
+    }
+
+    .chapter-cover img {
+        max-width:160px;
+        height:auto;
+    }
+
+
+
+}
+
+@media (max-width:630px) {
+    .box {
+        min-width:95%;
+    }
+
+    h1, #sitetitle a:link {
+        font-size:1.5rem;
+    }
+
+    h2 {
+        font-size:1.3em;
+    }
+
+    .avatar img {
+        max-width:100px;
+        max-height:100px;
+        width:auto;
+        height:auto;
+    }
+
+    #archive {
+        padding-left:0;
+    }
+
+    #archive .archivecomic {
+        flex-wrap:wrap;
+        align-items:flex-start;
+    }
+
+    #archive .comicnumber {
+        min-width:auto;
+        word-wrap:break-word;
+        word-break:break-word;
+    }
+
+    #archive .comicposttime {
+        text-align:left;
+        width:100%;
+        padding-top:0;
+        padding-bottom:0;
+    }
+
+    #archive .archivecomictitle {
+        width:auto;
+        flex-basis:90%;
+    }
+
+    #archive .comicnumber,
+    #archive .archivecomictitle {
+        padding-top:10px;
+        padding-bottom:0;
+    }
+
+    #archive .archivecomic:first-of-type .comicnumber,
+    #archive .archivecomic:first-of-type .archivecomictitle {
+        padding-top:0;
+    }
+
+    .reply-depth1 {
+        margin-left:20px;
+    }
+
+    .reply-depth2 {
+        margin-left:40px;
+    }
+
+    .reply-depth3 {
+        margin-left:60px;
+    }
+
+    .reply-depth4 {
+        margin-left:80px;
+    }
+
+    .reply-depth5,
+    .reply-depth-above5 {
+        margin-left:100px;
+    }
+
+    .comicnavlink img {
+        max-width:75px;
+    }
+
+    .chapter-cover img {
+        max-width:110px;
+    }
+}
+
+@media (max-width:600px) {
+    
+}
+
+@media (max-width:500px) {
+
+    .comicnavlink img {
+        max-width:65px;
+    }
+    .comicnavlink {
+        margin-left:9px;
+        margin-right:9px;
+    }
+
+    .reply-depth3,
+    .reply-depth4,
+    .reply-depth5,
+    .reply-depth-above5 {
+        margin-left:60px;
+    }
+}
+
+@media (max-width:400px) {
+    .comicnavlink img {
+        max-width:58px;
+    }
+    .box {
+        min-width:100%;
+    }
+
+    h1, #sitetitle a:link {
+        font-size:1.3rem;
+    }
+
+    h2 {
+        font-size:1.2em;
+    }
+
+    h3 {
+        font-size:1.1em;
+    }
+
+    .avatar img {
+        max-width:75px;
+        max-height:75px;
+    }
+
+    .comment-wrap {
+        padding-left:0;
+        padding-right:0;
+    }
+
+    .box .pagelink, .box .pagelink:visited, .box .pagelink:link, .box .pageskip {
+        margin-left:12px;
+        margin-top:6px;
+        margin-bottom:6px;
+    }
+
+    .chapter-cover img {
+        max-width:80px;
+    }
+
+    .reply-depth1 {
+        margin-left:15px;
+    }
+
+    .reply-depth2 {
+        margin-left:30px;
+    }
+
+    .reply-depth3,
+    .reply-depth4,
+    .reply-depth5,
+    .reply-depth-above5 {
+        margin-left:45px;
+    }
+
+    .box {
+        padding: 15px 10px;
+    }
+
+
+}
+
+@media (max-width:340px) {
+
+    .commentdata {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .comicnavlink img {
+        max-width:50px;
+    }
+}
+
+
+
+</style>
+		<script type="text/javascript" src="https://comicfury.com/cflayoutjs.js.php?cc=inline&amp;wcid=68733&amp;from=https%3A%2F%2Fcapibaracomics.thecomicseries.com%2Farchive%2F"></script>
+
+        
+
+
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function(e) {
+                //this checks if the current visitor has a place saved already, and if not, adds the "loadplace-inactive" class
+                //to the "load my place" link, to gray it out
+                var loadPlaceLink = document.getElementById('loadplace-link');
+                if(loadPlaceLink !== null && !comicfury.bookmark)
+                {
+                    loadPlaceLink.classList.add('loadplace-inactive');
+                }
+            });
+
+            var customOnSave = function(saveLink) {
+                //this adds the class "saveplace-saved" class to the "save my place" link, when the bookmark has been saved.
+                //you can also overwrite saveLink.innerHTML instead with new HTML code to e.g. change the image
+                saveLink.classList.add('saveplace-saved');
+            };
+        </script>
+	</head>
+	<body>
+        <div id="header-box" class="box">
+            <header class="centeral">
+                
+                    <a class="banner-link" href="/"><img src="https://comicfury.com/comicbans/379/68733_710780706.jpg" title="Capìbara_Comic" id="main_banner" /></a>
+                
+                
+                <div id="slogan">Los mejores autores latinos</div>
+            </header>
+
+
+            <div class="merged" id="navigation-box">
+                <nav class="site-nav">
+                    <ul id="navigation">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/comics/#content-start">Latest</a></li>
+                        <li><a href="/comics/1/#content-start">First</a></li>
+                        
+                            <li><a href="/search/">Search</a></li>
+                        
+                        <li><a href="/archive/">Archive</a></li>
+                        
+                            <li><a href="https://comicfury.com/read/capibaracomics/archive">Scroll View</a></li>
+                        
+                        
+                        
+                            <li><a href="https://comicfury.com/comic.php?action=addsubscription&amp;url=capibaracomics">Subscribe</a></li>
+                        
+                        
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        
+        <div id="content-start"></div>
+                <div id="archive-head-box" class="box">
+            <h2 class="heading centeral">Archive</h2>
+
+            <div class="merged" id="archive-box">
+                
+
+
+                
+
+                    <div id="archive-chapters">
+
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/1">
+                                            <img src="https://img.comicfury.com/comics/chaptercovers/366/68733a1733852126b117025f1069960786.jpg" width="200" height="142">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/1">Revista Capibara Comics Nº 1</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/87353">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/84">
+                                            <img src="https://img.comicfury.com/comics/chaptercovers/380/68733a1742155454b117025f1958974781.jpg" width="148" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/84">Revista Capibara Comics Nº2</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/87354">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/184">
+                                            <img src="https://img.comicfury.com/comics/chaptercovers/370/68733a1736529005b117025f2036299319.jpg" width="200" height="142">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/184">Revista Capibara Comics Nº3</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/88393">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/327">
+                                            <img src="https://img.comicfury.com/comics/chaptercovers/375/68733a1739581376b117025f1594112409.jpg" width="200" height="142">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/327">Revista Capibara Comics Nº 4</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/89787">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/469">
+                                            <img src="https://img.comicfury.com/comics/thumbs/383/68733a1744308724b0f436608264.webp" width="148" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/469">Revista Capibara Comics Nº 5</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/91788">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/576">
+                                            <img src="https://img.comicfury.com/comics/thumbs/387/68733a1746856685b0f1742864572.webp" width="148" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/576">Revista Capibara Comics Nº 6</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/93073">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/759">
+                                            <img src="https://img.comicfury.com/comics/thumbs/392/68733a1749529201b0f994264679.webp" width="148" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/759">Revista Capibara Comics Nº 7</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/94234">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/929">
+                                            <img src="https://img.comicfury.com/comics/thumbs/398/68733a1752183488b0f1899977943.webp" width="148" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/929">Revista Capibara Comics Nº 8</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/95302">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/1092">
+                                            <img src="https://img.comicfury.com/comics/thumbs/407/68733a1757473215b0f1725154502.webp" width="158" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/1092">Revista Capibara Comics Nº 9</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/97997">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/1280">
+                                            <img src="https://img.comicfury.com/comics/thumbs/412/68733a1760207521b0f876502311.webp" width="149" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/1280">Revista Capibara Comics Nº 10</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/99343">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/1417">
+                                            <img src="https://img.comicfury.com/comics/thumbs/419/68733a1764120363b0f286970822.webp" width="149" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/1417">Revista Capibara Comics Nº 11</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/101372">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/1712">
+                                            <img src="https://img.comicfury.com/comics/thumbs/436/68733a1774470724b0f2029941915.webp" width="149" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/1712">Revista Capibara Comics Nº 12</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/107291">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            <div class="chapter">
+                                
+                                    <div class="chapter-cover">
+                                        <a href="/comics/1967">
+                                            <img src="https://img.comicfury.com/comics/thumbs/440/68733a1777210447b0f1128133386.webp" width="149" height="210">
+                                        </a>
+                                    </div>
+                                
+                                <div class="chapter-data">
+                                    <div class="chapter-title">
+                                        <h3><a href="/comics/1967">Revista Capibara Comics Nº 13</a></h3>
+                                        <div class="chapterdescription"></div>
+                                    </div>
+                                    <div class="chapter-more">
+                                        <a href="/archive/108882">Comics in this chapter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                    </div>
+                
+                
+                    <div class="archive-back-link">
+                        <a href="/archive/comics">List all Comics</a>
+                    </div>
+                
+
+                
+                
+
+
+            </div>
+        </div>
+
+
+        
+        <div id="footer-box" class="box">
+            <footer id="footer" class="centeral">
+                <div>
+                    <ul>
+                        <li>
+                            <a href="/rss/">RSS</a>
+                        </li>
+                        
+                            <li>
+                                <a href="https://comicfury.com/comicprofile.php?url=capibaracomics">Comic Profile</a>
+                            </li>
+                        
+                        <li>
+                            <a href="#">Top</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hostedby">
+                    <span>Hosted by </span>
+                    <a href="https://comicfury.com">
+                        <img src="https://comicfury.com/images/gator-icon-black.png" height="22" style="height:22px; width:auto;" />
+                        ComicFury
+                    </a>
+                </div>
+                <div>
+                    &copy; 2024 - 2026 Comic author<br />
+                </div>
+            </footer>
+        </div>
+
+
+	</body>
+</html>

@@ -1,13 +1,13 @@
 use std::sync::LazyLock;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use ext_common::api::{MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::api::{ContentAccess, MangaStats, MangasPage, Page, SChapter, SManga, SourceError};
+use ext_common::markdown::html_to_markdown;
 use ext_common::metadata::comic_type_language;
+use ext_common::metadata::rating_from_scale;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
-
-use ext_common::markdown::escape_markdown;
 
 use crate::date::parse_date;
 use crate::html::{abs, attr, error, first, own_text, select, strip_domain, text};
@@ -274,7 +274,7 @@ pub(crate) fn parse_details(
         site,
     )?;
     manga.description = description(root, site)?;
-    manga.alt_titles = alt_titles(root, site)?;
+    manga.alt_titles = alt_titles(root, site, manga.title.as_deref().unwrap_or_default())?;
     let mut genres = if site.has(Quirk::LectorHentaiDetails) {
         lector::genre_names(doc)?
     } else {
@@ -302,13 +302,12 @@ pub(crate) fn parse_details(
         manga.original_language = comic_type_language(&kind).map(str::to_owned);
         genres.push(kind);
     }
-    manga.genre = Some(
-        genres
-            .iter()
-            .map(|genre| title_genre(genre, &site.lang))
-            .collect::<Vec<_>>()
-            .join(", "),
-    );
+    manga.genre = None;
+    manga.genres = genres
+        .iter()
+        .map(|genre| title_genre(genre, &site.lang))
+        .filter(|genre| !genre.is_empty())
+        .collect();
     let status = first_metadata(
         root,
         site.series_status_selector.as_deref(),
@@ -341,10 +340,63 @@ pub(crate) fn parse_details(
     if site.has(Quirk::KomikindoThumbnail) {
         manga.thumbnail_url = manga.thumbnail_url.as_deref().and_then(resize_cover);
     }
-    if site.has(Quirk::LectorHentaiDetails) {
-        lector::apply_details(&mut manga, doc)?;
-    }
+    apply_site_details(&mut manga, doc, base, site)?;
     Ok(manga)
+}
+
+fn apply_site_details(
+    manga: &mut SManga,
+    doc: &Html,
+    base: &Url,
+    site: &Site,
+) -> Result<(), SourceError> {
+    if site.has(Quirk::LectorHentaiDetails) {
+        lector::apply_details(manga, doc)?;
+    }
+    if site.has(Quirk::CatalogQuerySearch) {
+        crate::mangatv::apply_details(manga, doc)?;
+    }
+    if site.has(Quirk::RootQuerySearch) {
+        manga.stats = MangaStats {
+            followers: first(doc.root_element(), ".bmc")?.and_then(|el| parse_count(&text(el))),
+            ..MangaStats::default()
+        };
+    }
+    if site.has(Quirk::NyraxManga) {
+        if first(doc.root_element(), ".thumb .colored")?.is_some() {
+            manga.genres.push("Color".to_owned());
+        }
+        if let Some(score) = first(doc.root_element(), "[itemprop=ratingValue]")?
+            .map(own_text)
+            .and_then(|value| value.parse::<f64>().ok())
+        {
+            manga.rating = rating_from_scale(score, 10.0, None);
+        }
+    }
+    if site.has(Quirk::Manraku) {
+        if let Some(el) = first(doc.root_element(), &site.series_description_selector)? {
+            let mut html = String::new();
+            for child in el.children() {
+                if let Some(child_el) = ElementRef::wrap(child) {
+                    if child_el.value().name() == "p" && first(child_el, "a")?.is_some() {
+                        continue;
+                    }
+                    html.push_str(&child_el.html());
+                } else if let scraper::Node::Text(text_node) = child.value() {
+                    html.push_str(text_node);
+                }
+            }
+            let md = html_to_markdown(&html, base.as_str(), false);
+            manga.description = (!md.trim().is_empty()).then_some(md);
+        }
+        if let Some(score) = first(doc.root_element(), "[itemprop=ratingValue]")?
+            .map(text)
+            .and_then(|value| value.parse::<f64>().ok())
+        {
+            manga.rating = rating_from_scale(score, 10.0, None);
+        }
+    }
+    Ok(())
 }
 
 fn resize_cover(url: &str) -> Option<String> {
@@ -359,7 +411,17 @@ fn resize_cover(url: &str) -> Option<String> {
     Some(url.into())
 }
 
-fn alt_titles(root: ElementRef<'_>, site: &Site) -> Result<Vec<String>, SourceError> {
+fn alt_titles(root: ElementRef<'_>, site: &Site, title: &str) -> Result<Vec<String>, SourceError> {
+    let title_trimmed = title.trim();
+    if site.has(Quirk::DataFullTextAltNames) {
+        return Ok(first(root, ".webtoon-alternate-names")?
+            .and_then(|el| el.value().attr("data-full-text"))
+            .map(str::trim)
+            .filter(|value| !value.is_empty() && !value.eq_ignore_ascii_case(title_trimmed))
+            .map(str::to_owned)
+            .into_iter()
+            .collect());
+    }
     let Some(alt) = first_metadata(
         root,
         site.series_alt_name_selector.as_deref(),
@@ -370,12 +432,17 @@ fn alt_titles(root: ElementRef<'_>, site: &Site) -> Result<Vec<String>, SourceEr
     .filter(|value| !value.is_empty()) else {
         return Ok(Vec::new());
     };
-    Ok(alt
-        .split(['|', '/', '•', ',', ';'])
-        .map(str::trim)
-        .filter(|part| !part.is_empty())
-        .map(str::to_owned)
-        .collect())
+    let mut out = Vec::new();
+    for part in alt.split(['|', '/', '•', ',', ';']) {
+        let trimmed = part.trim();
+        if !trimmed.is_empty()
+            && !trimmed.eq_ignore_ascii_case(title_trimmed)
+            && !out.iter().any(|existing: &String| existing == trimmed)
+        {
+            out.push(trimmed.to_owned());
+        }
+    }
+    Ok(out)
 }
 
 fn description(root: ElementRef<'_>, site: &Site) -> Result<Option<String>, SourceError> {
@@ -394,42 +461,7 @@ fn description(root: ElementRef<'_>, site: &Site) -> Result<Option<String>, Sour
             })
             .filter(|value| !value.is_empty());
     }
-    if let Some(alt) = first_metadata(
-        root,
-        site.series_alt_name_selector.as_deref(),
-        &ALT_SELECTOR,
-        site,
-    )?
-    .map(own_text)
-    .filter(|value| !value.is_empty())
-    {
-        let names = alt
-            .split(['|', '/', '•', ',', ';'])
-            .map(|part| format!("- {}", part.trim()))
-            .collect::<Vec<_>>()
-            .join("\n");
-        let prefix = site
-            .alt_name_prefix
-            .as_deref()
-            .unwrap_or(if site.lang == "es" {
-                "Nombres alternativos: "
-            } else {
-                "Alternative Names: "
-            });
-        let alt_section = format!("{prefix}\n{names}");
-        desc = Some(
-            desc.map_or_else(String::new, |value| format!("{value}\n\n")) + alt_section.trim(),
-        );
-    }
-    if site.has(Quirk::DataFullTextAltNames)
-        && let Some(full) = first(root, ".webtoon-alternate-names")?
-            .and_then(|el| el.value().attr("data-full-text"))
-            .map(str::trim)
-            .filter(|value| !value.is_empty())
-    {
-        let section = format!("**Alternative Names:**\n- {}", escape_markdown(full));
-        desc = Some(desc.map_or_else(String::new, |value| format!("{value}\n\n")) + &section);
-    }
+
     Ok(desc)
 }
 
@@ -601,6 +633,7 @@ fn chapter_locked(el: ElementRef<'_>, site: &Site) -> Result<bool, SourceError> 
             Quirk::PaidChapters,
             "a[data-bs-target='#lockedChapterModal']",
         ),
+        (Quirk::RootQuerySearch, ".text-gold"),
     ] {
         if site.has(quirk) {
             return Ok(first(el, css)?.is_some());
@@ -614,6 +647,12 @@ pub(crate) fn chapter(
     site: &Site,
     locked: bool,
 ) -> Result<SChapter, SourceError> {
+    if site.has(Quirk::CatalogQuerySearch) {
+        return crate::mangatv::chapter(el, site);
+    }
+    if site.has(Quirk::LagoonCatalogue) {
+        return crate::lagoonscans::chapter(el, site);
+    }
     let links = select(el, "a")?;
     let mut url = strip_domain(attr(&links, "href"));
     let mut name = select(el, ".lch a, .chapternum")?
@@ -678,6 +717,18 @@ pub(crate) fn chapter(
         url,
         name,
         date_upload,
+        number: Some("nan".to_owned()),
+        content_access: if (locked && site.has(Quirk::RootQuerySearch))
+            || (site.has(Quirk::NyraxManga)
+                && el
+                    .value()
+                    .classes()
+                    .any(|class| class == "chapter-is-locked"))
+        {
+            ContentAccess::Locked
+        } else {
+            ContentAccess::default()
+        },
         ..SChapter::default()
     })
 }
@@ -708,6 +759,13 @@ pub(crate) fn pages<I: IntoIterator<Item = String>>(images: I) -> Vec<Page> {
             music_key: None,
         })
         .collect()
+}
+
+pub(crate) fn parse_script_pages(script: &str) -> Result<Vec<Page>, SourceError> {
+    let raw = captured(IMAGE_LIST.as_ref(), script)
+        .ok_or_else(|| error("missing image list in script"))?;
+    let images: Vec<String> = serde_json::from_str(raw).map_err(|err| error(err.to_string()))?;
+    Ok(pages(images))
 }
 
 pub(crate) fn parse_pages(
@@ -778,6 +836,34 @@ pub(crate) fn genres(root: ElementRef<'_>) -> Result<Vec<(String, String)>, Sour
             Ok((name, input.attr("value").unwrap_or_default().to_owned()))
         })
         .collect()
+}
+
+fn parse_count(raw: &str) -> Option<i64> {
+    let text = raw.trim();
+    let regex = Regex::new(r"(\d+(?:[.,]\d+)*)\s*([KkMmBb])?").ok()?;
+    let caps = regex.captures(text)?;
+    let num_raw = caps.get(1)?.as_str();
+    let suffix = caps.get(2).map(|m| m.as_str().to_ascii_lowercase());
+    let mult: f64 = match suffix.as_deref() {
+        Some("k") => 1_000.0,
+        Some("m") => 1_000_000.0,
+        Some("b") => 1_000_000_000.0,
+        _ => 1.0,
+    };
+    let normalized = if suffix.is_some() {
+        num_raw.replace(',', ".")
+    } else if num_raw.contains(',') || num_raw.contains('.') {
+        num_raw.replace([',', '.'], "")
+    } else {
+        num_raw.to_owned()
+    };
+    let value: f64 = normalized.parse().ok()?;
+    #[expect(
+        clippy::as_conversions,
+        clippy::cast_possible_truncation,
+        reason = "count fits in i64"
+    )]
+    Some((value * mult).round() as i64)
 }
 
 #[cfg(test)]

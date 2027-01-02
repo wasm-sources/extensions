@@ -3,6 +3,7 @@ use std::sync::LazyLock;
 use chrono::{NaiveDateTime, TimeZone};
 use chrono_tz::Europe::Madrid;
 use ext_common::api::{FilterChange, MangasPage, SChapter, SManga, SourceError, UpdateStrategy};
+use ext_common::metadata::rating_from_scale;
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use url::Url;
@@ -109,6 +110,15 @@ pub(crate) fn apply_details(manga: &mut SManga, doc: &Html) -> Result<(), Source
     let artist = Some(artist).filter(|value| !value.is_empty());
     manga.artist.clone_from(&artist);
     manga.author = artist;
+    let rating_text = first(root, "[class^=resultMedia]")?.map(text);
+    if let Some(captures) = rating_text
+        .as_deref()
+        .and_then(|value| RATING.as_ref()?.captures(value))
+        && let Some(score) = captures.get(1).and_then(|m| m.as_str().parse::<f64>().ok())
+    {
+        let votes = captures.get(2).and_then(|m| m.as_str().parse::<i32>().ok());
+        manga.rating = rating_from_scale(score, 5.0, votes);
+    }
     manga.description = description(doc)?;
     manga.status = 2;
     manga.update_strategy = UpdateStrategy::OnlyFetchOnce;
@@ -120,7 +130,6 @@ enum Last {
     #[default]
     Block,
     Inline,
-    Rating,
 }
 
 #[derive(Default)]
@@ -130,11 +139,6 @@ struct Sections {
 }
 
 impl Sections {
-    fn rating(&mut self, rating: String) {
-        self.items.push(rating);
-        self.last = Last::Rating;
-    }
-
     fn inline(&mut self, text: Option<String>) {
         let Some(text) = text
             .map(|value| value.trim().to_owned())
@@ -143,10 +147,6 @@ impl Sections {
             return;
         };
         match (self.last, self.items.last_mut()) {
-            (Last::Rating, Some(last)) => {
-                last.push('\n');
-                last.push_str(&text);
-            }
             (Last::Inline, Some(last)) => {
                 last.push_str(" · ");
                 last.push_str(&text);
@@ -168,19 +168,6 @@ impl Sections {
 fn description(doc: &Html) -> Result<Option<String>, SourceError> {
     let root = doc.root_element();
     let mut sections = Sections::default();
-    let rating = first(root, "[class^=resultMedia]")?.map(text);
-    let captures = rating
-        .as_deref()
-        .and_then(|value| RATING.as_ref()?.captures(value));
-    if let Some(captures) = captures
-        && let Some(score) = captures.get(1).and_then(|m| m.as_str().parse::<f64>().ok())
-    {
-        let votes = captures
-            .get(2)
-            .and_then(|m| m.as_str().parse::<i64>().ok())
-            .map_or(String::new(), |count| format!(" ({count})"));
-        sections.rating(format!("{} {}{votes}", stars(score), number(score)));
-    }
     let kind = info_link(root, ".imptdt:contains(Tipo) a")?;
     let section = info_link(root, ".imptdt:contains(Sección) a")?;
     sections.inline(joined_info(&[kind, section]));
@@ -218,31 +205,6 @@ fn joined_info(facts: &[Option<String>]) -> Option<String> {
         None
     } else {
         Some(kept.join(" · "))
-    }
-}
-
-#[expect(
-    clippy::as_conversions,
-    clippy::cast_possible_truncation,
-    clippy::cast_sign_loss,
-    reason = "the value is clamped to 0..=10 before the conversion"
-)]
-fn stars(score: f64) -> String {
-    let halves = (score * 10.0 / 5.0 - 0.5).ceil().clamp(0.0, 10.0) as usize;
-    format!(
-        "{}{}{}",
-        "★".repeat(halves / 2),
-        "✬".repeat(halves % 2),
-        "☆".repeat(5 - halves.div_ceil(2))
-    )
-}
-
-fn number(score: f64) -> String {
-    let fixed = format!("{score:.2}");
-    if fixed.contains('.') {
-        fixed.trim_end_matches('0').trim_end_matches('.').to_owned()
-    } else {
-        fixed
     }
 }
 

@@ -741,7 +741,9 @@ impl Madara {
             return Err(error("Nothing to fetch"));
         }
         if self.site.has(Quirk::ReadMoreChapters) || self.site.has(Quirk::NonceChapterRows) {
-            return self.special_update(manga, chapters, fetch_chapters).await;
+            return self
+                .special_update(manga, chapters, fetch_details, fetch_chapters)
+                .await;
         }
         let id = if self.site.supports_post_id {
             manga_id(&manga)
@@ -754,7 +756,6 @@ impl Madara {
         {
             if !fetch_details {
                 let chapters = self.fetch_chapters(path, id).await?;
-                manga.initialized = true;
                 return Ok(MangaUpdate {
                     manga,
                     chapters,
@@ -792,13 +793,15 @@ impl Madara {
         } else {
             chapters
         };
+        if !fetch_details {
+            return Ok(MangaUpdate {
+                manga,
+                chapters,
+                related: None,
+            });
+        }
         if self.site.has(Quirk::VipEarlyAccess) {
-            if fetch_details {
-                self.fill_card_metadata(&mut resolved, &manga).await?;
-            } else {
-                manga.initialized = true;
-                resolved = manga;
-            }
+            self.fill_card_metadata(&mut resolved, &manga).await?;
         }
         Ok(MangaUpdate {
             manga: resolved,

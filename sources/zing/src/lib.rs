@@ -2,7 +2,6 @@ pub mod sites;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::collections::HashSet;
 use std::sync::{Arc, LazyLock, Mutex};
 
 use async_trait::async_trait;
@@ -189,47 +188,34 @@ impl Zing {
                     .filter(|g| g != "Uncategorized"),
             );
         }
-        let genre = if genres.is_empty() {
-            None
-        } else {
-            Some(genres.join(", "))
-        };
-
         let alt_titles: Vec<String> = doc
             .select(&sel(".z-single-mg p")?)
             .find(|p| own_text(*p).contains("Other Names:"))
             .map(own_text)
             .and_then(|t| t.split_once(':').map(|(_, rhs)| rhs.to_owned()))
-            .map_or_default(|rhs| rhs.split(';').map(ToOwned::to_owned).collect());
+            .map_or_default(|rhs| {
+                let mut seen = Vec::new();
+                for part in rhs.split(';') {
+                    let trimmed = part.trim();
+                    if trimmed.is_empty()
+                        || trimmed.eq_ignore_ascii_case(&title)
+                        || seen
+                            .iter()
+                            .any(|existing: &String| existing.eq_ignore_ascii_case(trimmed))
+                    {
+                        continue;
+                    }
+                    seen.push(trimmed.to_owned());
+                }
+                seen
+            });
 
-        let desc_md = doc
+        let skip_torrent = self.config.has_quirk(Quirk::SkipTorrentDescription);
+        let description = doc
             .select(&sel(&self.config.description_selector)?)
-            .next()
+            .find(|el| !skip_torrent || !jsoup_text(*el).to_ascii_lowercase().contains("torrent"))
             .map(element_to_markdown)
             .filter(|s| !s.is_empty());
-
-        let mut sections = Vec::new();
-        if let Some(d) = desc_md {
-            sections.push(d);
-        }
-        let mut seen_alt = HashSet::new();
-        let mut alt_lines = Vec::new();
-        for alt in &alt_titles {
-            let t = alt.trim();
-            if !t.is_empty() && seen_alt.insert(t.to_owned()) {
-                alt_lines.push(format!("- {}", escape_markdown(t)));
-            }
-        }
-        if !alt_lines.is_empty() {
-            let mut block = "**Alternative Names:**\n".to_owned();
-            block.push_str(&alt_lines.join("\n"));
-            sections.push(block);
-        }
-        let description = if sections.is_empty() {
-            None
-        } else {
-            Some(sections.join("\n\n"))
-        };
 
         Ok(SManga {
             url: String::new(),
@@ -237,13 +223,9 @@ impl Zing {
             author: None,
             artist: None,
             description,
-            genre,
+            genre: None,
             genres,
-            alt_titles: alt_titles
-                .into_iter()
-                .map(|s| s.trim().to_owned())
-                .filter(|s| !s.is_empty())
-                .collect(),
+            alt_titles,
             status: 0,
             thumbnail_url,
             update_strategy: UpdateStrategy::AlwaysUpdate,
@@ -582,11 +564,6 @@ fn manga_from_card(el: ElementRef<'_>, base: &Url) -> Result<Option<SManga>, Sou
         return Ok(None);
     };
     let genres: Vec<String> = el.select(&sel(".genres a")?).map(jsoup_text).collect();
-    let genre = if genres.is_empty() {
-        None
-    } else {
-        Some(genres.join(", "))
-    };
     let thumbnail_url = el
         .select(&sel(".thumb img")?)
         .next()
@@ -596,7 +573,7 @@ fn manga_from_card(el: ElementRef<'_>, base: &Url) -> Result<Option<SManga>, Sou
         url: strip_domain(&abs_url(base, link, "href")),
         title: Some(remove_title_suffix(&jsoup_text(link))),
         thumbnail_url,
-        genre,
+        genres,
         ..SManga::default()
     }))
 }
@@ -794,17 +771,6 @@ fn append_md_children(parent: ElementRef<'_>, out: &mut String) {
             | Node::ProcessingInstruction(_) => {}
         }
     }
-}
-
-fn escape_markdown(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for ch in text.chars() {
-        if matches!(ch, '\\' | '*' | '_' | '[' | ']' | '<') {
-            out.push('\\');
-        }
-        out.push(ch);
-    }
-    out
 }
 
 #[cfg(test)]

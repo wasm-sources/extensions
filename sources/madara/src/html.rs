@@ -263,10 +263,17 @@ fn append_text(el: ElementRef<'_>, recursive: bool, output: &mut String) {
     }
 }
 
+fn is_jsoup_whitespace(ch: char) -> bool {
+    matches!(ch, ' ' | '\t' | '\n' | '\r' | '\x0C' | '\u{00A0}')
+}
+
 fn normalized(el: ElementRef<'_>, recursive: bool) -> String {
     let mut raw = String::new();
     append_text(el, recursive, &mut raw);
-    raw.split_whitespace().collect::<Vec<_>>().join(" ")
+    raw.split(is_jsoup_whitespace)
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 pub(crate) fn text(el: ElementRef<'_>) -> String {

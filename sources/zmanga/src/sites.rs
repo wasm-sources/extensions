@@ -13,6 +13,7 @@ pub enum Quirk {
     CanvasPages,
     MangapoiDeeplink,
     RankerManga,
+    HaremManga,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
@@ -142,13 +143,13 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 6);
+        assert_eq!(count, 7);
     }
 
     #[test]
     fn descriptors_carry_the_site_overrides() {
         let maid = site("maidmanga").unwrap();
-        assert_eq!(maid.date_format, "MMM d, yyyy");
+        assert_eq!(maid.date_format, "MMMM d, yyyy");
         assert_eq!(maid.date_locale, "id");
         assert!(maid.has_project_page);
         assert!(maid.supports_filter_fetching);

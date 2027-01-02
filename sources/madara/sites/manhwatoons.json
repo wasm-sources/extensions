@@ -1,0 +1,32 @@
+{
+  "package": {
+    "pkg": "eu.kanade.tachiyomi.extension.en.manhwatoons",
+    "name": "Manhwa Toons",
+    "lang": "en",
+    "versionCode": 106069,
+    "contentWarning": 1
+  },
+  "sites": [
+    {
+      "id": 9049145405790091763,
+      "name": "Manhwa Toons",
+      "lang": "en",
+      "baseUrl": "https://www.manhwatoons.com",
+      "chapterMode": "mangaAjax",
+      "mangaSubString": "webtoon",
+      "genreDirectory": "webtoon-genre",
+      "mangaDetailsSelectorTitle": ".mt-detail-info h1",
+      "mangaDetailsSelectorThumbnail": ".mt-detail-cover img",
+      "mangaDetailsSelectorAuthor": ".mt-creators a[href*=\"/webtoon-author/\"]",
+      "mangaDetailsSelectorArtist": ".mt-creators a[href*=\"/webtoon-artist/\"]",
+      "mangaDetailsSelectorStatus": ".mt-information dt:containsOwn(Status) + dd",
+      "mangaDetailsSelectorGenre": ".mt-detail-genres a",
+      "seriesTypeSelector": ".mt-information dt:containsOwn(Type) + dd:not(:containsOwn(Updating))",
+      "pageListParseSelector": "div.page-break:has(img[data-src*=\"/WP-manga/data/\"])",
+      "quirks": [
+        "originalThumbnails",
+        "manhwaToonsDetails"
+      ]
+    }
+  ]
+}

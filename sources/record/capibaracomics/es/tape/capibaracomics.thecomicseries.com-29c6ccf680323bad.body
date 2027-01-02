@@ -1,0 +1,3637 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Last Update: 26/04/2026 -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+
+        
+
+		<link rel="alternate" type="application/rss+xml" title="RSS" href="/rss/" />
+		
+		<title>Capìbara_Comic - Archive</title>
+
+        <style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin:0;
+    padding:0;
+    word-wrap:break-word;
+    word-break:break-word;
+
+        background: #8AC08D url("https://capibaracomics.thecomicseries.com/files/imagen_de_whatsapp_2024-12-09_a_las_11.43.03_.jpg") right bottom repeat;
+
+}
+
+body {
+    margin:0;
+    padding:0;
+}
+
+a:link {
+    transition:color ease-in 200ms,background ease-in 200ms;
+}
+
+h1, h2, h3 {
+    margin:0;
+    padding:0;
+    font-weight:normal;
+}
+
+h2:not(:last-child) {
+    margin-bottom:15px;
+}
+
+h3:not(:last-child) {
+    margin-bottom:10px;
+}
+
+img {
+    border:0;
+}
+
+select {
+    max-width:25vw;
+    max-width:max(25vw, 250px);
+}
+
+
+.comicnav {
+    margin:auto;
+    text-align:center;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:nowrap;
+}
+
+
+.comicnavlink {
+    display:inline-block;
+    min-width:45px;
+    margin-left:15px;
+    margin-right:15px;
+}
+
+
+.comicnavlink img {
+    max-width:100%;
+    max-height:100px;
+    width:auto;
+    height:auto;
+}
+
+.comicnavlink-grayedout {
+    opacity:0.1;
+    pointer-events: none;
+}
+
+.comic-options {
+    display:flex;
+    align-items:flex-end;
+    justify-content:stretch;
+}
+
+.comic-options div {
+    flex:1 1 auto;
+}
+
+
+#saveplace {
+    min-width:100px;
+    text-align:right;
+}
+#saveplace a {
+    margin-left:15px;
+}
+#saveplace img {
+    max-width:35px;
+    max-height:35px;
+}
+.loadplace-inactive {
+    opacity:0.1;
+}
+.saveplace-saved {
+    filter: drop-shadow(0 3px 0 #00cc11);
+}
+
+#comicrating {
+    text-align:left;
+}
+
+.clear {
+    clear:both;
+}
+
+.comment-wrap:not(:last-of-type) {
+    padding-bottom:10px;
+}
+
+
+.reply-depth1 {
+    margin-left:25px;
+}
+
+.reply-depth2 {
+    margin-left:50px;
+}
+
+.reply-depth3 {
+    margin-left:75px;
+}
+
+.reply-depth4 {
+    margin-left:100px;
+}
+
+.reply-depth5,
+.reply-depth-above5 {
+    margin-left:125px;
+}
+
+.comment-wrap img {
+    height:auto;
+    max-width:100%;
+}
+
+.avatar {
+    float:left;
+    margin-right:10px;
+}
+
+.avatar img {
+    display:block;
+}
+
+.commentcontent {
+    padding:15px;
+}
+
+.commentdata {
+    padding:10px 15px;
+}
+
+.authordata {
+    margin-right:15px;
+}
+
+.comment-posttime {
+    display:inline-block;
+}
+
+.comment-option-links {
+    display:flex;
+    justify-content:flex-end;
+    padding:10px;
+}
+.comment-option-links a {
+    margin-left:15px;
+}
+
+.site-nav ul li {
+    display:inline-block;
+    list-style:none;
+}
+.site-nav ul li a {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:24px;
+    padding-top:3px;
+    padding-bottom:3px;
+    word-break:normal;
+}
+
+.site-nav ul {
+    display:flex;
+    flex-wrap:wrap;
+    flex-direction:row;
+    padding:0;
+    margin:0;
+}
+
+.site-nav + #content-start,
+.site-nav + .merged {
+    /* if the nav bar is the top of another box, give some extra spacing to separate the contents more*/
+    margin-top: 20px;
+}
+
+#comicdate {
+    font-size:0.9em;
+}
+
+.merged #comicdate {
+    margin-top:-10px;
+}
+
+.comicimagewrap {
+    margin:auto;
+    text-align:center;
+}
+
+#sitetitle a:link {
+    font-size:2rem;
+}
+
+.banner-link + #sitetitle {
+    margin-top:12px;
+}
+
+#slogan {
+    margin-top:12px;
+}
+
+h1 + #slogan {
+    margin-top:6px;
+}
+
+
+.box {
+    max-width:100%;
+}
+
+.merged:not(:first-child) {
+    margin-top:15px;
+}
+
+.leftal {
+    text-align:left;
+}
+
+.rightal {
+    text-align:right;
+}
+
+.centeral {
+    text-align:center;
+}
+
+h1 {
+    font-size:2rem;
+}
+
+h2 {
+    font-size:1.6em;
+}
+
+h2:not(:only-child) {
+    /* this is to counteract the additional whitespace caused by the font - because the exact amount depends on the font and size, this is not a perfect solution */
+    margin-top: -5px;
+}
+
+.merged > h2:not(:only-child) {
+    margin-top: 0;
+}
+
+h3 {
+    font-size:1.4em;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ffffff99;
+}
+
+.blog + hr {
+    margin-bottom: 20px;
+}
+
+header img {
+    max-width: 100%;
+    height: auto;
+}
+
+footer div:not(:last-of-type) {
+    margin-bottom:10px;
+}
+
+
+footer ul {
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:inline-flex;
+    flex-wrap: wrap;
+}
+footer li {
+    list-style:none;
+    margin-left:7px;
+    margin-right:7px;
+}
+
+footer li:first-of-type {
+    margin-left:0;
+}
+
+footer li:last-of-type {
+    margin-right:0;
+}
+
+
+.hostedby {
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content: center;
+}
+
+.hostedby a {
+    display:inline-flex;
+    align-items:center;
+    word-wrap:normal;
+    word-break:keep-all;
+}
+
+.hostedby a img {
+    width:auto;
+    margin-left:0.5em;
+    margin-right:5px;
+}
+
+.authordata {
+    font-weight:bold;
+}
+
+.permalinkcode {
+    padding:5px;
+    margin-right:8px;
+}
+
+.postcomment {
+    margin:3px;
+    margin-top:6px;
+    margin-bottom:6px;
+}
+
+#archive {
+    width:100%;
+    margin-bottom:10px;
+}
+
+#archive h3 {
+    margin-bottom:0;
+}
+
+
+#archive .chaptertitle:not(:first-child) {
+    padding-top:25px;
+}
+
+#archive .chaptertitleinner {
+    padding:10px;
+    margin-bottom:10px;
+}
+
+
+#archive .archivechapter {
+    margin:0;
+    padding:3px;
+    font-size:1.1em;
+}
+
+#archive .chapterdescription {
+    padding:4px 0;
+    padding-top:8px;
+    font-size:0.85em;
+}
+
+#archive .archivecomic {
+    display:flex;
+    align-items:center;
+    flex-wrap:nowrap;
+    text-align:left;
+    padding-left:10px;
+    padding-right:10px;
+}
+
+#archive .comicnumber,
+#archive .comicposttime,
+#archive .archivecomictitle {
+    padding-top:5px;
+    padding-bottom:5px;
+}
+
+
+#archive .comicnumber {
+    padding-right:5px;
+    min-width:40px;
+    word-wrap:normal;
+    word-break:keep-all;
+}
+
+#archive .comicposttime {
+    margin-top:4px;
+    font-size:0.8em;
+    text-align:right;
+    width:calc(30% - 40px);
+}
+
+#archive .archivecomictitle {
+    flex:1 1 70%;
+}
+
+#archive-chapters {
+    text-align:left;
+}
+
+#archive-chapters .chapter {
+    display:flex;
+    margin-bottom:35px;
+}
+
+#archive-chapters .chapter-cover {
+    margin-right:15px;
+}
+
+.chapter-cover img {
+    max-width:100%;
+    height:auto;
+}
+
+#archive-chapters .chapter-data {
+    flex:1 1 0%;
+}
+
+#archive-chapters h3 {
+    margin:0;
+    margin-bottom:6px;
+}
+
+#archive-chapters .chapterdescription {
+    margin-bottom:8px;
+}
+
+#archive-chapters .chapter-more {
+    font-size:14px;
+}
+
+
+.archive-back-link {
+    margin-bottom:15px;
+    margin-top:15px;
+}
+
+.archive-back-link:last-child {
+    margin-bottom:0;
+}
+
+
+#thumbnail-preview-box,
+.chapter-cover a {
+    background-color:#ffffff;
+    box-shadow: 0 2px 2px rgba(0,0,0,0.15);
+    transition:opacity 200ms linear;
+    display:block;
+}
+
+#thumbnail-preview-box img,
+.chapter-cover a img {
+    display:block;
+}
+
+#errormessage {
+    margin:10px;
+}
+
+#blogs {
+    margin-top:10px;
+}
+
+.blogauthor {
+    margin-bottom:10px;
+    font-size:0.85em;
+}
+
+.blogtitle:not(:last-child) {
+    margin-bottom: 5px;
+}
+
+.blogcontent {
+    margin-bottom:20px;
+    margin-top:15px;
+}
+
+.blog:not(.displayblog):last-of-type .blogcontent {
+    margin-bottom:0;
+}
+
+.blogcontent img,
+#extrapage img {
+    max-width:100%;
+    /*using !important because the WYSIWYG-editor sometimes applies widths and heights as an inline style, which could cause squishy images otherwise*/
+    height:auto !important;
+}
+
+.blogcontent table,
+#extrapage table {
+    max-width:100%;
+}
+
+.blogcontent table img,
+#extrapage table img {
+    /* we cannot use the 100% rule in tables, since it causes columns with text to take up all the space and make images tiny.
+       this rule will only work with tables that have up to 3 image columns next to one another (or two images and text),
+       wider tables will end up stretching the page*/
+    max-width:27vw;
+}
+
+.blognav {
+    margin-bottom:5px;
+    display:table;
+    width:100%;
+}
+
+.prevblog, .nextblog {
+    display:table-cell;
+    width:50%;
+}
+
+.prevblog {
+    text-align:left;
+}
+
+.nextblog {
+    text-align:right;
+}
+
+#blogarchive {
+    padding:0;
+    margin:10px;
+}
+
+#blogarchive li {
+    margin-left:20px;
+}
+
+#blogarchive .bahead {
+    list-style:none;
+    font-size:1.2em;
+    font-weight:bold;
+    margin:0;
+}
+
+.blogmeta {
+    margin-top:5px;
+    text-align:right;
+}
+
+.blogfooter {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap: 10px;
+}
+
+.blogfooter .blogauthor {
+    margin-bottom:0;
+    flex:1 1 auto;
+}
+
+.blogarchivelink {
+    text-align:right;
+}
+
+#searchbox {
+    margin:10px;
+}
+
+.searchbar {
+    display:flex;
+    max-width:100%;
+}
+#searchbox input[type="text"] {
+    flex:1 1 auto;
+    border:0;
+    padding:10px 20px;
+    background-color:rgba(255,255,255, 0.5);
+    border:1px solid rgba(0, 0, 0, 0.3);
+    border-right:0;
+    border-top-left-radius:6px;
+    border-bottom-left-radius:6px;
+    min-width:30px;
+    width:70%;
+}
+
+#searchbox input[type="submit"] {
+    flex:0 0 auto;
+    border:1px solid rgba(0, 0, 0, 0.3);
+    border-left:0;
+    padding:10px 20px;
+    background-color:rgba(255, 255, 255, 0.7);
+    border-top-right-radius:6px;
+    border-bottom-right-radius:6px;
+}
+
+.browse-tagged {
+    margin-bottom:10px;
+}
+
+#comicimage, #latestcomicimage, #main_banner, .postcomment img {
+    height:auto;
+    width:auto;
+    max-width:100%;
+}
+
+#main_banner {
+    display:block;
+}
+
+.centeral #main_banner {
+    margin:auto;
+}
+
+.rightal #main_banner {
+    margin-left:auto;
+}
+
+.cfbanner {
+    margin:auto;
+    text-align:center;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.cfbanner img {
+    max-width:100%;
+    height:auto;
+}
+
+.cflink {
+    margin:auto;
+    text-align:center;
+    margin-top:10px;
+    margin-bottom:10px;
+    line-height: 0;
+}
+
+.cflink img {
+    max-width:min(100%, 225px);
+    height:auto;
+}
+
+.comicsegments {
+    line-height:0; /*this is to prevent there from being space between the images on multi-image pages*/
+}
+.comicsegments .textcontent {
+    line-height:normal;
+}
+.comicsegmentimage {
+    height:auto;
+    max-width:100%;
+}
+.segmentcontainer {
+    text-align:center;
+}
+
+.browsing-tags-note {
+    text-align: center;
+    margin-top:5px;
+}
+
+.browse-all-link {
+    margin-top:5px;
+}
+
+#tags {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#transcript {
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+#transcript summary {
+    user-select: none;
+    cursor: pointer;
+    width: fit-content;
+    margin: auto;
+    width: fit-content;
+    margin: auto;
+    padding: 5px 10px;
+}
+
+#transcript-text {
+    text-align: left;
+    margin: auto;
+    margin-top:15px;
+    margin-bottom:30px;
+}
+
+.box {
+    border: 2px solid #5A995A;
+    border-radius: 15px;
+    color:#000000;
+    font-size:14px;
+    font-family:"Gill Sans","Gill Sans MT", sans-serif;
+    background: #FFFFFF;
+    width: 1150px;
+    margin: 20px auto;
+    padding: 15px 15px;
+}
+
+.box a:link, .box a:visited {
+    color:#4D73A2;
+    text-decoration: none;
+    font-weight: normal;
+    font-variant: normal;
+}
+
+.box a:link:not(.secondary-link, .secondary-info-text), .box a:visited:not(.secondary-link, .secondary-info-text) {
+    font-size:14px;
+}
+
+.box a:hover {
+    color:#79A2D5;
+    text-decoration: none;
+    font-weight: normal;
+    font-variant: normal;
+}
+
+.box .sub-element-head {
+    background-color:rgba(238, 238, 238, 1);
+}
+
+.box .sub-element-body {
+    background-color:rgba(245, 245, 245, 1);
+}
+
+.box .secondary-info-text,
+.box a:link.secondary-info-text,
+.box a:visited.secondary-info-text,
+.box a:hover.secondary-info-text {
+    color:#7f7f7f;
+}
+
+.box .secondary-info-text a:link,
+.box .secondary-info-text a:visited {
+    color:#7797be;
+}
+
+.box .secondary-info-text a:hover {
+    color:#abc5e4;
+}
+
+.box hr {
+    border-color:#a5a5a5;
+}
+
+
+
+.postcomment a:link:not(.secondary-link, .secondary-info-text),
+.box a:visited:not(.secondary-link, .secondary-info-text) {
+    font-size:1.4em;
+}
+
+.box .pagelabel {
+    font-size:16px;
+}
+
+.box .pagelink, .box .pagelink:visited, .box .pagelink:link, .box .pageskip {
+    display:inline-block;
+    font-size:24px;
+    margin-left:20px;
+    margin-top:4px;
+    margin-bottom:4px;
+    padding:8px 16px;
+    opacity:0.7;
+}
+.box .pagelink:hover {
+    opacity:0.85;
+}
+
+.box .currentpage {
+    opacity:1;
+}
+
+.box:empty {
+    display:none;
+}
+
+.box:-moz-only-whitespace {
+    display:none;
+}
+
+.site-nav ul {
+    justify-content:center;
+    gap: 12px;
+}
+
+.site-nav ul li a {
+    padding: 3px 6px;
+}
+
+
+
+#archive-chapters .chapter-title a:link,
+#archive-chapters .chapter-title a:visited {
+    font-size:100%;
+}
+
+#blogs .blogtitle a:link,
+#blogs .blogtitle a:visited {
+    font-size:100%;
+}
+
+/*rules for smaller screens*/
+
+@media (max-width:1000px) {
+    .comicnav {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+    .comicnav .quicknav {
+        width:100%;
+        order:10; /*the default order is 0, so this will make it the last (for small screens)*/
+        margin-top:15px;
+    }
+    .comicnavlink img {
+        max-width:110px;
+    }
+
+}
+@media (max-width:800px) {
+    .box {
+        min-width:90%;
+    }
+    h1, #sitetitle a:link {
+        font-size:1.8rem;
+    }
+
+    h2 {
+        font-size:1.4em;
+    }
+
+    h3 {
+        font-size:1.2em;
+    }
+
+    .comicnavlink img {
+        max-width:95px;
+    }
+
+    .chapter-cover img {
+        max-width:160px;
+        height:auto;
+    }
+
+
+
+}
+
+@media (max-width:630px) {
+    .box {
+        min-width:95%;
+    }
+
+    h1, #sitetitle a:link {
+        font-size:1.5rem;
+    }
+
+    h2 {
+        font-size:1.3em;
+    }
+
+    .avatar img {
+        max-width:100px;
+        max-height:100px;
+        width:auto;
+        height:auto;
+    }
+
+    #archive {
+        padding-left:0;
+    }
+
+    #archive .archivecomic {
+        flex-wrap:wrap;
+        align-items:flex-start;
+    }
+
+    #archive .comicnumber {
+        min-width:auto;
+        word-wrap:break-word;
+        word-break:break-word;
+    }
+
+    #archive .comicposttime {
+        text-align:left;
+        width:100%;
+        padding-top:0;
+        padding-bottom:0;
+    }
+
+    #archive .archivecomictitle {
+        width:auto;
+        flex-basis:90%;
+    }
+
+    #archive .comicnumber,
+    #archive .archivecomictitle {
+        padding-top:10px;
+        padding-bottom:0;
+    }
+
+    #archive .archivecomic:first-of-type .comicnumber,
+    #archive .archivecomic:first-of-type .archivecomictitle {
+        padding-top:0;
+    }
+
+    .reply-depth1 {
+        margin-left:20px;
+    }
+
+    .reply-depth2 {
+        margin-left:40px;
+    }
+
+    .reply-depth3 {
+        margin-left:60px;
+    }
+
+    .reply-depth4 {
+        margin-left:80px;
+    }
+
+    .reply-depth5,
+    .reply-depth-above5 {
+        margin-left:100px;
+    }
+
+    .comicnavlink img {
+        max-width:75px;
+    }
+
+    .chapter-cover img {
+        max-width:110px;
+    }
+}
+
+@media (max-width:600px) {
+    
+}
+
+@media (max-width:500px) {
+
+    .comicnavlink img {
+        max-width:65px;
+    }
+    .comicnavlink {
+        margin-left:9px;
+        margin-right:9px;
+    }
+
+    .reply-depth3,
+    .reply-depth4,
+    .reply-depth5,
+    .reply-depth-above5 {
+        margin-left:60px;
+    }
+}
+
+@media (max-width:400px) {
+    .comicnavlink img {
+        max-width:58px;
+    }
+    .box {
+        min-width:100%;
+    }
+
+    h1, #sitetitle a:link {
+        font-size:1.3rem;
+    }
+
+    h2 {
+        font-size:1.2em;
+    }
+
+    h3 {
+        font-size:1.1em;
+    }
+
+    .avatar img {
+        max-width:75px;
+        max-height:75px;
+    }
+
+    .comment-wrap {
+        padding-left:0;
+        padding-right:0;
+    }
+
+    .box .pagelink, .box .pagelink:visited, .box .pagelink:link, .box .pageskip {
+        margin-left:12px;
+        margin-top:6px;
+        margin-bottom:6px;
+    }
+
+    .chapter-cover img {
+        max-width:80px;
+    }
+
+    .reply-depth1 {
+        margin-left:15px;
+    }
+
+    .reply-depth2 {
+        margin-left:30px;
+    }
+
+    .reply-depth3,
+    .reply-depth4,
+    .reply-depth5,
+    .reply-depth-above5 {
+        margin-left:45px;
+    }
+
+    .box {
+        padding: 15px 10px;
+    }
+
+
+}
+
+@media (max-width:340px) {
+
+    .commentdata {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .comicnavlink img {
+        max-width:50px;
+    }
+}
+
+
+
+</style>
+		<script type="text/javascript" src="https://comicfury.com/cflayoutjs.js.php?cc=inline&amp;wcid=68733&amp;from=https%3A%2F%2Fcapibaracomics.thecomicseries.com%2Farchive%2F108882"></script>
+
+        
+
+
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function(e) {
+                //this checks if the current visitor has a place saved already, and if not, adds the "loadplace-inactive" class
+                //to the "load my place" link, to gray it out
+                var loadPlaceLink = document.getElementById('loadplace-link');
+                if(loadPlaceLink !== null && !comicfury.bookmark)
+                {
+                    loadPlaceLink.classList.add('loadplace-inactive');
+                }
+            });
+
+            var customOnSave = function(saveLink) {
+                //this adds the class "saveplace-saved" class to the "save my place" link, when the bookmark has been saved.
+                //you can also overwrite saveLink.innerHTML instead with new HTML code to e.g. change the image
+                saveLink.classList.add('saveplace-saved');
+            };
+        </script>
+	</head>
+	<body>
+        <div id="header-box" class="box">
+            <header class="centeral">
+                
+                    <a class="banner-link" href="/"><img src="https://comicfury.com/comicbans/379/68733_710780706.jpg" title="Capìbara_Comic" id="main_banner" /></a>
+                
+                
+                <div id="slogan">Los mejores autores latinos</div>
+            </header>
+
+
+            <div class="merged" id="navigation-box">
+                <nav class="site-nav">
+                    <ul id="navigation">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/comics/#content-start">Latest</a></li>
+                        <li><a href="/comics/1/#content-start">First</a></li>
+                        
+                            <li><a href="/search/">Search</a></li>
+                        
+                        <li><a href="/archive/">Archive</a></li>
+                        
+                            <li><a href="https://comicfury.com/read/capibaracomics/archive/chapter/108882">Scroll View</a></li>
+                        
+                        
+                        
+                            <li><a href="https://comicfury.com/comic.php?action=addsubscription&amp;url=capibaracomics">Subscribe</a></li>
+                        
+                        
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        
+        <div id="content-start"></div>
+                <div id="archive-head-box" class="box">
+            <h2 class="heading centeral">Archive - Revista Capibara Comics Nº 13</h2>
+
+            <div class="merged" id="archive-box">
+                
+                    <!-- This is the box that thumbnails previews will be shown inside of, on mouseover of archive comics. -->
+                    <div id="thumbnail-preview-box" style="position:fixed; opacity:0; pointer-events:none; z-index:10000;"></div>
+
+                    <div id="archive">
+                        
+                            
+                                <div class="chaptertitle leftal">
+                                    <div class="chaptertitleinner sub-element-head">
+                                        <h3>Revista Capibara Comics Nº 13</h3>
+                                        
+                                    </div>
+                                </div>
+                                <div class="chaptercomics">
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    1.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810365/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210447b0f1128133386.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  0 Portada
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:31 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    2.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810367/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210446b0f2082177748.webp&quot;,&quot;width&quot;:302,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  2 Indice Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:31 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    3.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810369/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210446b0f696367598.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  3 0 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    4.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810370/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210446b0f1574065479.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  4 1 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    5.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810371/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210445b0f2002985134.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  5 2 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    6.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810372/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210445b0f1846511847.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  6 3 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    7.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810373/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210445b0f1738784100.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  7 4 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    8.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810374/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210444b0f946001211.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  8 5 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    9.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810375/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210444b0f277793429.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  9 6 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    10.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810376/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210444b0f470156673.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  10 7 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    11.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810377/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210443b0f890543872.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  11 8 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    12.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810378/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210443b0f1866757375.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  12 9 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    13.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810379/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210443b0f371356744.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  13 10 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    14.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810380/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210442b0f1658280179.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  14 11 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    15.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810381/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210442b0f330592598.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  15 12 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    16.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810383/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210442b0f2119490034.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  16 13 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    17.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810384/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210573b0f37500185.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  17 14 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    18.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810385/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f894855523.webp&quot;,&quot;width&quot;:300,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  18 15 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    19.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810386/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f289107638.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  19 0
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    20.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810387/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f973086240.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  20 01
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    21.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810388/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f72124056.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  21 02
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    22.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810389/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f2112334060.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  22 04
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:32 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    23.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810390/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f82618640.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  23 05
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    24.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810391/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f1449741770.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  24 06
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    25.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810392/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f322279191.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  25 07
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    26.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810393/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f122457616.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  26 08
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    27.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810394/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210572b0f2112531024.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  27 09
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    28.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810395/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f353050304.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  28 10
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    29.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810396/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f1686335030.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  29 11
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    30.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810397/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f858881978.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  30 12
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    31.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810398/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f78024795.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  31 13
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    32.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810399/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f1507676436.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  32 14
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    33.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810400/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f2098323913.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  33 15
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    34.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810401/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f615610908.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  34 01
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    35.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810402/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210571b0f587357160.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  35 02
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    36.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810403/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210570b0f728859292.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  36 03
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    37.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810404/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210570b0f72392713.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  37 04
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    38.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810406/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210570b0f2051066410.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  38 05
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    39.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810407/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210569b0f121741208.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  39 06
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    40.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810408/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210569b0f2036531787.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  40 07
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    41.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810409/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210569b0f907187345.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  41 08
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    42.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810410/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210569b0f840336905.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  42 09
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:33 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    43.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810411/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210568b0f1030474332.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  43 10
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    44.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810412/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210568b0f1897321114.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  44 11
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    45.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810413/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210568b0f1521515416.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  45 12
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    46.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810414/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210568b0f2119525934.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  46 13
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    47.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810415/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210567b0f1523120947.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  47 14
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    48.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810416/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210567b0f1385788353.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  48 15
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    49.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810417/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210567b0f741010506.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  49 16
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    50.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810419/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210566b0f269851071.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  50 17
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    51.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810420/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210566b0f8107142.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  51 18
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    52.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810421/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210566b0f1446293270.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  52 19
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    53.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810422/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210566b0f377657922.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  53 20
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    54.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810423/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210565b0f417841034.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  54 21
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    55.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810424/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210565b0f1756566625.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  55 22
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    56.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810425/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210565b0f123969495.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  56 23
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    57.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810426/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210565b0f1199160857.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  57 24
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    58.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810427/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210564b0f1858396858.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  58 25
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    59.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810428/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210564b0f649394731.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  59 26
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    60.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810429/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210564b0f1398297672.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  60 27
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    61.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810430/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210563b0f2052200464.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  61 28
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    62.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810431/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210563b0f72708270.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  62 29
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:34 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    63.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810432/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210563b0f1326569556.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  63 30
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    64.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810433/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210563b0f667387751.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  64 31
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    65.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810434/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210562b0f1136977829.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  65 32
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    66.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810436/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210562b0f1237368038.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  66 33
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    67.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810437/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210562b0f2057826290.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  67 34
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    68.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810438/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210561b0f2041025877.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  68 35
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    69.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810439/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210561b0f710325437.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  69 36
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    70.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810440/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210687b0f309599830.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  70 37
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    71.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810441/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210687b0f1616803708.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  71 38
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    72.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810442/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210686b0f1177277030.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  72 39
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    73.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810443/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210686b0f1832967156.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  73 40
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    74.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810444/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210686b0f1724238430.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  74 41
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    75.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810445/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210686b0f121390178.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  75 42
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    76.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810446/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210685b0f1125724526.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  76 43
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    77.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810447/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210685b0f2095047714.webp&quot;,&quot;width&quot;:298,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  77 44
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    78.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810448/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210685b0f4346730.webp&quot;,&quot;width&quot;:306,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  78 Pag00
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    79.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810449/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210685b0f1025083411.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  79 Pag00a
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    80.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810450/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210685b0f187182307.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  80 Pag00b
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    81.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810451/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f663010305.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  81 Pag00c
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    82.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810452/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f845722906.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  82 Pag01
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:35 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    83.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810453/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f648981284.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  83 Pag02
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    84.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810454/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f1110251419.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  84 Pag03
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    85.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810455/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f721595.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  85 Pag04
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    86.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810456/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f1294320371.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  86 Pag05
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    87.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810457/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f1891143558.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  87 Pag06
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    88.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810458/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210684b0f1937892397.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  88 Pag07
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    89.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810459/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f649861742.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  89 Pag08
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    90.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810460/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f668396703.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  90 Pag09
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    91.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810461/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f1708248778.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  91 Pag10
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    92.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810462/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f289702676.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  92 Pag11
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    93.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810463/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f1827169723.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  93 Pag12
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    94.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810464/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f720259865.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  94 Pag13
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    95.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810465/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f1398396208.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  95 Pag14
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    96.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810466/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210683b0f853025353.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  96 Pag15
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:36 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    97.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810469/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210682b0f138365222.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  97 Pag16
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    98.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810470/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210682b0f1131424317.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  98 Pag17
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    99.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810471/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210682b0f2074308910.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  99 Pag18
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    100.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810472/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210682b0f953157327.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  100 Pag19
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    101.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810473/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210682b0f732987228.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  101 Portada Historica
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    102.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810474/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210682b0f681592889.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  102 00 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    103.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810475/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210681b0f513456790.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  103 01 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    104.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810476/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210681b0f1130815947.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  104 03 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    105.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810477/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210812b0f2098052353.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  105 04 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    106.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810478/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210812b0f475241454.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  106 05 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    107.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810479/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210812b0f1628385727.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  107 06 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    108.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810480/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210811b0f409254542.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  108 07 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    109.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810481/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210811b0f1662165590.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  109 08 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    110.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810482/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210811b0f391527744.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  110 09 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    111.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810483/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210810b0f1886686185.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  111 10 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    112.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810484/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210810b0f2026314304.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  112 11 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    113.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810485/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210810b0f1216706126.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  113 12 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    114.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810486/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210809b0f2041311860.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  114 13 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    115.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810487/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210809b0f2126147864.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  115 14 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:37 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    116.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810489/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210808b0f218376300.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  116 15 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    117.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810490/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210808b0f1325651913.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  117 16 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    118.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810491/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210808b0f1274101533.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  118 17 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    119.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810492/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210807b0f1911155845.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  119 18 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    120.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810493/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210807b0f107623492.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  120 19 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    121.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810494/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210807b0f1057860865.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  121 20 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    122.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810495/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210806b0f96723131.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  122 21 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    123.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810496/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210806b0f1467432510.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  123 22 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    124.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810497/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210806b0f1475333192.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  124 23 Resultado
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    125.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810498/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210806b0f1694174283.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  125 Pagina 0
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    126.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810499/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210805b0f69238911.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  126 Pagina 1.5
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    127.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810500/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210805b0f1218644990.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  127 Pagina 1
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    128.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810501/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210805b0f744284749.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  128 Pagina 2
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    129.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810502/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210805b0f1930594067.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  129 Pagina 3
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    130.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810503/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210805b0f914940768.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  130 Pagina 4
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    131.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810504/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210805b0f629731016.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  131 Pagina 5
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    132.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810505/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210804b0f117257742.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  132 Pagina 6
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    133.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810506/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210804b0f720891037.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  133 Pagina 7
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    134.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810507/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210804b0f1320901513.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  134 Pagina 8
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    135.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810508/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210804b0f2090418824.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  135 Pagina 9
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:38 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    136.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810509/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210804b0f1048277308.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  136 Pagina 10
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    137.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810510/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210803b0f278815805.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  137 Pagina 11
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    138.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810511/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210803b0f1328652748.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  138 Pagina 12
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    139.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810512/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210803b0f578827850.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  139 Pagina 13
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    140.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810513/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210803b0f547607472.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  140 Pagina 14
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    141.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810514/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210803b0f1061875560.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  141 Pagina 15
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    142.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810515/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210803b0f611908336.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  142 Pagina 16
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    143.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810516/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210802b0f1248674582.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  143 Pagina 17
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    144.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810517/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210802b0f1429485085.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  144 Pagina 18
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    145.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810518/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210802b0f1776364272.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  145 Pagina 19
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    146.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810519/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210802b0f123769172.webp&quot;,&quot;width&quot;:315,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  146 Pagina 20
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    147.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810520/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210802b0f1132020479.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  147 0portada Gilga Jdd Cap2
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    148.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810521/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210801b0f1210522016.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  148 Gilgamesh2 Cap 2 001
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    149.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810522/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210930b0f694257734.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  149 Gilgamesh2 Cap 2 002
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    150.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810523/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210930b0f1466607198.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  150 Gilgamesh2 Cap 2 003
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    151.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810524/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210929b0f37101042.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  151 Gilgamesh2 Cap 2 004
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    152.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810525/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210929b0f156531628.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  152 Gilgamesh2 Cap 2 005
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    153.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810526/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210928b0f1856728371.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  153 Gilgamesh2 Cap 2 006
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    154.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810527/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210928b0f242445396.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  154 Gilgamesh2 Cap 2 007
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    155.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810528/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210928b0f35922477.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  155 Gilgamesh2 Cap 2 008
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:39 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    156.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810529/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210927b0f376517203.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  156 Gilgamesh2 Cap 2 009
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:40 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    157.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810530/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210927b0f390872335.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  157 Gilgamesh2 Cap 2 010
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:40 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    158.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810531/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210926b0f1260970515.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  158 Gilgamesh2 Cap 2 011
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:40 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    159.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810532/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210926b0f2028722200.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  159 Gilgamesh2 Cap 2 012
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:40 AM
+                                </div>
+                            </div>
+                            
+                        
+                            
+
+                            <div class="archivecomic">
+                                <div class="comicnumber">
+                                    160.
+                                </div>
+                                <a class="archivecomictitle" href="/comics/pl/2810533/" onpointerover="comicfury.thumbnailMouseOver(event, 'thumbnail-preview-box', {&quot;url&quot;:&quot;https:\/\/img.comicfury.com\/comics\/thumbs\/440\/68733a1777210926b0f1519937640.webp&quot;,&quot;width&quot;:297,&quot;height&quot;:420})" onpointerout="comicfury.thumbnailMouseOut(event)">
+                                    Cc13  160 Gilgamesh2 Cap 2 013
+                                </a>
+                                <div class="comicposttime secondary-info-text">
+                                    26th Apr 2026, 8:40 AM
+                                </div>
+                            </div>
+                            
+                                </div>
+                            
+                        
+                    </div>
+                
+
+
+                
+                
+
+                
+
+                    
+                        <div class="archive-back-link">
+                            <a href="/archive/">🞀 Go back to Main Archive</a>
+                        </div>
+                    
+                    
+                
+                
+                    <div class="pages centeral">
+                        <span class="pagelabel">Pages</span><br />
+
+                        
+                            
+
+                            
+                                <span class="currentpage pagelink sub-element-body">
+                                    1
+                                </span>
+                            
+
+                            
+                        
+                            
+
+                            
+
+                            
+                                <a href="/archive/108882/page/2" class="pagelink sub-element-body">2</a>
+
+                            
+                        
+                    </div>
+                
+
+
+            </div>
+        </div>
+
+
+        
+        <div id="footer-box" class="box">
+            <footer id="footer" class="centeral">
+                <div>
+                    <ul>
+                        <li>
+                            <a href="/rss/">RSS</a>
+                        </li>
+                        
+                            <li>
+                                <a href="https://comicfury.com/comicprofile.php?url=capibaracomics">Comic Profile</a>
+                            </li>
+                        
+                        <li>
+                            <a href="#">Top</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hostedby">
+                    <span>Hosted by </span>
+                    <a href="https://comicfury.com">
+                        <img src="https://comicfury.com/images/gator-icon-black.png" height="22" style="height:22px; width:auto;" />
+                        ComicFury
+                    </a>
+                </div>
+                <div>
+                    &copy; 2024 - 2027 Comic author<br />
+                </div>
+            </footer>
+        </div>
+
+
+	</body>
+</html>

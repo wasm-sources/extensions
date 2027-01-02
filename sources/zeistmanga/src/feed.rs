@@ -137,6 +137,7 @@ impl Entry {
             url: self.url(base)?,
             name: self.title()?.to_owned(),
             chapter_number: -1.0,
+            number: Some("nan".to_owned()),
             date_upload: parse_date(date),
             ..SChapter::default()
         })

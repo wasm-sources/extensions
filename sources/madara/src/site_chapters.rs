@@ -7,7 +7,7 @@ use serde::Deserialize;
 
 use crate::html::{Document, text};
 use crate::parse;
-use crate::site_parse::{chapter_date, joined};
+use crate::site_parse::{chapter_date, joined, joined_list};
 use crate::sites::{Quirk, Site};
 use crate::{Form, Madara, error, manga_id, url};
 
@@ -87,6 +87,7 @@ impl Madara {
         &self,
         manga: SManga,
         chapters: Vec<SChapter>,
+        fetch_details: bool,
         fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let (manga, chapters, plan, path, id) = {
@@ -109,7 +110,11 @@ impl Madara {
             } else {
                 (ChapterRequest::Page, chapters)
             };
-            let details = parse::details(&doc, &self.site, &id, Some(&manga.url))?;
+            let details = if fetch_details {
+                parse::details(&doc, &self.site, &id, Some(&manga.url))?
+            } else {
+                manga
+            };
             (details, plan_and_chapters.1, plan_and_chapters.0, path, id)
         };
         let chapters = match plan {
@@ -155,6 +160,7 @@ impl Madara {
                     url: url(&row.url)?.path().to_owned(),
                     name: row.title,
                     date_upload: chapter_date(&row.meta, &self.site, (self.now)()),
+                    number: Some("nan".to_owned()),
                     ..SChapter::default()
                 })
             })
@@ -227,7 +233,7 @@ impl Madara {
         resolved: &mut SManga,
         original: &SManga,
     ) -> Result<(), SourceError> {
-        resolved.genre.clone_from(&original.genre);
+        resolved.genres.clone_from(&original.genres);
         resolved.status = original.status;
         let title = resolved.title.as_deref().unwrap_or_default();
         let query = title
@@ -255,8 +261,9 @@ impl Madara {
         };
         resolved.author = joined(card, ".mg_author .summary-content a");
         resolved.artist = joined(card, ".mg_artists .summary-content a");
-        if let Some(genre) = joined(card, ".mg_genres a") {
-            resolved.genre = Some(genre);
+        let genres = joined_list(card, ".mg_genres a");
+        if !genres.is_empty() {
+            resolved.genres = genres;
         }
         if let Some(status) = doc.inside(card, ".mg_status .summary-content").map(text) {
             resolved.status = parse::status(&status, &self.site);
@@ -265,12 +272,9 @@ impl Madara {
             .inside(card, ".mg_alternative .summary-content")
             .map(text)
             .filter(|alt| alt != title && !alt.to_lowercase().contains("updating"))
+            && !resolved.alt_titles.contains(&alt)
         {
-            let suffix = crate::markdown::alternative_section(&alt, &self.site.lang);
-            resolved.description = Some(resolved.description.take().map_or_else(
-                || suffix.clone(),
-                |description| format!("{description}\n\n{suffix}"),
-            ));
+            resolved.alt_titles.push(alt);
         }
         Ok(())
     }

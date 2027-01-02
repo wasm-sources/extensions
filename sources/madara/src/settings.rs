@@ -204,7 +204,7 @@ impl Settings {
             prefs.push(switch_preference(
                 "pref_show_locked_chapters",
                 "Show VIP early access chapters",
-                "Listed with \u{1f512}. Reading them needs a VIP account logged in via WebView.",
+                "Listed as locked. Reading them needs a VIP account logged in via WebView.",
                 self.show_locked,
             ));
         }

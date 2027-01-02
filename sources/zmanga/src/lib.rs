@@ -147,9 +147,60 @@ impl ZManga {
         if self.config.has_quirk(Quirk::RankerManga) {
             return self.ranker_manga_by_url(url).await;
         }
+        if self.config.has_quirk(Quirk::HaremManga) {
+            return self.harem_manga_by_url(url).await;
+        }
         Err(SourceError::Other(
             "getMangaByUrl not implemented".to_owned(),
         ))
+    }
+
+    async fn harem_manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {
+        let base = self.base()?;
+        if url.host_str() != base.host_str() {
+            return Ok(None);
+        }
+        let (series_link, fallback) = {
+            let (page, page_base) = self.get_doc(url.to_string()).await?;
+            let sel = parse_selector("#chSidenav .coverz a")?;
+            let link = page
+                .select(&sel)
+                .next()
+                .map(|link| abs_url(&page_base, link, "href"))
+                .filter(|href| !href.is_empty());
+            if link.is_some() {
+                (link, None)
+            } else {
+                let title_sel = parse_selector(".series-title h2")?;
+                let parsed =
+                    if let Some(series_title) = page.select(&title_sel).next().map(jsoup_text) {
+                        let mut details = parse_details(&page, &page_base)?;
+                        page_base.path().clone_into(&mut details.url);
+                        details.title = Some(series_title);
+                        Some(details)
+                    } else {
+                        None
+                    };
+                (None, parsed)
+            }
+        };
+        let Some(mut details) = (if let Some(link) = series_link {
+            let (doc, doc_base) = self.get_doc(link).await?;
+            let title_sel = parse_selector(".series-title h2")?;
+            let Some(series_title) = doc.select(&title_sel).next().map(jsoup_text) else {
+                return Ok(None);
+            };
+            let mut details = parse_details(&doc, &doc_base)?;
+            doc_base.path().clone_into(&mut details.url);
+            details.title = Some(series_title);
+            Some(details)
+        } else {
+            fallback
+        }) else {
+            return Ok(None);
+        };
+        details.initialized = true;
+        Ok(Some(details))
     }
 
     async fn mangapoi_manga_by_url(&self, url: &Url) -> Result<Option<SManga>, SourceError> {

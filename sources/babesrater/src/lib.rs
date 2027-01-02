@@ -265,26 +265,6 @@ fn score(root: ElementRef<'_>) -> Option<(f64, i32)> {
     }
     Some((value, votes))
 }
-fn rating(root: ElementRef<'_>) -> Option<String> {
-    let (value, votes) = score(root)?;
-    let halves = (value - 0.5).ceil();
-    let stars: String = (0..5)
-        .map(|index| {
-            let lower = f64::from(index * 2);
-            if halves > lower + 1.0 {
-                '★'
-            } else if halves > lower {
-                '✬'
-            } else {
-                '☆'
-            }
-        })
-        .collect();
-    let number = format!("{:.2}", (value * 100.0).round() / 100.0);
-    let number = number.trim_end_matches('0').trim_end_matches('.');
-    Some(format!("{stars} {number} ({votes})"))
-}
-
 fn aliases(root: ElementRef<'_>) -> Vec<String> {
     if let Some(alias) = first(root, "#nudePictures p.alias").map(text) {
         let aliases = alias
@@ -302,19 +282,13 @@ fn aliases(root: ElementRef<'_>) -> Vec<String> {
 }
 fn description(root: ElementRef<'_>) -> Option<String> {
     let mut sections = Vec::new();
-    let facts = first(root, "#nudePictures .numpics")
+    if let Some(info) = first(root, "#nudePictures .numpics")
         .map(text)
         .filter(|part| !part.is_empty())
-        .map(|part| markdown::escape_markdown(&part));
-    let headline = rating(root)
-        .into_iter()
-        .chain(facts)
-        .collect::<Vec<_>>()
-        .join("\n");
-    if !headline.is_empty() {
-        sections.push(headline);
+    {
+        sections.push(markdown::escape_markdown(&info));
     }
-    let stats = elements(root, "#bio .person-bio-div tr")
+    let stats: Vec<String> = elements(root, "#bio .person-bio-div tr")
         .into_iter()
         .filter_map(|row| {
             let cells = elements(row, "td");
@@ -327,18 +301,15 @@ fn description(root: ElementRef<'_>) -> Option<String> {
                 markdown::escape_markdown(&text(*value))
             ))
         })
-        .collect::<Vec<_>>();
+        .collect();
     if !stats.is_empty() {
         sections.push(format!("**Bio:**\n{}", stats.join("\n")));
     }
-    let names = aliases(root)
-        .iter()
-        .map(|s| markdown::escape_markdown(s))
-        .collect::<Vec<_>>();
-    if !names.is_empty() {
-        sections.push(format!("**Alternative Names:**\n- {}", names.join("\n- ")));
+    if sections.is_empty() {
+        None
+    } else {
+        Some(sections.join("\n\n"))
     }
-    (!sections.is_empty()).then(|| sections.join("\n\n"))
 }
 
 fn picture_chapters(
@@ -369,7 +340,7 @@ fn picture_chapters(
             SChapter {
                 url: relative(url.as_str()),
                 name: format!("{label}, page {page}"),
-                scanlator: Some(label.to_owned()),
+                scanlators: vec![label.to_owned()],
                 ..SChapter::default()
             }
         })
@@ -395,7 +366,7 @@ fn parse_chapters(
             .map(|link| SChapter {
                 url: relative(&absolute(link, "href", base)),
                 name: text(link),
-                scanlator: Some("Galleries".to_owned()),
+                scanlators: vec!["Galleries".to_owned()],
                 ..SChapter::default()
             }),
     );
@@ -493,27 +464,33 @@ impl Source for BabesRater {
     async fn manga_update(
         &self,
         mut manga: SManga,
-        _chapters: Vec<SChapter>,
-        _details: bool,
-        _fetch_chapters: bool,
+        chapters: Vec<SChapter>,
+        fetch_details: bool,
+        fetch_chapters: bool,
     ) -> Result<MangaUpdate, SourceError> {
         let url = parse_url(&manga_url(&manga))?;
         let (doc, base) = self.document(url.as_str()).await?;
         let root = doc.root_element();
-        let chapters = parse_chapters(root, &url, &base)?;
-        manga.title = Some(
-            first(root, "h1 [itemprop=name]")
-                .map(text)
-                .ok_or_else(|| error("missing person name"))?,
-        );
-        manga.thumbnail_url =
-            first(root, "meta[property='og:image']").map(|img| absolute(img, "content", &base));
-        manga.description = description(root);
-        manga.rating = score(root).and_then(|(value, votes)| {
-            ext_common::metadata::rating_from_scale(value, 10.0, Some(votes))
-        });
-        manga.alt_titles = aliases(root);
-        manga.initialized = true;
+        let chapters = if fetch_chapters {
+            parse_chapters(root, &url, &base)?
+        } else {
+            chapters
+        };
+        if fetch_details {
+            manga.title = Some(
+                first(root, "h1 [itemprop=name]")
+                    .map(text)
+                    .ok_or_else(|| error("missing person name"))?,
+            );
+            manga.thumbnail_url =
+                first(root, "meta[property='og:image']").map(|img| absolute(img, "content", &base));
+            manga.description = description(root);
+            manga.rating = score(root).and_then(|(value, votes)| {
+                ext_common::metadata::rating_from_scale(value, 10.0, Some(votes))
+            });
+            manga.alt_titles = aliases(root);
+            manga.initialized = true;
+        }
         Ok(MangaUpdate {
             manga,
             chapters,

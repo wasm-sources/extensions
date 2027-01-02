@@ -123,6 +123,7 @@ impl MarkdownDescription {
         self
     }
 
+    #[cfg(test)]
     pub(crate) fn alt_titles(&mut self, titles: &[String]) -> &mut Self {
         let mut seen: Vec<String> = Vec::new();
         let mut escaped: Vec<String> = Vec::new();
@@ -138,6 +139,7 @@ impl MarkdownDescription {
         self
     }
 
+    #[cfg(test)]
     pub(crate) fn field(&mut self, label: &str, value: Option<&str>) -> &mut Self {
         let Some(value) = value else {
             return self;
@@ -193,6 +195,7 @@ impl Default for MarkdownDescription {
     }
 }
 
+#[cfg(test)]
 fn markdown_list(label: &str, items: &[String]) -> Option<String> {
     let lines: Vec<&String> = items
         .iter()

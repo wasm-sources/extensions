@@ -97,10 +97,6 @@ fn jsoup_text(element: ElementRef<'_>) -> String {
         .join(" ")
 }
 
-fn raw_text(element: ElementRef<'_>) -> String {
-    element.text().collect::<String>()
-}
-
 fn text_of(doc: &Html, css: &str) -> Result<Option<String>, SourceError> {
     let selector = parse_selector(css)?;
     Ok(doc.select(&selector).next().map(jsoup_text))
@@ -340,16 +336,9 @@ impl Vihentai {
             .map(str::to_owned)
             .collect();
         let authors = chip_names(doc, "Tác giả:", "a[href^='/tac-gia/']")?;
-        let author = text_of(doc, "a[href*='/tac-gia/']")?
-            .or_else(|| (!authors.is_empty()).then(|| authors.join(", ")));
+        let author = (!authors.is_empty()).then(|| authors.join(", "));
         let genres = chip_names(doc, "Thể loại:", "a[href^='/the-loai/']")?;
-        let genre = doc
-            .select(&parse_selector(
-                "div.mt-2.flex.flex-wrap.gap-1 a[href*='/the-loai/']",
-            )?)
-            .map(jsoup_text)
-            .collect::<Vec<_>>()
-            .join(", ");
+
         let views = info_row(doc, "Lượt xem:")?
             .map(stat_value)
             .transpose()?
@@ -366,12 +355,11 @@ impl Vihentai {
             });
         let cover_selector = parse_selector("div.cover-frame div.cover, div.cover-frame")?;
         let thumbnail_url = background_image(doc.select(&cover_selector).next());
-        let raw_description = raw_text_trim(doc, "div.mg-plot [x-ref='content']")?;
-        let description = if raw_description.is_empty() {
-            meta_description(doc)?
-        } else {
-            Some(raw_description)
-        };
+        let description = doc
+            .select(&parse_selector("div.mg-plot [x-ref=content]")?)
+            .next()
+            .map(|e| ext_common::markdown::html_to_markdown(&e.inner_html(), "", false))
+            .filter(|v| !v.is_empty());
         let status = info_row(doc, "Tình trạng:")?.map_or(0, |row| status_code(&jsoup_text(row)));
         Ok(SManga {
             alt_titles,
@@ -390,7 +378,7 @@ impl Vihentai {
             url: manga.url.clone(),
             title: Some(title),
             author,
-            genre: Some(genre),
+
             thumbnail_url,
             description,
             status,
@@ -515,29 +503,6 @@ impl Vihentai {
             .await?;
         Ok(Some(Self::parse_details(&doc, &manga)?))
     }
-}
-
-fn raw_text_trim(doc: &Html, css: &str) -> Result<String, SourceError> {
-    let selector = parse_selector(css)?;
-    Ok(doc
-        .select(&selector)
-        .next()
-        .map_or_default(|element| raw_text(element).trim().to_owned()))
-}
-
-fn meta_description(doc: &Html) -> Result<Option<String>, SourceError> {
-    let selector = parse_selector("meta[property='og:description']")?;
-    Ok(doc
-        .select(&selector)
-        .next()
-        .and_then(|element| element.attr("content"))
-        .map(|content| {
-            content
-                .split(" - Việt Hentai")
-                .next()
-                .unwrap_or(content)
-                .to_owned()
-        }))
 }
 
 #[async_trait]
@@ -684,7 +649,7 @@ impl Source for Vihentai {
         let script_selector = parse_selector("script")?;
         let Some(script) = doc
             .select(&script_selector)
-            .map(raw_text)
+            .map(|e| e.text().collect::<String>())
             .find(|script| script.contains("eval(function(h,u,n,t,e,r)"))
         else {
             return Ok(Vec::new());

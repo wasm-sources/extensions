@@ -8,7 +8,7 @@ use ext_common::api::{
 };
 use ext_common::{Net, Request};
 use serde_json::Value;
-use std::fmt::Write;
+
 use std::sync::Arc;
 use url::Url;
 
@@ -69,7 +69,6 @@ fn array<'a>(v: &'a Value, key: &str) -> &'a [Value] {
 fn string(v: &Value, key: &str) -> String {
     v[key].as_str().unwrap_or_default().to_owned()
 }
-#[expect(clippy::too_many_lines, reason = "extracts all manga detail fields")]
 fn manga(v: &Value, details: bool) -> SManga {
     let id = v["id"].to_string();
     let mut result = SManga {
@@ -79,36 +78,9 @@ fn manga(v: &Value, details: bool) -> SManga {
         ..SManga::default()
     };
     if details {
-        let mut desc = String::new();
-        for (key, label) in [
-            ("alt_names", "Tên khác"),
-            ("parodies", "Parody"),
-            ("characters", "Nhân vật"),
-            ("authors", "Code author"),
-        ] {
-            let values: Vec<String> = array(v, key)
-                .iter()
-                .map(|x| {
-                    if key == "alt_names" {
-                        x.as_str().unwrap_or_default().to_owned()
-                    } else if key == "authors" {
-                        x.get("id")
-                            .map_or_else(|| "null".into(), ToString::to_string)
-                    } else {
-                        string(x, "name").trim().to_owned()
-                    }
-                })
-                .collect();
-            if !values.is_empty() {
-                let _formatted = write!(desc, "{label}: {}\n\n", values.join(", "));
-            }
-        }
-        let _formatted = write!(
-            desc,
-            "Code manga: {id}\n\n{}",
-            v["description"].as_str().unwrap_or("null")
-        );
-        result.description = Some(desc);
+        result.description = v["description"]
+            .as_str()
+            .map(ext_common::markdown::escape_markdown);
         result.author = Some(
             array(v, "authors")
                 .iter()
@@ -124,7 +96,7 @@ fn manga(v: &Value, details: bool) -> SManga {
             .iter()
             .find_map(|name| ext_common::metadata::comic_type_language(name))
             .map(str::to_owned);
-        result.genre = Some(genre_names.join(", "));
+        result.genres = genre_names;
         result.alt_titles = array(v, "alt_names")
             .iter()
             .filter_map(|x| x.as_str())
@@ -206,7 +178,7 @@ fn advanced_search(filters: &[FilterChange]) -> bool {
 }
 fn date(s: &str) -> i64 {
     chrono::NaiveDateTime::parse_from_str(s.get(..19).unwrap_or(s), "%Y-%m-%dT%H:%M:%S")
-        .map_or(0, |d| d.and_utc().timestamp_millis() - 7 * 3_600_000)
+        .map_or(0, |d| d.and_utc().timestamp_millis())
 }
 #[async_trait]
 impl Source for MiMi {
@@ -501,7 +473,7 @@ impl Source for MiMi {
 }
 #[test]
 fn date_parsing() {
-    assert_eq!(date("1970-01-01T07:00:01"), 1000);
+    assert_eq!(date("1970-01-01T00:00:01"), 1000);
     assert_eq!(date("bad"), 0);
 }
 

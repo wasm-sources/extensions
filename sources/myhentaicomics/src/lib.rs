@@ -1,7 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-use std::fmt::Write as _;
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -184,7 +183,7 @@ impl MyHentaiComics {
         for card in document.select(&cards) {
             mangas.push(SManga {
                 url: url_path(&abs_url(&base, card, "href")),
-                title: card.select(&name).next().map(jsoup_text),
+                title: Some(card.select(&name).next().map_or_default(jsoup_text)),
                 thumbnail_url: card
                     .select(&images)
                     .next()
@@ -224,23 +223,14 @@ impl MyHentaiComics {
             .select(&selector("div.comic-cover img")?)
             .next()
             .map(|image| encode_spaces(&abs_url(base, image, "src")));
-        manga.genre = Some(
-            categories
-                .iter()
-                .chain(&artists)
-                .chain(&groups)
-                .cloned()
-                .collect::<Vec<_>>()
-                .join(", "),
-        );
+        manga.genre = None;
+        manga.genres = categories
+            .iter()
+            .chain(&artists)
+            .chain(&groups)
+            .cloned()
+            .collect();
         manga.status = 2;
-        let mut text = String::new();
-        if !artists.is_empty() {
-            let _formatted = writeln!(text, "Artists: {}", artists.join(", "));
-        }
-        if !groups.is_empty() {
-            let _formatted = writeln!(text, "Groups: {}", groups.join(", "));
-        }
         let mut extra_info = Vec::new();
         if !artists.is_empty() {
             extra_info.push(ext_common::api::ExtraInfo {
@@ -255,7 +245,6 @@ impl MyHentaiComics {
             });
         }
         if let Some(pages) = pages.filter(|pages| !pages.is_empty()) {
-            text.push_str(&pages);
             let stripped = pages.strip_prefix("Pages:").unwrap_or(&pages).trim();
             if !stripped.is_empty() {
                 extra_info.push(ext_common::api::ExtraInfo {
@@ -265,7 +254,7 @@ impl MyHentaiComics {
             }
         }
         manga.extra_info = extra_info;
-        manga.description = Some(text.trim_end().to_owned());
+        manga.description = None;
         Ok(document
             .select(&selector("div.comic-cover a")?)
             .next()

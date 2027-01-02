@@ -1,5 +1,3 @@
-use std::fmt::Write;
-
 use base64::Engine;
 use base64::engine::general_purpose::{STANDARD, STANDARD_NO_PAD};
 use chrono::{Local, NaiveDateTime, TimeZone};
@@ -98,14 +96,17 @@ pub(crate) fn listing(root: ElementRef<'_>, base: &Url) -> Result<MangasPage, So
     })
 }
 
-fn terms(root: ElementRef<'_>, term: &str) -> Result<String, SourceError> {
+fn term_list(root: ElementRef<'_>, term: &str) -> Result<Vec<String>, SourceError> {
     let css = selector(&format!("a[href*='/{term}/'] span:first-of-type"))?;
     Ok(root
         .select(&css)
         .map(text)
         .filter(|s| !s.is_empty())
-        .collect::<Vec<_>>()
-        .join(", "))
+        .collect())
+}
+
+fn terms(root: ElementRef<'_>, term: &str) -> Result<String, SourceError> {
+    Ok(term_list(root, term)?.join(", "))
 }
 
 fn title_case(value: &str) -> String {
@@ -119,55 +120,6 @@ fn title_case(value: &str) -> String {
         })
         .collect::<Vec<_>>()
         .join(" ")
-}
-
-fn description(root: ElementRef<'_>) -> Result<String, SourceError> {
-    let mut description = String::new();
-    for (label, term) in [
-        ("Characters", "characters"),
-        ("Parodies", "parody"),
-        ("Circles", "circle"),
-        ("Convention", "convention"),
-        ("Scanlators", "scanlator"),
-    ] {
-        let value = terms(root, term)?;
-        if !value.is_empty() {
-            let _formatted = writeln!(description, "{label}: {}\n", title_case(&value));
-        }
-    }
-    if let Some(titles) = first(root, ".manga-titles h2")?
-        .map(text)
-        .filter(|s| !s.is_empty())
-    {
-        description.push_str("Alternative Titles: \n");
-        for title in titles.split('|') {
-            let _formatted = writeln!(description, "- {}", title.trim());
-        }
-        description.push('\n');
-    }
-    let label = selector(".text-primary")?;
-    if let Some(uploaded) = root
-        .select(&selector(".text-primary + div")?)
-        .find(|el| {
-            el.prev_siblings()
-                .find_map(ElementRef::wrap)
-                .is_some_and(|sibling| {
-                    label.matches(&sibling) && text(sibling).to_lowercase().contains("uploaded:")
-                })
-        })
-        .map(text)
-        .filter(|s| !s.is_empty())
-    {
-        let _formatted = writeln!(description, "Uploaded: {uploaded}\n");
-    }
-    let pages = root
-        .select(&selector(".items-center")?)
-        .map(text)
-        .filter(|s| s.to_lowercase().contains("pages:"))
-        .collect::<Vec<_>>()
-        .join(" ");
-    let _formatted = writeln!(description, "{pages}");
-    Ok(description)
 }
 
 pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, SourceError> {
@@ -208,6 +160,12 @@ pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, Sourc
             value: uploaded,
         });
     }
+    let pages = root
+        .select(&selector(".items-center")?)
+        .map(text)
+        .filter(|s| s.to_lowercase().contains("pages:"))
+        .collect::<Vec<_>>()
+        .join(" ");
     let alt_titles = first(root, ".manga-titles h2")?
         .map(text)
         .filter(|s| !s.is_empty())
@@ -230,8 +188,9 @@ pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, Sourc
             circles.clone()
         }),
         artist: Some(if artists.is_empty() { circles } else { artists }),
-        genre: Some(terms(root, "tag")?),
-        description: Some(description(root)?),
+        genre: None,
+        genres: term_list(root, "tag")?,
+        description: (!pages.is_empty()).then_some(pages),
         extra_info,
         alt_titles,
         status: 2,
@@ -241,14 +200,15 @@ pub(crate) fn details(root: ElementRef<'_>, url: String) -> Result<SManga, Sourc
     })
 }
 
-fn description_field<'a>(description: &'a str, label: &str) -> Option<&'a str> {
-    description
-        .lines()
-        .find_map(|line| line.strip_prefix(label))
+fn extra_field<'a>(details: &'a SManga, label: &str) -> Option<&'a str> {
+    details
+        .extra_info
+        .iter()
+        .find(|entry| entry.label == label)
+        .map(|entry| entry.value.as_str())
 }
 
 fn chapter(details: &SManga, url: String, title: &str, number: f32, show: bool) -> SChapter {
-    let description = details.description.as_deref().unwrap_or_default();
     let chapter_number = if number.to_bits() == (-1.0_f32).to_bits() {
         1.0
     } else {
@@ -265,8 +225,9 @@ fn chapter(details: &SManga, url: String, title: &str, number: f32, show: bool) 
         number: Some(ext_common::metadata::chapter_number_string(f64::from(
             chapter_number,
         ))),
-        scanlator: description_field(description, "Scanlators: ").map(str::to_owned),
-        date_upload: description_field(description, "Uploaded: ")
+        scanlators: extra_field(details, "Scanlators")
+            .map_or_default(|s| s.split(", ").map(str::to_owned).collect()),
+        date_upload: extra_field(details, "Uploaded")
             .and_then(|date| NaiveDateTime::parse_from_str(date, "%B %d, %Y %I:%M %P").ok())
             .and_then(|date| Local.from_local_datetime(&date).earliest())
             .map_or(0, |date| date.timestamp_millis()),

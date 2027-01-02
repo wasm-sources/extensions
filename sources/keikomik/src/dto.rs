@@ -83,24 +83,32 @@ struct SeriesDto {
 
 impl SeriesDto {
     fn into_manga(self) -> SManga {
-        let genre = self
+        let genres = self
             .genre
             .iter()
             .chain(&self.themes)
             .chain(&self.demographic)
-            .fold(Vec::new(), |mut genres: Vec<&str>, genre| {
-                if !genres.contains(&genre.as_str()) {
-                    genres.push(genre);
+            .fold(Vec::new(), |mut genres: Vec<String>, genre| {
+                if !genres.iter().any(|existing| existing == genre) {
+                    genres.push(genre.clone());
                 }
                 genres
-            })
-            .join(", ");
-        let alt_titles = self
+            });
+        let mut seen_alts = std::collections::HashSet::new();
+        let alt_titles: Vec<String> = self
             .name2
             .as_deref()
-            .map_or_else(Vec::new, |names| names.split(',').collect::<Vec<_>>());
+            .into_iter()
+            .flat_map(|names| names.split(','))
+            .map(str::trim)
+            .filter(|alt| {
+                !alt.is_empty()
+                    && !alt.eq_ignore_ascii_case(&self.name)
+                    && seen_alts.insert(alt.to_lowercase())
+            })
+            .map(str::to_owned)
+            .collect();
         let description = markdown::build(vec![
-            markdown::Section::Rating(markdown::rating_section(self.rate)),
             markdown::Section::Inline(markdown::info_line(&[
                 self.kind.as_deref(),
                 self.rilis.as_deref(),
@@ -109,7 +117,6 @@ impl SeriesDto {
                 let text = text.trim();
                 markdown::escape_markdown(text)
             })),
-            markdown::Section::Block(markdown::alt_titles_section(&alt_titles)),
         ]);
         SManga {
             url: format!("/komik/{}", self.slug),
@@ -125,9 +132,10 @@ impl SeriesDto {
             rating: self
                 .rate
                 .and_then(|score| ext_common::metadata::rating_from_scale(score, 10.0, None)),
-            alt_titles: alt_titles.into_iter().map(str::to_owned).collect(),
+            alt_titles,
             description,
-            genre: Some(genre).filter(|genre| !genre.is_empty()),
+            genre: None,
+            genres,
             status: match self.status.as_deref().map(str::to_lowercase).as_deref() {
                 Some("ongoing") => 1,
                 Some("completed") => 2,
@@ -230,8 +238,8 @@ mod tests {
         }))
         .unwrap();
         assert_eq!(
-            series.into_manga().genre.as_deref(),
-            Some("Action, Fantasy, Magic, Shounen")
+            series.into_manga().genres,
+            vec!["Action", "Fantasy", "Magic", "Shounen"]
         );
     }
 }

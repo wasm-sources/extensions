@@ -342,21 +342,19 @@ fn alt_titles(doc: &Html, title: &str) -> Result<Vec<String>, SourceError> {
     else {
         return Ok(Vec::new());
     };
+    let mut seen = std::collections::HashSet::new();
     Ok(list
         .select(&item_sel)
         .map(|item| jsoup_text(item).trim().to_owned())
-        .filter(|text| !text.is_empty() && !text.eq_ignore_ascii_case(title))
+        .filter(|text| {
+            !text.is_empty() && !text.eq_ignore_ascii_case(title) && seen.insert(text.clone())
+        })
         .collect())
 }
 
-fn build_description(doc: &Html, details: &HashMap<String, String>, title: &str) -> Option<String> {
-    let rating = details
-        .get("Rating")
-        .filter(|value| *value != "Not rated yet");
+fn build_description(doc: &Html, details: &HashMap<String, String>) -> Option<String> {
     let mut builder = MarkdownDescription::new();
     builder.info(&[
-        rating.cloned(),
-        details.get("Released").cloned(),
         details.get("Type").cloned(),
         details.get("Format").cloned(),
         details.get("Language").cloned(),
@@ -367,9 +365,7 @@ fn build_description(doc: &Html, details: &HashMap<String, String>, title: &str)
         .and_then(|sel| doc.select(sel).next())
         .map(whole_text);
     builder.description(summary.as_deref().map(str::trim));
-    builder.alt_titles(&alt_titles(doc, title).unwrap_or_default());
-    builder.field("Chapters", details.get("Chapters").map(String::as_str));
-    builder.field("Views", details.get("Views").map(String::as_str));
+
     builder.build()
 }
 
@@ -420,9 +416,9 @@ fn get_manga(doc: &Html, base: &Url, slug: &str) -> Result<SManga, SourceError> 
                 })
         })
         .collect(),
-        genre: (!genres.is_empty()).then(|| genres.join(", ")),
+        genre: None,
         genres,
-        description: build_description(doc, &details, &title),
+        description: build_description(doc, &details),
         thumbnail_url: doc
             .select(&cover_sel)
             .next()
@@ -592,7 +588,6 @@ impl Source for Keroscans {
         let slug = memo_string(&manga, "slug")?;
         let url = Self::manga_url(&slug);
         let mut updated = manga;
-        updated.initialized = true;
         let mut fetched: Option<Vec<SChapter>> = fetch_chapters.then(Vec::new);
         let mut start_page = 1;
         let mut finished = false;

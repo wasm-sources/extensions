@@ -74,7 +74,8 @@ impl EntryDto {
             artist: None,
             description: self.description(),
             alt_titles: self.alt_titles.clone(),
-            genre: non_empty(self.tags.join(", ")),
+            genre: None,
+            genres: self.tags.clone(),
             status: status_code(self.status.as_deref()),
             update_strategy: UpdateStrategy::AlwaysUpdate,
             initialized: false,
@@ -125,7 +126,6 @@ impl EntryDto {
         if let Some(synopsis) = self.synopsis.as_deref() {
             markdown.description_text(synopsis);
         }
-        markdown.alt_titles(&self.alt_titles, "Alternative Names");
         markdown.build()
     }
 }
@@ -153,10 +153,6 @@ impl ChapterDto {
 
 fn no_element() -> SourceError {
     SourceError::Other("Collection contains no element matching the predicate.".to_owned())
-}
-
-fn non_empty(text: String) -> Option<String> {
-    (!text.is_empty()).then_some(text)
 }
 
 fn status_code(status: Option<&str>) -> i32 {

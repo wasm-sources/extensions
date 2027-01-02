@@ -1,8 +1,6 @@
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
-mod markdown;
-
 use std::fmt::Write as _;
 use std::sync::{Arc, Mutex};
 
@@ -12,7 +10,7 @@ use ext_common::api::{
     SManga, Source, SourceError, SourceInfo, UpdateStrategy,
 };
 use ext_common::{Net, Request};
-use markdown::MarkdownBuilder;
+
 use scraper::{ElementRef, Html, Node, Selector};
 use tokio::sync::mpsc::Sender;
 use url::Url;
@@ -88,7 +86,7 @@ impl Rule34 {
                 url: format!("post/{id}"),
                 title: Some(format!("Post {id}")),
                 thumbnail_url: image.map(|image| abs_url(&base, image, "src")),
-                genre,
+                genres: genre.unwrap_or_default(),
                 ..SManga::default()
             });
         }
@@ -152,7 +150,10 @@ impl Rule34 {
     fn post_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         let id = manga.url.split('/').nth(1).unwrap_or_default();
         let artist = join_texts(doc, "#tag-sidebar .tag-type-artist a[href*=\"page=post\"]")?;
-        let genre = join_texts(doc, "#tag-sidebar .tag a[href*=\"page=post\"]")?;
+        let genres = doc
+            .select(&parse_selector("#tag-sidebar .tag a[href*=\"page=post\"]")?)
+            .map(jsoup_text)
+            .collect();
         let thumbnail_url = doc
             .select(&parse_selector("a")?)
             .find(|anchor| own_text(*anchor).to_lowercase().contains("original image"))
@@ -166,14 +167,7 @@ impl Rule34 {
         let uploader = stat_link(doc, "Posted:")?.map(|link| jsoup_text(link));
         let title = attr_value(doc, "input#title", "value")?;
         let links = stat_links(doc, "Source:", base)?;
-        let description = MarkdownBuilder::new()
-            .info(rating.as_deref())
-            .field("Score", score.as_deref())
-            .field("Size", size)
-            .field("Uploader", uploader.as_deref())
-            .field("Title", title.as_deref())
-            .links(&links, "Links")
-            .build();
+        let description = rating.as_deref().map(ext_common::markdown::escape_markdown);
         let mut manga = manga.clone();
         manga.title = Some(format!("Post {id}"));
         manga.artist = artist;
@@ -210,14 +204,8 @@ impl Rule34 {
                 })
         })
         .collect();
-        manga.genres = genre
-            .as_deref()
-            .unwrap_or_default()
-            .split(", ")
-            .filter(|s| !s.is_empty())
-            .map(str::to_owned)
-            .collect();
-        manga.genre = genre;
+        manga.genres = genres;
+
         manga.thumbnail_url = thumbnail_url;
         manga.description = description;
         manga.status = 2;
@@ -228,8 +216,11 @@ impl Rule34 {
     fn pool_details(manga: &SManga, doc: &Html, base: &Url) -> Result<SManga, SourceError> {
         let header = element_text(doc, "#pool-show h4")?
             .ok_or_else(|| SourceError::Other("missing pool title".to_owned()))?;
-        let description =
-            markdown::to_markdown(doc, "#pool-show > div", base).map_err(SourceError::Other)?;
+        let description = doc
+            .select(&parse_selector("#pool-show > div")?)
+            .next()
+            .map(|e| ext_common::markdown::html_to_markdown(&e.inner_html(), base.as_str(), false))
+            .filter(|s| !s.is_empty());
         let thumbnail_url = doc
             .select(&parse_selector(".thumb img")?)
             .next()
@@ -481,14 +472,13 @@ fn post_id(base: &Url, element: ElementRef<'_>) -> Result<String, SourceError> {
     query_parameter(&url, "id").ok_or_else(|| SourceError::Other("missing post id".to_owned()))
 }
 
-fn genre_from_alt(alt: &str) -> String {
+fn genre_from_alt(alt: &str) -> Vec<String> {
     alt.split(' ')
         .filter(|tag| {
             !tag.starts_with("rating:") && !tag.starts_with("score:") && !tag.starts_with("user:")
         })
         .map(|tag| tag.replace('_', " "))
         .collect::<Vec<_>>()
-        .join(", ")
 }
 
 fn has_next_page(doc: &Html) -> Result<bool, SourceError> {
@@ -614,9 +604,9 @@ mod tests {
     fn alt_texts_become_space_separated_genres() {
         assert_eq!(
             genre_from_alt("1girls ass_focus ball_(object) score:8 rating:explicit"),
-            "1girls, ass focus, ball (object)"
+            ["1girls", "ass focus", "ball (object)"]
         );
-        assert_eq!(genre_from_alt("  1boy solo"), ", , 1boy, solo");
+        assert_eq!(genre_from_alt("  1boy solo"), ["", "", "1boy", "solo"]);
     }
 
     #[test]

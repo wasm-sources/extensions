@@ -90,59 +90,8 @@ fn escape_paired_backticks(text: &str) -> String {
     out
 }
 
-fn rating_stars(rating: f64) -> String {
-    #[expect(
-        clippy::as_conversions,
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "ratings are finite and bounded to 0..=10 halves"
-    )]
-    let halves = ((rating - 0.5).ceil() as i64).clamp(0, 10) as usize;
-    let full = halves / 2;
-    let half = halves % 2;
-    let empty = 5 - halves.div_ceil(2);
-    format!(
-        "{}{}{}",
-        "★".repeat(full),
-        "✬".repeat(half),
-        "☆".repeat(empty)
-    )
-}
-
-fn rating_number(value: f64) -> String {
-    let rounded = (value * 100.0).round() / 100.0;
-    format!("{rounded}")
-}
-
-#[must_use]
-pub(crate) fn rating_section(rate: Option<f64>) -> Option<String> {
-    let value = rate.filter(|value| value.is_finite())?;
-    Some(format!("{} {}", rating_stars(value), rating_number(value)))
-}
-
-#[must_use]
-pub(crate) fn alt_titles_section(titles: &[&str]) -> Option<String> {
-    let mut seen: Vec<&str> = Vec::new();
-    for title in titles {
-        let title = title.trim();
-        if !title.is_empty() && !seen.contains(&title) {
-            seen.push(title);
-        }
-    }
-    if seen.is_empty() {
-        return None;
-    }
-    let items = seen
-        .iter()
-        .map(|title| format!("- {}", escape_markdown(title)))
-        .collect::<Vec<_>>()
-        .join("\n");
-    Some(format!("**Alternative Names:**\n{items}"))
-}
-
 #[must_use]
 pub(crate) enum Section {
-    Rating(Option<String>),
     Inline(Option<String>),
     Block(Option<String>),
 }
@@ -151,24 +100,11 @@ pub(crate) enum Section {
 pub(crate) fn build(sections: Vec<Section>) -> Option<String> {
     let mut out: Vec<String> = Vec::new();
     let mut last_inline = false;
-    let mut last_rating = false;
     for section in sections {
         match section {
-            Section::Rating(Some(text)) => {
-                if !text.trim().is_empty() {
-                    out.push(text);
-                    last_inline = false;
-                    last_rating = true;
-                }
-            }
             Section::Inline(Some(text)) => {
                 if !text.trim().is_empty() {
-                    if last_rating {
-                        if let Some(last) = out.last_mut() {
-                            last.push('\n');
-                            last.push_str(&text);
-                        }
-                    } else if last_inline {
+                    if last_inline {
                         if let Some(last) = out.last_mut() {
                             last.push_str(" · ");
                             last.push_str(&text);
@@ -177,15 +113,13 @@ pub(crate) fn build(sections: Vec<Section>) -> Option<String> {
                         out.push(text);
                     }
                     last_inline = true;
-                    last_rating = false;
                 }
             }
             Section::Block(Some(text)) if !text.trim().is_empty() => {
                 out.push(text);
                 last_inline = false;
-                last_rating = false;
             }
-            Section::Rating(_) | Section::Inline(_) | Section::Block(_) => {}
+            Section::Inline(_) | Section::Block(_) => {}
         }
     }
     if out.is_empty() {
@@ -216,14 +150,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn ratings_use_half_stars() {
-        assert_eq!(rating_stars(8.81), "★★★★✬");
-        assert_eq!(rating_section(Some(8.81)).as_deref(), Some("★★★★✬ 8.81"));
-        assert_eq!(rating_section(Some(10.0)).as_deref(), Some("★★★★★ 10"));
-        assert_eq!(rating_section(Some(0.0)).as_deref(), Some("☆☆☆☆☆ 0"));
-    }
-
-    #[test]
     fn infos_join_with_a_dot() {
         assert_eq!(
             info_line(&[Some("Manhua"), Some(" 2019 ")]).as_deref(),
@@ -242,10 +168,9 @@ mod tests {
     #[test]
     fn sections_are_separated_by_blank_lines() {
         let built = build(vec![
-            Section::Rating(rating_section(Some(8.81))),
             Section::Inline(info_line(&[Some("Manhua"), Some("2019")])),
             Section::Block(Some("Text".to_owned())),
         ]);
-        assert_eq!(built.as_deref(), Some("★★★★✬ 8.81\nManhua · 2019\n\nText"));
+        assert_eq!(built.as_deref(), Some("Manhua · 2019\n\nText"));
     }
 }

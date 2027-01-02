@@ -8,10 +8,6 @@ use serde_json::Map;
 const STATUS_UNKNOWN: i32 = 0;
 const STATUS_ONGOING: i32 = 1;
 const STATUS_COMPLETED: i32 = 2;
-const ALT_TITLES_LABEL: &str = "Tên khác";
-const DOUJINSHI_LABEL: &str = "Doujinshi";
-const CHARACTER_LABEL: &str = "Nhân vật";
-const TRANSLATOR_LABEL: &str = "Dịch giả";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -192,7 +188,7 @@ impl MangaDetailsDto {
                     })
             })
             .collect(),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genre: None,
             status: match (self.user_status, self.status) {
                 (Some(1), _) | (_, Some(2)) => STATUS_COMPLETED,
                 (_, Some(3)) => 6,
@@ -211,18 +207,6 @@ impl MangaDetailsDto {
         if let Some(description) = &self.description {
             markdown.description_text(description);
         }
-        markdown.field(DOUJINSHI_LABEL, Some(&joined(&self.doujinshi_names)));
-        markdown.field(CHARACTER_LABEL, Some(&joined(&self.character_names)));
-        markdown.field(TRANSLATOR_LABEL, Some(&joined(&self.translator_names)));
-        let titles: Vec<String> = self
-            .alternate_title
-            .as_deref()
-            .unwrap_or_default()
-            .split('|')
-            .filter(|title| title.trim() != self.title)
-            .map(str::to_owned)
-            .collect();
-        markdown.alt_titles(&titles, ALT_TITLES_LABEL);
         markdown.build()
     }
 }
@@ -272,7 +256,12 @@ impl ChapterDto {
                 views: self.view_number,
                 likes: self.like_number,
             },
-            chapter_number: -1.0,
+            #[expect(
+                clippy::as_conversions,
+                clippy::cast_possible_truncation,
+                reason = "SChapter.chapter_number is f32"
+            )]
+            chapter_number: self.chapter_number.map_or(-1.0, |n| n as f32),
             scanlator: None,
             date_upload: self.published_at.unwrap_or(0),
             memo: Map::new(),
@@ -358,9 +347,7 @@ mod tests {
             code: None,
             user_status: None,
         };
-        let markdown = details.markdown().expect("markdown");
-        assert!(markdown.contains("Tên khác"));
-        assert!(markdown.contains('B'));
-        assert!(!markdown.contains("- A"));
+        let manga = details.to_smanga("slug", &HashMap::new());
+        assert_eq!(manga.alt_titles, vec!["B".to_owned()]);
     }
 }

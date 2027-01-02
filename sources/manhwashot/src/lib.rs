@@ -126,41 +126,23 @@ impl MangaDetailsDto {
             _ => 0,
         };
         let mut md = ext_common::markdown::MarkdownDescription::default();
-        if self.rating.avg > 0.0 {
-            let clamped = f64::from(self.rating.avg).clamp(0.0, 5.0);
-            let mut stars = String::new();
-            for i in 0..5u8 {
-                let rem = clamped - f64::from(i);
-                if rem >= 0.75 {
-                    stars.push('★');
-                } else if rem >= 0.25 {
-                    stars.push('✬');
-                } else {
-                    stars.push('☆');
-                }
-            }
-            let num = format!("{:.2}", self.rating.avg);
-            let num = num.trim_end_matches('0').trim_end_matches('.');
-            md.info(&format!("{stars} {num}"));
-        }
         if let Some(desc) = &self.m.description {
             md.description_text(desc);
         }
-        if let Some(alts) = &self.m.alt_titles {
-            let list: Vec<String> = alts
-                .split(',')
-                .map(|s| s.trim().to_owned())
-                .filter(|s| !s.is_empty())
-                .collect();
-            if !list.is_empty() {
-                md.alt_titles(&list, "Títulos alternativos");
-            }
-        }
+        let alt_titles: Vec<String> = self
+            .m
+            .alt_titles
+            .iter()
+            .flat_map(|s| s.split(','))
+            .map(|s| s.trim().to_owned())
+            .filter(|s| !s.is_empty())
+            .collect();
         SManga {
             url: format!("/manga/{}/", self.m.slug),
             title: Some(self.m.title.clone()),
             thumbnail_url: Some(self.m.cover.clone()),
-            genre: (!genres.is_empty()).then(|| genres.join(", ")),
+            genre: None,
+            genres,
             status,
             original_language: self
                 .m
@@ -168,13 +150,7 @@ impl MangaDetailsDto {
                 .as_deref()
                 .and_then(ext_common::metadata::comic_type_language)
                 .map(str::to_owned),
-            alt_titles: self
-                .m
-                .alt_titles
-                .iter()
-                .flat_map(|s| s.split(','))
-                .map(str::to_owned)
-                .collect(),
+            alt_titles,
             rating: ext_common::metadata::rating_from_scale(f64::from(self.rating.avg), 5.0, None),
             description: md.build(),
             initialized: true,
@@ -347,7 +323,7 @@ impl Manhwashot {
             key: Some(PREF_SHOW_LOCKED.to_owned()),
             title: Some("Mostrar capítulos bloqueados".to_owned()),
             summary: Some(
-                "Muestra con 🔒 los capítulos para usuarios registrados o VIP. Se abren tras iniciar sesión en WebView con una cuenta que pueda leerlos."
+                "Muestra los capítulos para usuarios registrados o VIP. Se abren tras iniciar sesión en WebView con una cuenta que pueda leerlos."
                     .to_owned(),
             ),
             visible: true,

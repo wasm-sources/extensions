@@ -295,60 +295,6 @@ fn parse_count(text: &str) -> Option<i64> {
     Some((parsed * multiplier).round() as i64)
 }
 
-fn metrics(doc: &Html) -> Result<Vec<String>, SourceError> {
-    let mut desc = Vec::new();
-    if let Some(metrics) = doc
-        .select(&css("#mangaRating")?)
-        .next()
-        .and_then(|e| e.parent())
-        .and_then(ElementRef::wrap)
-    {
-        let get = |s: &str| -> Option<String> {
-            css(s)
-                .ok()
-                .and_then(|sel| metrics.select(&sel).next().map(txt))
-        };
-        if let (Some(rate), Some(count)) = (
-            get("#mangaRating .rating__current"),
-            get("#mangaRating .rating__count"),
-        ) {
-            let value = rate.parse::<f64>().unwrap_or(0.);
-            if value > 0. {
-                let stars = (0..5)
-                    .map(|i| {
-                        if value >= f64::from(i) + 0.75 {
-                            '★'
-                        } else if value >= f64::from(i) + 0.25 {
-                            '✬'
-                        } else {
-                            '☆'
-                        }
-                    })
-                    .collect::<String>();
-                let count = count.parse::<i32>().unwrap_or(0);
-                desc.push(format!(
-                    "Rating: {stars} {rate}{}",
-                    if count > 0 {
-                        format!(" ({count})")
-                    } else {
-                        String::new()
-                    }
-                ));
-            }
-        }
-        for (label, sel) in [
-            ("Views", ".fa-eye + span"),
-            ("Comments", ".fa-comments + span"),
-            ("Bookmarks", ".w-5.h-5 + span"),
-        ] {
-            if let Some(v) = get(sel) {
-                desc.push(format!("{label}: {v}"));
-            }
-        }
-    }
-    Ok(desc)
-}
-#[expect(clippy::too_many_lines, reason = "extracts all manga detail fields")]
 fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceError> {
     let first = |s: &str| -> Result<Option<String>, SourceError> {
         Ok(doc.select(&css(s)?).next().map(txt))
@@ -369,7 +315,7 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
     };
     manga.artist = Some(field("Artist:")?.join(", "));
     manga.author = Some(field("Author:")?.join(", "));
-    let mut desc = metrics(doc)?;
+    let mut description = String::new();
     if let Some(metrics_el) = doc
         .select(&css("#mangaRating")?)
         .next()
@@ -395,6 +341,10 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
             followers: get(".w-5.h-5 + span").as_deref().and_then(parse_count),
             ..Default::default()
         };
+        if let Some(comments) = get(".fa-comments + span") {
+            description.push_str("Comments: ");
+            description.push_str(&comments);
+        }
     }
     let publishers = field("Publisher:")?;
     if !publishers.is_empty() {
@@ -403,14 +353,11 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         } else {
             "Publisher"
         };
-        let joined = publishers.join(", ");
-        desc.push(format!("{label}: {joined}"));
         manga.extra_info = vec![ext_common::api::ExtraInfo {
             label: label.to_owned(),
-            value: joined,
+            value: publishers.join(", "),
         }];
     }
-    let mut description = desc.join("\n");
     if let Some(v) = first("#mangaDesc > .manga-desc__content")? {
         if !description.is_empty() {
             description.push_str("\n\n");
@@ -423,16 +370,6 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
             .map(|x| x.trim().to_owned())
             .filter(|x| !x.is_empty())
             .collect();
-        if !description.is_empty() {
-            description.push_str("\n\n");
-        }
-        description.push_str("Alternative titles:\n");
-        description.push_str(
-            &v.split('|')
-                .map(|x| format!("- {}", x.trim()))
-                .collect::<Vec<_>>()
-                .join("\n"),
-        );
     }
     manga.description = Some(description);
     let mut genres = doc
@@ -440,7 +377,7 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
         .map(txt)
         .collect::<Vec<_>>();
     genres.extend(field("Tags:")?);
-    manga.genre = Some(genres.join(", "));
+    manga.genres = genres;
     manga.status = match doc
         .select(&css("#mangaSummary .manga-status")?)
         .next()
@@ -448,9 +385,9 @@ fn details(doc: &Html, base: &Url, mut manga: SManga) -> Result<SManga, SourceEr
     {
         Some("ongoing") => 1,
         Some("completed") => 2,
-        Some("canceled") => 4,
-        Some("on-hold") => 3,
-        Some("incomplete") => 5,
+        Some("canceled") => 5,
+        Some("on-hold") => 6,
+        Some("incomplete") => 4,
         _ => 0,
     };
     manga.thumbnail_url = doc

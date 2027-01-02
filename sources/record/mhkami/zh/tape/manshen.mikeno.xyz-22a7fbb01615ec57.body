@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html class="fixed-auto" lang="zh-cn">
+<head><meta name="km-visibility-scope" data-login="0" data-uid="0" data-version="4-42"><script src="/static/mhkami-ink/visibility-ui.490102fd8050.js"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="Content-Language" content="zh-CN" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="renderer" content="webkit" />
+    <title>热门连载漫画更新一目了然-漫神</title>
+    <meta name="keywords" content="" />
+    <meta name="description" itemprop="description" content="漫神提供最热门连载漫画更新表，找漫画就上漫神" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="applicable-device" content="mobile" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <script>top.location != location && (top.location = location.href), function(i, e) {function t() {var e = o.getBoundingClientRect().width;540 < e / s && (e = 540 * s);var t = e / 10;o.style.fontSize = t + "px", m.rem = i.rem = t}var a, n = i.document, o = n.documentElement, r = n.querySelector('meta[name="viewport"]'), l = n.querySelector('meta[name="flexible"]'), s = 0, d = 0, m = e.flexible || (e.flexible = {});if (r) {console.warn("将根据已有的meta标签来设置缩放比例");var c = r.getAttribute("content").match(/initial\-scale=([\d\.]+)/);c && (d = parseFloat(c[1]), s = parseInt(1 / d))} else if (l) {var p = l.getAttribute("content");if (p) {var u = p.match(/initial\-dpr=([\d\.]+)/), f = p.match(/maximum\-dpr=([\d\.]+)/);u && (s = parseFloat(u[1]), d = parseFloat((1 / s).toFixed(2))), f && (s = parseFloat(f[1]), d = parseFloat((1 / s).toFixed(2)))}}if (!s && !d) {var h = (i.navigator.appVersion.match(/android/gi), i.navigator.appVersion.match(/iphone/gi)), v = i.devicePixelRatio;d = 1 / (s = h ? 3 <= v && (!s || 3 <= s) ? 3 : 2 <= v && (!s || 2 <= s) ? 2 : 1 : 1)}if (o.setAttribute("data-dpr", s), !r) if ((r = n.createElement("meta")).setAttribute("name", "viewport"), r.setAttribute("content", "initial-scale=" + d + ", maximum-scale=" + d + ", minimum-scale=" + d + ", user-scalable=no"), o.firstElementChild) o.firstElementChild.appendChild(r); else {var b = n.createElement("div");b.appendChild(r), n.write(b.innerHTML)}i.addEventListener("resize", function() {clearTimeout(a), a = setTimeout(t, 300)}, !1), i.addEventListener("pageshow", function(e) {e.persisted && (clearTimeout(a), a = setTimeout(t, 300))}, !1), "complete" === n.readyState ? n.body.style.fontSize = 12 * s + "px": n.addEventListener("DOMContentLoaded", function() {n.body.style.fontSize = 12 * s + "px"}, !1), t(), m.dpr = i.dpr = s, m.refreshRem = t, m.rem2px = function(e) {var t = parseFloat(e) * this.rem;return "string" == typeof e && e.match(/rem$/) && (t += "px"), t}, m.px2rem = function(e) {var t = parseFloat(e) / this.rem;return "string" == typeof e && e.match(/px$/) && (t += "rem"), t}} (window, window.lib || (window.lib = {})), window.shareConf = null</script>
+<link href="/static/shipman_m/css/vendor.css?v=1680982218" rel="stylesheet" />
+<script>var KIMICMS={islogin:"0",uid:"0"};</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?f1b6d7d9bb6305a3671545b693cbab40";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+<!---->
+<!--<script type='text/javascript' src='//outrepublicanshelf.com/6f/96/17/6f961789dae9e5c134e4a71bf7e964f0.js'></script>-->
+<!---->
+<!-- css-guard-v1 样式加载自检：CSS 没生效时自动重试，重试失败则提示用户换线路。必须内联，外链文件会跟 CSS 一起挂掉。 -->
+<script>(function () {
+'use strict';
+if (window.__cssGuardRan) return;
+window.__cssGuardRan = 1;
+var MAX_RETRY = 2;          // 重试次数。失败率只有 0.0x%，重试一次基本就成
+var CHECK_DELAY = 1200;     // 首次检查的延迟，给 CSS 一点加载时间
+var SWITCH_KEY = '_ln_try'; // 记在 sessionStorage，防止在几个域名之间来回跳
+var retried = 0;
+var barShown = false;
+function linkOk(link) {
+var sh;
+try { sh = link.sheet; } catch (e) { return true; }
+if (!sh) return false;
+try {
+return !!(sh.cssRules && sh.cssRules.length);
+} catch (e) {
+return true;
+}
+}
+function ownLinks() {
+var links = document.querySelectorAll('link[rel~="stylesheet"]');
+var out = [];
+for (var i = 0; i < links.length; i++) {
+var href = links[i].getAttribute('href') || '';
+if (!href || href.charAt(0) === '#' || href.indexOf('data:') === 0) continue;
+out.push(links[i]);
+}
+return out;
+}
+function findBroken() {
+var all = ownLinks();
+var bad = [];
+for (var i = 0; i < all.length; i++) {
+if (!linkOk(all[i])) bad.push(all[i]);
+}
+return { all: all, bad: bad };
+}
+function reload(bad, done) {
+var left = bad.length;
+if (!left) return done();
+for (var i = 0; i < bad.length; i++) {
+(function (old) {
+var el = document.createElement('link');
+el.rel = 'stylesheet';
+var base = (old.getAttribute('href') || '').split('?')[0];
+el.href = base + '?_r=' + Date.now() + '-' + Math.floor(Math.random() * 1e4);
+el.onload = el.onerror = function () { if (--left === 0) done(); };
+(document.head || document.documentElement).appendChild(el);
+})(bad[i]);
+}
+setTimeout(function () { if (left > 0) { left = 0; done(); } }, 8000);
+}
+function el(tag, css, text) {
+var e = document.createElement(tag);
+if (css) e.setAttribute('style', css);
+if (text) e.textContent = text;
+return e;
+}
+function showBar() {
+if (barShown) return;
+barShown = true;
+var bar = el('div',
+'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#222;color:#fff;' +
+'font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
+'padding:12px 14px;box-shadow:0 -2px 12px rgba(0,0,0,.3)');
+bar.appendChild(el('div', 'margin-bottom:8px', '页面样式没有加载成功，显示会比较乱。'));
+bar.appendChild(el('div', 'margin-bottom:10px;font-size:12px;color:#bbb',
+'这不是账号问题，多为网络中断。重新加载通常就能恢复。'));
+var row = el('div', 'display:flex;gap:8px;flex-wrap:wrap');
+var btnCss = 'flex:1 1 auto;min-width:110px;border:0;border-radius:999px;padding:9px 14px;' +
+'font-size:14px;font-weight:600';
+var b1 = el('button', btnCss + ';background:#ff5f8f;color:#fff', '重新加载');
+b1.type = 'button';
+b1.onclick = function () { location.reload(); };
+var b3 = el('button', btnCss + ';background:transparent;color:#999;flex:0 0 auto;min-width:56px', '忽略');
+b3.type = 'button';
+b3.onclick = function () { if (bar.parentNode) bar.parentNode.removeChild(bar); };
+row.appendChild(b1);
+row.appendChild(b3);
+bar.appendChild(row);
+(document.body || document.documentElement).appendChild(bar);
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var n = 0;
+for (var i = 0; i < list.length; i++) if (list[i] && list[i] !== here) n++;
+if (!n) return;
+var b2 = el('button', btnCss + ';background:#444;color:#fff', '换条线路');
+b2.type = 'button';
+b2.onclick = function () { switchLine(b2); };
+row.insertBefore(b2, b3);
+});
+}
+function xhrJson(url, ms, cb) {
+var x = new XMLHttpRequest();
+var done = false;
+x.open('GET', url, true);
+x.timeout = ms;
+x.onreadystatechange = function () {
+if (x.readyState !== 4 || done) return;
+done = true;
+if (x.status < 200 || x.status >= 300) return cb(null);
+try { cb(JSON.parse(x.responseText)); } catch (e) { cb(null); }
+};
+x.ontimeout = x.onerror = function () { if (!done) { done = true; cb(null); } };
+try { x.send(); } catch (e) { cb(null); }
+}
+function switchLine(btn) {
+btn.disabled = true;
+btn.textContent = '正在找可用线路…';
+var tried = [];
+try { tried = JSON.parse(sessionStorage.getItem(SWITCH_KEY) || '[]'); } catch (e) { tried = []; }
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var cand = [];
+for (var i = 0; i < list.length; i++) {
+var o;
+try {
+    var raw = list[i];
+    if (typeof raw !== 'string' || !/^https:\/\//i.test(raw) || /[\\\x00-\x20\x7f]/.test(raw)) continue;
+    var line = new window.URL(raw);
+    if (line.protocol !== 'https:' || !line.origin || !line.hostname || line.username || line.password ||
+        line.pathname !== '/' || line.search || line.hash) continue;
+    o = line.origin;
+} catch (e) { continue; }
+if (!o || o === here) continue;
+if (tried.indexOf(o) >= 0) continue;   // 试过的不再试，防止来回跳
+cand.push(o);
+}
+if (!cand.length) {
+btn.disabled = false;
+btn.textContent = '没有可用线路';
+return;
+}
+probe(cand, 0);
+function probe(arr, i) {
+if (i >= arr.length || i >= 6) {   // 最多探 6 个，别让用户等太久
+btn.disabled = false;
+btn.textContent = '线路都不通，请稍后重试';
+return;
+}
+var target = arr[i];
+btn.textContent = '正在检测线路 ' + (i + 1) + '/' + Math.min(arr.length, 6) + '…';
+xhrJson(target + '/api/app/index/ping', 6000, function (r) {
+if (!r || r.code !== 0) return probe(arr, i + 1);
+tried.push(target);
+try { sessionStorage.setItem(SWITCH_KEY, JSON.stringify(tried)); } catch (e) {}
+location.href = target + location.pathname + location.search;
+});
+}
+});
+}
+function run() {
+var r = findBroken();
+if (!r.bad.length) return;
+if (retried < MAX_RETRY) {
+retried++;
+reload(r.bad, function () { setTimeout(run, 400); });
+return;
+}
+if (r.bad.length >= r.all.length) showBar();
+}
+function boot() { setTimeout(run, CHECK_DELAY); }
+if (document.readyState === 'complete' || document.readyState === 'interactive') boot();
+else document.addEventListener('DOMContentLoaded', boot);
+window.addEventListener('load', function () { setTimeout(run, 600); });
+})();</script>
+<style id="mk-anti-fouo">/* MHKAMI_ANTI_FOUO_V1 */html.mk-booting{background:#f2eee7}html.mk-booting.mk-pg-reader{background:#0c0b0a}html.mk-booting.mk-booting.mk-booting.mk-booting body,html.mk-booting.mk-booting.mk-booting.mk-booting body *{visibility:hidden!important}</style><script>(function(){var r=document.documentElement;r.classList.add("mk-skin");r.classList.add("mk-booting");var u=function(){r.classList.remove("mk-booting");};window.__mkReveal=u;setTimeout(u,5000);window.addEventListener("pageshow",u);})();</script><meta name="mk-site" content="漫神" /><meta name="mk-recent" content="/historylist.html" /><link rel="stylesheet" href="/static/mhkami-ink/skin.css?v=1797393124" /><script defer src="/static/mhkami-ink/skin.js?v=1797393124"></script><meta name="theme-color" content="#14120F" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="漫神" />
+
+<link rel="manifest" href="/manifest.webmanifest?v=1795870237" />
+<link rel="apple-touch-icon" sizes="180x180" href="/static/mhkami-ink/pwa/apple-touch-icon.png?v=1795585482" /><script>window.KIMICMS=window.KIMICMS||{};window.KIMICMS.isvip="0";(function(){var m=document.querySelector('meta[name="viewport"]');if(m){var c=m.getAttribute('content')||'';if(c.indexOf('viewport-fit=cover')<0)m.setAttribute('content',c+', viewport-fit=cover');}})();</script>
+<link rel="stylesheet" href="/static/mhkami-ink/pwa.css?v=1796213456" /><script defer src="/static/mhkami-ink/pwa.js?v=26121721"></script>    <link href="/static/shipman_m/css/update.css" rel="stylesheet" />
+</head>
+<body class="fixed-full fixed-header fixed-footer">
+<section class="view-port view-flex">
+    <div id="J_updateHeader" class="view-header swiper-container gallery-thumbs date-bar">
+        <ul class="swiper-wrapper bar-list">
+                            <li class="swiper-slide "><a href="/update/1.html"><span class="date-item">周一</span></a></li>
+                            <li class="swiper-slide "><a href="/update/2.html"><span class="date-item">周二</span></a></li>
+                            <li class="swiper-slide "><a href="/update/3.html"><span class="date-item">周三</span></a></li>
+                            <li class="swiper-slide "><a href="/update/4.html"><span class="date-item">周四</span></a></li>
+                            <li class="swiper-slide active"><a href="/update/5.html"><span class="date-item">周五</span></a></li>
+                            <li class="swiper-slide "><a href="/update/6.html"><span class="date-item">周六</span></a></li>
+                            <li class="swiper-slide "><a href="/update/7.html"><span class="date-item">周日</span></a></li>
+                    </ul>
+    </div>
+    <article class="view-body">
+        <div class="swiper-container update-body">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <ul class="update-list col3">
+                                                <li class="item comic-item">
+                            <a href="/book/70486/" title="津津乐学姐是前女友~,津津乐学姐是前女友~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jjlxjsqny/1785222138.jpg.328x422.jpg" alt="津津乐学姐是前女友~,津津乐学姐是前女友~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jjlxjsqny/1785222138.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027年新年贺图</span>
+                                </div>
+                                <p class="title">津津乐学姐是前女友~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72531/" title="尽是兽人的异世界转生~,尽是兽人的异世界转生~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jinshishourendeyishijiezhuansheng/1795715015.jpg.328x422.jpg" alt="尽是兽人的异世界转生~,尽是兽人的异世界转生~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jinshishourendeyishijiezhuansheng/1795715015.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027年新年贺图</span>
+                                </div>
+                                <p class="title">尽是兽人的异世界转生~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/63975/" title="机动战士高达Eight~,机动战士高达Eight~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jidongzhanshigaodaeight/1750870422.jpg.328x422.jpg" alt="机动战士高达Eight~,机动战士高达Eight~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jidongzhanshigaodaeight/1750870422.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第10话</span>
+                                </div>
+                                <p class="title">机动战士高达Eight~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/63920/" title="欢迎来到难攻不落的魔王城~,欢迎来到难攻不落的魔王城~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/huanyinglaidaonangongbuluodemowangcheng/1749747746.jpg.328x422.jpg" alt="欢迎来到难攻不落的魔王城~,欢迎来到难攻不落的魔王城~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/huanyinglaidaonangongbuluodemowangcheng/1749747746.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第07话机翻</span>
+                                </div>
+                                <p class="title">欢迎来到难攻不落的魔王城~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67960/" title="公爵家溺爱的冒牌幼女~,公爵家溺爱的冒牌幼女~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/gongjuejialiaidemaopaiyounv/1773057674.jpg.328x422.jpg" alt="公爵家溺爱的冒牌幼女~,公爵家溺爱的冒牌幼女~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/gongjuejialiaidemaopaiyounv/1773057674.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第43话</span>
+                                </div>
+                                <p class="title">公爵家溺爱的冒牌幼女~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68339/" title="恶魔纹章 MFC~,恶魔纹章 MFC~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/emowenzhangmfc/1774793958.jpg.328x422.jpg" alt="恶魔纹章 MFC~,恶魔纹章 MFC~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/emowenzhangmfc/1774793958.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">机翻28话</span>
+                                </div>
+                                <p class="title">恶魔纹章 MFC~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72676/" title="广播大流行~,广播大流行~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guangbodaliuxing/1796495431.jpg.328x422.jpg" alt="广播大流行~,广播大流行~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guangbodaliuxing/1796495431.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027年新年贺图</span>
+                                </div>
+                                <p class="title">广播大流行~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72699/" title="恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～~,恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/eyqjbjjqldjgwlhdyldsjxgwlddjycwsrwmb/1796668419.jpg.328x422.jpg" alt="恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～~,恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/eyqjbjjqldjgwlhdyldsjxgwlddjycwsrwmb/1796668419.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第02话</span>
+                                </div>
+                                <p class="title">恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/46413/" title="超喜欢祥凤提督的舰娘漫画~,超喜欢祥凤提督的舰娘漫画~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chaoxihuanxiangfentidudejianniangmanhua/1669732304.jpg.328x422.jpg" alt="超喜欢祥凤提督的舰娘漫画~,超喜欢祥凤提督的舰娘漫画~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chaoxihuanxiangfentidudejianniangmanhua/1669732304.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第699话</span>
+                                </div>
+                                <p class="title">超喜欢祥凤提督的舰娘漫画~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/12269/" title="比解谜还刺激~,比解谜还刺激~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bijiemihaiciji/af5963ba-8d7c-11eb-b267-00163e0ca5bd.jpg" alt="比解谜还刺激~,比解谜还刺激~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bijiemihaiciji/af5963ba-8d7c-11eb-b267-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第12话</span>
+                                </div>
+                                <p class="title">比解谜还刺激~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72813/" title="Outdays 暴走时光~,Outdays 暴走时光~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/outdaysbaozoushiguang/1797260570.jpg.328x422.jpg" alt="Outdays 暴走时光~,Outdays 暴走时光~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/outdaysbaozoushiguang/1797260570.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">机翻12话</span>
+                                </div>
+                                <p class="title">Outdays 暴走时光~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/49026/" title="爱寐七公主~,爱寐七公主~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/aimeiqigongzhu/1680542636.jpg.328x422.jpg" alt="爱寐七公主~,爱寐七公主~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/aimeiqigongzhu/1680542636.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第125话</span>
+                                </div>
+                                <p class="title">爱寐七公主~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/63325/" title="坎公骑冠剑日服官方四格漫画~,坎公骑冠剑日服官方四格漫画~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/kangongqiguanjianrifuguanfangsigemanhua/1746213100.jpg.328x422.jpg" alt="坎公骑冠剑日服官方四格漫画~,坎公骑冠剑日服官方四格漫画~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/kangongqiguanjianrifuguanfangsigemanhua/1746213100.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第235话</span>
+                                </div>
+                                <p class="title">坎公骑冠剑日服官方四格漫画~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/7471/" title="电锯人~,电锯人~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/dianjuren/259f77e0-f526-11e8-b542-00163e0ca5bd.jpg" alt="电锯人~,电锯人~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/dianjuren/259f77e0-f526-11e8-b542-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第40话[全彩]</span>
+                                </div>
+                                <p class="title">电锯人~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/11314/" title="超人X~,超人X~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chaorenx/1614037c-b234-11eb-9912-00163e0ca5bd.jpg" alt="超人X~,超人X~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chaorenx/1614037c-b234-11eb-9912-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第05卷</span>
+                                </div>
+                                <p class="title">超人X~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/53511/" title="蓝色监狱~,蓝色监狱~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bluelock/1651116296.jpg.328x422.jpg" alt="蓝色监狱~,蓝色监狱~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bluelock/1651116296.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">蓝色监狱~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/8462/" title="火影忍者~,火影忍者~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/huoyingrenzhe/46ca9e1b-c94b-11e8-88b7-024352452ce0.jpg" alt="火影忍者~,火影忍者~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/huoyingrenzhe/46ca9e1b-c94b-11e8-88b7-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">在之书：特别番外篇</span>
+                                </div>
+                                <p class="title">火影忍者~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/9119/" title="虽然我是不完美恶女~,虽然我是不完美恶女~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/suiranwoshibuwanmeienv/9e319ca4-4a8f-11eb-b48b-00163e0ca5bd.jpg" alt="虽然我是不完美恶女~,虽然我是不完美恶女~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/suiranwoshibuwanmeienv/9e319ca4-4a8f-11eb-b48b-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第3卷</span>
+                                </div>
+                                <p class="title">虽然我是不完美恶女~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/8905/" title="明日酱的水手服~,明日酱的水手服~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mingrijiangdeshuishoufu/98909461-dd2d-11e9-94c3-024352452ce0.jpg" alt="明日酱的水手服~,明日酱的水手服~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mingrijiangdeshuishoufu/98909461-dd2d-11e9-94c3-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">明日酱的水手服~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/69362/" title="掉进怪谈世界后也得上班啊~,掉进怪谈世界后也得上班啊~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/diaojinguaitanshijiehouyedeshangbana/1779685302.jpg.328x422.jpg" alt="掉进怪谈世界后也得上班啊~,掉进怪谈世界后也得上班啊~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/diaojinguaitanshijiehouyedeshangbana/1779685302.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第44话第一季完结</span>
+                                </div>
+                                <p class="title">掉进怪谈世界后也得上班啊~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/48961/" title="8月31日的长夏~,8月31日的长夏~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/8yue31ridechangxia/1680283231.jpg.328x422.jpg" alt="8月31日的长夏~,8月31日的长夏~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/8yue31ridechangxia/1680283231.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第110话</span>
+                                </div>
+                                <p class="title">8月31日的长夏~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/7519/" title="Dr.STONE~,Dr.STONE~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/drstone/186d0511-3905-11e9-8ab4-024352452ce0.jpg" alt="Dr.STONE~,Dr.STONE~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/drstone/186d0511-3905-11e9-8ab4-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第27卷</span>
+                                </div>
+                                <p class="title">Dr.STONE~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/13669/" title="如果她的旗帜被折断了~,如果她的旗帜被折断了~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/ruguotadeqizhibeizheduanle/cover.jpg" alt="如果她的旗帜被折断了~,如果她的旗帜被折断了~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/ruguotadeqizhibeizheduanle/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">如果她的旗帜被折断了~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/20900/" title="魔法骑士~,魔法骑士~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mofaqishi/cover.jpg" alt="魔法骑士~,魔法骑士~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mofaqishi/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">魔法骑士~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/26093/" title="集合啦！动物森友会~,集合啦！动物森友会~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jiheladongwusenyouhui/be2c1780-20d9-11eb-8878-00163e0ca5bd.jpg" alt="集合啦！动物森友会~,集合啦！动物森友会~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jiheladongwusenyouhui/be2c1780-20d9-11eb-8878-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">集合啦！动物森友会~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/8575/" title="阴晴不定大哥哥~,阴晴不定大哥哥~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yingqingbudingdagege/cover.jpg" alt="阴晴不定大哥哥~,阴晴不定大哥哥~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yingqingbudingdagege/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">P站08</span>
+                                </div>
+                                <p class="title">阴晴不定大哥哥~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/44117/" title="WIND BREAKER 防风铃~,WIND BREAKER 防风铃~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/windbreaker/1661151248.jpg.328x422.jpg" alt="WIND BREAKER 防风铃~,WIND BREAKER 防风铃~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/windbreaker/1661151248.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">WIND BREAKER 防风铃~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/9649/" title="蓝箱~,蓝箱~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/lanxiang/3590f57c-99f5-11eb-8133-00163e0ca5bd.jpg" alt="蓝箱~,蓝箱~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/lanxiang/3590f57c-99f5-11eb-8133-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">蓝箱~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/18603/" title="菈菈的婚礼~,菈菈的婚礼~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/laladejiehun/96bd34ec-e82b-11e8-a4a5-00163e0ca5bd.jpg" alt="菈菈的婚礼~,菈菈的婚礼~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/laladejiehun/96bd34ec-e82b-11e8-a4a5-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">菈菈的婚礼~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/13280/" title="东京异星人~,东京异星人~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/dongjingaliens/c9531c54-c0f2-11ea-86cb-024352452ce0.jpg" alt="东京异星人~,东京异星人~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/dongjingaliens/c9531c54-c0f2-11ea-86cb-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">东京异星人~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/13704/" title="日常~,日常~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/richang/cover.jpg" alt="日常~,日常~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/richang/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">日常~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/7799/" title="【我推的孩子】~,【我推的孩子】~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wodantuidenvhai/d7107164-7766-11ea-8010-00163e0ca5bd.jpg" alt="【我推的孩子】~,【我推的孩子】~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wodantuidenvhai/d7107164-7766-11ea-8010-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">【我推的孩子】~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/13285/" title="不时说一句俄罗斯语来掩饰害羞的邻桌艾莉同学~,不时说一句俄罗斯语来掩饰害羞的邻桌艾莉同学~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shibushishuoyijueluosiyulaiyanshihaixiudelinzhuoya/ee13892c-6d57-11eb-9dfe-00163e0ca5bd.jpg" alt="不时说一句俄罗斯语来掩饰害羞的邻桌艾莉同学~,不时说一句俄罗斯语来掩饰害羞的邻桌艾莉同学~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shibushishuoyijueluosiyulaiyanshihaixiudelinzhuoya/ee13892c-6d57-11eb-9dfe-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">不时说一句俄罗斯语来掩饰害羞的邻桌艾莉同学~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/7842/" title="药屋少女的呢喃~,药屋少女的呢喃~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yaowushaonvdeninan/f59d5302-6840-11ea-baa2-024352452ce0.jpg" alt="药屋少女的呢喃~,药屋少女的呢喃~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yaowushaonvdeninan/f59d5302-6840-11ea-baa2-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">药屋少女的呢喃~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/22575/" title="动感漫画：神奇☆女侠领衔主演~,动感漫画：神奇☆女侠领衔主演~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/dongganmanhua/cover.jpg" alt="动感漫画：神奇☆女侠领衔主演~,动感漫画：神奇☆女侠领衔主演~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/dongganmanhua/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第49卷</span>
+                                </div>
+                                <p class="title">动感漫画：神奇☆女侠领衔主演~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/7758/" title="我心里危险的东西~,我心里危险的东西~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/woxinzhongdeyeshou/cover.jpg" alt="我心里危险的东西~,我心里危险的东西~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/woxinzhongdeyeshou/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">推特番外22</span>
+                                </div>
+                                <p class="title">我心里危险的东西~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/34941/" title="哆啦A梦~,哆啦A梦~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jiqimao/cover.jpg" alt="哆啦A梦~,哆啦A梦~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jiqimao/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">哆啦A梦~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/8867/" title="JoJo的奇妙冒险~,JoJo的奇妙冒险~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jojo/cover.jpg" alt="JoJo的奇妙冒险~,JoJo的奇妙冒险~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jojo/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">JoJo的奇妙冒险~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71678/" title="深闺公主，绽放于天涯~,深闺公主，绽放于天涯~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shenguishaonvzhanfangyutianya/1790931425.jpg.328x422.jpg" alt="深闺公主，绽放于天涯~,深闺公主，绽放于天涯~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shenguishaonvzhanfangyutianya/1790931425.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第12话</span>
+                                </div>
+                                <p class="title">深闺公主，绽放于天涯~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71683/" title="剧场版魔法少女小圆〈瓦尔普吉斯的回天〉~,剧场版魔法少女小圆〈瓦尔普吉斯的回天〉~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jcbmfsnxywepjsdht/1788768972.jpg.328x422.jpg" alt="剧场版魔法少女小圆〈瓦尔普吉斯的回天〉~,剧场版魔法少女小圆〈瓦尔普吉斯的回天〉~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jcbmfsnxywepjsdht/1788768972.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">剧场版魔法少女小圆〈瓦尔普吉斯的回天〉~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/69260/" title="少女乐队的呐喊~,少女乐队的呐喊~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shaonvyueduidenahan/1769750024.jpg.328x422.jpg" alt="少女乐队的呐喊~,少女乐队的呐喊~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shaonvyueduidenahan/1769750024.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">少女乐队的呐喊~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/8609/" title="加油！同期酱~,加油！同期酱~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jiayoutongqijiang/f0622fd4-733f-11ea-adbb-00163e0ca5bd.jpg" alt="加油！同期酱~,加油！同期酱~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jiayoutongqijiang/f0622fd4-733f-11ea-adbb-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">合作本</span>
+                                </div>
+                                <p class="title">加油！同期酱~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/65353/" title="怪谈少年~,怪谈少年~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guaitanshaonian/1755235237.jpg.328x422.jpg" alt="怪谈少年~,怪谈少年~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guaitanshaonian/1755235237.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">妖之卷</span>
+                                </div>
+                                <p class="title">怪谈少年~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/13892/" title="POP子和PIPI美的日常~,POP子和PIPI美的日常~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/popzihepipimeiderichang/cover.jpg" alt="POP子和PIPI美的日常~,POP子和PIPI美的日常~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/popzihepipimeiderichang/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">POP子和PIPI美的日常~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/7585/" title="怪兽8号~,怪兽8号~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guaishou8hao/82a05d94-c386-11ea-b77d-00163e0ca5bd.jpg" alt="怪兽8号~,怪兽8号~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guaishou8hao/82a05d94-c386-11ea-b77d-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">怪兽8号~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67589/" title="超时空辉夜姬！~,超时空辉夜姬！~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chaoshikonghuiyeji/1767940089.jpg.328x422.jpg" alt="超时空辉夜姬！~,超时空辉夜姬！~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chaoshikonghuiyeji/1767940089.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">超时空辉夜姬！~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/11145/" title="舞冰的祈愿~,舞冰的祈愿~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wubingdeqiyuan/910f0cae-e627-11ea-a215-00163e0ca5bd.jpg" alt="舞冰的祈愿~,舞冰的祈愿~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wubingdeqiyuan/910f0cae-e627-11ea-a215-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">舞冰的祈愿~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/25552/" title="魔法使之夜~,魔法使之夜~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mofashizhiye/cover.jpg" alt="魔法使之夜~,魔法使之夜~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mofashizhiye/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">魔法使之夜~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/37523/" title="章鱼噼的原罪~,章鱼噼的原罪~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zhangyupideyuanzui/b6e2b0e7-59c8-11ec-ab6a-024352452ce0.jpg" alt="章鱼噼的原罪~,章鱼噼的原罪~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zhangyupideyuanzui/b6e2b0e7-59c8-11ec-ab6a-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">2027新年贺图</span>
+                                </div>
+                                <p class="title">章鱼噼的原罪~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68552/" title="战利品千金谢丽尔试图笼络想要杀死她的丈夫~,战利品千金谢丽尔试图笼络想要杀死她的丈夫~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zlpqjxlestllxysstdzf/1775575136.jpg.328x422.jpg" alt="战利品千金谢丽尔试图笼络想要杀死她的丈夫~,战利品千金谢丽尔试图笼络想要杀死她的丈夫~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zlpqjxlestllxysstdzf/1775575136.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第05话</span>
+                                </div>
+                                <p class="title">战利品千金谢丽尔试图笼络想要杀死她的丈夫~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/61627/" title="在首选女友身边找到的天铃同学~,在首选女友身边找到的天铃同学~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zaishouxuannvyoushenbianzhaodaotianlingtongxue/1737739798.jpg.328x422.jpg" alt="在首选女友身边找到的天铃同学~,在首选女友身边找到的天铃同学~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zaishouxuannvyoushenbianzhaodaotianlingtongxue/1737739798.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">02卷番外</span>
+                                </div>
+                                <p class="title">在首选女友身边找到的天铃同学~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/11997/" title="夏目与枣~,夏目与枣~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xiamuhezao/e8253964-8533-11ea-8ef3-00163e0ca5bd.jpg" alt="夏目与枣~,夏目与枣~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xiamuhezao/e8253964-8533-11ea-8ef3-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">连载39.1话</span>
+                                </div>
+                                <p class="title">夏目与枣~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67996/" title="越陷越深的义姐弟恋爱故事~,越陷越深的义姐弟恋爱故事~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yuexianyueshendeyijiedilianaigushi/1771078153.jpg.328x422.jpg" alt="越陷越深的义姐弟恋爱故事~,越陷越深的义姐弟恋爱故事~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yuexianyueshendeyijiedilianaigushi/1771078153.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第13话</span>
+                                </div>
+                                <p class="title">越陷越深的义姐弟恋爱故事~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73416/" title="明治假夫妻原来是双向暗恋~,明治假夫妻原来是双向暗恋~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mingzhijiafuqiyuanlaishishuangxianganlian/1798785048.jpg.328x422.jpg" alt="明治假夫妻原来是双向暗恋~,明治假夫妻原来是双向暗恋~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mingzhijiafuqiyuanlaishishuangxianganlian/1798785048.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第01话</span>
+                                </div>
+                                <p class="title">明治假夫妻原来是双向暗恋~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73417/" title="DOCTOR・ERI~,DOCTOR・ERI~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/doctoreri/1798784690.jpg.328x422.jpg" alt="DOCTOR・ERI~,DOCTOR・ERI~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/doctoreri/1798784690.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">短篇</span>
+                                </div>
+                                <p class="title">DOCTOR・ERI~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70791/" title="夕凛的忠犬君~,夕凛的忠犬君~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xilingjiang/1786945975.jpg.328x422.jpg" alt="夕凛的忠犬君~,夕凛的忠犬君~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xilingjiang/1786945975.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第3.1话</span>
+                                </div>
+                                <p class="title">夕凛的忠犬君~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/18025/" title="双人solo野营~,双人solo野营~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shuangrensoloyeying/ee745088-ff24-11e9-8b23-00163e0ca5bd.jpg" alt="双人solo野营~,双人solo野营~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shuangrensoloyeying/ee745088-ff24-11e9-8b23-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第170话</span>
+                                </div>
+                                <p class="title">双人solo野营~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70711/" title="能听到心声的她的故事~,能听到心声的她的故事~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/nengtingdaoxinshengdetadegushi/1786427041.jpg.328x422.jpg" alt="能听到心声的她的故事~,能听到心声的她的故事~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/nengtingdaoxinshengdetadegushi/1786427041.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第20话</span>
+                                </div>
+                                <p class="title">能听到心声的她的故事~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70795/" title="那样的、14岁。~,那样的、14岁。~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/nayangde14sui/1786981811.png.328x422.jpg" alt="那样的、14岁。~,那样的、14岁。~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/nayangde14sui/1786981811.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第24话</span>
+                                </div>
+                                <p class="title">那样的、14岁。~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71557/" title="我永远不会忘记 灿烂一瞬间的妳~,我永远不会忘记 灿烂一瞬间的妳~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wyybhwjclysjdn/1789194250.jpg.328x422.jpg" alt="我永远不会忘记 灿烂一瞬间的妳~,我永远不会忘记 灿烂一瞬间的妳~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wyybhwjclysjdn/1789194250.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第5.1话</span>
+                                </div>
+                                <p class="title">我永远不会忘记 灿烂一瞬间的妳~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/65288/" title="恶女之花在美丽野兽的爱中绽放~,恶女之花在美丽野兽的爱中绽放~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/envzhihuazaimeiliyeshoudeaizhongzhanfang/1754889781.png.328x422.jpg" alt="恶女之花在美丽野兽的爱中绽放~,恶女之花在美丽野兽的爱中绽放~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/envzhihuazaimeiliyeshoudeaizhongzhanfang/1754889781.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第10话</span>
+                                </div>
+                                <p class="title">恶女之花在美丽野兽的爱中绽放~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72516/" title="明明只是在看N站而已~,明明只是在看N站而已~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mingmingzhishizaikannzhaneryi/1795758644.jpg.328x422.jpg" alt="明明只是在看N站而已~,明明只是在看N站而已~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mingmingzhishizaikannzhaneryi/1795758644.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第02话</span>
+                                </div>
+                                <p class="title">明明只是在看N站而已~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/62737/" title="大正学生爱妻家~,大正学生爱妻家~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/dazhenxueshenaiqijia/1743092393.jpg.328x422.jpg" alt="大正学生爱妻家~,大正学生爱妻家~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/dazhenxueshenaiqijia/1743092393.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">番外08</span>
+                                </div>
+                                <p class="title">大正学生爱妻家~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68511/" title="摸黑跑路的圣女喜迎人生第二婚~,摸黑跑路的圣女喜迎人生第二婚~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mhpldsnxyrsdeh/1766814216.jpg.328x422.jpg" alt="摸黑跑路的圣女喜迎人生第二婚~,摸黑跑路的圣女喜迎人生第二婚~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mhpldsnxyrsdeh/1766814216.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第06话</span>
+                                </div>
+                                <p class="title">摸黑跑路的圣女喜迎人生第二婚~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70761/" title="冰冷的同级生十年后的样子~,冰冷的同级生十年后的样子~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/binglengdetongjishengshinianhoudeyangzi/1786686966.jpg.328x422.jpg" alt="冰冷的同级生十年后的样子~,冰冷的同级生十年后的样子~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/binglengdetongjishengshinianhoudeyangzi/1786686966.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第04话</span>
+                                </div>
+                                <p class="title">冰冷的同级生十年后的样子~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73419/" title="THE DISTANT DAWN 遥远的早晨~,THE DISTANT DAWN 遥远的早晨~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/thedistantdawnyaoyuandecaochen/1798782745.jpg.328x422.jpg" alt="THE DISTANT DAWN 遥远的早晨~,THE DISTANT DAWN 遥远的早晨~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/thedistantdawnyaoyuandecaochen/1798782745.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">短篇</span>
+                                </div>
+                                <p class="title">THE DISTANT DAWN 遥远的早晨~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73420/" title="樱之刻 官方设定集~,樱之刻 官方设定集~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yingzhikeguanfangshedingji/1798782571.jpg.328x422.jpg" alt="樱之刻 官方设定集~,樱之刻 官方设定集~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yingzhikeguanfangshedingji/1798782571.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">全一卷</span>
+                                </div>
+                                <p class="title">樱之刻 官方设定集~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/58188/" title="爱的境界线~,爱的境界线~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/aidejingjiexian/1719427560.jpg.328x422.jpg" alt="爱的境界线~,爱的境界线~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/aidejingjiexian/1719427560.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第15话</span>
+                                </div>
+                                <p class="title">爱的境界线~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/69936/" title="必杀千金丽泽 ~转生的最强杀手、化身暗黑恶役千金~,必杀千金丽泽 ~转生的最强杀手、化身暗黑恶役千金~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bsqjlzzsdzqsahsaheyqj/1782498132.jpg.328x422.jpg" alt="必杀千金丽泽 ~转生的最强杀手、化身暗黑恶役千金~,必杀千金丽泽 ~转生的最强杀手、化身暗黑恶役千金~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bsqjlzzsdzqsahsaheyqj/1782498132.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">01卷番外</span>
+                                </div>
+                                <p class="title">必杀千金丽泽 ~转生的最强杀手、化身暗黑恶役千金~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67357/" title="再会的勇者~,再会的勇者~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zaihuideyongzhe/1767276679.jpg.328x422.jpg" alt="再会的勇者~,再会的勇者~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zaihuideyongzhe/1767276679.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第48话</span>
+                                </div>
+                                <p class="title">再会的勇者~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67383/" title="重生拳王~,重生拳王~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chongshengquanwang/1767619255.jfif.328x422.jpg" alt="重生拳王~,重生拳王~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chongshengquanwang/1767619255.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第64话</span>
+                                </div>
+                                <p class="title">重生拳王~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72393/" title="溺于你的海洋~,溺于你的海洋~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/niyunidehaiyang/1792252684.jpg.328x422.jpg" alt="溺于你的海洋~,溺于你的海洋~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/niyunidehaiyang/1792252684.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第07话</span>
+                                </div>
+                                <p class="title">溺于你的海洋~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73421/" title="(C107)美琴怜日记5~,(C107)美琴怜日记5~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/meiqinlianriji5/1798779799.jpg.328x422.jpg" alt="(C107)美琴怜日记5~,(C107)美琴怜日记5~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/meiqinlianriji5/1798779799.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">短篇</span>
+                                </div>
+                                <p class="title">(C107)美琴怜日记5~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68101/" title="逆转人生的诈骗电话~,逆转人生的诈骗电话~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/nihzuanrenshegndezhuapandianhua/1770907882.jfif.328x422.jpg" alt="逆转人生的诈骗电话~,逆转人生的诈骗电话~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/nihzuanrenshegndezhuapandianhua/1770907882.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第92话</span>
+                                </div>
+                                <p class="title">逆转人生的诈骗电话~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/52173/" title="变成蛮族！游戏生存战~,变成蛮族！游戏生存战~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bianchengmanzuyouxishengcunzhan/1695918244.png.328x422.jpg" alt="变成蛮族！游戏生存战~,变成蛮族！游戏生存战~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bianchengmanzuyouxishengcunzhan/1695918244.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第165话</span>
+                                </div>
+                                <p class="title">变成蛮族！游戏生存战~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/50043/" title="与神一同归来的骑士王~,与神一同归来的骑士王~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yushengytgkdqsw/1685906310.jpg.328x422.jpg" alt="与神一同归来的骑士王~,与神一同归来的骑士王~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yushengytgkdqsw/1685906310.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第181话</span>
+                                </div>
+                                <p class="title">与神一同归来的骑士王~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/59366/" title="绝对回归~,绝对回归~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jueduihuigui/1727072357.png.328x422.jpg" alt="绝对回归~,绝对回归~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jueduihuigui/1727072357.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第120话</span>
+                                </div>
+                                <p class="title">绝对回归~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68023/" title="神魔换世~,神魔换世~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shenmohuanshi/1773558013.jfif.328x422.jpg" alt="神魔换世~,神魔换世~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shenmohuanshi/1773558013.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第53话</span>
+                                </div>
+                                <p class="title">神魔换世~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67461/" title="异世界兽医金午镇~,异世界兽医金午镇~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yishijieshouyijinwuzhen/1767789456.jfif.328x422.jpg" alt="异世界兽医金午镇~,异世界兽医金午镇~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yishijieshouyijinwuzhen/1767789456.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第66话</span>
+                                </div>
+                                <p class="title">异世界兽医金午镇~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70758/" title="异世界领主的美食飨宴~,异世界领主的美食飨宴~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yishijielingzhudemeishishegnyan/1786594529.jfif.328x422.jpg" alt="异世界领主的美食飨宴~,异世界领主的美食飨宴~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yishijielingzhudemeishishegnyan/1786594529.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第32话</span>
+                                </div>
+                                <p class="title">异世界领主的美食飨宴~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67556/" title="现在为您鉴定身价~,现在为您鉴定身价~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xianzaiweinijiandingshenjia/1768442032.jfif.328x422.jpg" alt="现在为您鉴定身价~,现在为您鉴定身价~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xianzaiweinijiandingshenjia/1768442032.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第54话</span>
+                                </div>
+                                <p class="title">现在为您鉴定身价~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/69749/" title="猎人世界的园丁~,猎人世界的园丁~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/lierenshijiedeyuanding/1781687486.jfif.328x422.jpg" alt="猎人世界的园丁~,猎人世界的园丁~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/lierenshijiedeyuanding/1781687486.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第81话</span>
+                                </div>
+                                <p class="title">猎人世界的园丁~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70560/" title="死亡夜未眠~,死亡夜未眠~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/siwangyeweimian/1785734839.jfif.328x422.jpg" alt="死亡夜未眠~,死亡夜未眠~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/siwangyeweimian/1785734839.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第34话</span>
+                                </div>
+                                <p class="title">死亡夜未眠~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71291/" title="杀手之神~,杀手之神~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/sahshouzhishen/1789112970.jfif.328x422.jpg" alt="杀手之神~,杀手之神~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/sahshouzhishen/1789112970.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第21话</span>
+                                </div>
+                                <p class="title">杀手之神~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/52617/" title="我独自在高塔种田~,我独自在高塔种田~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/woduzizaigaotazhongtian/1698381120.jfif.328x422.jpg" alt="我独自在高塔种田~,我独自在高塔种田~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/woduzizaigaotazhongtian/1698381120.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第143话</span>
+                                </div>
+                                <p class="title">我独自在高塔种田~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/59648/" title="末日求生~,末日求生~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/moriqiusheng/1728531483.jfif.328x422.jpg" alt="末日求生~,末日求生~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/moriqiusheng/1728531483.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第72话</span>
+                                </div>
+                                <p class="title">末日求生~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67396/" title="我不读课本，只读预言书~,我不读课本，只读预言书~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wobudukebenzhiduyuyanshu/1767669333.jfif.328x422.jpg" alt="我不读课本，只读预言书~,我不读课本，只读预言书~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wobudukebenzhiduyuyanshu/1767669333.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第57话</span>
+                                </div>
+                                <p class="title">我不读课本，只读预言书~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67997/" title="成为反派恶角的赞助者~,成为反派恶角的赞助者~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chengweifanpaigejiaodezanzhuzhe/1773170733.jfif.328x422.jpg" alt="成为反派恶角的赞助者~,成为反派恶角的赞助者~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chengweifanpaigejiaodezanzhuzhe/1773170733.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第54话</span>
+                                </div>
+                                <p class="title">成为反派恶角的赞助者~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73268/" title="怪异现象守则~,怪异现象守则~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guaiyixianxiangshouze/1798031025.jpg.328x422.jpg" alt="怪异现象守则~,怪异现象守则~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guaiyixianxiangshouze/1798031025.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第23话</span>
+                                </div>
+                                <p class="title">怪异现象守则~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/57946/" title="复仇者罗根~,复仇者罗根~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/fuchouzheluogen/1717813778.jpg.328x422.jpg" alt="复仇者罗根~,复仇者罗根~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/fuchouzheluogen/1717813778.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第143话</span>
+                                </div>
+                                <p class="title">复仇者罗根~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73209/" title="就要和配角谈恋爱~,就要和配角谈恋爱~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jiuyaohepeijiaotanlianai/1797960372.jpg.328x422.jpg" alt="就要和配角谈恋爱~,就要和配角谈恋爱~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jiuyaohepeijiaotanlianai/1797960372.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第35话</span>
+                                </div>
+                                <p class="title">就要和配角谈恋爱~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73210/" title="写在墙上的思念~,写在墙上的思念~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xiezaiqiangshangdesinian/1797960132.jpg.328x422.jpg" alt="写在墙上的思念~,写在墙上的思念~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xiezaiqiangshangdesinian/1797960132.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第12话</span>
+                                </div>
+                                <p class="title">写在墙上的思念~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/58226/" title="妹妹今晚选择了我~,妹妹今晚选择了我~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/meimeijinwanxuanzelewo/1719683011.jfif.328x422.jpg" alt="妹妹今晚选择了我~,妹妹今晚选择了我~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/meimeijinwanxuanzelewo/1719683011.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第135话</span>
+                                </div>
+                                <p class="title">妹妹今晚选择了我~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70423/" title="天才魔王的逆袭,天才魔王的逆袭漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/BL/manwa/cover/494641cover_1.jpg" alt="天才魔王的逆袭,天才魔王的逆袭漫画" style="background: url('https://pic.tomoya.xyz/picbed/BL/manwa/cover/494641cover_1.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第43话</span>
+                                </div>
+                                <p class="title">天才魔王的逆袭</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/54729/" title="大啖钢铁的玩家~,大啖钢铁的玩家~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/datangangtiedewanjia/1706639856.jpg.328x422.jpg" alt="大啖钢铁的玩家~,大啖钢铁的玩家~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/datangangtiedewanjia/1706639856.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第113话</span>
+                                </div>
+                                <p class="title">大啖钢铁的玩家~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/65259/" title="天中龙门~,天中龙门~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/tianzhognlongmen/1755016391.jfif.328x422.jpg" alt="天中龙门~,天中龙门~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/tianzhognlongmen/1755016391.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第62话</span>
+                                </div>
+                                <p class="title">天中龙门~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/66984/" title="回归修仙传~,回归修仙传~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/huiguixiuxianzhuan/1765895330.jfif.328x422.jpg" alt="回归修仙传~,回归修仙传~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/huiguixiuxianzhuan/1765895330.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第33话</span>
+                                </div>
+                                <p class="title">回归修仙传~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72804/" title="回春天魔酱的魔境实况~,回春天魔酱的魔境实况~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/huichuantianmojiangdemojingshikuang/1797173464.jpg.328x422.jpg" alt="回春天魔酱的魔境实况~,回春天魔酱的魔境实况~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/huichuantianmojiangdemojingshikuang/1797173464.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第12话</span>
+                                </div>
+                                <p class="title">回春天魔酱的魔境实况~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71227/" title="四川霸王~,四川霸王~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/sichuanbawang/1788588667.jfif.328x422.jpg" alt="四川霸王~,四川霸王~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/sichuanbawang/1788588667.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第42话</span>
+                                </div>
+                                <p class="title">四川霸王~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72805/" title="命定肌友~,命定肌友~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mingdingjiyou/1797173112.jpg.328x422.jpg" alt="命定肌友~,命定肌友~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mingdingjiyou/1797173112.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第13话</span>
+                                </div>
+                                <p class="title">命定肌友~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72626/" title="丧尸骑士冈特~,丧尸骑士冈特~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/sangshiqishigangte/1796117287.jfif.328x422.jpg" alt="丧尸骑士冈特~,丧尸骑士冈特~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/sangshiqishigangte/1796117287.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第88话</span>
+                                </div>
+                                <p class="title">丧尸骑士冈特~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72806/" title="只想黏着男主角~,只想黏着男主角~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zhixingnianzhenanzhujiao/1797174891.jpg.328x422.jpg" alt="只想黏着男主角~,只想黏着男主角~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zhixingnianzhenanzhujiao/1797174891.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第35话</span>
+                                </div>
+                                <p class="title">只想黏着男主角~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/34667/" title="反派绝杀~,反派绝杀~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/fanpaijuesa/1b3ed84d-f9db-11eb-9d3f-024352452ce0.jpg" alt="反派绝杀~,反派绝杀~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/fanpaijuesa/1b3ed84d-f9db-11eb-9d3f-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第250话</span>
+                                </div>
+                                <p class="title">反派绝杀~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67392/" title="原作无法轻易改写~,原作无法轻易改写~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yuanzuowufaqingyigaixie/1767631833.jfif.328x422.jpg" alt="原作无法轻易改写~,原作无法轻易改写~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yuanzuowufaqingyigaixie/1767631833.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第57话</span>
+                                </div>
+                                <p class="title">原作无法轻易改写~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72586/" title="南宫世家的齐天大圣~,南宫世家的齐天大圣~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/nangongshijiadeqitiandasheng/1795943109.jpg.328x422.jpg" alt="南宫世家的齐天大圣~,南宫世家的齐天大圣~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/nangongshijiadeqitiandasheng/1795943109.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第81话</span>
+                                </div>
+                                <p class="title">南宫世家的齐天大圣~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72587/" title="别对我过度执著~,别对我过度执著~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/beiduiwoguoduzhizhuo/1795943262.jpg.328x422.jpg" alt="别对我过度执著~,别对我过度执著~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/beiduiwoguoduzhizhuo/1795943262.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第37话</span>
+                                </div>
+                                <p class="title">别对我过度执著~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72807/" title="剑术名门的死灵法师~,剑术名门的死灵法师~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jinshumingmendesilingfashi/1797175190.jpg.328x422.jpg" alt="剑术名门的死灵法师~,剑术名门的死灵法师~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jinshumingmendesilingfashi/1797175190.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第26话</span>
+                                </div>
+                                <p class="title">剑术名门的死灵法师~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/55669/" title="上司不上司~,上司不上司~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shangsibushangshi/1708712446.jpg.328x422.jpg" alt="上司不上司~,上司不上司~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shangsibushangshi/1708712446.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第82话</span>
+                                </div>
+                                <p class="title">上司不上司~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72440/" title="今生我要嫁给你哥~,今生我要嫁给你哥~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jinshengwoyaojiageinige/1795409016.jpg.328x422.jpg" alt="今生我要嫁给你哥~,今生我要嫁给你哥~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jinshengwoyaojiageinige/1795409016.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第76话</span>
+                                </div>
+                                <p class="title">今生我要嫁给你哥~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68308/" title="品格试炼~,品格试炼~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/pinggegshilian/1774532930.jfif.328x422.jpg" alt="品格试炼~,品格试炼~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/pinggegshilian/1774532930.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第66话</span>
+                                </div>
+                                <p class="title">品格试炼~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73422/" title="机车×梦想~,机车×梦想~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jichexmengxiang/1798652159.png.328x422.jpg" alt="机车×梦想~,机车×梦想~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jichexmengxiang/1798652159.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第15卷机翻</span>
+                                </div>
+                                <p class="title">机车×梦想~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/70903/" title="摩可摩可日和 符文工房~,摩可摩可日和 符文工房~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mokemokerihefuwengongfang/1787426225.jpg.328x422.jpg" alt="摩可摩可日和 符文工房~,摩可摩可日和 符文工房~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mokemokerihefuwengongfang/1787426225.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">特别篇</span>
+                                </div>
+                                <p class="title">摩可摩可日和 符文工房~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73425/" title="DORO饲养手册~,DORO饲养手册~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/dorosiyangshouce/1798738965.jpg.328x422.jpg" alt="DORO饲养手册~,DORO饲养手册~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/dorosiyangshouce/1798738965.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">短篇</span>
+                                </div>
+                                <p class="title">DORO饲养手册~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73426/" title="大小姐头脑战~,大小姐头脑战~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/daxiaojietounaozhan/1798738782.jpg.328x422.jpg" alt="大小姐头脑战~,大小姐头脑战~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/daxiaojietounaozhan/1798738782.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第1.1话</span>
+                                </div>
+                                <p class="title">大小姐头脑战~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73427/" title="由亚小姐很(帅)可爱~,由亚小姐很(帅)可爱~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/youyaxiaojiehenshuaikeai/1798738511.jpg.328x422.jpg" alt="由亚小姐很(帅)可爱~,由亚小姐很(帅)可爱~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/youyaxiaojiehenshuaikeai/1798738511.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第01话</span>
+                                </div>
+                                <p class="title">由亚小姐很(帅)可爱~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/10126/" title="高分少女DASH~,高分少女DASH~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/gaofenshaonbvdash/c38cde16-2676-11ea-b8ea-00163e0ca5bd.jpg" alt="高分少女DASH~,高分少女DASH~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/gaofenshaonbvdash/c38cde16-2676-11ea-b8ea-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第73话</span>
+                                </div>
+                                <p class="title">高分少女DASH~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/35215/" title="精灵四姐妹夜夜待笙歌~,精灵四姐妹夜夜待笙歌~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jinglingsijiemeiyeyedaishengge/bc56327c-117b-11ec-8f30-00163e0ca5bd.jpg" alt="精灵四姐妹夜夜待笙歌~,精灵四姐妹夜夜待笙歌~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jinglingsijiemeiyeyedaishengge/bc56327c-117b-11ec-8f30-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">机翻34话</span>
+                                </div>
+                                <p class="title">精灵四姐妹夜夜待笙歌~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/40602/" title="令和的斑小姐~,令和的斑小姐~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/linghedebanxiaojie/2cfbc6d7-b046-11ec-87bd-024352452ce0.jpg" alt="令和的斑小姐~,令和的斑小姐~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/linghedebanxiaojie/2cfbc6d7-b046-11ec-87bd-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第七十六怪</span>
+                                </div>
+                                <p class="title">令和的斑小姐~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/57003/" title="怪兽的花束~,怪兽的花束~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guaishoudehuashu/1713375828.jpg.328x422.jpg" alt="怪兽的花束~,怪兽的花束~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guaishoudehuashu/1713375828.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第25话</span>
+                                </div>
+                                <p class="title">怪兽的花束~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/60330/" title="俺是爱丽丝~,俺是爱丽丝~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/anshiailisi/1731754738.jpg.328x422.jpg" alt="俺是爱丽丝~,俺是爱丽丝~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/anshiailisi/1731754738.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第10话</span>
+                                </div>
+                                <p class="title">俺是爱丽丝~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72768/" title="死灵魔法的嫌疑犯~,死灵魔法的嫌疑犯~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/silingmofadexianyifan/1797105663.jpg.328x422.jpg" alt="死灵魔法的嫌疑犯~,死灵魔法的嫌疑犯~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/silingmofadexianyifan/1797105663.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第02话</span>
+                                </div>
+                                <p class="title">死灵魔法的嫌疑犯~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/60722/" title="取得骑龙执照的女高中生~,取得骑龙执照的女高中生~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/qdqlzzdngzs/1733315824.jpg.328x422.jpg" alt="取得骑龙执照的女高中生~,取得骑龙执照的女高中生~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/qdqlzzdngzs/1733315824.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第08话</span>
+                                </div>
+                                <p class="title">取得骑龙执照的女高中生~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72671/" title="满是平均从者的圣杯战争~,满是平均从者的圣杯战争~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/manshipingjuncongzhedeshengbeizhanzheng/1774543728.jpg.328x422.jpg" alt="满是平均从者的圣杯战争~,满是平均从者的圣杯战争~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/manshipingjuncongzhedeshengbeizhanzheng/1774543728.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第19话</span>
+                                </div>
+                                <p class="title">满是平均从者的圣杯战争~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/9534/" title="快乐异世界神奇宝贝大师养成记~,快乐异世界神奇宝贝大师养成记~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/kuaileyishijieshenqibaobeidashiyangchengji/b5280432-3c81-11eb-ac5c-00163e0ca5bd.jpg" alt="快乐异世界神奇宝贝大师养成记~,快乐异世界神奇宝贝大师养成记~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/kuaileyishijieshenqibaobeidashiyangchengji/b5280432-3c81-11eb-ac5c-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第05卷</span>
+                                </div>
+                                <p class="title">快乐异世界神奇宝贝大师养成记~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/18467/" title="新星V4~,新星V4~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xinxingvsi/1ca6ccf0-8310-11ea-8177-00163e0ca5bd.jpg" alt="新星V4~,新星V4~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xinxingvsi/1ca6ccf0-8310-11ea-8177-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第36卷</span>
+                                </div>
+                                <p class="title">新星V4~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73428/" title="ONE MORE! TRANSFORMERS GO! GO!~,ONE MORE! TRANSFORMERS GO! GO!~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/onemoretransformersgogo/1793473000.jpg.328x422.jpg" alt="ONE MORE! TRANSFORMERS GO! GO!~,ONE MORE! TRANSFORMERS GO! GO!~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/onemoretransformersgogo/1793473000.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第10话</span>
+                                </div>
+                                <p class="title">ONE MORE! TRANSFORMERS GO! GO!~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/62007/" title="碧蓝档案 青春记录~,碧蓝档案 青春记录~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bilandanganqingchunjilu/1739647408.jpg.328x422.jpg" alt="碧蓝档案 青春记录~,碧蓝档案 青春记录~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bilandanganqingchunjilu/1739647408.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第193话</span>
+                                </div>
+                                <p class="title">碧蓝档案 青春记录~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/9516/" title="十字架的六人~,十字架的六人~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shizijiadeliuren/2163a18c-8257-11ea-8cf8-00163e0ca5bd.jpg" alt="十字架的六人~,十字架的六人~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shizijiadeliuren/2163a18c-8257-11ea-8cf8-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第79话</span>
+                                </div>
+                                <p class="title">十字架的六人~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72278/" title="合乐之音~,合乐之音~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/heyuezhiying/1793902290.jpg.328x422.jpg" alt="合乐之音~,合乐之音~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/heyuezhiying/1793902290.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">官方人设图</span>
+                                </div>
+                                <p class="title">合乐之音~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72376/" title="恋候于家~,恋候于家~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/lianhouyujia/1793902131.jpg.328x422.jpg" alt="恋候于家~,恋候于家~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/lianhouyujia/1793902131.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第04话</span>
+                                </div>
+                                <p class="title">恋候于家~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71040/" title="边境的炼金术师~现在才要回到零预算的职场已经不可能了~~,边境的炼金术师~现在才要回到零预算的职场已经不可能了~~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bjdljsxzcyhdlyszzcyjbknl/1787886163.jpg.328x422.jpg" alt="边境的炼金术师~现在才要回到零预算的职场已经不可能了~~,边境的炼金术师~现在才要回到零预算的职场已经不可能了~~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bjdljsxzcyhdlyszzcyjbknl/1787886163.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第37话机翻</span>
+                                </div>
+                                <p class="title">边境的炼金术师~现在才要回到零预算的职场已经不可能了~~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/43020/" title="春日暴风雨和怪兽~,春日暴风雨和怪兽~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chunribaoyuheguaishou/1657011654.jpg.328x422.jpg" alt="春日暴风雨和怪兽~,春日暴风雨和怪兽~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chunribaoyuheguaishou/1657011654.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第47话</span>
+                                </div>
+                                <p class="title">春日暴风雨和怪兽~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/50360/" title="我家的亚人兔女仆~,我家的亚人兔女仆~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wojiadeyarentunvpu/1687796764.jpg.328x422.jpg" alt="我家的亚人兔女仆~,我家的亚人兔女仆~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wojiadeyarentunvpu/1687796764.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">推特图01</span>
+                                </div>
+                                <p class="title">我家的亚人兔女仆~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/10651/" title="狐耳巫女媚猫娘~,狐耳巫女媚猫娘~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guanermao/cover.jpg" alt="狐耳巫女媚猫娘~,狐耳巫女媚猫娘~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guanermao/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第116话</span>
+                                </div>
+                                <p class="title">狐耳巫女媚猫娘~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71094/" title="最后的车手~,最后的车手~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zuihoudecheshou/1788112644.jpg.328x422.jpg" alt="最后的车手~,最后的车手~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zuihoudecheshou/1788112644.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第05卷</span>
+                                </div>
+                                <p class="title">最后的车手~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73429/" title="新少年泰坦v2~,新少年泰坦v2~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xinshaoniantaitanv2/1798715366.jpg.328x422.jpg" alt="新少年泰坦v2~,新少年泰坦v2~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xinshaoniantaitanv2/1798715366.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第01卷</span>
+                                </div>
+                                <p class="title">新少年泰坦v2~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73430/" title="光之美少女雪空的朋友~,光之美少女雪空的朋友~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guangzhimeishaonvxuekongdepengyou/1798715164.jpg.328x422.jpg" alt="光之美少女雪空的朋友~,光之美少女雪空的朋友~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guangzhimeishaonvxuekongdepengyou/1798715164.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">全一卷</span>
+                                </div>
+                                <p class="title">光之美少女雪空的朋友~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73433/" title="女高中生城市漫游记事 随心所欲的悠哉散步~,女高中生城市漫游记事 随心所欲的悠哉散步~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/ngzscsmyjssxsydyzsb/1798714382.jpg.328x422.jpg" alt="女高中生城市漫游记事 随心所欲的悠哉散步~,女高中生城市漫游记事 随心所欲的悠哉散步~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/ngzscsmyjssxsydyzsb/1798714382.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第01卷</span>
+                                </div>
+                                <p class="title">女高中生城市漫游记事 随心所欲的悠哉散步~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73434/" title="马学姐与姆学妹~,马学姐与姆学妹~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/maxuejieyumuxuemei/1798714195.jpg.328x422.jpg" alt="马学姐与姆学妹~,马学姐与姆学妹~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/maxuejieyumuxuemei/1798714195.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第03话</span>
+                                </div>
+                                <p class="title">马学姐与姆学妹~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/58369/" title="水球~,水球~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shuiqiu/1721057415.jpg.328x422.jpg" alt="水球~,水球~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shuiqiu/1721057415.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第62话</span>
+                                </div>
+                                <p class="title">水球~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/23590/" title="神奇四侠V3~,神奇四侠V3~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shenqisixiav3/a678b51c-ad93-11ea-8ecb-00163e0ca5bd.jpg" alt="神奇四侠V3~,神奇四侠V3~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shenqisixiav3/a678b51c-ad93-11ea-8ecb-00163e0ca5bd.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">年刊1998</span>
+                                </div>
+                                <p class="title">神奇四侠V3~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/60115/" title="蝙蝠少女V6~,蝙蝠少女V6~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/bianfushaonvvliu/1730995498.jpg.328x422.jpg" alt="蝙蝠少女V6~,蝙蝠少女V6~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/bianfushaonvvliu/1730995498.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第26卷</span>
+                                </div>
+                                <p class="title">蝙蝠少女V6~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72374/" title="小森的新人生~,小森的新人生~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xiaoxindeshenrensheng/1793501909.jpg.328x422.jpg" alt="小森的新人生~,小森的新人生~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xiaoxindeshenrensheng/1793501909.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第101话</span>
+                                </div>
+                                <p class="title">小森的新人生~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/40571/" title="现实任务~,现实任务~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xianshirenwu/99f10fcd-af69-11ec-8299-024352452ce0.jpg" alt="现实任务~,现实任务~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xianshirenwu/99f10fcd-af69-11ec-8299-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第228话</span>
+                                </div>
+                                <p class="title">现实任务~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/61282/" title="成为遥远存在的青梅竹马~,成为遥远存在的青梅竹马~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chengweiyyczdqmzm/1736256445.jpg.328x422.jpg" alt="成为遥远存在的青梅竹马~,成为遥远存在的青梅竹马~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chengweiyyczdqmzm/1736256445.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第46话</span>
+                                </div>
+                                <p class="title">成为遥远存在的青梅竹马~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68286/" title="魔塔的问题人物~,魔塔的问题人物~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/motandewentirenwu/1769135096.jfif.328x422.jpg" alt="魔塔的问题人物~,魔塔的问题人物~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/motandewentirenwu/1769135096.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第65话</span>
+                                </div>
+                                <p class="title">魔塔的问题人物~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67557/" title="暗夜英雄破冰而出~,暗夜英雄破冰而出~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/nayeyingixongpobingerchu/1768443746.jfif.328x422.jpg" alt="暗夜英雄破冰而出~,暗夜英雄破冰而出~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/nayeyingixongpobingerchu/1768443746.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第60话</span>
+                                </div>
+                                <p class="title">暗夜英雄破冰而出~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73397/" title="青梅竹马总是捉弄我！~,青梅竹马总是捉弄我！~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/qingmeizhumazongshizhuolongwo/1798655911.jpg.328x422.jpg" alt="青梅竹马总是捉弄我！~,青梅竹马总是捉弄我！~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/qingmeizhumazongshizhuolongwo/1798655911.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第02话</span>
+                                </div>
+                                <p class="title">青梅竹马总是捉弄我！~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73378/" title="镜像般的“映”与“镜”~,镜像般的“映”与“镜”~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/jingxiangbandeyingyujing/1798456092.jpg.328x422.jpg" alt="镜像般的“映”与“镜”~,镜像般的“映”与“镜”~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/jingxiangbandeyingyujing/1798456092.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第06话</span>
+                                </div>
+                                <p class="title">镜像般的“映”与“镜”~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/57688/" title="重生制作人~,重生制作人~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chongshengzhizhuoren/1716479013.jpg.328x422.jpg" alt="重生制作人~,重生制作人~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chongshengzhizhuoren/1716479013.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第226话</span>
+                                </div>
+                                <p class="title">重生制作人~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72389/" title="野蛮人的奇幻生存记~,野蛮人的奇幻生存记~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yemanrendeqihuanshengcunji/1795056987.jpg.328x422.jpg" alt="野蛮人的奇幻生存记~,野蛮人的奇幻生存记~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yemanrendeqihuanshengcunji/1795056987.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第26话</span>
+                                </div>
+                                <p class="title">野蛮人的奇幻生存记~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68832/" title="火风暴V1~,火风暴V1~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/huofengbaov1/1776883534.jpg.328x422.jpg" alt="火风暴V1~,火风暴V1~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/huofengbaov1/1776883534.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第04卷</span>
+                                </div>
+                                <p class="title">火风暴V1~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72388/" title="重生百次的最强玩家~,重生百次的最强玩家~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chognshengbaicidezuiqiangwanjia/1795056830.jpg.328x422.jpg" alt="重生百次的最强玩家~,重生百次的最强玩家~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chognshengbaicidezuiqiangwanjia/1795056830.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第20话</span>
+                                </div>
+                                <p class="title">重生百次的最强玩家~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68100/" title="重生成为最强医师~,重生成为最强医师~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chongshengchengweizuiqiangyishi/1772701812.jfif.328x422.jpg" alt="重生成为最强医师~,重生成为最强医师~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chongshengchengweizuiqiangyishi/1772701812.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第52话</span>
+                                </div>
+                                <p class="title">重生成为最强医师~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/69758/" title="贵族次子的逆袭~,贵族次子的逆袭~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/guizucizidenixi/1781718286.jfif.328x422.jpg" alt="贵族次子的逆袭~,贵族次子的逆袭~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/guizucizidenixi/1781718286.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第39话</span>
+                                </div>
+                                <p class="title">贵族次子的逆袭~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/15014/" title="燕熊！~,燕熊！~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yanxiong/cover.jpg" alt="燕熊！~,燕熊！~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yanxiong/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">55话试看</span>
+                                </div>
+                                <p class="title">燕熊！~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67936/" title="被诅咒的圣女~,被诅咒的圣女~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/beizhuzhoudeshegnnv/1770102650.jfif.328x422.jpg" alt="被诅咒的圣女~,被诅咒的圣女~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/beizhuzhoudeshegnnv/1770102650.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第75话完</span>
+                                </div>
+                                <p class="title">被诅咒的圣女~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72205/" title="关于我和来到我家的女骑士在乡下生活这件事~,关于我和来到我家的女骑士在乡下生活这件事~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/gywhldwjdnqszxxshzjs/1792940438.jpg.328x422.jpg" alt="关于我和来到我家的女骑士在乡下生活这件事~,关于我和来到我家的女骑士在乡下生活这件事~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/gywhldwjdnqszxxshzjs/1792940438.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">机翻27话</span>
+                                </div>
+                                <p class="title">关于我和来到我家的女骑士在乡下生活这件事~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72417/" title="花归花，叶归叶~,花归花，叶归叶~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/huauihuayeguiye/1795162472.jpg.328x422.jpg" alt="花归花，叶归叶~,花归花，叶归叶~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/huauihuayeguiye/1795162472.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第43话</span>
+                                </div>
+                                <p class="title">花归花，叶归叶~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/13231/" title="弓塚伊吕波一向井井有条~,弓塚伊吕波一向井井有条~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/gongzhongyilvboyixiangjinjinyoutiao/cover.jpg" alt="弓塚伊吕波一向井井有条~,弓塚伊吕波一向井井有条~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/gongzhongyilvboyixiangjinjinyoutiao/cover.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第40话</span>
+                                </div>
+                                <p class="title">弓塚伊吕波一向井井有条~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/40077/" title="东京乌鸦~,东京乌鸦~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/dongjinwuya/4fe14ca1-a404-11ec-9b4f-024352452ce0.jpg" alt="东京乌鸦~,东京乌鸦~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/dongjinwuya/4fe14ca1-a404-11ec-9b4f-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第10卷机翻</span>
+                                </div>
+                                <p class="title">东京乌鸦~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71585/" title="伊万杰琳要穿鞋~,伊万杰琳要穿鞋~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yiwanjielinyaochuanxie/1790363070.jpg.328x422.jpg" alt="伊万杰琳要穿鞋~,伊万杰琳要穿鞋~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yiwanjielinyaochuanxie/1790363070.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第07话</span>
+                                </div>
+                                <p class="title">伊万杰琳要穿鞋~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/58863/" title="奥特曼：蜘蛛侠来了~,奥特曼：蜘蛛侠来了~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/aotemanzhizhuxialaile/1723819091.jpg.328x422.jpg" alt="奥特曼：蜘蛛侠来了~,奥特曼：蜘蛛侠来了~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/aotemanzhizhuxialaile/1723819091.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">13话</span>
+                                </div>
+                                <p class="title">奥特曼：蜘蛛侠来了~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/51829/" title="身患绝症的天才黑暗骑士~,身患绝症的天才黑暗骑士~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shenhuanjuezhengdetiancaiheianqishi/1693717829.jfif.328x422.jpg" alt="身患绝症的天才黑暗骑士~,身患绝症的天才黑暗骑士~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shenhuanjuezhengdetiancaiheianqishi/1693717829.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第2季74话</span>
+                                </div>
+                                <p class="title">身患绝症的天才黑暗骑士~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71797/" title="膝上的青春~,膝上的青春~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/xishangdeqingchun/1791529378.jfif.328x422.jpg" alt="膝上的青春~,膝上的青春~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/xishangdeqingchun/1791529378.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第18话</span>
+                                </div>
+                                <p class="title">膝上的青春~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/59634/" title="异世界露营疗愈生活~,异世界露营疗愈生活~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/yishijieluyingliaoyushenghuo/1728531647.jfif.328x422.jpg" alt="异世界露营疗愈生活~,异世界露营疗愈生活~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/yishijieluyingliaoyushenghuo/1728531647.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第122话</span>
+                                </div>
+                                <p class="title">异世界露营疗愈生活~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72628/" title="无限觉醒~,无限觉醒~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wuxianjuexing/1796118352.jfif.328x422.jpg" alt="无限觉醒~,无限觉醒~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wuxianjuexing/1796118352.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第30话</span>
+                                </div>
+                                <p class="title">无限觉醒~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67394/" title="没血没泪的勇士~,没血没泪的勇士~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/meixuemeileideyongshi/1767664431.jfif.328x422.jpg" alt="没血没泪的勇士~,没血没泪的勇士~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/meixuemeileideyongshi/1767664431.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第62话</span>
+                                </div>
+                                <p class="title">没血没泪的勇士~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72284/" title="死亡回归的魔王级玩家~,死亡回归的魔王级玩家~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/siwanghuiguidemowangjiwannji/1794422330.jpg.328x422.jpg" alt="死亡回归的魔王级玩家~,死亡回归的魔王级玩家~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/siwanghuiguidemowangjiwannji/1794422330.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第23话</span>
+                                </div>
+                                <p class="title">死亡回归的魔王级玩家~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72194/" title="战神归来~,战神归来~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/zhanshenguilei/1793734101.png.328x422.jpg" alt="战神归来~,战神归来~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/zhanshenguilei/1793734101.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第202话</span>
+                                </div>
+                                <p class="title">战神归来~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72281/" title="把傲娇男配角带回家~,把傲娇男配角带回家~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/baaojiaonanpeijiuedaihuijia/1794422210.jpg.328x422.jpg" alt="把傲娇男配角带回家~,把傲娇男配角带回家~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/baaojiaonanpeijiuedaihuijia/1794422210.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第30话</span>
+                                </div>
+                                <p class="title">把傲娇男配角带回家~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72161/" title="我不当妻子了~,我不当妻子了~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/wobudangqizile/1793465024.jpg.328x422.jpg" alt="我不当妻子了~,我不当妻子了~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/wobudangqizile/1793465024.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第30话</span>
+                                </div>
+                                <p class="title">我不当妻子了~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72377/" title="我独有的阿卡西纪录~,我独有的阿卡西纪录~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/woduyoudeakaxijilu/1794422047.jpg.328x422.jpg" alt="我独有的阿卡西纪录~,我独有的阿卡西纪录~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/woduyoudeakaxijilu/1794422047.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第48话</span>
+                                </div>
+                                <p class="title">我独有的阿卡西纪录~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72164/" title="爱饲你爱是偶~,爱饲你爱是偶~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/aisiniaishiwo/1793465489.jpg.328x422.jpg" alt="爱饲你爱是偶~,爱饲你爱是偶~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/aisiniaishiwo/1793465489.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第57话</span>
+                                </div>
+                                <p class="title">爱饲你爱是偶~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/68057/" title="爱情皮在痒~,爱情皮在痒~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/aiqingpizaiyao/1770796964.png.328x422.jpg" alt="爱情皮在痒~,爱情皮在痒~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/aiqingpizaiyao/1770796964.png.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第95话</span>
+                                </div>
+                                <p class="title">爱情皮在痒~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72160/" title="恶女翻转时光沙漏~,恶女翻转时光沙漏~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/envfanzhuanshiguangshalou/1793465412.jpg.328x422.jpg" alt="恶女翻转时光沙漏~,恶女翻转时光沙漏~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/envfanzhuanshiguangshalou/1793465412.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第42话</span>
+                                </div>
+                                <p class="title">恶女翻转时光沙漏~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/35492/" title="某天成为魔神~,某天成为魔神~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/moutianchenweimoshen/439151fd-18f9-11ec-b7d0-024352452ce0.jpg" alt="某天成为魔神~,某天成为魔神~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/moutianchenweimoshen/439151fd-18f9-11ec-b7d0-024352452ce0.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第0333话</span>
+                                </div>
+                                <p class="title">某天成为魔神~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72373/" title="天魔想低调过日子~,天魔想低调过日子~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/tianmoxiangdidiaoguorizi/1793880496.jpg.328x422.jpg" alt="天魔想低调过日子~,天魔想低调过日子~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/tianmoxiangdidiaoguorizi/1793880496.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第90话</span>
+                                </div>
+                                <p class="title">天魔想低调过日子~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72202/" title="天才英雄转生成为训练生~,天才英雄转生成为训练生~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/tiancaiyingxongzhuanshengchengweixuanliansheng/1793880332.jpg.328x422.jpg" alt="天才英雄转生成为训练生~,天才英雄转生成为训练生~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/tiancaiyingxongzhuanshengchengweixuanliansheng/1793880332.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第32话</span>
+                                </div>
+                                <p class="title">天才英雄转生成为训练生~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/67477/" title="商业婚姻─喜欢上了就离婚~,商业婚姻─喜欢上了就离婚~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shangyehuanyingxihuanshnaglejiulihun/1767872018.jfif.328x422.jpg" alt="商业婚姻─喜欢上了就离婚~,商业婚姻─喜欢上了就离婚~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shangyehuanyingxihuanshnaglejiulihun/1767872018.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第87话</span>
+                                </div>
+                                <p class="title">商业婚姻─喜欢上了就离婚~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/73366/" title="萌菌物语+~,萌菌物语+~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/mengjunwuyujia/1798476170.jpg.328x422.jpg" alt="萌菌物语+~,萌菌物语+~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/mengjunwuyujia/1798476170.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">机翻03话</span>
+                                </div>
+                                <p class="title">萌菌物语+~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72038/" title="吃饱再走吧!~,吃饱再走吧!~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chibaozaizouba/1792338131.jpg.328x422.jpg" alt="吃饱再走吧!~,吃饱再走吧!~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chibaozaizouba/1792338131.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第65话</span>
+                                </div>
+                                <p class="title">吃饱再走吧!~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72037/" title="吃货的私房升级餐~,吃货的私房升级餐~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chihuodeshifangshengjican/1792340463.jpg.328x422.jpg" alt="吃货的私房升级餐~,吃货的私房升级餐~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chihuodeshifangshengjican/1792340463.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第34话</span>
+                                </div>
+                                <p class="title">吃货的私房升级餐~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72372/" title="受诅咒的公主~,受诅咒的公主~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/shouzhuzhoudegongzhu/1794420863.jpg.328x422.jpg" alt="受诅咒的公主~,受诅咒的公主~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/shouzhuzhoudegongzhu/1794420863.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第16话</span>
+                                </div>
+                                <p class="title">受诅咒的公主~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72022/" title="反派也想要有完美结局~,反派也想要有完美结局~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/fanpaiyexangyouwanmeijieju/1792589758.jpg.328x422.jpg" alt="反派也想要有完美结局~,反派也想要有完美结局~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/fanpaiyexangyouwanmeijieju/1792589758.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第16话</span>
+                                </div>
+                                <p class="title">反派也想要有完美结局~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72437/" title="前职至尊~,前职至尊~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/qianzhizhizhuan/1795409414.jpg.328x422.jpg" alt="前职至尊~,前职至尊~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/qianzhizhizhuan/1795409414.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第11话</span>
+                                </div>
+                                <p class="title">前职至尊~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72036/" title="初恋标签~,初恋标签~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/chulianbiaoqian/1792336672.jpg.328x422.jpg" alt="初恋标签~,初恋标签~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/chulianbiaoqian/1792336672.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第49话</span>
+                                </div>
+                                <p class="title">初恋标签~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/72371/" title="前任~,前任~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/qianren/1794420656.jpg.328x422.jpg" alt="前任~,前任~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/qianren/1794420656.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第17话</span>
+                                </div>
+                                <p class="title">前任~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/56453/" title="傲慢会长儿子的秘密~,傲慢会长儿子的秘密~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/aomanhuizhangerzidemimi/1711161820.jfif.328x422.jpg" alt="傲慢会长儿子的秘密~,傲慢会长儿子的秘密~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/aomanhuizhangerzidemimi/1711161820.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第81话</span>
+                                </div>
+                                <p class="title">傲慢会长儿子的秘密~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/71818/" title="不纯恋爱论~,不纯恋爱论~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/buchuanlianailun/1791550935.jfif.328x422.jpg" alt="不纯恋爱论~,不纯恋爱论~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/buchuanlianailun/1791550935.jfif.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第54话</span>
+                                </div>
+                                <p class="title">不纯恋爱论~</p>
+                            </a>
+                        </li>
+                                                <li class="item comic-item">
+                            <a href="/book/56869/" title="上流社会~,上流社会~漫画">
+                                <div class="thumbnail">
+                                    <img class="img" src="https://pic.tomoya.xyz/picbed/CPMH/slss2/1712642043.jpg.328x422.jpg" alt="上流社会~,上流社会~漫画" style="background: url('https://pic.tomoya.xyz/picbed/CPMH/slss2/1712642043.jpg.328x422.jpg') center center / cover no-repeat; opacity: 1;">
+                                    <span class="score">4.8</span>
+                                    <span class="chapter">第105话</span>
+                                </div>
+                                <p class="title">上流社会~</p>
+                            </a>
+                        </li>
+                                            </ul>
+                    <div class="tips-text"><p class="nomore">翻完了! 看看前一天的吧~</p></div>
+                </div>
+            </div>
+        </div>
+    </article>
+    <footer class="view-footer">
+    <div class="footer-nav">
+        <ul class="nav-list">
+            <li class="item" id="index">
+                <a href="/" title="首页">
+                    <figure class="figure">
+                        <i class="icon-home"></i>
+                        <figcaption class="text">首页</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="update">
+                <a href="/update/6.html">
+                    <figure class="figure">
+                        <i class="icon-update"></i>
+                        <figcaption class="text">更新</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="top">
+                <a href="/top/alldj.html">
+                    <figure class="figure">
+                        <i class="ift-fire" style="font-size:0.7rem;color: #b6b6b6;"></i>
+                        <figcaption class="text">排行</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="book">
+                <a href="/mangalists/9/全部/3/1.html">
+                    <figure class="figure">
+                        <i class="icon-bookshelf"></i>
+                        <figcaption class="text">书库</figcaption>
+                    </figure>
+                </a>
+            </li>
+            <li class="item" id="user">
+                <a href="/user/index" rel="nofollow">
+                    <figure class="figure">
+                        <i class="icon-mine"></i>
+                        <figcaption class="text">我的</figcaption>
+                    </figure>
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
+<script src="/static/system/badges.js?v=5"></script>
+<script src="/static/system/fav_local.js?v=1"></script>
+</section>
+<script src="/static/system/jquery.min.js?v=1795585214"></script>
+<script src="/static/shipman_m/js/base.js"></script>
+<script src="/static/shipman_m/js/update.js"></script>
+<script>$('#update').addClass('active');$('.icon-update').removeClass('icon-update').addClass('icon-update-active')</script>
+</body>
+</html>

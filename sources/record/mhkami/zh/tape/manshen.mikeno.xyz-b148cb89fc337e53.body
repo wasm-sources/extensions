@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="km-visibility-scope" data-login="0" data-uid="0" data-version="4-42"><script src="/static/mhkami-ink/visibility-ui.490102fd8050.js"></script><style>img.km-pace-pending,img[data-km-pace-url]{min-height:55vh;display:block;object-fit:contain}img.km-pace-pending:not([src]),img[data-km-pace-url]:not([src]){width:100%;background:#222}</style><script>/* Only authorised image URLs explicitly queued by the reader. ES5 syntax. */
+(function (w, d) {
+  'use strict';
+  if (w.KmReaderPace) return;
+  var queued = [];
+  var active = [];
+  var racing = 0;
+  var frame = 0;
+  var limit = 2;
+  var raf=w.requestAnimationFrame || function(fn){return w.setTimeout(fn,16);};
+  function attached(img) { return d.documentElement.contains(img); }
+  function pixels(img) { return img.complete && img.naturalWidth > 0; }
+  function clock(){return w.performance && typeof w.performance.now==='function' ? w.performance.now() : Date.now();}
+  function ageing(job){
+    var mint=/[?&]t=(\d{10})(?:&|$)/.exec(job.url);
+    if(!mint || !/[?&]sign=[a-f0-9]{32}(?:&|$)/i.test(job.url))return false;
+    var age=Date.now()-Number(mint[1])*1000;
+    // Avoid unreliable wall-clock comparisons on badly skewed devices; the
+    // conservative queue-age limit still applies to each freshly issued row.
+    return clock()-job.born>=420000 || (age>=420000 && age<3600000);
+  }
+  function usableUrl(url) {
+    return typeof url === 'string' && /^(?:https?:\/\/|\/(?!\/))[^\x00-\x1f\x7f]+$/i.test(url);
+  }
+  function distance(img) {
+    var r = img.getBoundingClientRect();
+    if (!r.height && img.parentNode && img.parentNode.querySelectorAll && img.parentNode.querySelectorAll('img').length===1) {
+      var one = img.parentNode.getBoundingClientRect();
+      if(one.height>0 && one.height<2*(w.innerHeight||800))r=one;
+    }
+    if (r.top < w.innerHeight && r.bottom > 0) return Math.abs(r.top) / (w.innerHeight + 1);
+    if (r.top >= w.innerHeight) return r.top - w.innerHeight + 1;
+    return -r.bottom + w.innerHeight;
+  }
+  function remove(items, value) {
+    var i = items.indexOf(value); if (i !== -1) items.splice(i,1);
+  }
+  function schedule() {
+    if (!frame) frame = raf(function () { frame=0; pump(); });
+  }
+  function fallback(job) {
+    var img=job.img;
+    w.setTimeout(function(){
+      if(!attached(img)||pixels(img)||img._kmRace||img._kmPaceFallback)return;
+      if(job.slot&&job.slot.querySelector('.mk-rs-retry,.oz-rs-retry'))return;
+      var button=d.createElement('button');button.type='button';button.textContent='图片加载失败 · 点击重试';
+      img._kmPaceFallback=button;
+      button.onclick=function(){
+        if(button.parentNode)button.parentNode.removeChild(button);img._kmPaceFallback=null;
+        if(pixels(img))return;
+        if(job.refresh){if(job.slot)job.slot.setAttribute('data-pic-loaded','0');job.refresh();return;}
+        img.removeAttribute('src');enqueue(img,job.url,null);
+      };
+      img.addEventListener('load',function clear(){if(pixels(img)){img.removeEventListener('load',clear);if(button.parentNode)button.parentNode.removeChild(button);img._kmPaceFallback=null;}},false);
+      if(img.parentNode)img.parentNode.appendChild(button);
+    },2200);
+  }
+  function finish(job) {
+    if (job.done) return;
+    job.done = true;
+    w.clearTimeout(job.noticeTimer);
+    job.img.removeEventListener('load',job.finish);
+    job.img.removeEventListener('error',job.finish);
+    remove(active,job);
+    if (job.img._kmPace === job) job.img._kmPace = null;
+    job.img.classList.remove('km-pace-pending');
+    schedule();
+  }
+  function start(job) {
+    var img=job.img;
+    remove(queued,job);
+    if(ageing(job)){
+      img._kmPace=null;img.removeAttribute('data-km-pace-url');
+      if(job.slot)job.slot.removeAttribute('data-km-pace-queued');
+      if(job.refresh){job.refresh();}
+      else if(!img._kmPaceRefreshNotice){
+        var notice=d.createElement('p');notice.setAttribute('role','status');notice.textContent='图片链接已过期，请重新进入本章。';
+        img._kmPaceRefreshNotice=notice;
+        if(img.parentNode)img.parentNode.appendChild(notice);
+      }
+      schedule();return;
+    }
+    active.push(job);
+    img.removeAttribute('data-km-pace-paused');
+    img.removeAttribute('data-km-pace-url');
+    img.setAttribute('loading','eager');
+    if (!img.hasAttribute('data-km-pace-ref')) img.removeAttribute('data-src');
+    img.classList.remove('lazyload');img.classList.remove('lazy');
+    job.finish=function(e){finish(job);if(e&&e.type==='error')fallback(job);};
+    img.addEventListener('load',job.finish);
+    img.addEventListener('error',job.finish);
+    img.src = job.url;
+    job.noticeTimer=w.setTimeout(function(){if(!job.done&&!pixels(img))fallback(job);},15000);
+    if (job.slot) {
+      img.classList.remove('reader-pic-pending');
+      job.slot.removeAttribute('data-km-pace-queued');
+      job.slot.setAttribute('data-pic-loaded','1');
+    }
+    if (img.complete && img.getAttribute('src') === job.url) finish(job);
+  }
+  function park(job) {
+    var img=job.img;
+    img.removeEventListener('load',job.finish);img.removeEventListener('error',job.finish);
+    remove(active,job);
+    w.clearTimeout(job.noticeTimer);
+    img.setAttribute('data-km-pace-paused','1');
+    if(job.slot && img.parentNode){
+      // The authorised slot remains. Retiring the far-away img invalidates
+      // callbacks bound to the previous request rather than reporting a fault.
+      var replacement=img.cloneNode(false);
+      replacement.removeAttribute('src');replacement._kmPace=job;
+      job.slot.setAttribute('data-pic-loaded','0');job.slot.setAttribute('data-km-pace-queued','1');
+      img.parentNode.replaceChild(replacement,img);img.removeAttribute('src');
+      job.img=replacement;
+    }else img.removeAttribute('src');
+    job.img.classList.add('km-pace-pending');queued.push(job);
+  }
+  function pump() {
+    if (d.hidden || w.navigator.onLine === false) return;
+    active.slice().forEach(function(job){if(!attached(job.img))finish(job);});
+    queued.slice().forEach(function(job){if(!attached(job.img)){remove(queued,job);job.img._kmPace=null;}});
+    var vh=w.innerHeight||800, budget=limit;
+    active.forEach(function(job){if(distance(job.img)<=vh*2)budget--;});
+    // A deliberate jump can start the new visible pages while the old slow ones finish.
+    // Keep a hard ceiling of four total requests from the pacing queue.
+    var available=queued.filter(function(job){return distance(job.img)<=vh*0.8;});
+    available.sort(function(a,b){return distance(a.img)-distance(b.img);});
+    if (budget>0 && available.length && active.length>=4) {
+      // Only an actual navigation away from outstanding requests can retire
+      // them. The currently displayed slow primary is never cancelled here.
+      var far=active.filter(function(job){return distance(job.img)>vh*2 && !job.img._kmRace;});
+      far.sort(function(a,b){return distance(b.img)-distance(a.img);});
+      far.slice(0,Math.min(budget,available.length)).forEach(park);
+    }
+    budget=Math.min(budget,4-active.length);
+    if (budget<=0) return;
+    available.slice(0,budget).forEach(start);
+  }
+  function enqueue(img,url,slot,refresh) {
+    if (!img || !usableUrl(url)) return false;
+    if (img._kmPace) {
+      if (img._kmPace.url===url) return true;
+      if (active.indexOf(img._kmPace)!==-1) return true;
+      remove(queued,img._kmPace);
+    }
+    var job={img:img,url:url,slot:slot||null,refresh:refresh||null,done:false,born:clock()};
+    img._kmPace=job;
+    img.classList.add('km-pace-pending');
+    if(slot)slot.setAttribute('data-km-pace-queued','1');
+    queued.push(job);schedule();return true;
+  }
+  function scan() {
+    var imgs=d.querySelectorAll('img[data-km-pace-url],img[data-km-pace-ref]');
+    for(var i=0;i<imgs.length;i++)if(!imgs[i]._kmPace && !imgs[i]._kmPaceStarted) {
+      imgs[i]._kmPaceStarted=true;enqueue(imgs[i],imgs[i].getAttribute('data-km-pace-url')||imgs[i].getAttribute('data-src'),null);
+    }
+    schedule();
+  }
+  // The caller supplies the already-authorised alternate URL, unchanged.
+  // Never displace a slow request merely because an alternate URL exists.
+  function race(img,url,adopt,primaryWon,alternateFailed) {
+    if (!img || !usableUrl(url) || img.src===url || img._kmRace) return false;
+    if (pixels(img)) {primaryWon();return true;}
+    if (img.complete) {adopt();return true;}
+    if (!attached(img) || d.hidden || w.navigator.onLine===false || racing>=2) {alternateFailed();return true;}
+    var original=img.src, probe=new Image(), done=false, timer;
+    racing++;img._kmRace=true;
+    function current(){return attached(img)&&img.src===original;}
+    function clear(){
+      if(done)return;done=true;racing--;img._kmRace=false;schedule();
+      clearTimeout(timer);probe.onload=probe.onerror=null;
+      img.removeEventListener('load',oldLoad);img.removeEventListener('error',oldError);
+      if(!probe.complete)probe.removeAttribute('src');
+    }
+    function oldLoad(){if(current()&&pixels(img)){clear();primaryWon();}}
+    function oldError(){if(current()&&!pixels(img)){clear();adopt();}}
+    probe.onload=function(){
+      if(!current()){clear();return;}
+      if(pixels(img)){clear();primaryWon();return;}
+      if(probe.naturalWidth>0){clear();adopt();}else{clear();alternateFailed();}
+    };
+    probe.onerror=function(){if(current()){clear();alternateFailed();}else clear();};
+    img.addEventListener('load',oldLoad);img.addEventListener('error',oldError);
+    if(img.referrerPolicy)probe.referrerPolicy=img.referrerPolicy;
+    if(img.crossOrigin)probe.crossOrigin=img.crossOrigin;
+    timer=w.setTimeout(function(){if(current()){clear();alternateFailed();}else clear();},15000);
+    probe.src=url;
+    return true;
+  }
+  w.KmReaderPace={enqueue:enqueue,race:race};
+  function init(){scan();if(w.MutationObserver)new MutationObserver(scan).observe(d.body,{childList:true,subtree:true});else w.addEventListener('load',scan);}
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init();
+  w.addEventListener('scroll',schedule,{passive:true});w.addEventListener('resize',schedule);
+  w.addEventListener('online',schedule);d.addEventListener('visibilitychange',schedule);
+})(window,document);
+</script><script defer src="/static/km-paced-signed-v1.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,maximum-scale=1,minimum-scale=1,viewport-fit=cover">
+    <title>上流社会~漫画-第105话 最新章节-第105话 在线畅快免费阅读-漫神 </title>
+    <meta name="keywords" content="上流社会~漫画, 上流社会~第105话,上流社会~畅快免费阅读" />
+    <meta name="description" content="您当前阅读的是漫画《上流社会~》其中章节第105话。" />
+    <link rel="canonical" href="https://m.mhkami.com/chapter/56869/2384950.html" />
+            <script>let KIMICMS = {islogin:'0',userid:'0',vip:0,next:0};let read={aid:"56869",cid:"2384950",apiCid:"2384950",picCount:142,picOffset:0,articlename:"上流社会~",chaptername:"第105话",order:"104.00",url:"\/book\/56869\/",uri:"\/chapter\/56869\/2384950.html",cover:"https:\/\/pic.tomoya.xyz\/picbed\/CPMH\/slss2\/1712642043.jpg.328x422.jpg",author:"견우\\,스르륵코믹스",intro:"\u0026quot;把我卖了吧。我会成为桑特纳身价最高的女士。\u0026quot;因政治婚姻而头疼不已的唐亚‧切萨雷与偶然遇到的贫民区出身的擦鞋匠阿黛勒签订了某种合约。期限为3个月。本以为从令人厌烦的政治婚姻中解放出来，但阿黛勒的行动与之前看到的女人截然不同，切萨雷总是在意她…\u0026quot;当初娶我，不也是为了让我嫁给埃兹拉爵士吗？\u0026quot;\u0026quot;是的。\u0026quot;切萨雷乖乖地回答。但很快，他发出了一阵阵笑声。\u0026quot;但是为什么心情这么不好呢？\u0026quot;"}</script>
+            <script src="/static/boodo/js/jquery.min.js?v=1668098392"></script>
+    <script src="/static/boodo/js/mescroll.min.js"></script>
+    <link rel="stylesheet" href="/static/boodo/css/style.css?v=1668103670">
+    <link href="/static/boodo/css/read.css" rel="stylesheet">
+    <script src="/static/boodo/js/base.js"></script>
+<!-- css-guard-v1 样式加载自检：CSS 没生效时自动重试，重试失败则提示用户换线路。必须内联，外链文件会跟 CSS 一起挂掉。 -->
+<script>(function () {
+'use strict';
+if (window.__cssGuardRan) return;
+window.__cssGuardRan = 1;
+var MAX_RETRY = 2;          // 重试次数。失败率只有 0.0x%，重试一次基本就成
+var CHECK_DELAY = 1200;     // 首次检查的延迟，给 CSS 一点加载时间
+var SWITCH_KEY = '_ln_try'; // 记在 sessionStorage，防止在几个域名之间来回跳
+var retried = 0;
+var barShown = false;
+function linkOk(link) {
+var sh;
+try { sh = link.sheet; } catch (e) { return true; }
+if (!sh) return false;
+try {
+return !!(sh.cssRules && sh.cssRules.length);
+} catch (e) {
+return true;
+}
+}
+function ownLinks() {
+var links = document.querySelectorAll('link[rel~="stylesheet"]');
+var out = [];
+for (var i = 0; i < links.length; i++) {
+var href = links[i].getAttribute('href') || '';
+if (!href || href.charAt(0) === '#' || href.indexOf('data:') === 0) continue;
+out.push(links[i]);
+}
+return out;
+}
+function findBroken() {
+var all = ownLinks();
+var bad = [];
+for (var i = 0; i < all.length; i++) {
+if (!linkOk(all[i])) bad.push(all[i]);
+}
+return { all: all, bad: bad };
+}
+function reload(bad, done) {
+var left = bad.length;
+if (!left) return done();
+for (var i = 0; i < bad.length; i++) {
+(function (old) {
+var el = document.createElement('link');
+el.rel = 'stylesheet';
+var base = (old.getAttribute('href') || '').split('?')[0];
+el.href = base + '?_r=' + Date.now() + '-' + Math.floor(Math.random() * 1e4);
+el.onload = el.onerror = function () { if (--left === 0) done(); };
+(document.head || document.documentElement).appendChild(el);
+})(bad[i]);
+}
+setTimeout(function () { if (left > 0) { left = 0; done(); } }, 8000);
+}
+function el(tag, css, text) {
+var e = document.createElement(tag);
+if (css) e.setAttribute('style', css);
+if (text) e.textContent = text;
+return e;
+}
+function showBar() {
+if (barShown) return;
+barShown = true;
+var bar = el('div',
+'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#222;color:#fff;' +
+'font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;' +
+'padding:12px 14px;box-shadow:0 -2px 12px rgba(0,0,0,.3)');
+bar.appendChild(el('div', 'margin-bottom:8px', '页面样式没有加载成功，显示会比较乱。'));
+bar.appendChild(el('div', 'margin-bottom:10px;font-size:12px;color:#bbb',
+'这不是账号问题，多为网络中断。重新加载通常就能恢复。'));
+var row = el('div', 'display:flex;gap:8px;flex-wrap:wrap');
+var btnCss = 'flex:1 1 auto;min-width:110px;border:0;border-radius:999px;padding:9px 14px;' +
+'font-size:14px;font-weight:600';
+var b1 = el('button', btnCss + ';background:#ff5f8f;color:#fff', '重新加载');
+b1.type = 'button';
+b1.onclick = function () { location.reload(); };
+var b3 = el('button', btnCss + ';background:transparent;color:#999;flex:0 0 auto;min-width:56px', '忽略');
+b3.type = 'button';
+b3.onclick = function () { if (bar.parentNode) bar.parentNode.removeChild(bar); };
+row.appendChild(b1);
+row.appendChild(b3);
+bar.appendChild(row);
+(document.body || document.documentElement).appendChild(bar);
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var n = 0;
+for (var i = 0; i < list.length; i++) if (list[i] && list[i] !== here) n++;
+if (!n) return;
+var b2 = el('button', btnCss + ';background:#444;color:#fff', '换条线路');
+b2.type = 'button';
+b2.onclick = function () { switchLine(b2); };
+row.insertBefore(b2, b3);
+});
+}
+function xhrJson(url, ms, cb) {
+var x = new XMLHttpRequest();
+var done = false;
+x.open('GET', url, true);
+x.timeout = ms;
+x.onreadystatechange = function () {
+if (x.readyState !== 4 || done) return;
+done = true;
+if (x.status < 200 || x.status >= 300) return cb(null);
+try { cb(JSON.parse(x.responseText)); } catch (e) { cb(null); }
+};
+x.ontimeout = x.onerror = function () { if (!done) { done = true; cb(null); } };
+try { x.send(); } catch (e) { cb(null); }
+}
+function switchLine(btn) {
+btn.disabled = true;
+btn.textContent = '正在找可用线路…';
+var tried = [];
+try { tried = JSON.parse(sessionStorage.getItem(SWITCH_KEY) || '[]'); } catch (e) { tried = []; }
+xhrJson('/api/app/index/endpoints', 8000, function (d) {
+var list = (d && d.webOrigins) || [];
+var here = location.protocol + '//' + location.host;
+var cand = [];
+for (var i = 0; i < list.length; i++) {
+var o = list[i];
+if (!o || o === here) continue;
+if (tried.indexOf(o) >= 0) continue;   // 试过的不再试，防止来回跳
+cand.push(o);
+}
+if (!cand.length) {
+btn.disabled = false;
+btn.textContent = '没有可用线路';
+return;
+}
+probe(cand, 0);
+function probe(arr, i) {
+if (i >= arr.length || i >= 6) {   // 最多探 6 个，别让用户等太久
+btn.disabled = false;
+btn.textContent = '线路都不通，请稍后重试';
+return;
+}
+var target = arr[i];
+btn.textContent = '正在检测线路 ' + (i + 1) + '/' + Math.min(arr.length, 6) + '…';
+xhrJson(target + '/api/app/index/ping', 6000, function (r) {
+if (!r || r.code !== 0) return probe(arr, i + 1);
+tried.push(target);
+try { sessionStorage.setItem(SWITCH_KEY, JSON.stringify(tried)); } catch (e) {}
+location.href = target + location.pathname + location.search;
+});
+}
+});
+}
+function run() {
+var r = findBroken();
+if (!r.bad.length) return;
+if (retried < MAX_RETRY) {
+retried++;
+reload(r.bad, function () { setTimeout(run, 400); });
+return;
+}
+if (r.bad.length >= r.all.length) showBar();
+}
+function boot() { setTimeout(run, CHECK_DELAY); }
+if (document.readyState === 'complete' || document.readyState === 'interactive') boot();
+else document.addEventListener('DOMContentLoaded', boot);
+window.addEventListener('load', function () { setTimeout(run, 600); });
+})();</script>
+<style id="mk-anti-fouo">/* MHKAMI_ANTI_FOUO_V1 */html.mk-booting{background:#f2eee7}html.mk-booting.mk-pg-reader{background:#0c0b0a}html.mk-booting.mk-booting.mk-booting.mk-booting body,html.mk-booting.mk-booting.mk-booting.mk-booting body *{visibility:hidden!important}</style><script>(function(){var r=document.documentElement;r.classList.add("mk-skin");r.classList.add("mk-pg-reader");r.classList.add("mk-booting");var u=function(){r.classList.remove("mk-booting");};window.__mkReveal=u;setTimeout(u,5000);window.addEventListener("pageshow",u);})();</script><meta name="mk-site" content="漫神" /><link rel="stylesheet" href="/static/mhkami-ink/skin.css?v=1797393124" /><script defer src="/static/mhkami-ink/skin.js?v=1797393124"></script><link rel="stylesheet" href="/static/mhkami-ink/reader-smooth.css?v=1796394184" /><script defer src="/static/mhkami-ink/rp-75c23496b6055bc4.js"></script><meta name="theme-color" content="#14120F" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="漫神" />
+<link rel="manifest" href="/manifest.webmanifest?v=1795870237" />
+<link rel="apple-touch-icon" sizes="180x180" href="/static/mhkami-ink/pwa/apple-touch-icon.png?v=1795585482" /><script>window.__MK_PWA_VIP='0';(function(){var m=document.querySelector('meta[name="viewport"]');if(m){var c=m.getAttribute('content')||'';if(c.indexOf('viewport-fit=cover')<0)m.setAttribute('content',c+', viewport-fit=cover');}})();</script>
+<link rel="stylesheet" href="/static/mhkami-ink/pwa.css?v=1796213456" /><script defer src="/static/mhkami-ink/pwa.js?v=26121721"></script><script defer src="/static/mc-comment-9487758d8bea5269.js"></script></head>
+<body data-lang="cn" style="font-size: 12px;">
+<h1 class="arTit" style="visibility:hidden;">免费阅读:上流社会~【第105话】 - 漫神</h1>
+<div class="statusbar"></div>
+<div class="clearfix"></div>
+<style rel="stylesheet">@media only screen and (min-width:1024px){html{max-width:810px;}}body,html{overflow-x:hidden;height:auto}#imgsec .reader-pic-slot{display:block}#imgsec .reader-pic-slot:not([data-pic-loaded="1"]){min-height:50vh}#imgsec .item img.reader-pic-pending{min-height:50vh;width:100%;object-fit:contain;background:#111}</style>
+<div class="cm-topbar bg-white topMenu on">
+  <div class="cm-topbar__container">
+    <div class="center-title">第105话</div>
+    <div class="pull-left">
+      <button class="back-btn" onclick="location.href='/book/56869/?tabs=chapters';">后退</button>
+    </div>
+    <div class="pull-right">
+      <a href="javascript:void(0);" class="btn-text">选集</a>
+    </div>
+  </div>
+</div>
+<div class="clearfix"></div>
+<br>
+  <br>
+  <br>
+
+                        <div style="width: 100%;background-color: black;color: white;padding: 0px 0;">
+                        	<p style="text-align: center;line-height: 20px;">公告：任何问题请联系客服处理。客服不在线可以留言。</p>
+                        	<div style="text-align: center;">
+                        	</div>
+                            </div>
+                                                                           <div style="width: 100%;background-color: black;color: white;padding: 0px 0;">
+                        	<p style="text-align: center;line-height: 20px;font-size: 16px;">当前为普通线路，高峰期图片卡顿或者无法载入。<br>升级VIP提速！解锁vip章节！！<br>如果您已是vip看到这句话请退出重新登陆账号！</p>
+                        	<div style="text-align: center;">
+                        		<button style="background-color: orangered;font-size: 18px;color: white;border: none;border-radius: 12px;width: 60%;margin-top: 5px;" onclick="javascript:location.href='/user/buy';">升级提速，去除广告</button>
+                        	</div>
+                        	<br>
+                        	<div style="text-align: center;">
+                               <button style="background-color: orangered;font-size: 18px;color: white;border: none;border-radius: 12px;width: 60%;margin-top: 5px;" onclick="javascript:location.href='http://bbs.xigua1116.com:524/invite/yp9fXJxv';">有问题点我加新群反馈，防失联</button></div>
+                            </div>
+                                                    
+	<a class="reader-mode-prevent" href="javascript:void(0);"><div class="epContent episode-detail" id="reader-scroll">
+    	<div id="showimgcontent" style="display: none;">
+	   	</div>
+	   	   <div class="acgn-reader-chapter v" id="reader-scroll">
+            <div class="acgn-reader-chapter__scroll-box"  id="js_ftPageRow" >
+                <div class="acgn-reader-chapter__item-box" id="imgsec">
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="0" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第1页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="1" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第2页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="2" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第3页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="3" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第4页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="4" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第5页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="5" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第6页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="6" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第7页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="7" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第8页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="8" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第9页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="9" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第10页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="10" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第11页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="11" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第12页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="12" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第13页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="13" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第14页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="14" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第15页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="15" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第16页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="16" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第17页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="17" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第18页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="18" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第19页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="19" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第20页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="20" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第21页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="21" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第22页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="22" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第23页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="23" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第24页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="24" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第25页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="25" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第26页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="26" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第27页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="27" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第28页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="28" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第29页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="29" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第30页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="30" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第31页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="31" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第32页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="32" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第33页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="33" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第34页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="34" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第35页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="35" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第36页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="36" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第37页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="37" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第38页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="38" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第39页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="39" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第40页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="40" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第41页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="41" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第42页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="42" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第43页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="43" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第44页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="44" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第45页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="45" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第46页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="46" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第47页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="47" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第48页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="48" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第49页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="49" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第50页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="50" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第51页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="51" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第52页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="52" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第53页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="53" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第54页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="54" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第55页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="55" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第56页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="56" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第57页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="57" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第58页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="58" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第59页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="59" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第60页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="60" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第61页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="61" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第62页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="62" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第63页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="63" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第64页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="64" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第65页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="65" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第66页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="66" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第67页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="67" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第68页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="68" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第69页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="69" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第70页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="70" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第71页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="71" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第72页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="72" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第73页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="73" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第74页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="74" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第75页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="75" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第76页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="76" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第77页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="77" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第78页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="78" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第79页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="79" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第80页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="80" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第81页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="81" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第82页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="82" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第83页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="83" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第84页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="84" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第85页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="85" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第86页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="86" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第87页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="87" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第88页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="88" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第89页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="89" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第90页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="90" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第91页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="91" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第92页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="92" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第93页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="93" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第94页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="94" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第95页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="95" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第96页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="96" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第97页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="97" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第98页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="98" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第99页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="99" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第100页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="100" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第101页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="101" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第102页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="102" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第103页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="103" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第104页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="104" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第105页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="105" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第106页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="106" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第107页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="107" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第108页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="108" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第109页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="109" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第110页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="110" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第111页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="111" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第112页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="112" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第113页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="113" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第114页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="114" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第115页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="115" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第116页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="116" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第117页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="117" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第118页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="118" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第119页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="119" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第120页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="120" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第121页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="121" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第122页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="122" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第123页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="123" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第124页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="124" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第125页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="125" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第126页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="126" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第127页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="127" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第128页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="128" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第129页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="129" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第130页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="130" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第131页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="131" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第132页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="132" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第133页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="133" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第134页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="134" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第135页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="135" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第136页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="136" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第137页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="137" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第138页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="138" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第139页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="139" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第140页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="140" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第141页"></figure>
+                                        <figure class="item reader-pic-slot" data-mod="0" data-chapter-id="2384950" data-aid="56869" data-pic-index="141" data-ctok="v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"><img class="calwh reader-pic-pending" src="/static/boodo/img/load.gif" alt="上流社会~ 第105话 第142页"></figure>
+                                    </div>
+            </div>
+        </div>
+	   <div class="imgbg"></div> 
+	   	<div class="mask"></div>
+   	</div></a>
+   	   		<div class="z-index-99">
+        <div class="down-app w2p">
+        <div class="offset-10"></div>
+         <a href="/user/buy" target="_blank"><i class="icon-xz"></i>升级VIP去除广告。下载专属APP</a>
+        </div>
+                    <div><center><strong><button style="width:380px; height:50px;" onclick="window.location.href='/user/buy'"><span style="color:#fc6454"><span style="font-size: 18px">广告区（升级vip去除广告&弹窗,点击升级）</span></span></button></strong></center></div>
+<script>window.__KMAD_CONFIG={"v":"20261105.2","token":"eyJ2IjoiMjAyNjExMDUuMiIsInNpdGUiOiJmNGI5ZTlkYTc4ODUzNjljIiwicGFnZSI6ImJlZDAzNDUwZDE1M2M2ZTczNDQxY2U3MzllNDVlZmU4IiwiaWF0IjoxNzk4ODY4MDE2LCJ2aXAiOmZhbHNlLCJvcmlnaW4iOiJodHRwOi8vbS5taGthbWkuY29tIn0.ptpWWjA08_nTq71bC5RSW6k4aZ63gaizxa1z8pyL1zg","site":"f4b9e9da7885369c","vip":false,"endpoint":"/km_read_metrics.php","legacy_until":1793869689093,"metrics_status":"ok","assets":{}};</script><script src="/static/system/km_mobile_ads.1fac76d6868f502e.js"></script> <!--                         <div style="width: 100%;background-color: black;color: white;padding: 15px 0;">-->
+	<!--<p style="text-align: center;line-height: 30px;">全新搜书安卓版，小说、漫画、影视一网打尽。</p>-->
+	<!--<div style="text-align: center;">-->
+	<!--    		<button style="background-color: orangered;font-size: 18px;color: white;border: none;border-radius: 12px;width: 30%;margin-top: 5px;" onclick="javascript:location.href='https://piuqiupia.com/static/zaimeng_2022_06_10.apk';">萌宅阅读下载</button>                  -->
+		<!--<button style="background-color: orangered;font-size: 18px;color: white;border: none;border-radius: 12px;width: 30%;margin-top: 5px;" onclick="javascript:location.href='https://m.hmwang.icu';">无删韩漫</button>-->
+		<!--<button style="background-color: orangered;font-size: 18px;color: white;border: none;border-radius: 12px;width: 30%;margin-top: 5px;" onclick="javascript:location.href='https://m.52bl.cc';">无删BL</button>-->
+	</div>
+       
+    </div>
+                    	<div class="clearfix"></div>
+	<div class="episode-tips">
+   		<button class="buytips" onclick="location.href='/user/buy/';"></button>
+		<button class="logintips" onclick="base.loginIn()"></button>
+		<button class="apptips" onclick="location.href='/app/';"></button>	
+	</div>
+	<div class="clearfix"></div>
+		  <center class="cm-nr__container"> 
+	      <div class="action">
+	          <button type="button" id="next" class="btn" onclick="location.href='/book/56869/';"><span id="nextINFO">继续阅读后一话</span></button>         </div>   
+	 </center>
+	 
+	 <div style="height:1rem;"></div>
+	 <div class="clearfix"></div>
+	    <div class="clearfix"></div>
+	<button class="aftips" onclick="location.href='#';">APP内阅读</button>	
+<div class="clearfix"></div>
+<div class="z-index-99">
+<div class="down-app w2p">
+<div class="offset-10"></div>
+  <a href="/app#android" target="_blank"><i class="icon-xz"></i>点我下载VIP专属APP，普通会员请使用网页浏览。</a>
+</div>
+	<div class="clearfix"></div>
+<div class="offset-10"></div>
+<div class="episode-side" data-mod="2">
+  <div class="col fava">
+    <button class="chapter-fav hd-collection" id="collectionBtn">
+      <i class="icon-fav"></i>
+      <div id="collectionStatusText" class="text collection-status selectedblue">收藏</div>
+    </button>
+  </div>
+  <div class="col">
+    <button onclick="location.href='/book/56869/?tabs=chapters'">
+      <i class="icon-dir"></i>
+      <div class="text">目录</div>
+    </button>
+  </div>
+  <div class="col">
+    <button class="chapter-like" id="like_114668" onclick="Digg();">
+      <i class="icon-laud"></i>
+      <div class="text1">点赞</div>
+    </button>
+  </div>
+</div>
+	<div class="clearfix"></div>
+<div class="episode-pagination">
+  <div class="col"><button type="button" id="prev" class="prev" onclick="location.href='/chapter/56869/2381580.html';">前一话</button></div>
+  <div class="line"></div>
+  <div class="col"><button type="button" id="next" class="next" onclick="location.href='/book/56869/';">后一话</button></div>
+</div>
+	<div class="clearfix"></div>
+<div class="offset-10"></div>
+<!--尾部推荐阅读-->
+<div class="bm-box">
+   <ul id="read_list">
+   			<li><a href="/book/56865/"><span class="on1">1</span>一切的一切都只是〇〇~：秘封组同人。</a></li>
+		  			<li><a href="/book/56866/"><span class="on2">2</span>竭尽全力★打工俱乐部~：东方Project同人。</a></li>
+		  			<li><a href="/book/56867/"><span class="on3">3</span>男高中生转生为乙女游戏反派大小姐~：普通男高中生的我转生成了乙女游</a></li>
+		  			<li><a href="/book/56868/"><span class="on4">4</span>通过经验值储蓄悠闲地伤心漫游~：托尔是自幼相识的勇者赛恩率领的</a></li>
+		  			<li><a href="/book/56869/"><span class="on5">5</span>上流社会~：&quot;把我卖了吧。我会成</a></li>
+		  			<li><a href="/book/56870/"><span class="on6">6</span>猛兽驯服指南：隶属HN秘书室的徐宥真自诩对付</a></li>
+		    </ul>
+</div>
+<div class="clearfix"></div>
+<div style="height:1.6rem;"></div>
+</div>
+	<div class="clearfix"></div>
+	</div>
+<!--底部漂浮栏目-->
+<div class="tooltip-bar bottomMenu">
+  <div class="tooltip-bar__row">
+    <div class="col">
+                    <button type="button" id="prev" class="prev" onclick="location.href='/chapter/56869/2381580.html';">前一话</button>    </div>
+    <div class="col">
+      <button class="chapter-like" id="like_114668" onclick="Digg();"><i class="icon-laud"></i><em class="text1">点赞</em></button>
+    </div>  
+    <div class="col fava">
+      <button class="chapter-fav hd-collection" id="collectionBtn"><i class="icon-fav"></i><em id="collectionStatusText" class="text collection-status selectedblue">收藏</em></button>
+    </div>
+    <div class="col">
+        <button type="button" id="next" class="next" onclick="location.href='/book/56869/';">后一话</button>     </div>
+  </div>
+</div>
+	<div class="clearfix"></div>
+<!--右侧章节--> 
+<style>
+.epListFrame[data-chapter-picker] .list_area li a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.1rem;
+    height: auto;
+    padding: .15rem .22rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.epListFrame[data-chapter-picker].off .data { visibility: hidden; }
+html.mk-pwa-standalone .epListFrame[data-chapter-picker] .data {
+    top: env(safe-area-inset-top, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    height: auto;
+}
+</style>
+<section class="epListFrame off" data-chapter-picker aria-label="选集">
+    <div class="bg"></div>
+    <div class="data">
+        <ul class="list_area" id="chapterlist">
+                                <li><a href="/chapter/56869/1889472.html">第1话</a></li>
+                        <li><a href="/chapter/56869/1896708.html">第02话</a></li>
+                        <li><a href="/chapter/56869/1896709.html">第03话</a></li>
+                        <li><a href="/chapter/56869/1896710.html">第04话</a></li>
+                        <li><a href="/chapter/56869/1896711.html">第05话</a></li>
+                        <li><a href="/chapter/56869/1898262.html">第06话</a></li>
+                        <li><a href="/chapter/56869/1898263.html">第07话</a></li>
+                        <li><a href="/chapter/56869/1898264.html">第08话</a></li>
+                        <li><a href="/chapter/56869/1898265.html">第09话</a></li>
+                        <li><a href="/chapter/56869/1898266.html">第10话</a></li>
+                        <li><a href="/chapter/56869/1898267.html">第11话</a></li>
+                        <li><a href="/chapter/56869/1898268.html">第12话</a></li>
+                        <li><a href="/chapter/56869/1898269.html">第13话</a></li>
+                        <li><a href="/chapter/56869/1899166.html">第14话</a></li>
+                        <li><a href="/chapter/56869/1901090.html">第15话</a></li>
+                        <li><a href="/chapter/56869/1901091.html">第16话</a></li>
+                        <li><a href="/chapter/56869/1914255.html">第17话</a></li>
+                        <li><a href="/chapter/56869/1914256.html">第18话</a></li>
+                        <li><a href="/chapter/56869/1931370.html">第19话</a></li>
+                        <li><a href="/chapter/56869/1931371.html">第20话</a></li>
+                        <li><a href="/chapter/56869/1931372.html">第21话</a></li>
+                        <li><a href="/chapter/56869/1931373.html">第22话</a></li>
+                        <li><a href="/chapter/56869/1931374.html">第23话</a></li>
+                        <li><a href="/chapter/56869/1931375.html">第24话</a></li>
+                        <li><a href="/chapter/56869/2318244.html">第25话</a></li>
+                        <li><a href="/chapter/56869/2318245.html">第26话</a></li>
+                        <li><a href="/chapter/56869/2318246.html">第27话</a></li>
+                        <li><a href="/chapter/56869/2318247.html">第28话</a></li>
+                        <li><a href="/chapter/56869/2318248.html">第29话</a></li>
+                        <li><a href="/chapter/56869/2318249.html">第30话</a></li>
+                        <li><a href="/chapter/56869/2318250.html">第31话</a></li>
+                        <li><a href="/chapter/56869/2318251.html">第32话</a></li>
+                        <li><a href="/chapter/56869/2318252.html">第33话</a></li>
+                        <li><a href="/chapter/56869/2318253.html">第34话</a></li>
+                        <li><a href="/chapter/56869/2318254.html">第35话</a></li>
+                        <li><a href="/chapter/56869/2318255.html">第36话</a></li>
+                        <li><a href="/chapter/56869/2318256.html">第37话季1完结篇</a></li>
+                        <li><a href="/chapter/56869/2318257.html">第38话</a></li>
+                        <li><a href="/chapter/56869/2318258.html">第39话</a></li>
+                        <li><a href="/chapter/56869/2318259.html">第40话</a></li>
+                        <li><a href="/chapter/56869/2318260.html">第42话</a></li>
+                        <li><a href="/chapter/56869/2318261.html">第43话</a></li>
+                        <li><a href="/chapter/56869/2318262.html">第44话</a></li>
+                        <li><a href="/chapter/56869/2318263.html">第45话</a></li>
+                        <li><a href="/chapter/56869/2318264.html">第46话</a></li>
+                        <li><a href="/chapter/56869/2318265.html">第47话</a></li>
+                        <li><a href="/chapter/56869/2318266.html">第48话</a></li>
+                        <li><a href="/chapter/56869/2318267.html">第49话</a></li>
+                        <li><a href="/chapter/56869/2318268.html">第50话</a></li>
+                        <li><a href="/chapter/56869/2318269.html">第51话</a></li>
+                        <li><a href="/chapter/56869/2318270.html">第52话</a></li>
+                        <li><a href="/chapter/56869/2318271.html">第53话</a></li>
+                        <li><a href="/chapter/56869/2318272.html">第54话</a></li>
+                        <li><a href="/chapter/56869/2318273.html">第55话</a></li>
+                        <li><a href="/chapter/56869/2318274.html">第56话</a></li>
+                        <li><a href="/chapter/56869/2318275.html">第57话</a></li>
+                        <li><a href="/chapter/56869/2318276.html">第58话</a></li>
+                        <li><a href="/chapter/56869/2318277.html">第59话</a></li>
+                        <li><a href="/chapter/56869/2318278.html">第60话</a></li>
+                        <li><a href="/chapter/56869/2318279.html">第61话</a></li>
+                        <li><a href="/chapter/56869/2318280.html">第62话</a></li>
+                        <li><a href="/chapter/56869/2318281.html">第63话</a></li>
+                        <li><a href="/chapter/56869/2318282.html">第64话</a></li>
+                        <li><a href="/chapter/56869/2318283.html">第65话</a></li>
+                        <li><a href="/chapter/56869/2318284.html">第66话</a></li>
+                        <li><a href="/chapter/56869/2318285.html">第67话</a></li>
+                        <li><a href="/chapter/56869/2318286.html">第68话</a></li>
+                        <li><a href="/chapter/56869/2318287.html">第69话</a></li>
+                        <li><a href="/chapter/56869/2318288.html">第70话</a></li>
+                        <li><a href="/chapter/56869/2318289.html">第71话</a></li>
+                        <li><a href="/chapter/56869/2318290.html">第72话</a></li>
+                        <li><a href="/chapter/56869/2318291.html">第73话季2完</a></li>
+                        <li><a href="/chapter/56869/2318292.html">第74话</a></li>
+                        <li><a href="/chapter/56869/2318293.html">第75话</a></li>
+                        <li><a href="/chapter/56869/2318294.html">第76话</a></li>
+                        <li><a href="/chapter/56869/2318295.html">第77话</a></li>
+                        <li><a href="/chapter/56869/2318296.html">第78话</a></li>
+                        <li><a href="/chapter/56869/2318297.html">第79话</a></li>
+                        <li><a href="/chapter/56869/2318298.html">第80话</a></li>
+                        <li><a href="/chapter/56869/2318299.html">第81话</a></li>
+                        <li><a href="/chapter/56869/2318300.html">第82话</a></li>
+                        <li><a href="/chapter/56869/2318301.html">第83话</a></li>
+                        <li><a href="/chapter/56869/2319517.html">第84话</a></li>
+                        <li><a href="/chapter/56869/2322772.html">第85话</a></li>
+                        <li><a href="/chapter/56869/2326753.html">第86话</a></li>
+                        <li><a href="/chapter/56869/2329776.html">第87话</a></li>
+                        <li><a href="/chapter/56869/2332780.html">第88话</a></li>
+                        <li><a href="/chapter/56869/2336096.html">第89话</a></li>
+                        <li><a href="/chapter/56869/2338807.html">第90话</a></li>
+                        <li><a href="/chapter/56869/2342015.html">第91话</a></li>
+                        <li><a href="/chapter/56869/2345433.html">第92话</a></li>
+                        <li><a href="/chapter/56869/2349898.html">第93话</a></li>
+                        <li><a href="/chapter/56869/2352675.html">第94话</a></li>
+                        <li><a href="/chapter/56869/2354403.html">第95话</a></li>
+                        <li><a href="/chapter/56869/2355992.html">第96话</a></li>
+                        <li><a href="/chapter/56869/2363756.html">第97话</a></li>
+                        <li><a href="/chapter/56869/2363757.html">第98话</a></li>
+                        <li><a href="/chapter/56869/2363758.html">第99话</a></li>
+                        <li><a href="/chapter/56869/2368316.html">第100话</a></li>
+                        <li><a href="/chapter/56869/2371072.html">第101话</a></li>
+                        <li><a href="/chapter/56869/2373296.html">第102话</a></li>
+                        <li><a href="/chapter/56869/2377676.html">第103话</a></li>
+                        <li><a href="/chapter/56869/2381580.html">第104话</a></li>
+                        <li><a href="/chapter/56869/2384950.html" class="on" aria-current="page">第105话</a></li>
+                            </ul>
+    </div>
+</section>
+<!--浮层开始--> 
+    <div class="aside-nav bounceInUp animated" id="aside-nav">
+        <label class="aside-menu"><i></i></label>
+		<a href="/user/index" class="menu-first" id="myuser"><i></i></a>
+        <!--a href="javascript:void(0)" class="menu-first" id="autourl"><i></i></a-->
+        <a href="javascript:void(0)" class="menu-second" id="autoscroll" data-speed="0.125"><i></i></a>
+        <a href="javascript:void(0)" class="menu-third" id="smenu"><i></i></a>
+        <div class="btn-media" id="js_Error"><a href="javascript:void(0)" class="text menu-fourth" id="feedback"><i></i></a></div>    </div>
+<div class="circle-box bounceInUp animated">
+       <a href="/" id="home"><i></i></a>
+</div>
+<div class="v8_mask"></div>
+<div class="v-popup bounceInUp animated" id="login-tips">
+      <div class="v-popup-main no_login">
+	   <a class="close" href="javascript:void(0);"></a>
+        <div class="v-popup-main__title">大人，您还没有登录呢</div>
+        <div class="v-popup-action">
+          <button class="btn" id="login-btn" onclick="base.loginIn()">立即登录</button>
+        </div>
+      </div>
+</div>
+</div>		
+</div>
+<div id="Pay_vip" style="display: none">
+    <div class="v7_mask show" id="gold-tips">
+    <div class="v7_mask_tips">
+    <a class="close" id="js_payClose" href="javascript:void(0);"></a>
+    <h3 class="title">会员专属章节</h3>
+    <p class="cont">仅支持会员用户解锁阅读</p>
+    <button class="btn" id="Js_buy_vip">去开通会员</button>
+  </div>
+</div>
+</div>
+<div id="Err_cion" style="display: none;">
+    <div class="acgn-gift-dialog acgn-pay__box">
+        <div class="hd icon-comm-flower2"><i class="icon-comm-bow"></i><i class="icon-comm-close comm-close-btn close" id="js_payClose"></i></div>
+        <div class="bd acgn-pay">
+            <div class="pay-panel">
+                <div class="split"></div>
+                <div class="info">购买 上流社会~ 第105话</div>
+                <div class="payment">支付 <span class="imp">0</span> 漫画币</div>
+                <div class="btn" id="Err_cionBuy"><i class="icon-read-star"></i>余额不足,充值余额<i class="icon-read-star"></i></div>
+                <div class="assets">我的漫画币&nbsp;<span class="imp" id="J-user-cion">0</span><span class="refill" id="js_goPay">去充值<i class="ift-right"></i></span></div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<div id="Pay_cion" style="display: none;">
+    <div class="acgn-gift-dialog acgn-pay__box">
+        <div class="hd icon-comm-flower2"><i class="icon-comm-bow"></i><i class="icon-comm-close comm-close-btn close" id="js_payClose"></i></div>
+    <div class="bd acgn-pay">
+        <div class="pay-panel">
+            <div class="split"></div>
+            <div class="info">购买 上流社会~ 第105话</div>
+            <div class="payment">需支付 <span class="imp">0</span> 漫画币</div>
+            <div class="btn" id="js_payChapterBuy" onclick="get_pay(0,0,1)"><i class="icon-read-star"></i>购买<i class="icon-read-star"></i></div>
+            <div id="js_autoBuy" class="autobuy"><i class="icon ift-check"></i><span class="text">自动购买下一章</span></div>
+            <div class="assets">我的漫画币&nbsp;<span class="imp" id="J-user-cion">0</span><span class="layui-btn layui-btn-radius layui-btn-normal" id="js_goPay">去充值<i class="ift-right"></i></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/static/system/layer/layer.js"></script>
+<script src="/static/boodo/js/epview.catalog.803c821795bbd924.js"></script>
+<script src="/static/boodo/js/digg.js"></script>
+<script src="/static/boodo/js/reader-pics.p1a.227b0a1f94ec871e.km-pace-v1.js"></script>
+<script src="/static/boodo/js/reader-compat.81353bbd55aeed9f.js"></script>
+<script>if (typeof read !== 'undefined' && read) { read.ctok = "v1.k1.1798868016.1798869816.a597f3a06a650b06a0615ff5db3c6b4e"; }</script><script src="/static/boodo/js/rp-f8e93d21c1a29565.js"></script>
+<script src="/static/boodo/js/history.js?v=26121721"></script>
+<script>let id="56869";let tc="11";ispay('0','0',1);set_history(read.articlename,read.chaptername,read.url,read.uri,read.cover,read.author,read.intro);</script>
+
+<script src="/static/system/comment_ext.js?v=18"></script>
+<script src="/static/system/chapter_comments.js?v=2"></script>
+<script src="/static/system/read_marks.js?v=1"></script>
+
+<script data-km-webp-probe="1">
+/* WebP decode compatibility notice for actual authorised reader pages. ES5. */
+(function (w, d) {
+  'use strict';
+  if (w.KmWebpNoticeV1 || typeof w.Image !== 'function' || !d.querySelectorAll) return;
+  w.KmWebpNoticeV1 = true;
+  var observer, poll, pending = false, started = false;
+  var webp = 'data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoCAAIAAUAmJaQAA3AA/vz0AAA=';
+  var png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAE0lEQVR4nGP8//8/AwMDEwMYAAAkBgMBXaJOiAAAAABJRU5ErkJggg==';
+  var selector = '#imgsec img,#img-box img,#cp_img img';
+
+  function isWebp(url) {
+    return typeof url === 'string' && (/^data:image\/webp[;,]/i.test(url) || /\.webp$/i.test(url.split(/[?#]/, 1)[0]));
+  }
+
+  function hasPage() {
+    var images = d.querySelectorAll(selector);
+    for (var i = 0; i < images.length; i++) {
+      var img = images[i];
+      if (img.getClientRects && !img.getClientRects().length) continue;
+      if (isWebp(img.getAttribute('src')) || isWebp(img.getAttribute('data-km-pace-url')) ||
+          isWebp(img.getAttribute('data-src')) || (img._kmPace && isWebp(img._kmPace.url))) return true;
+    }
+    return false;
+  }
+
+  function notice() {
+    if (!hasPage() || !d.body || d.querySelector('[data-webp-notice]')) return;
+    var box = d.createElement('div');
+    box.setAttribute('data-webp-notice', '');
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', '图片兼容性提示');
+    box.style.cssText = 'position:fixed;top:64px;left:12px;right:12px;max-width:440px;margin:0 auto;max-height:60%;overflow:auto;box-sizing:border-box;padding:12px 14px;border:1px solid #ffd43b;border-radius:8px;background:#24211b;color:#fff;z-index:120;font-size:14px;line-height:1.5;text-align:left;box-shadow:0 3px 12px rgba(0,0,0,.35);';
+    var message = d.createElement('div');
+    message.setAttribute('role', 'status');
+    var title = d.createElement('strong');
+    title.style.cssText = 'display:block;color:#ffd43b;font-size:16px;';
+    title.appendChild(d.createTextNode('当前浏览器无法显示 WebP 图片'));
+    message.appendChild(title);
+    var description = d.createElement('div');
+    description.style.cssText = 'margin:5px 0;color:#fff;';
+    description.appendChild(d.createTextNode('请升级系统或换用支持 WebP 的浏览器，然后重新打开本章。'));
+    message.appendChild(description);
+    box.appendChild(message);
+    var button = d.createElement('button');
+    button.type = 'button';
+    button.style.cssText = 'display:block;min-height:44px;min-width:88px;margin:6px 0 0 auto;padding:5px 12px;background:#ffd43b;color:#111;border:0;border-radius:6px;font-size:14px;font-weight:bold;line-height:1.4;cursor:pointer;';
+    button.appendChild(d.createTextNode('知道了'));
+    button.onclick = function () {
+      if (box.parentNode) box.parentNode.removeChild(box);
+    };
+    box.appendChild(button);
+    d.body.appendChild(box);
+  }
+
+  function probe() {
+    var image = new w.Image(), control = new w.Image(), done = false;
+    var timer = w.setTimeout(stop, 4000);
+    function stop() {
+      if (done) return;
+      done = true;
+      w.clearTimeout(timer);
+      image.onload = image.onerror = control.onload = control.onerror = null;
+    }
+    image.onload = stop;
+    image.onerror = function () {
+      if (done) return;
+      control.onerror = stop;
+      control.onload = function () {
+        if (done) return;
+        var unsupported = control.naturalWidth === 2 && control.naturalHeight === 2;
+        stop();
+        if (unsupported) notice();
+      };
+      control.src = png;
+    };
+    image.src = webp;
+  }
+
+  function scan() {
+    pending = false;
+    if (started || !hasPage()) return;
+    started = true;
+    if (observer) observer.disconnect();
+    if (poll) w.clearInterval(poll);
+    probe();
+  }
+
+  function inReader(node) {
+    while (node && node !== d.body) {
+      if (node.id === 'imgsec' || node.id === 'img-box' || node.id === 'cp_img') return true;
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  function queue(records) {
+    if (started || pending) return;
+    for (var i = 0; i < records.length; i++) {
+      var record = records[i];
+      if (inReader(record.target)) { pending = true; break; }
+      for (var j = 0; j < record.addedNodes.length; j++) {
+        var node = record.addedNodes[j];
+        if (inReader(node) || (node.querySelector && node.querySelector('#imgsec,#img-box,#cp_img'))) {
+          pending = true;
+          break;
+        }
+      }
+      if (pending) break;
+    }
+    if (pending) w.setTimeout(scan, 0);
+  }
+
+  function init() {
+    if (!d.body) return;
+    if (w.MutationObserver) {
+      observer = new w.MutationObserver(queue);
+      observer.observe(d.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src','data-km-pace-url','data-src','data-km-pace-queued','class','style','hidden']});
+    } else {
+      poll = w.setInterval(scan, 1000);
+    }
+    scan();
+  }
+
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init, false);
+  else init();
+})(window, document);
+</script>
+</body>
+</html>
+<script>window.__KRG_CONFIG={mode:"shadow",version:"20261110.3-shadow"};</script><script src="/static/system/read-guard.ba3cb263f376f675.js" defer onload="window.KimiReadGuard&amp;&amp;KimiReadGuard.boot(window.__KRG_CONFIG)"></script>

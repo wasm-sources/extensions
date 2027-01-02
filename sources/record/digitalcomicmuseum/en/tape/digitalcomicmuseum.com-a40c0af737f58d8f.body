@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The best site for downloading FREE public domain Golden Age comic books. Free file downloads, online comic viewer, plus a helpful, knowledgeable community.">
+<meta name="keywords" content="Digital Comic Museum, comics, comic books, golden age, silver age, vintage, public domain comics, copyright free comics">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Comic Museum">
+<meta property="og:url" content="https://digitalcomicmuseum.com/">
+<meta name="rating" content="General">
+<title>Digital Comic Museum -  > Search</title>
+
+<!-- Apply saved theme before first paint - no flash -->
+<script              >
+(function(){
+    var c=document.cookie.split(';'),i,v,f;
+    for(i=0;i<c.length;i++){var p=c[i].trim();if(p.indexOf('dcm_theme=')===0){v=decodeURIComponent(p.slice(10));}if(p.indexOf('dcm_font_size=')===0){f=parseInt(decodeURIComponent(p.slice(14)),10);}}
+    if(!v){v=window.matchMedia&&window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';}
+    document.documentElement.setAttribute('data-theme',v);
+    document.documentElement.style.colorScheme=v;
+    if(!isNaN(f)){document.documentElement.style.setProperty('--dcm-font-size',Math.max(11,Math.min(18,f))+'px');}
+})();
+</script>
+
+<!-- Bootstrap FIRST so our skin CSS overrides it - fixes dark mode white background -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+<LINK href='https://digitalcomicmuseum.com/skins/skin32/style.css?v=1781447619' type='text/css' rel='stylesheet'>
+
+<style>
+/* skin32 page chrome */
+
+/* Header - logo left, controls right, no nav links in bar */
+#dcm-header{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:0 20px;height:50px;
+    background:var(--panel);border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:100;
+    width:100%;box-sizing:border-box;
+}
+.dcm-brand{
+    display:flex;align-items:center;
+    text-decoration:none!important;white-space:nowrap;flex:0 0 auto;
+}
+.dcm-brand-name{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--text);}
+.dcm-brand-name span{color:var(--accent);}
+.dcm-header-right{display:flex;align-items:center;gap:8px;flex:1 1 auto;justify-content:flex-end;}
+
+/* Search */
+.dcm-search{
+    display:flex;align-items:center;height:32px;
+    border:1px solid var(--border);border-radius:var(--radius);
+    background:var(--bg);padding:0 10px;gap:6px;
+}
+.dcm-search i{color:var(--muted);font-size:11px;}
+.dcm-search input{
+    background:transparent;border:none;outline:none;color:var(--text);
+    font-size:12px;width:170px;font-family:inherit;padding:0;
+}
+.dcm-search input::placeholder{color:var(--muted);}
+.dcm-search button{background:none;border:none;padding:0;cursor:pointer;color:var(--muted);line-height:1;font-size:11px;}
+.dcm-search button:hover{color:var(--accent);}
+
+/* Theme toggle */
+.dcm-theme-btn{
+    width:32px;height:32px;border-radius:var(--radius);
+    border:1px solid var(--border);background:transparent;
+    color:var(--muted);cursor:pointer;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s,color .15s;flex:0 0 32px;
+}
+.dcm-theme-btn:hover{border-color:var(--accent);color:var(--accent);}
+.dcm-theme-btn .fa-sun {display:inline;}
+.dcm-theme-btn .fa-moon{display:none;}
+html[data-theme="light"] .dcm-theme-btn .fa-sun {display:none;}
+html[data-theme="light"] .dcm-theme-btn .fa-moon{display:inline;}
+.dcm-font-btn{
+    width:32px;height:32px;border-radius:var(--radius);
+    border:1px solid var(--border);background:transparent;
+    color:var(--muted);cursor:pointer;font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s,color .15s;flex:0 0 32px;
+}
+.dcm-font-btn:hover{border-color:var(--accent);color:var(--accent);}
+.dcm-font-value{
+    min-width:38px;color:var(--muted);font-size:11px;text-align:center;
+}
+
+/* User pill */
+.dcm-userpill{font-size:11.5px;color:var(--muted);white-space:nowrap;}
+.dcm-userpill a{color:var(--accent);text-decoration:none;}
+.dcm-userpill a:hover{color:var(--link-h);}
+
+/* Banner */
+#dcm-banner{width:100%;background:var(--panel-s);line-height:0;text-align:center;}
+#dcm-banner img{max-width:100%;max-height:240px;object-fit:contain;display:inline-block;}
+
+/* Full-width nav tabs */
+#dcm-tabnav{background:var(--panel);border-bottom:1px solid var(--border);width:100%;}
+#dcm-tabnav .inner{display:flex;align-items:flex-end;padding:0 20px;overflow-x:auto;}
+.dcm-nav-tab{
+    flex:1 1 auto;text-align:center;padding:9px 10px;
+    font-size:11.5px;font-weight:600;color:var(--muted);
+    border-bottom:2px solid transparent;white-space:nowrap;
+    text-decoration:none!important;transition:color .15s,border-color .15s;
+}
+.dcm-nav-tab:hover{color:var(--text);border-bottom-color:var(--accent);}
+
+/* Page content wrapper - no max-width so tables go full width */
+#dcm-wrap{width:100%;padding:0 20px;box-sizing:border-box;}
+#dcm-main{padding:16px 0 48px;}
+
+/* Breadcrumb - uses table so  <td> renders correctly */
+.dcm-bc{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:0;margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.dcm-bc table{width:100%;border:none;margin:0;background:transparent;}
+.dcm-bc td{padding:7px 13px;background:transparent;font-size:12px;border:none;vertical-align:middle;}
+.dcm-bc td.row2{text-align:right;}
+.dcm-bc select{font-size:11.5px;padding:3px 6px;background:var(--panel-s);border-color:var(--border);color:var(--text);}
+.dcm-bc-back{color:var(--muted);font-size:11px;text-decoration:none;}
+.dcm-bc-back:hover{color:var(--accent);}
+
+/* Welcome strip */
+#dcm-welcome{
+    background:var(--panel);border:1px solid var(--border);
+    border-left:3px solid var(--accent);border-radius:var(--radius);
+    padding:10px 16px;margin-bottom:14px;font-size:12.5px;
+    color:var(--muted);box-shadow:var(--shadow-sm);line-height:1.65;
+}
+#dcm-welcome a{color:var(--accent);}
+#dcm-welcome strong{color:var(--text);}
+
+/* Section gap */
+.dcm-section-gap{height:12px;}
+
+/* Shared modal styling */
+.dcm-modal .modal-content{background:var(--panel);border:1px solid var(--border);color:var(--text);}
+.dcm-modal .modal-header{border-bottom:1px solid var(--border);padding:14px 18px;}
+.dcm-modal .modal-body{padding:18px;}
+.dcm-modal .modal-footer{border-top:1px solid var(--border);padding:12px 18px;}
+.dcm-modal .modal-title{color:var(--text);font-size:15px;font-weight:700;}
+.dcm-modal .btn-close{filter:invert(1) opacity(.6);}
+html[data-theme="light"] .dcm-modal .btn-close{filter:none;}
+.dcm-modal p{color:var(--muted);font-size:13px;line-height:1.7;}
+.dcm-modal a{color:var(--accent);}
+/* Register button - bright so it stands out on any background */
+.dcm-btn-register{
+    display:inline-block;padding:7px 16px;border-radius:var(--radius);
+    background:#16a34a;color:#fff!important;font-size:12px;font-weight:700;
+    text-decoration:none!important;border:none;cursor:pointer;
+    transition:background .15s;
+}
+.dcm-btn-register:hover{background:#15803d;color:#fff!important;}
+/* Contact form inside modal */
+.dcm-contact-field{margin-bottom:12px;}
+.dcm-contact-field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px;}
+.dcm-contact-field label .req{color:#f87171;margin-right:2px;}
+.dcm-contact-field input,
+.dcm-contact-field textarea{
+    width:100%;background:var(--bg);border:1px solid var(--border);
+    border-radius:var(--radius);color:var(--text);font-size:12.5px;
+    padding:8px 10px;font-family:inherit;
+}
+.dcm-contact-field input:focus,
+.dcm-contact-field textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(73,183,239,.15);}
+.dcm-contact-field textarea{resize:vertical;min-height:100px;}
+.dcm-contact-note{font-size:11px;color:var(--muted);margin-bottom:14px;}
+.dcm-contact-note a{color:var(--accent);}
+#dcm-contact-status{font-size:12.5px;padding:8px 12px;border-radius:var(--radius);display:none;margin-top:10px;}
+#dcm-contact-status.ok{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);color:#4ade80;}
+#dcm-contact-status.err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#f87171;}
+.dcm-submit-btn{
+    height:36px;padding:0 20px;border:none;border-radius:var(--radius);
+    background:var(--accent-s);color:#fff;font-size:12.5px;font-weight:700;
+    cursor:pointer;font-family:inherit;transition:opacity .15s;
+}
+.dcm-submit-btn:hover{opacity:.85;}
+.dcm-submit-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* Footer */
+#dcm-footer{border-top:1px solid var(--border);background:var(--panel);padding:24px 20px 18px;margin-top:20px;}
+.dcm-footer-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.dcm-footer-link a{font-size:12px;color:var(--muted);line-height:2.1;display:block;text-decoration:none;}
+.dcm-footer-link a:hover{color:var(--accent);}
+.dcm-footer-inner{max-width:1200px;margin:0 auto;}
+.dcm-footer-bottom{border-top:1px solid var(--border);margin-top:18px;padding-top:14px;font-size:11px;color:var(--muted);text-align:center;line-height:1.9;}
+.dcm-footer-bottom a{color:var(--muted);}
+.dcm-footer-bottom a:hover{color:var(--accent);}
+
+@media(max-width:640px){
+    .dcm-search input{width:100px;}
+    #dcm-banner img{max-height:100px;}
+    #dcm-wrap{padding:0 10px;}
+    #dcm-footer{padding:18px 10px;}
+    #dcm-tabnav .inner{gap:0;}
+    .dcm-nav-tab{font-size:10px;padding:8px 6px;}
+    .dcm-nav-tab i{display:block;font-size:14px;margin-bottom:2px;}
+}
+</style>
+
+<script              >
+function cat_image_change(cid, tid) {
+    fetch('/catimage.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'catid=' + encodeURIComponent(tid)
+    }).then(r => r.text()).then(h => { document.getElementById(cid).innerHTML = h; });
+}
+function openDir(form) {
+    var idx = form.fieldname.selectedIndex;
+    if (idx > 0) window.location.assign(form.fieldname.options[idx].value);
+}
+</script>
+
+<!-- Google Analytics -->
+<script              >
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-19280908-1']);
+_gaq.push(['_trackPageview']);
+(function() {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = ('https:'==document.location.protocol?'https://ssl':'http://www') + '.google-analytics.com/ga.js';
+    document.getElementsByTagName('script')[0].parentNode.insertBefore(ga, document.getElementsByTagName('script')[0]);
+})();
+</script>
+
+</head>
+<body>
+<a id="top"></a>
+
+<!-- Sticky header -->
+<header id="dcm-header">
+  <a class="dcm-brand" href="https://digitalcomicmuseum.com">
+    <span class="dcm-brand-name">Digital <span>Comic</span> Museum</span>
+  </a>
+
+  <div class="dcm-header-right">
+    <span class="dcm-userpill"><span style="color:var(--muted);">Logged in as:</span>
+<span style="color:var(--text);">Guest User</span>
+&nbsp;[&nbsp;<a href='/login.php'>Log in</a>&nbsp;]
+&nbsp;[&nbsp;<a href="https://digitalcomicmuseum.com/forum/index.php?action=register">Register</a>&nbsp;]&nbsp;</span>
+
+    <form class="dcm-search" method="post" action="index.php?ACT=dosearch">
+      <i class="fa fa-search"></i>
+      <input name="terms" type="text" placeholder="Search comics&hellip;" autocomplete="off">
+      <button type="submit" aria-label="Search"><i class="fa fa-arrow-right"></i></button>
+    </form>
+
+    <button class="dcm-theme-btn" type="button" data-theme-toggle
+            aria-label="Switch to light mode" title="Switch to light mode">
+      <i class="fa-solid fa-sun"  aria-hidden="true"></i>
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
+    <button class="dcm-font-btn" type="button" data-font-action="decrease"
+            aria-label="Decrease text size" title="Decrease text size">A-</button>
+    <span class="dcm-font-value" data-font-value>13px</span>
+    <button class="dcm-font-btn" type="button" data-font-action="increase"
+            aria-label="Increase text size" title="Increase text size">A+</button>
+  </div>
+</header>
+
+<!-- Admin banner -->
+<div id="dcm-banner">
+  <img src="https://digitalcomicmuseum.com/images/CurrentBannerNY.webp"
+       alt="Digital Comic Museum"
+       onerror="this.style.display='none'">
+</div>
+
+<!-- Full-width nav tabs with icons -->
+<div id="dcm-tabnav">
+  <div class="inner">
+    <a class="dcm-nav-tab" href="https://digitalcomicmuseum.com"><i class="fa fa-house"></i> Home</a>
+    <a class="dcm-nav-tab" href="https://digitalcomicmuseum.com/forum/" target="_blank"><i class="fa fa-comments"></i> Forum</a>
+    <a class="dcm-nav-tab" href="https://discord.gg/TT2DAXZ" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+    <a class="dcm-nav-tab" href="https://www.facebook.com/digitalcomicmuseum" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+    <a class="dcm-nav-tab" href="https://digitalcomicmuseum.com/forum/index.php?action=treasury" target="_blank"><i class="fa fa-heart"></i> Donate</a>
+    <a class="dcm-nav-tab" href="https://digitalcomicmuseum.com/forum/index.php/board,18.0.html" target="_blank"><i class="fa fa-circle-question"></i> FAQ</a>
+    <a class="dcm-nav-tab" href="#" data-bs-toggle="modal" data-bs-target="#dcm-about-modal"><i class="fa fa-circle-info"></i> About</a>
+    <a class="dcm-nav-tab" href="#" data-bs-toggle="modal" data-bs-target="#dcm-contact-modal"><i class="fa fa-envelope"></i> Contact</a>
+  </div>
+</div>
+
+<!-- Page content -->
+<div id="dcm-wrap">
+<div id="dcm-main">
+
+  <!-- Breadcrumb - table layout so  <td> renders correctly -->
+  <div class="dcm-bc">
+    <table cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td><i class="fa fa-home" style="color:var(--accent);margin-right:6px;"></i><b><a href='https://digitalcomicmuseum.com/index.php'>Home</a> > Search</b></td>
+        
+      </tr>
+    </table>
+  </div>
+
+  <!-- Welcome text -->
+  <div id="dcm-welcome">
+    We are the best site for downloading <strong>FREE public domain Golden Age Comics</strong>.
+    All files here have been researched by our staff and users to confirm they are copyright-free
+    and in the public domain. To start downloading,
+    <a href="https://digitalcomicmuseum.com/forum/index.php?action=register">register a free account</a>
+    - we don't charge per download. Our goal is to archive these comics and make them widely available.
+  </div>
+
+  
+
+  <div class="dcm-section-gap"></div>
+
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.16/datatables.min.css"/>
+<style>
+html:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button,
+html:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+html:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+html:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    color: var(--text) !important;
+    background: var(--panel) !important;
+    border-color: var(--border) !important;
+}
+html:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+html:not([data-theme="light"]) .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    color: #fff !important;
+    background: var(--accent-s) !important;
+    border-color: var(--accent) !important;
+}
+</style>
+<div class='tableborder'>
+<div id="banner">
+	  <div id='catname'>Search Results</div>
+	</div>
+<br>
+<table id="search-results" class="cell-border display" cellspacing="0" width="100%">
+    <thead>
+		<tr>
+			<th>Name</th>
+			<th>Publisher</th>
+			<th>Uploader</th>
+			<th>Date</th>
+			<th>Downloads</th>
+			<th>Comments</th>
+		</tr>
+	</thead>
+	<tfoot>
+		<tr>
+			<th>Name</th>
+			<th>Publisher</th>
+            <th>Uploader</th>
+            <th>Date</th>
+            <th>Downloads</th>
+            <th>Comments</th>
+		</tr>
+	</tfoot>
+<tbody><tr class='mainrow'>
+			<td><a href='index.php?dlid=24778'>It&#39;s Love Love Love 01</a>   </td>
+			<td><div align='center'>St. John Publications</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>26-October-2014 5:30 pm</div></td>
+            <td><div align='center'>330</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=22783'>Secret Love nn (inc) -JVJ</a>   </td>
+			<td><div align='center'>Fox Feature Syndicate</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-November-2013 1:31 pm</div></td>
+            <td><div align='center'>369</div></td>
+            <td><div align='center'>2</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30468'>Love at First Sight 001 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>5-June-2017 6:46 pm</div></td>
+            <td><div align='center'>490</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30467'>Love at First Sight 002 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>5-June-2017 1:24 pm</div></td>
+            <td><div align='center'>442</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30079'>Love at First Sight 004 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>9-March-2017 3:53 pm</div></td>
+            <td><div align='center'>419</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30464'>Love at First Sight 005 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>3-June-2017 3:46 pm</div></td>
+            <td><div align='center'>402</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30443'>Love at First Sight 006 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>30-May-2017 4:17 pm</div></td>
+            <td><div align='center'>403</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30440'>Love at First Sight 008 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-May-2017 6:29 pm</div></td>
+            <td><div align='center'>413</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30360'>Love at First Sight 009 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>8-May-2017 5:51 pm</div></td>
+            <td><div align='center'>420</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30436'>Love at First Sight 010 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>27-May-2017 8:37 pm</div></td>
+            <td><div align='center'>392</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30439'>Love at First Sight 011 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-May-2017 3:58 pm</div></td>
+            <td><div align='center'>387</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30444'>Love at First Sight 012 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>31-May-2017 4:33 pm</div></td>
+            <td><div align='center'>384</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30438'>Love at First Sight 013</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-May-2017 2:39 pm</div></td>
+            <td><div align='center'>381</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30435'>Love at First Sight 014 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>27-May-2017 5:43 pm</div></td>
+            <td><div align='center'>379</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30434'>Love at First Sight 015 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>27-May-2017 3:06 pm</div></td>
+            <td><div align='center'>381</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30416'>Love at First Sight 016 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>22-May-2017 12:31 pm</div></td>
+            <td><div align='center'>412</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30018'>Love at First Sight 017 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-February-2017 10:14 pm</div></td>
+            <td><div align='center'>388</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30017'>Love at First Sight 018 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-February-2017 10:08 pm</div></td>
+            <td><div align='center'>388</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30437'>Love at First Sight 019 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-May-2017 2:02 am</div></td>
+            <td><div align='center'>382</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30016'>Love at First Sight 020 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-February-2017 10:03 pm</div></td>
+            <td><div align='center'>387</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29979'>Love at First Sight 021 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>23-February-2017 12:09 pm</div></td>
+            <td><div align='center'>387</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29978'>Love at First Sight 022 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>23-February-2017 12:01 pm</div></td>
+            <td><div align='center'>392</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29967'>Love at First Sight 025 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-February-2017 12:10 pm</div></td>
+            <td><div align='center'>385</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29968'>Love at First Sight 026 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-February-2017 12:17 pm</div></td>
+            <td><div align='center'>391</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=22072'>Love at First Sight 028</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>22-July-2013 12:08 pm</div></td>
+            <td><div align='center'>882</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30029'>Love at First Sight 029 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>14-February-2017 5:46 am</div></td>
+            <td><div align='center'>380</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29850'>Love at First Sight 036 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>7-February-2017 3:49 pm</div></td>
+            <td><div align='center'>379</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29819'>Love at First Sight 037 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>6-February-2017 3:30 pm</div></td>
+            <td><div align='center'>389</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29815'>Love at First Sight 040 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>5-February-2017 3:43 pm</div></td>
+            <td><div align='center'>388</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=26042'>Love at First Sight 041</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>31-March-2015 4:50 pm</div></td>
+            <td><div align='center'>558</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29785'>Love at First Sight 042 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>4-February-2017 3:46 pm</div></td>
+            <td><div align='center'>387</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29751'>Love at First Sight 043 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>1-February-2017 9:22 pm</div></td>
+            <td><div align='center'>377</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29949'>Love Confessions 042 -JVJ</a>   </td>
+			<td><div align='center'>Quality</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>14-February-2017 5:47 am</div></td>
+            <td><div align='center'>266</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29946'>Love Confessions 048 -JVJ</a>   </td>
+			<td><div align='center'>Quality</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>14-February-2017 5:47 am</div></td>
+            <td><div align='center'>270</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=29870'>Love Confessions 053 -JVJ</a>   </td>
+			<td><div align='center'>Quality</div></td>
+            <td><div align='center'>Movielover</div></td>
+            <td><div align='center'>9-February-2017 3:56 pm</div></td>
+            <td><div align='center'>267</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21491'>Love Diary 001 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>6-June-2013 9:42 am</div></td>
+            <td><div align='center'>532</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21496'>Love Diary 002 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>7-June-2013 8:26 am</div></td>
+            <td><div align='center'>449</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21501'>Love Diary 003 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>8-June-2013 6:15 am</div></td>
+            <td><div align='center'>445</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21502'>Love Diary 004 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>8-June-2013 10:13 am</div></td>
+            <td><div align='center'>426</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21530'>Love Diary 005 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 6:44 am</div></td>
+            <td><div align='center'>517</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21531'>Love Diary 006 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 7:18 am</div></td>
+            <td><div align='center'>508</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21532'>Love Diary 007 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 7:25 am</div></td>
+            <td><div align='center'>513</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21533'>Love Diary 008 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 8:11 am</div></td>
+            <td><div align='center'>529</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21534'>Love Diary 009 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 8:30 am</div></td>
+            <td><div align='center'>518</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21535'>Love Diary 010 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 9:15 am</div></td>
+            <td><div align='center'>430</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21536'>Love Diary 011 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 9:49 am</div></td>
+            <td><div align='center'>401</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21537'>Love Diary 012 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 9:57 am</div></td>
+            <td><div align='center'>408</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21538'>Love Diary 013 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 10:05 am</div></td>
+            <td><div align='center'>403</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21539'>Love Diary 014 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>10-June-2013 10:13 am</div></td>
+            <td><div align='center'>398</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21624'>Love Diary 015 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>18-June-2013 2:26 pm</div></td>
+            <td><div align='center'>411</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21640'>Love Diary 016 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>19-June-2013 12:44 pm</div></td>
+            <td><div align='center'>425</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21641'>Love Diary 017 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>19-June-2013 1:10 pm</div></td>
+            <td><div align='center'>400</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21642'>Love Diary 018 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>19-June-2013 1:41 pm</div></td>
+            <td><div align='center'>400</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21643'>Love Diary 019 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>19-June-2013 2:29 pm</div></td>
+            <td><div align='center'>412</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21644'>Love Diary 020 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>19-June-2013 3:03 pm</div></td>
+            <td><div align='center'>429</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21648'>Love Diary 021 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-June-2013 12:26 pm</div></td>
+            <td><div align='center'>398</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21649'>Love Diary 022 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-June-2013 12:33 pm</div></td>
+            <td><div align='center'>395</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21650'>Love Diary 023 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-June-2013 12:38 pm</div></td>
+            <td><div align='center'>391</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21657'>Love Diary 024 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 12:37 pm</div></td>
+            <td><div align='center'>379</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21658'>Love Diary 025 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 12:49 pm</div></td>
+            <td><div align='center'>370</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21659'>Love Diary 026 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 1:01 pm</div></td>
+            <td><div align='center'>378</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=28213'>Love Diary 027</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>8-June-2016 11:26 pm</div></td>
+            <td><div align='center'>366</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21660'>Love Diary 028 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 1:17 pm</div></td>
+            <td><div align='center'>403</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21661'>Love Diary 029 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 1:28 pm</div></td>
+            <td><div align='center'>386</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21662'>Love Diary 030 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 1:41 pm</div></td>
+            <td><div align='center'>386</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21663'>Love Diary 031 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>21-June-2013 2:04 pm</div></td>
+            <td><div align='center'>395</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21668'>Love Diary 032 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>23-June-2013 12:22 am</div></td>
+            <td><div align='center'>388</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21669'>Love Diary 033 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>23-June-2013 12:41 am</div></td>
+            <td><div align='center'>380</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21680'>Love Diary 034 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>23-June-2013 12:46 pm</div></td>
+            <td><div align='center'>401</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21681'>Love Diary 035 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>23-June-2013 1:45 pm</div></td>
+            <td><div align='center'>399</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21698'>Love Diary 036 (diff ver) -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>24-June-2013 10:21 am</div></td>
+            <td><div align='center'>405</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21699'>Love Diary 037 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>24-June-2013 11:51 am</div></td>
+            <td><div align='center'>435</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21700'>Love Diary 038 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>24-June-2013 12:48 pm</div></td>
+            <td><div align='center'>464</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21707'>Love Diary 039 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-June-2013 11:24 am</div></td>
+            <td><div align='center'>418</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21708'>Love Diary 040 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-June-2013 1:00 pm</div></td>
+            <td><div align='center'>396</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21709'>Love Diary 041 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-June-2013 2:28 pm</div></td>
+            <td><div align='center'>399</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21713'>Love Diary 042 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-June-2013 4:05 pm</div></td>
+            <td><div align='center'>412</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21714'>Love Diary 043 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-June-2013 7:58 pm</div></td>
+            <td><div align='center'>388</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21715'>Love Diary 044 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-June-2013 9:16 pm</div></td>
+            <td><div align='center'>416</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21717'>Love Diary 045 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>26-June-2013 12:22 pm</div></td>
+            <td><div align='center'>394</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21718'>Love Diary 046 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>26-June-2013 12:27 pm</div></td>
+            <td><div align='center'>415</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21719'>Love Diary 047 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>26-June-2013 12:33 pm</div></td>
+            <td><div align='center'>407</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=21720'>Love Diary 048 -JVJ</a>   </td>
+			<td><div align='center'>Orbit</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>26-June-2013 1:21 pm</div></td>
+            <td><div align='center'>410</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30592'>Love Experiences 001 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>1-July-2017 3:04 pm</div></td>
+            <td><div align='center'>466</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30561'>Love Experiences 003 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>29-June-2017 3:23 pm</div></td>
+            <td><div align='center'>374</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30425'>Love Experiences 004 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-May-2017 2:41 pm</div></td>
+            <td><div align='center'>394</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30667'>Love Experiences 006 (diff ver) -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>6-August-2017 12:15 am</div></td>
+            <td><div align='center'>317</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30424'>Love Experiences 007 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-May-2017 2:35 pm</div></td>
+            <td><div align='center'>385</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30014'>Love Experiences 008 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>28-February-2017 9:52 pm</div></td>
+            <td><div align='center'>371</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30423'>Love Experiences 009</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>25-May-2017 2:30 pm</div></td>
+            <td><div align='center'>376</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30249'>Love Experiences 010 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>15-April-2017 3:13 pm</div></td>
+            <td><div align='center'>388</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30401'>Love Experiences 011 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>18-May-2017 4:58 pm</div></td>
+            <td><div align='center'>360</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30398'>Love Experiences 012 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>16-May-2017 6:22 pm</div></td>
+            <td><div align='center'>370</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30385'>Love Experiences 013 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>13-May-2017 4:21 pm</div></td>
+            <td><div align='center'>371</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30384'>Love Experiences 014 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>13-May-2017 1:27 pm</div></td>
+            <td><div align='center'>375</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30531'>Love Experiences 015 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-June-2017 12:45 pm</div></td>
+            <td><div align='center'>356</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30530'>Love Experiences 016 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>20-June-2017 12:40 pm</div></td>
+            <td><div align='center'>363</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tr class='mainrow'>
+			<td><a href='index.php?dlid=30527'>Love Experiences 017 -JVJ</a>   </td>
+			<td><div align='center'>Ace Magazines</div></td>
+            <td><div align='center'>movielover</div></td>
+            <td><div align='center'>19-June-2017 5:47 pm</div></td>
+            <td><div align='center'>355</div></td>
+            <td><div align='center'>1</div></td>
+		</tr><tbody>
+</table>
+</div>
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/responsive/2.2.2/js/dataTables.responsive.min.js"></script>
+<script type="text/javascript" language="javascript" src="//cdnjs.cloudflare.com/ajax/libs/moment.js/2.8.4/moment.min.js"></script>
+<script type="text/javascript" language="javascript" src="//cdn.datatables.net/plug-ins/1.10.16/sorting/datetime-moment.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+	$.fn.dataTable.moment( 'D-MMMM-YYYY h:mm A' );
+    $('#search-results').DataTable({
+			dom: "<'row'<'col-sm-6'l><'col-sm-6'f>>" +
+			"<'row'<'col-sm-5'i><'col-sm-7'p>>" +
+			"<'row'<'col-sm-12'tr>>" +
+			"<'row'<'col-sm-5'i><'col-sm-7'p>>",
+"iDisplayLength": 25
+});
+} );
+</script>
+
+  <!-- Bottom breadcrumb -->
+  <div class="dcm-bc" style="margin-top:16px;">
+    <table cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td><i class="fa fa-home" style="color:var(--accent);margin-right:6px;"></i><b><a href='https://digitalcomicmuseum.com/index.php'>Home</a> > Search</b></td>
+        <td style="text-align:right;">
+          <a class="dcm-bc-back" href="#top"><i class="fa fa-arrow-up" style="margin-right:4px;"></i>Back to top</a>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+</div>
+
+<!-- About modal -->
+<div class="modal fade dcm-modal" id="dcm-about-modal" tabindex="-1" aria-labelledby="dcm-about-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="dcm-about-title"><i class="fa fa-circle-info" style="color:var(--accent);margin-right:8px;"></i>About Digital Comic Museum</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>The <strong style="color:var(--text);">Digital Comic Museum</strong> is a free archive of Golden Age comic books (roughly 1938-1959) that are in the public domain. We have been operating since 2010 and are maintained entirely by volunteers.</p>
+        <p>All comics on this site have been individually researched by our staff and community members to verify that they are copyright-free and legally in the public domain. We do not charge per download - everything is free to registered members.</p>
+        <p>Our goal is to preserve these historic publications and make them freely available to researchers, collectors, historians, and fans around the world.</p>
+        <p>
+          <i class="fa fa-comments" style="color:var(--accent);width:16px;"></i> <a href="https://digitalcomicmuseum.com/forum/" target="_blank">Forum</a><br>
+          <i class="fab fa-discord" style="color:var(--accent);width:16px;"></i> <a href="https://discord.gg/TT2DAXZ" target="_blank">Join our Discord</a><br>
+          <i class="fab fa-facebook" style="color:var(--accent);width:16px;"></i> <a href="https://www.facebook.com/digitalcomicmuseum" target="_blank">Facebook Group</a><br>
+          <i class="fa fa-envelope" style="color:var(--accent);width:16px;"></i> <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#dcm-contact-modal">Contact Us</a>
+        </p>
+        <p style="font-size:11px;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">Data courtesy of <a href="https://www.comics.org" target="_blank">Grand Comics Database</a> under Creative Commons Attribution License.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <!-- Green register button - clearly visible on dark and light backgrounds -->
+        <a href="https://digitalcomicmuseum.com/forum/index.php?action=register" class="dcm-btn-register">
+          <i class="fa fa-user-plus" style="margin-right:5px;"></i>Register Free Account
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact modal -->
+<div class="modal fade dcm-modal" id="dcm-contact-modal" tabindex="-1" aria-labelledby="dcm-contact-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="dcm-contact-title"><i class="fa fa-envelope" style="color:var(--accent);margin-right:8px;"></i>Contact Us</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="dcm-contact-note">
+          <i class="fa fa-circle-question" style="color:var(--accent);margin-right:4px;"></i>
+          Please <a href="https://digitalcomicmuseum.com/forum/index.php/topic,1810.0.html" target="_blank">read the FAQ</a> before contacting us - many questions are answered there.
+        </p>
+        <form id="dcm-contact-form" novalidate>
+          <div class="dcm-contact-field">
+            <label><span class="req">*</span> Name</label>
+            <input type="text" name="fm_name" id="dcm_fm_name" required>
+          </div>
+          <div class="dcm-contact-field">
+            <label>DCM Username</label>
+            <input type="text" name="fm_username" id="dcm_fm_username">
+          </div>
+          <div class="dcm-contact-field">
+            <label><span class="req">*</span> Email</label>
+            <input type="email" name="fm_email" id="dcm_fm_email" required>
+          </div>
+          <div class="dcm-contact-field">
+            <label><span class="req">*</span> Subject</label>
+            <input type="text" name="fm_subject" id="dcm_fm_subject" required>
+          </div>
+          <div class="dcm-contact-field">
+            <label><span class="req">*</span> Message</label>
+            <textarea name="fm_message" id="dcm_fm_message" required></textarea>
+          </div>
+          <div class="dcm-contact-field">
+            <div class="g-recaptcha" id="dcm-recaptcha"></div>
+          </div>
+          <div id="dcm-contact-status"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="dcm-submit-btn" id="dcm-contact-submit">
+          <i class="fa fa-paper-plane" style="margin-right:5px;"></i>Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer id="dcm-footer">
+  <div class="dcm-footer-inner">
+    <div class="row g-4">
+      <div class="col-sm-4">
+        <div class="dcm-footer-head">Comic Books</div>
+        <div class="dcm-footer-link"><a href="index.php?ACT=toprate&amp;start=0&amp;limit=100"><i class="fa fa-star fa-fw me-1"></i>Most Popular</a></div>
+        <div class="dcm-footer-link"><a href="index.php?ACT=latest&amp;start=0&amp;limit=100"><i class="fa fa-clock fa-fw me-1"></i>Latest Uploaded</a></div>
+        <div class="dcm-footer-link"><a href="index.php?ACT=topdl&amp;start=0&amp;limit=100"><i class="fa fa-download fa-fw me-1"></i>Most Downloaded</a></div>
+      </div>
+      <div class="col-sm-4">
+        <div class="dcm-footer-head">Community</div>
+        <div class="dcm-footer-link"><a href="/forum"><i class="fa fa-comments fa-fw me-1"></i>Forum</a></div>
+        <div class="dcm-footer-link"><a href="https://discord.gg/TT2DAXZ" target="_blank"><i class="fab fa-discord fa-fw me-1"></i>Discord</a></div>
+        <div class="dcm-footer-link"><a href="https://www.facebook.com/digitalcomicmuseum" target="_blank"><i class="fab fa-facebook fa-fw me-1"></i>Facebook</a></div>
+        <div class="dcm-footer-link"><a href="https://digitalcomicmuseum.com/forum/index.php?action=treasury" target="_blank"><i class="fa fa-heart fa-fw me-1"></i>Donate</a></div>
+      </div>
+      <div class="col-sm-4">
+        <div class="dcm-footer-head">Help</div>
+        <div class="dcm-footer-link"><a href="https://digitalcomicmuseum.com/forum/index.php/board,18.0.html" target="_blank"><i class="fa fa-circle-question fa-fw me-1"></i>FAQ</a></div>
+        <div class="dcm-footer-link"><a href="#" data-bs-toggle="modal" data-bs-target="#dcm-contact-modal"><i class="fa fa-envelope fa-fw me-1"></i>Contact Us</a></div>
+        <div class="dcm-footer-link"><a href="#" data-bs-toggle="modal" data-bs-target="#dcm-about-modal"><i class="fa fa-circle-info fa-fw me-1"></i>About Us</a></div>
+      </div>
+    </div>
+    <div class="dcm-footer-bottom">
+<?php include "advert.php"; ?>
+      <br>
+      &copy; <?php echo date('Y'); ?> Digital Comic Museum &mdash; All rights reserved.
+      &bull; <a href="#" data-bs-toggle="modal" data-bs-target="#dcm-contact-modal">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script               src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script               src="/preview/theme.js"></script>
+
+<!-- Cloudflare Turnstile - explicit render so it works inside a modal -->
+<script               src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=dcmTurnstileReady&render=explicit" async defer></script>
+<script              >
+(function(){
+    var tsWidget = null;
+    var tsReady = false;
+    var tsSiteKey = '0x4AAAAAADkm24QcGxCyWq0U';
+
+    window.dcmTurnstileReady = function(){
+        tsReady = true;
+    };
+
+    var contactModal = document.getElementById('dcm-contact-modal');
+    if (contactModal) {
+        contactModal.addEventListener('shown.bs.modal', function(){
+            var container = document.getElementById('dcm-recaptcha');
+            if (!tsSiteKey) {
+                var st = document.getElementById('dcm-contact-status');
+                st.className = 'err';
+                st.style.display = 'block';
+                st.textContent = 'Contact form verification is not configured.';
+                return;
+            }
+            if (tsReady && container && tsWidget === null) {
+                tsWidget = turnstile.render(container, {
+                    sitekey: tsSiteKey,
+                    action: 'contact',
+                    theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+                });
+            }
+        });
+
+        /* Reset form + status when modal closes */
+        contactModal.addEventListener('hidden.bs.modal', function(){
+            document.getElementById('dcm-contact-form').reset();
+            var st = document.getElementById('dcm-contact-status');
+            st.className = '';
+            st.style.display = 'none';
+            st.textContent = '';
+            if (tsWidget !== null) { try { turnstile.reset(tsWidget); } catch(e){} }
+        });
+    }
+
+    var submitBtn = document.getElementById('dcm-contact-submit');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', function(){
+            var name    = document.getElementById('dcm_fm_name').value.trim();
+            var email   = document.getElementById('dcm_fm_email').value.trim();
+            var subject = document.getElementById('dcm_fm_subject').value.trim();
+            var message = document.getElementById('dcm_fm_message').value.trim();
+            var status  = document.getElementById('dcm-contact-status');
+
+            function showStatus(cls, msg){
+                status.className = cls;
+                status.style.display = 'block';
+                status.textContent = msg;
+            }
+
+            if (!name || !email || !subject || !message) {
+                showStatus('err', 'Please fill in all required fields.');
+                return;
+            }
+            var captcha = (tsWidget !== null) ? turnstile.getResponse(tsWidget) : '';
+            if (!captcha) {
+                showStatus('err', 'Please complete the CAPTCHA.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            showStatus('', 'Sending...');
+            status.style.display = 'block';
+
+            var params = new URLSearchParams({
+                name:     name,
+                username: document.getElementById('dcm_fm_username').value.trim(),
+                email:    email,
+                subject:  subject,
+                message:  message,
+                captcha:  captcha
+            });
+
+            fetch('/support/posttoforum2.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: params.toString()
+            })
+            .then(function(r){
+                return r.text().then(function(text){
+                    var result = {};
+                    try {
+                        result = text ? JSON.parse(text) : {};
+                    } catch(e) {
+                        throw new Error('Server returned an invalid response (' + r.status + '). Please check the PHP error log.');
+                    }
+                    if (!r.ok && !result.message) {
+                        result.message = 'Server error (' + r.status + '). Please try again or email us directly.';
+                    }
+                    return result;
+                });
+            })
+            .then(function(result){
+                submitBtn.disabled = false;
+                if (result.success === true) {
+                    showStatus('ok', "Message sent! We'll get back to you soon.");
+                    document.getElementById('dcm-contact-form').reset();
+                    if (tsWidget !== null) { try { turnstile.reset(tsWidget); } catch(e){} }
+                } else {
+                    showStatus('err', result.message || 'Something went wrong. Please try again or email us directly.');
+                    if (tsWidget !== null) { try { turnstile.reset(tsWidget); } catch(e){} }
+                }
+            })
+            .catch(function(error){
+                submitBtn.disabled = false;
+                showStatus('err', error.message || 'Network error. Please check your connection and try again.');
+            });
+        });
+    }
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e7ae77b4ed3b4fe78fcd765f535a78d7","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html><script type="text/javascript"  charset="utf-8">
+// Place this code snippet near the footer of your page before the close of the /body tag
+// LEGAL NOTICE: The content of this website and all associated program code are protected under the Digital Millennium Copyright Act. Intentionally circumventing this code may constitute a violation of the DMCA.
+                            
+eval(function(p,a,c,k,e,d){e=function(c){return(c<a?'':e(parseInt(c/a)))+((c=c%a)>35?String.fromCharCode(c+29):c.toString(36))};if(!''.replace(/^/,String)){while(c--){d[e(c)]=k[c]||e(c)}k=[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c])}}return p}(';q N=\'\',28=\'1X\';1B(q i=0;i<12;i++)N+=28.X(B.M(B.K()*28.E));q 2s=8,2H=2l,2o=5l,2u=5o,2k=C(t){q o=!1,i=C(){z(k.1g){k.2P(\'2V\',e);D.2P(\'1U\',e)}S{k.2R(\'36\',e);D.2R(\'1V\',e)}},e=C(){z(!o&&(k.1g||5r.37===\'1U\'||k.2T===\'2W\')){o=!0;i();t()}};z(k.2T===\'2W\'){t()}S z(k.1g){k.1g(\'2V\',e);D.1g(\'1U\',e)}S{k.35(\'36\',e);D.35(\'1V\',e);q n=!1;2m{n=D.5x==5y&&k.23}2t(a){};z(n&&n.2q){(C r(){z(o)G;2m{n.2q(\'17\')}2t(e){G 4W(r,50)};o=!0;i();t()})()}}};D[\'\'+N+\'\']=(C(){q t={t$:\'1X+/=\',4Z:C(e){q r=\'\',d,n,o,c,s,l,i,a=0;e=t.e$(e);1c(a<e.E){d=e.14(a++);n=e.14(a++);o=e.14(a++);c=d>>2;s=(d&3)<<4|n>>4;l=(n&15)<<2|o>>6;i=o&63;z(2y(n)){l=i=64}S z(2y(o)){i=64};r=r+U.t$.X(c)+U.t$.X(s)+U.t$.X(l)+U.t$.X(i)};G r},11:C(e){q n=\'\',d,l,c,s,a,i,r,o=0;e=e.1A(/[^A-52-59-9\\+\\/\\=]/g,\'\');1c(o<e.E){s=U.t$.1G(e.X(o++));a=U.t$.1G(e.X(o++));i=U.t$.1G(e.X(o++));r=U.t$.1G(e.X(o++));d=s<<2|a>>4;l=(a&15)<<4|i>>2;c=(i&3)<<6|r;n=n+O.T(d);z(i!=64){n=n+O.T(l)};z(r!=64){n=n+O.T(c)}};n=t.n$(n);G n},e$:C(t){t=t.1A(/;/g,\';\');q n=\'\';1B(q o=0;o<t.E;o++){q e=t.14(o);z(e<1s){n+=O.T(e)}S z(e>2l&&e<6g){n+=O.T(e>>6|6l);n+=O.T(e&63|1s)}S{n+=O.T(e>>12|2S);n+=O.T(e>>6&63|1s);n+=O.T(e&63|1s)}};G n},n$:C(t){q o=\'\',e=0,n=6m=1u=0;1c(e<t.E){n=t.14(e);z(n<1s){o+=O.T(n);e++}S z(n>6p&&n<2S){1u=t.14(e+1);o+=O.T((n&31)<<6|1u&63);e+=2}S{1u=t.14(e+1);2w=t.14(e+2);o+=O.T((n&15)<<12|(1u&63)<<6|2w&63);e+=3}};G o}};q r=[\'5W==\',\'6c\',\'5K=\',\'5L\',\'5M\',\'5V=\',\'5Y=\',\'67=\',\'68\',\'3H\',\'3J=\',\'3g=\',\'5O\',\'6d\',\'4f=\',\'4e\',\'4d=\',\'4c=\',\'4b=\',\'4a=\',\'49=\',\'48=\',\'47==\',\'46==\',\'45==\',\'44==\',\'43=\',\'42\',\'40\',\'3M\',\'3Z\',\'3Y\',\'3X\',\'3W==\',\'3V=\',\'3U=\',\'3T=\',\'3S==\',\'3R=\',\'3Q\',\'3P=\',\'3O=\',\'3N==\',\'4g=\',\'41==\',\'4h==\',\'4y=\',\'4M=\',\'4L\',\'4K==\',\'4J==\',\'4I\',\'4H==\',\'4G=\'],y=B.M(B.K()*r.E),w=t.11(r[y]),W=w,L=1,Y=\'#4F\',a=\'#4E\',g=\'#4D\',v=\'#4C\',F=\'\',b=\'4B!\',p=\'4A 4z 4x 4j\\\'4w 3K 4u 2F 2n. 4t\\\'s 4s.  4r 4q\\\'t?\',f=\'4p 4o 4n-4m, 4l 4k\\\'t 4i 3L U 3h 3f.\',s=\'I 3d, I 3c 3e 3i 2F 2n.  3b 39 3a!\',o=0,u=1,n=\'3k.3x\',l=0,R=e()+\'.2N\';C h(t){z(t)t=t.1R(t.E-15);q o=k.2Q(\'2Z\');1B(q n=o.E;n--;){q e=O(o[n].1I);z(e)e=e.1R(e.E-15);z(e===t)G!0};G!1};C m(t){z(t)t=t.1R(t.E-15);q e=k.3I;x=0;1c(x<e.E){1n=e[x].1Q;z(1n)1n=1n.1R(1n.E-15);z(1n===t)G!0;x++};G!1};C e(t){q n=\'\',o=\'1X\';t=t||30;1B(q e=0;e<t;e++)n+=o.X(B.M(B.K()*o.E));G n};C i(o){q i=[\'3G\',\'3F==\',\'3E\',\'3D\',\'2I\',\'3C==\',\'3B=\',\'3A==\',\'3z=\',\'3y==\',\'3w==\',\'3l==\',\'3v\',\'3u\',\'3t\',\'2I\'],a=[\'2J=\',\'3s==\',\'3r==\',\'3q==\',\'3p=\',\'3o\',\'3n=\',\'3m=\',\'2J=\',\'4N\',\'4v==\',\'4P\',\'3j==\',\'6b==\',\'6a==\',\'69=\'];x=0;1S=[];1c(x<o){c=i[B.M(B.K()*i.E)];d=a[B.M(B.K()*a.E)];c=t.11(c);d=t.11(d);q r=B.M(B.K()*2)+1;z(r==1){n=\'//\'+c+\'/\'+d}S{n=\'//\'+c+\'/\'+e(B.M(B.K()*20)+4)+\'.2N\'};1S[x]=26 1T();1S[x].24=C(){q t=1;1c(t<7){t++}};1S[x].1I=n;x++}};C Z(t){};G{2j:C(t,a){z(62 k.J==\'61\'){G};q o=\'0.1\',a=W,e=k.1d(\'1y\');e.1k=a;e.j.1h=\'1P\';e.j.17=\'-1o\';e.j.V=\'-1o\';e.j.1t=\'2a\';e.j.13=\'5Z\';q d=k.J.2Y,r=B.M(d.E/2);z(r>15){q n=k.1d(\'29\');n.j.1h=\'1P\';n.j.1t=\'1r\';n.j.13=\'1r\';n.j.V=\'-1o\';n.j.17=\'-1o\';k.J.5X(n,k.J.2Y[r]);n.1f(e);q i=k.1d(\'1y\');i.1k=\'32\';i.j.1h=\'1P\';i.j.17=\'-1o\';i.j.V=\'-1o\';k.J.1f(i)}S{e.1k=\'32\';k.J.1f(e)};l=5J(C(){z(e){t((e.1W==0),o);t((e.1Z==0),o);t((e.1K==\'2v\'),o);t((e.1O==\'2D\'),o);t((e.1J==0),o)}S{t(!0,o)}},27)},1F:C(e,c){z((e)&&(o==0)){o=1;D[\'\'+N+\'\'].1z();D[\'\'+N+\'\'].1F=C(){G}}S{q f=t.11(\'5U\'),u=k.5T(f);z((u)&&(o==0)){z((2H%3)==0){q l=\'5S=\';l=t.11(l);z(h(l)){z(u.1E.1A(/\\s/g,\'\').E==0){o=1;D[\'\'+N+\'\'].1z()}}}};q y=!1;z(o==0){z((2o%3)==0){z(!D[\'\'+N+\'\'].2B){q d=[\'5R==\',\'5Q==\',\'5P=\',\'4O=\',\'5N=\'],m=d.E,a=d[B.M(B.K()*m)],r=a;1c(a==r){r=d[B.M(B.K()*m)]};a=t.11(a);r=t.11(r);i(B.M(B.K()*2)+1);q n=26 1T(),s=26 1T();n.24=C(){i(B.M(B.K()*2)+1);s.1I=r;i(B.M(B.K()*2)+1)};s.24=C(){o=1;i(B.M(B.K()*3)+1);D[\'\'+N+\'\'].1z()};n.1I=a;z((2u%3)==0){n.1V=C(){z((n.13<8)&&(n.13>0)){D[\'\'+N+\'\'].1z()}}};i(B.M(B.K()*3)+1);D[\'\'+N+\'\'].2B=!0};D[\'\'+N+\'\'].1F=C(){G}}}}},1z:C(){z(u==1){q Q=2x.6z(\'2g\');z(Q>0){G!0}S{2x.6y(\'2g\',(B.K()+1)*27)}};q h=\'6w==\';h=t.11(h);z(!m(h)){q c=k.1d(\'6v\');c.1Y(\'6u\',\'6t\');c.1Y(\'37\',\'1m/6s\');c.1Y(\'1Q\',h);k.2Q(\'6q\')[0].1f(c)};6o(l);k.J.1E=\'\';k.J.j.16+=\'P:1r !19\';k.J.j.16+=\'1D:1r !19\';q R=k.23.1Z||D.33||k.J.1Z,y=D.6n||k.J.1W||k.23.1W,r=k.1d(\'1y\'),L=e();r.1k=L;r.j.1h=\'2z\';r.j.17=\'0\';r.j.V=\'0\';r.j.13=R+\'1v\';r.j.1t=y+\'1v\';r.j.2r=Y;r.j.21=\'6k\';k.J.1f(r);q d=\'<a 1Q="6j://6i.6h" j="H-1e:10.6e;H-1j:1i-1l;1a:5I;">5H a 2Z 1B 5G 5e</a>\';d=d.1A(\'5d\',e());d=d.1A(\'5c\',e());q i=k.1d(\'1y\');i.1E=d;i.j.1h=\'1P\';i.j.1C=\'1H\';i.j.17=\'1H\';i.j.13=\'5b\';i.j.1t=\'5a\';i.j.21=\'2e\';i.j.1J=\'.6\';i.j.2h=\'2p\';i.1g(\'57\',C(){n=n.56(\'\').55().54(\'\');D.2i.1Q=\'//\'+n});k.1L(L).1f(i);q o=k.1d(\'1y\'),Z=e();o.1k=Z;o.j.1h=\'2z\';o.j.V=y/7+\'1v\';o.j.51=R-4Y+\'1v\';o.j.4X=y/3.5+\'1v\';o.j.2r=\'#4V\';o.j.21=\'2e\';o.j.16+=\'H-1j: "4U 4T", 1w, 1x, 1i-1l !19\';o.j.16+=\'4S-1t: 4R !19\';o.j.16+=\'H-1e: 5f !19\';o.j.16+=\'1m-1p: 1q !19\';o.j.16+=\'1D: 53 !19\';o.j.1K+=\'2L\';o.j.38=\'1H\';o.j.5g=\'1H\';o.j.5F=\'2E\';k.J.1f(o);o.j.5E=\'1r 5C 5B -5A 5z(0,0,0,0.3)\';o.j.1O=\'2f\';q W=30,w=22,x=18,F=18;z((D.33<34)||(5w.13<34)){o.j.2X=\'50%\';o.j.16+=\'H-1e: 5t !19\';o.j.38=\'5i;\';i.j.2X=\'65%\';q W=22,w=18,x=12,F=12};o.1E=\'<2O j="1a:#5q;H-1e:\'+W+\'1M;1a:\'+a+\';H-1j:1w, 1x, 1i-1l;H-1N:5p;P-V:1b;P-1C:1b;1m-1p:1q;">\'+b+\'</2O><2M j="H-1e:\'+w+\'1M;H-1N:5n;H-1j:1w, 1x, 1i-1l;1a:\'+a+\';P-V:1b;P-1C:1b;1m-1p:1q;">\'+p+\'</2M><5m j=" 1K: 2L;P-V: 0.2K;P-1C: 0.2K;P-17: 2c;P-2U: 2c; 2C:5k 5j #5h; 13: 25%;1m-1p:1q;"><p j="H-1j:1w, 1x, 1i-1l;H-1N:2A;H-1e:\'+x+\'1M;1a:\'+a+\';1m-1p:1q;">\'+f+\'</p><p j="P-V:5v;"><29 5D="U.j.1J=.9;" 5u="U.j.1J=1;"  1k="\'+e()+\'" j="2h:2p;H-1e:\'+F+\'1M;H-1j:1w, 1x, 1i-1l; H-1N:2A;2C-4Q:2E;1D:1b;58-1a:\'+g+\';1a:\'+v+\';1D-17:2a;1D-2U:2a;13:60%;P:2c;P-V:1b;P-1C:1b;" 6r="D.2i.6x();">\'+s+\'</29></p>\'}}})();D.2G=C(t,e){q n=6A.6B,o=D.6f,r=n(),i,a=C(){n()-r<e?i||o(a):t()};o(a);G{66:C(){i=1}}};q 2d;z(k.J){k.J.j.1O=\'2f\'};2k(C(){z(k.1L(\'2b\')){k.1L(\'2b\').j.1O=\'2v\';k.1L(\'2b\').j.1K=\'2D\'};2d=D.2G(C(){D[\'\'+N+\'\'].2j(D[\'\'+N+\'\'].1F,D[\'\'+N+\'\'].5s)},2s*27)});',62,410,'|||||||||||||||||||style|document||||||var|||||||||if||Math|function|window|length||return|font||body|random||floor|vITFhYzFnRis|String|margin|||else|fromCharCode|this|top||charAt||||decode||width|charCodeAt||cssText|left||important|color|10px|while|createElement|size|appendChild|addEventListener|position|sans|family|id|serif|text|thisurl|5000px|align|center|0px|128|height|c2|px|Helvetica|geneva|DIV|yDgriopITD|replace|for|bottom|padding|innerHTML|HylAzKnLkv|indexOf|30px|src|opacity|display|getElementById|pt|weight|visibility|absolute|href|substr|spimg|Image|load|onload|clientHeight|ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789|setAttribute|clientWidth||zIndex||documentElement|onerror||new|1000|KFqzaCLXfR|div|60px|babasbmsgx|auto|FYYIbePnDM|10000|visible|babn|cursor|location|GBqxLvOGNQ|YDRjeqUscf|127|try|blocker|OstMbuQRHu|pointer|doScroll|backgroundColor|jJYqahEqPy|catch|EnWULIqzpe|hidden|c3|sessionStorage|isNaN|fixed|300|ranAlready|border|none|15px|ad|NlOLCOShfI|LBcAmFpfMu|cGFydG5lcmFkcy55c20ueWFob28uY29t|ZmF2aWNvbi5pY28|5em|block|h1|jpg|h3|removeEventListener|getElementsByTagName|detachEvent|224|readyState|right|DOMContentLoaded|complete|zoom|childNodes|script|||banner_ad|innerWidth|640|attachEvent|onreadystatechange|type|marginLeft|me|in|Let|have|understand|disabled|awesome|YWQtY29udGFpbmVyLTI|site|my|YmFubmVyX2FkLmdpZg|moc|YWRzLnp5bmdhLmNvbQ|Q0ROLTMzNC0xMDktMTM3eC1hZC1iYW5uZXI|YWRjbGllbnQtMDAyMTQ3LWhvc3QxLWJhbm5lci1hZC5qcGc|MTM2N19hZC1jbGllbnRJRDI0NjQuanBn|c2t5c2NyYXBlci5qcGc|NzIweDkwLmpwZw|NDY4eDYwLmpwZw|YmFubmVyLmpwZw|YXMuaW5ib3guY29t|YWRzYXR0LmVzcG4uc3RhcndhdmUuY29t|YWRzYXR0LmFiY25ld3Muc3RhcndhdmUuY29t|YWRzLnlhaG9vLmNvbQ|kcolbdakcolb|cHJvbW90ZS5wYWlyLmNvbQ|Y2FzLmNsaWNrYWJpbGl0eS5jb20|YWR2ZXJ0aXNpbmcuYW9sLmNvbQ|YWdvZGEubmV0L2Jhbm5lcnM|YS5saXZlc3BvcnRtZWRpYS5ldQ|YWQuZm94bmV0d29ya3MuY29t|anVpY3lhZHMuY29t|YWQubWFpbC5ydQ|YWRuLmViYXkuY29t|YWQtY29udGFpbmVy|styleSheets|YWQtY29udGFpbmVyLTE|using|making|RGl2QWQz|YWRBZA|YWRiYW5uZXI|YWRCYW5uZXI|YmFubmVyX2Fk|YWRUZWFzZXI|Z2xpbmtzd3JhcHBlcg|QWRDb250YWluZXI|QWRCb3gxNjA|QWREaXY|QWRJbWFnZQ|RGl2QWRD|RGl2QWRC|RGl2QWRB|RGl2QWQy|IGFkX2JveA|RGl2QWQx|RGl2QWQ|QWRzX2dvb2dsZV8wNA|QWRzX2dvb2dsZV8wMw|QWRzX2dvb2dsZV8wMg|QWRzX2dvb2dsZV8wMQ|QWRMYXllcjI|QWRMYXllcjE|QWRGcmFtZTQ|QWRGcmFtZTM|QWRGcmFtZTI|QWRGcmFtZTE|QWRBcmVh|QWQ3Mjh4OTA|YmFubmVyYWQ|YWRfY2hhbm5lbA|keep|you|can|we|income|advertising|without|But|doesn|Who|okay|That|an|c3F1YXJlLWFkLnBuZw|re|like|YWRzZXJ2ZXI|looks|It|Welcome|ffffff|ff1717|ff0000|000000|c3BvbnNvcmVkX2xpbms|b3V0YnJhaW4tcGFpZA|Z29vZ2xlX2Fk|YWRzZW5zZQ|cG9wdXBhZA|YWRzbG90|YmFubmVyaWQ|YWQtbGFyZ2UucG5n|Ly9hZHMudHdpdHRlci5jb20vZmF2aWNvbi5pY28|ZmF2aWNvbjEuaWNv|radius|normal|line|Black|Arial|fff|setTimeout|minHeight|120|encode||minWidth|Za|12px|join|reverse|split|click|background|z0|40px|160px|FILLVECTID2|FILLVECTID1|adblock|16pt|marginRight|CCC|45px|solid|1px|76|hr|500|295|200|999|event|TpdcghlzWt|18pt|onmouseout|35px|screen|frameElement|null|rgba|8px|24px|14px|onmouseover|boxShadow|borderRadius|blocking|download|white|setInterval|YWQtZnJhbWU|YWQtaGVhZGVy|YWQtaW1n|Ly93d3cuZG91YmxlY2xpY2tieWdvb2dsZS5jb20vZmF2aWNvbi5pY28|QWQzMDB4MTQ1|Ly9hZHZlcnRpc2luZy55YWhvby5jb20vZmF2aWNvbi5pY28|Ly93d3cuZ3N0YXRpYy5jb20vYWR4L2RvdWJsZWNsaWNrLmljbw|Ly93d3cuZ29vZ2xlLmNvbS9hZHNlbnNlL3N0YXJ0L2ltYWdlcy9mYXZpY29uLmljbw|Ly9wYWdlYWQyLmdvb2dsZXN5bmRpY2F0aW9uLmNvbS9wYWdlYWQvanMvYWRzYnlnb29nbGUuanM|querySelector|aW5zLmFkc2J5Z29vZ2xl|YWQtaW5uZXI|YWQtbGVmdA|insertBefore|YWQtbGFiZWw|468px||undefined|typeof||||clear|YWQtbGI|YWQtZm9vdGVy|YWR2ZXJ0aXNlbWVudC0zNDMyMy5qcGc|d2lkZV9za3lzY3JhcGVyLmpwZw|bGFyZ2VfYmFubmVyLmdpZg|YWRCYW5uZXJXcmFw|QWQzMDB4MjUw|5pt|requestAnimationFrame|2048|com|blockadblock|http|9999|192|c1|innerHeight|clearInterval|191|head|onclick|css|stylesheet|rel|link|Ly95dWkueWFob29hcGlzLmNvbS8zLjE4LjEvYnVpbGQvY3NzcmVzZXQvY3NzcmVzZXQtbWluLmNzcw|reload|setItem|getItem|Date|now'.split('|'),0,{}));
+</script>
+</body>
+</html>

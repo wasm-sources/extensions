@@ -1,0 +1,59 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 8884734022171711706
+ },
+ "result": [
+  {
+   "type": "Sort",
+   "name": "เรียงตาม",
+   "values": [
+    "อัปเดตล่าสุด",
+    "วันที่สร้าง",
+    "ชื่อเรื่อง",
+    "ยอดเข้าชม"
+   ],
+   "default": {
+    "index": 0,
+    "ascending": false
+   }
+  },
+  {
+   "type": "Select",
+   "name": "สถานะ",
+   "values": [
+    "ทั้งหมด",
+    "กำลังเผยแพร่",
+    "จบแล้ว",
+    "หยุดพักชั่วคราว",
+    "ยกเลิก"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "ประเภท",
+   "values": [
+    "ทั้งหมด",
+    "Manga",
+    "Manhwa",
+    "Manhua"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "แนว",
+   "filters": []
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798823569196
+}

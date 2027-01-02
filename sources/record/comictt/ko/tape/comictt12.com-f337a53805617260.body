@@ -1,0 +1,777 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기</title>
+<meta property="og:title" content="코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기">
+<meta name="description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta property="og:description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta name="keywords" content="코믹툰툰,여우툰,웹툰샘플웹툰,샘플웹툰웹툰,웹툰순위,웹툰미리보기,무료웹툰,네이버웹툰,다음웹툰,웹툰사이트,BL웹툰,레진코믹스,성인웹툰,포토툰,유료웹툰,19웹툰,유료회차,무료만화,유료만화,만화,망가,인기웹툰,웹툰무료보기" />
+<meta name="author" content="코믹툰툰">
+	<link rel="shortcut icon" href="/favicon.ico?v=4"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=48">
+	<link rel="stylesheet" href="css/genre.css?v=8">
+	<link rel="stylesheet" href="css/episode.css?v=46">
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+
+
+
+<link rel="stylesheet" type="text/css" href="/fmans.css?v=38" />
+<script src="/fmans.lazyload.js"></script>
+<script src="/fmans.js?v=2"></script>
+
+</head>
+<body style="">
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-wrapper">
+            <div class="header-wrapper-inner">
+                <!-- 로고 -->
+                <div class="logo">
+                    <a href="/"><img src="./logo.png" class="logo1" alt="코믹챔프">
+                    <img src="./logo2.png" class="logo2" alt="코믹챔프"></a>
+                </div>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="desktop-menu">
+                    <a href="/mlist.php" class="menu-item">
+                        <span class="menu-en">ONGOING</span>
+                        <span class="menu-ko">연재웹툰</span>
+                    </a>
+                    <a href="/mlist.php?sl=2" class="menu-item">
+                        <span class="menu-en">COMPLETED</span>
+                        <span class="menu-ko">완결웹툰</span>
+                    </a>
+                    <a href="/history.php" class="menu-item">
+                        <span class="menu-en">RECENT</span>
+                        <span class="menu-ko">최근본웹툰</span>
+                    </a>
+                    <a href="/book.php" class="menu-item">
+                        <span class="menu-en">BOOKMARKS</span>
+                        <span class="menu-ko">북마크</span>
+                    </a>
+                    <a href="/links.php" class="menu-item">
+                        <span class="menu-en">ALLIANCE</span>
+                        <span class="menu-ko">동맹링크</span>
+                    </a>
+                    <a href="/amlist.php" class="menu-item">
+                        <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                        <span class="menu-ko" style="color:#d2080d">성인관</span>
+                    </a>
+                </nav>
+
+                <!-- 통합 검색창 -->
+                <div class="search-box">
+                    <input type="text" name="keyword"  value="love" placeholder="Search.." class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 모바일 아이콘 영역 -->
+                <div class="mobile-icons">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 헤더 메뉴 (항상 표시) -->
+        <nav class="mobile-header-menu" id="mobileHeaderMenu">
+            <a href="/mlist.php"  onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item">
+                <span class="menu-en">ONGOING</span>
+                <span class="menu-ko">연재웹툰</span>
+            </a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'"  class="mobile-menu-item">
+                <span class="menu-en">COMPLETED</span>
+                <span class="menu-ko">완결웹툰</span>
+            </a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'"  class="mobile-menu-item">
+                <span class="menu-en">RECENT</span>
+                <span class="menu-ko">최근본웹툰</span>
+            </a>
+            <!--a href="/book.php" onclick="javascript:location.href='/book.php'"  class="mobile-menu-item">
+                <span class="menu-en">BOOKMARKS</span>
+                <span class="menu-ko">북마크</span>
+            </a-->
+            <a href="/links.php" onclick="javascript:location.href='/links.php'"  class="mobile-menu-item">
+                <span class="menu-en">ALLIANCE</span>
+                <span class="menu-ko">동맹링크</span>
+            </a>
+            <a href="/links.php" onclick="javascript:location.href='/amlist.php'"  class="mobile-menu-item">
+                <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                <span class="menu-ko" style="color:#d2080d">성인관</span>
+            </a>
+        </nav>
+
+        <!-- 배너 영역 -->
+        <section class="banner-section">
+            <div class="banner">
+                <!--div class="banner-text">[배너영역]</div-->
+
+
+		<style>
+
+		
+			 .row-banner li {
+				display: inline-block;
+				width: calc((100% / 4) - 2px);
+				padding: 0;
+				margin: 1px;
+			}
+
+
+					 .banner_wrap2 {
+						width: 100%;
+						max-width: 1280px;
+						margin: 0 auto 0px auto;
+					}
+
+					.row-banner li div {
+						width: 100%;
+					}
+
+					.row-banner li div img {
+						width: 100%;
+						height: auto;
+						margin-bottom: -8px;
+					}
+
+		#fixed-banner-container-1 li,
+		#fixed-banner-container-3 li,
+		#fixed-banner-container-2 li {
+			margin-bottom: 5px; /* 아래쪽 간격 추가 */
+		}
+
+					@media (max-width: 767px) {
+						 .row-banner li {
+							width: calc((100% / 2) - 2px);
+							padding: 0;
+							margin: 1px;
+							margin-bottom: -10px;
+						}
+					}
+				</style>
+
+<div class="banner_wrap2">
+		<ul id="banner-row-1" class="row-banner">
+		<li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://atm-nice.com/?code=ag77" target="_blank"><div><img src="https://img.smartnote.blog/pp3/2026-06-08/1780915054935134381.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li></ul>
+
+		
+		
+		
+	</div>
+
+
+            </div>
+        </section>
+    </header>
+
+    <!-- 모바일 사이드 메뉴 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>MENU</h2>
+            <button class="close-btn" id="closeMenuBtn">✕</button>
+        </div>
+        <nav class="mobile-menu-items">
+            <a href="/mlist.php" onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;연재웹툰</a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;완결웹툰</a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;최근본웹툰</a>
+            <a href="/book.php" onclick="javascript:location.href='/book.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;북마크</a>
+            <a href="/links.php" onclick="javascript:location.href='/links.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;동맹링크</a>
+
+        </nav>
+    </div>
+
+    <!-- 오버레이 -->
+    <div class="overlay" id="overlay"></div>     <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+
+        <!-- 웹툰 리스트 섹션 -->
+        <section class="genre-list-section">
+            <div class="genre-list-header">
+                <h2 id="genreTitle">검색어:love </h2>
+
+
+            </div>
+			<div style="width:100%;text-align:center"></div>
+            <!-- 웹툰 그리드 -->
+			<div class="manga-grid grid-6">
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12811'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-09-02/1788277911_1598.jpg" src="/fmans_img/sprite.png" alt="러브 드러그(Love Drug)">
+                        <span class="up-badge">2일전</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>러브 드러그(Love Drug)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/판타지/로맨스</span><span class="manga-episode">[25회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>200</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=13243'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="" src="/fmans_img/sprite.png" alt="LOVE HATE JOY (">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>LOVE HATE JOY (</h3>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode">[0회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>1</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=7216'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-05-09/1778308332_5324.jpg" src="/fmans_img/sprite.png" alt="LOVE HATE JOY (러브 헤이트 조이)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>LOVE HATE JOY (러브 헤이트 조이)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/판타지</span><span class="manga-episode">[81회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>1355</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12484'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-27/1785119625_7369.jpg" src="/fmans_img/sprite.png" alt="러브 업셋(LOVE UPSET)">
+                        <span class="up-badge">2개월전</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>러브 업셋(LOVE UPSET)</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[25회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>1637</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12414'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-28/1785205725_8639.jpg" src="/fmans_img/sprite.png" alt="레디 슛, 포 러브(Ready Shoot, For love) [완전판]">
+                        <span class="up-badge">3개월전</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>레디 슛, 포 러브(Ready Shoot, For love) [완전판]</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/로맨스</span><span class="manga-episode">[69회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>4578</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12755'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-08-21/1787307684_9694.jpg" src="/fmans_img/sprite.png" alt="PUNK LOVE">
+                        <span class="up-badge">4개월전</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>PUNK LOVE</h3>
+					<div class="manga-meta"><span class="manga-genre">성인</span><span class="manga-episode">[1회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>336</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=11466'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-24/1784824713_6587.jpg" src="/fmans_img/sprite.png" alt="스포츠 (남자와) LOVE (하자)!">
+                        <span class="up-badge">4개월전</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>스포츠 (남자와) LOVE (하자)!</h3>
+					<div class="manga-meta"><span class="manga-genre">성인</span><span class="manga-episode">[17회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>1703</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12486'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-25/1784906628_6874.jpg" src="/fmans_img/sprite.png" alt="아로마틱LOVE">
+                        <span class="up-badge">5개월전</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>아로마틱LOVE</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/판타지/로맨스</span><span class="manga-episode">[12회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>1803</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12183'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-29/1785261598_3679.jpg" src="/fmans_img/sprite.png" alt="LOVE IN HELL (러브 인 헬)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>LOVE IN HELL (러브 인 헬)</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[20회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>405</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=11390'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-03/1783059026_1763.jpg" src="/fmans_img/sprite.png" alt="컨트롤, 프릭, 러브(Control, Freak, Love)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>컨트롤, 프릭, 러브(Control, Freak, Love)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/BL</span><span class="manga-episode">[9회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>1708</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=10485'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-05-12/1778595886_3735.jpg" src="/fmans_img/sprite.png" alt="쓰리 피스 러브(three piece love)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>쓰리 피스 러브(three piece love)</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[10회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>843</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=3276'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-06-18/1781762834_9070.jpg" src="/fmans_img/sprite.png" alt="러브 올 플레이(LOVE ALL PLAY)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>러브 올 플레이(LOVE ALL PLAY)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/BL</span><span class="manga-episode">[12회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>0</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=4038'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-05-01/1777577876_2411.jpg" src="/fmans_img/sprite.png" alt="트릭키 러버즈 (Tricky lovers)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>트릭키 러버즈 (Tricky lovers)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/로맨스</span><span class="manga-episode">[11회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>11</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=2839'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-29/1777444304_2809.jpg" src="/fmans_img/sprite.png" alt="러블리 어글리(Lovely Ugly)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>러블리 어글리(Lovely Ugly)</h3>
+					<div class="manga-meta"><span class="manga-genre">순정</span><span class="manga-episode">[109회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>6923</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=2299'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777383450_4596.jpg" src="/fmans_img/sprite.png" alt="필앤러브(Feel&Love)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>필앤러브(Feel&Love)</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[7회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>25</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1901'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777348974_8011.jpg" src="/fmans_img/sprite.png" alt="Love Sick Dog (러브 시크 독)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>Love Sick Dog (러브 시크 독)</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[68회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>199</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1641'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777323905_5461.jpg" src="/fmans_img/sprite.png" alt="LOVE 퍼센테이지">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>LOVE 퍼센테이지</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[72회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>111</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1618'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777322511_8714.jpg" src="/fmans_img/sprite.png" alt="TRIPLE IN LOVE(트리플 인 러브)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>TRIPLE IN LOVE(트리플 인 러브)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/BL</span><span class="manga-episode">[19회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>4</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1608'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-04/1783112990_4025.jpg" src="/fmans_img/sprite.png" alt="3XLOVE(쓰리엑스라지 러브)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>3XLOVE(쓰리엑스라지 러브)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/로맨스</span><span class="manga-episode">[32회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>147</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1427'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777306047_4330.jpg" src="/fmans_img/sprite.png" alt="LOVE ME AGAIN(러브 미 어게인)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>LOVE ME AGAIN(러브 미 어게인)</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[74회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>94</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1402'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777304268_8023.jpg" src="/fmans_img/sprite.png" alt="LOVE LESSON">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>LOVE LESSON</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[5회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>5</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1398'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-28/1777304035_1304.jpg" src="/fmans_img/sprite.png" alt="Love Theory(러브 띠어리)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>Love Theory(러브 띠어리)</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/BL</span><span class="manga-episode">[21회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>41</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1151'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-27/1777288173_6571.jpg" src="/fmans_img/sprite.png" alt="[BLovers] 아내와 섹스리스라서 남자랑 불륜했습니다.">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>[BLovers] 아내와 섹스리스라서 남자랑 불륜했습니다.</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[8회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>26</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1149'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-27/1777288043_6854.jpg" src="/fmans_img/sprite.png" alt="Love&Hatred">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>Love&Hatred</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[4회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>2</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1088'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-27/1777282956_6378.jpg" src="/fmans_img/sprite.png" alt="Doggy Lovey">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>Doggy Lovey</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/로맨스</span><span class="manga-episode">[9회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>10</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=1053'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-27/1777281205_3396.jpg" src="/fmans_img/sprite.png" alt="풀 인 러브(Pool in love)">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>풀 인 러브(Pool in love)</h3>
+					<div class="manga-meta"><span class="manga-genre">로맨스</span><span class="manga-episode">[38회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>41</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=930'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-27/1777273566_9327.jpg" src="/fmans_img/sprite.png" alt="[BLovers] 사장님, 훈육의 시간입니다">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>[BLovers] 사장님, 훈육의 시간입니다</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[5회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>77</span>
+					</div>
+
+                </div>
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=818'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-04-27/1777266726_5859.jpg" src="/fmans_img/sprite.png" alt="Love and Roll">
+                        <span class="up-badge">완결</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>Love and Roll</h3>
+					<div class="manga-meta"><span class="manga-genre">BL</span><span class="manga-episode">[6회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>2</span>
+					</div>
+
+                </div>
+
+	
+
+
+            </div>
+
+            <!-- 페이지네이션 -->
+			<!--div class="pagination" id="pagination">
+					<button class="pagination-btn active">1</button>
+					<button class="pagination-btn">2</button>
+					<button class="pagination-btn">다음</button>
+			</div-->
+        </section>
+    </main>
+
+
+
+   <!-- 푸터 -->
+
+<!--loading-->
+<div id="loading-wrap" class="hide"><div id="loading"></div></div>
+<!--//loading-->  
+
+<script language="javascript" charset='utf-8'>
+	$(function() {
+		$("img.lazyload").lazyload();
+	});
+</script>
+    <footer class="footer">
+        <p>&copy; Copyright 2018 코믹툰툰.  <font><a href="https://t.me/abc" target="_blank" style="color: #ffb350;">고객센터</a></font>  All Rights Reserved</p>
+    </footer>
+
+    <script src="js/script.js?v=4"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a161ecfa065b47b5b3a0ba599b9df2a5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

@@ -1,0 +1,108 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 8262111335053311567
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "Сортувати",
+   "values": [
+    "За назвою",
+    "За переглядами",
+    "Популярне зараз",
+    "Нещодавно додані",
+    "За рейтингом",
+    "Нещодавно оновлені"
+   ],
+   "default": 1
+  },
+  {
+   "type": "Group",
+   "name": "Тип",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Манґа",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Манхва",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Маньхва",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "OEL",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Статус",
+   "filters": [
+    {
+     "type": "TriState",
+     "name": "Онґоїнґ",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Завершено",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Перерва",
+     "default": "IGNORE"
+    },
+    {
+     "type": "TriState",
+     "name": "Скасовано",
+     "default": "IGNORE"
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "Рейтинг вмісту",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "Загальне",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Спокусливе",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Еротичне",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "Доросле",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Натисніть «Скинути», щоб завантажити фільтри"
+  }
+ ],
+ "recordedAt": 1798823666813
+}

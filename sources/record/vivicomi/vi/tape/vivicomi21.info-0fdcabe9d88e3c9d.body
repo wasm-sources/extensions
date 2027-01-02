@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.jpeg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" media="all" onload="this.media='all'">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/vivi-genres-v1.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/all.min.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/bootstrap3_4.min.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/style_theme.css?v=20261218">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/animate.min.css">
+    <link id="dark-mode-css" rel="stylesheet" href="">
+    <style type="text/css">
+        :root {
+            --theme-color: #337ab7;
+            --theme-opacity-color: rgba(249, 120, 146, 0);
+            --blur-0-1-color: #337ab7;
+            --blur-0-2-color: #337ab7;
+            --blur-1-color: #337ab7;
+            --blur-2-color: #337ab7;
+            --blur-3-color: #fff;
+            --link-color: #337ab7;
+        }
+
+        .aesthetic-light {
+            background-image: var(--wpr-bg-939d9c24-e8ce-40a9-8a77-24303544972e);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .ambient-eff {
+            background-image: var(--wpr-bg-2dc2a6ff-683c-4ce8-802f-251fd2814aa8);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .firefly {
+            background-image: var(--wpr-bg-a9d32e2f-87ed-45a7-9aa6-8539b2002106);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .glitter-stars {
+            background-image: var(--wpr-bg-b25c5302-3f4e-4b1f-a109-d5437b347cf2);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .flying-stars {
+            background-image: var(--wpr-bg-9770c6ad-0e4c-44ad-999b-dd57face6e8a);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .light-ball {
+            background-image: var(--wpr-bg-7c6631c8-ee51-49dd-9e5b-aae8f1a6a669);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .falling-stars {
+            background-image: var(--wpr-bg-38689c7e-6b81-4ebf-b636-b9d99976e9f9);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .red-circle {
+            background-image: var(--wpr-bg-97426ecc-6267-481a-b1bf-68522e97a077);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .lasers-light {
+            background-image: var(--wpr-bg-77e21c67-1c38-4925-b00e-672b844a68c1);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-circle {
+            background-image: var(--wpr-bg-1dad380d-edbd-400b-931f-718cef0e14bc);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-line {
+            background-image: var(--wpr-bg-62719848-3402-4dfc-bd5e-7931f8b6b5a8);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .rainbow-background {
+            background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            background-size: 1800% 1800%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-animation: rainbow 18s ease infinite;
+            animation: rainbow 18s ease infinite;
+        }
+
+        @-webkit-keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        button.search-icon { border: 0; padding: 0; }
+        .search-icon:focus-visible, .turn-search-off:focus-visible, .vivi-reading-action:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+        .vivi-story-heading { margin-bottom: 16px; }
+        .vivi-story-heading .info-title { margin-bottom: 8px; }
+        .vivi-reading-action {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background-color: #286090;
+            color: white;
+            font-weight: 600;
+        }
+        .vivi-reading-action:hover, .vivi-reading-action:focus { background-color: #204d74; color: white; }
+        .search-icon span, .login-icon span{
+        	color: white;
+        }
+    </style>
+    <style>div.logo{--wpr-bg-ae426506-d218-489e-b4bf-a5371b3173d7: url('/logo.jpeg');width: 120px}</style>
+    <style id="wpr-lazyload-bg-exclusion">
+        /*.carousel-block {*/
+        /*    --wpr-bg-535b27ad-ab37-4d44-9789-9d0da9a59672: url('/assets/images/pink-luxury.jpg');*/
+        /*}*/
+    </style>
+    <link rel="stylesheet" href="/assets/css/vivi-footer.css?v=5">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/vivi-navigation-v1.css?v=3">
+        <title>Tất cả thể loại truyện tranh | ViViComi</title>
+    <meta name="description" content="Tìm thể loại truyện tranh trên ViViComi và xem số lượng truyện trong từng chuyên mục.">
+    <link rel="canonical" href="https://vivicomi21.info/the-loai">
+    <meta name="robots" content="index, follow">
+    <style>
+        .vivi-home-title{font-size:clamp(15px,1.6vw,20px);line-height:1.45;margin:12px auto;text-align:center;font-weight:600}
+        .vivi-copy{line-height:1.7;margin:0 0 18px;overflow-wrap:anywhere;white-space:pre-line}
+        .vivi-discussion{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.2);overflow-wrap:anywhere}
+    </style>
+        <script>
+        var urlSearch = 'https://vivicomi21.info/apiSearch';
+        var csrf_token = 'a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC';
+        var urlRegister = 'https://vivicomi21.info/auth-register';
+        var urlLogin = 'https://vivicomi21.info/auth-login';
+    </script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXCNK57NSD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GXCNK57NSD');
+</script>
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/site-fanpage-link-v1.css">
+</head>
+
+<body>
+        <header class="navbar navbar-inverse index-navbar-shadow vivi-site-header">
+    <div class="container header-container">
+        <div class="navbar-header">
+            <a class="logo-link" href="https://vivicomi21.info">
+                                    <img src="/logo.jpeg" alt="ViViComi – Trang chủ" width="120" height="44" style="object-fit:contain;object-position:left center">
+                            </a>
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#vivi-primary-menu" aria-controls="vivi-primary-menu" aria-expanded="false" aria-label="Menu chính">
+                <span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></span> Menu
+            </button>
+            <nav id="vivi-primary-menu" class="navbar-collapse collapse" aria-label="Menu chính">
+                <ul class="nav navbar-nav">
+                    <li class="menu-item"><a href="https://vivicomi21.info" >Trang chủ</a></li>
+                    <li class="menu-item dropdown vivi-genres-nav vivi-nav-in-section">
+                        <button type="button" class="dropdown-toggle vivi-genres-toggle" data-toggle="dropdown" aria-expanded="false" aria-controls="vivi-genre-links">
+                            Thể loại <span class="caret" aria-hidden="true"></span>
+                        </button>
+                        <ul id="vivi-genre-links" class="dropdown-menu vivi-genres-menu" aria-label="Thể loại phổ biến">
+                                                            <li><a href="https://vivicomi21.info/the-loai/manhwa" >Manhwa</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/ngon-tinh" >Ngôn Tình</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/lang-man" >Lãng Mạn</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/18" >18+</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/romance" >Romance</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/drama" >Drama</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/hien-dai" >Hiện Đại</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/tinh-cam" >Tình Cảm</a></li>
+                                                        <li class="vivi-genres-all"><a href="https://vivicomi21.info/the-loai"  aria-current="page" >Tất cả thể loại <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/tim-kiem-nang-cao" >Danh sách truyện</a>
+                        </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/random" >Ngẫu nhiên</a>
+                        </li>
+                                            <li class="menu-item vivi-reading-start">
+                            <a href="https://vivicomi21.info/truyen-dang-theo-doi" >Theo dõi</a>
+                        </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/lich-su" >Lịch sử đọc</a>
+                        </li>
+                                    </ul>
+            </nav>
+            <div class="navbar-icons">
+                <div class="search-container">
+                    <button type="button" class="search-icon" id="vivi-open-search" aria-label="Tìm kiếm truyện" aria-controls="vivi-site-search" aria-expanded="false"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></button>
+                    <form class="navbar-form search-form hidden" id="vivi-site-search" action="https://vivicomi21.info/tim-kiem-nang-cao" method="get" role="search">
+                        <div class="form-group search-wrapper">
+                            <input type="text" name="keyword" placeholder="Tìm kiếm truyện..." class="search-txt" autocomplete="off" aria-label="Tên truyện cần tìm">
+                            <button type="button" class="search-btn turn-search-off" aria-label="Đóng tìm kiếm"><i class="glyphicon glyphicon-remove" aria-hidden="true"></i></button>
+                            <input type="submit" style="display: none">
+                            <div id="search-result"><ul class="most-views text-left"></ul></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="noti-mobile login-icon">
+                                            <button type="button" class="log-in-btn" data-toggle="modal" data-target="#info-modal" aria-haspopup="dialog" aria-controls="info-modal" aria-label="Đăng nhập" title="Đăng nhập"><span class="glyphicon glyphicon-log-in" aria-hidden="true"></span></button>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="modal fade" id="info-modal" tabindex="-1" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-xs" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Đóng"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">Đăng Nhập</h4>
+            </div>
+            <div class="modal-body">
+                <form name="loginform" id="loginform"><p class="login-username">
+				<label for="user_login">Địa chỉ email</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" placeholder="Email">
+			</p><p class="login-password">
+				<label for="user_pass">Mật khẩu</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" placeholder="Mật khẩu">
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever"> Tự động đăng nhập</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Đăng nhập">
+			</p></form>            </div>
+            <div class="modal-footer">
+                <p class="help-block text-left"><a href="https://vivicomi21.info/dang-ky">Bạn chưa có tài khoản?</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+    <main class="container vivi-genre-directory">
+    <nav aria-label="Đường dẫn"><a href="https://vivicomi21.info">Trang chủ</a> <span aria-hidden="true">/</span> <span aria-current="page">Thể loại</span></nav>
+    <h1>Tất cả thể loại truyện tranh</h1>
+    <form action="https://vivicomi21.info/the-loai" method="get" role="search" aria-label="Tìm thể loại">
+        <label for="vivi-genre-search">Tìm theo tên thể loại</label>
+        <div class="vivi-genre-field">
+            <input type="search" id="vivi-genre-search" name="q" value="" autocomplete="off" aria-controls="vivi-genre-links">
+            <button class="btn btn-primary" type="submit">Tìm</button>
+        </div>
+    </form>
+    <p id="vivi-genre-count" role="status">326 thể loại</p>
+    <ul id="vivi-genre-links">
+                    <li data-name="15+" >
+                <a href="https://vivicomi21.info/the-loai/15"><span>15+</span><small>87 truyện</small></a>
+            </li>
+                    <li data-name="16+" >
+                <a href="https://vivicomi21.info/the-loai/16"><span>16+</span><small>36 truyện</small></a>
+            </li>
+                    <li data-name="18+" >
+                <a href="https://vivicomi21.info/the-loai/18"><span>18+</span><small>463 truyện</small></a>
+            </li>
+                    <li data-name="19+" >
+                <a href="https://vivicomi21.info/the-loai/19"><span>19+</span><small>93 truyện</small></a>
+            </li>
+                    <li data-name="1x1" >
+                <a href="https://vivicomi21.info/the-loai/1x1"><span>1x1</span><small>136 truyện</small></a>
+            </li>
+                    <li data-name="21+" >
+                <a href="https://vivicomi21.info/the-loai/21"><span>21+</span><small>16 truyện</small></a>
+            </li>
+                    <li data-name="3p" >
+                <a href="https://vivicomi21.info/the-loai/3p"><span>3P</span><small>23 truyện</small></a>
+            </li>
+                    <li data-name="abo" >
+                <a href="https://vivicomi21.info/the-loai/abo"><span>ABO</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="ac ma" >
+                <a href="https://vivicomi21.info/the-loai/ac-ma"><span>Ác Ma</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="ac nu" >
+                <a href="https://vivicomi21.info/the-loai/ac-nu"><span>Ác Nữ</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="action" >
+                <a href="https://vivicomi21.info/the-loai/action"><span>Action</span><small>66 truyện</small></a>
+            </li>
+                    <li data-name="adaptation" >
+                <a href="https://vivicomi21.info/the-loai/adaptation"><span>Adaptation</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="adult" >
+                <a href="https://vivicomi21.info/the-loai/adult"><span>Adult</span><small>108 truyện</small></a>
+            </li>
+                    <li data-name="adventure" >
+                <a href="https://vivicomi21.info/the-loai/adventure"><span>Adventure</span><small>19 truyện</small></a>
+            </li>
+                    <li data-name="am anh" >
+                <a href="https://vivicomi21.info/the-loai/am-anh"><span>Ám ảnh</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="animal" >
+                <a href="https://vivicomi21.info/the-loai/animal"><span>Animal</span><small>9 truyện</small></a>
+            </li>
+                    <li data-name="anime" >
+                <a href="https://vivicomi21.info/the-loai/anime"><span>Anime</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="ao choang" >
+                <a href="https://vivicomi21.info/the-loai/ao-choang"><span>Áo choàng</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="ao giap" >
+                <a href="https://vivicomi21.info/the-loai/ao-giap"><span>Áo giáp</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="ao tuong" >
+                <a href="https://vivicomi21.info/the-loai/ao-tuong"><span>Ảo Tưởng</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="au co" >
+                <a href="https://vivicomi21.info/the-loai/au-co"><span>Âu Cổ</span><small>284 truyện</small></a>
+            </li>
+                    <li data-name="baby" >
+                <a href="https://vivicomi21.info/the-loai/baby"><span>Baby</span><small>18 truyện</small></a>
+            </li>
+                    <li data-name="bach hop" >
+                <a href="https://vivicomi21.info/the-loai/bach-hop"><span>Bách Hợp</span><small>13 truyện</small></a>
+            </li>
+                    <li data-name="bad boy" >
+                <a href="https://vivicomi21.info/the-loai/bad-boy"><span>Bad Boy</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="ban be &gt; nguoi yeu" >
+                <a href="https://vivicomi21.info/the-loai/ban-be-nguoi-yeu"><span>Bạn Bè &gt; Người Yêu</span><small>24 truyện</small></a>
+            </li>
+                    <li data-name="ban thoi tho au" >
+                <a href="https://vivicomi21.info/the-loai/ban-thoi-tho-au"><span>Bạn Thời Thơ Ấu</span><small>20 truyện</small></a>
+            </li>
+                    <li data-name="bao thu" >
+                <a href="https://vivicomi21.info/the-loai/bao-thu"><span>Báo Thù</span><small>11 truyện</small></a>
+            </li>
+                    <li data-name="bdsm" >
+                <a href="https://vivicomi21.info/the-loai/bdsm"><span>BDSM</span><small>25 truyện</small></a>
+            </li>
+                    <li data-name="benh kieu" >
+                <a href="https://vivicomi21.info/the-loai/benh-kieu"><span>Bệnh Kiều</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="betrayal" >
+                <a href="https://vivicomi21.info/the-loai/betrayal"><span>Betrayal</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="bi an" >
+                <a href="https://vivicomi21.info/the-loai/bi-an"><span>Bí ẩn</span><small>30 truyện</small></a>
+            </li>
+                    <li data-name="bi an gia toc" >
+                <a href="https://vivicomi21.info/the-loai/bi-an-gia-toc"><span>Bí ẩn gia tộc</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="bi kich" >
+                <a href="https://vivicomi21.info/the-loai/bi-kich"><span>Bi Kịch</span><small>38 truyện</small></a>
+            </li>
+                    <li data-name="bl" >
+                <a href="https://vivicomi21.info/the-loai/bl"><span>BL</span><small>35 truyện</small></a>
+            </li>
+                    <li data-name="blhd" >
+                <a href="https://vivicomi21.info/the-loai/blhd"><span>BLHĐ</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="boi canh phuong tay" >
+                <a href="https://vivicomi21.info/the-loai/boi-canh-phuong-tay"><span>Bối Cảnh Phương Tây</span><small>19 truyện</small></a>
+            </li>
+                    <li data-name="boy tam co" >
+                <a href="https://vivicomi21.info/the-loai/boy-tam-co"><span>Boy Tâm Cơ</span><small>49 truyện</small></a>
+            </li>
+                    <li data-name="cam hoa phan dien" >
+                <a href="https://vivicomi21.info/the-loai/cam-hoa-phan-dien"><span>Cảm hóa phản diện</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="cam xuc" >
+                <a href="https://vivicomi21.info/the-loai/cam-xuc"><span>Cảm Xúc</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="cao h" >
+                <a href="https://vivicomi21.info/the-loai/cao-h"><span>Cao H</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="cau huyet" >
+                <a href="https://vivicomi21.info/the-loai/cau-huyet"><span>Cẩu Huyết</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="chaebol" >
+                <a href="https://vivicomi21.info/the-loai/chaebol"><span>Chaebol</span><small>17 truyện</small></a>
+            </li>
+                    <li data-name="chang trai hoi han" >
+                <a href="https://vivicomi21.info/the-loai/chang-trai-hoi-han"><span>Chàng Trai Hối Hận</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="chiem huu" >
+                <a href="https://vivicomi21.info/the-loai/chiem-huu"><span>Chiếm Hữu</span><small>75 truyện</small></a>
+            </li>
+                    <li data-name="childcare" >
+                <a href="https://vivicomi21.info/the-loai/childcare"><span>Childcare</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="chu thu" >
+                <a href="https://vivicomi21.info/the-loai/chu-thu"><span>Chủ Thụ</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="chua lanh" >
+                <a href="https://vivicomi21.info/the-loai/chua-lanh"><span>Chữa Lành</span><small>89 truyện</small></a>
+            </li>
+                    <li data-name="chuyen sinh" >
+                <a href="https://vivicomi21.info/the-loai/chuyen-sinh"><span>Chuyển Sinh</span><small>37 truyện</small></a>
+            </li>
+                    <li data-name="chuyen the tu novel" >
+                <a href="https://vivicomi21.info/the-loai/chuyen-the-tu-novel"><span>Chuyển Thể Từ Novel</span><small>84 truyện</small></a>
+            </li>
+                    <li data-name="co dai" >
+                <a href="https://vivicomi21.info/the-loai/co-dai"><span>Cổ Đại</span><small>78 truyện</small></a>
+            </li>
+                    <li data-name="co nang tai gioi" >
+                <a href="https://vivicomi21.info/the-loai/co-nang-tai-gioi"><span>Cô Nàng Tài Giỏi</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="co the &gt; tim" >
+                <a href="https://vivicomi21.info/the-loai/co-the-tim"><span>Cơ Thể &gt; Tim</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="co trang" >
+                <a href="https://vivicomi21.info/the-loai/co-trang"><span>Cổ Trang</span><small>41 truyện</small></a>
+            </li>
+                    <li data-name="co xuyen" >
+                <a href="https://vivicomi21.info/the-loai/co-xuyen"><span>Cổ Xuyên</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="comedy" >
+                <a href="https://vivicomi21.info/the-loai/comedy"><span>Comedy</span><small>144 truyện</small></a>
+            </li>
+                    <li data-name="comic" >
+                <a href="https://vivicomi21.info/the-loai/comic"><span>Comic</span><small>84 truyện</small></a>
+            </li>
+                    <li data-name="cong luoc" >
+                <a href="https://vivicomi21.info/the-loai/cong-luoc"><span>Công lược</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="cong so" >
+                <a href="https://vivicomi21.info/the-loai/cong-so"><span>Công Sở</span><small>14 truyện</small></a>
+            </li>
+                    <li data-name="cong tuoc" >
+                <a href="https://vivicomi21.info/the-loai/cong-tuoc"><span>Công Tước</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="cooking" >
+                <a href="https://vivicomi21.info/the-loai/cooking"><span>Cooking</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="cung chieu" >
+                <a href="https://vivicomi21.info/the-loai/cung-chieu"><span>Cưng chiều</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="cung dau" >
+                <a href="https://vivicomi21.info/the-loai/cung-dau"><span>Cung đấu</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="cung dinh" >
+                <a href="https://vivicomi21.info/the-loai/cung-dinh"><span>Cung Đình</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="cuoi truoc yeu sau" >
+                <a href="https://vivicomi21.info/the-loai/cuoi-truoc-yeu-sau"><span>Cưới Trước Yêu Sau</span><small>46 truyện</small></a>
+            </li>
+                    <li data-name="cuong buc" >
+                <a href="https://vivicomi21.info/the-loai/cuong-buc"><span>Cưỡng Bức</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="cuu drop" >
+                <a href="https://vivicomi21.info/the-loai/cuu-drop"><span>Cứu Drop</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="cuu roi" >
+                <a href="https://vivicomi21.info/the-loai/cuu-roi"><span>Cứu Rỗi</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="dark" >
+                <a href="https://vivicomi21.info/the-loai/dark"><span>Dark</span><small>12 truyện</small></a>
+            </li>
+                    <li data-name="dark romance" >
+                <a href="https://vivicomi21.info/the-loai/dark-romance"><span>Dark Romance</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="de thuong" >
+                <a href="https://vivicomi21.info/the-loai/de-thuong"><span>dễ thương</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="diet tieu tam" >
+                <a href="https://vivicomi21.info/the-loai/diet-tieu-tam"><span>Diệt tiểu tam</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="diet tra nam" >
+                <a href="https://vivicomi21.info/the-loai/diet-tra-nam"><span>Diệt tra nam</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="dirty talk" >
+                <a href="https://vivicomi21.info/the-loai/dirty-talk"><span>Dirty Talk</span><small>36 truyện</small></a>
+            </li>
+                    <li data-name="drama" >
+                <a href="https://vivicomi21.info/the-loai/drama"><span>Drama</span><small>433 truyện</small></a>
+            </li>
+                    <li data-name="drama tam ly" >
+                <a href="https://vivicomi21.info/the-loai/drama-tam-ly"><span>Drama tâm lý</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="duong phu" >
+                <a href="https://vivicomi21.info/the-loai/duong-phu"><span>Dưỡng phu</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="duong phu tu be" >
+                <a href="https://vivicomi21.info/the-loai/duong-phu-tu-be"><span>Dưỡng Phu từ bé</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="dai lao" >
+                <a href="https://vivicomi21.info/the-loai/dai-lao"><span>Đại Lão</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="dam my" >
+                <a href="https://vivicomi21.info/the-loai/dam-my"><span>Đam Mỹ</span><small>26 truyện</small></a>
+            </li>
+                    <li data-name="dinh menh" >
+                <a href="https://vivicomi21.info/the-loai/dinh-menh"><span>Định mệnh</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="do thi" >
+                <a href="https://vivicomi21.info/the-loai/do-thi"><span>Đô Thị</span><small>35 truyện</small></a>
+            </li>
+                    <li data-name="doan sung" >
+                <a href="https://vivicomi21.info/the-loai/doan-sung"><span>Đoàn Sủng</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="doc chiem" >
+                <a href="https://vivicomi21.info/the-loai/doc-chiem"><span>Độc Chiếm</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="doi song" >
+                <a href="https://vivicomi21.info/the-loai/doi-song"><span>đời sống</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="doi thu" >
+                <a href="https://vivicomi21.info/the-loai/doi-thu"><span>Đối Thủ</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="don phuong" >
+                <a href="https://vivicomi21.info/the-loai/don-phuong"><span>Đơn Phương</span><small>15 truyện</small></a>
+            </li>
+                    <li data-name="dong vat" >
+                <a href="https://vivicomi21.info/the-loai/dong-vat"><span>Động Vật</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="ecchi" >
+                <a href="https://vivicomi21.info/the-loai/ecchi"><span>Ecchi</span><small>18 truyện</small></a>
+            </li>
+                    <li data-name="esper and guide" >
+                <a href="https://vivicomi21.info/the-loai/esper-and-guide"><span>Esper and Guide</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="fantasy" >
+                <a href="https://vivicomi21.info/the-loai/fantasy"><span>Fantasy</span><small>207 truyện</small></a>
+            </li>
+                    <li data-name="first love" >
+                <a href="https://vivicomi21.info/the-loai/first-love"><span>First Love</span><small>41 truyện</small></a>
+            </li>
+                    <li data-name="full color" >
+                <a href="https://vivicomi21.info/the-loai/full-color"><span>Full Color</span><small>114 truyện</small></a>
+            </li>
+                    <li data-name="fwb" >
+                <a href="https://vivicomi21.info/the-loai/fwb"><span>FWB</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="game" >
+                <a href="https://vivicomi21.info/the-loai/game"><span>Game</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="gangster" >
+                <a href="https://vivicomi21.info/the-loai/gangster"><span>Gangster</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="gender bender" >
+                <a href="https://vivicomi21.info/the-loai/gender-bender"><span>Gender Bender</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="ghen tuong" >
+                <a href="https://vivicomi21.info/the-loai/ghen-tuong"><span>Ghen Tuông</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="ghet cua nao troi trao cua nay" >
+                <a href="https://vivicomi21.info/the-loai/ghet-cua-nao-troi-trao-cua-nay"><span>Ghét Của Nào Trời Trao Của Nấy</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="ghet truoc yeu sau" >
+                <a href="https://vivicomi21.info/the-loai/ghet-truoc-yeu-sau"><span>Ghét Trước Yêu Sau</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="ghosts" >
+                <a href="https://vivicomi21.info/the-loai/ghosts"><span>Ghosts</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="gia dau" >
+                <a href="https://vivicomi21.info/the-loai/gia-dau"><span>Gia đấu</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="gia dinh" >
+                <a href="https://vivicomi21.info/the-loai/gia-dinh"><span>Gia Đình</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="gia tuong" >
+                <a href="https://vivicomi21.info/the-loai/gia-tuong"><span>Giả Tưởng</span><small>18 truyện</small></a>
+            </li>
+                    <li data-name="giam cam" >
+                <a href="https://vivicomi21.info/the-loai/giam-cam"><span>Giam Cầm</span><small>10 truyện</small></a>
+            </li>
+                    <li data-name="gian diep thuong mai" >
+                <a href="https://vivicomi21.info/the-loai/gian-diep-thuong-mai"><span>Gián Điệp Thương Mại</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="giat gan" >
+                <a href="https://vivicomi21.info/the-loai/giat-gan"><span>Giật Gân</span><small>47 truyện</small></a>
+            </li>
+                    <li data-name="giet nguoi" >
+                <a href="https://vivicomi21.info/the-loai/giet-nguoi"><span>Giết Người</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="gioi giai tri" >
+                <a href="https://vivicomi21.info/the-loai/gioi-giai-tri"><span>Giới Giải Trí</span><small>11 truyện</small></a>
+            </li>
+                    <li data-name="gioi luat phap / nganh luat" >
+                <a href="https://vivicomi21.info/the-loai/gioi-luat-phap-nganh-luat"><span>Giới Luật Pháp / Ngành Luật</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="gl" >
+                <a href="https://vivicomi21.info/the-loai/gl"><span>GL</span><small>17 truyện</small></a>
+            </li>
+                    <li data-name="guong vo lai lanh" >
+                <a href="https://vivicomi21.info/the-loai/guong-vo-lai-lanh"><span>Gương Vỡ Lại Lành</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="hai huoc" >
+                <a href="https://vivicomi21.info/the-loai/hai-huoc"><span>Hài Hước</span><small>197 truyện</small></a>
+            </li>
+                    <li data-name="hai lang man" >
+                <a href="https://vivicomi21.info/the-loai/hai-lang-man"><span>Hài Lãng Mạn</span><small>37 truyện</small></a>
+            </li>
+                    <li data-name="ham nguc" >
+                <a href="https://vivicomi21.info/the-loai/ham-nguc"><span>Hầm Ngục</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="hang xom" >
+                <a href="https://vivicomi21.info/the-loai/hang-xom"><span>Hàng Xóm</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="hanh dong" >
+                <a href="https://vivicomi21.info/the-loai/hanh-dong"><span>Hành Động</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="hanh tinh" >
+                <a href="https://vivicomi21.info/the-loai/hanh-tinh"><span>Hành Tinh</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="hao mon" >
+                <a href="https://vivicomi21.info/the-loai/hao-mon"><span>Hào Môn</span><small>10 truyện</small></a>
+            </li>
+                    <li data-name="harem" >
+                <a href="https://vivicomi21.info/the-loai/harem"><span>Harem</span><small>43 truyện</small></a>
+            </li>
+                    <li data-name="hau cung" >
+                <a href="https://vivicomi21.info/the-loai/hau-cung"><span>Hậu Cung</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="hau gai" >
+                <a href="https://vivicomi21.info/the-loai/hau-gai"><span>Hầu Gái</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="he" >
+                <a href="https://vivicomi21.info/the-loai/he"><span>HE</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="he thong" >
+                <a href="https://vivicomi21.info/the-loai/he-thong"><span>Hệ Thống</span><small>22 truyện</small></a>
+            </li>
+                    <li data-name="healing" >
+                <a href="https://vivicomi21.info/the-loai/healing"><span>Healing</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="hien dai" >
+                <a href="https://vivicomi21.info/the-loai/hien-dai"><span>Hiện Đại</span><small>425 truyện</small></a>
+            </li>
+                    <li data-name="hieu lam" >
+                <a href="https://vivicomi21.info/the-loai/hieu-lam"><span>Hiểu Lầm</span><small>36 truyện</small></a>
+            </li>
+                    <li data-name="historical" >
+                <a href="https://vivicomi21.info/the-loai/historical"><span>Historical</span><small>33 truyện</small></a>
+            </li>
+                    <li data-name="hoan doi than phan" >
+                <a href="https://vivicomi21.info/the-loai/hoan-doi-than-phan"><span>Hoán Đổi Thân Phận</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="hoan doi than xac" >
+                <a href="https://vivicomi21.info/the-loai/hoan-doi-than-xac"><span>Hoán đổi thân xác</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="hoang cung" >
+                <a href="https://vivicomi21.info/the-loai/hoang-cung"><span>Hoàng Cung</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="hoang gia" >
+                <a href="https://vivicomi21.info/the-loai/hoang-gia"><span>Hoàng Gia</span><small>147 truyện</small></a>
+            </li>
+                    <li data-name="hoang gia/quy toc" >
+                <a href="https://vivicomi21.info/the-loai/hoang-giaquy-toc"><span>Hoàng Gia/Quý Tộc</span><small>13 truyện</small></a>
+            </li>
+                    <li data-name="hoc duong" >
+                <a href="https://vivicomi21.info/the-loai/hoc-duong"><span>Học Đường</span><small>134 truyện</small></a>
+            </li>
+                    <li data-name="hon nhan chinh tri" >
+                <a href="https://vivicomi21.info/the-loai/hon-nhan-chinh-tri"><span>Hôn Nhân Chính Trị</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="hon nhan hop dong" >
+                <a href="https://vivicomi21.info/the-loai/hon-nhan-hop-dong"><span>Hôn Nhân Hợp Đồng</span><small>17 truyện</small></a>
+            </li>
+                    <li data-name="hop dong hen ho" >
+                <a href="https://vivicomi21.info/the-loai/hop-dong-hen-ho"><span>Hợp Đồng Hẹn Hò</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="hop dong hon nhan" >
+                <a href="https://vivicomi21.info/the-loai/hop-dong-hon-nhan"><span>hợp đồng hôn nhân</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="horror" >
+                <a href="https://vivicomi21.info/the-loai/horror"><span>Horror</span><small>19 truyện</small></a>
+            </li>
+                    <li data-name="huyen ao" >
+                <a href="https://vivicomi21.info/the-loai/huyen-ao"><span>Huyền Ảo</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="huyen bi" >
+                <a href="https://vivicomi21.info/the-loai/huyen-bi"><span>Huyền Bí</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="huyen huyen" >
+                <a href="https://vivicomi21.info/the-loai/huyen-huyen"><span>Huyền Huyễn</span><small>17 truyện</small></a>
+            </li>
+                    <li data-name="idol" >
+                <a href="https://vivicomi21.info/the-loai/idol"><span>Idol</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="isekai" >
+                <a href="https://vivicomi21.info/the-loai/isekai"><span>isekai</span><small>11 truyện</small></a>
+            </li>
+                    <li data-name="josei" >
+                <a href="https://vivicomi21.info/the-loai/josei"><span>Josei</span><small>45 truyện</small></a>
+            </li>
+                    <li data-name="josei(w)" >
+                <a href="https://vivicomi21.info/the-loai/joseiw"><span>Josei(W)</span><small>33 truyện</small></a>
+            </li>
+                    <li data-name="khac biet giai cap" >
+                <a href="https://vivicomi21.info/the-loai/khac-biet-giai-cap"><span>Khác Biệt Giai Cấp</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="khoang cach tuoi tac" >
+                <a href="https://vivicomi21.info/the-loai/khoang-cach-tuoi-tac"><span>Khoảng Cách Tuổi Tác</span><small>9 truyện</small></a>
+            </li>
+                    <li data-name="khong che" >
+                <a href="https://vivicomi21.info/the-loai/khong-che"><span>Không Che</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="kich tinh" >
+                <a href="https://vivicomi21.info/the-loai/kich-tinh"><span>Kịch Tính</span><small>29 truyện</small></a>
+            </li>
+                    <li data-name="kingdom" >
+                <a href="https://vivicomi21.info/the-loai/kingdom"><span>Kingdom</span><small>12 truyện</small></a>
+            </li>
+                    <li data-name="kinh di" >
+                <a href="https://vivicomi21.info/the-loai/kinh-di"><span>Kinh Dị</span><small>26 truyện</small></a>
+            </li>
+                    <li data-name="ky si" >
+                <a href="https://vivicomi21.info/the-loai/ky-si"><span>Kỵ Sĩ</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="lang man" >
+                <a href="https://vivicomi21.info/the-loai/lang-man"><span>Lãng Mạn</span><small>469 truyện</small></a>
+            </li>
+                    <li data-name="lien hon" >
+                <a href="https://vivicomi21.info/the-loai/lien-hon"><span>Liên Hôn</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="light novel" >
+                <a href="https://vivicomi21.info/the-loai/light-novel"><span>Light Novel</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="lo lem" >
+                <a href="https://vivicomi21.info/the-loai/lo-lem"><span>Lọ Lem</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="love triangle" >
+                <a href="https://vivicomi21.info/the-loai/love-triangle"><span>Love Triangle</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="ly hon - tai ngo" >
+                <a href="https://vivicomi21.info/the-loai/ly-hon-tai-ngo"><span>Ly Hôn - Tái Ngộ</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="ma ca rong" >
+                <a href="https://vivicomi21.info/the-loai/ma-ca-rong"><span>Ma Cà Rồng</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="mafia" >
+                <a href="https://vivicomi21.info/the-loai/mafia"><span>Mafia</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="magic" >
+                <a href="https://vivicomi21.info/the-loai/magic"><span>Magic</span><small>25 truyện</small></a>
+            </li>
+                    <li data-name="mahou" >
+                <a href="https://vivicomi21.info/the-loai/mahou"><span>Mahou</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="manga" >
+                <a href="https://vivicomi21.info/the-loai/manga"><span>Manga</span><small>77 truyện</small></a>
+            </li>
+                    <li data-name="manh bao" >
+                <a href="https://vivicomi21.info/the-loai/manh-bao"><span>Manh bảo</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="manhua" >
+                <a href="https://vivicomi21.info/the-loai/manhua"><span>Manhua</span><small>152 truyện</small></a>
+            </li>
+                    <li data-name="manhwa" >
+                <a href="https://vivicomi21.info/the-loai/manhwa"><span>Manhwa</span><small>1.037 truyện</small></a>
+            </li>
+                    <li data-name="martial arts" >
+                <a href="https://vivicomi21.info/the-loai/martial-arts"><span>Martial Arts</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="mat tri nho" >
+                <a href="https://vivicomi21.info/the-loai/mat-tri-nho"><span>Mất Trí Nhớ</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="mature" >
+                <a href="https://vivicomi21.info/the-loai/mature"><span>Mature</span><small>36 truyện</small></a>
+            </li>
+                    <li data-name="mau tu" >
+                <a href="https://vivicomi21.info/the-loai/mau-tu"><span>Mẫu tử</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="me ke - con rieng" >
+                <a href="https://vivicomi21.info/the-loai/me-ke-con-rieng"><span>Mẹ kế – con riêng</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="me ke con chong" >
+                <a href="https://vivicomi21.info/the-loai/me-ke-con-chong"><span>Mẹ Kế Con Chồng</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="moi quan he hop dong" >
+                <a href="https://vivicomi21.info/the-loai/moi-quan-he-hop-dong"><span>Mối Quan Hệ Hợp Đồng</span><small>19 truyện</small></a>
+            </li>
+                    <li data-name="moi quan he tinh cam phuc tap" >
+                <a href="https://vivicomi21.info/the-loai/moi-quan-he-tinh-cam-phuc-tap"><span>Mối Quan Hệ Tình Cảm Phức Tạp</span><small>39 truyện</small></a>
+            </li>
+                    <li data-name="moi tinh dau" >
+                <a href="https://vivicomi21.info/the-loai/moi-tinh-dau"><span>Mối Tình Đầu</span><small>42 truyện</small></a>
+            </li>
+                    <li data-name="moi tinh tay ba" >
+                <a href="https://vivicomi21.info/the-loai/moi-tinh-tay-ba"><span>Mối Tình Tay Ba</span><small>21 truyện</small></a>
+            </li>
+                    <li data-name="mystery" >
+                <a href="https://vivicomi21.info/the-loai/mystery"><span>Mystery</span><small>18 truyện</small></a>
+            </li>
+                    <li data-name="nam chinh gia ngheo" >
+                <a href="https://vivicomi21.info/the-loai/nam-chinh-gia-ngheo"><span>Nam chính giả nghèo</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nam chinh hac hoa" >
+                <a href="https://vivicomi21.info/the-loai/nam-chinh-hac-hoa"><span>Nam Chính Hắc Hoá</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nam hoi han" >
+                <a href="https://vivicomi21.info/the-loai/nam-hoi-han"><span>Nam Hối Hận</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="nam quy" >
+                <a href="https://vivicomi21.info/the-loai/nam-quy"><span>Nam quỷ</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="namnu9 cung xuyen" >
+                <a href="https://vivicomi21.info/the-loai/namnu9-cung-xuyen"><span>NamNu9 Cùng Xuyên</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nang do" >
+                <a href="https://vivicomi21.info/the-loai/nang-do"><span>Nặng Đô</span><small>12 truyện</small></a>
+            </li>
+                    <li data-name="ngheo gia giau" >
+                <a href="https://vivicomi21.info/the-loai/ngheo-gia-giau"><span>Nghèo Giả Giàu</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nghich tap" >
+                <a href="https://vivicomi21.info/the-loai/nghich-tap"><span>Nghịch Tập</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="ngoai lanh trong am" >
+                <a href="https://vivicomi21.info/the-loai/ngoai-lanh-trong-am"><span>Ngoài lạnh trong ấm</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="ngon tinh" >
+                <a href="https://vivicomi21.info/the-loai/ngon-tinh"><span>Ngôn Tình</span><small>562 truyện</small></a>
+            </li>
+                    <li data-name="ngon tinh hoc duong" >
+                <a href="https://vivicomi21.info/the-loai/ngon-tinh-hoc-duong"><span>Ngôn Tình Học Đường</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="ngot" >
+                <a href="https://vivicomi21.info/the-loai/ngot"><span>Ngọt</span><small>52 truyện</small></a>
+            </li>
+                    <li data-name="ngot sung" >
+                <a href="https://vivicomi21.info/the-loai/ngot-sung"><span>Ngọt sủng</span><small>54 truyện</small></a>
+            </li>
+                    <li data-name="nguoc" >
+                <a href="https://vivicomi21.info/the-loai/nguoc"><span>Ngược</span><small>40 truyện</small></a>
+            </li>
+                    <li data-name="nguoc tam" >
+                <a href="https://vivicomi21.info/the-loai/nguoc-tam"><span>Ngược Tâm</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="nguoc truoc sung sau" >
+                <a href="https://vivicomi21.info/the-loai/nguoc-truoc-sung-sau"><span>Ngược Trước Sủng Sau</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="nguoi ca" >
+                <a href="https://vivicomi21.info/the-loai/nguoi-ca"><span>Người Cá</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nguoi thu" >
+                <a href="https://vivicomi21.info/the-loai/nguoi-thu"><span>Người Thú</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nhan - yeu" >
+                <a href="https://vivicomi21.info/the-loai/nhan-yeu"><span>Nhân - Yêu</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nhan thu" >
+                <a href="https://vivicomi21.info/the-loai/nhan-thu"><span>Nhân Thú</span><small>29 truyện</small></a>
+            </li>
+                    <li data-name="nhieu than phan" >
+                <a href="https://vivicomi21.info/the-loai/nhieu-than-phan"><span>Nhiều thân phận</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="nhieu vi dien" >
+                <a href="https://vivicomi21.info/the-loai/nhieu-vi-dien"><span>Nhiều vị diện</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="novel" >
+                <a href="https://vivicomi21.info/the-loai/novel"><span>Novel</span><small>11 truyện</small></a>
+            </li>
+                    <li data-name="nsfw" >
+                <a href="https://vivicomi21.info/the-loai/nsfw"><span>NSFW</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="ntr" >
+                <a href="https://vivicomi21.info/the-loai/ntr"><span>NTR</span><small>16 truyện</small></a>
+            </li>
+                    <li data-name="nu chu" >
+                <a href="https://vivicomi21.info/the-loai/nu-chu"><span>Nữ chủ</span><small>9 truyện</small></a>
+            </li>
+                    <li data-name="nu cuong" >
+                <a href="https://vivicomi21.info/the-loai/nu-cuong"><span>Nữ Cường</span><small>98 truyện</small></a>
+            </li>
+                    <li data-name="nu phu nghich tap" >
+                <a href="https://vivicomi21.info/the-loai/nu-phu-nghich-tap"><span>Nữ Phụ Nghịch Tập</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="nu tung bi ton thuong" >
+                <a href="https://vivicomi21.info/the-loai/nu-tung-bi-ton-thuong"><span>Nữ Từng Bị Tổn Thương</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="o re" >
+                <a href="https://vivicomi21.info/the-loai/o-re"><span>Ở Rể</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="oan gia" >
+                <a href="https://vivicomi21.info/the-loai/oan-gia"><span>Oan gia</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="oan gia ngo hep" >
+                <a href="https://vivicomi21.info/the-loai/oan-gia-ngo-hep"><span>Oan Gia Ngõ Hẹp</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="one shot" >
+                <a href="https://vivicomi21.info/the-loai/one-shot"><span>One shot</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="oneshot" >
+                <a href="https://vivicomi21.info/the-loai/oneshot"><span>Oneshot</span><small>20 truyện</small></a>
+            </li>
+                    <li data-name="otome game" >
+                <a href="https://vivicomi21.info/the-loai/otome-game"><span>Otome Game</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="phan dien" >
+                <a href="https://vivicomi21.info/the-loai/phan-dien"><span>Phản Diện</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="phep thuat" >
+                <a href="https://vivicomi21.info/the-loai/phep-thuat"><span>Phép Thuật</span><small>35 truyện</small></a>
+            </li>
+                    <li data-name="phi cong tre lai may bay ba gia" >
+                <a href="https://vivicomi21.info/the-loai/phi-cong-tre-lai-may-bay-ba-gia"><span>Phi Công Trẻ Lái Máy Bay Bà Già</span><small>11 truyện</small></a>
+            </li>
+                    <li data-name="phi dao duc" >
+                <a href="https://vivicomi21.info/the-loai/phi-dao-duc"><span>Phi Đạo Đức</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="phieu luu" >
+                <a href="https://vivicomi21.info/the-loai/phieu-luu"><span>Phiêu Lưu</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="phu thuy" >
+                <a href="https://vivicomi21.info/the-loai/phu-thuy"><span>Phù Thủy</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="prologue" >
+                <a href="https://vivicomi21.info/the-loai/prologue"><span>Prologue</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="psychological" >
+                <a href="https://vivicomi21.info/the-loai/psychological"><span>Psychological</span><small>29 truyện</small></a>
+            </li>
+                    <li data-name="quai vat" >
+                <a href="https://vivicomi21.info/the-loai/quai-vat"><span>Quái Vật</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="quan nhan" >
+                <a href="https://vivicomi21.info/the-loai/quan-nhan"><span>Quân Nhân</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="quyen muu" >
+                <a href="https://vivicomi21.info/the-loai/quyen-muu"><span>Quyền Mưu</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="reincarnation" >
+                <a href="https://vivicomi21.info/the-loai/reincarnation"><span>Reincarnation</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="revenge" >
+                <a href="https://vivicomi21.info/the-loai/revenge"><span>Revenge</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="reverse harem" >
+                <a href="https://vivicomi21.info/the-loai/reverse-harem"><span>Reverse Harem</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="robot" >
+                <a href="https://vivicomi21.info/the-loai/robot"><span>Robot</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="romance" >
+                <a href="https://vivicomi21.info/the-loai/romance"><span>Romance</span><small>442 truyện</small></a>
+            </li>
+                    <li data-name="romance comedy" >
+                <a href="https://vivicomi21.info/the-loai/romance-comedy"><span>Romance Comedy</span><small>46 truyện</small></a>
+            </li>
+                    <li data-name="romcom" >
+                <a href="https://vivicomi21.info/the-loai/romcom"><span>Romcom</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="rung ron" >
+                <a href="https://vivicomi21.info/the-loai/rung-ron"><span>Rùng Rợn</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="sau lang" >
+                <a href="https://vivicomi21.info/the-loai/sau-lang"><span>Sâu Lắng</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="school life" >
+                <a href="https://vivicomi21.info/the-loai/school-life"><span>School Life</span><small>64 truyện</small></a>
+            </li>
+                    <li data-name="sci-fi" >
+                <a href="https://vivicomi21.info/the-loai/sci-fi"><span>Sci-fi</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="second chance" >
+                <a href="https://vivicomi21.info/the-loai/second-chance"><span>Second Chance</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="seinen" >
+                <a href="https://vivicomi21.info/the-loai/seinen"><span>Seinen</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="sep - thu ky" >
+                <a href="https://vivicomi21.info/the-loai/sep-thu-ky"><span>Sếp - Thư Ký</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="shoujo" >
+                <a href="https://vivicomi21.info/the-loai/shoujo"><span>Shoujo</span><small>42 truyện</small></a>
+            </li>
+                    <li data-name="shoujo ai" >
+                <a href="https://vivicomi21.info/the-loai/shoujo-ai"><span>Shoujo Ai</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="shounen" >
+                <a href="https://vivicomi21.info/the-loai/shounen"><span>Shounen</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="shounen ai" >
+                <a href="https://vivicomi21.info/the-loai/shounen-ai"><span>Shounen Ai</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="showbiz" >
+                <a href="https://vivicomi21.info/the-loai/showbiz"><span>Showbiz</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="si me cuc doan" >
+                <a href="https://vivicomi21.info/the-loai/si-me-cuc-doan"><span>Si Mê Cực Đoan</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="si tinh" >
+                <a href="https://vivicomi21.info/the-loai/si-tinh"><span>Si Tình</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="sieu nang luc" >
+                <a href="https://vivicomi21.info/the-loai/sieu-nang-luc"><span>Siêu Năng Lực</span><small>15 truyện</small></a>
+            </li>
+                    <li data-name="slice of life" >
+                <a href="https://vivicomi21.info/the-loai/slice-of-life"><span>Slice Of Life</span><small>58 truyện</small></a>
+            </li>
+                    <li data-name="smut" >
+                <a href="https://vivicomi21.info/the-loai/smut"><span>Smut</span><small>75 truyện</small></a>
+            </li>
+                    <li data-name="soft yaoi" >
+                <a href="https://vivicomi21.info/the-loai/soft-yaoi"><span>Soft Yaoi</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="soft yuri" >
+                <a href="https://vivicomi21.info/the-loai/soft-yuri"><span>Soft Yuri</span><small>13 truyện</small></a>
+            </li>
+                    <li data-name="song chung" >
+                <a href="https://vivicomi21.info/the-loai/song-chung"><span>Sống Chung</span><small>29 truyện</small></a>
+            </li>
+                    <li data-name="song sinh trao than" >
+                <a href="https://vivicomi21.info/the-loai/song-sinh-trao-than"><span>Song sinh tráo thân</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="sung" >
+                <a href="https://vivicomi21.info/the-loai/sung"><span>Sủng</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="sung nich" >
+                <a href="https://vivicomi21.info/the-loai/sung-nich"><span>Sủng nịch</span><small>9 truyện</small></a>
+            </li>
+                    <li data-name="sung nu nhi" >
+                <a href="https://vivicomi21.info/the-loai/sung-nu-nhi"><span>Sủng Nữ Nhi</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="sung vo" >
+                <a href="https://vivicomi21.info/the-loai/sung-vo"><span>Sủng vợ</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="supernatural" >
+                <a href="https://vivicomi21.info/the-loai/supernatural"><span>Supernatural</span><small>20 truyện</small></a>
+            </li>
+                    <li data-name="tai phiet" >
+                <a href="https://vivicomi21.info/the-loai/tai-phiet"><span>Tài Phiệt</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="tai sinh" >
+                <a href="https://vivicomi21.info/the-loai/tai-sinh"><span>Tái Sinh</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tam li" >
+                <a href="https://vivicomi21.info/the-loai/tam-li"><span>Tâm lí</span><small>46 truyện</small></a>
+            </li>
+                    <li data-name="tam ly" >
+                <a href="https://vivicomi21.info/the-loai/tam-ly"><span>Tâm Lý</span><small>12 truyện</small></a>
+            </li>
+                    <li data-name="than thoai" >
+                <a href="https://vivicomi21.info/the-loai/than-thoai"><span>Thần Thoại</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="than thoai hy lap" >
+                <a href="https://vivicomi21.info/the-loai/than-thoai-hy-lap"><span>Thần thoại Hy Lạp</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="than tuong" >
+                <a href="https://vivicomi21.info/the-loai/than-tuong"><span>Thần tượng</span><small>10 truyện</small></a>
+            </li>
+                    <li data-name="thanh mai truc ma" >
+                <a href="https://vivicomi21.info/the-loai/thanh-mai-truc-ma"><span>Thanh Mai Trúc Mã</span><small>52 truyện</small></a>
+            </li>
+                    <li data-name="thanh nu" >
+                <a href="https://vivicomi21.info/the-loai/thanh-nu"><span>Thánh Nữ</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="thanh xuan vuon truong" >
+                <a href="https://vivicomi21.info/the-loai/thanh-xuan-vuon-truong"><span>Thanh Xuân Vườn Trường</span><small>56 truyện</small></a>
+            </li>
+                    <li data-name="the gioi ngam" >
+                <a href="https://vivicomi21.info/the-loai/the-gioi-ngam"><span>Thế Giới Ngầm</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="the than" >
+                <a href="https://vivicomi21.info/the-loai/the-than"><span>Thế thân</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="the thao" >
+                <a href="https://vivicomi21.info/the-loai/the-thao"><span>Thể Thao</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="theo duoi" >
+                <a href="https://vivicomi21.info/the-loai/theo-duoi"><span>Theo đuổi</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="thien kim gia" >
+                <a href="https://vivicomi21.info/the-loai/thien-kim-gia"><span>Thiên kim giả</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="thien kim that" >
+                <a href="https://vivicomi21.info/the-loai/thien-kim-that"><span>Thiên Kim Thật</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="thieu nhi" >
+                <a href="https://vivicomi21.info/the-loai/thieu-nhi"><span>Thiếu Nhi</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="thriller" >
+                <a href="https://vivicomi21.info/the-loai/thriller"><span>Thriller</span><small>6 truyện</small></a>
+            </li>
+                    <li data-name="tien ca" >
+                <a href="https://vivicomi21.info/the-loai/tien-ca"><span>Tiên Cá</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tieu thuyet" >
+                <a href="https://vivicomi21.info/the-loai/tieu-thuyet"><span>Tiểu Thuyết</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="time travel" >
+                <a href="https://vivicomi21.info/the-loai/time-travel"><span>Time Travel</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="tinh bao" >
+                <a href="https://vivicomi21.info/the-loai/tinh-bao"><span>Tình Báo</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tinh cam" >
+                <a href="https://vivicomi21.info/the-loai/tinh-cam"><span>Tình Cảm</span><small>315 truyện</small></a>
+            </li>
+                    <li data-name="tinh cam thay tro" >
+                <a href="https://vivicomi21.info/the-loai/tinh-cam-thay-tro"><span>Tình Cảm Thầy Trò</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tinh dau" >
+                <a href="https://vivicomi21.info/the-loai/tinh-dau"><span>Tình Đầu</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="tinh yeu cam doan" >
+                <a href="https://vivicomi21.info/the-loai/tinh-yeu-cam-doan"><span>Tình Yêu Cấm Đoán</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tinh yeu chi em" >
+                <a href="https://vivicomi21.info/the-loai/tinh-yeu-chi-em"><span>Tình Yêu Chị Em</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tinh yeu cong so" >
+                <a href="https://vivicomi21.info/the-loai/tinh-yeu-cong-so"><span>Tình Yêu Công Sở</span><small>13 truyện</small></a>
+            </li>
+                    <li data-name="tinh yeu kem tuoi" >
+                <a href="https://vivicomi21.info/the-loai/tinh-yeu-kem-tuoi"><span>Tình Yêu Kém Tuổi</span><small>8 truyện</small></a>
+            </li>
+                    <li data-name="toan nang" >
+                <a href="https://vivicomi21.info/the-loai/toan-nang"><span>Toàn Năng</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tong tai" >
+                <a href="https://vivicomi21.info/the-loai/tong-tai"><span>Tổng Tài</span><small>39 truyện</small></a>
+            </li>
+                    <li data-name="tra thu" >
+                <a href="https://vivicomi21.info/the-loai/tra-thu"><span>Trả Thù</span><small>44 truyện</small></a>
+            </li>
+                    <li data-name="tragedy" >
+                <a href="https://vivicomi21.info/the-loai/tragedy"><span>Tragedy</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="trai ngoan" >
+                <a href="https://vivicomi21.info/the-loai/trai-ngoan"><span>Trai Ngoan</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="tranh sung" >
+                <a href="https://vivicomi21.info/the-loai/tranh-sung"><span>Tranh sủng</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="trao than phan" >
+                <a href="https://vivicomi21.info/the-loai/trao-than-phan"><span>Tráo Thân Phận</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="trinh nu" >
+                <a href="https://vivicomi21.info/the-loai/trinh-nu"><span>Trinh Nữ</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="trinh tham" >
+                <a href="https://vivicomi21.info/the-loai/trinh-tham"><span>Trinh Thám</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="trong sinh" >
+                <a href="https://vivicomi21.info/the-loai/trong-sinh"><span>Trọng Sinh</span><small>74 truyện</small></a>
+            </li>
+                    <li data-name="trung sinh" >
+                <a href="https://vivicomi21.info/the-loai/trung-sinh"><span>Trùng Sinh</span><small>28 truyện</small></a>
+            </li>
+                    <li data-name="truong thanh" >
+                <a href="https://vivicomi21.info/the-loai/truong-thanh"><span>Trưởng Thành</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="truy the" >
+                <a href="https://vivicomi21.info/the-loai/truy-the"><span>Truy Thê</span><small>12 truyện</small></a>
+            </li>
+                    <li data-name="truyen chu" >
+                <a href="https://vivicomi21.info/the-loai/truyen-chu"><span>TRUYỆN CHỮ</span><small>3 truyện</small></a>
+            </li>
+                    <li data-name="truyen mau" >
+                <a href="https://vivicomi21.info/the-loai/truyen-mau"><span>Truyện Màu</span><small>167 truyện</small></a>
+            </li>
+                    <li data-name="truyen ngan" >
+                <a href="https://vivicomi21.info/the-loai/truyen-ngan"><span>Truyện Ngắn</span><small>71 truyện</small></a>
+            </li>
+                    <li data-name="tsundere" >
+                <a href="https://vivicomi21.info/the-loai/tsundere"><span>Tsundere</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tuong lai" >
+                <a href="https://vivicomi21.info/the-loai/tuong-lai"><span>Tương Lai</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="tuyen tap" >
+                <a href="https://vivicomi21.info/the-loai/tuyen-tap"><span>Tuyển Tập</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="ty phu" >
+                <a href="https://vivicomi21.info/the-loai/ty-phu"><span>Tỷ Phú</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="va mat" >
+                <a href="https://vivicomi21.info/the-loai/va-mat"><span>Vả Mặt</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="vampire" >
+                <a href="https://vivicomi21.info/the-loai/vampire"><span>Vampire</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="van menh" >
+                <a href="https://vivicomi21.info/the-loai/van-menh"><span>Vận Mệnh</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="van phong" >
+                <a href="https://vivicomi21.info/the-loai/van-phong"><span>Văn Phòng</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="vibe" >
+                <a href="https://vivicomi21.info/the-loai/vibe"><span>Vibe</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="vien tuong" >
+                <a href="https://vivicomi21.info/the-loai/vien-tuong"><span>Viễn Tưởng</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="vuon truong" >
+                <a href="https://vivicomi21.info/the-loai/vuon-truong"><span>Vườn trường</span><small>2 truyện</small></a>
+            </li>
+                    <li data-name="vuong gia chieu vo" >
+                <a href="https://vivicomi21.info/the-loai/vuong-gia-chieu-vo"><span>Vương Gia Chiều Vợ</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="webtoon" >
+                <a href="https://vivicomi21.info/the-loai/webtoon"><span>Webtoon</span><small>171 truyện</small></a>
+            </li>
+                    <li data-name="xung dot" >
+                <a href="https://vivicomi21.info/the-loai/xung-dot"><span>Xung Đột</span><small>4 truyện</small></a>
+            </li>
+                    <li data-name="xung hi" >
+                <a href="https://vivicomi21.info/the-loai/xung-hi"><span>Xung hỉ</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="xuyen khong" >
+                <a href="https://vivicomi21.info/the-loai/xuyen-khong"><span>Xuyên Không</span><small>111 truyện</small></a>
+            </li>
+                    <li data-name="xuyen sach" >
+                <a href="https://vivicomi21.info/the-loai/xuyen-sach"><span>Xuyên Sách</span><small>35 truyện</small></a>
+            </li>
+                    <li data-name="yandere" >
+                <a href="https://vivicomi21.info/the-loai/yandere"><span>Yandere</span><small>10 truyện</small></a>
+            </li>
+                    <li data-name="yaoi" >
+                <a href="https://vivicomi21.info/the-loai/yaoi"><span>Yaoi</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="yeu don phuong" >
+                <a href="https://vivicomi21.info/the-loai/yeu-don-phuong"><span>Yêu Đơn Phương</span><small>25 truyện</small></a>
+            </li>
+                    <li data-name="yeu duong" >
+                <a href="https://vivicomi21.info/the-loai/yeu-duong"><span>Yêu Đương</span><small>1 truyện</small></a>
+            </li>
+                    <li data-name="yeu han dan xen" >
+                <a href="https://vivicomi21.info/the-loai/yeu-han-dan-xen"><span>Yêu Hận Đan Xen</span><small>7 truyện</small></a>
+            </li>
+                    <li data-name="yeu han tinh thu" >
+                <a href="https://vivicomi21.info/the-loai/yeu-han-tinh-thu"><span>Yêu Hận Tình Thù</span><small>5 truyện</small></a>
+            </li>
+                    <li data-name="yuri" >
+                <a href="https://vivicomi21.info/the-loai/yuri"><span>Yuri</span><small>15 truyện</small></a>
+            </li>
+                    <li data-name="zombie" >
+                <a href="https://vivicomi21.info/the-loai/zombie"><span>Zombie</span><small>1 truyện</small></a>
+            </li>
+            </ul>
+</main>
+<script>
+(() => {
+    const search = document.getElementById('vivi-genre-search');
+    const entries = document.querySelectorAll('#vivi-genre-links li');
+    const status = document.getElementById('vivi-genre-count');
+    const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+    function filterGenres() {
+        const query = normalize(search.value);
+        let count = 0;
+        for (const item of entries) {
+            item.hidden = !item.dataset.name.includes(query);
+            if (!item.hidden) count++;
+        }
+        status.textContent = count ? count + ' thể loại' : 'Không tìm thấy thể loại phù hợp.';
+    }
+    search.addEventListener('input', filterGenres);
+    filterGenres();
+})();
+</script>
+    <footer class="vivi-footer" aria-label="Chân trang">
+    <div class="container vivi-footer__main">
+        <div class="vivi-footer__intro">
+            <a class="vivi-footer__brand" href="https://vivicomi21.info">
+                <span class="vivi-footer__panel-mark" aria-hidden="true"><i></i></span>
+                <span>ViViComi</span>
+            </a>
+            <p class="vivi-footer__description">Tìm một bộ truyện hợp gu, ghé đọc chương mới hoặc quay lại với câu chuyện còn dang dở trên ViViComi.</p>
+        </div>
+                    <nav aria-labelledby="vivi-footer-directory">
+                <h2 class="vivi-footer__heading" id="vivi-footer-directory">Khám phá truyện</h2>
+                <ul class="vivi-footer__list">
+                                            <li><a class="vivi-footer__link" href="/tim-kiem-nang-cao">Danh sách truyện</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/truyen-moi-cap-nhat">Truyện mới cập nhật</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/truyen-tranh-moi">Truyện mới đăng</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/tron-bo">Truyện trọn bộ</a></li>
+                                    </ul>
+            </nav>
+                <nav aria-labelledby="vivi-footer-information">
+            <h2 class="vivi-footer__heading" id="vivi-footer-information">Thông tin &amp; chính sách</h2>
+            <ul class="vivi-footer__list">
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/gioi-thieu">Giới thiệu</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/dieu-khoan">Điều khoản sử dụng</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/chinh-sach-bao-mat">Chính sách bảo mật</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/dmca">DMCA</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/lien-he">Liên hệ</a></li>
+                                <li><a class="site-fanpage-link"
+   data-fanpage-link href="https://www.facebook.com/profile.php?id=61596505054060">
+    <span class="site-fanpage-link__icon" aria-hidden="true">f</span>
+    <span class="site-fanpage-link__label">Facebook</span>
+</a>
+</li>
+            </ul>
+        </nav>
+                    <nav class="vivi-footer__hot" aria-labelledby="vivi-footer-hot">
+                <h2 class="vivi-footer__heading" id="vivi-footer-hot">Thể loại hot</h2>
+                <ul class="vivi-footer__list vivi-footer__chips">
+                                            <li><a class="vivi-footer__chip" href="/the-loai/manhwa">Manhwa</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/ngon-tinh">Ngôn Tình</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/18">18+</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/lang-man">Lãng Mạn</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/hien-dai">Hiện Đại</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/drama">Drama</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/au-co">Âu Cổ</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/tinh-cam">Tình Cảm</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/fantasy">Fantasy</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/manga">Manga</a></li>
+                                    </ul>
+            </nav>
+            </div>
+    <div class="vivi-footer__base">
+        <div class="container vivi-footer__base-inner">
+            <p class="vivi-footer__copyright">© 2027 ViViComi</p>
+                    </div>
+    </div>
+        <!-- managed-footer-links -->
+                <div style="display:none">
+                            <a href="https://xoso66b.com.co">https://xoso66b.com.co</a>
+                            <a href="https://xoso66.land/">xoso66</a>
+                            <a href="https://shbet0b.com/">shbet</a>
+                            <a href="https://nettruyen.co.com/">nettruyen</a>
+                            <a href="https://xoso66ac.com/">xoso66</a>
+                            <a href="https://gmnc.info/">gmnc</a>
+                            <a href="https://taixiuonline.stream">tài xỉu online</a>
+                            <a href="https://sunwinvv.com/">sunwin</a>
+                            <a href="https://vip66.soccer/">vip66</a>
+                            <a href="https://coloquio.co/">66club</a>
+                            <a href="https://kqbd.online/">kqbd.online</a>
+                            <a href="https://hitclub68.top">hitclub</a>
+                            <a href="https://keonhacai18.pro/">https://keonhacai18.pro/</a>
+                            <a href="https://alo789.vip/">alo789</a>
+                            <a href="https://u888vip.org/">u888vip</a>
+                            <a href="https://bancadoithuong.za.com">Bắn cá đổi thưởng</a>
+                            <a href="https://ketquabongda.beauty/">https://ketquabongda.beauty/</a>
+                            <a href="https://taixiuonline.tech">tài xỉu</a>
+                            <a href="https://taixiuonline.stream">tài xỉu online</a>
+                            <a href="https://bongdalu.buzz/">bongdalu</a>
+                            <a href="https://sunwinmobile.com/">Sunwin</a>
+                            <a href="https://socolivetv365.net/">Socolive</a>
+                            <a href="https://apptaixiu.co">tài xỉu online</a>
+                            <a href="https://keonhacai28.net">kèo nhà cái</a>
+                            <a href="https://kqbd.com.mx/">https://kqbd.com.mx/</a>
+                            <a href="https://v9bety.ink/">v9bet</a>
+                            <a href="https://www.mobilehci09.org/">ดูบอลสด</a>
+                            <a href="https://go88.net/">go 88</a>
+                            <a href="https://win79.guide/">win79</a>
+                            <a href="https://win79.luxury/">win79</a>
+                            <a href="https://esta-usa.us.com/">bsports</a>
+                            <a href="https://go88gh.com/">go88</a>
+                            <a href="https://experts-univers.com/">xoilac</a>
+                            <a href="https://789bet.hair/">789bet</a>
+                            <a href="https://xoilac.africa.com">xoilac.africa.com</a>
+                            <a href="https://sutbongtv365.net/">SutbongTV</a>
+                            <a href="https://sunwinbv.com/">Sunwin</a>
+                            <a href="https://tylekeonhacai.football">tylekeonhacai.football</a>
+                            <a href="https://bongdalu.us.com/">https://bongdalu.us.com/</a>
+                            <a href="https://socolivetv247.tv/">Socolive TV</a>
+                            <a href="https://vnd88.cn.com/">VND88</a>
+                            <a href="https://tot88.network/">tot88</a>
+                            <a href="https://goaldaddy.io/">https://goaldaddy.io/</a>
+                            <a href="https://b52club.exposed">b52 club</a>
+                            <a href="https://8xbet1.vin/">8xbet</a>
+                            <a href="https://socolive.africa.com/">socolive.africa.com</a>
+                            <a href="https://taixiu38.com/">tài xỉu</a>
+                            <a href="https://www.scandinavie-vertalingen.nl/">Twin68</a>
+                            <a href="https://keonhacai5.xin">keonhacai</a>
+                            <a href="https://90phut.ad">90PHUT</a>
+                            <a href="https://web.sunwin.live/">sunwin</a>
+                            <a href="https://lodeonline.com.im/">đánh đề online</a>
+                            <a href="https://sunwinc.co.com/">sun win</a>
+                            <a href="https://xoso66vn.in/">xoso66</a>
+                            <a href="https://better-basic.com">https://m.better-basic.com/</a>
+                            <a href="https://okvnd.io/">tỷ lệ kèo</a>
+                            <a href="https://phimmoic.cc">phimmoi</a>
+                            <a href="https://danhbaidoithuongtienthat.com/">game bài đổi thưởng</a>
+                            <a href="https://qh88.chat">https://qh88.chat/</a>
+                            <a href="https://sunwinclub.homes">https://sunwinclub.homes</a>
+                            <a href="https://bongdaluvip.fit/">bongdalu</a>
+                            <a href="https://sonclub.org.mx">sonclub</a>
+                            <a href="https://sunwin6.io/">sun win</a>
+                            <a href="https://motchillwe.org/">motchill</a>
+                            <a href="https://bongdalu.skin">https://bongdalu.skin</a>
+                            <a href="https://789club8.io/">789 club</a>
+                            <a href="https://bongdalu23.eu.com/">kqbd</a>
+                            <a href="https://8xbet-website.com/">8xbet</a>
+                            <a href="https://officiallink8xbet.com/">8xbet</a>
+                            <a href="https://leogroup.io">kết quả bóng đá</a>
+                            <a href="https://rikvip.vote">rikvip</a>
+                            <a href="https://xocdia88.com.vc">xocdia88</a>
+                            <a href="https://lodeonlines.co">lô đề</a>
+                            <a href="https://m.betwin576.com">https://m.betwin576.com</a>
+                            <a href="https://bong88.co.com/">bong88</a>
+                            <a href="https://nowgoal.vip/">nowgoal</a>
+                            <a href="https://yeubongda.org">kèo nhà cái</a>
+                            <a href="https://hello88s.store">hello 88</a>
+                            <a href="https://socolive66.club">socolive</a>
+                            <a href="https://7778386.com/">HI88</a>
+                            <a href="https://b33t34.com">B33</a>
+                            <a href="https://taigo88club.biz/">Tải Go88</a>
+                            <a href="https://sunwin.live/">sunwin</a>
+                            <a href="https://motphim.mov/">phimmoi</a>
+                            <a href="https://sun-winclub.com/">Sunwin</a>
+                            <a href="https://phimmoii.win/">phimmoi</a>
+                            <a href="https://blueracer.io/">bongdalu</a>
+                            <a href="https://rakhoitv668.com/">RAKHOI</a>
+                            <a href="http://ybty9276.com">BTY</a>
+                            <a href="https://bongdaga.net/">daga</a>
+                            <a href="https://bongdavar.net/">tỷ lệ kèo nhà cái</a>
+                            <a href="https://hitclubes.com/">Hit club</a>
+                            <a href="https://zero-gpt.io/">kết quả bóng đá trực tuyến</a>
+                    </div>
+    </footer>
+    <div class="footer-tools-bar text-center hidden">
+        <div class="container">
+            <div class="auto-scroll-container">
+                <a href="https://vivicomi21.info" title="Về trang chủ"><span class="glyphicon glyphicon-home"></span></a>
+                <span class="divide-bar"></span>
+                                <span id="turn-light" class="fas fa-lightbulb" title="Chuyển sang sáng/tối"></span>
+            </div>
+        </div>
+    </div>
+    <div id="go-to-top" class="back-to-top" style="display: none;"><span class="glyphicon glyphicon-chevron-up" title="Trở lên trên"></span></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/19.1.3/lazyload.min.js" integrity="sha512-VMl48m6saA54JWGUPVnSqp9gDFdJ1XPIKHAI+SP05D93n+Ma5T8osuxhTnxNvFfc5zVF+bWbxmCCj4EbsWUVyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        var lazyLoadInstance = new LazyLoad({
+            elements_selector: '.lazy:not([data-chapter-page])',
+        });
+    </script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js" id="jquery-js"></script>
+    <script src="https://vivicomi21.info/assets/js/bootstrap.min.js" type="text/javascript"></script>
+    <script>
+        $('#loginform').submit(function(e){
+            e.preventDefault();
+            var email = $('#user_login').val();
+            var password = $('#user_pass').val();
+            $.ajax({
+                url: "https://vivicomi21.info/auth-login",
+                type: "POST",
+                data: {
+                    email: email,
+                    password: password,
+                    _token: "a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC"
+                },
+                success: function(data){
+                    if(data.status == 'success'){
+                                                window.location.href = "/";
+                                            }else{
+                        alert(data.message);
+                    }
+                }
+            });
+        });
+        $('#vivi-primary-menu').on('keydown', function (event) {
+            var toggle = $('.vivi-site-header .navbar-toggle');
+            if (event.which === 27 && toggle.is(':visible') && !$(event.target).closest('.dropdown.open').length) {
+                event.preventDefault();
+                $(this).collapse('hide');
+                toggle.trigger('focus');
+            }
+        });
+        document.addEventListener("DOMContentLoaded",(function(){const e=document.querySelector(".footer-tools-bar");let n=0;window.addEventListener("scroll",(function(){const o=window.scrollY;o>50&&o<n?e.classList.remove("hidden"):e.classList.add("hidden"),n=o}))}));
+    </script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const t=document.getElementById("turn-light"),e=document.getElementById("dark-mode-css");function l(){e.href="/assets/css/dark-v1.1.3.min.css",localStorage.setItem("theme","dark")}function a(){e.href="",localStorage.setItem("theme","light")}"dark"===localStorage.getItem("theme")?(l(),$("#turn-light").removeClass("fa-lightbulb").addClass("fa-moon")):(a(),$("#turn-light").removeClass("fa-moon").addClass("fa-lightbulb")),t.addEventListener("click",(function(){"dark"===localStorage.getItem("theme")?(a(),$("#turn-light").toggleClass("fa-lightbulb").toggleClass("fa-moon")):(l(),$("#turn-light").toggleClass("fa-lightbulb").toggleClass("fa-moon"))}))}));</script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const o=document.getElementById("go-to-top");window.addEventListener("scroll",(function(){window.scrollY>100?o.style.display="block":o.style.display="none"})),o.addEventListener("click",(function(){window.scrollTo({top:0,behavior:"smooth"})}))}));</script>
+    <script src="https://vivicomi21.info/assets/js/vivi-reader-v1.js" defer></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8e0ee6381d094c30b84a841648ed9cea","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="light">
+  <head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no, maximum-scale=5.0" />
+    <meta http-equiv="content-language" content="zh-TW" />
+    <meta name="theme-color" content="#ffffff">
+    <!-- Bing -->
+    <meta name="msvalidate.01" content="D971F4DC9F5AB266D43F242D697D67D6" />
+    <!-- google -->
+    <meta name="google-site-verification" content="4t830h-ZfaL2jBHa16WGHV6aT3rFyd3DJNcUJf1adF4" />
+    <meta name="google-site-verification" content="AXf3gEoHAYJdQ1u2urXXloNfHuisH1Fhm4De_SjvR2M" />  
+    <!-- Manifest -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <!-- logo ico -->
+    <link rel="icon" href="//static.myrenta.com/modules/layout/images/renta/favicon.ico" sizes="32x32"/>
+    <link href="//static.myrenta.com/modules/layout/images/renta/favicon-120x120.png" rel="apple-touch-icon"/>
+    <link href="//static.myrenta.com/modules/layout/images/renta/favicon-152x152.png" rel="apple-touch-icon" sizes="152x152"/>
+    <link href="//static.myrenta.com/modules/layout/images/renta/favicon-167x167.png" rel="apple-touch-icon" sizes="167x167"/>
+    <link href="//static.myrenta.com/modules/layout/images/renta/favicon-180x180.png" rel="apple-touch-icon" sizes="180x180"/>
+    <link href="//static.myrenta.com/modules/layout/images/renta/favicon-192x192.png" rel="icon" sizes="192x192"/>
+    <link href="//static.myrenta.com/modules/layout/images/renta/favicon-128x128.png" rel="icon" sizes="128x128"/>     
+    <!-- css 第三方 -->
+          <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+        <link rel="stylesheet" href="//static.myrenta.com/renta/pub/new_css/sweetalert.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v2.8.0/dist/cookieconsent.css">
+    <!-- css 自有 -->
+    <link rel="stylesheet" href="//static.myrenta.com/modules/layout/css/reset.css?20231205001" as="style" rel="preload"/>
+    <link rel="stylesheet" href="//static.myrenta.com/modules/layout/css/container.css?20240126001" as="style" rel="preload"/>
+    <link rel="stylesheet" href="//static.myrenta.com/modules/layout/css/header.css?1798684486" as="style" rel="preload"/>
+    <link rel="stylesheet" href="//static.myrenta.com/modules/layout/css/footer.css?20231205001" as="style" rel="preload"/>
+    <link rel="stylesheet" href="//static.myrenta.com/modules/layout/css/normal.css?20231205001" as="style" rel="preload"/>
+            <link rel="stylesheet" href="//static.myrenta.com/modules/layout/css/temp.css?20240125001" as="style" rel="preload"/>   
+    <!-- script 第三方 js -->
+    <!-- Google Tag Manager For Myrenta -->
+    <script>myrentaDataLayer=[];</script>
+            <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='//analytics.myrenta.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','myrentaDataLayer','GTM-M2M58Q');</script>
+        <script>
+      function getCookieValue(name) {
+          const match = document.cookie.match(new RegExp('(?:^|; )' + encodeURIComponent(name) + '=([^;]*)'));
+          return match ? decodeURIComponent(match[1]) : undefined;
+      }
+      let fbc = getCookieValue("_fbc");
+      let fbp = getCookieValue("_fbp");
+      // let event_id = Date.now() + '_' + Math.floor(Math.random() * 1000000);
+      let event_id = '20270102011705_6b37df91e0d27';
+      window.fbc = fbc;
+      window.fbp = fbp;
+      window.event_id = event_id;
+      let external_id = '0';
+      if (myrentaDataLayer && Array.isArray(myrentaDataLayer)) {
+          myrentaDataLayer.push({
+           'event_id': event_id,
+           'eventID': event_id,
+           'external_id': external_id,
+            ...(fbc ? { 'fbc': fbc } : {}),
+            ...(fbp ? { 'fbp': fbp } : {})
+         });
+      }
+      var rentaUserInfo = {
+        isLogin: false,
+        data: {
+          name: "",
+          user_id: undefined
+        }
+      }
+    </script>
+    <!-- Google Tag Manager For Myrenta  end -->
+    <script rel="preload" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" as="script"></script>
+    <script rel="preload" src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js" as="script"></script>
+    <!-- cookieconsent -->
+    <script src="/modules/layout/js/cs28.js"></script>
+        <!-- script 自有 js -->
+    <script defer src="//static.myrenta.com/modules/layout/js/common.js?20231205001"></script>
+    <script defer src="//static.myrenta.com/modules/layout/js/header.js?1793269472"></script>
+        <script defer src="//static.myrenta.com/modules/layout/js/footer.js?20231205001"></script>
+            <script defer src="//static.myrenta.com/modules/notification/js/notify.js?tgt=https://tw.myrenta.com/app&20261102"></script>
+    <script defer src="//static.myrenta.com/modules/layout/js/toast.js?20231219001"></script>
+    <!-- 嵌入 head -->
+    <title>頁面不存在 - Renta！亂搭</title><meta name="robots" content="noindex"><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,
+initial-scale=1"><script>(function(){const MON = "https://renta-monitor.tw-myrenta-com.workers.dev";
+const ENV = "prod";
+
+		;(function () {
+			var KEY = 'assetSkewReloadAt'
+			var CNT = 'assetSkewReloadCount'
+			/** 每個 session 的重載上限：60 秒節流擋得住快速迴圈，擋不住「網路一直不穩」的慢性重載 */
+			var MAX_RELOADS = 2
+			/** 一頁最多驗證幾次——`/item/` 有 78 個資產，全掛時不該打 78 個 HEAD */
+			var MAX_PROBES = 6
+			var sent = 0
+			var probes = 0
+			/** 同一個網址在同一頁只處理一次（第二次直接丟掉，不重複發報也不重複重載） */
+			var seen = {}
+			/** 使用者正在離開這一頁：之後任何失敗都不是我們能修的，也不值得記 */
+			var leaving = false
+			var t0 = Date.now()
+			function report(where, kind, msg, stack) {
+				if (!MON || sent >= 5 || leaving) return
+				sent++
+				try {
+					var payload = JSON.stringify({
+						where: where,
+						errorKind: String(kind || 'unknown').slice(0, 64),
+						msg: String(msg || '').slice(0, 300),
+						stack: String(stack || '').slice(0, 1500),
+						url: location.pathname + location.search,
+						env: ENV
+					})
+					if (navigator.sendBeacon) navigator.sendBeacon(MON + '/logs/client-error', payload)
+					else
+						fetch(MON + '/logs/client-error', {
+							method: 'POST',
+							body: payload,
+							keepalive: true
+						}).catch(function () {})
+				} catch (e) {}
+			}
+			function ownStack(s) {
+				return (
+					typeof s === 'string' &&
+					(s.indexOf(location.origin) !== -1 || s.indexOf('/_astro/') !== -1)
+				)
+			}
+			/** 診斷欄位：ingest 只留固定 key，額外欄位會被丟掉 → 全部塞進 stack */
+			function ctx() {
+				var c = navigator.connection || {}
+				return [
+					'ua=' + String(navigator.userAgent || '').slice(0, 180),
+					'net=' + (c.effectiveType || '?') + (c.saveData ? '/saveData' : ''),
+					'vis=' + (document.visibilityState || '?'),
+					'age=' + (Date.now() - t0) + 'ms'
+				].join(' ')
+			}
+			function recover() {
+				// 背景分頁重載沒有意義（使用者看不到），離開中的頁面更不用
+				if (leaving || document.visibilityState === 'hidden') return
+				try {
+					var last = Number(sessionStorage.getItem(KEY) || 0)
+					var n = Number(sessionStorage.getItem(CNT) || 0)
+					if (n >= MAX_RELOADS) return
+					if (Date.now() - last < 60000) return
+					sessionStorage.setItem(KEY, String(Date.now()))
+					sessionStorage.setItem(CNT, String(n + 1))
+				} catch (e) {
+					return // sessionStorage 不可用（無痕/停用）：寧可不重載也不冒無限迴圈
+				}
+				location.reload()
+			}
+			/**
+			 * 問這個網址現在到底還在不在。`gone`＝真偏移、`transient`＝檔在（剛才是一次性失敗）、
+			 * `blocked`＝連驗證都打不出去（被擋／離線）、`unverified`＝沒有 fetch 或逾時。
+			 * ⚠️ 逾時要自己計時：iOS 12 沒有 AbortSignal.timeout。
+			 */
+			function verify(url, cb) {
+				// 只有「同一頁重複的同一個網址」可以無聲丟掉；其餘一律要有結論，
+				// 拿不到網址就照舊行為走 unverified，不因為量不到就整筆消失
+				if (url && seen[url]) return
+				if (!url) return cb('unverified')
+				seen[url] = 1
+				if (typeof fetch !== 'function' || probes >= MAX_PROBES) return cb('unverified')
+				probes++
+				var done = false
+				function finish(v) {
+					if (done) return
+					done = true
+					cb(v)
+				}
+				setTimeout(function () {
+					finish('unverified')
+				}, 3000)
+				try {
+					fetch(url, { method: 'HEAD', cache: 'no-store' })
+						.then(function (r) {
+							finish(r.status === 404 || r.status === 410 ? 'gone' : 'transient')
+						})
+						.catch(function () {
+							finish('blocked')
+						})
+				} catch (e) {
+					finish('unverified')
+				}
+			}
+			/** 資產載入失敗的共同入口：先驗證，再決定要記成什麼、要不要重載 */
+			function onAssetFail(url, source) {
+				if (leaving) return
+				verify(url, function (verdict) {
+					report('site.asset_skew', 'asset_' + verdict, source + ' ' + url, ctx())
+					// blocked 不重載：驗證都打不出去，重載只會撞同一面牆
+					if (verdict !== 'blocked') recover()
+				})
+			}
+			/** 動態 import 的錯誤訊息裡帶網址（Safari 的沒有 → 拿頁面上第一個資產代問） */
+			function urlFrom(msg) {
+				var m = /(https?:\/\/[^\s'"()]+)/.exec(String(msg || ''))
+				if (m) return m[1]
+				var el = document.querySelector('script[src*="/_astro/"], link[href*="/_astro/"]')
+				return el ? el.src || el.href : ''
+			}
+			window.addEventListener('pagehide', function () {
+				leaving = true
+			})
+			window.addEventListener('vite:preloadError', function (e) {
+				if (e && e.preventDefault) e.preventDefault()
+				var m = e && e.payload && e.payload.message
+				onAssetFail(urlFrom(m), 'preload')
+			})
+			window.addEventListener('unhandledrejection', function (e) {
+				var r = e && e.reason
+				var m = String((r && r.message) || r || '')
+				// Chrome: Failed to fetch dynamically imported module / Firefox: error loading dynamically
+				// imported module / Safari: Importing a module script failed
+				if (/dynamically imported module|Importing a module script failed/i.test(m)) {
+					onAssetFail(urlFrom(m), 'import')
+					return
+				}
+				// 其餘未接住的 rejection → 收割（只收自家 stack，避免擴充/第三方雜訊）
+				if (r && ownStack(r.stack)) report('site.uncaught', r.name || 'rejection', m, r.stack)
+			})
+			window.addEventListener(
+				'error',
+				function (e) {
+					var t = e && e.target
+					// 資源載入失敗（script 或 link 標籤）：只認自家 hashed 資產，第三方 404 不觸發
+					if (t && t !== window && t.tagName) {
+						var tag = t.tagName.toLowerCase()
+						var url = t.src || t.href || ''
+						if ((tag === 'script' || tag === 'link') && String(url).indexOf('/_astro/') !== -1) {
+							onAssetFail(String(url), tag)
+						}
+						return
+					}
+					// 未接住的 JS 錯誤：跨域空白訊息（Script error.）與非自家 stack 一律丟棄
+					if (!e || e.message === 'Script error.' || !e.error) return
+					if (!ownStack(e.error.stack)) return
+					report('site.uncaught', e.error.name || 'Error', e.message, e.error.stack)
+				},
+				true
+			)
+		})()
+	})();</script><meta name="description" content="抱歉，您要查看的內容不存在或已被移除。"><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="https://prod.myrenta.com/_astro/CookieConsent.pR37RKOJ.css">
+<link rel="stylesheet" href="https://prod.myrenta.com/_astro/401.D25a3Eq0.css">
+<style>html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:"";content:none}table{border-collapse:collapse;border-spacing:0}html:has(.daisy-drawer-toggle:checked),:root:has(:is(.daisy-modal-open,.daisy-modal:target,.daisy-modal-toggle:checked+.daisy-modal,.daisy-modal[open])){scrollbar-gutter:auto}html{width:100%;height:100%;margin:0;padding:0;overflow-x:clip;background-color:var(--colors-neutral-white__bw0uxs14);color-scheme:light}html>body.new>header#header{position:fixed}body{width:100vw;overflow-x:clip;color:var(--colors-neutral-400__bw0uxs12);background-color:var(--colors-neutral-white__bw0uxs14)}button{color:inherit;cursor:pointer;background-color:transparent;border-width:0;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;padding:0;margin:0}a{text-decoration:none;color:inherit}html>body.new,*{box-sizing:border-box;font-family:var(--font-default__bw0uxs1i)}
+body{--colors-primary-50__bw0uxs0: #F6FCEB;--colors-primary-100__bw0uxs1: #E1EFC7;--colors-primary-200__bw0uxs2: #CAE09C;--colors-primary-300__bw0uxs3: #C7E97A;--colors-primary-400__bw0uxs4: #9CC54C;--colors-primary-500__bw0uxs5: #8FC31F;--colors-primary-600__bw0uxs6: #719B21;--colors-primary-700__bw0uxs7: #4E7117;--colors-primary-800__bw0uxs8: #375510;--colors-primary-900__bw0uxs9: #193007;--colors-secondary-50__bw0uxsa: #FFE3BA;--colors-secondary-100__bw0uxsb: #FDCA9B;--colors-secondary-200__bw0uxsc: #FBAD78;--colors-secondary-300__bw0uxsd: #FA9E65;--colors-secondary-400__bw0uxse: #F98647;--colors-secondary-450__bw0uxsf: #FF7D27;--colors-secondary-500__bw0uxsg: #F57119;--colors-secondary-550__bw0uxsh: #FF6600;--colors-secondary-600__bw0uxsi: #E16715;--colors-secondary-700__bw0uxsj: #C75A10;--colors-secondary-800__bw0uxsk: #B24F0D;--colors-secondary-900__bw0uxsl: #954108;--colors-utility-error__bw0uxsm: #FE383B;--colors-utility-positive__bw0uxsn: #8FC31F;--colors-utility-neutral__bw0uxso: #03ACCD;--colors-my-neutral-50__bw0uxsp: #F3F3F3;--colors-my-neutral-100__bw0uxsq: #CCCCCC;--colors-my-neutral-200__bw0uxsr: #A7A7A7;--colors-my-neutral-300__bw0uxss: #666666;--colors-my-neutral-350__bw0uxst: #444444;--colors-my-neutral-400__bw0uxsu: #333333;--colors-my-neutral-black__bw0uxsv: #000000;--colors-my-neutral-white__bw0uxsw: #FFFFFF;--colors-neutral-50__bw0uxsx: #F3F3F3;--colors-neutral-100__bw0uxsy: #CCCCCC;--colors-neutral-200__bw0uxsz: #A7A7A7;--colors-neutral-300__bw0uxs10: #666666;--colors-neutral-350__bw0uxs11: #444444;--colors-neutral-400__bw0uxs12: #333333;--colors-neutral-black__bw0uxs13: #000000;--colors-neutral-white__bw0uxs14: #FFFFFF;--colors-overlay-light__bw0uxs15: rgba(51, 51, 51, .6);--colors-overlay-dark__bw0uxs16: rgba(51, 51, 51, .8);--colors-other-facebook__bw0uxs17: #1877F2;--colors-other-line__bw0uxs18: #06c755;--colors-event-1__bw0uxs19: var(--event-color-1);--colors-event-2__bw0uxs1a: var(--event-color-2);--colors-event-3__bw0uxs1b: var(--event-color-3);--colors-background__bw0uxs1c: #F9F9F9;--colors-unset__bw0uxs1d: unset;--headerHeight-mobile__bw0uxs1e: 40px;--headerHeight-desktop__bw0uxs1f: 102px;--boxShadow-card__bw0uxs1g: 0px 0px 20px 0px rgba(0, 0, 0, .5) inset;--boxShadow-basic__bw0uxs1h: 0px 1px 6px 0px rgba(0, 0, 0, .2);--font-default__bw0uxs1i: "Noto Sans TC", Roboto, Helvetica, Arial, sans-serif, "Microsoft JhengHei", "微軟正黑體","Microsoft JhengHei-Bold", "PingFang TC", "-apple-system","蘋果儷中黑", LiHei Pro, Helvetica Neue, Arial, sans-serif;--font-jhengHei__bw0uxs1j: Helvetica, Arial, "Microsoft JhengHei", "微軟正黑體","Microsoft JhengHei-Bold", "PingFang TC", "蘋果儷中黑", LiHei Pro, Helvetica Neue, Arial, sans-serif;--font-jhengHeiBold__bw0uxs1k: "Microsoft JhengHei-Bold", Helvetica, Arial, "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "蘋果儷中黑", LiHei Pro, Helvetica Neue, Arial, sans-serif;--font-price__bw0uxs1l: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;--blur-filter__bw0uxs1m: blur(5.5px) brightness(1.1)}
+</style>
+<link rel="stylesheet" href="https://prod.myrenta.com/_astro/_tid_.D-lTC_H4.css">
+<style>.theme_turquoise{--cc-bg: #161a1c;--cc-text: #ccc;--cc-btn-primary-bg: #8fc31f !important;--cc-btn-primary-text: #000;--cc-btn-primary-hover-bg: #c7e97a !important;--cc-btn-secondary-bg: #242c31;--cc-btn-secondary-text: var(--cc-text);--cc-btn-secondary-hover-bg: #2b353c;--cc-toggle-bg-off: #667481;--cc-toggle-bg-on: var(--cc-btn-primary-bg);--cc-toggle-bg-readonly: #343e45;--cc-toggle-knob-bg: var(--cc-cookie-category-block-bg);--cc-toggle-knob-icon-color: var(--cc-bg);--cc-cookie-category-block-bg: #1e2428;--cc-cookie-category-block-bg-hover: #242c31;--cc-section-border: #222a30;--cc-block-text: #bac9cf;--cc-cookie-table-border: #2b3035;--cc-overlay-bg: rgba(4, 6, 8, .85);--cc-webkit-scrollbar-bg: #2c343a;--cc-webkit-scrollbar-bg-hover: #384148}.theme_turquoise .cc_div a{color:var(--cc-btn-primary-bg)}.theme_turquoise #cc_div #s-hdr{border-bottom:none}.theme_turquoise .cc_div #c-txt{color:#ccc!important}
+.section-title{font-size:21px!important}
+.basicBookCard_transitionTarget_backgroundColor__ry061d0{transition:background-color 1s ease-in-out}.basicBookCard_transitionTarget_opacity__ry061d1{transition:opacity 1s ease-in-out}.basicBookCard_horizontalBookLayout__ry061d3{position:relative;display:flex;flex-grow:1;min-width:0;gap:4px;padding:var(--listItemPaddingVar__ry061d2, 0)}.basicBookCard_baseImgPlaceholder__ry061d4{background-image:url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3Csvg viewBox='0 0 48 48' style='fill: %23999;' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15.8 23c-.8-.1-1.8 1.4-2 2.9-.2 1.5 0 2.5.9 2.6.8.1 1.9-1 2.1-2.5.2-1.5-.2-2.8-1-3zm12.4.1c-.8-.1-2 1.2-2.2 2.6-.2 1.5.2 2.7 1 2.8.8.1 1.9-1 2.1-2.5.3-1.4 0-2.8-.9-2.9zm-7.1 16.5c-.4.3-.9.4-1.4.4-.6 0-1.1 0-1.4-.6-.3-.7-.4-2.8.9-2.3h.1c.5.1.5-.7.1-.8l-.3-.1c-.9-.3-1-1.4-.5-2.1.7-.8 1.9-.6 2.2.4.2.5 1 .3.8-.2a2.1 2.1 0 0 0-3.7-.8c-.7.9-.6 2.2.1 2.9l-.5.4c-.5.7-.4 1.7-.2 2.5s.8 1.4 1.6 1.4c.8.1 1.8-.1 2.5-.5.6-.2.2-.9-.3-.6zM14 21.4l-.5-1c-.3-.4-1 0-.7.4l.4.8c.1.5 1 .3.8-.2zm1.1-.1c.2 0 .4-.2.4-.4l-.1-1.1c0-.2-.2-.4-.4-.4s-.4.2-.4.4l.1 1.1c0 .2.2.4.4.4zM18 20c.2-.5-.6-.7-.8-.2l-.5.9c-.4.4.2 1 .6.6.3-.3.6-.8.7-1.3zm9.2.9l-.6-1.4c-.3-.5-1 0-.7.4l.6 1.2c0 .6.9.3.7-.2zm1.5.3c.2 0 .4-.2.4-.4l-.2-1.3c0-.2-.2-.4-.4-.4s-.4.2-.4.4l.2 1.3c0 .2.1.4.4.4zm2.2-1.1l-.8 1c-.1.2 0 .5.2.6.2.1.4 0 .6-.2l.6-.8c.3-.4-.3-1-.6-.6z M45.7 29c-.3-4.9-2.8-9-7.1-12v-.4c-.6-3.6-1.4-6.5-2-10h.1c1.7 0 3-1.3 3.1-3 0-1.7-1.3-3.2-3-3.2-.8 0-1.6.3-2.2.8a3 3 0 0 0-1 2.2c0 .8.3 1.6.8 2.2l.4.3L31 9.1c-1.3 1.3-2.2 2.1-3.3 3.6-1.6-.3-3.3-.4-5-.4-6 0-11.1 1.9-14.8 5.5A19.9 19.9 0 0 0 2.3 32c-.1 4 1.2 7.2 3.7 9.7 3.9 3.9 10.9 6 19.7 6h1.7c6.1-.2 11-2.2 14.2-5.7 3.1-3.4 4.5-7.8 4.1-13zm-11-25.6c0-.6.2-1.1.6-1.4a2 2 0 0 1 1.4-.6h.1c1.2.1 2 1 2 2.2 0 1.1-1 2-2.1 2l-.5-.1-.2-.1a3 3 0 0 1-.7-.5c-.5-.5-.7-1-.6-1.5zM32 10.1c1-1 2.1-2 3.3-2.8.6 3.1 1.3 5.6 1.8 8.7-2.3-1.3-5-2.3-7.9-2.9.9-1.2 1.7-1.9 2.8-3zm9 31.1c-3 3.4-7.7 5.2-13.5 5.4-9.4.3-16.8-1.7-20.7-5.6a11.6 11.6 0 0 1-3.4-8.9c.2-11.4 7.8-18.8 19.2-18.8h.2c10.1.1 21.3 5 22 15.7.2 5-1.1 9.2-3.8 12.2z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:50%}.basicBookCard_imgContainer_grid__ry061d7{display:block;position:relative;margin-bottom:4px}.basicBookCard_imgContainer_grid__ry061d7:after{content:"";padding-top:141%;display:block}.basicBookCard_imgContainer_list__ry061d8{display:flex;align-items:center;justify-content:center;width:-webkit-fit-content;width:fit-content;position:relative;margin:auto;height:100%}.basicBookCard_img_list__ry061da{white-space:nowrap;overflow:hidden;height:auto;object-fit:contain;object-position:center;max-width:var(--listImgMaxWidthVar__ry061d6, 25vw);min-width:var(--listImgMinWidthVar__ry061d5, 90px);aspect-ratio:1/1.41}.basicBookCard_loadingHide_loading__ry061db{opacity:0}@media(max-width:340px){.basicBookCard_imgContainer_list__ry061d8,.basicBookCard_img_list__ry061da{min-width:var(--listImgMinWidthVar__ry061d5, 90px)}}@media(min-width:600px){.basicBookCard_img_list__ry061da{max-width:112px;width:112px;min-width:112px}}
+</style><script type="module" src="https://prod.myrenta.com/_astro/page.DabG9vUq.js"></script>
+        <!-- DNS Prefetching -->
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="//cover.myrenta.com" />
+    <link rel="dns-prefetch" href="//bff.myrenta.com" />
+  </head>
+  <body class="new" data-rct="mobile"> <!-- rct: 為電腦或手機版本 (廢棄) -->
+    <noscript><iframe src="https://analytics.myrenta.com/ns.html?id=GTM-M2M58Q" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- header column=-1 表示不包含header 和 footer  -->
+            
+
+
+
+
+
+<header id="header" >
+		<script>
+		(function () {
+			function writeR18(on) {
+				var d = new Date();
+				d.setTime(d.getTime() + 90 * 24 * 60 * 60 * 1000);
+				document.cookie = 'r18=' + (on ? '1' : '0') + ';expires=' + d.toUTCString() + ';path=/;domain=.myrenta.com';
+			}
+			document.addEventListener('change', function (e) {
+				var t = e.target;
+				if (!t || !t.classList || !t.classList.contains('r18-toggle') || t.disabled) return;
+				var on = !!t.checked;
+				var all = document.querySelectorAll('input.r18-toggle');
+				for (var i = 0; i < all.length; i++) { all[i].checked = on; }
+				writeR18(on);
+				document.dispatchEvent(new CustomEvent('renta:r18Changed', { detail: { showR18: on } }));
+			}, true);
+		})();
+	</script>
+	<div class="sky">
+		<div
+			class="container">
+			<!-- Hamburger / Mobile -->
+			<div class="left-side">
+				<div class="hamburger">
+					<button id="mobileMenuBtn" data-gtm="hamburger-menu" class="sky-btn" type="button" aria-label="menu">
+						<svg viewbox="0 0 24 24">
+							<path d="M4.39,7.85H19.61a1.29,1.29,0,0,0,0-2.58H4.39a1.29,1.29,0,0,0,0,2.58Z"/>
+							<path d="M19.61,10.71H4.39a1.29,1.29,0,0,0,0,2.58H19.61a1.29,1.29,0,0,0,0-2.58Z"/>
+							<path d="M19.61,16.15H4.39a1.29,1.29,0,0,0,0,2.58H19.61a1.29,1.29,0,0,0,0-2.58Z"/>
+						</svg>
+					</button>
+				</div>
+				<!-- LOGO / Mobile & PC -->
+				<div class="logo" >
+				
+						<a href="//tw.myrenta.com" data-gtm="logo">
+															<img class="img" src="https://public.papy.com.tw/logo-2023/default.svg" alt="logo" width="200" height="47"/>
+													</a>
+				
+				</div>
+			</div>
+
+			<!-- Search / PC -->
+			<div class="pcSearch">
+				<div class="searchBox">
+					<form id="searchForm" class="head_search" action="/search2" method="get" autocomplete="off">
+						<input id="searchForm_rec" type="hidden" name="rec" value="yes">
+						<input id="searchForm_keyword" type="hidden" name="keyword" value="">
+						<input type="hidden" name="o" value="input">
+						<input id="head_text_search" class="head_text_search" data-gtm='search-input' placeholder="輸入書名/作者/出版社/標籤..." autocomplete="off" required></input>
+					<button id="pcSearchLoading" class="loadingBtn" type="button" aria-label="loading">
+						<svg viewbox="0 0 24 24">
+							<path d="M17.594,5.728a8.3,8.3,0,0,0-11.225.3c-.7.665.36,1.725,1.061,1.061a6.806,6.806,0,0,1,11.526,5.038.75.75,0,0,0,1.5,0A8.371,8.371,0,0,0,17.594,5.728Z"/>
+						</svg>
+					</button>
+					<button id="pcSearchClean" class="cleanBtn" type="button" aria-label="clean">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" fill="rgba(255,255,255,0)"/><path d="M383.2,1381.263l-4.243-4.243,3.012-3.012,1.231-1.23a1,1,0,0,0-1.415-1.414l-4.242,4.242-3.012-3.012-1.231-1.23a1,1,0,0,0-1.414,1.414l4.243,4.242-3.012,3.012-1.231,1.231a1,1,0,0,0,1.414,1.414l4.243-4.242,3.012,3.012,1.23,1.23A1,1,0,0,0,383.2,1381.263Z" transform="translate(-365.539 -1365.021)" fill="#666"/></svg>
+					</button>
+					<button class="submit" data-gtm='search' tabindex="0" type="submit" aria-label="search">
+						<svg viewbox="0 0 24 24">
+							<path d="M21.06,19.55l-4.19-4.19A1.21,1.21,0,0,0,15.76,15l-1-1a6.59,6.59,0,0,0,1.38-4A6.47,6.47,0,0,0,4.72,5.9a6.53,6.53,0,0,0-.59,7.47,6.56,6.56,0,0,0,6.82,3,6.07,6.07,0,0,0,2.72-1.25l1,1a1.2,1.2,0,0,0,.36,1.1l4.19,4.19A1.32,1.32,0,0,0,21.06,19.55ZM5.65,13.26A5.16,5.16,0,0,1,10.74,5a5.16,5.16,0,0,1,.7,9.91A5.22,5.22,0,0,1,5.65,13.26Z"/>
+						</svg>
+					</button>
+				</form>
+				<div id="pcKeyword" class="pcKeyword">
+				<div id='pcHeaderSearchResult'></div>
+				<div class="hotBox show">
+				<h5>熱門搜尋</h5>
+				<ul></ul></div>
+				<div class="historyBox show">
+				<h5>搜尋紀錄</h5>
+				<ul></ul></div>
+				</div>
+			</div>
+
+
+		</div>
+							
+		<!-- User / Mobile & PC -->
+		<div class="user">
+									<ul class="logout">
+						<li class="mobile-search">
+								<button id="mobileSearchBtn" class="sky-btn" type="button" data-gtm='search' aria-label="search">
+													<svg viewbox="0 0 24 24">
+														<path d="M21.06,19.55l-4.19-4.19A1.21,1.21,0,0,0,15.76,15l-1-1a6.59,6.59,0,0,0,1.38-4A6.47,6.47,0,0,0,4.72,5.9a6.53,6.53,0,0,0-.59,7.47,6.56,6.56,0,0,0,6.82,3,6.07,6.07,0,0,0,2.72-1.25l1,1a1.2,1.2,0,0,0,.36,1.1l4.19,4.19A1.32,1.32,0,0,0,21.06,19.55ZM5.65,13.26A5.16,5.16,0,0,1,10.74,5a5.16,5.16,0,0,1,.7,9.91A5.22,5.22,0,0,1,5.65,13.26Z"/>
+													</svg>
+												</button>
+						</li>
+										<li class="cart">
+						<a href="https://cart.myrenta.com/cart" id="sky-cart-guest" class="sky-btn" data-gtm="cart-guest" title="購物車" data-header-cart-icon>
+							<svg viewbox="0 0 24 24">
+								<svg x="9.922" y="7.19" width="1.858" height="4.481" viewBox="0 0 1.85899 4.4795" preserveAspectRatio="none"><path d="M1.2095 4.4795C0.899495 4.4795 0.629495 4.2595 0.569495 3.9395L0.00949553 0.759495C-0.0505045 0.409496 0.179495 0.0694955 0.539495 0.00949551C0.889495 -0.0505045 1.2295 0.179496 1.2895 0.539496L1.8495 3.7195C1.9095 4.0695 1.67949 4.4095 1.31949 4.4695C1.27949 4.4695 1.2395 4.4695 1.2095 4.4695V4.4795Z"/></svg>
+								<svg x="13.061" y="7.171" width="1.298" height="4.529" viewBox="0 0 1.3 4.53" preserveAspectRatio="none"><path d="M0.65 4.53C0.29 4.53 0 4.24 0 3.88V0.65C0 0.29 0.29 0 0.65 0C1.01 0 1.3 0.29 1.3 0.65V3.88C1.3 4.24 1.01 4.53 0.65 4.53Z"/></svg>
+								<svg x="15.787" y="7.178" width="1.574" height="4.512" viewBox="0 0 1.57471 4.51235" preserveAspectRatio="none"><path d="M0.652355 4.51235C0.652355 4.51235 0.612354 4.51235 0.592354 4.51235C0.232354 4.48235 -0.0276454 4.16235 0.00235458 3.81235L0.282354 0.592355C0.312354 0.232355 0.652355 -0.0276454 0.982355 0.00235457C1.34236 0.0323546 1.60236 0.352355 1.57236 0.702355L1.29235 3.92236C1.26235 4.26236 0.982355 4.51235 0.642355 4.51235H0.652355Z"/></svg>
+								<svg x="3.0" y="2.988" width="18.3" height="12.862" viewBox="0 0 18.3011 12.8613" preserveAspectRatio="none"><path d="M6.70115 11.4613L6.81115 11.5313C9.87115 11.6513 12.9612 11.5513 16.0412 11.5813C16.8212 11.7013 16.8212 12.7513 16.0412 12.8613H6.96115C6.07115 12.7713 5.30115 12.2413 4.96115 11.4213C4.14115 8.12133 3.47115 4.77133 2.71115 1.45133C2.69115 1.41133 2.67115 1.39133 2.64115 1.36133C2.45115 1.24133 0.97115 1.36133 0.60115 1.32133C-0.14885 1.25133 -0.19885 0.221334 0.46115 0.051334C0.77115 -0.028666 2.22115 0.00133399 2.60115 0.031334C3.54115 0.101334 3.99115 0.851334 4.08115 1.72133L4.16115 1.76133H17.3612C17.9212 1.82133 18.2911 2.32133 18.3011 2.86133C17.9311 4.97133 17.9112 7.25133 17.5312 9.35133C17.4512 9.80133 17.2511 10.1213 16.8111 10.2813L6.69115 11.4613H6.70115ZM16.4011 3.05133H5.02115C4.69115 3.05133 4.45115 3.36133 4.52115 3.68133L5.93115 9.82133C5.99115 10.0713 6.23115 10.2413 6.49115 10.2113L15.8512 9.14133C16.0912 9.11133 16.2711 8.93133 16.3011 8.69133L16.9111 3.62133C16.9511 3.31133 16.7111 3.05133 16.4011 3.05133Z"/></svg>
+								<svg x="15.799" y="16.291" width="4.692" height="4.699" viewBox="0 0 4.69036 4.69965" preserveAspectRatio="none"><path d="M4.62018 1.75982C5.04018 3.50982 3.51018 5.04982 1.76018 4.62982C0.940178 4.42982 0.270178 3.75982 0.0701784 2.93982C-0.349822 1.18982 1.18018 -0.350176 2.93018 0.0698235C3.75018 0.269824 4.42018 0.939822 4.62018 1.75982ZM3.41018 2.33982C3.41018 1.74982 2.93018 1.26982 2.34018 1.26982C1.75018 1.26982 1.27018 1.74982 1.27018 2.33982C1.27018 2.92982 1.75018 3.40982 2.34018 3.40982C2.93018 3.40982 3.41018 2.92982 3.41018 2.33982Z"/></svg>
+								<svg x="7.69" y="16.291" width="4.69" height="4.699" viewBox="0 0 4.69036 4.69965" preserveAspectRatio="none"><path d="M4.62018 1.75982C5.04018 3.50982 3.51018 5.04982 1.76018 4.62982C0.940178 4.42982 0.270178 3.75982 0.0701784 2.93982C-0.349822 1.18982 1.18018 -0.350176 2.93018 0.0698235C3.75018 0.269824 4.42018 0.939822 4.62018 1.75982ZM3.42018 2.34982C3.42018 1.75982 2.94018 1.27982 2.35018 1.27982C1.76018 1.27982 1.28018 1.75982 1.28018 2.34982C1.28018 2.93982 1.76018 3.41982 2.35018 3.41982C2.94018 3.41982 3.42018 2.93982 3.42018 2.34982Z"/></svg>
+							</svg>
+							<span id="cart-count-badge-guest" class="cart-count-badge" data-cart-count-badge hidden></span>
+						</a>
+					</li>
+												<li>
+								<span>
+									<a class='loginRegisterAnchor' data-gtm="login" href="https://tw.myrenta.com/renta/sc/ssl/login.cgi">
+									<svg class='account-new' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+															<g id="icon-account-new">
+															<path id="Vector" d="M12 2C6.47999 2 2 6.38857 2 11.7959C2 17.2033 6.47999 21.5918 12 21.5918C17.52 21.5918 22 17.2033 22 11.7959C22 6.38857 17.52 2 12 2ZM12 4.93878C13.66 4.93878 15 6.25143 15 7.87755C15 9.50367 13.66 10.8163 12 10.8163C10.34 10.8163 8.99999 9.50367 8.99999 7.87755C8.99999 6.25143 10.34 4.93878 12 4.93878ZM12 18.849C9.49999 18.849 7.28999 17.5951 5.99999 15.6947C6.02999 13.7453 9.99999 12.6775 12 12.6775C13.99 12.6775 17.97 13.7453 18 15.6947C16.71 17.5951 14.5 18.849 12 18.849Z" />
+															</g>
+															</svg><span><span class='mobile'>登入</span><span class="pc">登入／註冊</span></span>
+									</a>
+								</span>
+							</li>
+						</ul>
+							</div>
+		</div>
+	</div>
+
+	<!-- navbar / PC -->
+
+
+	<div class="navbar pc">
+		<div class="container">
+		
+			<nav>
+				<ul>
+					<li
+						id="all-dropdown-li">
+						<a>全站分類<span class="more"></span>
+				</a>
+				<div id="pc-dropdown">
+													<div class="box">
+							<div class="box-menu">
+								<a href="/branch/comics" class="branchTitle">
+									<span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-comic.svg);"></span>
+									漫畫館
+								</a>
+								<!--a  class="branchTitle">
+									<span class="icon" style="background-image: url(static.myrenta.com/modules/layout/images/icon/common/icon-comic.svg);"></span>
+									漫畫
+								</a -->
+								<ul>
+									<li><a href="//tw.myrenta.com/products/comics" data-gtm="comics-all" >全部漫畫</a></li>
+																													<li><a href="//tw.myrenta.com/products/comics/%E8%BC%95%E7%86%9F%E5%A5%B3%E6%BC%AB%E7%95%AB" data-gtm="comic-tl">輕熟女漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E8%80%BD%E7%BE%8EBL%E6%BC%AB%E7%95%AB" data-gtm="comic-bl">耽美BL漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E5%B0%91%E5%A5%B3%E6%BC%AB%E7%95%AB" data-gtm="comic-shojo">少女漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E5%B0%91%E5%B9%B4%E6%BC%AB%E7%95%AB" data-gtm="comic-shonen">少年漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E9%9D%92%E5%B9%B4%E6%BC%AB%E7%95%AB" data-gtm="comic-seinen">青年漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E7%B4%B3%E5%A3%AB%E6%BC%AB%E7%95%AB" data-gtm="comic-adult-seinen">紳士漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E7%99%BE%E5%90%88%E6%BC%AB%E7%95%AB" data-gtm="comic-gl">百合漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E6%81%90%E6%80%96%E6%BC%AB%E7%95%AB" data-gtm="comic-horror">恐怖漫畫</a></li>
+																																							<li><a href="//tw.myrenta.com/products/comics/%E5%85%B6%E4%BB%96%E6%BC%AB%E7%95%AB" data-gtm="comic-others">其他漫畫</a></li>
+																											</ul>
+        </div>           
+         						</div>
+											<div class="box">
+							<div class="box-menu">
+								<a href="/branch/novels" class="branchTitle">
+									<span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-fiction.svg);"></span>
+									小說館
+								</a>
+								<!--a  class="branchTitle">
+									<span class="icon" style="background-image: url(static.myrenta.com/modules/layout/images/icon/common/icon-fiction.svg);"></span>
+									小說
+								</a -->
+								<ul>
+									<li><a href="//tw.myrenta.com/products/novels" data-gtm="novels-all" >全部小說</a></li>
+																													<li><a href="//tw.myrenta.com/products/novels/%E8%A8%80%E6%83%85%EF%BC%8F%E6%84%9B%E6%83%85%E5%B0%8F%E8%AA%AA" data-gtm="fiction-romance">言情／愛情小說</a></li>
+																																																										<li><a href="//tw.myrenta.com/products/novels/%E8%80%BD%E7%BE%8E%E5%B0%8F%E8%AA%AA" data-gtm="fiction-bl">耽美小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E7%99%BE%E5%90%88%E5%B0%8F%E8%AA%AA" data-gtm="fiction-gl">百合小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E8%BC%95%E5%B0%8F%E8%AA%AA" data-gtm="fiction-light">輕小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E6%96%87%E5%AD%B8%E5%B0%8F%E8%AA%AA" data-gtm="fiction-literature">文學小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E6%87%B8%E7%96%91%EF%BC%8F%E6%8E%A8%E7%90%86%E5%B0%8F%E8%AA%AA" data-gtm="fiction-suspense/mystery">懸疑／推理小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E4%BF%AE%E7%9C%9F%EF%BC%8F%E6%AD%A6%E4%BF%A0%E5%B0%8F%E8%AA%AA" data-gtm="fiction-cultivation/wuxia">修真／武俠小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E7%A7%91%E5%B9%BB%EF%BC%8F%E5%A5%87%E5%B9%BB%E5%B0%8F%E8%AA%AA" data-gtm="fiction-science/fantasy">科幻／奇幻小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E6%81%90%E6%80%96%EF%BC%8F%E9%9D%88%E7%95%B0%E5%B0%8F%E8%AA%AA" data-gtm="fiction-horror/thriller">恐怖／靈異小說</a></li>
+																																							<li><a href="//tw.myrenta.com/products/novels/%E8%BB%8D%E4%BA%8B%EF%BC%8F%E6%AD%B7%E5%8F%B2%E5%B0%8F%E8%AA%AA" data-gtm="fiction-military/history">軍事／歷史小說</a></li>
+																											</ul>
+        </div>           
+         						</div>
+											<div class="box">
+							<div class="box-menu">
+								<a href="/branch/general-books" class="branchTitle">
+									<span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-book-close.svg);"></span>
+									實用書館
+								</a>
+								<!--a  class="branchTitle">
+									<span class="icon" style="background-image: url(static.myrenta.com/modules/layout/images/icon/common/icon-book-close.svg);"></span>
+									實用書
+								</a -->
+								<ul>
+									<li><a href="//tw.myrenta.com/products/general-books" data-gtm="general-books-all" >全部實用書</a></li>
+																													<li><a href="//tw.myrenta.com/products/general-books/%E4%BA%BA%E9%9A%9B%E5%BF%83%E9%9D%88" data-gtm="generalBook-relationship">人際心靈</a></li>
+																																							<li><a href="//tw.myrenta.com/products/general-books/%E7%94%9F%E6%B4%BB%EF%BC%8F%E5%B7%A5%E5%85%B7" data-gtm="generalBook-life/reference">生活／工具</a></li>
+																																							<li><a href="//tw.myrenta.com/products/general-books/%E5%9C%96%E6%96%87%E7%B9%AA%E6%9C%AC" data-gtm="generalBook-pictureBook">圖文繪本</a></li>
+																																							<li><a href="//tw.myrenta.com/products/general-books/%E6%97%85%E9%81%8A%E7%B4%80%E8%A1%8C" data-gtm="generalBook-travel">旅遊紀行</a></li>
+																																							<li><a href="//tw.myrenta.com/products/general-books/%E7%95%AB%E6%8A%80%EF%BC%8F%E6%8F%92%E7%95%AB%E9%9B%86" data-gtm="generalBook-drawing">畫技／插畫集</a></li>
+																																							<li><a href="//tw.myrenta.com/products/general-books/%E6%AD%B7%E5%8F%B2%EF%BC%8F%E7%9F%A5%E8%AD%98" data-gtm="generalBook-history/knowledge">歷史／知識</a></li>
+																																							<li><a href="//tw.myrenta.com/products/general-books/%E7%BE%8E%E9%A3%9F%EF%BC%8F%E9%A3%9F%E8%AD%9C" data-gtm="generalBook-food/recipe">美食／食譜</a></li>
+																											</ul>
+        </div>           
+         						</div>
+											<div class="box">
+							<div class="box-menu">
+								<a href="/branch/photo-books" class="branchTitle">
+									<span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/category/icon-book-shashin.svg);"></span>
+									一般寫真館
+								</a>
+								<!--a  class="branchTitle">
+									<span class="icon" style="background-image: url(static.myrenta.com/modules/layout/images/icon/category/icon-book-shashin.svg);"></span>
+									一般寫真
+								</a -->
+								<ul>
+									<li><a href="//tw.myrenta.com/products/photo-books" data-gtm="photo-books-all" >全部一般寫真</a></li>
+																													<li><a href="//tw.myrenta.com/products/photo-books/%E7%94%B7%E6%80%A7%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-male">男性寫真</a></li>
+																																							<li><a href="//tw.myrenta.com/products/photo-books/%E5%A5%B3%E6%80%A7%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-female">女性寫真</a></li>
+																																							<li><a href="//tw.myrenta.com/products/photo-books/%E5%BD%B1%E8%A6%96%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-drama">影視寫真</a></li>
+																																							<li><a href="//tw.myrenta.com/products/photo-books/%E5%85%B6%E4%BB%96%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-others">其他寫真</a></li>
+																											</ul>
+        </div>           
+         						</div>
+								<div class="box">
+    		<div  class="box-menu">
+							<a href="/branch/audio-video" class="branchTitle">
+								<span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/category/icon-animation.svg);"></span>
+							    影音館 
+							</a>
+							<!-- a class="branchTitle">
+								<span class="icon" style="background-image: url(static.myrenta.com/modules/layout/images/icon/category/icon-animation.svg);"></span>
+							    影音
+							</a -->
+							<ul>
+								<li><a data-gtm="animation" href="//tw.myrenta.com/products/videos"><span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/category/icon-animation.svg);"></span>動畫</a></li>
+								<li><a data-gtm="radiodrama" href="//tw.myrenta.com/products/audios"><span class="icon"style="background-image: url(//static.myrenta.com/modules/layout/images/icon/category/icon-podcast.svg);"></span>聲音作品</a></li>
+							</ul>
+						</div>
+				
+    		<div style="padding-top:0;" class="box-menu">
+						<div style="padding-top:8px; border-top:1px solid #e3e3e3;" class="branchTitle">
+								<span class="icon" style="background-image: url(/modules/layout/images/icon/common/icon-more_horiz.svg);"></span>
+								更多</div>
+							<ul>
+								<li><a data-gtm="allPublishers"  href="//tw.myrenta.com/publisher"><span class="icon"style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-publisher.svg);"></span>出版社一覽</a></li>
+								<li><a data-gtm="monthlyRecommend" href="//tw.myrenta.com/monthly-osusume"><span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-book-open.svg);"></span>每月選書</a></li>
+							</ul>
+                    </div>
+	               </div>
+				</div>
+			</li>
+
+									<li>
+				<a data-gtm="hot" href="//tw.myrenta.com/hot" class="">熱門活動</a>
+			</li>
+											<li>
+				<a data-gtm="original" href="//tw.myrenta.com/original" class="">亂搭原創</a>
+			</li>
+											<li>
+				<a data-gtm="update" href="//tw.myrenta.com/update" class="">今日更新</a>
+			</li>
+											<li>
+				<a data-gtm="free" href="//tw.myrenta.com/free" class="">免費專區</a>
+			</li>
+											<li>
+				<a data-gtm="rank" href="//tw.myrenta.com/rank" class="">排行榜</a>
+			</li>
+											<li>
+				<a data-gtm="blog" href="//tw.myrenta.com/blog" class="">部落格</a>
+			</li>
+												
+		</ul>
+	</nav>
+</div></div><!-- navbar / Mobile --><div class="navbar mobile slide-menu">
+<div class="menu">
+<ul class="level1 show">
+    
+        		 <li  >
+	       
+				                			<a data-gtm="comic" href="javascript: void(0);" class="submenu-trigger" data-target="dropdown-comics" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-comic.svg);"></span>
+                <span class="name">漫畫</span>
+                <span class="more" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-back-02.svg);"></span>
+            </a>
+            <div class="submenu-container" id="dropdown-comics">
+                <ul class="submenu-list">
+                                                                        <li><a href="//tw.myrenta.com/branch/comics" data-gtm="comic-branch">漫畫館</a></li>
+                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E8%BC%95%E7%86%9F%E5%A5%B3%E6%BC%AB%E7%95%AB" data-gtm="comic-tl">輕熟女漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E8%80%BD%E7%BE%8EBL%E6%BC%AB%E7%95%AB" data-gtm="comic-bl">耽美BL漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E5%B0%91%E5%A5%B3%E6%BC%AB%E7%95%AB" data-gtm="comic-shojo">少女漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E5%B0%91%E5%B9%B4%E6%BC%AB%E7%95%AB" data-gtm="comic-shonen">少年漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E9%9D%92%E5%B9%B4%E6%BC%AB%E7%95%AB" data-gtm="comic-seinen">青年漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E7%B4%B3%E5%A3%AB%E6%BC%AB%E7%95%AB" data-gtm="comic-adult-seinen">紳士漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E7%99%BE%E5%90%88%E6%BC%AB%E7%95%AB" data-gtm="comic-gl">百合漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E6%81%90%E6%80%96%E6%BC%AB%E7%95%AB" data-gtm="comic-horror">恐怖漫畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/comics/%E5%85%B6%E4%BB%96%E6%BC%AB%E7%95%AB" data-gtm="comic-others">其他漫畫</a></li>
+                                                                                                                    </ul>
+            </div>
+			        </li>
+            		 <li  >
+	       
+				                			<a data-gtm="fiction" href="javascript: void(0);" class="submenu-trigger" data-target="dropdown-fiction" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-fiction.svg);"></span>
+                <span class="name">小說</span>
+                <span class="more" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-back-02.svg);"></span>
+            </a>
+            <div class="submenu-container" id="dropdown-fiction">
+                <ul class="submenu-list">
+                                                                        <li><a href="//tw.myrenta.com/branch/novels" data-gtm="fiction-branch">小說館</a></li>
+                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E8%A8%80%E6%83%85%EF%BC%8F%E6%84%9B%E6%83%85%E5%B0%8F%E8%AA%AA" data-gtm="fiction-romance">言情／愛情小說</a></li>
+                                                                                                                                                                                                                            <li><a href="//tw.myrenta.com/products/novels/%E8%80%BD%E7%BE%8E%E5%B0%8F%E8%AA%AA" data-gtm="fiction-bl">耽美小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E7%99%BE%E5%90%88%E5%B0%8F%E8%AA%AA" data-gtm="fiction-gl">百合小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E8%BC%95%E5%B0%8F%E8%AA%AA" data-gtm="fiction-light">輕小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E6%96%87%E5%AD%B8%E5%B0%8F%E8%AA%AA" data-gtm="fiction-literature">文學小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E6%87%B8%E7%96%91%EF%BC%8F%E6%8E%A8%E7%90%86%E5%B0%8F%E8%AA%AA" data-gtm="fiction-suspense/mystery">懸疑／推理小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E4%BF%AE%E7%9C%9F%EF%BC%8F%E6%AD%A6%E4%BF%A0%E5%B0%8F%E8%AA%AA" data-gtm="fiction-cultivation/wuxia">修真／武俠小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E7%A7%91%E5%B9%BB%EF%BC%8F%E5%A5%87%E5%B9%BB%E5%B0%8F%E8%AA%AA" data-gtm="fiction-science/fantasy">科幻／奇幻小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E6%81%90%E6%80%96%EF%BC%8F%E9%9D%88%E7%95%B0%E5%B0%8F%E8%AA%AA" data-gtm="fiction-horror/thriller">恐怖／靈異小說</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/novels/%E8%BB%8D%E4%BA%8B%EF%BC%8F%E6%AD%B7%E5%8F%B2%E5%B0%8F%E8%AA%AA" data-gtm="fiction-military/history">軍事／歷史小說</a></li>
+                                                                                                                    </ul>
+            </div>
+			        </li>
+            		 <li  >
+	       
+				                			<a data-gtm="photobook" href="javascript: void(0);" class="submenu-trigger" data-target="dropdown-photo-books" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/category/icon-book-shashin.svg);"></span>
+                <span class="name">寫真</span>
+                <span class="more" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-back-02.svg);"></span>
+            </a>
+            <div class="submenu-container" id="dropdown-photo-books">
+                <ul class="submenu-list">
+                                                                        <li><a href="//tw.myrenta.com/branch/photo-books" data-gtm="photobook-branch">寫真館</a></li>
+                                                                                                                                        <li><a href="//tw.myrenta.com/products/photo-books/%E7%94%B7%E6%80%A7%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-male">男性寫真</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/photo-books/%E5%A5%B3%E6%80%A7%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-female">女性寫真</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/photo-books/%E5%BD%B1%E8%A6%96%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-drama">影視寫真</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/photo-books/%E5%85%B6%E4%BB%96%E5%AF%AB%E7%9C%9F" data-gtm="photoBook-others">其他寫真</a></li>
+                                                                                                                    </ul>
+            </div>
+			        </li>
+                    		 <li  >
+	       
+				                			<a data-gtm="generalbook" href="javascript: void(0);" class="submenu-trigger" data-target="dropdown-general-books" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-book-close.svg);"></span>
+                <span class="name">實用書</span>
+                <span class="more" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-back-02.svg);"></span>
+            </a>
+            <div class="submenu-container" id="dropdown-general-books">
+                <ul class="submenu-list">
+                                                                        <li><a href="//tw.myrenta.com/branch/general-books" data-gtm="generalbook-branch">實用書館</a></li>
+                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E4%BA%BA%E9%9A%9B%E5%BF%83%E9%9D%88" data-gtm="generalBook-relationship">人際心靈</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E7%94%9F%E6%B4%BB%EF%BC%8F%E5%B7%A5%E5%85%B7" data-gtm="generalBook-life/reference">生活／工具</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E5%9C%96%E6%96%87%E7%B9%AA%E6%9C%AC" data-gtm="generalBook-pictureBook">圖文繪本</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E6%97%85%E9%81%8A%E7%B4%80%E8%A1%8C" data-gtm="generalBook-travel">旅遊紀行</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E7%95%AB%E6%8A%80%EF%BC%8F%E6%8F%92%E7%95%AB%E9%9B%86" data-gtm="generalBook-drawing">畫技／插畫集</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E6%AD%B7%E5%8F%B2%EF%BC%8F%E7%9F%A5%E8%AD%98" data-gtm="generalBook-history/knowledge">歷史／知識</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/general-books/%E7%BE%8E%E9%A3%9F%EF%BC%8F%E9%A3%9F%E8%AD%9C" data-gtm="generalBook-food/recipe">美食／食譜</a></li>
+                                                                                                                    </ul>
+            </div>
+			        </li>
+            		 <li  >
+	       
+				                			<a data-gtm="animation-audiodrama" href="javascript: void(0);" class="submenu-trigger" data-target="dropdown-animation-audio-drama" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/category/icon-animation.svg);"></span>
+                <span class="name">影音</span>
+                <span class="more" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-back-02.svg);"></span>
+            </a>
+            <div class="submenu-container" id="dropdown-animation-audio-drama">
+                <ul class="submenu-list">
+                                                                        <li><a href="//tw.myrenta.com/branch/audio-video" data-gtm="animation-audiodrama-branch">影音館</a></li>
+                                                                                                                                        <li><a href="//tw.myrenta.com/products/videos" data-gtm="animation">動畫</a></li>
+                                                                                                                                                                        <li><a href="//tw.myrenta.com/products/audios" data-gtm="radiodrama">聲音作品</a></li>
+                                                                                                                    </ul>
+            </div>
+			        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="hot" href="//tw.myrenta.com/hot" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-announcement.svg);"></span>
+                <span class="name">熱門活動</span>								
+            </a>
+								        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="rentaOriginals" href="//tw.myrenta.com/original" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-original.svg);"></span>
+                <span class="name">亂搭原創</span>								
+            </a>
+								        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="update" href="//tw.myrenta.com/update" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-time-02.svg);"></span>
+                <span class="name">今日更新</span>								
+            </a>
+								        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="free" href="//tw.myrenta.com/free" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-free.svg);"></span>
+                <span class="name">免費專區</span>								
+            </a>
+								        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="rank" href="//tw.myrenta.com/rank" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-recommend.svg);"></span>
+                <span class="name">排行榜</span>								
+            </a>
+								        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="monthlyRecommend" href="//tw.myrenta.com/monthly-osusume" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-book-open.svg);"></span>
+                <span class="name">每月選書</span>								
+            </a>
+								        </li>
+            		 <li  >
+	       
+				                            <a data-gtm="blog" href="//tw.myrenta.com/blog" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-blog.svg);"></span>
+                <span class="name">部落格</span>								
+            </a>
+								        </li>
+                    		 <li  >
+	       
+				                            <a data-gtm="allPublishers" href="//tw.myrenta.com/publisher" role="presentation">
+                <span class="icon" style="background-image: url(//static.myrenta.com/modules/layout/images/icon/common/icon-publisher.svg);"></span>
+                <span class="name">出版社一覽</span>								
+            </a>
+								        </li>
+        </ul>
+
+
+</div></div><!--Account slide menu / mobile --><!-- Search / mobile --><div class="mobileSearch">
+<div class="searchBox">
+	<div class="back">
+		<button id="backBtn" type="button" aria-label="back">
+			<svg viewbox="0 0 28 28"><path d="M205.71,780.109q2.06-2.06,4.121-4.121l.734-.734a1.433,1.433,0,0,0-2.025-2.026l-5.133,5.133-.734.735a1.454,1.454,0,0,0,0,2.025l5.132,5.133.735.734a1.432,1.432,0,1,0,2.025-2.025Z" transform="translate(-192.619 -766.111)"/></svg>
+		</button>
+	</div>
+	<div class="right">
+		<form id="searchFormMobile" class="head_search" action="/search2" method="get" autocomplete="off">
+			<input id="searchForm_rec_mobile" type="hidden" name="rec" value="yes">
+			<input id="searchForm_keyword_mobile" type="hidden" name="keyword" value="">
+			<input type="hidden" name="o" value="input">
+			<input id="head_text_search_mobile" class="head_text_search" data-gtm='search-input' autocomplete="off" placeholder="輸入書名/作者/出版社/標籤..."></input>
+		<button id="mobileSearchLoading" class="loadingBtn" type="button" aria-label="loading">
+			<svg viewbox="0 0 24 24">
+				<path d="M17.594,5.728a8.3,8.3,0,0,0-11.225.3c-.7.665.36,1.725,1.061,1.061a6.806,6.806,0,0,1,11.526,5.038.75.75,0,0,0,1.5,0A8.371,8.371,0,0,0,17.594,5.728Z"/>
+			</svg>
+		</button>
+		<button id="mobileSearchClean" class="cleanBtn" type="button" aria-label="clean">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+ 					 <path d="M17.657 16.247L13.415 12.004L16.427 8.99198L17.657 7.76102C17.8392 7.57242 17.94 7.31979 17.9377 7.05759C17.9354 6.7954 17.8302 6.54458 17.6448 6.35917C17.4594 6.17376 17.2086 6.0686 16.9464 6.06632C16.6842 6.06404 16.4316 6.16486 16.243 6.34702L12 10.59L8.988 7.57798L7.758 6.34702C7.5694 6.16486 7.3168 6.06404 7.0546 6.06632C6.79241 6.0686 6.54159 6.17376 6.35618 6.35917C6.17077 6.54458 6.06561 6.7954 6.06333 7.05759C6.06105 7.31979 6.16184 7.57242 6.344 7.76102L10.586 12.004L7.574 15.016L6.344 16.247C6.16184 16.4356 6.06105 16.6882 6.06333 16.9504C6.06561 17.2126 6.17077 17.4634 6.35618 17.6488C6.54159 17.8342 6.79241 17.9394 7.0546 17.9417C7.3168 17.944 7.5694 17.8431 7.758 17.661L12 13.418L15.013 16.43L16.243 17.661C16.4316 17.8431 16.6842 17.944 16.9464 17.9417C17.2086 17.9394 17.4594 17.8342 17.6448 17.6488C17.8302 17.4634 17.9354 17.2126 17.9377 16.9504C17.94 16.6882 17.8392 16.4356 17.657 16.247Z" fill="#333333"/>
+				</svg>
+		</button>
+			</form>
+</div></div><div id="mobileKeyword" class="mobileKeyword"></div><div class="hotBox show">
+<h5>熱門搜尋</h5>
+<ul></ul></div><div class="historyBox show">
+<div class="title">
+	<div class="left">
+		<h5>搜尋紀錄</h5>
+	</div>
+	<div class="right">
+	</div>
+</div>
+<ul></ul></div></div></header>
+			        <!-- container -->
+    <div class="container">
+      <!-- column 1 -->
+              <div class="main">
+          <body data-theme="light" class="relative flex flex-col items-center justify-center font-sans bg-my-neutral-white text-my-neutral-400 dark:bg-my-neutral-400 dark:text-my-neutral-white"><div class="h-5 w-full desktop:h-[82px]"></div><div class="flex w-full flex-col gap-6 px-4 pt-4 bigTablet:w-[calc(100vw-32px)] bigTablet:max-w-[calc(100vw-32px)] desktop:w-[980px] desktop:max-w-[980px]"><div class="flex min-h-[400px] flex-col items-center justify-center px-4 py-8"><div class="max-w-md text-center"><div class="mb-8"><div class="mb-4 text-6xl text-my-neutral-200">404</div><h1 class="mb-4 text-2xl font-bold text-my-neutral-400 dark:text-my-neutral-white">
+頁面不存在
+</h1><p class="mb-6 leading-relaxed text-my-neutral-300 dark:text-my-neutral-200">
+哎呀，這位客人找不到要看的書嗎？<br>讓亂丸君把你帶回首頁去。
+</p><div class="mb-6"><img src="https://static.myrenta.com/renta/pub/new_images/glassesrenta.jpg" alt="" class="mx-auto max-w-[200px] rounded-lg"></div></div><div class="flex flex-col gap-3 sm:flex-row sm:justify-center"><button onclick="window.history.back()" class="px-6 py-3 font-bold transition-colors rounded-lg text-my-neutral-white bg-primary-400 hover:bg-primary-500">
+返回上一頁
+</button><a href="/" class="px-6 py-3 font-bold transition-colors border rounded-lg border-primary-400 text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-400 dark:hover:text-my-neutral-white">
+回到首頁
+</a></div></div></div></div><footer id="footer" class="mt-[50px] flex w-screen flex-col items-center bg-[#f5f5f5] px-[32px] pb-20 text-sm font-semibold
+		bigTablet:pb-6 dark:bg-my-neutral-black [&_a]:inline-block hover:[&_a]:text-primary-400
+		[&_h2]:mb-[15px] [&_h2]:text-base dark:[&_h2]:text-primary-300"> <div class="navLinks dark:border-my-neutral-350 grid w-full max-w-[980px] grid-cols-2 gap-y-[20px] border-b
+			border-solid border-[#e7e7e7] px-[2.5%] py-[30px] desktop:grid-cols-4 desktop:gap-[41px]"> <div class="about"> <h2>關於我們</h2> <ul class="flex flex-col gap-[5px]"> <li> <a href="//tw.myrenta.com/about" gtm-name="footer-links" title="關於亂搭">關於亂搭</a> </li> <li> <a href="//tw.myrenta.com/contact-us" id="footeCooperate1" title="業務合作">業務合作</a> </li> <li> <a href="//tw.myrenta.com/term" gtm-name="footer-links" title="服務使用條款">服務使用條款</a> </li> <li> <a href="//tw.myrenta.com/privacy" gtm-name="footer-links" title="隱私權條款">隱私權條款</a> </li> <li> <a href="https://www.104.com.tw/company/1a2x6bj3ry" gtm-name="footer-links" target="_blank" title="徵才資訊" rel="noreferrer">徵才資訊</a> </li> </ul> </div> <div class="faq"> <h2>FAQ</h2> <ul class="flex flex-col gap-[5px]"> <li> <!--
+						客服中心＝support.myrenta.com/faq（本專案供應）。原本指 //myrenta.zendesk.com，
+						那個 host 的主機對應會 301 到 support.myrenta.com/hc，再被轉址表帶到 /faq——
+						能到，但多兩跳且依賴 Zendesk 端的設定沒被改掉。
+					--> <a href="https://support.myrenta.com/faq" gtm-name="footer-links" title="客服中心">客服中心</a> </li> <li> <a href="https://support.myrenta.com/faq/purchase" gtm-name="footer-links" title="如何儲值">如何儲值</a> </li> <li> <a href="//tw.myrenta.com/guide" gtm-name="footer-links" title="新手指南">新手指南</a> </li> </ul> </div> <div class="community"> <h2>追蹤亂搭</h2> <ul class="grid max-w-fit grid-cols-4 gap-[12px] max-smallMobileMax:grid-cols-2 desktop:mb-[3px]
+					desktop:gap-[8px] [&>li]:w-min [&_a]:cursor-pointer [&_a_:hover_.cls-2]:fill-primary-400
+					[&_svg]:w-[24px] desktop:[&_svg]:w-[24px] [&_svg_.cls-1]:fill-none
+					[&_svg_.cls-2]:fill-my-neutral-300 dark:[&_svg_.cls-2]:fill-my-neutral-white"> <li> <a class="fb" href="https://www.facebook.com/myrenta/" rel="noreferrer" target="_blank" title="facebook"> <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"> <rect class="cls-1" width="24" height="24"></rect> <path class="cls-2" d="M22,12a10,10,0,1,0-12,9.8V15H8V12h2V9.52A3.5,3.5,0,0,1,13.5,6H16V9H14a1,1,0,0,0-1,1v2h3v3H13v7A10,10,0,0,0,22,12Z"></path> </svg> </a> </li> <li> <a class="line" href="https://line.me/R/ti/p/%40dnd9448e" rel="noreferrer" target="_blank" title="line"> <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"> <rect class="cls-1" width="24" height="24"></rect> <path id="Path_2462" data-name="Path 2462" class="cls-2" d="M22,10.59c0-4.48-4.48-8.12-10-8.12S2,6.11,2,10.59c0,4,3.56,7.37,8.36,8,.33.07.77.22.88.5a2.1,2.1,0,0,1,0,.9s-.12.71-.15.86-.2,1,.87.53a32.18,32.18,0,0,0,7.86-5.8h0A7.25,7.25,0,0,0,22,10.59ZM8.45,13a.2.2,0,0,1-.19.19H5.45a.21.21,0,0,1-.13-.05h0A.24.24,0,0,1,5.27,13h0V8.62a.18.18,0,0,1,.19-.19h.7a.19.19,0,0,1,.2.19v3.46h1.9a.2.2,0,0,1,.2.2Zm1.69,0a.2.2,0,0,1-.19.19h-.7a.2.2,0,0,1-.2-.19V8.62a.19.19,0,0,1,.2-.19H10a.19.19,0,0,1,.19.19ZM15,13a.2.2,0,0,1-.19.19H14a.12.12,0,0,1-.05-.05l-2-2.7V13a.2.2,0,0,1-.19.2H11a.2.2,0,0,1-.19-.2V8.62A.19.19,0,0,1,11,8.43h.85v0l2,2.7V8.62a.19.19,0,0,1,.19-.19h.7a.19.19,0,0,1,.2.19Zm3.87-3.66a.19.19,0,0,1-.19.2H16.74v.73h1.91a.19.19,0,0,1,.19.2v.7a.18.18,0,0,1-.19.19H16.74v.74h1.91a.19.19,0,0,1,.19.19V13a.19.19,0,0,1-.19.19h-2.8a.24.24,0,0,1-.14-.05h0a.24.24,0,0,1-.05-.14h0V8.62h0a.19.19,0,0,1,.05-.13h0a.2.2,0,0,1,.14-.06h2.8a.19.19,0,0,1,.19.2Z"></path> </svg> </a> </li> <li> <a class="plurk" href="https://www.plurk.com/myrenta/" rel="noreferrer" target="_blank" title="plurk"> <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"> <rect class="cls-1" width="24" height="24"></rect> <g id="Group_927" data-name="Group 927"> <path id="Path_2579" data-name="Path 2579" class="cls-2" d="M21.6,8.84A1.72,1.72,0,0,1,20.55,9a8.24,8.24,0,0,0-14-2.21l-.21.27,0,0h0a2.08,2.08,0,0,1,.59-.36l0,0a1.34,1.34,0,0,1,.74-.07C8.81,6.85,9.43,8.75,9,10.85s-1.72,3.62-2.9,3.38c-.82-.16-1.37-1.14-1.47-2.44h0v.47c0,.12,0,.25,0,.37s0,.1,0,.16,0,.12,0,.18a8.11,8.11,0,0,0,.76,2.63.24.24,0,0,1-.06.3l-.23.18a.77.77,0,0,0-.26.67.53.53,0,0,0,0,.12v0A.37.37,0,0,0,5,17l0,0,.19-.14a.21.21,0,0,1,.26.34l-.2.15,0,0,1,1.18a.74.74,0,0,0,1,.1l.21-.17a.26.26,0,0,1,.31,0,8.22,8.22,0,0,0,9.88.27.24.24,0,0,1,.31,0l.13.13A.75.75,0,0,0,19,19l.05,0h0l-.18-.17a.22.22,0,0,1,0-.3.23.23,0,0,1,.31,0h0l.18.18,1-1.09a.73.73,0,0,0,0-1l-.21-.21a.25.25,0,0,1-.05-.29,8.17,8.17,0,0,0,1-4.72,5.83,5.83,0,0,0-.1-.73,4.08,4.08,0,0,0,.88-1.06C22.06,9.07,22.1,8.65,21.6,8.84Z"></path> <path id="Path_2580" data-name="Path 2580" class="cls-2" d="M5,11.34c.08,1,.51,1.77,1.15,1.9.91.18,1.91-1,2.23-2.62S8.18,7.53,7.27,7.35a1.29,1.29,0,0,0-1.06.35,3.55,3.55,0,0,0-.93,1.42h0C5.14,9.08,5.08,9,5,9a1.5,1.5,0,1,0-1.34,1.65L4,10.57a1,1,0,0,0,.33-.39,1.87,1.87,0,0,0,.63.68C4.93,11,4.94,11.18,5,11.34ZM6,8.56a.8.8,0,0,1,.69-.23c.59.12.89,1.07.69,2.13S6.54,12.28,6,12.16c-.4-.08-.67-.55-.74-1.17a1.46,1.46,0,0,0,.46.1,1,1,0,0,0,.93-.42c.28-.38.07-1.43-.3-1.56s-.47,0-.73,0A1.92,1.92,0,0,1,6,8.56Z"></path> </g> </svg> </a> </li> <li> <a class="threads" href="https://www.threads.net/@myrenta" rel="noreferrer" target="_blank" title="threads"> <svg viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="Group"> <path d="M8.8307 11.6431C8.8307 11.0088 9.10497 10 11.2352 10C11.8881 10 12.2905 10.0526 12.8307 10.1872C12.6581 12.672 11.5637 13 10.5 13C9.91806 13 8.8307 12.6627 8.8307 11.6431Z" class="cls-2"></path> <path d="M3.7375 20H17.2625C18.1211 20 18.9446 19.6589 19.5518 19.0518C20.1589 18.4446 20.5 17.6211 20.5 16.7625V3.2375C20.5 2.37886 20.1589 1.55539 19.5518 0.948242C18.9446 0.341093 18.1211 0 17.2625 0L3.7375 0C2.87886 0 2.05539 0.341093 1.44824 0.948242C0.841093 1.55539 0.5 2.37886 0.5 3.2375L0.5 16.7625C0.5 17.6211 0.841093 18.4446 1.44824 19.0518C2.05539 19.6589 2.87886 20 3.7375 20ZM7.8325 7.3875C8.54125 6.375 9.47625 5.98 10.77 5.98C11.6825 5.98 12.4587 6.2875 13.0138 6.86875C13.5675 7.45125 13.8837 8.28375 13.9563 9.3475C14.2629 9.47583 14.5454 9.62708 14.8038 9.80125C15.8438 10.5 16.4163 11.545 16.4163 12.7425C16.4163 15.2888 14.3288 17.5 10.5513 17.5C7.3075 17.5 3.9375 15.6125 3.9375 9.995C3.9375 4.4075 7.20125 2.5 10.5413 2.5C12.0837 2.5 15.7025 2.7275 17.0625 7.22125L15.7875 7.55125C14.735 4.35125 12.5287 3.84125 10.5075 3.84125C7.16375 3.84125 5.27375 5.87625 5.27375 10.2075C5.27375 14.0913 7.38625 16.1538 10.5513 16.1538C13.155 16.1538 15.0963 14.8012 15.0963 12.82C15.0963 11.4712 13.9637 10.8263 13.905 10.8263C13.6838 11.9825 13.0913 13.9287 10.4888 13.9287C8.9725 13.9287 7.66375 12.8812 7.66375 11.5087C7.66375 9.54875 9.52375 8.83875 10.9925 8.83875C11.5425 8.83875 12.205 8.87625 12.5512 8.94625C12.5512 8.34875 12.0463 7.32625 10.7688 7.32625C9.63 7.32625 9.31875 7.68625 8.95625 8.10625L8.92625 8.14C8.67375 7.97125 7.8325 7.3875 7.8325 7.3875Z" class="cls-2"></path> </g> </svg> </a> </li> <li> <a class="ig" href="https://www.instagram.com/myrenta/" rel="noreferrer" target="_blank" title="instagarm"> <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"> <rect class="cls-1" width="24" height="24"></rect> <path class="cls-2" d="M13.64,7.16A4.94,4.94,0,0,0,8.16,8.72a5.28,5.28,0,0,0-.45,5.93A5,5,0,0,0,13,17a5.13,5.13,0,0,0,4-4.94A.22.22,0,0,0,17,12,5.21,5.21,0,0,0,13.64,7.16Zm-.4,8.24A3.47,3.47,0,0,1,9.3,14.33,3.76,3.76,0,0,1,9,10.17,3.51,3.51,0,0,1,12.6,8.42a3.67,3.67,0,0,1,.64,7Z"></path> <path class="cls-2" d="M22,7.43a5.49,5.49,0,0,0-2-4.21A5.62,5.62,0,0,0,16.4,2H7.53A5.53,5.53,0,0,0,2,7.48v6.13C2,15.74,1.7,18,3.07,19.84A5.54,5.54,0,0,0,7.42,22h9.19a5.54,5.54,0,0,0,4.57-2.51,5.9,5.9,0,0,0,.86-3.3V7.43Zm-1.5,9.12a4,4,0,0,1-1.77,3.32,4,4,0,0,1-2.16.66H8.44a7.84,7.84,0,0,1-2-.14,4,4,0,0,1-2.87-3.24,11.86,11.86,0,0,1,0-1.79V8.71a15.45,15.45,0,0,1,0-1.8A4,4,0,0,1,6.26,3.65a7.19,7.19,0,0,1,2.12-.18h3.13c1.7,0,3.4,0,5.1,0a4,4,0,0,1,3.56,2.28,5.13,5.13,0,0,1,.37,2.32v8.48Z"></path> <ellipse class="cls-3" cx="17.29" cy="6.72" rx="1.2" ry="1.24"></ellipse> </svg> </a> </li> <li> <a class="youtube" href="https://www.youtube.com/channel/UCNCVEMmdXe5vVx3XRvI8GaA" rel="noreferrer" target="_blank" title="youtube"> <svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 24 24"> <rect class="cls-1" width="24" height="24"></rect> <path class="cls-2" d="M27.582,36.2a2.513,2.513,0,0,0-1.768-1.78C24.254,34,18,34,18,34s-6.254,0-7.814.421A2.513,2.513,0,0,0,8.418,36.2a28.292,28.292,0,0,0,0,9.69,2.513,2.513,0,0,0,1.768,1.78c1.56.421,7.814.421,7.814.421s6.254,0,7.814-.421a2.513,2.513,0,0,0,1.768-1.78,28.292,28.292,0,0,0,0-9.69ZM15.955,44.019V38.072l5.227,2.974Z" transform="translate(-6 -29.045)"></path> </svg> </a> </li> <li> <a class="twitter" href="https://twitter.com/Myrenta_tw" rel="noreferrer" target="_blank" title="twitter"> <svg viewBox="0 0 24 24" fill="none" xmlns="https://www.w3.org/2000/svg"> <rect class="cls-1" width="24" height="24"></rect> <path class="cls-2" d="M13.9027 10.6645L21.3482 2H19.5838L13.119 9.52322L7.95547 2H2L9.8082 13.3764L2 22.4625H3.76443L10.5915 14.5177L16.0445 22.4625H22L13.9023 10.6645H13.9027ZM11.4861 13.4767L10.695 12.3438L4.40018 3.32973H7.11025L12.1902 10.6044L12.9813 11.7372L19.5847 21.1932H16.8746L11.4861 13.4771V13.4767Z"></path> </svg> </a> </li> </ul> </div> <div class="pay"> <h2>支援付款方式</h2>  <picture> <source srcset="https://public.myrenta.com/images/pay_icon/pay_all_pc.png" media="(min-width:992px)"> <img loading="lazy" alt="支援的付款方式" class="w-full max-w-[clamp(175px,calc(175px+(100vw-992px)*0.5),225px)]" src="https://public.myrenta.com/images/pay_icon/pay_all_mobile.png"> </picture> </div> <div class="col-span-2 desktop:col-span-1 dark:col-span-1"> <h2>APP下載</h2> <ul class="flex flex-col gap-[6px] [&>*]:h-[44.5px] desktop:[&>*]:h-[35.6px] [&_a]:h-full [&_img]:h-full
+					[&_img]:object-contain">  <li> <a href="https://tw.myrenta.com/link/BfcY1t9"> <img loading="lazy" alt="app store badge" src="https://public.myrenta.com/images/app/Download_on_the_App_Store_Badge_CNTC.svg"> </a> </li> <li> <a href="https://tw.myrenta.com/link/rj5gfL9"> <img loading="lazy" alt="google play badge" src="https://public.myrenta.com/images/app/Google_Play_Badge_TW.png"> </a> </li> </ul> </div> </div> <div class="pt-[15px] text-center text-xs text-my-neutral-400 dark:text-my-neutral-white"> <div class="language"> <ul class="flex w-full items-center justify-center divide-x divide-solid divide-my-neutral-black
+					dark:divide-my-neutral-white dark:[&>*]:border-my-neutral-white [&_a]:block [&_a]:px-2"> <li> <a href="https://tw.myrenta.com/" gtm-name="footer-links" rel="noreferrer" target="_blank" title="繁體中文版">繁體中文版</a> </li> <li> <a href="https://renta.papy.co.jp/" gtm-name="footer-links" rel="noreferrer" target="_blank" title="日文版">日文版</a> </li> <li> <a href="https://www.ebookrenta.com/" gtm-name="footer-links" rel="noreferrer" target="_blank" title="英文版">英文版</a> </li> </ul> </div> <div class="copyright pt-[12px] font-bold">
+Renta！亂搭已依台灣網站內容分級規定處理，作品均來自出版社正版授權，未經許可不得轉載，違者必究！©<span>2027</span>Papyless Taiwan Co., Ltd. All rights reserved
+<div style="margin-top:10px"> <span>巴比樂視網路科技股份有限公司</span><span style="margin-left:10px">統一編號：24746802</span> </div> </div> </div> <div id="cooperateContainer" class="hidden"> <div class="box"> <div class="content"> <h3>聯絡亂搭</h3> <p>
+聯絡信箱<span><a href="/cdn-cgi/l/email-protection#6311060d1702231302131a4d000c0e4d1714" title="聯絡信箱"><span class="__cf_email__" data-cfemail="2351464d5742635342535a0d404c4e0d5754">[email&#160;protected]</span></a></span> </p> <p>服務時間<span>每周一至五 9:00-18:00 (固定假日為非上班時間)</span></p> </div> </div> </div> <div style="font-size:9px;" class="dark:border-my-neutral-350 mx-auto mt-4 flex w-full max-w-[980px] items-center justify-center
+		border-t border-solid border-[#e7e7e7] font-normal leading-tight tracking-wide
+		dark:text-my-neutral-white"> <img width="65" class="dark:invert" src="https://public.myrenta.com/cdn-cgi/image/format=auto/assets/20e6e0fe-2d38-4890-8287-15050a1598f8.png" alt="ABJ 認證標誌"> <div class="flex flex-col px-2 pb-1 pt-3" style="max-width:min(85vw,500px)"> <p>
+ABJ
+			標誌是用來表示「這家電子書店／電子書籍配信服務已從著作權人取得內容使用授權、屬於合法正版配信服務」的註冊商標（註冊編號第
+			13481000 號）。想了解 ABJ 標誌的詳細資訊，或查看展示此標誌的服務清單，請點此查看。
+</p> <a href="https://aebs.or.jp/">https://aebs.or.jp/</a> </div> </div> </footer><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+        </div>
+          </div>
+    <!--footer -->
+          <footer id="footer">
+  <div class="container">
+    <div class="navLinks">
+      <div class="about">
+        <h2>關於我們</h2>
+        <ul>
+          <li><a href="//tw.myrenta.com/about" gtm-name="footer-links" title="關於亂搭">關於亂搭</a></li>
+          <li><a href="//tw.myrenta.com/contact-us" id="footeCooperate1" title="業務合作">業務合作</a></li>
+          <li><a href="//tw.myrenta.com/term" gtm-name="footer-links" title="服務使用條款">服務使用條款</a></li>
+          <li><a href="//tw.myrenta.com/privacy" gtm-name="footer-links" title="隱私權條款">隱私權條款</a></li>
+          <li><a href="https://www.104.com.tw/company/1a2x6bj3ry" gtm-name="footer-links" target="_blank" title="徵才資訊" rel="noreferrer">徵才資訊</a></li>
+        </ul>
+      </div>
+      <div class="faq">
+        <h2>FAQ</h2>
+        <ul>
+          <li><a href="https://support.myrenta.com/faq" gtm-name="footer-links" title="客服中心">客服中心</a></li>
+          <li><a href="https://support.myrenta.com/faq/purchase" gtm-name="footer-links" title="如何儲值">如何儲值</a></li>
+          <li><a href="//tw.myrenta.com/guide" gtm-name="footer-links" title="新手指南">新手指南</a></li>
+        </ul>
+      </div>
+      <div class="community">
+        <h2>追蹤亂搭</h2>
+        <ul>
+          <li>
+            <a class="fb" href="https://www.facebook.com/myrenta/" rel="noreferrer" target="_blank" title="facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <rect class="cls-1" width="24" height="24" />
+                <path class="cls-2" d="M22,12a10,10,0,1,0-12,9.8V15H8V12h2V9.52A3.5,3.5,0,0,1,13.5,6H16V9H14a1,1,0,0,0-1,1v2h3v3H13v7A10,10,0,0,0,22,12Z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="line" href="https://line.me/R/ti/p/%40dnd9448e" rel="noreferrer" target="_blank" title="line">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <rect class="cls-1" width="24" height="24" />
+                <path id="Path_2462" data-name="Path 2462" class="cls-2" d="M22,10.59c0-4.48-4.48-8.12-10-8.12S2,6.11,2,10.59c0,4,3.56,7.37,8.36,8,.33.07.77.22.88.5a2.1,2.1,0,0,1,0,.9s-.12.71-.15.86-.2,1,.87.53a32.18,32.18,0,0,0,7.86-5.8h0A7.25,7.25,0,0,0,22,10.59ZM8.45,13a.2.2,0,0,1-.19.19H5.45a.21.21,0,0,1-.13-.05h0A.24.24,0,0,1,5.27,13h0V8.62a.18.18,0,0,1,.19-.19h.7a.19.19,0,0,1,.2.19v3.46h1.9a.2.2,0,0,1,.2.2Zm1.69,0a.2.2,0,0,1-.19.19h-.7a.2.2,0,0,1-.2-.19V8.62a.19.19,0,0,1,.2-.19H10a.19.19,0,0,1,.19.19ZM15,13a.2.2,0,0,1-.19.19H14a.12.12,0,0,1-.05-.05l-2-2.7V13a.2.2,0,0,1-.19.2H11a.2.2,0,0,1-.19-.2V8.62A.19.19,0,0,1,11,8.43h.85v0l2,2.7V8.62a.19.19,0,0,1,.19-.19h.7a.19.19,0,0,1,.2.19Zm3.87-3.66a.19.19,0,0,1-.19.2H16.74v.73h1.91a.19.19,0,0,1,.19.2v.7a.18.18,0,0,1-.19.19H16.74v.74h1.91a.19.19,0,0,1,.19.19V13a.19.19,0,0,1-.19.19h-2.8a.24.24,0,0,1-.14-.05h0a.24.24,0,0,1-.05-.14h0V8.62h0a.19.19,0,0,1,.05-.13h0a.2.2,0,0,1,.14-.06h2.8a.19.19,0,0,1,.19.2Z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="plurk" href="https://www.plurk.com/myrenta/" rel="noreferrer" target="_blank" title="plurk">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <rect class="cls-1" width="24" height="24" />
+                <g id="Group_927" data-name="Group 927">
+                  <path id="Path_2579" data-name="Path 2579" class="cls-2" d="M21.6,8.84A1.72,1.72,0,0,1,20.55,9a8.24,8.24,0,0,0-14-2.21l-.21.27,0,0h0a2.08,2.08,0,0,1,.59-.36l0,0a1.34,1.34,0,0,1,.74-.07C8.81,6.85,9.43,8.75,9,10.85s-1.72,3.62-2.9,3.38c-.82-.16-1.37-1.14-1.47-2.44h0v.47c0,.12,0,.25,0,.37s0,.1,0,.16,0,.12,0,.18a8.11,8.11,0,0,0,.76,2.63.24.24,0,0,1-.06.3l-.23.18a.77.77,0,0,0-.26.67.53.53,0,0,0,0,.12v0A.37.37,0,0,0,5,17l0,0,.19-.14a.21.21,0,0,1,.26.34l-.2.15,0,0,1,1.18a.74.74,0,0,0,1,.1l.21-.17a.26.26,0,0,1,.31,0,8.22,8.22,0,0,0,9.88.27.24.24,0,0,1,.31,0l.13.13A.75.75,0,0,0,19,19l.05,0h0l-.18-.17a.22.22,0,0,1,0-.3.23.23,0,0,1,.31,0h0l.18.18,1-1.09a.73.73,0,0,0,0-1l-.21-.21a.25.25,0,0,1-.05-.29,8.17,8.17,0,0,0,1-4.72,5.83,5.83,0,0,0-.1-.73,4.08,4.08,0,0,0,.88-1.06C22.06,9.07,22.1,8.65,21.6,8.84Z" />
+                  <path id="Path_2580" data-name="Path 2580" class="cls-2" d="M5,11.34c.08,1,.51,1.77,1.15,1.9.91.18,1.91-1,2.23-2.62S8.18,7.53,7.27,7.35a1.29,1.29,0,0,0-1.06.35,3.55,3.55,0,0,0-.93,1.42h0C5.14,9.08,5.08,9,5,9a1.5,1.5,0,1,0-1.34,1.65L4,10.57a1,1,0,0,0,.33-.39,1.87,1.87,0,0,0,.63.68C4.93,11,4.94,11.18,5,11.34ZM6,8.56a.8.8,0,0,1,.69-.23c.59.12.89,1.07.69,2.13S6.54,12.28,6,12.16c-.4-.08-.67-.55-.74-1.17a1.46,1.46,0,0,0,.46.1,1,1,0,0,0,.93-.42c.28-.38.07-1.43-.3-1.56s-.47,0-.73,0A1.92,1.92,0,0,1,6,8.56Z" />
+                </g>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="ig" href="https://www.instagram.com/myrenta/" rel="noreferrer" target="_blank" title="instagarm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <rect class="cls-1" width="24" height="24" />
+                <path class="cls-2" d="M13.64,7.16A4.94,4.94,0,0,0,8.16,8.72a5.28,5.28,0,0,0-.45,5.93A5,5,0,0,0,13,17a5.13,5.13,0,0,0,4-4.94A.22.22,0,0,0,17,12,5.21,5.21,0,0,0,13.64,7.16Zm-.4,8.24A3.47,3.47,0,0,1,9.3,14.33,3.76,3.76,0,0,1,9,10.17,3.51,3.51,0,0,1,12.6,8.42a3.67,3.67,0,0,1,.64,7Z" />
+                <path class="cls-2" d="M22,7.43a5.49,5.49,0,0,0-2-4.21A5.62,5.62,0,0,0,16.4,2H7.53A5.53,5.53,0,0,0,2,7.48v6.13C2,15.74,1.7,18,3.07,19.84A5.54,5.54,0,0,0,7.42,22h9.19a5.54,5.54,0,0,0,4.57-2.51,5.9,5.9,0,0,0,.86-3.3V7.43Zm-1.5,9.12a4,4,0,0,1-1.77,3.32,4,4,0,0,1-2.16.66H8.44a7.84,7.84,0,0,1-2-.14,4,4,0,0,1-2.87-3.24,11.86,11.86,0,0,1,0-1.79V8.71a15.45,15.45,0,0,1,0-1.8A4,4,0,0,1,6.26,3.65a7.19,7.19,0,0,1,2.12-.18h3.13c1.7,0,3.4,0,5.1,0a4,4,0,0,1,3.56,2.28,5.13,5.13,0,0,1,.37,2.32v8.48Z" />
+                <ellipse class="cls-3" cx="17.29" cy="6.72" rx="1.2" ry="1.24" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="youtube" href="https://www.youtube.com/channel/UCNCVEMmdXe5vVx3XRvI8GaA" rel="noreferrer" target="_blank" title="youtube">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <rect class="cls-1" width="24" height="24" />
+                <path class="cls-2" d="M27.582,36.2a2.513,2.513,0,0,0-1.768-1.78C24.254,34,18,34,18,34s-6.254,0-7.814.421A2.513,2.513,0,0,0,8.418,36.2a28.292,28.292,0,0,0,0,9.69,2.513,2.513,0,0,0,1.768,1.78c1.56.421,7.814.421,7.814.421s6.254,0,7.814-.421a2.513,2.513,0,0,0,1.768-1.78,28.292,28.292,0,0,0,0-9.69ZM15.955,44.019V38.072l5.227,2.974Z" transform="translate(-6 -29.045)" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="twitter" href="https://twitter.com/Myrenta_tw" rel="noreferrer" target="_blank" title="twitter">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect class="cls-1" width="24" height="24" />
+              <path class="cls-2" d="M13.9027 10.6645L21.3482 2H19.5838L13.119 9.52322L7.95547 2H2L9.8082 13.3764L2 22.4625H3.76443L10.5915 14.5177L16.0445 22.4625H22L13.9023 10.6645H13.9027ZM11.4861 13.4767L10.695 12.3438L4.40018 3.32973H7.11025L12.1902 10.6044L12.9813 11.7372L19.5847 21.1932H16.8746L11.4861 13.4771V13.4767Z"/>
+              </svg>
+
+            </a>
+          </li>
+        </ul>
+        <h3 style="
+            color: var(--theme-ui-colors-secondary);
+            font-size: 1.15em;
+            font-weight: 600;
+            margin: 15px 0;
+            ">APP下載</h3>
+        <style>
+        .app-badge{
+        max-width:109px;    
+        }
+        </style>
+            <ul style="display: flex; flex-direction: column;gap: 6px;">
+                <li>
+                    <a href="https://tw.myrenta.com/link/BfcY1t9">
+                    <img class="app-badge" loading="lazy"  alt="app store badge" src="https://public.myrenta.com/images/app/Download_on_the_App_Store_Badge_CNTC.svg" >
+                    </a>
+                </li>
+                <li>    
+                    <a href="https://tw.myrenta.com/link/rj5gfL9">
+                    <img class="app-badge" loading="lazy" alt="google play badge" src="https://public.myrenta.com/images/app/Google_Play_Badge_TW.png">
+                    </a>
+                </li>
+            </ul>
+      </div>
+      <div class="pay">
+        <h2>支援付款方式</h2>
+        <picture>
+          <source srcset="https://public.myrenta.com/images/pay_icon/pay_all_pc.png" media="(min-width:992px)" />
+        <img loading="lazy" style="width:100%; max-width:clamp(175px, calc(175px + (100vw - 992px) * 0.5), 225px);" src="https://public.myrenta.com/images/pay_icon/pay_all_mobile.png" /></picture>
+  <!--      <ul>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_mscard.png" alt="mscard">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_card-visa.png" alt="visa">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_card-jcb.png" alt="jcb">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_linepay.png" alt="linepay">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_applepay.png" alt="applepay">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_easywallet.png" alt="easywallet">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_taiwanpay.png" alt="taiwanpay">
+          </li>
+          <li>
+            <img loading="lazy" style="height:30px;" src="https://public.myrenta.com/images/pay_icon/pay_mycard.png" alt="mycard">
+          </li>
+          <li>
+            <img loading="lazy" src="https://public.myrenta.com/images/pay_icon/pay_paypal.png" alt="paypal">
+          </li>
+        </ul> --!>
+      </div>
+    </div>
+    <div class="language">
+      <ul>
+        <!--<li><a href="//tw.myrenta.com/?rct=2" gtm-name="footer-links">手機版</a></li>-->
+        <li><a href="https://renta.papy.co.jp/" gtm-name="footer-links" rel="noreferrer" target="_blank" title="日文版">日文版</a></li>
+        <li><a href="https://www.ebookrenta.com/" gtm-name="footer-links" rel="noreferrer" target="_blank" title="英文版">英文版</a></li>
+      </ul>
+    </div>
+    <div style="padding:12px 0 0 0" class="copyright">
+     Renta！亂搭已依台灣網站內容分級規定處理，作品均來自出版社正版授權，未經許可不得轉載，違者必究！©<span>2025</span>Papyless Taiwan Co., Ltd. All rights reserved
+      <div style="margin-top:10px"><span>巴比樂視網路科技股份有限公司</span><span style="margin-left:10px">統一編號：24746802</span></div>
+    </div>
+<div style="font-family:'Noto Sans TC', Roboto, Helvetica, Arial, sans-serif, 'Microsoft JhengHei', '微軟正黑體','Microsoft JhengHei-Bold', 'PingFang TC', '-apple-system','蘋果儷中黑', LiHei Pro, Helvetica Neue, Arial, sans-serif; font-size:9px;margin:1rem auto 0 auto;display:flex;width:100%;max-width:980px;align-items:center;justify-content:center;border-top:1px solid #e7e7e7;font-weight:400;line-height:1.2;letter-spacing:0.02em;color:#000;padding-bottom: 66px;">
+  <img width="65" src="https://public.myrenta.com/cdn-cgi/image/format=auto/assets/20e6e0fe-2d38-4890-8287-15050a1598f8.png" >
+  <div style="display:flex; flex-direction:column; padding:0.75rem 0.5rem 0.25rem 0.5rem; max-width:min(85vw,500px);">
+    <p >
+      ABJ 標誌是用來表示「這家電子書店／電子書籍配信服務已從著作權人取得內容使用授權、屬於合法正版配信服務」的註冊商標（註冊編號第 13481000 號）。想了解 ABJ 標誌的詳細資訊，或查看展示此標誌的服務清單，請點此查看。
+    </p>
+    <a href="https://aebs.or.jp/" style="color:#0645ad; text-decoration:underline;">https://aebs.or.jp/</a>
+  </div>
+</div>
+  </div>
+  <div id="cooperateContainer">
+    <div class="box">
+      <div class="content">
+        <h3>聯絡亂搭</h3>
+        <p>聯絡信箱<span><a href="mailto:renta@papy.com.tw" title="聯絡信箱">renta@papy.com.tw</a></span></p>
+        <p>服務時間<span>每周一至五 9:00-18:00 (固定假日為非上班時間)</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+      
+      <!-- r18 gate -->
+      <div class="box text-center r18-popup">
+  <span class="r18-title">敬告啟示</span>
+  <p>本網站已依照台灣網站內容分級規定處理，<br>作品內含有成年者才可觀看之限制級內容。</p>
+  <img src="https://public.myrenta.com/images/stop.png" alt="年齡認證" title="年齡認證"/>
+  <div class="btn-block">
+    <a class="btn btn-r r18-btn r18-n" href="javascript:;">未滿18歲<span class="lg">我要離開</span></a>
+    <a class="btn btn-g r18-btn r18-y" href="javascript:;">已滿18歲<span class="lg">我要進入</span></a>
+  </div>
+  <div class="mask"></div>
+</div>
+<div class="r18-bgc"></div>  
+      <!-- goTop -->
+      <a id="goTop" href="javascript: void(0);" title="返回頂部"></a>
+         <!-- 嵌入 js -->
+      </body>
+</html>

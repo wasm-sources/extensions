@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="uk">
+	<head>
+		
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EETEJTTWTZ"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EETEJTTWTZ');
+</script>
+
+
+<meta name="csrf-token" content="L8GUuhIb1UCVL4VAmlG8hdILoEDx69w1FU4XTj6SFQ8">
+<meta name="reader-user" content="0">
+
+
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"app/chapter-list":"/static/js/modules/chapter-list.js?v=7e7750d260","app/cover-card":"/static/js/modules/cover-card.js?v=5689ee1540","app/dialog":"/static/js/modules/dialog.js?v=22ec67bb90","app/reader-progress":"/static/js/modules/reader-progress.js?v=d5532bb94c","app/relative-date":"/static/js/modules/relative-date.js?v=55f90301a2","htm/preact":"https://esm.sh/htm@3.1.1/preact?external=preact","preact":"https://esm.sh/preact@11.1.1","preact/hooks":"https://esm.sh/preact@11.1.1/hooks?external=preact"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — UAManga</title>
+<meta name="description" content="Каталог манхви, маньхви, манґи та вебтунів українською.">
+
+
+	<link rel="canonical" href="https://uamanga.com/catalog">
+	<meta property="og:url" content="https://uamanga.com/catalog">
+
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="UAManga">
+<meta property="og:title" content="Каталог — UAManga">
+<meta property="og:description" content="Каталог манхви, маньхви, манґи та вебтунів українською.">
+<meta property="og:type" content="website">
+
+	<meta property="og:image" content="https://uamanga.com/static/img/home-social.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://uamanga.com/static/img/home-social.png">
+
+<meta name="twitter:title" content="Каталог — UAManga">
+<meta name="twitter:description" content="Каталог манхви, маньхви, манґи та вебтунів українською.">
+<meta name="theme-color" content="#0f1117">
+<link rel="icon" type="image/svg+xml" href="/static/img/icons/icon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/static/img/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/css/app.css?v=0456332fdd">
+
+		<script type="module" src="/static/js/catalog.js?v=a5b18b8ffa"></script>
+	</head>
+	<body>
+		
+<div class="site-content">
+<header class="site-header">
+	<div class="site-header__inner container">
+		<button class="site-header__toggle" type="button" aria-label="Основне меню" aria-expanded="false" aria-controls="site-nav">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+		</button>
+		<a class="brand" href="/" aria-label="UAManga — на головну">
+			<img width="30" height="30" src="/static/img/icons/icon.svg" alt="UAManga"/>
+			<span>UA<b class="brand__accent">Manga</b></span>
+		</a>
+		<nav class="site-nav" id="site-nav" aria-label="Основна навігація">
+			<a class="site-nav__link" href="/" >Головна</a>
+			<a class="site-nav__link is-active" href="/catalog" aria-current="page">Каталог</a>
+			<a class="site-nav__link" href="/requests" >Не знайшлось?</a>
+		</nav>
+		<button class="site-header__toggle site-header__toggle--search" type="button" aria-label="Відкрити пошук" aria-expanded="false" aria-controls="site-search">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+		</button>
+		<form class="site-search" id="site-search" action="/catalog" method="get" role="search">
+			<svg class="site-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+			<input class="site-search__input" type="search" name="q" placeholder="Пошук…" aria-label="Пошук" autocomplete="off">
+			<button class="site-search__submit" type="submit" aria-label="Знайти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></button>
+		</form>
+
+		<div class="header-account">
+			<a class="btn btn--primary header-account__login" href="/auth/login"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons/account.svg#login"></use></svg>Увійти</a>
+			
+		</div>
+
+	</div>
+</header>
+
+
+		<main class="page container catalog-page" id="main">
+			
+				<h1 class="sr-only">Каталог</h1>
+			
+
+			
+
+			<div id="catalog"></div>
+			<script type="application/json" id="catalog-data">{"genres":[{"id":2,"slug":"action","name_uk":"Бойовик"},{"id":5,"slug":"drama","name_uk":"Драма"},{"id":16,"slug":"ecchi","name_uk":"Еччі"},{"id":7,"slug":"horror","name_uk":"Жахи"},{"id":11,"slug":"mystery","name_uk":"Загадкове"},{"id":6,"slug":"comedy","name_uk":"Комедія"},{"id":18,"slug":"music","name_uk":"Музика"},{"id":10,"slug":"supernatural","name_uk":"Надприродне"},{"id":14,"slug":"sci-fi","name_uk":"Наукова фантастика"},{"id":15,"slug":"slice-of-life","name_uk":"Повсякденність"},{"id":9,"slug":"adventure","name_uk":"Пригоди"},{"id":12,"slug":"psychological","name_uk":"Психологічне"},{"id":3,"slug":"romance","name_uk":"Романтика"},{"id":17,"slug":"sports","name_uk":"Спорт"},{"id":13,"slug":"thriller","name_uk":"Трилер"},{"id":1,"slug":"fantasy","name_uk":"Фентезі"},{"id":22,"slug":"hentai","name_uk":"Хентай"},{"id":21,"slug":"girls-love","name_uk":"Юрі"},{"id":20,"slug":"boys-love","name_uk":"Яой"}],"tags":[{"id":337,"slug":"dancing","name_uk":"Dancing"},{"id":335,"slug":"milf","name_uk":"MILF"},{"id":125,"slug":"pov","name_uk":"POV"},{"id":336,"slug":"swimming","name_uk":"Swimming"},{"id":210,"slug":"aviation","name_uk":"Авіація"},{"id":213,"slug":"agender","name_uk":"Агендерність"},{"id":159,"slug":"gambling","name_uk":"Азартні ігри"},{"id":223,"slug":"acrobatics","name_uk":"Акробатика"},{"id":204,"slug":"outdoor-activities","name_uk":"Активний відпочинок"},{"id":231,"slug":"acting","name_uk":"Акторство"},{"id":164,"slug":"alchemy","name_uk":"Алхімія"},{"id":104,"slug":"alternate-universe","name_uk":"Альтернативний всесвіт"},{"id":79,"slug":"amnesia","name_uk":"Амнезія"},{"id":316,"slug":"anal-sex","name_uk":"Анальний секс"},{"id":12,"slug":"anachronism","name_uk":"Анахронізм"},{"id":132,"slug":"ensemble-cast","name_uk":"Ансамблевий склад"},{"id":15,"slug":"anti-hero","name_uk":"Антигерой"},{"id":162,"slug":"dystopian","name_uk":"Антиутопія"},{"id":333,"slug":"anthology","name_uk":"Антологія"},{"id":103,"slug":"anthropomorphism","name_uk":"Антропоморфізм"},{"id":252,"slug":"aromantic","name_uk":"Аромантичність"},{"id":215,"slug":"asexual","name_uk":"Асексуальність"},{"id":126,"slug":"astronomy","name_uk":"Астрономія"},{"id":203,"slug":"achromatic","name_uk":"Ахроматичний"},{"id":216,"slug":"achronological-order","name_uk":"Ахронологічний порядок"},{"id":331,"slug":"ashikoki","name_uk":"Ашікокі"},{"id":259,"slug":"badminton","name_uk":"Бадмінтон"},{"id":112,"slug":"gangs","name_uk":"Банди"},{"id":272,"slug":"bar","name_uk":"Бар"},{"id":222,"slug":"basketball","name_uk":"Баскетбол"},{"id":188,"slug":"parenthood","name_uk":"Батьківство"},{"id":322,"slug":"homeless","name_uk":"Безхатько"},{"id":273,"slug":"baseball","name_uk":"Бейсбол"},{"id":309,"slug":"poverty","name_uk":"Бідність"},{"id":267,"slug":"biographical","name_uk":"Біографічний"},{"id":138,"slug":"bisexual","name_uk":"Бісексуальність"},{"id":167,"slug":"twins","name_uk":"Близнюки"},{"id":65,"slug":"gods","name_uk":"Боги"},{"id":131,"slug":"body-horror","name_uk":"Боді-горор"},{"id":3,"slug":"martial-arts","name_uk":"Бойові мистецтва"},{"id":308,"slug":"boxing","name_uk":"Бокс"},{"id":268,"slug":"wrestling","name_uk":"Боротьба"},{"id":318,"slug":"boobjob","name_uk":"Бубджоб"},{"id":51,"slug":"bullying","name_uk":"Булінг"},{"id":254,"slug":"prison","name_uk":"В'язниця"},{"id":195,"slug":"pregnancy","name_uk":"Вагітність"},{"id":100,"slug":"vampire","name_uk":"Вампір"},{"id":74,"slug":"assassins","name_uk":"Вбивці"},{"id":276,"slug":"large-breasts","name_uk":"Великі груди"},{"id":295,"slug":"cycling","name_uk":"Велоспорт"},{"id":307,"slug":"veterinarian","name_uk":"Ветеринар"},{"id":288,"slug":"exiled","name_uk":"Вигнанець"},{"id":70,"slug":"survival","name_uk":"Виживання"},{"id":71,"slug":"video-games","name_uk":"Відеоігри"},{"id":142,"slug":"estranged-family","name_uk":"Відчужена сім'я"},{"id":228,"slug":"witch","name_uk":"Відьма"},{"id":107,"slug":"war","name_uk":"Війна"},{"id":34,"slug":"military","name_uk":"Військові"},{"id":263,"slug":"vikings","name_uk":"Вікінги"},{"id":60,"slug":"age-regression","name_uk":"Вікова регресія"},{"id":143,"slug":"virtual-world","name_uk":"Віртуальний світ"},{"id":296,"slug":"vtuber","name_uk":"Вітубер"},{"id":280,"slug":"watersports","name_uk":"Водні види спорту"},{"id":170,"slug":"spearplay","name_uk":"Володіння списом"},{"id":248,"slug":"vore","name_uk":"Вор"},{"id":255,"slug":"fugitive","name_uk":"Втікач"},{"id":101,"slug":"teacher","name_uk":"Вчитель"},{"id":91,"slug":"female-harem","name_uk":"Гарем"},{"id":277,"slug":"mixed-gender-harem","name_uk":"Гарем з обома статями"},{"id":139,"slug":"gender-bending","name_uk":"Гендерна інтрига"},{"id":35,"slug":"heterosexual","name_uk":"Гетеросексуальність"},{"id":328,"slug":"hypersexuality","name_uk":"Гіперсексуальність"},{"id":64,"slug":"goblin","name_uk":"Гоблін"},{"id":85,"slug":"female-protagonist","name_uk":"Головна героїня"},{"id":8,"slug":"male-protagonist","name_uk":"Головний герой"},{"id":285,"slug":"group-sex","name_uk":"Груповий секс"},{"id":236,"slug":"gyaru","name_uk":"Гяру"},{"id":28,"slug":"butler","name_uk":"Дворецький"},{"id":17,"slug":"demons","name_uk":"Демони"},{"id":66,"slug":"denpa","name_uk":"Денпа"},{"id":173,"slug":"detective","name_uk":"Детектив"},{"id":303,"slug":"defloration","name_uk":"Дефлорація"},{"id":251,"slug":"josei","name_uk":"Дзьосей"},{"id":321,"slug":"judo","name_uk":"Дзюдо"},{"id":266,"slug":"wilderness","name_uk":"Дика природа"},{"id":98,"slug":"dinosaurs","name_uk":"Динозаври"},{"id":174,"slug":"dissociative-identities","name_uk":"Дисоціативні ідентичності"},{"id":117,"slug":"monster-girl","name_uk":"Дівчина-монстр"},{"id":2,"slug":"long-strip","name_uk":"Довга стрічка"},{"id":211,"slug":"augmented-reality","name_uk":"Доповнена реальність"},{"id":10,"slug":"coming-of-age","name_uk":"Дорослішання"},{"id":24,"slug":"dragons","name_uk":"Дракони"},{"id":109,"slug":"dullahan","name_uk":"Дуллахан"},{"id":237,"slug":"exorcism","name_uk":"Екзорцизм"},{"id":279,"slug":"eco-horror","name_uk":"Еко-горор"},{"id":13,"slug":"economics","name_uk":"Економіка"},{"id":327,"slug":"exhibitionism","name_uk":"Ексгібіціонізм"},{"id":156,"slug":"human-experimentation","name_uk":"Експерименти над людьми"},{"id":33,"slug":"elf","name_uk":"Ельф"},{"id":206,"slug":"episodic","name_uk":"Епізодичний"},{"id":145,"slug":"lost-civilization","name_uk":"Загублена цивілізація"},{"id":155,"slug":"tanned-skin","name_uk":"Засмагла шкіра"},{"id":99,"slug":"guns","name_uk":"Зброя"},{"id":27,"slug":"reverse-isekai","name_uk":"Зворотний ісекай"},{"id":196,"slug":"rape","name_uk":"Зґвалтування"},{"id":192,"slug":"criminal-organization","name_uk":"Злочинна організація"},{"id":49,"slug":"shapeshifting","name_uk":"Зміна форми"},{"id":122,"slug":"conspiracy","name_uk":"Змова"},{"id":20,"slug":"found-family","name_uk":"Знайдена сім'я"},{"id":32,"slug":"zombie","name_uk":"Зомбі"},{"id":298,"slug":"zoophilia","name_uk":"Зоофілія"},{"id":271,"slug":"cheating","name_uk":"Зрада"},{"id":185,"slug":"idol","name_uk":"Ідол"},{"id":76,"slug":"disability","name_uk":"Інвалідність"},{"id":50,"slug":"foreign","name_uk":"Іноземне"},{"id":111,"slug":"incest","name_uk":"Інцест"},{"id":9,"slug":"isekai","name_uk":"Ісекай"},{"id":128,"slug":"historical","name_uk":"Історичний"},{"id":205,"slug":"iyashikei","name_uk":"Іяшікей"},{"id":183,"slug":"food","name_uk":"Їжа"},{"id":157,"slug":"youkai","name_uk":"Йокай"},{"id":149,"slug":"4-koma","name_uk":"Йонкома"},{"id":293,"slug":"fairy-tale","name_uk":"Казка"},{"id":166,"slug":"kaiju","name_uk":"Кайдзю"},{"id":165,"slug":"calligraphy","name_uk":"Каліграфія"},{"id":169,"slug":"cannibalism","name_uk":"Канібалізм"},{"id":257,"slug":"card-battle","name_uk":"Карткова битва"},{"id":89,"slug":"torture","name_uk":"Катування"},{"id":161,"slug":"kemonomimi","name_uk":"Кемономімі"},{"id":97,"slug":"camping","name_uk":"Кемпінг"},{"id":290,"slug":"centaur","name_uk":"Кентавр"},{"id":110,"slug":"cyberpunk","name_uk":"Кіберпанк"},{"id":144,"slug":"e-sports","name_uk":"Кіберспорт"},{"id":90,"slug":"cyborg","name_uk":"Кіборг"},{"id":282,"slug":"classic-literature","name_uk":"Класична література"},{"id":82,"slug":"classical-music","name_uk":"Класична музика"},{"id":41,"slug":"class-struggle","name_uk":"Класова боротьба"},{"id":289,"slug":"clone","name_uk":"Клон"},{"id":95,"slug":"college","name_uk":"Коледж"},{"id":324,"slug":"konbini","name_uk":"Конбіні"},{"id":176,"slug":"ships","name_uk":"Кораблі"},{"id":265,"slug":"indigenous-cultures","name_uk":"Корінні культури"},{"id":129,"slug":"battle-royale","name_uk":"Королівська битва"},{"id":334,"slug":"short-form-chapter","name_uk":"Короткий розділ"},{"id":274,"slug":"space-opera","name_uk":"Космічна опера"},{"id":127,"slug":"cosmic-horror","name_uk":"Космічний горор"},{"id":214,"slug":"space","name_uk":"Космос"},{"id":73,"slug":"gore","name_uk":"Криваві сцени"},{"id":75,"slug":"crime","name_uk":"Кримінал"},{"id":40,"slug":"crossdressing","name_uk":"Кросдресинг"},{"id":133,"slug":"crossover","name_uk":"Кросовер"},{"id":102,"slug":"kuudere","name_uk":"Кудере"},{"id":30,"slug":"cult","name_uk":"Культ"},{"id":44,"slug":"cultivation","name_uk":"Культивація"},{"id":310,"slug":"cunnilingus","name_uk":"Кунілінгус"},{"id":317,"slug":"lactation","name_uk":"Лактація"},{"id":123,"slug":"lgbtq-themes","name_uk":"ЛГБТК+ теми"},{"id":258,"slug":"athletics","name_uk":"Легка атлетика"},{"id":67,"slug":"villainess","name_uk":"Лиходійка"},{"id":146,"slug":"love-triangle","name_uk":"Любовний трикутник"},{"id":246,"slug":"human-pet","name_uk":"Людина-улюбленець"},{"id":7,"slug":"magic","name_uk":"Магія"},{"id":302,"slug":"masochism","name_uk":"Мазохізм"},{"id":305,"slug":"makeup","name_uk":"Макіяж"},{"id":218,"slug":"drawing","name_uk":"Малювання"},{"id":61,"slug":"memory-manipulation","name_uk":"Маніпуляція пам'яттю"},{"id":52,"slug":"time-manipulation","name_uk":"Маніпуляція часом"},{"id":286,"slug":"masturbation","name_uk":"Мастурбація"},{"id":311,"slug":"handjob","name_uk":"Мастурбація"},{"id":291,"slug":"matriarchy","name_uk":"Матріархат"},{"id":113,"slug":"mafia","name_uk":"Мафія"},{"id":92,"slug":"medicine","name_uk":"Медицина"},{"id":124,"slug":"meta","name_uk":"Мета"},{"id":207,"slug":"cute-girls-doing-cute-things","name_uk":"Милі дівчата роблять милі речі"},{"id":297,"slug":"cute-boys-doing-cute-things","name_uk":"Милі хлопці роблять милі речі"},{"id":193,"slug":"interspecies","name_uk":"Міжвидові"},{"id":323,"slug":"shrine-maiden","name_uk":"Міко"},{"id":83,"slug":"urban","name_uk":"Місто"},{"id":42,"slug":"urban-fantasy","name_uk":"Міське фентезі"},{"id":148,"slug":"mythology","name_uk":"Міфологія"},{"id":177,"slug":"language-barrier","name_uk":"Мовний бар'єр"},{"id":168,"slug":"fashion","name_uk":"Мода"},{"id":306,"slug":"modeling","name_uk":"Моделінг"},{"id":220,"slug":"mopeds","name_uk":"Мопеди"},{"id":152,"slug":"motorcycles","name_uk":"Мотоцикли"},{"id":80,"slug":"band","name_uk":"Музичний гурт"},{"id":332,"slug":"musical-theater","name_uk":"Музичний театр"},{"id":229,"slug":"environmental","name_uk":"Навколишнє середовище"},{"id":118,"slug":"nudity","name_uk":"Нагота"},{"id":320,"slug":"nakadashi","name_uk":"Накадаші"},{"id":233,"slug":"drugs","name_uk":"Наркотики"},{"id":163,"slug":"nekomimi","name_uk":"Некомімі"},{"id":31,"slug":"necromancy","name_uk":"Некромантія"},{"id":93,"slug":"unrequited-love","name_uk":"Нерозділене кохання"},{"id":270,"slug":"netorare","name_uk":"Неттораре"},{"id":243,"slug":"ninja","name_uk":"Ніндзя"},{"id":77,"slug":"noir","name_uk":"Нуар"},{"id":47,"slug":"body-swapping","name_uk":"Обмін тілами"},{"id":154,"slug":"body-image","name_uk":"Образ тіла"},{"id":69,"slug":"ojou-sama","name_uk":"Оджо-сама"},{"id":241,"slug":"oiran","name_uk":"Ойран"},{"id":300,"slug":"omegaverse","name_uk":"Омегаверс"},{"id":230,"slug":"educational","name_uk":"Освітній"},{"id":190,"slug":"office","name_uk":"Офіс"},{"id":189,"slug":"office-lady","name_uk":"Офісна працівниця"},{"id":294,"slug":"pandemic","name_uk":"Пандемія"},{"id":19,"slug":"parody","name_uk":"Пародія"},{"id":181,"slug":"primarily-child-cast","name_uk":"Переважно диті"},{"id":59,"slug":"primarily-adult-cast","name_uk":"Переважно дорослі"},{"id":198,"slug":"primarily-female-cast","name_uk":"Переважно жінки"},{"id":46,"slug":"primarily-teen-cast","name_uk":"Переважно підлітки"},{"id":45,"slug":"primarily-male-cast","name_uk":"Переважно чоловіки"},{"id":153,"slug":"werewolf","name_uk":"Перевертень"},{"id":301,"slug":"pet-play","name_uk":"Пет-плей"},{"id":55,"slug":"dungeon","name_uk":"Підземелля"},{"id":264,"slug":"pirates","name_uk":"Пірати"},{"id":315,"slug":"flat-chest","name_uk":"Пласкі груди"},{"id":1,"slug":"full-color","name_uk":"Повний колір"},{"id":106,"slug":"travel","name_uk":"Подорожі"},{"id":292,"slug":"firefighters","name_uk":"Пожежники"},{"id":160,"slug":"maids","name_uk":"Покоївки"},{"id":137,"slug":"polyamorous","name_uk":"Поліаморія"},{"id":21,"slug":"politics","name_uk":"Політика"},{"id":232,"slug":"police","name_uk":"Поліція"},{"id":57,"slug":"revenge","name_uk":"Помста"},{"id":312,"slug":"rescue","name_uk":"Порятунок"},{"id":120,"slug":"post-apocalyptic","name_uk":"Постапокаліпсис"},{"id":135,"slug":"afterlife","name_uk":"Потойбіччя"},{"id":84,"slug":"trains","name_uk":"Потяги"},{"id":121,"slug":"creature-taming","name_uk":"Приборкання істот"},{"id":158,"slug":"aliens","name_uk":"Прибульці"},{"id":56,"slug":"ghost","name_uk":"Привид"},{"id":18,"slug":"royal-affairs","name_uk":"Придворні інтриги"},{"id":226,"slug":"software-development","name_uk":"Програмування"},{"id":114,"slug":"curses","name_uk":"Прокляття"},{"id":275,"slug":"brainwashing","name_uk":"Промивання мізків"},{"id":249,"slug":"prophecy","name_uk":"Пророцтво"},{"id":284,"slug":"prostitution","name_uk":"Проституція"},{"id":244,"slug":"psychosexual","name_uk":"Психосексуальність"},{"id":37,"slug":"desert","name_uk":"Пустеля"},{"id":105,"slug":"slavery","name_uk":"Рабство"},{"id":172,"slug":"rehabilitation","name_uk":"Реабілітація"},{"id":5,"slug":"reincarnation","name_uk":"Реінкарнація"},{"id":130,"slug":"religion","name_uk":"Релігія"},{"id":326,"slug":"crafts","name_uk":"Ремесла"},{"id":261,"slug":"restaurant","name_uk":"Ресторан"},{"id":86,"slug":"age-gap","name_uk":"Різниця у віці"},{"id":81,"slug":"work","name_uk":"Робота"},{"id":182,"slug":"robots","name_uk":"Роботи"},{"id":269,"slug":"rock-music","name_uk":"Рок-музика"},{"id":38,"slug":"mermaid","name_uk":"Русалка"},{"id":256,"slug":"sadism","name_uk":"Садизм"},{"id":184,"slug":"horticulture","name_uk":"Садівництво"},{"id":54,"slug":"suicide","name_uk":"Самогубство"},{"id":281,"slug":"samurai","name_uk":"Самураї"},{"id":242,"slug":"satire","name_uk":"Сатира"},{"id":208,"slug":"seinen","name_uk":"Сейнен"},{"id":329,"slug":"sex-toys","name_uk":"Секс-іграшки"},{"id":6,"slug":"medieval","name_uk":"Середньовіччя"},{"id":116,"slug":"orphan","name_uk":"Сирота"},{"id":4,"slug":"system","name_uk":"Система"},{"id":25,"slug":"rural","name_uk":"Сільська місцевість"},{"id":26,"slug":"agriculture","name_uk":"Сільське господарство"},{"id":150,"slug":"family-life","name_uk":"Сімейне життя"},{"id":313,"slug":"squirting","name_uk":"Сквірт"},{"id":119,"slug":"skeleton","name_uk":"Скелет"},{"id":250,"slug":"scissoring","name_uk":"Скізорінг"},{"id":16,"slug":"slapstick","name_uk":"Слепстик"},{"id":72,"slug":"death-game","name_uk":"Смертельна гра"},{"id":178,"slug":"snowscape","name_uk":"Сніговий пейзаж"},{"id":96,"slug":"cohabitation","name_uk":"Спільне проживання"},{"id":299,"slug":"real-robot","name_uk":"Справжній робот"},{"id":186,"slug":"ancient-china","name_uk":"Стародавній Китай"},{"id":202,"slug":"natural-disaster","name_uk":"Стихійне лихо"},{"id":262,"slug":"steampunk","name_uk":"Стімпанк"},{"id":88,"slug":"time-skip","name_uk":"Стрибок у часі"},{"id":217,"slug":"archery","name_uk":"Стрільба з лука"},{"id":330,"slug":"feet","name_uk":"Ступні"},{"id":187,"slug":"succubus","name_uk":"Сукуб"},{"id":227,"slug":"sumo","name_uk":"Сумо"},{"id":180,"slug":"superhero","name_uk":"Супергерой"},{"id":238,"slug":"super-robot","name_uk":"Суперробот"},{"id":43,"slug":"super-power","name_uk":"Суперсили"},{"id":225,"slug":"writing","name_uk":"Сценарій"},{"id":200,"slug":"shoujo","name_uk":"Сьодзьо"},{"id":11,"slug":"surreal-comedy","name_uk":"Сюрреалістична комедія"},{"id":209,"slug":"tanks","name_uk":"Танки"},{"id":23,"slug":"animals","name_uk":"Тварини"},{"id":134,"slug":"terrorism","name_uk":"Тероризм"},{"id":234,"slug":"tokusatsu","name_uk":"Токусацу"},{"id":39,"slug":"tomboy","name_uk":"Томбой"},{"id":58,"slug":"tragedy","name_uk":"Трагедія"},{"id":253,"slug":"transgender","name_uk":"Трансгендерність"},{"id":325,"slug":"triads","name_uk":"Тріади"},{"id":304,"slug":"threesome","name_uk":"Тріо"},{"id":194,"slug":"coastal","name_uk":"Узбережжя"},{"id":14,"slug":"kingdom-management","name_uk":"Управління королівством"},{"id":108,"slug":"adoption","name_uk":"Усиновлення"},{"id":62,"slug":"wuxia","name_uk":"Уся"},{"id":224,"slug":"fake-relationship","name_uk":"Фальшиві стосунки"},{"id":287,"slug":"fellatio","name_uk":"Феляція"},{"id":115,"slug":"femboy","name_uk":"Фембой"},{"id":247,"slug":"femdom","name_uk":"Фемдом"},{"id":29,"slug":"swordplay","name_uk":"Фехтування"},{"id":283,"slug":"fairy","name_uk":"Фея"},{"id":53,"slug":"philosophy","name_uk":"Філософія"},{"id":314,"slug":"fisting","name_uk":"Фістинг"},{"id":260,"slug":"fitness","name_uk":"Фітнес"},{"id":219,"slug":"photography","name_uk":"Фотографія"},{"id":221,"slug":"football","name_uk":"Футбол"},{"id":235,"slug":"henshin","name_uk":"Хеншін"},{"id":36,"slug":"chimera","name_uk":"Химера"},{"id":175,"slug":"hikikomori","name_uk":"Хікікоморі"},{"id":245,"slug":"monster-boy","name_uk":"Хлопець-монстр"},{"id":278,"slug":"boys-love","name_uk":"Хлопчаче кохання"},{"id":78,"slug":"delinquents","name_uk":"Хулігани"},{"id":240,"slug":"circus","name_uk":"Цирк"},{"id":319,"slug":"virginity","name_uk":"Цнота"},{"id":141,"slug":"tsundere","name_uk":"Цундере"},{"id":68,"slug":"time-loop","name_uk":"Часова петля"},{"id":140,"slug":"nun","name_uk":"Черниця"},{"id":191,"slug":"chibi","name_uk":"Чібі"},{"id":199,"slug":"male-harem","name_uk":"Чоловічий гарем"},{"id":239,"slug":"chuunibyou","name_uk":"Чунібьо"},{"id":136,"slug":"blackmail","name_uk":"Шантаж"},{"id":197,"slug":"school-club","name_uk":"Шкільний клуб"},{"id":48,"slug":"school","name_uk":"Школа"},{"id":201,"slug":"boarding-school","name_uk":"Школа-інтернат"},{"id":63,"slug":"marriage","name_uk":"Шлюб"},{"id":171,"slug":"arranged-marriage","name_uk":"Шлюб за домовленістю"},{"id":147,"slug":"espionage","name_uk":"Шпигунство"},{"id":87,"slug":"artificial-intelligence","name_uk":"Штучний інтелект"},{"id":179,"slug":"shounen","name_uk":"Шьонен"},{"id":212,"slug":"yuri","name_uk":"Юрі"},{"id":151,"slug":"yakuza","name_uk":"Якудза"},{"id":22,"slug":"angels","name_uk":"Янголи"},{"id":94,"slug":"yandere","name_uk":"Яндере"}],"page":{"items":[{"slug":"tales-of-demons-and-gods","name":"Казки про демонів і богів","name_en":"Tales of Demons and Gods","cover":"https://a.uamanga.com/titles/65/cover-STT2GQGMDEVZEEFAJYBEN3HBS3.jpg","type":"manhua","status":"ongoing","rating":8.1,"content_rating":"safe","chapter":538.5,"chapter_slug":"chapter-538-5","updated_at":"2026-11-30T22:06:18Z"},{"slug":"martial-peak","name":"Вершина бойових мистецтв","name_en":"Martial Peak","cover":"https://a.uamanga.com/titles/341/cover-LBGHNDXIE2XBEQLSN6ETPZIXEJ.jpg","type":"manhua","status":"ongoing","rating":7.674,"content_rating":"suggestive","chapter":3862,"chapter_slug":"chapter-3862","updated_at":"2026-11-24T11:43:24Z"},{"slug":"magic-emperor","name":"Магічний імператор","name_en":"The Devil Butler","cover":"https://a.uamanga.com/titles/16/cover.jpg","type":"manhua","status":"ongoing","rating":8.066667,"content_rating":"safe","chapter":955,"chapter_slug":"chapter-955","updated_at":"2027-01-01T06:30:29Z"},{"slug":"one-piece","name":"Ван Піс","name_en":"One Piece","cover":"https://a.uamanga.com/titles/258/cover-WMJALNRA2C64VTSOFGHAIQ3TXJ.jpg","type":"manga","status":"ongoing","rating":9.004286,"content_rating":"safe","chapter":1203,"chapter_slug":"chapter-1203","updated_at":"2026-12-26T22:58:27Z"},{"slug":"versatile-mage","name":"Універсальний маг","name_en":"Versatile Mage","cover":"https://a.uamanga.com/titles/301/cover-C2QVZNFF4T5TNSLYTHIHSIUSUW.jpg","type":"manhua","status":"cancelled","rating":6.881667,"content_rating":"safe","chapter":1133,"chapter_slug":"chapter-1133","updated_at":"2026-11-19T20:13:43Z"},{"slug":"overgeared","name":"Усеозброєний","name_en":"Overgeared","cover":"https://a.uamanga.com/titles/47/cover-6X5PW6I7TX22CWFU2FMIAADOV3.jpg","type":"manhwa","status":"ongoing","rating":7.685,"content_rating":"safe","chapter":353,"chapter_slug":"chapter-353","updated_at":"2026-12-19T01:23:16Z"},{"slug":"nano-machine","name":"Наномашина","name_en":"Nano Machine","cover":"https://a.uamanga.com/titles/11/cover-FG7YJQ24FO2HXACYCIVYWPZDJL.jpg","type":"manhwa","status":"ongoing","rating":8.133333,"content_rating":"safe","chapter":344,"chapter_slug":"chapter-344","updated_at":"2026-12-30T03:36:07Z"},{"slug":"tomb-raider-king","name":"Розкрадач гробниць","name_en":"Tomb Raider King","cover":"https://a.uamanga.com/titles/49/cover-7MJLJZFRPQI4XVDEV6MXMJGYGM.jpg","type":"manhwa","status":"completed","rating":7.3925,"content_rating":"safe","chapter":412,"chapter_slug":"chapter-412","updated_at":"2026-10-29T00:44:31Z"},{"slug":"eleceed","name":"Ілексід","name_en":"Eleceed","cover":"https://a.uamanga.com/titles/eleceed/cover.jpg","type":"manhwa","status":"ongoing","rating":8.525,"content_rating":"safe","chapter":432,"chapter_slug":"chapter-432","updated_at":"2026-12-24T10:46:01Z"},{"slug":"i-am-the-fated-villain","name":"Я — приречений лиходій","name_en":"I Am The Fated Villain","cover":"https://a.uamanga.com/titles/104/cover-B5LSX3KECIF4ICTHTLAS7KNHX5.jpg","type":"manhua","status":"ongoing","rating":7.826667,"content_rating":"safe","chapter":380,"chapter_slug":"chapter-380","updated_at":"2026-12-30T03:39:06Z"},{"slug":"omniscient-reader","name":"Погляд усеобізнаного читача","name_en":"Omniscient Reader","cover":"https://a.uamanga.com/titles/36/cover-BJWPVHYWAFJ7SFR7XMFDUYXEDS.jpg","type":"manhwa","status":"hiatus","rating":8.752,"content_rating":"safe","chapter":321,"chapter_slug":"chapter-321","updated_at":"2026-12-23T14:40:35Z"},{"slug":"naruto","name":"Наруто","name_en":"Naruto","cover":"https://a.uamanga.com/titles/219/cover-VDTTMGDUOZWJ7RTQ7JLDXTNJNT.jpg","type":"manga","status":"completed","rating":8.118571,"content_rating":"safe","chapter":700.5,"chapter_slug":"chapter-700-5","updated_at":"2026-11-15T10:45:22Z"},{"slug":"rebirth-of-the-ultimate-master","name":"Відродження найвищого майстра","name_en":"Rebirth Of The Ultimate Master","cover":"https://a.uamanga.com/titles/170/cover-OZGLUOVLYQY7BHGWKZ44CT2JPY.jpg","type":"manhua","status":"ongoing","rating":7.65,"content_rating":"safe","chapter":587,"chapter_slug":"chapter-587","updated_at":"2026-12-24T09:11:08Z"},{"slug":"the-archmage-returns-after-4000-years","name":"Повернення Великого Мага через 4000 років","name_en":"The Archmage Returns After 4000 Years","cover":"https://a.uamanga.com/titles/64/cover-LTL4SUAO76JHJ266PA2QJCIQGU.jpg","type":"manhwa","status":"ongoing","rating":7.425,"content_rating":"safe","chapter":289,"chapter_slug":"chapter-289","updated_at":"2026-12-28T14:46:39Z"},{"slug":"hunter-x-hunter","name":"Мисливець х Мисливець","name_en":"Hunter x Hunter","cover":"https://a.uamanga.com/titles/188/cover-Q32WDQ7M5KXCLPIBBWVRVBD6TY.jpg","type":"manga","status":"ongoing","rating":8.664286,"content_rating":"safe","chapter":420,"chapter_slug":"chapter-420","updated_at":"2026-11-12T22:03:40Z"},{"slug":"wind-breaker","name":"Вітролом","name_en":"Wind Breaker","cover":"https://a.uamanga.com/titles/285/cover-Z6FIFWVVZUOIDFNPTRQB7VZQPS.jpg","type":"manhwa","status":"cancelled","rating":8.497143,"content_rating":"safe","chapter":556,"chapter_slug":"chapter-556","updated_at":"2026-11-18T18:21:38Z"},{"slug":"kingdom","name":"Королівство","name_en":"Kingdom","cover":"https://a.uamanga.com/titles/309/cover-X7XRFIEDELUWJTM57QPLIFDEXK.jpg","type":"manga","status":"ongoing","rating":8.711429,"content_rating":"suggestive","chapter":898,"chapter_slug":"chapter-898","updated_at":"2026-12-25T07:55:02Z"},{"slug":"latna-saga-survival-of-a-sword-king","name":"Історія виживання короля меча у іншому світі","name_en":"Latna Saga: Survival of a Sword King","cover":"https://a.uamanga.com/titles/79/cover-JBNHMJWVWBZAMVEIG5PV27L5S3.jpg","type":"manhwa","status":"ongoing","rating":7.72,"content_rating":"safe","chapter":314,"chapter_slug":"chapter-314","updated_at":"2026-12-30T19:00:54Z"},{"slug":"unordinary","name":"неОРДИНАРНІ","name_en":"unORDINARY","cover":"https://a.uamanga.com/titles/325/cover-KM5UDDODFJYP6LVB4QO6D3DMXA.jpg","type":"oel","status":"ongoing","rating":7.74,"content_rating":"safe","chapter":404,"chapter_slug":"chapter-404","updated_at":"2026-12-17T17:58:44Z"},{"slug":"principles-of-heavens-zen-s-cultivation-of-immortality","name":"Принципи небес: Вдосконалення безсмертя Зена","name_en":"Principles of Heavens: Zen’s Cultivation of Immortality","cover":"https://a.uamanga.com/titles/406/cover-PLUPSIBYHBENPZZKPCA5ZXUXRZ.jpg","type":"manhua","status":"completed","rating":7.698,"content_rating":"safe","chapter":1301,"chapter_slug":"chapter-1301","updated_at":"2026-11-29T22:43:29Z"},{"slug":"i-m-the-max-level-newbie","name":"Я новачок максимального рівня","name_en":"I’m the Max-Level Newbie","cover":"https://a.uamanga.com/titles/43/cover-P3B6GKYYMT2FSGURSZITU2LSJX.jpg","type":"manhwa","status":"ongoing","rating":7.6675,"content_rating":"safe","chapter":291,"chapter_slug":"chapter-291","updated_at":"2026-12-29T15:21:04Z"},{"slug":"the-skeleton-soldier-failed-to-defend-the-dungeon","name":"Воїн-скелет, що не зміг захистити своє підземелля","name_en":"The Skeleton Soldier Failed to Defend the Dungeon","cover":"https://a.uamanga.com/titles/195/cover-CMBH4D3O4MTU6N2KRDKTS4LBGH.jpg","type":"manhwa","status":"ongoing","rating":7.64,"content_rating":"safe","chapter":393,"chapter_slug":"chapter-393","updated_at":"2026-12-06T00:00:31Z"},{"slug":"the-beginning-after-the-end","name":"Початок після кінця","name_en":"The Beginning After the End","cover":"https://a.uamanga.com/titles/63/cover-2LICDXW77EWLY73SWQCND5VJ7C.jpg","type":"oel","status":"ongoing","rating":8.5325,"content_rating":"safe","chapter":259,"chapter_slug":"chapter-259","updated_at":"2026-10-30T04:31:03Z"},{"slug":"the-seven-deadly-sins","name":"Сім Смертних Гріхів","name_en":"The Seven Deadly Sins","cover":"https://a.uamanga.com/titles/271/cover-S325CQM54LETATR3N33WFRVO3G.jpg","type":"manga","status":"completed","rating":7.685714,"content_rating":"suggestive","chapter":346,"chapter_slug":"chapter-346","updated_at":"2026-11-18T08:53:37Z"}],"total":442,"next":2},"genre":""}</script>
+
+			<section id="catalog-initial-results" aria-label="Результати пошуку">
+				<div class="title-grid">
+						<a class="cover-card" href="/title/tales-of-demons-and-gods">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/65/cover-STT2GQGMDEVZEEFAJYBEN3HBS3.jpg" alt="Казки про демонів і богів" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.1 з 10" aria-label="Середня оцінка трекерів: 8.1 з 10"><span aria-hidden="true">★</span> 8.1</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 538.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>538.5</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-30T22:06:18Z" title="Оновлено 30.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Казки про демонів і богів</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/martial-peak">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/341/cover-LBGHNDXIE2XBEQLSN6ETPZIXEJ.jpg" alt="Вершина бойових мистецтв" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 3862"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>3862</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-24T11:43:24Z" title="Оновлено 24.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Вершина бойових мистецтв</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/magic-emperor">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/16/cover.jpg" alt="Магічний імператор" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.1 з 10" aria-label="Середня оцінка трекерів: 8.1 з 10"><span aria-hidden="true">★</span> 8.1</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 955"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>955</div>
+										
+										
+<time class="cover-card__date" datetime="2027-01-01T06:30:29Z" title="Оновлено 01.01.2027"><span>10 год</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Магічний імператор</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/one-piece">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/258/cover-WMJALNRA2C64VTSOFGHAIQ3TXJ.jpg" alt="Ван Піс" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manga" title="Манґа">Манґа</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 9.0 з 10" aria-label="Середня оцінка трекерів: 9.0 з 10"><span aria-hidden="true">★</span> 9.0</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 1203"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>1203</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-26T22:58:27Z" title="Оновлено 26.12.2026"><span>5 дн</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Ван Піс</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/versatile-mage">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/301/cover-C2QVZNFF4T5TNSLYTHIHSIUSUW.jpg" alt="Універсальний маг" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 6.9 з 10" aria-label="Середня оцінка трекерів: 6.9 з 10"><span aria-hidden="true">★</span> 6.9</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 1133"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>1133</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-19T20:13:43Z" title="Оновлено 19.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Універсальний маг</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/overgeared">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/47/cover-6X5PW6I7TX22CWFU2FMIAADOV3.jpg" alt="Усеозброєний" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 353"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>353</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-19T01:23:16Z" title="Оновлено 19.12.2026"><span>1 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Усеозброєний</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/nano-machine">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/11/cover-FG7YJQ24FO2HXACYCIVYWPZDJL.jpg" alt="Наномашина" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.1 з 10" aria-label="Середня оцінка трекерів: 8.1 з 10"><span aria-hidden="true">★</span> 8.1</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>344</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-30T03:36:07Z" title="Оновлено 30.12.2026"><span>2 дн</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Наномашина</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/tomb-raider-king">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/49/cover-7MJLJZFRPQI4XVDEV6MXMJGYGM.jpg" alt="Розкрадач гробниць" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.4 з 10" aria-label="Середня оцінка трекерів: 7.4 з 10"><span aria-hidden="true">★</span> 7.4</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 412"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>412</div>
+										
+										
+<time class="cover-card__date" datetime="2026-10-29T00:44:31Z" title="Оновлено 29.10.2026"><span>2 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Розкрадач гробниць</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/eleceed">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/eleceed/cover.jpg" alt="Ілексід" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.5 з 10" aria-label="Середня оцінка трекерів: 8.5 з 10"><span aria-hidden="true">★</span> 8.5</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 432"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>432</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-24T10:46:01Z" title="Оновлено 24.12.2026"><span>1 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Ілексід</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/i-am-the-fated-villain">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/104/cover-B5LSX3KECIF4ICTHTLAS7KNHX5.jpg" alt="Я — приречений лиходій" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.8 з 10" aria-label="Середня оцінка трекерів: 7.8 з 10"><span aria-hidden="true">★</span> 7.8</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 380"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>380</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-30T03:39:06Z" title="Оновлено 30.12.2026"><span>2 дн</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Я — приречений лиходій</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/omniscient-reader">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/36/cover-BJWPVHYWAFJ7SFR7XMFDUYXEDS.jpg" alt="Погляд усеобізнаного читача" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.8 з 10" aria-label="Середня оцінка трекерів: 8.8 з 10"><span aria-hidden="true">★</span> 8.8</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 321"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>321</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-23T14:40:35Z" title="Оновлено 23.12.2026"><span>1 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Погляд усеобізнаного читача</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/naruto">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/219/cover-VDTTMGDUOZWJ7RTQ7JLDXTNJNT.jpg" alt="Наруто" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manga" title="Манґа">Манґа</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.1 з 10" aria-label="Середня оцінка трекерів: 8.1 з 10"><span aria-hidden="true">★</span> 8.1</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 700.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>700.5</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-15T10:45:22Z" title="Оновлено 15.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Наруто</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/rebirth-of-the-ultimate-master">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/170/cover-OZGLUOVLYQY7BHGWKZ44CT2JPY.jpg" alt="Відродження найвищого майстра" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 587"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>587</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-24T09:11:08Z" title="Оновлено 24.12.2026"><span>1 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Відродження найвищого майстра</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/the-archmage-returns-after-4000-years">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/64/cover-LTL4SUAO76JHJ266PA2QJCIQGU.jpg" alt="Повернення Великого Мага через 4000 років" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.4 з 10" aria-label="Середня оцінка трекерів: 7.4 з 10"><span aria-hidden="true">★</span> 7.4</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 289"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>289</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-28T14:46:39Z" title="Оновлено 28.12.2026"><span>4 дн</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Повернення Великого Мага через 4000 років</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/hunter-x-hunter">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/188/cover-Q32WDQ7M5KXCLPIBBWVRVBD6TY.jpg" alt="Мисливець х Мисливець" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manga" title="Манґа">Манґа</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.7 з 10" aria-label="Середня оцінка трекерів: 8.7 з 10"><span aria-hidden="true">★</span> 8.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 420"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>420</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-12T22:03:40Z" title="Оновлено 12.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Мисливець х Мисливець</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/wind-breaker">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/285/cover-Z6FIFWVVZUOIDFNPTRQB7VZQPS.jpg" alt="Вітролом" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.5 з 10" aria-label="Середня оцінка трекерів: 8.5 з 10"><span aria-hidden="true">★</span> 8.5</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 556"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>556</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-18T18:21:38Z" title="Оновлено 18.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Вітролом</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/kingdom">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/309/cover-X7XRFIEDELUWJTM57QPLIFDEXK.jpg" alt="Королівство" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manga" title="Манґа">Манґа</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.7 з 10" aria-label="Середня оцінка трекерів: 8.7 з 10"><span aria-hidden="true">★</span> 8.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>898</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-25T07:55:02Z" title="Оновлено 25.12.2026"><span>1 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Королівство</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/latna-saga-survival-of-a-sword-king">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/79/cover-JBNHMJWVWBZAMVEIG5PV27L5S3.jpg" alt="Історія виживання короля меча у іншому світі" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 314"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>314</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-30T19:00:54Z" title="Оновлено 30.12.2026"><span>1 дн</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Історія виживання короля меча у іншому світі</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/unordinary">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/325/cover-KM5UDDODFJYP6LVB4QO6D3DMXA.jpg" alt="неОРДИНАРНІ" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="oel" title="OEL">OEL</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>404</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-17T17:58:44Z" title="Оновлено 17.12.2026"><span>2 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">неОРДИНАРНІ</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/principles-of-heavens-zen-s-cultivation-of-immortality">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/406/cover-PLUPSIBYHBENPZZKPCA5ZXUXRZ.jpg" alt="Принципи небес: Вдосконалення безсмертя Зена" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhua" title="Маньхва">Маньхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 1301"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>1301</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-29T22:43:29Z" title="Оновлено 29.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Принципи небес: Вдосконалення безсмертя Зена</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/i-m-the-max-level-newbie">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/43/cover-P3B6GKYYMT2FSGURSZITU2LSJX.jpg" alt="Я новачок максимального рівня" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 291"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>291</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-29T15:21:04Z" title="Оновлено 29.12.2026"><span>3 дн</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Я новачок максимального рівня</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/the-skeleton-soldier-failed-to-defend-the-dungeon">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/195/cover-CMBH4D3O4MTU6N2KRDKTS4LBGH.jpg" alt="Воїн-скелет, що не зміг захистити своє підземелля" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manhwa" title="Манхва">Манхва</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.6 з 10" aria-label="Середня оцінка трекерів: 7.6 з 10"><span aria-hidden="true">★</span> 7.6</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 393"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>393</div>
+										
+										
+<time class="cover-card__date" datetime="2026-12-06T00:00:31Z" title="Оновлено 06.12.2026"><span>3 тиж</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Воїн-скелет, що не зміг захистити своє підземелля</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/the-beginning-after-the-end">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/63/cover-2LICDXW77EWLY73SWQCND5VJ7C.jpg" alt="Початок після кінця" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="oel" title="OEL">OEL</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 8.5 з 10" aria-label="Середня оцінка трекерів: 8.5 з 10"><span aria-hidden="true">★</span> 8.5</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 259"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>259</div>
+										
+										
+<time class="cover-card__date" datetime="2026-10-30T04:31:03Z" title="Оновлено 30.10.2026"><span>2 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Початок після кінця</div>
+								</div>
+							</a>
+						<a class="cover-card" href="/title/the-seven-deadly-sins">
+								<div class="cover-card__media">
+									
+										<img class="cover-card__img" src="https://a.uamanga.com/titles/271/cover-S325CQM54LETATR3N33WFRVO3G.jpg" alt="Сім Смертних Гріхів" loading="lazy">
+									
+									
+
+<div class="cover-card__overlay">
+	<span class="cover-card__type" data-type="manga" title="Манґа">Манґа</span>
+	
+<span class="cover-card__rating" title="Середня оцінка трекерів: 7.7 з 10" aria-label="Середня оцінка трекерів: 7.7 з 10"><span aria-hidden="true">★</span> 7.7</span>
+
+</div>
+
+								</div>
+								<div class="cover-card__body cover-card__body--tall">
+									<div class="cover-card__meta">
+										
+											<div class="cover-card__chapter" aria-label="Розділ 346"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg>346</div>
+										
+										
+<time class="cover-card__date" datetime="2026-11-18T08:53:37Z" title="Оновлено 18.11.2026"><span>1 міс</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></time>
+
+									</div>
+									<div class="cover-card__title cover-card__title--clamp">Сім Смертних Гріхів</div>
+								</div>
+							</a>
+						
+					</div>
+				
+			</section>
+
+			<nav class="pager" id="catalog-pager" aria-label="Пагінація">
+					<span class="pager__link pager__link--disabled">← Назад</span>
+					
+						
+						<strong class="pager__link" aria-current="page">1</strong>
+					
+						
+						<a class="pager__link" href="/catalog?page=2" aria-label="Сторінка 2">2</a>
+					
+						<span aria-hidden="true">…</span>
+						<a class="pager__link" href="/catalog?page=19" aria-label="Сторінка 19">19</a>
+					
+					<a class="pager__link" href="/catalog?page=2" rel="next">Вперед →</a>
+				</nav>
+			
+			
+		</main>
+
+		
+</div>
+<footer class="site-footer">
+	<div class="site-footer__inner container">
+		<div class="site-footer__brand">
+			<a class="brand" href="/" aria-label="UAManga — на головну"><img src="/static/img/icons/icon.svg" width="28" height="28" alt=""><span>UA<b class="brand__accent">Manga</b></span></a>
+			<p>Манґа, манхва та маньхва українською.</p>
+		</div>
+		<nav class="site-footer__legal" aria-label="Правова інформація">
+			<a href="/terms">DMCA</a>
+			<a href="/privacy">Конфіденційність</a>
+		</nav>
+		<a class="site-footer__social" href="https://t.me/UAManga_com" target="_blank" rel="noopener noreferrer" aria-label="UAManga у Telegram">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+			<span>Telegram</span>
+		</a>
+	</div>
+</footer>
+<script type="module" src="/static/js/site.js?v=2474f01c78"></script>
+
+
+	<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2576865322dc458ab54ab8995ad8208b","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

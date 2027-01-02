@@ -1,0 +1,96 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 799532610793332430
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "เรียงตาม",
+   "values": [
+    "เกี่ยวข้อง",
+    "อัปเดตล่าสุด",
+    "ยอดนิยม",
+    "คะแนน",
+    "บุ๊กมาร์ก",
+    "จำนวนตอน"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "สถานะ",
+   "values": [
+    "ทั้งหมด",
+    "กำลังอัปเดต",
+    "จบแล้ว",
+    "พักการอัปเดต",
+    "ยกเลิก",
+    "เร็วๆ นี้"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "ประเภท",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "มังงะ",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "มังฮวา",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "มังฮัว",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Select",
+   "name": "จำนวนตอนขั้นต่ำ",
+   "values": [
+    "ทั้งหมด",
+    "10+",
+    "50+",
+    "100+"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Select",
+   "name": "คะแนนขั้นต่ำ",
+   "values": [
+    "ทั้งหมด",
+    "7+",
+    "8+",
+    "9+"
+   ],
+   "default": 0
+  },
+  {
+   "type": "CheckBox",
+   "name": "เฉพาะแปลเอง",
+   "default": false
+  },
+  {
+   "type": "CheckBox",
+   "name": "เฉพาะเนื้อหาผู้ใหญ่ 18+",
+   "default": false
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798869670612
+}

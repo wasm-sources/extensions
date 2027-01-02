@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.jpeg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" media="all" onload="this.media='all'">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/vivi-genres-v1.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/all.min.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/bootstrap3_4.min.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/style_theme.css?v=20261218">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/animate.min.css">
+    <link id="dark-mode-css" rel="stylesheet" href="">
+    <style type="text/css">
+        :root {
+            --theme-color: #337ab7;
+            --theme-opacity-color: rgba(249, 120, 146, 0);
+            --blur-0-1-color: #337ab7;
+            --blur-0-2-color: #337ab7;
+            --blur-1-color: #337ab7;
+            --blur-2-color: #337ab7;
+            --blur-3-color: #fff;
+            --link-color: #337ab7;
+        }
+
+        .aesthetic-light {
+            background-image: var(--wpr-bg-939d9c24-e8ce-40a9-8a77-24303544972e);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .ambient-eff {
+            background-image: var(--wpr-bg-2dc2a6ff-683c-4ce8-802f-251fd2814aa8);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .firefly {
+            background-image: var(--wpr-bg-a9d32e2f-87ed-45a7-9aa6-8539b2002106);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .glitter-stars {
+            background-image: var(--wpr-bg-b25c5302-3f4e-4b1f-a109-d5437b347cf2);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .flying-stars {
+            background-image: var(--wpr-bg-9770c6ad-0e4c-44ad-999b-dd57face6e8a);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .light-ball {
+            background-image: var(--wpr-bg-7c6631c8-ee51-49dd-9e5b-aae8f1a6a669);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .falling-stars {
+            background-image: var(--wpr-bg-38689c7e-6b81-4ebf-b636-b9d99976e9f9);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .red-circle {
+            background-image: var(--wpr-bg-97426ecc-6267-481a-b1bf-68522e97a077);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .lasers-light {
+            background-image: var(--wpr-bg-77e21c67-1c38-4925-b00e-672b844a68c1);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-circle {
+            background-image: var(--wpr-bg-1dad380d-edbd-400b-931f-718cef0e14bc);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-line {
+            background-image: var(--wpr-bg-62719848-3402-4dfc-bd5e-7931f8b6b5a8);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .rainbow-background {
+            background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            background-size: 1800% 1800%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-animation: rainbow 18s ease infinite;
+            animation: rainbow 18s ease infinite;
+        }
+
+        @-webkit-keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        button.search-icon { border: 0; padding: 0; }
+        .search-icon:focus-visible, .turn-search-off:focus-visible, .vivi-reading-action:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+        .vivi-story-heading { margin-bottom: 16px; }
+        .vivi-story-heading .info-title { margin-bottom: 8px; }
+        .vivi-reading-action {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background-color: #286090;
+            color: white;
+            font-weight: 600;
+        }
+        .vivi-reading-action:hover, .vivi-reading-action:focus { background-color: #204d74; color: white; }
+        .search-icon span, .login-icon span{
+        	color: white;
+        }
+    </style>
+    <style>div.logo{--wpr-bg-ae426506-d218-489e-b4bf-a5371b3173d7: url('/logo.jpeg');width: 120px}</style>
+    <style id="wpr-lazyload-bg-exclusion">
+        /*.carousel-block {*/
+        /*    --wpr-bg-535b27ad-ab37-4d44-9789-9d0da9a59672: url('/assets/images/pink-luxury.jpg');*/
+        /*}*/
+    </style>
+    <link rel="stylesheet" href="/assets/css/vivi-footer.css?v=5">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/vivi-navigation-v1.css?v=3">
+        <title>Đọc Tôi Có Thể Chạm Vào Không? Chap 37 (Chương 37) Tiếng Việt - ViViComi</title>
+<meta name="description" content="Đọc truyện tranh Tôi Có Thể Chạm Vào Không? (만져도 돼?) Chap 37 (Chương 37) bản dịch tiếng Việt full màu chất lượng cao, cập nhật nhanh nhất tại ViViComi.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37">
+<meta property="og:site_name" content="ViViComi">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37">
+<meta property="og:title" content="Đọc Tôi Có Thể Chạm Vào Không? Chap 37 (Chương 37) Tiếng Việt - ViViComi">
+<meta property="og:description" content="Đọc truyện tranh Tôi Có Thể Chạm Vào Không? (만져도 돼?) Chap 37 (Chương 37) bản dịch tiếng Việt full màu chất lượng cao, cập nhật nhanh nhất tại ViViComi.">
+<meta property="og:image" content="https://vivicomi21.info/storage/thumbnails/toi-co-the-cham-vao-khong.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ComicIssue","name":"Tôi Có Thể Chạm Vào Không? - Chap 37","url":"https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37","inLanguage":"vi","isPartOf":{"@type":"ComicSeries","name":"Tôi Có Thể Chạm Vào Không?","url":"https://vivicomi21.info/toi-co-the-cham-vao-khong"},"issueNumber":37,"datePublished":"2026-11-19T23:44:03+07:00","dateModified":"2026-11-19T23:44:03+07:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://vivicomi21.info/"},{"@type":"ListItem","position":2,"name":"Tôi Có Thể Chạm Vào Không?","item":"https://vivicomi21.info/toi-co-the-cham-vao-khong"},{"@type":"ListItem","position":3,"name":"Chap 37","item":"https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37"}]}]}</script>
+    <style>
+        .vivi-home-title{font-size:clamp(15px,1.6vw,20px);line-height:1.45;margin:12px auto;text-align:center;font-weight:600}
+        .vivi-copy{line-height:1.7;margin:0 0 18px;overflow-wrap:anywhere;white-space:pre-line}
+        .vivi-discussion{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.2);overflow-wrap:anywhere}
+    </style>
+    <style>
+    #view-chapter img.lazy {
+        --wpr-bg-7923feae-3351-4938-b662-c2d807b712e5: url(/assets/images/loading.gif);
+    }
+</style>
+    <script>
+        var urlSearch = 'https://vivicomi21.info/apiSearch';
+        var csrf_token = 'a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC';
+        var urlRegister = 'https://vivicomi21.info/auth-register';
+        var urlLogin = 'https://vivicomi21.info/auth-login';
+    </script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXCNK57NSD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GXCNK57NSD');
+</script>
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/site-fanpage-link-v1.css">
+</head>
+
+<body>
+        <header class="navbar navbar-inverse index-navbar-shadow vivi-site-header">
+    <div class="container header-container">
+        <div class="navbar-header">
+            <a class="logo-link" href="https://vivicomi21.info">
+                                    <div class="logo">ViViComi</div>
+                            </a>
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#vivi-primary-menu" aria-controls="vivi-primary-menu" aria-expanded="false" aria-label="Menu chính">
+                <span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></span> Menu
+            </button>
+            <nav id="vivi-primary-menu" class="navbar-collapse collapse" aria-label="Menu chính">
+                <ul class="nav navbar-nav">
+                    <li class="menu-item"><a href="https://vivicomi21.info" >Trang chủ</a></li>
+                    <li class="menu-item dropdown vivi-genres-nav ">
+                        <button type="button" class="dropdown-toggle vivi-genres-toggle" data-toggle="dropdown" aria-expanded="false" aria-controls="vivi-genre-links">
+                            Thể loại <span class="caret" aria-hidden="true"></span>
+                        </button>
+                        <ul id="vivi-genre-links" class="dropdown-menu vivi-genres-menu" aria-label="Thể loại phổ biến">
+                                                            <li><a href="https://vivicomi21.info/the-loai/manhwa" >Manhwa</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/ngon-tinh" >Ngôn Tình</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/lang-man" >Lãng Mạn</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/18" >18+</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/romance" >Romance</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/drama" >Drama</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/hien-dai" >Hiện Đại</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/tinh-cam" >Tình Cảm</a></li>
+                                                        <li class="vivi-genres-all"><a href="https://vivicomi21.info/the-loai" >Tất cả thể loại <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/tim-kiem-nang-cao" >Danh sách truyện</a>
+                        </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/random" >Ngẫu nhiên</a>
+                        </li>
+                                            <li class="menu-item vivi-reading-start">
+                            <a href="https://vivicomi21.info/truyen-dang-theo-doi" >Theo dõi</a>
+                        </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/lich-su" >Lịch sử đọc</a>
+                        </li>
+                                    </ul>
+            </nav>
+            <div class="navbar-icons">
+                <div class="search-container">
+                    <button type="button" class="search-icon" id="vivi-open-search" aria-label="Tìm kiếm truyện" aria-controls="vivi-site-search" aria-expanded="false"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></button>
+                    <form class="navbar-form search-form hidden" id="vivi-site-search" action="https://vivicomi21.info/tim-kiem-nang-cao" method="get" role="search">
+                        <div class="form-group search-wrapper">
+                            <input type="text" name="keyword" placeholder="Tìm kiếm truyện..." class="search-txt" autocomplete="off" aria-label="Tên truyện cần tìm">
+                            <button type="button" class="search-btn turn-search-off" aria-label="Đóng tìm kiếm"><i class="glyphicon glyphicon-remove" aria-hidden="true"></i></button>
+                            <input type="submit" style="display: none">
+                            <div id="search-result"><ul class="most-views text-left"></ul></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="noti-mobile login-icon">
+                                            <button type="button" class="log-in-btn" data-toggle="modal" data-target="#info-modal" aria-haspopup="dialog" aria-controls="info-modal" aria-label="Đăng nhập" title="Đăng nhập"><span class="glyphicon glyphicon-log-in" aria-hidden="true"></span></button>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="modal fade" id="info-modal" tabindex="-1" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-xs" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Đóng"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">Đăng Nhập</h4>
+            </div>
+            <div class="modal-body">
+                <form name="loginform" id="loginform"><p class="login-username">
+				<label for="user_login">Địa chỉ email</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" placeholder="Email">
+			</p><p class="login-password">
+				<label for="user_pass">Mật khẩu</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" placeholder="Mật khẩu">
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever"> Tự động đăng nhập</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Đăng nhập">
+			</p></form>            </div>
+            <div class="modal-footer">
+                <p class="help-block text-left"><a href="https://vivicomi21.info/dang-ky">Bạn chưa có tài khoản?</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+    <section class="container">
+    <div class="breadcrumb-scroller-container">
+        <ul class="breadcrumb dragscroll breadcrumb-scroller" itemscope="" itemtype="http://schema.org/BreadcrumbList">
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+                <a itemprop="item" href="https://vivicomi21.info">
+                    <i class="glyphicon glyphicon-home"></i> <span itemprop="name">Trang Chủ</span>
+                </a>
+                <meta itemprop="position" content="1">
+            </li>
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+                <a itemprop="item" href="https://vivicomi21.info/tim-kiem-nang-cao">
+                    <span itemprop="name">Truyện Tranh</span>
+                </a>
+                <meta itemprop="position" content="2">
+            </li>
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem">
+                <a itemprop="item" id="post-category-link" href="https://vivicomi21.info/toi-co-the-cham-vao-khong" data-img="/storage/thumbnails/toi-co-the-cham-vao-khong.jpg">
+                    <span itemprop="name">Tôi Có Thể Chạm Vào Không?</span>
+                </a>
+                <meta itemprop="position" content="3">
+            </li>
+            <li itemprop="itemListElement" itemscope="" itemtype="http://schema.org/ListItem" class="active">
+                <a itemprop="item" id="post-link" href="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37">
+                    <span itemprop="name">Chap 37</span>
+                </a>
+                <meta itemprop="position" content="4">
+            </li>
+        </ul>
+    </div>
+    <div class="none-box m-b-30">
+        <h1 class="info-title single-title text-center text-capitalize">Tôi Có Thể Chạm Vào Không? - Chap 37</h1>
+        <p class="date-desc text-center">
+            <i class="glyphicon glyphicon-time"></i> Đăng lúc 23:44 19/11/2026 <span class="hidden-xs">·</span>
+            <br class="visible-xs">
+            <span title="Cập nhật khi có bình luận mới hoặc sau mỗi 3 giờ"><i class="fas fa-eye"></i> 1.7M</span> · <a href="#comments"><span class="glyphicon glyphicon-comment"></span> 21</a>
+        </p>
+        <div class="text-center select-chapter">
+                        <a class="btn-snazzy light-blue " id="prev-link" href="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-36"><span>← Trước</span></a>
+                                    <span class="btn-snazzy light-blue-right disabled" id="next-link" aria-disabled="true">Sau →</span>
+                    </div>
+        <div class="margin-bottom-15px">
+            <div class="bs-callout bs-callout-danger info">
+                Bấm vào <span class="glyphicon glyphicon-arrow-left"></span> / <span class="glyphicon glyphicon-arrow-right"></span> để chuyển chương. <span class="hidden-xs hidden-sm hidden-md">Hoặc sử dụng phím <kbd>←</kbd> <kbd>→</kbd> để di chuyển qua lại giữa các chương.</span> <span class="hidden-xs">Bấm vào <i class="fas fa-sun"></i>/<i class="fas fa-moon"></i> để đổi sáng/tối.</span> Nếu không xem được truyện, vui lòng để lại <a href="#comments">bình luận</a> cho chúng mình biết nhé!
+            </div>
+            <div id="report-error" class="text-center">
+                <button class="v-btn bg-email m-t-b-0 alertError"><i class="fas fa-bug"></i> Báo Lỗi</button>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="none-shadow">
+	<style>
+	.view-chapter p {
+    margin-bottom: 16px;
+    line-height: inherit;
+    font-size: inherit;
+}
+		.view-chapter p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+    max-width: 100%;
+}
+	</style>
+    <div id="view-chapter" class="view-chapter"
+                                    data-vivi-guest-reader data-story-id="300" data-chapter-slug="chuong-37"
+                    >
+    	
+<script>
+(() => {
+    const slug = "toi-co-the-cham-vao-khong";
+    const legacy = new Set(['imgvip.site', 'anhtruyen.site', 'imgmoi.store']);
+    const failures = new WeakMap();
+
+    // Keep adjacent failed pages in one notice. A recovered page splits the range.
+    let pending = false;
+    const batches = new WeakMap();
+    function refreshFailures() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            pending = false;
+            let group;
+            document.querySelectorAll('img[data-chapter-page]').forEach(page => {
+                const box = failures.get(page);
+                if (!box) { group = null; return; }
+                const retry = box;
+                batches.delete(retry);
+                if (!group) {
+                    group = { box, retry, first: page.dataset.chapterPage, rest: [] };
+                    box.style.display = 'block';
+                    batches.set(retry, group.rest);
+                } else {
+                    box.style.display = 'none';
+                    group.rest.push(retry);
+                }
+                const range = group.first + (group.rest.length ? '–' + page.dataset.chapterPage : '');
+                if (!group.retry.disabled) group.retry.textContent = 'Trang ' + range + ' chưa tải được · Thử lại';
+            });
+        });
+    }
+    function retryRest(button) {
+        const adjacent = batches.get(button) || [];
+        batches.delete(button);
+        adjacent.forEach((next, index) => {
+            setTimeout(() => {
+                if (next.isConnected && !next.disabled) {
+                    batches.delete(next);
+                    next.click();
+                }
+            }, (index + 1) * 160);
+        });
+    }
+
+    const selector = 'img[data-chapter-page]';
+
+    // Only retry a failed legacy key in this book's directory on the shared image host.
+    function retryMirror(image) {
+        if (image.dataset.mirrorTried) return false;
+        let url;
+        try { url = new URL(image.currentSrc || image.src); } catch { return false; }
+        if (url.hostname === 'imgx.online' && image.dataset.legacySrc) {
+            image.dataset.mirrorTried = '1';
+            image.src = image.dataset.legacySrc;
+            return true;
+        }
+        const parts = url.pathname.split('/');
+        if (!legacy.has(url.hostname) || url.port || url.username || url.password || url.search || url.hash ||
+            parts.length !== 4 || parts[1] !== slug || !/^[a-zA-Z0-9_.-]+$/.test(parts[2]) ||
+            !/^page_\d+\.(jpg|jpeg|png|webp)$/i.test(parts[3])) return false;
+        image.dataset.mirrorTried = '1';
+        image.classList.remove('error');
+        image.src = 'https://imgx.online' + url.pathname;
+        return true;
+    }
+
+    document.addEventListener('error', event => {
+        const image = event.target;
+        if (!image.matches?.(selector) || !image.getAttribute('src')) return;
+        if (retryMirror(image)) {
+            event.stopPropagation();
+            return;
+        }
+        let button = failures.get(image);
+        if (!button) {
+            button = document.createElement('button');
+            button.type = 'button';
+            button.style.cssText = 'display:block;max-width:95%;margin:12px auto;padding:12px 20px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;cursor:pointer;font:inherit';
+            button.addEventListener('click', () => {
+                button.disabled = true;
+                retryRest(button);
+                button.textContent = 'Đang tải lại trang ' + image.dataset.chapterPage + '…';
+                delete image.dataset.mirrorTried;
+                const source = image.dataset.src || image.getAttribute('src');
+                image.removeAttribute('src');
+                image.src = source;
+            });
+            image.after(button);
+            failures.set(image, button);
+        }
+        image.style.setProperty('display', 'none', 'important');
+        button.disabled = false;
+        refreshFailures();
+        button.textContent = 'Trang ' + image.dataset.chapterPage + ' chưa tải được · Thử lại';
+    }, true);
+    document.addEventListener('load', event => {
+        const image = event.target;
+        if (!image.matches?.(selector) || !image.naturalWidth) return;
+        if (image.dataset.mirrorTried) {
+            image.classList.remove('error', 'loading');
+            if (image.classList.contains('lazy')) image.classList.add('loaded');
+        }
+        if (failures.has(image)) {
+            image.style.removeProperty('display');
+            failures.get(image).remove();
+            failures.delete(image);
+            refreshFailures();
+        }
+    }, true);
+})();
+</script>
+                        <img data-chapter-page="1" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_0.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 1"
+                           fetchpriority="high" decoding="sync" >
+                        <img data-chapter-page="2" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_1.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 2"
+                           fetchpriority="high" decoding="sync" >
+                        <img data-chapter-page="3" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_2.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 3"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="4" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_3.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 4"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="5" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_4.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 5"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="6" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_5.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 6"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="7" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_6.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 7"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="8" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_7.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 8"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="9" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_8.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 9"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="10" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_9.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 10"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="11" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_10.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 11"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="12" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_11.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 12"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="13" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_12.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 13"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="14" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_13.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 14"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="15" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_14.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 15"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="16" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_15.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 16"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="17" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_16.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 17"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="18" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_17.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 18"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="19" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_18.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 19"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="20" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_19.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 20"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="21" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_20.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 21"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="22" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_21.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 22"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="23" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_22.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 23"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="24" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_23.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 24"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="25" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_24.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 25"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="26" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_25.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 26"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="27" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_26.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 27"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="28" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_27.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 28"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="29" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_28.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 29"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="30" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_29.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 30"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="31" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_30.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 31"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="32" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_31.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 32"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="33" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_32.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 33"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="34" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_33.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 34"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="35" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_34.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 35"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="36" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_35.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 36"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="37" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_36.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 37"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="38" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_37.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 38"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="39" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_38.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 39"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="40" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_39.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 40"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="41" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_40.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 41"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="42" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_41.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 42"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="43" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_42.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 43"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="44" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_43.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 44"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="45" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_44.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 45"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="46" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_45.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 46"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="47" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_46.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 47"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="48" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_47.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 48"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="49" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_48.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 49"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="50" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_49.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 50"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="51" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_50.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 51"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="52" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_51.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 52"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="53" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_52.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 53"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="54" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_53.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 54"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="55" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_54.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 55"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="56" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_55.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 56"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="57" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_56.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 57"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="58" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_57.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 58"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="59" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_58.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 59"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="60" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_59.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 60"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="61" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_60.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 61"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="62" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_61.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 62"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="63" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_62.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 63"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="64" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_63.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 64"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="65" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_64.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 65"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="66" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_65.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 66"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="67" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_66.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 67"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="68" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_67.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 68"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="69" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_68.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 69"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="70" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_69.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 70"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="71" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_70.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 71"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="72" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_71.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 72"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="73" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_72.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 73"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="74" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_73.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 74"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="75" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_74.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 75"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="76" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_75.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 76"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="77" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_76.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 77"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="78" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_77.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 78"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="79" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_78.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 79"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="80" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_79.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 80"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="81" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_80.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 81"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="82" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_81.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 82"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="83" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_82.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 83"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="84" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_83.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 84"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="85" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_84.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 85"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="86" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_85.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 86"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="87" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_86.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 87"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="88" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_87.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 88"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="89" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_88.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 89"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="90" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_89.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 90"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="91" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_90.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 91"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="92" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_91.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 92"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="93" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_92.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 93"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="94" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_93.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 94"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="95" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_94.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 95"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="96" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_95.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 96"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="97" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_96.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 97"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="98" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_97.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 98"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="99" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_98.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 99"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="100" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_99.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 100"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="101" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_100.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 101"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="102" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_101.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 102"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="103" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_102.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 103"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="104" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_103.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 104"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="105" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_104.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 105"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="106" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_105.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 106"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="107" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_106.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 107"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="108" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_107.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 108"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="109" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_108.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 109"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="110" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_109.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 110"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="111" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_110.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 111"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="112" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_111.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 112"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="113" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_112.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 113"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="114" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_113.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 114"
+                           loading="lazy" decoding="async" >
+                        <img data-chapter-page="115" class="lazy loaded" width="900" height="900"
+             src="https://imgx.online/toi-co-the-cham-vao-khong/37/page_114.jpg" alt="Tôi Có Thể Chạm Vào Không? Chap 37 - Trang 115"
+                           loading="lazy" decoding="async" >
+                    </div>
+</div>
+<section class="container">
+    <div class="text-center post-credit">
+        <div class="post-credit-background" style="background-image: url(&quot;/storage/thumbnails/toi-co-the-cham-vao-khong.jpg&quot;);"></div>
+        <div class="post-credit-content">
+            <p>Truyện tranh:</p>
+            <h3 class="credit-title">
+                <a href="https://vivicomi21.info/toi-co-the-cham-vao-khong">Tôi Có Thể Chạm Vào Không?</a> - Chap 37
+            </h3>
+            <p>Điểm: 6.4545<sub>/10</sub> · 11 đánh giá</p>
+            <hr>
+            <p>Để lại bình luận để ủng hộ ViViComi nhé, cám ơn các bạn! <span class="glyphicon glyphicon-heart"></span></p>
+        </div>
+    </div>
+    <div class="margin-top-15px">
+        <div class="none-box m-b-30">
+            <div class="text-center select-chapter">
+                                <a class="btn-snazzy light-blue " href="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-36"><span>← Trước</span></a>
+                                                <span class="btn-snazzy light-blue-right disabled" aria-disabled="true">Sau →</span>
+                                <span class="text-line">Đăng lên</span>
+            </div>
+            <div class="text-center select-chapter margin-bottom-15px">
+                <div class="socials-share">
+                    <a class="bg-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37" target="_blank" rel="noopener"><span class="fab fa-facebook-f"></span> Chia sẻ</a>
+                    <a id="copy-url" class="bg-email" href="javascript:void(0);" title="Sao chép URL"><span class="glyphicon glyphicon-link"></span> <span class="hidden-xs">URL</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="margin-bottom-15px"></div>
+    </div>
+    <style>
+    .title-name{
+        background-size: auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-position: center;
+    }
+</style>
+<div class="none-box m-b-30">
+    <h3 class="blue-title">Bình luận</h3>
+    <div class="widget">
+        <div id="comments" class="comments-area">
+            <div id="respond" class="comment-respond">
+                <h3 id="reply-title" class="comment-reply-title">Để lại một bình luận </h3>
+                                <p class="must-log-in">Bạn phải đăng nhập để đăng bình luận.</p>
+                            </div>
+            <hr class="m-b-40">
+            <h4 class="comments-title">Có 21 bình luận<span class="pull-right sort-cmt"><i class="glyphicon glyphicon-sort"></i> Mới</span></h4>
+            <span class="title-line"></span>
+            <ol class="comment-list">
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/1795540335.jpg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl5-badge">5</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/5.gif)">Let envy guide you</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 5</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    23/10/2026 22:05
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    Bộ truyện này nét nẹt luôn :)))))<img src="https://1.bp.blogspot.com/-pu5Zh3dSfyE/TxUwGoxMxNI/AAAAAAAAFQE/1jue6md7gvw/Upanhso.tk-15.gif" alt="emo" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/user.jpg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl5-badge">5</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/5.gif)">D.Lan</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 5</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    22/09/2026 22:32
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    <img src="https://3.bp.blogspot.com/_1Jw2fzSntT0/TZC7ru18PqI/AAAAAAAABJ4/S2YLDYNYuTI/w1600/010.gif" alt="emo" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/user.jpg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl1-badge">1</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/1.gif)">meomeo</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 1</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    21/09/2026 23:10
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    gậy phát sáng vẫn là chân ái
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/user.jpg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl1-badge">1</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/1.gif)">saunay</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 1</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    09/09/2026 13:23
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    koche<br /> luôn ma<img src="https://4.bp.blogspot.com/_1Jw2fzSntT0/TDYX6VG0W4I/AAAAAAAAAsw/qU_myqa-vK8/s400/62.gif" alt="emo" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                                <li class="comment byuser comment-author-daylaconnguoidchsg even thread-even depth-1">
+                    <div class="comment-wrap">
+                        <div class="comment-img">
+                            <div class="avt-container">
+                                <img alt="Avatar" data-src="/uploads/1787467944.jpeg" class="avatar avatar-70 photo img-circle img-responsive lazy" width="70" height="70"/>
+                                <div class="witch-hat"></div>
+                            </div>
+                            <span class="lvl-badge lvl1-badge">1</span>
+                        </div>
+                        <div class="comment-body">
+                            <div class="keywords-scroller-container">
+                                <div class="dragscroll keywords-scroller">
+                                    <h4 class="comment-author ">
+                                        <span class="title-name" style="background-image: url(/levels/1.gif)">Sline</span>
+                                        <span class="comment-level text-uppercase m-l-5"><i class="fas fa-medal"></i> <i class="level-text ">Cấp 1</i></span>
+                                    </h4>
+                                </div>
+                                <p class="comment-date m-b-0">
+                                    23/08/2026 13:53
+                                                                    </p>
+                                <div class="comment-content cmt-content">
+                                    <img src="https://4.bp.blogspot.com/_1Jw2fzSntT0/TZC7pj3PEEI/AAAAAAAABJU/Kv_h-jA_rHQ/w1600/001.gif" alt="emo" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <ul class="children">
+                                            </ul>
+                                    </li>
+                            </ol>
+            <div>
+                <nav>
+        <ul class="pager">
+                        <li class="previous disabled">
+                <a>← Trước</a>
+            </li>
+                        <li class="pager-note">
+                Trang 1/5
+            </li>
+                        <li class="next "><a href="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-37?page=2"><span>Sau →</span></a></li>
+                    </ul>
+    </nav>
+
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+    <footer class="vivi-footer" aria-label="Chân trang">
+    <div class="container vivi-footer__main">
+        <div class="vivi-footer__intro">
+            <a class="vivi-footer__brand" href="https://vivicomi21.info">
+                <span class="vivi-footer__panel-mark" aria-hidden="true"><i></i></span>
+                <span>ViViComi</span>
+            </a>
+            <p class="vivi-footer__description">Tìm một bộ truyện hợp gu, ghé đọc chương mới hoặc quay lại với câu chuyện còn dang dở trên ViViComi.</p>
+        </div>
+                    <nav aria-labelledby="vivi-footer-directory">
+                <h2 class="vivi-footer__heading" id="vivi-footer-directory">Khám phá truyện</h2>
+                <ul class="vivi-footer__list">
+                                            <li><a class="vivi-footer__link" href="/tim-kiem-nang-cao">Danh sách truyện</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/truyen-moi-cap-nhat">Truyện mới cập nhật</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/truyen-tranh-moi">Truyện mới đăng</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/tron-bo">Truyện trọn bộ</a></li>
+                                    </ul>
+            </nav>
+                <nav aria-labelledby="vivi-footer-information">
+            <h2 class="vivi-footer__heading" id="vivi-footer-information">Thông tin &amp; chính sách</h2>
+            <ul class="vivi-footer__list">
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/gioi-thieu">Giới thiệu</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/dieu-khoan">Điều khoản sử dụng</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/chinh-sach-bao-mat">Chính sách bảo mật</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/dmca">DMCA</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/lien-he">Liên hệ</a></li>
+                                <li><a class="site-fanpage-link"
+   data-fanpage-link href="https://www.facebook.com/profile.php?id=61596505054060">
+    <span class="site-fanpage-link__icon" aria-hidden="true">f</span>
+    <span class="site-fanpage-link__label">Facebook</span>
+</a>
+</li>
+            </ul>
+        </nav>
+                    <nav class="vivi-footer__hot" aria-labelledby="vivi-footer-hot">
+                <h2 class="vivi-footer__heading" id="vivi-footer-hot">Thể loại hot</h2>
+                <ul class="vivi-footer__list vivi-footer__chips">
+                                            <li><a class="vivi-footer__chip" href="/the-loai/manhwa">Manhwa</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/ngon-tinh">Ngôn Tình</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/18">18+</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/lang-man">Lãng Mạn</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/hien-dai">Hiện Đại</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/drama">Drama</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/au-co">Âu Cổ</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/tinh-cam">Tình Cảm</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/fantasy">Fantasy</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/manga">Manga</a></li>
+                                    </ul>
+            </nav>
+            </div>
+    <div class="vivi-footer__base">
+        <div class="container vivi-footer__base-inner">
+            <p class="vivi-footer__copyright">© 2027 ViViComi</p>
+                    </div>
+    </div>
+        <!-- managed-footer-links -->
+                <div style="display:none">
+                            <a href="https://xoso66b.com.co">https://xoso66b.com.co</a>
+                            <a href="https://xoso66.land/">xoso66</a>
+                            <a href="https://shbet0b.com/">shbet</a>
+                            <a href="https://nettruyen.co.com/">nettruyen</a>
+                            <a href="https://xoso66ac.com/">xoso66</a>
+                            <a href="https://gmnc.info/">gmnc</a>
+                            <a href="https://taixiuonline.stream">tài xỉu online</a>
+                            <a href="https://sunwinvv.com/">sunwin</a>
+                            <a href="https://vip66.soccer/">vip66</a>
+                            <a href="https://coloquio.co/">66club</a>
+                            <a href="https://kqbd.online/">kqbd.online</a>
+                            <a href="https://hitclub68.top">hitclub</a>
+                            <a href="https://keonhacai18.pro/">https://keonhacai18.pro/</a>
+                            <a href="https://alo789.vip/">alo789</a>
+                            <a href="https://u888vip.org/">u888vip</a>
+                            <a href="https://bancadoithuong.za.com">Bắn cá đổi thưởng</a>
+                            <a href="https://ketquabongda.beauty/">https://ketquabongda.beauty/</a>
+                            <a href="https://taixiuonline.tech">tài xỉu</a>
+                            <a href="https://taixiuonline.stream">tài xỉu online</a>
+                            <a href="https://bongdalu.buzz/">bongdalu</a>
+                            <a href="https://sunwinmobile.com/">Sunwin</a>
+                            <a href="https://socolivetv365.net/">Socolive</a>
+                            <a href="https://apptaixiu.co">tài xỉu online</a>
+                            <a href="https://keonhacai28.net">kèo nhà cái</a>
+                            <a href="https://kqbd.com.mx/">https://kqbd.com.mx/</a>
+                            <a href="https://v9bety.ink/">v9bet</a>
+                            <a href="https://www.mobilehci09.org/">ดูบอลสด</a>
+                            <a href="https://go88.net/">go 88</a>
+                            <a href="https://win79.guide/">win79</a>
+                            <a href="https://win79.luxury/">win79</a>
+                            <a href="https://esta-usa.us.com/">bsports</a>
+                            <a href="https://go88gh.com/">go88</a>
+                            <a href="https://experts-univers.com/">xoilac</a>
+                            <a href="https://789bet.hair/">789bet</a>
+                            <a href="https://xoilac.africa.com">xoilac.africa.com</a>
+                            <a href="https://sutbongtv365.net/">SutbongTV</a>
+                            <a href="https://sunwinbv.com/">Sunwin</a>
+                            <a href="https://tylekeonhacai.football">tylekeonhacai.football</a>
+                            <a href="https://bongdalu.us.com/">https://bongdalu.us.com/</a>
+                            <a href="https://socolivetv247.tv/">Socolive TV</a>
+                            <a href="https://vnd88.cn.com/">VND88</a>
+                            <a href="https://tot88.network/">tot88</a>
+                            <a href="https://goaldaddy.io/">https://goaldaddy.io/</a>
+                            <a href="https://b52club.exposed">b52 club</a>
+                            <a href="https://8xbet1.vin/">8xbet</a>
+                            <a href="https://socolive.africa.com/">socolive.africa.com</a>
+                            <a href="https://taixiu38.com/">tài xỉu</a>
+                            <a href="https://www.scandinavie-vertalingen.nl/">Twin68</a>
+                            <a href="https://keonhacai5.xin">keonhacai</a>
+                            <a href="https://90phut.ad">90PHUT</a>
+                            <a href="https://web.sunwin.live/">sunwin</a>
+                            <a href="https://lodeonline.com.im/">đánh đề online</a>
+                            <a href="https://sunwinc.co.com/">sun win</a>
+                            <a href="https://xoso66vn.in/">xoso66</a>
+                            <a href="https://better-basic.com">https://m.better-basic.com/</a>
+                            <a href="https://okvnd.io/">tỷ lệ kèo</a>
+                            <a href="https://phimmoic.cc">phimmoi</a>
+                            <a href="https://danhbaidoithuongtienthat.com/">game bài đổi thưởng</a>
+                            <a href="https://qh88.chat">https://qh88.chat/</a>
+                            <a href="https://sunwinclub.homes">https://sunwinclub.homes</a>
+                            <a href="https://bongdaluvip.fit/">bongdalu</a>
+                            <a href="https://sonclub.org.mx">sonclub</a>
+                            <a href="https://sunwin6.io/">sun win</a>
+                            <a href="https://motchillwe.org/">motchill</a>
+                            <a href="https://bongdalu.skin">https://bongdalu.skin</a>
+                            <a href="https://789club8.io/">789 club</a>
+                            <a href="https://bongdalu23.eu.com/">kqbd</a>
+                            <a href="https://8xbet-website.com/">8xbet</a>
+                            <a href="https://officiallink8xbet.com/">8xbet</a>
+                            <a href="https://leogroup.io">kết quả bóng đá</a>
+                            <a href="https://rikvip.vote">rikvip</a>
+                            <a href="https://xocdia88.com.vc">xocdia88</a>
+                            <a href="https://lodeonlines.co">lô đề</a>
+                            <a href="https://m.betwin576.com">https://m.betwin576.com</a>
+                            <a href="https://bong88.co.com/">bong88</a>
+                            <a href="https://nowgoal.vip/">nowgoal</a>
+                            <a href="https://yeubongda.org">kèo nhà cái</a>
+                            <a href="https://hello88s.store">hello 88</a>
+                            <a href="https://socolive66.club">socolive</a>
+                            <a href="https://7778386.com/">HI88</a>
+                            <a href="https://b33t34.com">B33</a>
+                            <a href="https://taigo88club.biz/">Tải Go88</a>
+                            <a href="https://sunwin.live/">sunwin</a>
+                            <a href="https://motphim.mov/">phimmoi</a>
+                            <a href="https://sun-winclub.com/">Sunwin</a>
+                            <a href="https://phimmoii.win/">phimmoi</a>
+                            <a href="https://blueracer.io/">bongdalu</a>
+                            <a href="https://rakhoitv668.com/">RAKHOI</a>
+                            <a href="http://ybty9276.com">BTY</a>
+                            <a href="https://bongdaga.net/">daga</a>
+                            <a href="https://bongdavar.net/">tỷ lệ kèo nhà cái</a>
+                            <a href="https://hitclubes.com/">Hit club</a>
+                            <a href="https://zero-gpt.io/">kết quả bóng đá trực tuyến</a>
+                    </div>
+    </footer>
+    <div class="footer-tools-bar text-center hidden">
+        <div class="container">
+            <div class="auto-scroll-container">
+                <a href="https://vivicomi21.info" title="Về trang chủ"><span class="glyphicon glyphicon-home"></span></a>
+                <span class="divide-bar"></span>
+                                <a href="https://vivicomi21.info/toi-co-the-cham-vao-khong" title="Danh sách chương truyện"><span class="glyphicon glyphicon-level-up"></span></a>
+                <span class="divide-bar"></span>
+                                                        <a class="m-r-7" href="https://vivicomi21.info/toi-co-the-cham-vao-khong/chuong-36" title="Chương trước"><span class="glyphicon glyphicon-arrow-left"></span></a>
+                                        /
+                                        <span><span class="glyphicon glyphicon-arrow-right"></span></span>
+                                        <span class="divide-bar"></span>
+                                                <span id="turn-light" class="fas fa-lightbulb" title="Chuyển sang sáng/tối"></span>
+            </div>
+        </div>
+    </div>
+    <div id="go-to-top" class="back-to-top" style="display: none;"><span class="glyphicon glyphicon-chevron-up" title="Trở lên trên"></span></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/19.1.3/lazyload.min.js" integrity="sha512-VMl48m6saA54JWGUPVnSqp9gDFdJ1XPIKHAI+SP05D93n+Ma5T8osuxhTnxNvFfc5zVF+bWbxmCCj4EbsWUVyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        var lazyLoadInstance = new LazyLoad({
+            elements_selector: '.lazy:not([data-chapter-page])',
+        });
+    </script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js" id="jquery-js"></script>
+    <script src="https://vivicomi21.info/assets/js/bootstrap.min.js" type="text/javascript"></script>
+    <script>
+        $('#loginform').submit(function(e){
+            e.preventDefault();
+            var email = $('#user_login').val();
+            var password = $('#user_pass').val();
+            $.ajax({
+                url: "https://vivicomi21.info/auth-login",
+                type: "POST",
+                data: {
+                    email: email,
+                    password: password,
+                    _token: "a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC"
+                },
+                success: function(data){
+                    if(data.status == 'success'){
+                                                window.location.href = "/";
+                                            }else{
+                        alert(data.message);
+                    }
+                }
+            });
+        });
+        $('#vivi-primary-menu').on('keydown', function (event) {
+            var toggle = $('.vivi-site-header .navbar-toggle');
+            if (event.which === 27 && toggle.is(':visible') && !$(event.target).closest('.dropdown.open').length) {
+                event.preventDefault();
+                $(this).collapse('hide');
+                toggle.trigger('focus');
+            }
+        });
+        document.addEventListener("DOMContentLoaded",(function(){const e=document.querySelector(".footer-tools-bar");let n=0;window.addEventListener("scroll",(function(){const o=window.scrollY;o>50&&o<n?e.classList.remove("hidden"):e.classList.add("hidden"),n=o}))}));
+    </script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const t=document.getElementById("turn-light"),e=document.getElementById("dark-mode-css");function l(){e.href="/assets/css/dark-v1.1.3.min.css",localStorage.setItem("theme","dark")}function a(){e.href="",localStorage.setItem("theme","light")}"dark"===localStorage.getItem("theme")?(l(),$("#turn-light").removeClass("fa-lightbulb").addClass("fa-moon")):(a(),$("#turn-light").removeClass("fa-moon").addClass("fa-lightbulb")),t.addEventListener("click",(function(){"dark"===localStorage.getItem("theme")?(a(),$("#turn-light").toggleClass("fa-lightbulb").toggleClass("fa-moon")):(l(),$("#turn-light").toggleClass("fa-lightbulb").toggleClass("fa-moon"))}))}));</script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const o=document.getElementById("go-to-top");window.addEventListener("scroll",(function(){window.scrollY>100?o.style.display="block":o.style.display="none"})),o.addEventListener("click",(function(){window.scrollTo({top:0,behavior:"smooth"})}))}));</script>
+    <script src="https://vivicomi21.info/assets/js/vivi-reader-v1.js" defer></script>
+    <script>
+    var id_item = '300';
+    var chapter_id = '83030';
+    var table = "comic";
+</script>
+<script type="text/javascript" src="/assets/js/tinymce.min.js"></script>
+<script type="text/javascript" src="/assets/js/comment.min.js"></script>
+<script>
+    $(document).ready(function() {
+                $('#copy-url').click(function() {
+            var $temp = $("<input>");
+            $("body").append($temp);
+            $temp.val(window.location.href).select();
+            document.execCommand("copy");
+            $temp.remove();
+            alert("Đã sao chép liên kết");
+        });
+        $('.btn-follow').click(function() {
+            $.ajax({
+                url: 'https://vivicomi21.info/follow',
+                type: 'POST',
+                data: {
+                    _token: 'a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC',
+                    id: '300',
+                    type: 'comic'
+                },
+                success: function(response) {
+                    alert(response.message);
+                },
+                error: function() {
+                    alert("Lỗi");
+                }
+            });
+        });
+        $('.btn-change-server').click(function() {
+            var id = $(this).data('id');
+            var btn = $(this);
+            $.ajax({
+                url: 'https://vivicomi21.info/changeServer',
+                type: 'POST',
+                data: {
+                    _token: 'a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC',
+                    id: id,
+                },
+                success: function(response) {
+                    $('.btn-change-server').addClass('btn-primary').removeClass('btn-success');
+                    btn.addClass('btn-success').removeClass('btn-primary');
+                    $('.reading-detail').empty();
+                    response.images.forEach(function(item) {
+                        $('.reading-detail').append(`<div class="page-chapter"><img alt="Truyện tranh online" src="${item.link}"></div>`);
+                    });
+                },
+                error: function() {
+                    alert("Lỗi");
+                }
+            });
+        });
+        $(".alertError").click((function () {
+            $.ajax({
+                url: "https://vivicomi21.info/api/chapter/reportChapter",
+                type: 'POST',
+                data: {
+                    _token: 'a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC',
+                    id: chapter_id,
+                },
+                success: function () {
+                    $('.alertError').attr("disabled", "disabled").css("pointer-events", "none");
+                    alert("Báo lỗi thành công! Cảm ơn bạn đã phản hồi. Chúng tôi sẽ fix trong thời gian ngắn nhất.");
+                }
+            })
+        }));
+
+        $(document).keydown(function(e) {
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isDefaultPrevented() ||
+                $(e.target).closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])').length) {
+                return;
+            }
+            if (e.keyCode == 37) {
+                if (!$('#prev-link').hasClass('disabled')) {
+                    $('#prev-link')[0].click();
+                }
+            } else if (e.keyCode == 39) {
+                if (!$('#next-link').hasClass('disabled')) {
+                    $('#next-link')[0].click();
+                }
+            }
+        });
+
+    });
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8e0ee6381d094c30b84a841648ed9cea","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

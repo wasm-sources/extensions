@@ -1,0 +1,603 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기</title>
+<meta property="og:title" content="코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기">
+<meta name="description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta property="og:description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta name="keywords" content="코믹툰툰,여우툰,웹툰샘플웹툰,샘플웹툰웹툰,웹툰순위,웹툰미리보기,무료웹툰,네이버웹툰,다음웹툰,웹툰사이트,BL웹툰,레진코믹스,성인웹툰,포토툰,유료웹툰,19웹툰,유료회차,무료만화,유료만화,만화,망가,인기웹툰,웹툰무료보기" />
+<meta name="author" content="코믹툰툰">
+	<link rel="shortcut icon" href="/favicon.ico?v=4"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=48">
+	<link rel="stylesheet" href="css/genre.css?v=8">
+	<link rel="stylesheet" href="css/episode.css?v=46">
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+
+
+
+<link rel="stylesheet" type="text/css" href="/fmans.css?v=38" />
+<script src="/fmans.lazyload.js"></script>
+<script src="/fmans.js?v=2"></script>
+
+</head>
+<body style="">
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-wrapper">
+            <div class="header-wrapper-inner">
+                <!-- 로고 -->
+                <div class="logo">
+                    <a href="/"><img src="./logo.png" class="logo1" alt="코믹챔프">
+                    <img src="./logo2.png" class="logo2" alt="코믹챔프"></a>
+                </div>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="desktop-menu">
+                    <a href="/mlist.php" class="menu-item">
+                        <span class="menu-en">ONGOING</span>
+                        <span class="menu-ko">연재웹툰</span>
+                    </a>
+                    <a href="/mlist.php?sl=2" class="menu-item">
+                        <span class="menu-en">COMPLETED</span>
+                        <span class="menu-ko">완결웹툰</span>
+                    </a>
+                    <a href="/history.php" class="menu-item">
+                        <span class="menu-en">RECENT</span>
+                        <span class="menu-ko">최근본웹툰</span>
+                    </a>
+                    <a href="/book.php" class="menu-item">
+                        <span class="menu-en">BOOKMARKS</span>
+                        <span class="menu-ko">북마크</span>
+                    </a>
+                    <a href="/links.php" class="menu-item">
+                        <span class="menu-en">ALLIANCE</span>
+                        <span class="menu-ko">동맹링크</span>
+                    </a>
+                    <a href="/amlist.php" class="menu-item">
+                        <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                        <span class="menu-ko" style="color:#d2080d">성인관</span>
+                    </a>
+                </nav>
+
+                <!-- 통합 검색창 -->
+                <div class="search-box">
+                    <input type="text" name="keyword"  value="" placeholder="Search.." class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 모바일 아이콘 영역 -->
+                <div class="mobile-icons">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 헤더 메뉴 (항상 표시) -->
+        <nav class="mobile-header-menu" id="mobileHeaderMenu">
+            <a href="/mlist.php"  onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item">
+                <span class="menu-en">ONGOING</span>
+                <span class="menu-ko">연재웹툰</span>
+            </a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'"  class="mobile-menu-item">
+                <span class="menu-en">COMPLETED</span>
+                <span class="menu-ko">완결웹툰</span>
+            </a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'"  class="mobile-menu-item">
+                <span class="menu-en">RECENT</span>
+                <span class="menu-ko">최근본웹툰</span>
+            </a>
+            <!--a href="/book.php" onclick="javascript:location.href='/book.php'"  class="mobile-menu-item">
+                <span class="menu-en">BOOKMARKS</span>
+                <span class="menu-ko">북마크</span>
+            </a-->
+            <a href="/links.php" onclick="javascript:location.href='/links.php'"  class="mobile-menu-item">
+                <span class="menu-en">ALLIANCE</span>
+                <span class="menu-ko">동맹링크</span>
+            </a>
+            <a href="/links.php" onclick="javascript:location.href='/amlist.php'"  class="mobile-menu-item">
+                <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                <span class="menu-ko" style="color:#d2080d">성인관</span>
+            </a>
+        </nav>
+
+        <!-- 배너 영역 -->
+        <section class="banner-section">
+            <div class="banner">
+                <!--div class="banner-text">[배너영역]</div-->
+
+
+		<style>
+
+		
+			 .row-banner li {
+				display: inline-block;
+				width: calc((100% / 4) - 2px);
+				padding: 0;
+				margin: 1px;
+			}
+
+
+					 .banner_wrap2 {
+						width: 100%;
+						max-width: 1280px;
+						margin: 0 auto 0px auto;
+					}
+
+					.row-banner li div {
+						width: 100%;
+					}
+
+					.row-banner li div img {
+						width: 100%;
+						height: auto;
+						margin-bottom: -8px;
+					}
+
+		#fixed-banner-container-1 li,
+		#fixed-banner-container-3 li,
+		#fixed-banner-container-2 li {
+			margin-bottom: 5px; /* 아래쪽 간격 추가 */
+		}
+
+					@media (max-width: 767px) {
+						 .row-banner li {
+							width: calc((100% / 2) - 2px);
+							padding: 0;
+							margin: 1px;
+							margin-bottom: -10px;
+						}
+					}
+				</style>
+
+<div class="banner_wrap2">
+		<ul id="banner-row-1" class="row-banner">
+		<li><a href="https://atm-nice.com/?code=ag77" target="_blank"><div><img src="https://img.smartnote.blog/pp3/2026-06-08/1780915054935134381.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li></ul>
+
+		
+		
+		
+	</div>
+
+
+            </div>
+        </section>
+    </header>
+
+    <!-- 모바일 사이드 메뉴 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>MENU</h2>
+            <button class="close-btn" id="closeMenuBtn">✕</button>
+        </div>
+        <nav class="mobile-menu-items">
+            <a href="/mlist.php" onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;연재웹툰</a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;완결웹툰</a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;최근본웹툰</a>
+            <a href="/book.php" onclick="javascript:location.href='/book.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;북마크</a>
+            <a href="/links.php" onclick="javascript:location.href='/links.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;동맹링크</a>
+
+        </nav>
+    </div>
+
+    <!-- 오버레이 -->
+    <div class="overlay" id="overlay"></div>    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+        <!-- 오늘의 신작 섹션 -->
+        <section class="content-section">
+            <div class="section-header">
+                <a href="/mlist.php"><img src="/img/titleimg1.png" class="titleimg"></a>
+                <a href="/mlist.php" class="more-link">더보기 ></a>
+            </div>
+            <div class="manga-grid grid-6">
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12994'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-10-24/1792779930_4752.jpg" src="/fmans_img/sprite.png" alt="대기업 탈출일지">
+                        <span class="up-badge">오늘</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>대기업 탈출일지</h3>
+					<div class="manga-meta"><span class="manga-genre">드라마/개그</span><span class="manga-episode">[12회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>56</span>
+					</div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12995'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-10-24/1792780322_9745.jpg" src="/fmans_img/sprite.png" alt="유령의 노래">
+                        <span class="up-badge">오늘</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>유령의 노래</h3>
+					<div class="manga-meta"><span class="manga-genre">미스터리/공포</span><span class="manga-episode">[77회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>113</span>
+					</div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=7148'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-05-09/1778302281_4067.jpg" src="/fmans_img/sprite.png" alt="작전명 순정">
+                        <span class="up-badge">오늘</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>작전명 순정</h3>
+					<div class="manga-meta"><span class="manga-genre">드라마/학원</span><span class="manga-episode">[157회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>373</span>
+					</div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12836'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-09-05/1788537225_5797.jpg" src="/fmans_img/sprite.png" alt="살아생전">
+                        <span class="up-badge">오늘</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>살아생전</h3>
+					<div class="manga-meta"><span class="manga-genre">드라마/판타지</span><span class="manga-episode">[71회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>170</span>
+					</div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=10561'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-26/1785031893_8214.jpg" src="/fmans_img/sprite.png" alt="공유몽">
+                        <span class="up-badge">오늘</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>공유몽</h3>
+					<div class="manga-meta"><span class="manga-genre">액션/일상/개그</span><span class="manga-episode">[318회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>584</span>
+					</div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=12939'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-10-17/1792198614_2216.jpg" src="/fmans_img/sprite.png" alt="호감도로 스킬 복사!">
+                        <span class="up-badge">오늘</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>호감도로 스킬 복사!</h3>
+					<div class="manga-meta"><span class="manga-genre">판타지/액션/로맨스</span><span class="manga-episode">[15회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>39</span>
+					</div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 장르별 추천 섹션 -->
+        <section class="content-section">
+            <div class="section-header">
+                <a href="/mlist.php?&sl=&type1=6&type2=&type3=&odtype="><img src="/img/titleimg3.png" class="titleimg"></a>
+                <a href="/mlist.php?&sl=&type1=6&type2=&type3=&odtype=" class="more-link">더보기 ></a>
+            </div>
+            <div class="manga-grid grid-6">
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=6&type2=&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/jr1.png" alt="성인">
+                    </div>
+                </div>
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=9&type2=&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/jr2.png" alt="액션">
+                    </div>
+                </div>
+
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=8&type2=&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/jr3.png" alt="판타지">
+                    </div>
+                </div>
+
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=10&type2=&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/jr4.png" alt="로맨스">
+                    </div>
+                </div>
+
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=17&type2=&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/jr5.png" alt="스릴러">
+                    </div>
+                </div>
+
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=12&type2=&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/jr6.png" alt="개그">
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+        <!-- 인기 연재작 섹션 -->
+        <section class="content-section">
+            <div class="section-header">
+                <a href="/mlist.php?&sl=&type1=&type2=&type3=&odtype=hits"><img src="/img/titleimg2.png" class="titleimg"></a>
+                <a href="/mlist.php?&sl=&type1=&type2=&type3=&odtype=hits" class="more-link">더보기 ></a>
+            </div>
+            <div class="manga-grid grid-5">
+
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=11067'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-12/1783863012_1993.jpg" src="/fmans_img/sprite.png" alt="노예일지">
+                        <span class="up-badge">인기</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>노예일지</h3>
+					<div class="manga-meta"><span class="manga-genre">성인/드라마</span><span class="manga-episode">[103회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>65808</span>
+					</div>
+
+                </div>
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=13034'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-11-02/1793565613_5723.jpg" src="/fmans_img/sprite.png" alt="마음의 소리">
+                        <span class="up-badge">인기</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>마음의 소리</h3>
+					<div class="manga-meta"><span class="manga-genre">일상/개그</span><span class="manga-episode">[1225회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>57888</span>
+					</div>
+
+                </div>
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=10448'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-29/1785294070_5195.jpg" src="/fmans_img/sprite.png" alt="에이머">
+                        <span class="up-badge">인기</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>에이머</h3>
+					<div class="manga-meta"><span class="manga-genre">드라마/스토리</span><span class="manga-episode">[596회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>53382</span>
+					</div>
+
+                </div>
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=10738'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-27/1785158446_9820.jpg" src="/fmans_img/sprite.png" alt="투파창궁">
+                        <span class="up-badge">인기</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>투파창궁</h3>
+					<div class="manga-meta"><span class="manga-genre">판타지/액션</span><span class="manga-episode">[665회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>50668</span>
+					</div>
+
+                </div>
+                <div class="manga-card" onclick="javascrip:location.href='/mview1.php?id=11629'">
+                    <div class="manga-image">
+                        <img class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-07-29/1785292801_7957.jpg" src="/fmans_img/sprite.png" alt="달마부장">
+                        <span class="up-badge">인기</span>
+                    </div>
+                    <h3 class="manga-title"><span class="up-icon">UP</span>달마부장</h3>
+					<div class="manga-meta"><span class="manga-genre">일상/개그</span><span class="manga-episode">[670회차]</span></div>
+					<div class="manga-meta"><span class="manga-genre"></span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg>45137</span>
+					</div>
+
+                </div>
+
+
+
+            </div>
+        </section>
+
+
+        <!-- 요일별 섹션 -->
+        <section class="content-section">
+            <div class="section-header">
+                <a href="/mlist.php?&sl=&type1=&type2=54&type3=&odtype="><img src="/img/titleimg4.png" class="titleimg"></a>
+                <a href="/mlist.php?&sl=&type1=&type2=54&type3=&odtype=" class="more-link">더보기 ></a>
+            </div>
+            <div class="manga-grid grid-6">
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=&type2=54&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/yyimg1.png">
+                    </div>
+                </div>
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=&type2=55&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/yyimg2.png">
+                    </div>                </div>
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=&type2=56&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/yyimg3.png">
+                    </div>                </div>
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=&type2=57&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/yyimg4.png">
+                    </div>                </div>
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=&type2=58&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/yyimg5.png">
+                    </div>                </div>
+                <div class="genre-card"  onclick="javascrip:location.href='/mlist.php?&sl=&type1=&type2=5960&type3=&odtype='">
+                    <div class="genre-image">
+                        <img src="/img/yyimg6.png">
+                    </div>                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+        <section class="content-section">
+            <div class="section-header">
+                <a href="/amlist.php"><img src="/img/titleimg5.png" class="titleimg"></a>
+				<a href="/amlist.php" class="more-link">더보기 ></a>
+            </div>
+            <div class="manga-grid grid-4">
+
+
+
+                <div class="manga-card" onclick="javascrip:location.href='/amlist.php'"><!--amlink(18)-->
+                    <div class="manga-image2">
+                        <img class="lazyload" data-original="https://i.ifh.cc/pnBHnY.jpg" src="/fmans_img/sprite.png" alt="⭐️[최초공개]⭐️서숙혜 밴드자위라방">
+                    </div>
+					<div class="manga-meta2"><span class="manga-genre2">⭐️[최초공개]⭐️서숙혜 밴드자위라방</span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg><span  id="amhis_18">2168</span></span></div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/amlist.php'"><!--amlink(17)-->
+                    <div class="manga-image2">
+                        <img class="lazyload" data-original="https://i.ifh.cc/jjaZAP.jpg" src="/fmans_img/sprite.png" alt="⭐️[최초공개]⭐️[최초공개][직찍]슬림와꾸파 출장녀">
+                    </div>
+					<div class="manga-meta2"><span class="manga-genre2">⭐️[최초공개]⭐️[최초공개][직찍]슬림와꾸파 출장녀</span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg><span  id="amhis_17">1742</span></span></div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/amlist.php'"><!--amlink(16)-->
+                    <div class="manga-image2">
+                        <img class="lazyload" data-original="https://i.ifh.cc/j0Yv9H.jpg" src="/fmans_img/sprite.png" alt="⭐️[최초공개]⭐️존예 06 인플루언서 망">
+                    </div>
+					<div class="manga-meta2"><span class="manga-genre2">⭐️[최초공개]⭐️존예 06 인플루언서 망</span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg><span  id="amhis_16">1500</span></span></div>
+
+                </div>
+
+                <div class="manga-card" onclick="javascrip:location.href='/amlist.php'"><!--amlink(15)-->
+                    <div class="manga-image2">
+                        <img class="lazyload" data-original="https://i.ifh.cc/bayO8J.jpg" src="/fmans_img/sprite.png" alt="⭐️[최초공개]⭐️05년생 인플루언서 섹영+자영">
+                    </div>
+					<div class="manga-meta2"><span class="manga-genre2">⭐️[최초공개]⭐️05년생 인플루언서 섹영+자영</span><span class="manga-episode2">
+					
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="    vertical-align: middle;    margin-right: 2px;">
+								<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+								<circle cx="12" cy="12" r="3"></circle>
+							</svg><span  id="amhis_15">1192</span></span></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+<script>
+function amlink(id){
+	$.ajax({
+		url: 'ajaxam.php',
+		type: 'POST',
+		data: {
+			id: id
+		},
+		success: function(res) {
+			document.getElementById("amhis_"+id).innerHTML = res;
+		},
+		error: function(xhr, status, error) {
+			console.log('error' + error);
+		}
+	});
+	window.open('https://t.me/syb46 ', '_blank');
+
+}
+
+</script>
+
+
+
+
+    </main>
+
+   <!-- 푸터 -->
+
+<!--loading-->
+<div id="loading-wrap" class="hide"><div id="loading"></div></div>
+<!--//loading-->  
+
+<script language="javascript" charset='utf-8'>
+	$(function() {
+		$("img.lazyload").lazyload();
+	});
+</script>
+    <footer class="footer">
+        <p>&copy; Copyright 2018 코믹툰툰.  <font><a href="https://t.me/abc" target="_blank" style="color: #ffb350;">고객센터</a></font>  All Rights Reserved</p>
+    </footer>
+
+    <script src="js/script.js?v=4"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a161ecfa065b47b5b3a0ba599b9df2a5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

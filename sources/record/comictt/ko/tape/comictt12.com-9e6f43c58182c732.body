@@ -1,0 +1,532 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기</title>
+<meta property="og:title" content="코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기">
+<meta name="description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta property="og:description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta name="keywords" content="코믹툰툰,여우툰,웹툰샘플웹툰,샘플웹툰웹툰,웹툰순위,웹툰미리보기,무료웹툰,네이버웹툰,다음웹툰,웹툰사이트,BL웹툰,레진코믹스,성인웹툰,포토툰,유료웹툰,19웹툰,유료회차,무료만화,유료만화,만화,망가,인기웹툰,웹툰무료보기" />
+<meta name="author" content="코믹툰툰">
+	<link rel="shortcut icon" href="/favicon.ico?v=4"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=48">
+	<link rel="stylesheet" href="css/genre.css?v=8">
+	<link rel="stylesheet" href="css/episode.css?v=46">
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+
+
+
+<link rel="stylesheet" type="text/css" href="/fmans.css?v=38" />
+<script src="/fmans.lazyload.js"></script>
+<script src="/fmans.js?v=2"></script>
+
+</head>
+<body style="background: #fff;">
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-wrapper">
+            <div class="header-wrapper-inner">
+                <!-- 로고 -->
+                <div class="logo">
+                    <a href="/"><img src="./logo.png" class="logo1" alt="코믹챔프">
+                    <img src="./logo2.png" class="logo2" alt="코믹챔프"></a>
+                </div>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="desktop-menu">
+                    <a href="/mlist.php" class="menu-item">
+                        <span class="menu-en">ONGOING</span>
+                        <span class="menu-ko">연재웹툰</span>
+                    </a>
+                    <a href="/mlist.php?sl=2" class="menu-item">
+                        <span class="menu-en">COMPLETED</span>
+                        <span class="menu-ko">완결웹툰</span>
+                    </a>
+                    <a href="/history.php" class="menu-item">
+                        <span class="menu-en">RECENT</span>
+                        <span class="menu-ko">최근본웹툰</span>
+                    </a>
+                    <a href="/book.php" class="menu-item">
+                        <span class="menu-en">BOOKMARKS</span>
+                        <span class="menu-ko">북마크</span>
+                    </a>
+                    <a href="/links.php" class="menu-item">
+                        <span class="menu-en">ALLIANCE</span>
+                        <span class="menu-ko">동맹링크</span>
+                    </a>
+                    <a href="/amlist.php" class="menu-item">
+                        <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                        <span class="menu-ko" style="color:#d2080d">성인관</span>
+                    </a>
+                </nav>
+
+                <!-- 통합 검색창 -->
+                <div class="search-box">
+                    <input type="text" name="keyword"  value="" placeholder="Search.." class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 모바일 아이콘 영역 -->
+                <div class="mobile-icons">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 헤더 메뉴 (항상 표시) -->
+        <nav class="mobile-header-menu" id="mobileHeaderMenu">
+            <a href="/mlist.php"  onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item">
+                <span class="menu-en">ONGOING</span>
+                <span class="menu-ko">연재웹툰</span>
+            </a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'"  class="mobile-menu-item">
+                <span class="menu-en">COMPLETED</span>
+                <span class="menu-ko">완결웹툰</span>
+            </a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'"  class="mobile-menu-item">
+                <span class="menu-en">RECENT</span>
+                <span class="menu-ko">최근본웹툰</span>
+            </a>
+            <!--a href="/book.php" onclick="javascript:location.href='/book.php'"  class="mobile-menu-item">
+                <span class="menu-en">BOOKMARKS</span>
+                <span class="menu-ko">북마크</span>
+            </a-->
+            <a href="/links.php" onclick="javascript:location.href='/links.php'"  class="mobile-menu-item">
+                <span class="menu-en">ALLIANCE</span>
+                <span class="menu-ko">동맹링크</span>
+            </a>
+            <a href="/links.php" onclick="javascript:location.href='/amlist.php'"  class="mobile-menu-item">
+                <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                <span class="menu-ko" style="color:#d2080d">성인관</span>
+            </a>
+        </nav>
+
+        <!-- 배너 영역 -->
+        <section class="banner-section">
+            <div class="banner">
+                <!--div class="banner-text">[배너영역]</div-->
+
+
+		<style>
+
+		
+			 .row-banner li {
+				display: inline-block;
+				width: calc((100% / 4) - 2px);
+				padding: 0;
+				margin: 1px;
+			}
+
+
+					 .banner_wrap2 {
+						width: 100%;
+						max-width: 1280px;
+						margin: 0 auto 0px auto;
+					}
+
+					.row-banner li div {
+						width: 100%;
+					}
+
+					.row-banner li div img {
+						width: 100%;
+						height: auto;
+						margin-bottom: -8px;
+					}
+
+		#fixed-banner-container-1 li,
+		#fixed-banner-container-3 li,
+		#fixed-banner-container-2 li {
+			margin-bottom: 5px; /* 아래쪽 간격 추가 */
+		}
+
+					@media (max-width: 767px) {
+						 .row-banner li {
+							width: calc((100% / 2) - 2px);
+							padding: 0;
+							margin: 1px;
+							margin-bottom: -10px;
+						}
+					}
+				</style>
+
+<div class="banner_wrap2">
+		<ul id="banner-row-1" class="row-banner">
+		<li><a href="https://atm-nice.com/?code=ag77" target="_blank"><div><img src="https://img.smartnote.blog/pp3/2026-06-08/1780915054935134381.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li></ul>
+
+		
+		
+		
+	</div>
+
+
+            </div>
+        </section>
+    </header>
+
+    <!-- 모바일 사이드 메뉴 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>MENU</h2>
+            <button class="close-btn" id="closeMenuBtn">✕</button>
+        </div>
+        <nav class="mobile-menu-items">
+            <a href="/mlist.php" onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;연재웹툰</a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;완결웹툰</a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;최근본웹툰</a>
+            <a href="/book.php" onclick="javascript:location.href='/book.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;북마크</a>
+            <a href="/links.php" onclick="javascript:location.href='/links.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;동맹링크</a>
+
+        </nav>
+    </div>
+
+    <!-- 오버레이 -->
+    <div class="overlay" id="overlay"></div>
+
+
+
+<style>
+.fmans_group{
+	display: table;
+}
+li{
+	list-style:none;
+}
+</style>
+    <main class="main-content">
+        <section class="content-section">
+
+
+<div class="fmans_webtoon-body">
+    <!--div class="fmans_updown">
+        <ul>
+            <li><a href="#top" class="fmans_up"><span>UP</span></a></li>
+            <li><a href="#footer" class="fmans_down"><span>DOWN</span></a></li>
+        </ul>
+    </div-->
+    <div class="fmans_nextpage" ><a href="javascript:alert('다음화가없습니다.');" title="다음화"><img src="/fmans_img/icon_hs_right.png" style="width: 30px;"></a></div>
+    <div class="fmans_prepage"><a href="/mview2.php?id=842648" title="이전화"><img src="/fmans_img/icon_hs_left.png" style="width: 30px;"></a></div>
+	
+
+       
+
+    <div class="fmans_group2 fmans_image-view">
+
+        <!--side banner-->
+		<div class="fmans_side-bnr">
+			
+		</div>
+		<!--//side banner-->
+
+	<h2 style="padding:2em 0;">
+	<span>(12/12) 11화-분노</span>
+		<button type="button" class="fmans_bookmark fmans_book_button" ><img src="/fmans_img/icon_book.png" style="width: 15px;"><br><span>북마크하기</span></button>
+
+
+	<input type="hidden" id="cookies_toonnum" value="12994"><input type="hidden" id="cookies_titlenum" value="844674">
+	</h2>
+		
+
+			<img alt="11화-분노_0" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819400_3105.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_1" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819400_2609.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_2" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819400_8443.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_3" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819400_6071.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_4" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819401_2869.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_5" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819401_6766.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_6" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819401_4067.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_7" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819401_3872.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_8" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819401_2091.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_9" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819402_1719.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_10" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819402_4778.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_11" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819402_3387.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_12" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819402_2146.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_13" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819402_2602.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_14" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819403_9443.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_15" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819403_6883.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_16" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819403_7344.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_17" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819404_2676.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_18" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819404_3333.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_19" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819404_8040.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_20" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819404_3337.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_21" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819404_1717.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_22" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819405_6396.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_23" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819405_1143.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_24" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819405_8817.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_25" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819405_8779.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_26" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819405_2313.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_27" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819406_2603.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_28" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819406_1630.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_29" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819406_2973.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_30" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819406_6338.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_31" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819406_2769.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_32" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819407_6249.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_33" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819407_9688.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_34" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819407_8099.jpg" src="/fmans_img/sprite.png">
+			<br>
+			<img alt="11화-분노_35" class="lazyload" data-original="https://mmg2.ckpvvv.top/attachment/comic/comic/2027-01-02/1798819407_5507.jpg" src="/fmans_img/sprite.png">
+			<br>
+			
+
+			
+
+			
+	<h2 style="padding:2em 0;">
+	<span>(12/12) 11화-분노</span>
+	<button type="button" class="fmans_bookmark fmans_book_button fmans_delete" ><img src="/fmans_img/icon_book.png" style="width: 15px;"><br><span>북마크삭제</span></button>
+	</h2>
+    </div>
+
+
+
+
+    <br />
+    
+
+
+</div>
+<!-- //content -->
+<!--bottom-->
+
+
+
+
+
+
+<div class="fmans_webtoon-bottom">
+    <div class="fmans_group2">
+        <ul>
+            <li class="fmans_prev"><a href="/mview2.php?id=842648">이전화</a></li>
+            <li class="fmans_center">
+                <a href="#zoom" class="fmans_zoomout fmans_plus"></a>
+				<a href="/" class="fmans_home"></a>
+                <a href="/mview1.php?id=12994" class="fmans_list"></a>
+            </li>
+            <li class="fmans_next"><a href="javascript:alert('다음화가없습니다.');">다음화</a></li>
+        </ul>
+    </div>
+</div>
+<!--//bottom-->
+
+
+<!-- js -->
+<script defer="defer">
+$(function(){ 
+
+			$.ajax({
+				type : "GET",
+				url : "/ajax.history.php",
+				data : "id=12994&cid=844674&a=b",
+				dataType : "text",
+				contentType:'application/x-www-form-urlencoded;charset=utf-8',
+				beforeSend: function(jqXHR)
+				{
+					jqXHR.overrideMimeType('application/x-www-form-urlencoded;charset=utf-8');
+				},
+				error : function(){					
+					_useNetworks = false;
+				},
+				success : function(data){
+					var rtndata = data.trim();
+					_useNetworks = false;
+				}
+			});
+
+
+	$(document).on('click','.fmans_updown a.fmans_up', function(){
+		$( 'html, body' ).animate( { scrollTop : 0 }, 400 );
+	});
+	$(document).on('click','.fmans_updown a.fmans_down', function(){
+		$( 'html, body' ).animate( { scrollTop : $(document).height() }, 400 );
+	});
+	$(document).on('click','.fmans_zoomout.fmans_plus', function(){
+		$(this).addClass('fmans_minus');
+		$(this).removeClass('fmans_plus');
+		var w = $(document).width()-50;
+		console.log(w);
+		if( w < 1100 ) { w = w*2;
+			$('.fmans_webtoon-body > .fmans_image-view').css({"max-width":w + "px","overflow":"scroll"});
+		} else {
+			$('.fmans_webtoon-body > .fmans_image-view').css({"max-width":"100%","overflow":"auto"});
+		}
+		$('.fmans_webtoon-body > .fmans_image-view > img').css({"width":w + "px","max-width":w + "px"});
+	});
+	$(document).on('click','.fmans_zoomout.fmans_minus', function(){
+		$(this).addClass('fmans_plus');
+		$(this).removeClass('fmans_minus');
+		$('.fmans_webtoon-body > .fmans_image-view').css({"max-width":"","overflow":""});
+		$('.fmans_webtoon-body > .fmans_image-view > img').css({"width":"100%","max-width":"100%"});
+	});
+
+
+
+
+
+
+
+
+
+});
+</script>
+
+
+<style>
+/* 네비게이션 토글용 CSS (부드러운 페이드 효과) */
+.fmans_webtoon-bottom,
+.fmans_nextpage,
+.fmans_prepage {
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+	opacity: 1;
+	visibility: visible;
+}
+.fmans_nav-hidden .fmans_webtoon-bottom,
+.fmans_nav-hidden .fmans_nextpage,
+.fmans_nav-hidden .fmans_prepage {
+	opacity: 0;
+	visibility: hidden;
+}
+</style>
+
+<script defer="defer">
+$(function(){
+
+	var navVisible = true;      /* 기본값: 표시 상태 */
+	var scrollTimer = null;
+	var ignoreScroll = false;   /* UP/DOWN 애니메이션 스크롤 등 구분용 */
+
+	function showNav(){
+		navVisible = true;
+		$('body').removeClass('fmans_nav-hidden');
+	}
+	function hideNav(){
+		navVisible = false;
+		$('body').addClass('fmans_nav-hidden');
+	}
+	function toggleNav(){
+		if( navVisible ){ hideNav(); } else { showNav(); }
+	}
+
+	/* 1) 화면 클릭(터치) 시 토글 */
+	$(document).on('click touchend', function(e){
+		var $t = $(e.target);
+
+		/* 네비게이션/버튼/링크 등 클릭 시에는 토글하지 않음 */
+		if( $t.closest('.fmans_webtoon-bottom, .fmans_nextpage, .fmans_prepage, .fmans_updown, .fmans_side-bnr, a, button, input, header, .mobile-menu, .overlay').length ){
+			return;
+		}
+
+		/* touchend + click 중복 실행 방지 */
+		if( e.type === 'touchend' ){
+			e.preventDefault();
+		}
+
+		toggleNav();
+	});
+
+	/* 2) 화면 스크롤 시 숨김 */
+	var lastScrollTop = $(window).scrollTop();
+	$(window).on('scroll', function(){
+		if( ignoreScroll ) return;
+
+		var st = $(window).scrollTop();
+		/* 미세한 스크롤(3px 이하)은 무시 */
+		if( Math.abs(st - lastScrollTop) < 3 ){ return; }
+		lastScrollTop = st;
+
+		if( navVisible ){
+			hideNav();
+		}
+	});
+
+	/* 3) UP/DOWN 버튼으로 스크롤할 때는 숨김 처리 제외(선택사항) */
+	$(document).on('click', '.fmans_updown a', function(){
+		ignoreScroll = true;
+		clearTimeout(scrollTimer);
+		scrollTimer = setTimeout(function(){
+			ignoreScroll = false;
+			lastScrollTop = $(window).scrollTop();
+		}, 600);   /* animate 400ms + 여유 */
+	});
+
+});
+</script>
+
+
+<!--loading-->
+<!--div id="fmans_loading-wrap" class="hide"><div id="fmans_loading"></div></div-->
+<!--//loading-->  
+
+<script language="javascript" charset='utf-8'>
+	$(function() {
+		$("img.lazyload").lazyload({threshold:3000});
+	});
+</script>
+
+        </section>
+    </main>
+
+   <!-- 푸터 -->
+
+<!--loading-->
+<div id="loading-wrap" class="hide"><div id="loading"></div></div>
+<!--//loading-->  
+
+<script language="javascript" charset='utf-8'>
+	$(function() {
+		$("img.lazyload").lazyload();
+	});
+</script>
+    <footer class="footer">
+        <p>&copy; Copyright 2018 코믹툰툰.  <font><a href="https://t.me/abc" target="_blank" style="color: #ffb350;">고객센터</a></font>  All Rights Reserved</p>
+    </footer>
+
+    <script src="js/script.js?v=4"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a161ecfa065b47b5b3a0ba599b9df2a5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

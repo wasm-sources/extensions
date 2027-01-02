@@ -1,0 +1,82 @@
+{
+ "method": "source.filters",
+ "params": {
+  "sourceId": 1858821547046720892
+ },
+ "result": [
+  {
+   "type": "Select",
+   "name": "排序",
+   "values": [
+    "綜合評價",
+    "更新時間：新→舊",
+    "更新時間：舊→新",
+    "銷量：高→低",
+    "銷量：低→高"
+   ],
+   "default": 0
+  },
+  {
+   "type": "Group",
+   "name": "價格",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "免費",
+     "default": true
+    },
+    {
+     "type": "CheckBox",
+     "name": "特價",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "狀態",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "連載中",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "已完結",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "Group",
+   "name": "年齡",
+   "filters": [
+    {
+     "type": "CheckBox",
+     "name": "普遍級",
+     "default": false
+    },
+    {
+     "type": "CheckBox",
+     "name": "限制級",
+     "default": false
+    }
+   ]
+  },
+  {
+   "type": "CheckBox",
+   "name": "只看直條式漫畫",
+   "default": false
+  },
+  {
+   "type": "Separator",
+   "name": ""
+  },
+  {
+   "type": "Header",
+   "name": "Tap 'Reset' to load filters"
+  }
+ ],
+ "recordedAt": 1798823807633
+}

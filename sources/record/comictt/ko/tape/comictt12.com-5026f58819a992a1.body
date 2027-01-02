@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기</title>
+<meta property="og:title" content="코믹툰툰: 무료웹툰,유료웹툰,성인웹툰,BL웹툰,인기웹툰 미리보기">
+<meta name="description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta property="og:description" content="코믹툰툰 네이버웹툰 다음웹툰 카카오웹툰 레진코믹스 짬툰 투믹스 탑툰 만화책 미리보기 및 다시보기를 제공합니다." />
+<meta name="keywords" content="코믹툰툰,여우툰,웹툰샘플웹툰,샘플웹툰웹툰,웹툰순위,웹툰미리보기,무료웹툰,네이버웹툰,다음웹툰,웹툰사이트,BL웹툰,레진코믹스,성인웹툰,포토툰,유료웹툰,19웹툰,유료회차,무료만화,유료만화,만화,망가,인기웹툰,웹툰무료보기" />
+<meta name="author" content="코믹툰툰">
+	<link rel="shortcut icon" href="/favicon.ico?v=4"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=48">
+	<link rel="stylesheet" href="css/genre.css?v=8">
+	<link rel="stylesheet" href="css/episode.css?v=46">
+<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+
+
+
+<link rel="stylesheet" type="text/css" href="/fmans.css?v=38" />
+<script src="/fmans.lazyload.js"></script>
+<script src="/fmans.js?v=2"></script>
+
+</head>
+<body style="">
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-wrapper">
+            <div class="header-wrapper-inner">
+                <!-- 로고 -->
+                <div class="logo">
+                    <a href="/"><img src="./logo.png" class="logo1" alt="코믹챔프">
+                    <img src="./logo2.png" class="logo2" alt="코믹챔프"></a>
+                </div>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="desktop-menu">
+                    <a href="/mlist.php" class="menu-item">
+                        <span class="menu-en">ONGOING</span>
+                        <span class="menu-ko">연재웹툰</span>
+                    </a>
+                    <a href="/mlist.php?sl=2" class="menu-item">
+                        <span class="menu-en">COMPLETED</span>
+                        <span class="menu-ko">완결웹툰</span>
+                    </a>
+                    <a href="/history.php" class="menu-item">
+                        <span class="menu-en">RECENT</span>
+                        <span class="menu-ko">최근본웹툰</span>
+                    </a>
+                    <a href="/book.php" class="menu-item">
+                        <span class="menu-en">BOOKMARKS</span>
+                        <span class="menu-ko">북마크</span>
+                    </a>
+                    <a href="/links.php" class="menu-item">
+                        <span class="menu-en">ALLIANCE</span>
+                        <span class="menu-ko">동맹링크</span>
+                    </a>
+                    <a href="/amlist.php" class="menu-item">
+                        <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                        <span class="menu-ko" style="color:#d2080d">성인관</span>
+                    </a>
+                </nav>
+
+                <!-- 통합 검색창 -->
+                <div class="search-box">
+                    <input type="text" name="keyword"  value="" placeholder="Search.." class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 모바일 아이콘 영역 -->
+                <div class="mobile-icons">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 모바일 헤더 메뉴 (항상 표시) -->
+        <nav class="mobile-header-menu" id="mobileHeaderMenu">
+            <a href="/mlist.php"  onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item">
+                <span class="menu-en">ONGOING</span>
+                <span class="menu-ko">연재웹툰</span>
+            </a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'"  class="mobile-menu-item">
+                <span class="menu-en">COMPLETED</span>
+                <span class="menu-ko">완결웹툰</span>
+            </a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'"  class="mobile-menu-item">
+                <span class="menu-en">RECENT</span>
+                <span class="menu-ko">최근본웹툰</span>
+            </a>
+            <!--a href="/book.php" onclick="javascript:location.href='/book.php'"  class="mobile-menu-item">
+                <span class="menu-en">BOOKMARKS</span>
+                <span class="menu-ko">북마크</span>
+            </a-->
+            <a href="/links.php" onclick="javascript:location.href='/links.php'"  class="mobile-menu-item">
+                <span class="menu-en">ALLIANCE</span>
+                <span class="menu-ko">동맹링크</span>
+            </a>
+            <a href="/links.php" onclick="javascript:location.href='/amlist.php'"  class="mobile-menu-item">
+                <span class="menu-en" style="color:#d2080d">AVMOVE</span>
+                <span class="menu-ko" style="color:#d2080d">성인관</span>
+            </a>
+        </nav>
+
+        <!-- 배너 영역 -->
+        <section class="banner-section">
+            <div class="banner">
+                <!--div class="banner-text">[배너영역]</div-->
+
+
+		<style>
+
+		
+			 .row-banner li {
+				display: inline-block;
+				width: calc((100% / 4) - 2px);
+				padding: 0;
+				margin: 1px;
+			}
+
+
+					 .banner_wrap2 {
+						width: 100%;
+						max-width: 1280px;
+						margin: 0 auto 0px auto;
+					}
+
+					.row-banner li div {
+						width: 100%;
+					}
+
+					.row-banner li div img {
+						width: 100%;
+						height: auto;
+						margin-bottom: -8px;
+					}
+
+		#fixed-banner-container-1 li,
+		#fixed-banner-container-3 li,
+		#fixed-banner-container-2 li {
+			margin-bottom: 5px; /* 아래쪽 간격 추가 */
+		}
+
+					@media (max-width: 767px) {
+						 .row-banner li {
+							width: calc((100% / 2) - 2px);
+							padding: 0;
+							margin: 1px;
+							margin-bottom: -10px;
+						}
+					}
+				</style>
+
+<div class="banner_wrap2">
+		<ul id="banner-row-1" class="row-banner">
+		<li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li><li><a href="https://atm-nice.com/?code=ag77" target="_blank"><div><img src="https://img.smartnote.blog/pp3/2026-06-08/1780915054935134381.gif" title=""></div></a></li><li><a href="https://t.me/toon825" target="_blank"><div><img src="https://i.ifh.cc/yNPcBn.gif" title=""></div></a></li></ul>
+
+		
+		
+		
+	</div>
+
+
+            </div>
+        </section>
+    </header>
+
+    <!-- 모바일 사이드 메뉴 -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2>MENU</h2>
+            <button class="close-btn" id="closeMenuBtn">✕</button>
+        </div>
+        <nav class="mobile-menu-items">
+            <a href="/mlist.php" onclick="javascript:location.href='/mlist.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;연재웹툰</a>
+            <a href="/mlist.php?sl=2" onclick="javascript:location.href='/mlist.php?sl=2'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;완결웹툰</a>
+            <a href="/history.php" onclick="javascript:location.href='/history.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;최근본웹툰</a>
+            <a href="/book.php" onclick="javascript:location.href='/book.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;북마크</a>
+            <a href="/links.php" onclick="javascript:location.href='/links.php'" class="mobile-menu-item"><img src="/img/free-icon-menu2.png" width="16" height="16" alt="" title="" class="img-small" style="margin-top: -2px;vertical-align: middle;">&nbsp;&nbsp;동맹링크</a>
+
+        </nav>
+    </div>
+
+    <!-- 오버레이 -->
+    <div class="overlay" id="overlay"></div>
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+
+        <!-- 첫 섹션: 만화 정보 -->
+        <section class="episode-info-section">
+            <div class="episode-info-inner">
+                <!-- 1줄: 만화 이미지 -->
+                <div class="episode-thumbnail">
+                    <img src="https://mmg2.ckpvvv.top/attachment/comic/comic/2026-10-24/1792779930_4752.jpg" alt="대기업 탈출일지">
+                </div>
+                <!-- 2줄: 만화 제목 -->
+                <h1 class="episode-title">대기업 탈출일지</h1>
+                <!-- 3줄: 만화 장르 -->
+                <p class="episode-genre">#드라마 #개그</p>
+                <!-- 4줄: 만화 줄거리 -->
+                <p class="episode-synopsis">잘못된 길을 거쳐 고난의 길을 지나인생의 최종 목적지 대기업에 입사했다!과연 이제 요다의 인생에 꽃길만 가득할 것인가?</p>
+                <!-- 5줄: 버튼 -->
+                <div class="episode-buttons">
+<input type="hidden" id="cookies_toonnum" value="12994">
+                    <a href="/mview2.php?id=817015" class="btn-first-episode">첫화 보기</a>
+<input type="hidden" id="cookies_titlenum" value="817015">
+				 <a  class="btn-bookmark fmans_book_button">첫화 북마크</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 두번째 섹션: 회차 리스트 -->
+        <section class="episode-list-section">
+            <div class="episode-list-header">
+                <span class="episode-total">총 12회차</span>
+            </div>
+            <ul class="episode-list">
+
+
+
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=844674">
+						<span class="episode-number0">12</span>
+                        <span class="episode-number">11화-분노</span>
+						<span class="episode-today-badge">오늘</span>
+						<span class="episode-date">2027-01-02</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=842648">
+						<span class="episode-number0">11</span>
+                        <span class="episode-number">10화</span>
+						<span class="episode-today-badge">7일전</span>
+						<span class="episode-date">2026-12-26</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=842647">
+						<span class="episode-number0">10</span>
+                        <span class="episode-number">9화-센터 회의</span>
+						<span class="episode-today-badge">7일전</span>
+						<span class="episode-date">2026-12-26</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=842646">
+						<span class="episode-number0">9</span>
+                        <span class="episode-number">8화-회의</span>
+						<span class="episode-today-badge">7일전</span>
+						<span class="episode-date">2026-12-26</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=842645">
+						<span class="episode-number0">8</span>
+                        <span class="episode-number">7화-회식</span>
+						<span class="episode-today-badge">7일전</span>
+						<span class="episode-date">2026-12-26</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=842644">
+						<span class="episode-number0">7</span>
+                        <span class="episode-number">6화-지각</span>
+						<span class="episode-today-badge">7일전</span>
+						<span class="episode-date">2026-12-26</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=828698">
+						<span class="episode-number0">6</span>
+                        <span class="episode-number">5화-신입의 설움</span>
+						
+						<span class="episode-date">2026-11-21</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=826444">
+						<span class="episode-number0">5</span>
+                        <span class="episode-number">4화-신입사원</span>
+						
+						<span class="episode-date">2026-11-13</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=826443">
+						<span class="episode-number0">4</span>
+                        <span class="episode-number">3화-동기 사귀기</span>
+						
+						<span class="episode-date">2026-11-13</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=826442">
+						<span class="episode-number0">3</span>
+                        <span class="episode-number">2화-신입연수</span>
+						
+						<span class="episode-date">2026-11-13</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=817016">
+						<span class="episode-number0">2</span>
+                        <span class="episode-number">1화-첫만남</span>
+						
+						<span class="episode-date">2026-10-24</span>
+                    </a>
+                </li>
+
+
+                <li class="episode-item">
+                    <a href="/mview2.php?id=817015">
+						<span class="episode-number0">1</span>
+                        <span class="episode-number">0001 - 0화-프롤로그</span>
+						
+						<span class="episode-date">2026-10-24</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+
+   <!-- 푸터 -->
+
+<!--loading-->
+<div id="loading-wrap" class="hide"><div id="loading"></div></div>
+<!--//loading-->  
+
+<script language="javascript" charset='utf-8'>
+	$(function() {
+		$("img.lazyload").lazyload();
+	});
+</script>
+    <footer class="footer">
+        <p>&copy; Copyright 2018 코믹툰툰.  <font><a href="https://t.me/abc" target="_blank" style="color: #ffb350;">고객센터</a></font>  All Rights Reserved</p>
+    </footer>
+
+    <script src="js/script.js?v=4"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a161ecfa065b47b5b3a0ba599b9df2a5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

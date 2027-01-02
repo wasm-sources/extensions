@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="D7D3XVKbVu6OFRol25sJzLaH7FPSDiXB1fvR8rPx">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="preload" href="https://truyentranh3q.org/assets/fonts/quicksand-v8-vietnamese_latin-ext_latin-regular.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="https://truyentranh3q.org/assets/fonts/fontawesome-webfont.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" type="text/css" href="https://truyentranh3q.org/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://truyentranh3q.org/assets/css/dark_style.css">
+    <link rel="stylesheet" type="text/css" href="https://truyentranh3q.org/assets/css/font-awesome.min.css">
+            <title>Tìm kiếm nâng cao</title>
+    <meta property="og:title" content="Tìm kiếm nâng cao">
+    <meta property="robots" content="noindex, nofollow">
+        <script>
+        var urlSearch = 'https://truyentranh3q.org/apiSearch';
+        var csrf_token = 'D7D3XVKbVu6OFRol25sJzLaH7FPSDiXB1fvR8rPx';
+        var urlRegister = 'https://truyentranh3q.org/auth-register';
+        var urlLogin = 'https://truyentranh3q.org/auth-login';
+    </script>
+    <style>
+          /* Popup Advertisement Styles */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .popup-container {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .popup-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .popup-image:hover {
+    transform: scale(1.02);
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: #ff4757;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+    transition: all 0.2s ease;
+    z-index: 10;
+  }
+
+  .popup-close:hover {
+    background: #ff3742;
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(255, 71, 87, 0.4);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .popup-container {
+      max-width: 95%;
+    }
+    
+    .popup-close {
+      width: 25px;
+      height: 25px;
+      font-size: 16px;
+      top: 8px;
+      right: 8px;
+    }
+  }
+  
+   /* ============================================
+           SHOUTBOX WIDGET - CHAT TIẾNG VIỆT
+           Thiết kế đẹp, hiện đại, phù hợp giao diện website
+           ============================================ */
+        
+        .shoutbox-widget {
+            background: #f18121;
+            border: none;
+            padding: 22px 24px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(255, 69, 0, 0.25), 
+                        0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shoutbox-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                rgba(255, 255, 255, 0.3) 100%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .shoutbox-widget .widget-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .shoutbox-widget .widget-title::before {
+            content: '💬';
+            font-size: 1.2em;
+        }
+
+        /* Messages Container */
+        .shoutbox-messages {
+            max-height: 380px;
+            min-height: 120px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            padding: 16px 14px;
+            margin-bottom: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: #ff6b35 #f5f5f5;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .shoutbox-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .shoutbox-messages::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff4500, #ff6b35);
+            border-radius: 10px;
+            border: 2px solid #f5f5f5;
+        }
+
+        .shoutbox-messages::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff6b35, #ff4500);
+        }
+
+        .shoutbox-messages::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        /* Message Item */
+        .shout-message {
+            line-height: 24px;
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 69, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: messageSlideIn 0.3s ease-out;
+            position: relative;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .shout-message:hover {
+            background: #fefefe;
+            border-color: rgba(255, 69, 0, 0.2);
+            box-shadow: 0 2px 12px rgba(255, 69, 0, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .shout-message:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Avatar */
+        .shout-avatar {
+            margin-right: 14px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .shout-avatar img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            background: linear-gradient(135deg, #ff4500, #ff6b35);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(255, 69, 0, 0.2);
+        }
+
+        .shout-message:hover .shout-avatar img {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 69, 0, 0.3);
+            border-color: #ff6b35;
+        }
+
+        /* Content */
+        .shout-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* User Name */
+        .shout-user {
+            font-weight: 700;
+            color: #ff4500 !important;
+            margin-right: 8px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: inline-block;
+        }
+
+        .shout-user:hover {
+            text-decoration: underline;
+            color: #ff6b35 !important;
+        }
+
+        /* Time */
+        .shout-time {
+            color: #888;
+            font-size: 10px;
+            margin-left: 6px;
+            font-weight: 500;
+        }
+
+        /* Message Text */
+        .shout-text {
+            color: #333;
+            font-size: 14px;
+            word-break: break-word;
+            word-wrap: break-word;
+            line-height: 1.5;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: inline-block;
+            margin-bottom: 4px;
+            max-width: 100%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .shout-text a {
+            color: #ff4500 !important;
+            text-decoration: underline;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .shout-text a:hover {
+            color: #ff6b35 !important;
+        }
+
+        /* Reply Button */
+        .shout-reply-btn {
+            background: linear-gradient(135deg, #ff4500, #ff6b35) !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 20px !important;
+            padding: 3px 12px !important;
+            margin-top: 6px !important;
+            font-size: 0.8rem !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            font-weight: 600 !important;
+            box-shadow: 0 2px 6px rgba(255, 69, 0, 0.3) !important;
+        }
+
+        .shout-reply-btn:hover {
+            background: linear-gradient(135deg, #ff6b35, #ff4500) !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(255, 69, 0, 0.4) !important;
+        }
+
+        /* Form */
+        .shoutbox-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .shoutbox-login-prompt {
+            text-align: center;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            color: #333;
+            font-size: 0.95rem;
+            margin-top: 12px;
+        }
+
+        .shoutbox-login-prompt a.btndangnhap {
+            color: #ff4500 !important;
+            font-weight: 700;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .shoutbox-login-prompt a.btndangnhap:hover {
+            color: #ff6b35 !important;
+        }
+
+        /* Input */
+        .shoutbox-form input[type="text"] {
+            flex: 1;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            padding: 12px 18px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.98) !important;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            outline: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #333;
+        }
+
+        .shoutbox-form input[type="text"]::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .shoutbox-form input[type="text"]:focus {
+            border-color: #ffffff;
+            background: #ffffff !important;
+            box-shadow: 0 4px 16px rgba(255, 69, 0, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* Send Button */
+        .shoutbox-form button {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            color: #ff4500;
+            text-shadow: none;
+            font-weight: 700;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 0 28px;
+            height: 44px;
+            border-radius: 28px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .shoutbox-form button:hover,
+        .shoutbox-form button:focus {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            color: #ff6b35;
+            box-shadow: 0 5px 20px rgba(255, 69, 0, 0.3);
+            transform: translateY(-2px);
+            border-color: #ffffff;
+        }
+
+        .shoutbox-form button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(255, 69, 0, 0.2);
+        }
+
+        /* Badge Styles */
+        .shout-content img[style*="height:24px"] {
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            margin-right: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .shoutbox-widget {
+                padding: 18px 16px;
+                border-radius: 12px;
+            }
+
+            .shoutbox-widget .widget-title {
+                font-size: 1.1rem;
+            }
+
+            .shoutbox-messages {
+                max-height: 300px;
+                padding: 12px 10px;
+            }
+
+            .shout-message {
+                padding: 10px 12px;
+            }
+
+            .shout-avatar img {
+                width: 38px;
+                height: 38px;
+            }
+
+            .shout-text {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+
+            .shoutbox-form {
+                gap: 8px;
+            }
+
+            .shoutbox-form input[type="text"] {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+
+            .shoutbox-form button {
+                padding: 0 24px;
+                height: 44px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shout-avatar img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .shout-text {
+                font-size: 0.82rem;
+                padding: 7px 10px;
+            }
+
+            .shoutbox-form {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .shoutbox-form input[type="text"] {
+                width: 100%;
+            }
+
+            .shoutbox-form button {
+                width: 100%;
+            }
+        }
+
+        /* Vietnamese Font Optimization */
+        .shoutbox-widget,
+        .shoutbox-messages,
+        .shout-message,
+        .shout-text,
+        .shoutbox-form input {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 
+                        'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Empty State */
+        .shoutbox-messages:empty::before {
+            content: 'Chưa có tin nhắn nào. Hãy là người đầu tiên trò chuyện!';
+            display: block;
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+    </style>
+</head>
+
+<body class=" homepage ">
+        <header>
+    <div class="top">
+        <div class="div_middle">
+            <div class="logo">
+                <a href="/" title="Truyện tranh online">
+                    <p class="pc_display">
+                        <img src="/logo.png" width="146" height="34" alt="">
+                    </p>
+                    <img alt="TruyenTranh3Q" class="mobile_display" src="https://truyentranh3q.org/favicon.png">
+                </a>
+                <div class="clear"></div>
+            </div>
+            <div class="right">
+                <ul>
+                    <li onclick="$('header .top_search').slideDown()" class="other"><i class="fa fa-search" aria-hidden="true"></i></li>
+                                        <li><button onclick="popup('register')">Đăng ký</button></li>
+                    <li><button onclick="popup('login')">Đăng nhập</button></li>
+                                    </ul>
+                <div class="clear"></div>
+            </div>
+            <button id="setting_dark_mode" onclick="setting_active_dark_mode(this);" class="dark_mode">
+                <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
+            </button>
+            <div class="top_search">
+                <input class="search" id="search_input" placeholder="Bạn muốn tìm truyện gì">
+                <button>
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+                <div class="search_result">
+                    <ul></ul>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="div_middle">
+            <ul id="header_left_menu">
+                <li>
+                    <a class="tags_name pc_hover" href="https://truyentranh3q.org">Truyentranh3q</a>
+                </li>
+                <li class="menu_hidden">
+                    <p class="tags_name pc_hover mega_menu" style="cursor: pointer">Thể Loại <i class="fa fa-caret-down"></i></p>
+                    <div class="hidden_menu book_tags">
+                        <div class="div_middle">
+                            <div class="book_tags_content">
+                                                                    <p><a title="Manhua" href="https://truyentranh3q.org/the-loai/manhua">Manhua</a></p>
+                                                                    <p><a title="Mystery" href="https://truyentranh3q.org/the-loai/mystery">Mystery</a></p>
+                                                                    <p><a title="Truyện Màu" href="https://truyentranh3q.org/the-loai/truyen-mau">Truyện Màu</a></p>
+                                                                    <p><a title="Drama" href="https://truyentranh3q.org/the-loai/drama">Drama</a></p>
+                                                                    <p><a title="Manga" href="https://truyentranh3q.org/the-loai/manga">Manga</a></p>
+                                                                    <p><a title="Psychological" href="https://truyentranh3q.org/the-loai/psychological">Psychological</a></p>
+                                                                    <p><a title="School Life" href="https://truyentranh3q.org/the-loai/school-life">School Life</a></p>
+                                                                    <p><a title="Supernatural" href="https://truyentranh3q.org/the-loai/supernatural">Supernatural</a></p>
+                                                                    <p><a title="Action" href="https://truyentranh3q.org/the-loai/action">Action</a></p>
+                                                                    <p><a title="Manhwa" href="https://truyentranh3q.org/the-loai/manhwa">Manhwa</a></p>
+                                                                    <p><a title="Hành Động" href="https://truyentranh3q.org/the-loai/hanh-dong">Hành Động</a></p>
+                                                                    <p><a title="Hài Hước" href="https://truyentranh3q.org/the-loai/hai-huoc">Hài Hước</a></p>
+                                                                    <p><a title="Phiêu Lưu" href="https://truyentranh3q.org/the-loai/phieu-luu">Phiêu Lưu</a></p>
+                                                                    <p><a title="Adventure" href="https://truyentranh3q.org/the-loai/adventure">Adventure</a></p>
+                                                                    <p><a title="Fantasy" href="https://truyentranh3q.org/the-loai/fantasy">Fantasy</a></p>
+                                                                    <p><a title="Shounen" href="https://truyentranh3q.org/the-loai/shounen">Shounen</a></p>
+                                                                    <p><a title="Slice of Life" href="https://truyentranh3q.org/the-loai/slice-of-life">Slice of Life</a></p>
+                                                                    <p><a title="Tu Tiên" href="https://truyentranh3q.org/the-loai/tu-tien">Tu Tiên</a></p>
+                                                                    <p><a title="Ngôn Tình" href="https://truyentranh3q.org/the-loai/ngon-tinh">Ngôn Tình</a></p>
+                                                                    <p><a title="Comedy" href="https://truyentranh3q.org/the-loai/comedy">Comedy</a></p>
+                                                                    <p><a title="Horror" href="https://truyentranh3q.org/the-loai/horror">Horror</a></p>
+                                                                    <p><a title="Tragedy" href="https://truyentranh3q.org/the-loai/tragedy">Tragedy</a></p>
+                                                                    <p><a title="Romance" href="https://truyentranh3q.org/the-loai/romance">Romance</a></p>
+                                                                    <p><a title="Martial Arts" href="https://truyentranh3q.org/the-loai/martial-arts">Martial Arts</a></p>
+                                                                    <p><a title="Xuyên Không" href="https://truyentranh3q.org/the-loai/xuyen-khong">Xuyên Không</a></p>
+                                                                    <p><a title="Chuyển Sinh" href="https://truyentranh3q.org/the-loai/chuyen-sinh">Chuyển Sinh</a></p>
+                                                                    <p><a title="Cổ Đại" href="https://truyentranh3q.org/the-loai/co-dai">Cổ Đại</a></p>
+                                                                    <p><a title="Webtoon" href="https://truyentranh3q.org/the-loai/webtoon">Webtoon</a></p>
+                                                                    <p><a title="Seinen" href="https://truyentranh3q.org/the-loai/seinen">Seinen</a></p>
+                                                                    <p><a title="Gender Bender" href="https://truyentranh3q.org/the-loai/gender-bender">Gender Bender</a></p>
+                                                                    <p><a title="Harem" href="https://truyentranh3q.org/the-loai/harem">Harem</a></p>
+                                                                    <p><a title="Mature" href="https://truyentranh3q.org/the-loai/mature">Mature</a></p>
+                                                                    <p><a title="Đam Mỹ" href="https://truyentranh3q.org/the-loai/dam-my">Đam Mỹ</a></p>
+                                                                    <p><a title="Historical" href="https://truyentranh3q.org/the-loai/historical">Historical</a></p>
+                                                                    <p><a title="Doujinshi" href="https://truyentranh3q.org/the-loai/doujinshi">Doujinshi</a></p>
+                                                                    <p><a title="Shoujo" href="https://truyentranh3q.org/the-loai/shoujo">Shoujo</a></p>
+                                                                    <p><a title="Anime" href="https://truyentranh3q.org/the-loai/anime">Anime</a></p>
+                                                                    <p><a title="Shounen Ai" href="https://truyentranh3q.org/the-loai/shounen-ai">Shounen Ai</a></p>
+                                                                    <p><a title="Ecchi" href="https://truyentranh3q.org/the-loai/ecchi">Ecchi</a></p>
+                                                                    <p><a title="Adult" href="https://truyentranh3q.org/the-loai/adult">Adult</a></p>
+                                                                    <p><a title="Sci-fi" href="https://truyentranh3q.org/the-loai/sci-fi">Sci-fi</a></p>
+                                                                    <p><a title="Magic" href="https://truyentranh3q.org/the-loai/magic">Magic</a></p>
+                                                                    <p><a title="Isekai" href="https://truyentranh3q.org/the-loai/isekai">Isekai</a></p>
+                                                                    <p><a title="Josei" href="https://truyentranh3q.org/the-loai/josei">Josei</a></p>
+                                                                    <p><a title="Comic" href="https://truyentranh3q.org/the-loai/comic">Comic</a></p>
+                                                                    <p><a title="Sports" href="https://truyentranh3q.org/the-loai/sports">Sports</a></p>
+                                                                    <p><a title="Trọng Sinh" href="https://truyentranh3q.org/the-loai/trong-sinh">Trọng Sinh</a></p>
+                                                                    <p><a title="Demons" href="https://truyentranh3q.org/the-loai/demons">Demons</a></p>
+                                                                    <p><a title="Military" href="https://truyentranh3q.org/the-loai/military">Military</a></p>
+                                                                    <p><a title="Huyền Huyễn" href="https://truyentranh3q.org/the-loai/huyen-huyen">Huyền Huyễn</a></p>
+                                                                    <p><a title="Mecha" href="https://truyentranh3q.org/the-loai/mecha">Mecha</a></p>
+                                                                    <p><a title="Live action" href="https://truyentranh3q.org/the-loai/live-action">Live action</a></p>
+                                                                    <p><a title="Yuri" href="https://truyentranh3q.org/the-loai/yuri">Yuri</a></p>
+                                                                    <p><a title="One Shot" href="https://truyentranh3q.org/the-loai/one-shot">One Shot</a></p>
+                                                                    <p><a title="Yaoi" href="https://truyentranh3q.org/the-loai/yaoi">Yaoi</a></p>
+                                                                    <p><a title="Shoujo Ai" href="https://truyentranh3q.org/the-loai/shoujo-ai">Shoujo Ai</a></p>
+                                                                    <p><a title="Cooking" href="https://truyentranh3q.org/the-loai/cooking">Cooking</a></p>
+                                                                    <p><a title="Truyện scan" href="https://truyentranh3q.org/the-loai/truyen-scan">Truyện scan</a></p>
+                                                                    <p><a title="Detective" href="https://truyentranh3q.org/the-loai/detective">Detective</a></p>
+                                                                    <p><a title="Smut" href="https://truyentranh3q.org/the-loai/smut">Smut</a></p>
+                                                                    <p><a title="Trinh Thám" href="https://truyentranh3q.org/the-loai/trinh-tham">Trinh Thám</a></p>
+                                                                    <p><a title="Mafia" href="https://truyentranh3q.org/the-loai/mafia">Mafia</a></p>
+                                                                <div class="clear"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="menu_hidden">
+                    <p class="tags_name pc_hover mega_menu" style="cursor: pointer">Xếp Hạng <i class="fa fa-caret-down"></i></p>
+                    <div class="hidden_menu book_tags">
+                        <div class="div_middle">
+                            <div class="book_tags_content">
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/top-ngay">Top Ngày</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/top-tuan">Top Tuần</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/top-thang">Top Tháng</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/truyen-yeu-thich">Yêu Thích</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/truyen-moi-cap-nhat">Mới Cập Nhật</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/truyen-tranh-moi">Truyện Mới</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/truyen-full">Truyện Full</a></p>
+                                <p><a rel="nofollow" href="https://truyentranh3q.org/danh-sach/truyen-ngau-nhien">Truyện Ngẫu Nhiên</a></p>
+                                <div class="clear"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://truyentranh3q.org/danh-sach/truyen-con-gai">Con Gái</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://truyentranh3q.org/danh-sach/truyen-con-trai">Con Trai</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" href="https://truyentranh3q.org/tim-kiem-nang-cao">Tìm Truyện</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" rel="nofollow" href="https://truyentranh3q.org/lich-su">Lịch Sử</a>
+                </li>
+                <li class="menu_hidden">
+                    <a class="tags_name pc_hover" rel="nofollow" href="https://truyentranh3q.org/truyen-dang-theo-doi">Theo Dõi</a>
+                </li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+        <div class="nav_menu mobile_display"><i onclick="show_bottom_menu(this)" class="fa fa-list" aria-hidden="true"></i></div>
+    </div>
+</header>
+    <div class="content">
+    <div class="div_middle">
+        <div class="alert-note-fix"></div>
+        <div class="main_content">
+            <div id="main_homepage">
+                <div class="homepage_tags">
+                    <h1>
+                        <p class="text_list_update">
+                            <i class="fa fa-font-awesome" aria-hidden="true"></i> Tìm kiếm nâng cao            </p>
+                    </h1>
+                    <div class="clear"></div>
+                </div>
+                <div class="story-list-bl01 box">
+                    <div class="text-center">
+                        <button type="button" class="btn btn-info btn-collapse">
+                            <span class="show-text">Hiện</span>
+                            <span class="hide-text hidden">Ẩn  </span>khung tìm kiếm
+                        </button>
+                    </div>
+                    <div class="advsearch-form hidden">
+                        <div class="form-group clearfix">
+                            <p><span class="icon-tick"></span> Tìm trong những thể loại này</p>
+                            <p><span class="icon-cross"></span> Loại trừ những thể loại này</p>
+                            <p><span class="icon-checkbox"></span> Truyện có thể thuộc hoặc không thuộc thể loại này</p>
+                        </div>
+                        <div class="form-group row text-center">
+                            <a class="btn btn-primary btn-sm btn-reset" href="https://truyentranh3q.org/tim-kiem-nang-cao"><i class="fa fa-repeat"></i> Reset</a>
+                        </div>
+                        <div class="form-group row">
+                            <div class="label-search">Thể loại truyện</div>
+                            <div class="">
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="1"></span>Manhua
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-tick" data-id="2"></span>Mystery
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="3"></span>Truyện Màu
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="4"></span>Drama
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="5"></span>Manga
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="6"></span>Psychological
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="7"></span>School Life
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="8"></span>Supernatural
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="9"></span>Action
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="10"></span>Manhwa
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="11"></span>Hành Động
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="12"></span>Hài Hước
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="13"></span>Phiêu Lưu
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="14"></span>Adventure
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="15"></span>Fantasy
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="16"></span>Shounen
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="17"></span>Slice of Life
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="18"></span>Tu Tiên
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="19"></span>Ngôn Tình
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="20"></span>Comedy
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="21"></span>Horror
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="22"></span>Tragedy
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="23"></span>Romance
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="24"></span>Martial Arts
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="25"></span>Xuyên Không
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="26"></span>Chuyển Sinh
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="27"></span>Cổ Đại
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="28"></span>Webtoon
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="29"></span>Seinen
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="30"></span>Gender Bender
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="31"></span>Harem
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="32"></span>Mature
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="33"></span>Đam Mỹ
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="34"></span>Historical
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="35"></span>Doujinshi
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="36"></span>Shoujo
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="37"></span>Anime
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="38"></span>Shounen Ai
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="39"></span>Ecchi
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="40"></span>Adult
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="41"></span>Sci-fi
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="42"></span>Magic
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="43"></span>Isekai
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="44"></span>Josei
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="45"></span>Comic
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="46"></span>Sports
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="47"></span>Trọng Sinh
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="48"></span>Demons
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="49"></span>Military
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="50"></span>Huyền Huyễn
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="51"></span>Mecha
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="52"></span>Live action
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="53"></span>Yuri
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="54"></span>One Shot
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="55"></span>Yaoi
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="56"></span>Shoujo Ai
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="57"></span>Cooking
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="58"></span>Truyện scan
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="59"></span>Detective
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="60"></span>Smut
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="61"></span>Trinh Thám
+                                </div>
+                                                                <div class="genre-item">
+                                    <span class="icon-checkbox" data-id="62"></span>Mafia
+                                </div>
+                                                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="label-search">Số lượng chương</div>
+                            <div class="select select-search is-warning">
+                                <select class="custom-select" id="minchapter">
+                                    <option                                         selected
+                                     value="0">&gt; 0</option>
+                                    <option  value="50">&gt;= 50</option>
+                                    <option  value="100">&gt;= 100</option>
+                                    <option  value="200">&gt;= 200</option>
+                                    <option  value="300">&gt;= 300</option>
+                                    <option  value="400">&gt;= 400</option>
+                                    <option  value="500">&gt;= 500</option>
+                                </select>
+                            </div>
+                            <div class="label-search">Sắp xếp</div>
+                            <div class="select select-search is-warning">
+                                <select class="custom-select" id="sort">
+                                    <option                                         selected
+
+                                     value="0">Ngày đăng giảm dần</option>
+                                    <option  value="1">Ngày đăng tăng dần</option>
+                                    <option  value="2">Ngày cập nhật giảm dần</option>
+                                    <option  value="3">Ngày cập nhật tăng dần</option>
+                                    <option  value="4">Lượt xem giảm dần</option>
+                                    <option  value="5">Lượt xem tăng dần</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="label-search">Tình trạng</div>
+                            <div class="select select-search is-warning">
+                                <select class="custom-select" id="status">
+                                    <option                                         selected
+
+                                     value="0">Tất cả</option>
+                                    <option  value="1">Đang tiến hành</option>
+                                    <option  value="2">Hoàn thành</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group clearfix">
+                            <div class="text-center">
+                                <button type="button" class="btn btn-success btn-search is-danger">Tìm Truyện</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list_grid_out">
+                                        <ul class="list_grid grid">
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/gachi-akuta">
+                                    <img class="center lozad" data-src="/images/gachi-akuta.jpg" alt="Gachi Akuta">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">3 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/gachi-akuta">Gachi Akuta</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/gachi-akuta/chuong-177" title="Chapter 177">Chapter 177</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/ta-troi-sinh-da-la-nhan-vat-phan-dien">
+                                    <img class="center lozad" data-src="/images/ta-troi-sinh-da-la-nhan-vat-phan-dien.jpg" alt="Ta Trời Sinh Đã Là Nhân Vật Phản Diện">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">3 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/ta-troi-sinh-da-la-nhan-vat-phan-dien">Ta Trời Sinh Đã Là Nhân Vật Phản Diện</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/ta-troi-sinh-da-la-nhan-vat-phan-dien/chuong-498" title="Chapter 498">Chapter 498</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao.jpg" alt="Bỏ Làm Simp Chúa, Ta Có Trong Tay Cả Tỉ Thần Hào">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">3 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao">Bỏ Làm Simp Chúa, Ta Có Trong Tay Cả Tỉ Thần Hào</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/bo-lam-simp-chua-ta-co-trong-tay-ca-ti-than-hao/chuong-354" title="Chapter 354">Chapter 354</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/van-co-toi-cuong-tong">
+                                    <img class="center lozad" data-src="/images/van-co-toi-cuong-tong.jpg" alt="Vạn Cổ Tối Cường Tông">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">3 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/van-co-toi-cuong-tong">Vạn Cổ Tối Cường Tông</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/van-co-toi-cuong-tong/chuong-576" title="Chapter 576">Chapter 576</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/kagurabachi-rep">
+                                    <img class="center lozad" data-src="/images/kagurabachi.jpg" alt="Kagurabachi">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">3 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/kagurabachi-rep">Kagurabachi</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/kagurabachi-rep/chuong-142" title="Chapter 142">Chapter 142</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/tinh-vo-than-quyet">
+                                    <img class="center lozad" data-src="/images/tinh-vo-than-quyet.jpg" alt="Tinh Võ Thần Quyết">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">3 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/tinh-vo-than-quyet">Tinh Võ Thần Quyết</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/tinh-vo-than-quyet/chuong-1020" title="Chapter 1020">Chapter 1020</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/duoc-em-gai-cua-nhan-vat-chinh-dem-long-yeu-nhung-em-ay-lai-la-yandere">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/duoc-em-gai-cua-nhan-vat-chinh-dem-long-yeu-nhung-em-ay-lai-la-yandere.jpg" alt="Được Em Gái Của Nhân Vật Chính Đem Lòng Yêu Nhưng Em Ấy Lại Là Yandere.">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">4 tuần trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/duoc-em-gai-cua-nhan-vat-chinh-dem-long-yeu-nhung-em-ay-lai-la-yandere">Được Em Gái Của Nhân Vật Chính Đem Lòng Yêu Nhưng Em Ấy Lại Là Yandere.</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/duoc-em-gai-cua-nhan-vat-chinh-dem-long-yeu-nhung-em-ay-lai-la-yandere/chuong-6" title="Chapter 6">Chapter 6</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/dai-phap-su-mo-nha-hang">
+                                    <img class="center lozad" data-src="/assets/images/dai-phap-su-mo-nha-hang.jpg" alt="Đại Pháp Sư Mở Nhà Hàng">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">4 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/dai-phap-su-mo-nha-hang">Đại Pháp Sư Mở Nhà Hàng</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/dai-phap-su-mo-nha-hang/chuong-163" title="Chapter 163">Chapter 163</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/ta-bi-ket-cung-mot-ngay-1000-nam">
+                                    <img class="center lozad" data-src="/assets/images/ta-bi-ket-cung-mot-ngay-1000-nam.jpg" alt="Ta Bị Kẹt Cùng Một Ngày 1000 Năm">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">4 tuần trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/ta-bi-ket-cung-mot-ngay-1000-nam">Ta Bị Kẹt Cùng Một Ngày 1000 Năm</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/ta-bi-ket-cung-mot-ngay-1000-nam/chuong-303" title="Chapter 303">Chapter 303</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/gakkyu-houtei-truong-phan-quyet">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/gakkyu-houtei-truong-phan-quyet.jpg" alt="Gakkyu Houtei - Trường Phán Quyết">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/gakkyu-houtei-truong-phan-quyet">Gakkyu Houtei - Trường Phán Quyết</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/gakkyu-houtei-truong-phan-quyet/chuong-18" title="Chapter 18">Chapter 18</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/toan-dan-chuyen-chuc-duy-ta-vo-chuc-tan-nhan">
+                                    <img class="center lozad" data-src="/images/toan-dan-chuyen-chuc-duy-ta-vo-chuc-tan-nhan.jpg" alt="Toàn Dân Chuyển Chức : Duy Ta Vô Chức Tán Nhân">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/toan-dan-chuyen-chuc-duy-ta-vo-chuc-tan-nhan">Toàn Dân Chuyển Chức : Duy Ta Vô Chức Tán Nhân</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/toan-dan-chuyen-chuc-duy-ta-vo-chuc-tan-nhan/chuong-244" title="Chapter 244">Chapter 244</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/bat-dau-voi-tram-van-minh-te">
+                                    <img class="center lozad" data-src="/images/bat-dau-voi-tram-van-minh-te.jpg" alt="Bắt Đầu Với Trăm Vạn Minh Tệ">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/bat-dau-voi-tram-van-minh-te">Bắt Đầu Với Trăm Vạn Minh Tệ</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/bat-dau-voi-tram-van-minh-te/chuong-324" title="Chapter 324">Chapter 324</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/toi-lam-tay-sai-o-di-gioi">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/storage/thumbnails/toi-lam-tay-sai-o-di-gioi.jpg" alt="Tôi Làm Tay Sai Ở Dị Giới">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/toi-lam-tay-sai-o-di-gioi">Tôi Làm Tay Sai Ở Dị Giới</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/toi-lam-tay-sai-o-di-gioi/chuong-67" title="Chapter 67">Chapter 67</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/vu-trang-sieu-nhien-dandadan">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/vu-trang-sieu-nhien-dandadan.jpg" alt="Vũ Trang Siêu Nhiên - Dandadan">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/vu-trang-sieu-nhien-dandadan">Vũ Trang Siêu Nhiên - Dandadan</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/vu-trang-sieu-nhien-dandadan/chuong-254" title="Chapter 254">Chapter 254</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/vua-thang-cap">
+                                    <img class="center lozad" data-src="/images/vua-thang-cap.jpg" alt="Vua Thăng Cấp">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/vua-thang-cap">Vua Thăng Cấp</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/vua-thang-cap/chuong-238" title="Chapter 238">Chapter 238</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/tu-phu-thuy-manh-nhat-khu-o-chuot-den-vo-song-tai-hoc-vien-phap-thuat-hoang-gia">
+                                    <img class="center lozad" data-src="/images/tu-phu-thuy-manh-nhat-khu-o-chuot-den-vo-song-tai-hoc-vien-phap-thuat-hoang-gia.jpg" alt="Từ Phù Thủy Mạnh Nhất Khu Ổ Chuột Đến Vô Song Tại Học Viện Pháp Thuật Hoàng Gia">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/tu-phu-thuy-manh-nhat-khu-o-chuot-den-vo-song-tai-hoc-vien-phap-thuat-hoang-gia">Từ Phù Thủy Mạnh Nhất Khu Ổ Chuột Đến Vô Song Tại Học Viện Pháp Thuật Hoàng Gia</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/tu-phu-thuy-manh-nhat-khu-o-chuot-den-vo-song-tai-hoc-vien-phap-thuat-hoang-gia/chuong-137" title="Chapter 137">Chapter 137</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/ke-ca-ban-sao-cung-biet-yeu">
+                                    <img class="center lozad" data-src="/assets/images/ke-ca-ban-sao-cung-biet-yeu.jpg" alt="Kể Cả Bản Sao Cũng Biết Yêu">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/ke-ca-ban-sao-cung-biet-yeu">Kể Cả Bản Sao Cũng Biết Yêu</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/ke-ca-ban-sao-cung-biet-yeu/chuong-35" title="Chapter 35">Chapter 35</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/si-tu-thi-lai-ngoc-nghech">
+                                    <img class="center lozad" data-src="/assets/images/si-tu-thi-lai-ngoc-nghech.jpg" alt="Sĩ Tử Thi Lại Ngốc Nghếch">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/si-tu-thi-lai-ngoc-nghech">Sĩ Tử Thi Lại Ngốc Nghếch</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/si-tu-thi-lai-ngoc-nghech/chuong-49" title="Chapter 49">Chapter 49</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/yeu-ta-di-to-dong-pha">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/yeu-ta-di-to-dong-pha.jpg" alt="Yêu Ta Đi, Tô Đông Pha">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/yeu-ta-di-to-dong-pha">Yêu Ta Đi, Tô Đông Pha</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/yeu-ta-di-to-dong-pha/chuong-43" title="Chapter 43">Chapter 43</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/debut-or-die">
+                                    <img class="center lozad" data-src="/images/debut-or-die.jpg" alt="Debut Or Die">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/debut-or-die">Debut Or Die</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/debut-or-die/chuong-122" title="Chapter 122">Chapter 122</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/dinh-cap-khi-van-lang-le-tu-luyen-ngan-nam">
+                                    <img class="center lozad" data-src="/assets/images/dinh-cap-khi-van-lang-le-tu-luyen-ngan-nam.jpg" alt="Đỉnh Cấp Khí Vận, Lặng Lẽ Tu Luyện Ngàn Năm">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/dinh-cap-khi-van-lang-le-tu-luyen-ngan-nam">Đỉnh Cấp Khí Vận, Lặng Lẽ Tu Luyện Ngàn Năm</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/dinh-cap-khi-van-lang-le-tu-luyen-ngan-nam/chuong-328" title="Chapter 328">Chapter 328</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/tru-vuong-mat-the">
+                                    <img class="center lozad" data-src="/assets/images/tru-vuong-mat-the.jpg" alt="Trù Vương Mạt Thế">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/tru-vuong-mat-the">Trù Vương Mạt Thế</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/tru-vuong-mat-the/chuong-135" title="Chapter 135">Chapter 135</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/thuc-tinh-dau-bep-hau-tan-the">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/thuc-tinh-dau-bep-hau-tan-the.jpg" alt="Thức Tỉnh Đầu Bếp Hậu Tận Thế">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/thuc-tinh-dau-bep-hau-tan-the">Thức Tỉnh Đầu Bếp Hậu Tận Thế</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/thuc-tinh-dau-bep-hau-tan-the/chuong-135" title="Chapter 135">Chapter 135</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/mairimashita-iruma-kun">
+                                    <img class="center lozad" data-src="/images/mairimashita-iruma-kun.jpg" alt="Mairimashita! Iruma-Kun">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/mairimashita-iruma-kun">Mairimashita! Iruma-Kun</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/mairimashita-iruma-kun/chuong-465" title="Chapter 465">Chapter 465</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/con-trai-ut-huyen-thoai-nha-hau-tuoc">
+                                    <img class="center lozad" data-src="/images/con-trai-ut-huyen-thoai-nha-hau-tuoc.jpg" alt="Con Trai Út Huyền Thoại Nhà Hầu Tước">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/con-trai-ut-huyen-thoai-nha-hau-tuoc">Con Trai Út Huyền Thoại Nhà Hầu Tước</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/con-trai-ut-huyen-thoai-nha-hau-tuoc/chuong-165" title="Chapter 165">Chapter 165</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/dam-cuoi-cua-natsume-arata">
+                                    <img class="center lozad" data-src="/assets/images/dam-cuoi-cua-natsume-arata.jpg" alt="Đám Cưới Của Natsume Arata">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/dam-cuoi-cua-natsume-arata">Đám Cưới Của Natsume Arata</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/dam-cuoi-cua-natsume-arata/chuong-86" title="Chapter 86">Chapter 86</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/nhung-cau-chuyen-huyen-bi">
+                                    <img class="center lozad" data-src="/images/nhung-cau-chuyen-huyen-bi.jpg" alt="Những Câu Chuyện Huyền Bí">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/nhung-cau-chuyen-huyen-bi">Những Câu Chuyện Huyền Bí</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/nhung-cau-chuyen-huyen-bi/chuong-158" title="Chapter 158">Chapter 158</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/nga-duc-phong-thien-remake">
+                                    <img class="center lozad" data-src="/assets/images/nga-duc-phong-thien-remake.jpg" alt="Ngã Dục Phong Thiên (Remake)">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/nga-duc-phong-thien-remake">Ngã Dục Phong Thiên (Remake)</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/nga-duc-phong-thien-remake/chuong-52" title="Chapter 52">Chapter 52</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/vu-trang-sieu-nhien">
+                                    <img class="center lozad" data-src="/images/vu-trang-sieu-nhien.jpg" alt="Vũ Trang Siêu Nhiên">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/vu-trang-sieu-nhien">Vũ Trang Siêu Nhiên</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/vu-trang-sieu-nhien/chuong-251" title="Chapter 251">Chapter 251</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/co-le-la-cau-chuyen-doi-thuong">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/co-le-la-cau-chuyen-doi-thuong.jpg" alt="Có Lẽ Là Câu Chuyện Đời Thường">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/co-le-la-cau-chuyen-doi-thuong">Có Lẽ Là Câu Chuyện Đời Thường</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/co-le-la-cau-chuyen-doi-thuong/chuong-19" title="Chapter 19">Chapter 19</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/quy-tieu-thu-cua-tu-xuyen-duong-mon-bi-bat-coc">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/quy-tieu-thu-cua-tu-xuyen-duong-mon-bi-bat-coc.jpg" alt="Quý Tiểu Thư Của Tứ Xuyên Đường Môn Bị Bắt Cóc">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/quy-tieu-thu-cua-tu-xuyen-duong-mon-bi-bat-coc">Quý Tiểu Thư Của Tứ Xuyên Đường Môn Bị Bắt Cóc</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/quy-tieu-thu-cua-tu-xuyen-duong-mon-bi-bat-coc/chuong-25" title="Chapter 25">Chapter 25</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/nghich-thien-ta-than">
+                                    <img class="center lozad" data-src="/assets/images/nghich-thien-ta-than.jpg" alt="Nghịch Thiên Tà Thần">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/nghich-thien-ta-than">Nghịch Thiên Tà Thần</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/nghich-thien-ta-than/chuong-812" title="Chapter 812">Chapter 812</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/van-co-chi-ton">
+                                    <img class="center lozad" data-src="/images/van-co-chi-ton.jpg" alt="Vạn Cổ Chí Tôn">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">1 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/van-co-chi-ton">Vạn Cổ Chí Tôn</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/van-co-chi-ton/chuong-580" title="Chapter 580">Chapter 580</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/dich-vu-xu-ly-tra-nam-biet-hoi-chinh-thuc-khai-truong">
+                                    <img class="center lozad" data-src="/assets/images/dich-vu-xu-ly-tra-nam-biet-hoi-chinh-thuc-khai-truong.jpg" alt="Dịch Vụ Xử Lý Tra Nam Biết Hối Chính Thức Khai Trương">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/dich-vu-xu-ly-tra-nam-biet-hoi-chinh-thuc-khai-truong">Dịch Vụ Xử Lý Tra Nam Biết Hối Chính Thức Khai Trương</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/dich-vu-xu-ly-tra-nam-biet-hoi-chinh-thuc-khai-truong/chuong-56" title="Chapter 56">Chapter 56</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/tu-than-tai-sinh">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/storage/thumbnails/tu-than-tai-sinh.jpg" alt="Tử Thần Tái Sinh">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/tu-than-tai-sinh">Tử Thần Tái Sinh</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/tu-than-tai-sinh/chuong-15" title="Chapter 15">Chapter 15</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/ban-gai-toi-la">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/ban-gai-toi-la.jpg" alt="Bạn Gái Tôi Là....">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/ban-gai-toi-la">Bạn Gái Tôi Là....</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/ban-gai-toi-la/chuong-20" title="Chapter 20">Chapter 20</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/ke-sat-nhan-dinh-menh">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/ke-sat-nhan-dinh-menh.jpg" alt="Kẻ Sát Nhân Định Mệnh">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/ke-sat-nhan-dinh-menh">Kẻ Sát Nhân Định Mệnh</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/ke-sat-nhan-dinh-menh/chuong-76" title="Chapter 76">Chapter 76</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/danh-sach-mua-sam-cua-ke-sat-nhan">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/danh-sach-mua-sam-cua-ke-sat-nhan.jpg" alt="Danh Sách Mua Sắm Của Kẻ Sát Nhân">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/danh-sach-mua-sam-cua-ke-sat-nhan">Danh Sách Mua Sắm Của Kẻ Sát Nhân</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/danh-sach-mua-sam-cua-ke-sat-nhan/chuong-16" title="Chapter 16">Chapter 16</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/don-dep">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/don-dep.jpg" alt="Dọn Dẹp">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/don-dep">Dọn Dẹp</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/don-dep/chuong-16" title="Chapter 16">Chapter 16</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/quy-di-benh-kieu-ma-ta-ve-thanh-that-roi">
+                                    <img class="center lozad" data-src="https://truyentranh3q.org/images/quy-di-benh-kieu-ma-ta-ve-thanh-that-roi.jpg" alt="Quỷ Dị Bệnh Kiều Mà Ta Vẽ Thành Thật Rồi">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/quy-di-benh-kieu-ma-ta-ve-thanh-that-roi">Quỷ Dị Bệnh Kiều Mà Ta Vẽ Thành Thật Rồi</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/quy-di-benh-kieu-ma-ta-ve-thanh-that-roi/chuong-47" title="Chapter 47">Chapter 47</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/sieu-nhan-x">
+                                    <img class="center lozad" data-src="/assets/images/sieu-nhan-x.jpg" alt="Siêu Nhân X">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/sieu-nhan-x">Siêu Nhân X</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/sieu-nhan-x/chuong-52" title="Chapter 52">Chapter 52</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                                <li>
+                            <div class="book_avatar">
+                                <a href="https://truyentranh3q.org/jirai-nandesuka-chihara-san">
+                                    <img class="center lozad" data-src="/images/jirai-nandesuka-chihara-san.jpg" alt="Jirai Nandesuka? Chihara-San">
+                                </a>
+                                <div class="top-notice">
+                                    <span class="time-ago">2 tháng trước</span>
+                                                                        <span class="type-label hot">Hot</span>
+                                                                    </div>
+                            </div>
+                            <div class="book_info">
+                                <div class="book_name qtip" data-qtip="#truyen-tranh-15893" style="                                                                         justify-self: center !important;">
+                                     <h2 style="display: block;
+                                    color: black;
+                                    
+                                            font-size: 1.17em;
+                                            font-weight: bold;
+                                            unicode-bidi: isolate;
+                                                max-width: 100%; /* hoặc width cố định theo card */
+
+                                                white-space: nowrap !important;
+                                            overflow: hidden;
+                                            text-overflow: ellipsis;"><a title="Lostend- Thất Lạc" href="https://truyentranh3q.org/jirai-nandesuka-chihara-san">Jirai Nandesuka? Chihara-San</a></h2>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="last_chapter">
+                                                                    <a href="https://truyentranh3q.org/jirai-nandesuka-chihara-san/chuong-104" title="Chapter 104">Chapter 104</a>
+                                                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </li>
+                                            </ul>
+                </div>
+                <div class="clear"></div>
+                <div class="page_redirect">
+                                                    <a href="https://truyentranh3q.org/tim-kiem-nang-cao?page=1">
+                    <p class="active">1</p>
+                </a>
+                                                <a href="https://truyentranh3q.org/tim-kiem-nang-cao?page=2">
+                    <p class="">2</p>
+                </a>
+                                                <a href="https://truyentranh3q.org/tim-kiem-nang-cao?page=3">
+                    <p class="">3</p>
+                </a>
+                                                                                                                                                                                                                                                <a href="https://truyentranh3q.org/tim-kiem-nang-cao?page=2">
+                <p><span aria-hidden="true">›</span></p>
+            </a>
+                            <a href="https://truyentranh3q.org/tim-kiem-nang-cao?page=13">
+                <p><span aria-hidden="true">»</span></p>
+            </a>
+            </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+</div>
+        <div class="popup" style="display: none;">
+        <div id="popup_content">
+        <div class="popup_content popup_center_important">
+            <p class="module_login" style="display: none;">Đăng nhập</p>
+            <p class="module_register" style="">Đăng ký mới</p>
+            <p class="module_forgot" style="display: none;">Quên mật khẩu</p>
+            <div class="clear"></div>
+            <ul class="module_login" style="display: none;">
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email_login" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Mật khẩu</p>
+                    <input type="password" id="password_login" value="" autocomplete="chrome-off">
+                </li>
+            </ul>
+            <ul class="module_register" style="">
+                <li>
+                    <p>Tên</p>
+                    <input maxlength="150" id="name_register" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email_register" value="" autocomplete="chrome-off">
+                </li>
+                <li>
+                    <p>Mật khẩu:</p>
+                    <input type="password" id="password_register" value="" autocomplete="chrome-off">
+                </li>
+            </ul>
+            <ul class="module_forgot" style="display: none;">
+                <li>
+                    <p>Email</p>
+                    <input maxlength="150" id="email-forgot" value="" autocomplete="chrome-off">
+                </li>
+                <li class="forgot-captcha">
+                    <input type="text" class="captcha" id="captcha_forgot" name="captcha_forgot" placeholder="Mã xác nhận">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mã Xác Nhận">
+                    <span class="refresh-captcha" onclick="captcha('forgot')"><i class="fa fa-refresh" aria-hidden="true"></i></span>
+                    <input type="hidden" name="captcha-forgot" id="captcha-forgot" value="">
+                </li>
+                <li class="step_1"><button class="button-forgot">Gửi</button></li>
+            </ul>
+            <ul class="module_success" style="display: none;">
+                <li>
+                    <div class="sent-password-section">
+                        <i class="fa fa-check-circle check-icon"></i>
+                        <span class="caption">Mật khẩu mới đã được gửi vào hộp thư của bạn.</span>
+                    </div>
+                </li>
+            </ul>
+            <div class="clear"></div>
+            <div>
+                <div class="login_redirect">
+                    <p><span class="module_login" style="display: none;"><a onclick="popup('register')">Đăng ký</a> </span><a onclick="popup('login')" class="module_register module_forgot module_success" style="">Đăng nhập</a></p>
+                </div>
+                <div class="yes_no">
+                    <button type="button" class="module_register" onclick="register()" style="">Đăng ký</button>
+                    <button type="button" class="module_login button_login" style="display: none;">Đăng nhập</button>
+                    <button onclick="$('.popup').hide();" type="button" class="no">Hủy</button>
+                    <div class="clear"></div>
+                </div>
+            </div>
+            <div class="clear"></div>
+
+            <div class="social-login">
+
+                <a href="https://truyentranh3q.org/get-google-sign-in-url" class="facebook-link"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+
+                <a href="https://truyentranh3q.org/get-google-sign-in-url" class="google-link"><i class="fa fa-google" aria-hidden="true"></i></a>
+            </div>
+            <div class="clear"></div>
+        </div>
+        </div>
+        <div class="popup_layer"></div>
+    </div>
+        <a id="back-to-top" style="display: none;">
+        <i class="fa fa-angle-up"></i>
+    </a>
+    <footer class="light">
+    <div class="div_middle">
+        <div class="left">
+            <h2>Chuyên mục</h2>
+            <ul>
+                <li><a href="/">Truyện Tranh</a></li>
+                <li><a href="/">Truyện Tranh Online</a></li>
+                <li><a href="/">truyện tranh 3q</a></li>
+                <li><a href="https://truyentranh3q.org/danh-sach/truyen-moi-cap-nhat">Truyện Tranh 3Q Mới</a></li>
+            </ul>
+
+        <div class="center">
+            <h2>Liên kết</h2>
+            <ul>
+                <li><a href="/">truyentranh3q</a></li>
+                <li><a href="/">đọc truyện 3q</a></li>
+                <li><a href="/">doctruyen3q</a></li>
+                <li><a href="/">3Q Truyện Tranh</a></li>
+                <li><a href="/">Truyện Tranh 3Q Online</a></li>
+                <li><a href="/">truyện tranh 18+ 3q</a></li>
+                <li><a href="/">truyệntranh3q</a></li>
+                <li><a href="/">truyện tranh 18+ 3q</a></li>
+                <li><a href="/">Đọc Truyện Tranh 3Q Online</a></li>
+            </ul>
+        </div>
+        <div class="right">
+            <h2>Thông tin Web</h2>
+            <p>TruyenTranh3Q không lưu trữ bất kì tệp tin nào trên máy chủ, chúng tôi chỉ liên kết tới những phương tiện truyền thông được lưu trữ bên dịch vụ thứ 3.</p>
+        </div>
+        <div class="clear"></div>
+    </div>
+    
+</footer>
+    <script type="text/javascript">
+        var device = 0;
+    </script>
+    <script src="https://truyentranh3q.org/assets/js/jquery.min.js"></script>
+    <script src="https://truyentranh3q.org/assets/js/jquery.lazy.min.js"></script>
+    <script src="https://truyentranh3q.org/assets/js/readmore.min.js"></script>
+    <script src="https://truyentranh3q.org/assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.0.8/lozad.min.js"></script>
+    <script>
+        const observer = lozad();
+        observer.observe();
+    </script>
+    <!-- Popup Advertisement JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const popupOverlay = document.getElementById('popup-overlay');
+    const popupImage = document.getElementById('popup-image');
+    const popupClose = document.getElementById('popup-close');
+    
+    // Cookie functions
+    function setCookie(name, value, minutes) {
+        const expires = new Date();
+        expires.setTime(expires.getTime() + (minutes * 60 * 1000));
+        document.cookie = name + "=" + value + ";expires=" + expires.toUTCString() + ";path=/";
+    }
+    
+    function getCookie(name) {
+        const nameEQ = name + "=";
+        const ca = document.cookie.split(';');
+        for(let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+    }
+    
+    // Show popup if cookie doesn't exist
+    function showPopup() {
+        const popupClosed = getCookie('popup_closed');
+        if (!popupClosed) {
+            setTimeout(() => {
+                popupOverlay.style.display = 'flex';
+            }, 2000); // Show after 2 seconds
+        }
+    }
+    
+    // Hide popup and set cookie
+    function hidePopup() {
+        popupOverlay.style.display = 'none';
+        setCookie('popup_closed', 'true', 5); // Cookie expires in 5 minutes
+    }
+    
+    // Redirect to external domain
+    function redirectToAd() {
+        window.open('https://rainbowbl.com', '_blank');
+        hidePopup();
+    }
+    
+    // Event listeners
+    popupClose.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        redirectToAd();
+    });
+    
+    popupImage.addEventListener('click', function(e) {
+        e.preventDefault();
+        redirectToAd();
+    });
+    
+    // Close popup when clicking outside
+    popupOverlay.addEventListener('click', function(e) {
+        if (e.target === popupOverlay) {
+            hidePopup();
+        }
+    });
+    
+    // Close popup with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && popupOverlay.style.display === 'flex') {
+            hidePopup();
+        }
+    });
+    
+    // Initialize popup
+    showPopup();
+    
+    // // Temporary test function - remove this after testing
+    // window.testPopup = function() {
+    //     // Clear cookie
+    //     document.cookie = "popup_closed=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    //     // Show popup
+    //     popupOverlay.style.display = 'flex';
+    // };
+    
+    // // Add test button (remove this after testing)
+    // const testBtn = document.createElement('button');
+    // testBtn.textContent = 'Test Popup';
+    // testBtn.style.cssText = 'position:fixed;top:10px;left:10px;z-index:10000;background:#ff4757;color:white;border:none;padding:10px;border-radius:5px;cursor:pointer;';
+    // testBtn.onclick = window.testPopup;
+    // document.body.appendChild(testBtn);
+});
+</script>
+<script>
+         // Shoutbox functionality
+        $(document).ready(function () {
+                 // Setup CSRF cho request nội bộ
+   $.ajaxSetup({
+    headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+});
+
+// ✅ FIX CORS cho domain ngoài
+$.ajaxPrefilter(function (options, originalOptions, jqXHR) {
+    if (options.url && options.url.includes('seotraffic.top')) {
+
+        // chắc kèo có headers
+        options.headers = options.headers || {};
+
+        // xoá mấy thằng gây CORS
+        delete options.headers['X-CSRF-TOKEN'];
+        delete options.headers['x-csrf-token'];
+        delete options.headers['X-Socket-Id'];
+        delete options.headers['x-socket-id'];
+
+        // bonus: tránh jQuery tự thêm linh tinh
+        options.crossDomain = true;
+    }
+});
+            const messagesContainer = $('#shoutbox-messages');
+            const input = $('#shoutbox-input');
+            const sendBtn = $('#shoutbox-send');
+
+            // Only run if the shoutbox container exists
+            if (!messagesContainer.length) {
+            return;
+            }
+
+            // --- Helper Functions ---
+            function timeAgo(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const seconds = Math.round((now - date) / 1000);
+            const intervals = { năm: 31536000, tháng: 2592000, ngày: 86400, giờ: 3600, phút: 60, };
+            for (const [unit, secondsInUnit] of Object.entries(intervals)) {
+                const interval = Math.floor(seconds / secondsInUnit);
+                if (interval >= 1) return `${interval} ${unit} trước`;
+            }
+            return 'Vừa xong';
+            }
+            function convertLinks(text) {
+            const urlRegex = /((https?:\/\/[^\s]+))/g;
+            return text.replace(urlRegex, function (url) {
+                try {
+                const domain = new URL(url).hostname;
+                if (domain.includes('tiemsachnhobl.com')) {
+                    return `<a href="${url}" target="_blank" rel="nofollow">${url}</a>`;
+                } else {
+                    return url; // giữ nguyên, không thành link
+                }
+                } catch (e) {
+                return url; // fallback nếu URL không hợp lệ
+                }
+            });
+            }
+            function renderShout(shout) {
+            // console.log('shout:', shout);
+            let avatar = shout.user && shout.user.avatar
+                ? shout.user.avatar
+                : '/uploads/user.jpg';
+            let username = shout.username || (shout.user && shout.user.name) || 'Ẩn danh';
+            let time = shout.created_at ? timeAgo(shout.created_at) : '';
+            let message = convertLinks(shout.message);
+            // Badge/level (nhiều loại)
+            let badgesHtml = '';
+            if (shout.user) {
+                // Level badge
+                if (shout.user.level && shout.user.level.image) {
+                badgesHtml += `<img src="${shout.user.level.image}" alt="${shout.user.level.level}" title="${shout.user.level.level}" style="height:24px;margin-right:2px;vertical-align:middle;">`;
+                }
+                // VIP badge
+                if (shout.user.vip && shout.user.vip.image) {
+                badgesHtml += `<img src="${shout.user.vip.image}" alt="VIP" title="VIP" style="height:24px;margin-right:2px;vertical-align:middle;">`;
+                }
+                // Hiệu ứng đặc biệt
+                if (shout.user.effects && Array.isArray(shout.user.effects)) {
+                shout.user.effects.forEach(effect => {
+                    badgesHtml += `<img src="${effect.image}" alt="${effect.name}" title="${effect.name}" style="height:24px;margin-right:2px;vertical-align:middle;">`;
+                });
+                }
+                // Badge khác (nếu có)
+                if (shout.user.badges && Array.isArray(shout.user.badges)) {
+                shout.user.badges.forEach(badge => {
+                    badgesHtml += `<img src="${badge.image}" alt="${badge.name}" title="${badge.name}" style="height:24px;margin-right:2px;vertical-align:middle;">`;
+                });
+                }
+            }
+            // Lấy màu theo cấp bậc, Cấp 7 có gradient động
+            function getLevelColor(level) {
+                if (level === 'Cấp 7') {
+                return 'background: linear-gradient(270deg, #ff4500, #f95000, #43e97b, #ff4500);\n'
+                    + 'background-size: 600% 600%;\n'
+                    + 'animation: shout-gradient-animate 3s ease infinite;\n'
+                    + '-webkit-background-clip: text;\n'
+                    + '-webkit-text-fill-color: transparent;\n'
+                    + 'background-clip: text;\n'
+                    + 'text-fill-color: transparent;';
+                }
+                switch (level) {
+                case 'Cấp 1': return 'color: #00b894;';
+                case 'Cấp 2': return 'color: #0984e3;';
+                case 'Cấp 3': return 'color: #6c5ce7;';
+                case 'Cấp 4': return 'color: #fdcb6e;';
+                case 'Cấp 5': return 'color: #d63031;';
+                case 'Cấp 6': return 'color: #fdcb6e;';
+                default: return 'color: #222;';
+                }
+            }
+            // Tên user nổi bật + chữ Level X (không badge)
+            let exp = shout.user && shout.user.exp ? parseInt(shout.user.exp) : 0;
+            let levelNum = '';
+            if (shout.user && shout.user.level && shout.user.level.level) {
+                levelNum = shout.user.level.level.replace('Cấp', '').trim();
+            } else {
+                // Tự động xác định cấp bậc dựa vào exp
+                if (exp >= 10000) levelNum = '7';
+                else if (exp >= 8000) levelNum = '6';
+                else if (exp >= 6000) levelNum = '5';
+                else if (exp >= 4000) levelNum = '4';
+                else if (exp >= 2000) levelNum = '3';
+                else if (exp >= 100) levelNum = '2';
+                else levelNum = '1';
+            }
+            let levelClass = `level-${levelNum}`;
+            let levelName = LEVEL_NAMES[levelNum] ? LEVEL_NAMES[levelNum] : `Level ${levelNum}`;
+            let usernameHtml = `<span class="shout-user-gradient ${levelClass}" style="font-weight:bold;font-size:0.95em;">${username}${levelNum ? ` <span style='margin-left:6px; font-size: 11px;'>${levelName}</span>` : ''}</span>`;
+
+            return `
+                <div class="shout-message" style="display:flex;align-items:flex-start;margin-bottom:12px;">
+                    <div class="shout-avatar" style="margin-right:10px;">
+                        <img data-src="${avatar}" src="${avatar}" alt="${username}" class="lozad"
+                            width="40" height="40"
+                            style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                    </div>
+                    <div class="shout-content" style="flex:1;">
+                        <div style="display:flex;align-items:center;gap:4px;">
+                            ${badgesHtml}
+                            ${usernameHtml} 
+                        </div>
+                        <div class="shout-time" style="font-size:12px;color:#888;margin-bottom:4px;">${time}</div>
+                        <div class="shout-text">${message}</div>
+                        <button class="shout-reply-btn" data-username="${username}" title="Trả lời ${username}">Trả lời</button>
+                    </div>
+                </div>
+                `;
+            }
+
+            // Thêm CSS custom cho shoutbox
+            if (!document.getElementById('shoutbox-custom-style')) {
+            const style = document.createElement('style');
+            style.id = 'shoutbox-custom-style';
+            style.innerHTML = `
+                .shout-message-custom {
+                    display: flex;
+                    align-items: flex-start;
+                    margin-bottom: 18px;
+                    background: #fafbfc;
+                    border-radius: 12px;
+                    padding: 12px 16px 10px 12px;
+                    box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+                }
+                .shout-avatar {
+                    margin-right: 12px;
+                }
+                .shout-avatar-img {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 2px solid #f3f3f3;
+                    background: #fff;
+                }
+                .shout-content {
+                    flex: 1;
+                    min-width: 0;
+                }
+                .shout-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 2px;
+                }
+                .shout-user-gradient {
+                    font-weight: 700;
+                    font-size: 1.08em;
+                    /* background: linear-gradient(90deg,#ff4500,#f95000); */
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    text-fill-color: transparent;
+                    display: inline-flex;
+                    align-items: center;
+                }
+                .shout-level-name {
+                    margin-left: 6px;
+                    font-size: 0.98em;
+                    color: #00b894;
+                    font-weight: 600;
+                }
+                .shout-badge {
+                    height: 20px;
+                    margin-left: 6px;
+                    vertical-align: middle;
+                    display: inline-block;
+                }
+                .shout-time {
+                    font-size: 0.92em;
+                    color: #888;
+                    margin-left: 12px;
+                    white-space: nowrap;
+                }
+                .shout-text {
+                    color: #222;
+                    word-break: break-word;
+                    margin-bottom: 2px;
+                }
+                .shout-reply-btn {
+                    background: #ff4500;
+                    color: #fff;
+                    border: none;
+                    border-radius: 12px;
+                    padding: 2px 12px;
+                    margin-top: 4px;
+                    font-size: 0.95em;
+                    cursor: pointer;
+                    transition: background 0.2s;
+                }
+                .shout-reply-btn:hover {
+                    background: #f95000;
+                }
+                @media (max-width: 600px) {
+                    .shout-message-custom {
+                        padding: 8px 6px 8px 6px;
+                    }
+                    .shout-avatar-img {
+                        width: 32px;
+                        height: 32px;
+                    }
+                    .shout-user-gradient {
+                        font-size: 1em;
+                    }
+                }
+                .shout-user-gradient.level-1 {
+                    background-image: url('/levels/1.gif');
+                    background-size: cover;
+                }
+                .shout-user-gradient.level-2 {
+                    background-image: url('/levels/2.gif');
+                    background-size: cover;
+                }
+                .shout-user-gradient.level-3 {
+                    background-image: url('/levels/3.gif');
+                    background-size: cover;
+                }
+                .shout-user-gradient.level-4 {
+                    background-image: url('/levels/4.gif');
+                    background-size: cover;
+                }
+                .shout-user-gradient.level-5 {
+                    background-image: url('/levels/5.gif');
+                    background-size: cover;
+                }
+                .shout-user-gradient.level-6 {
+                    background-image: url('/levels/6.gif');
+                    background-size: cover;
+                }
+                .shout-user-gradient.level-7 {
+                    background-image: url('/levels/7.gif');
+                    background-size: cover;
+                }
+                `;
+            document.head.appendChild(style);
+            }
+
+            function scrollToBottom() {
+            messagesContainer.scrollTop(messagesContainer[0].scrollHeight);
+            }
+
+            function appendShout(shout) {
+            messagesContainer.append(renderShout(shout));
+            if (typeof lozad !== 'undefined') { lozad('.lozad').observe(); }
+            scrollToBottom();
+            }
+
+            // --- AJAX Functions ---
+            function fetchShouts() {
+            $.get('https://truyentranh3q.org/shouts')
+                .done(function (shouts) {
+                // console.log('Shouts API response:', shouts); // Debug
+                let shoutsArray = Array.isArray(shouts)
+                    ? shouts
+                    : (shouts.data
+                    ? (Array.isArray(shouts.data) ? shouts.data : Object.values(shouts.data))
+                    : Object.values(shouts));
+                // console.log('shoutsArray:', shoutsArray);
+                let shoutsHtml = '';
+                shoutsArray.forEach(shout => {
+                    // console.log('Shout item:', shout);
+                    shoutsHtml += renderShout(shout);
+                });
+
+                // console.log('HTML render:', shoutsHtml);
+                messagesContainer.html(shoutsHtml);
+                if (typeof lozad !== 'undefined') { lozad('.lozad').observe(); }
+                scrollToBottom();
+                })
+                .fail(function () {
+                messagesContainer.html('<p>Không thể tải tin nhắn.</p>');
+                });
+            }
+
+            function postShout() {
+            const message = input.val().trim();
+            if (message === '' || !sendBtn.length) return;
+
+            sendBtn.prop('disabled', true);
+
+            $.post('https://truyentranh3q.org/shouts', { message: message })
+                .done(function (response) {
+                input.val('');
+                // Tự append tin nhắn vừa gửi vào khung chat
+                // response nên trả về shout mới, nếu không thì tự tạo object
+                let shout = response && (response.user || response.shout)
+                    ? (response.shout || response)
+                    : {
+                    message: message,
+                    created_at: new Date().toISOString(),
+                    user: {
+                        name: 'Bạn',
+                        avatar: '/uploads/user.jpg',
+                        exp: 0,
+            level: {
+            level: '',
+                image: ''
+            }
+        }
+                            };
+        appendShout(shout);
+                    })
+                    .fail(function (xhr) {
+            alert(xhr.responseJSON.error || 'Có lỗi xảy ra, không thể gửi tin nhắn.');
+        })
+            .always(function () {
+            sendBtn.prop('disabled', false);
+            });
+            }
+
+        // --- Event Listeners & Initializers ---
+
+        // For logged-in users
+        if (sendBtn.length) {
+            sendBtn.on('click', postShout);
+            input.on('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                postShout();
+            }
+            });
+        }
+
+        fetchShouts(); // Initial load
+
+        // Listen for real-time events with Laravel Echo
+        if (window.Echo && typeof window.Echo.channel === 'function') {
+            window.Echo.channel('shoutbox')
+            .listen('ShoutSent', (e) => {
+                // console.log('Nhận được event ShoutSent:', e);
+                appendShout(e.shout);
+            });
+        } else {
+            // console.error('window.Echo chưa được khởi tạo hoặc channel không phải là function');
+            // console.log('window.Echo:', window.Echo);
+        }
+        });
+        $(document).on('click', '.shout-reply-btn', function () {
+            const username = $(this).data('username');
+            const input = $('#shoutbox-input');
+            let current = input.val();
+            if (!current.includes('@' + username)) {
+            input.val(`@${username} ` + current).focus();
+            } else {
+            input.focus();
+            }
+        });
+        // Simple notification bar
+        $(document).ready(function () {
+            const notificationBar = $('#notification-bar');
+            const notificationContent = $('#notification-content');
+            const toggleBtn = $('#notification-toggle-btn');
+            const toggleIcon = $('#toggle-icon');
+
+            function toggleNotification() {
+            if (notificationContent.hasClass('collapsed')) {
+                notificationContent.removeClass('collapsed');
+                toggleIcon.removeClass('icon-down').addClass('icon-up');
+            } else {
+                notificationContent.addClass('collapsed');
+                toggleIcon.removeClass('icon-up').addClass('icon-down');
+            }
+            }
+
+            toggleBtn.on('click', toggleNotification);
+
+            $('#close-notification-btn').on('click', function () {
+            notificationBar.fadeOut(300);
+            });
+
+            // // Auto-hide notification after 8 seconds
+            // setTimeout(function() {
+            //     notificationBar.fadeOut(500);
+            // }, 8000);
+        });
+        // Thông báo dài với nút thu gọn
+        $(document).ready(function () {
+            const longNotificationBar = $('#long-notification-bar');
+            const longNotificationContent = $('#long-notification-content');
+            const toggleBtn = $('#long-notification-toggle-btn');
+            const toggleText = toggleBtn.find('.toggle-text');
+            const toggleIcon = toggleBtn.find('.toggle-icon');
+            const notificationPreview = $('.notification-preview');
+            const notificationFull = $('.notification-full');
+
+            function toggleLongNotification() {
+            if (longNotificationBar.hasClass('expanded')) {
+                // Thu gọn
+                longNotificationBar.removeClass('expanded');
+                toggleBtn.removeClass('expanded');
+                toggleText.text('Xem thêm');
+                toggleIcon.removeClass('ion-ios-arrow-up').addClass('ion-ios-arrow-down');
+                notificationFull.slideUp(300);
+                notificationPreview.slideDown(300);
+            } else {
+                // Mở rộng
+                longNotificationBar.addClass('expanded');
+                toggleBtn.addClass('expanded');
+                toggleText.text('Thu gọn');
+                toggleIcon.removeClass('ion-ios-arrow-down').addClass('ion-ios-arrow-up');
+                notificationPreview.slideUp(300);
+                notificationFull.slideDown(300);
+            }
+            }
+
+            toggleBtn.on('click', toggleLongNotification);
+
+            // $('#close-long-notification-btn').on('click', function() {
+            //     longNotificationBar.fadeOut(300);
+            // });
+
+            // // Auto-hide long notification after 15 seconds
+            // setTimeout(function() {
+            //     longNotificationBar.fadeOut(500);
+            // }, 15000);
+        });
+
+        // Add simple fade-in animation to manga cards
+        $(document).ready(function () {
+            $('.manga-card').addClass('fade-in');
+        });
+
+        const LEVEL_NAMES = {
+            '1': 'Tân Nhập Giang Hồ',
+                '2': 'Tam Lưu Cao Thủ',
+                '3': 'Nhị Lưu Cao Thủ',
+                '4': 'Nhất Lưu Cao Thủ',
+                '5': 'Tông Sư',
+                '6': 'Đại Tông Sư',
+                '7': 'Võ Lâm Minh Chủ'
+        };
+
+        $(document).ready(function () {
+            if (typeof lozad !== 'undefined') { lozad('.lozad').observe(); }
+        });
+        </script>
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"57b7cd7bac3d47b98b404338875a14ea","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="csrf-token" content="a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.jpeg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap" media="all" onload="this.media='all'">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/vivi-genres-v1.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/all.min.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/bootstrap3_4.min.css">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/style_theme.css?v=20261218">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/animate.min.css">
+    <link id="dark-mode-css" rel="stylesheet" href="">
+    <style type="text/css">
+        :root {
+            --theme-color: #337ab7;
+            --theme-opacity-color: rgba(249, 120, 146, 0);
+            --blur-0-1-color: #337ab7;
+            --blur-0-2-color: #337ab7;
+            --blur-1-color: #337ab7;
+            --blur-2-color: #337ab7;
+            --blur-3-color: #fff;
+            --link-color: #337ab7;
+        }
+
+        .aesthetic-light {
+            background-image: var(--wpr-bg-939d9c24-e8ce-40a9-8a77-24303544972e);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .ambient-eff {
+            background-image: var(--wpr-bg-2dc2a6ff-683c-4ce8-802f-251fd2814aa8);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .firefly {
+            background-image: var(--wpr-bg-a9d32e2f-87ed-45a7-9aa6-8539b2002106);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .glitter-stars {
+            background-image: var(--wpr-bg-b25c5302-3f4e-4b1f-a109-d5437b347cf2);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .flying-stars {
+            background-image: var(--wpr-bg-9770c6ad-0e4c-44ad-999b-dd57face6e8a);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .light-ball {
+            background-image: var(--wpr-bg-7c6631c8-ee51-49dd-9e5b-aae8f1a6a669);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .falling-stars {
+            background-image: var(--wpr-bg-38689c7e-6b81-4ebf-b636-b9d99976e9f9);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: bottom;
+        }
+
+        .red-circle {
+            background-image: var(--wpr-bg-97426ecc-6267-481a-b1bf-68522e97a077);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .lasers-light {
+            background-image: var(--wpr-bg-77e21c67-1c38-4925-b00e-672b844a68c1);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-circle {
+            background-image: var(--wpr-bg-1dad380d-edbd-400b-931f-718cef0e14bc);
+            background-size: cover;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .neon-line {
+            background-image: var(--wpr-bg-62719848-3402-4dfc-bd5e-7931f8b6b5a8);
+            background-size: auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-position: center;
+        }
+
+        .rainbow-background {
+            background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            background-size: 1800% 1800%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-animation: rainbow 18s ease infinite;
+            animation: rainbow 18s ease infinite;
+        }
+
+        @-webkit-keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 82%
+            }
+
+            50% {
+                background-position: 100% 19%
+            }
+
+            100% {
+                background-position: 0% 82%
+            }
+        }
+
+        button.search-icon { border: 0; padding: 0; }
+        .search-icon:focus-visible, .turn-search-off:focus-visible, .vivi-reading-action:focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 3px;
+        }
+        .vivi-story-heading { margin-bottom: 16px; }
+        .vivi-story-heading .info-title { margin-bottom: 8px; }
+        .vivi-reading-action {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background-color: #286090;
+            color: white;
+            font-weight: 600;
+        }
+        .vivi-reading-action:hover, .vivi-reading-action:focus { background-color: #204d74; color: white; }
+        .search-icon span, .login-icon span{
+        	color: white;
+        }
+    </style>
+    <style>div.logo{--wpr-bg-ae426506-d218-489e-b4bf-a5371b3173d7: url('/logo.jpeg');width: 120px}</style>
+    <style id="wpr-lazyload-bg-exclusion">
+        /*.carousel-block {*/
+        /*    --wpr-bg-535b27ad-ab37-4d44-9789-9d0da9a59672: url('/assets/images/pink-luxury.jpg');*/
+        /*}*/
+    </style>
+    <link rel="stylesheet" href="/assets/css/vivi-footer.css?v=5">
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/vivi-navigation-v1.css?v=3">
+        <title>Tìm truyện love (15 Bộ) - ViViComi</title>
+<meta name="description" content="Khám phá 15 bộ truyện trong mục Tìm truyện love và đọc các chương tiếng Việt mới nhất tại ViViComi.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://vivicomi21.info/tim-kiem-nang-cao?keyword=love">
+<meta property="og:site_name" content="ViViComi">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vivicomi21.info/tim-kiem-nang-cao?keyword=love">
+<meta property="og:title" content="Tìm truyện love (15 Bộ) - ViViComi">
+<meta property="og:description" content="Khám phá 15 bộ truyện trong mục Tìm truyện love và đọc các chương tiếng Việt mới nhất tại ViViComi.">
+<meta property="og:image" content="https://vivicomi21.info/logo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Tìm truyện love","url":"https://vivicomi21.info/tim-kiem-nang-cao?keyword=love","description":"Khám phá 15 bộ truyện trong mục Tìm truyện love và đọc các chương tiếng Việt mới nhất tại ViViComi.","inLanguage":"vi"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://vivicomi21.info/"},{"@type":"ListItem","position":2,"name":"Tìm truyện love","item":"https://vivicomi21.info/tim-kiem-nang-cao?keyword=love"}]}]}</script>
+    <style>
+        .vivi-home-title{font-size:clamp(15px,1.6vw,20px);line-height:1.45;margin:12px auto;text-align:center;font-weight:600}
+        .vivi-copy{line-height:1.7;margin:0 0 18px;overflow-wrap:anywhere;white-space:pre-line}
+        .vivi-discussion{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.2);overflow-wrap:anywhere}
+    </style>
+        <script>
+        var urlSearch = 'https://vivicomi21.info/apiSearch';
+        var csrf_token = 'a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC';
+        var urlRegister = 'https://vivicomi21.info/auth-register';
+        var urlLogin = 'https://vivicomi21.info/auth-login';
+    </script>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXCNK57NSD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GXCNK57NSD');
+</script>
+    <link rel="stylesheet" href="https://vivicomi21.info/assets/css/site-fanpage-link-v1.css">
+</head>
+
+<body>
+        <header class="navbar navbar-inverse index-navbar-shadow vivi-site-header">
+    <div class="container header-container">
+        <div class="navbar-header">
+            <a class="logo-link" href="https://vivicomi21.info">
+                                    <div class="logo">ViViComi</div>
+                            </a>
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#vivi-primary-menu" aria-controls="vivi-primary-menu" aria-expanded="false" aria-label="Menu chính">
+                <span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></span> Menu
+            </button>
+            <nav id="vivi-primary-menu" class="navbar-collapse collapse" aria-label="Menu chính">
+                <ul class="nav navbar-nav">
+                    <li class="menu-item"><a href="https://vivicomi21.info" >Trang chủ</a></li>
+                    <li class="menu-item dropdown vivi-genres-nav ">
+                        <button type="button" class="dropdown-toggle vivi-genres-toggle" data-toggle="dropdown" aria-expanded="false" aria-controls="vivi-genre-links">
+                            Thể loại <span class="caret" aria-hidden="true"></span>
+                        </button>
+                        <ul id="vivi-genre-links" class="dropdown-menu vivi-genres-menu" aria-label="Thể loại phổ biến">
+                                                            <li><a href="https://vivicomi21.info/the-loai/manhwa" >Manhwa</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/ngon-tinh" >Ngôn Tình</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/lang-man" >Lãng Mạn</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/18" >18+</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/romance" >Romance</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/drama" >Drama</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/hien-dai" >Hiện Đại</a></li>
+                                                            <li><a href="https://vivicomi21.info/the-loai/tinh-cam" >Tình Cảm</a></li>
+                                                        <li class="vivi-genres-all"><a href="https://vivicomi21.info/the-loai" >Tất cả thể loại <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/tim-kiem-nang-cao"  aria-current="page" >Danh sách truyện</a>
+                        </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/random" >Ngẫu nhiên</a>
+                        </li>
+                                            <li class="menu-item vivi-reading-start">
+                            <a href="https://vivicomi21.info/truyen-dang-theo-doi" >Theo dõi</a>
+                        </li>
+                                            <li class="menu-item">
+                            <a href="https://vivicomi21.info/lich-su" >Lịch sử đọc</a>
+                        </li>
+                                    </ul>
+            </nav>
+            <div class="navbar-icons">
+                <div class="search-container">
+                    <button type="button" class="search-icon" id="vivi-open-search" aria-label="Tìm kiếm truyện" aria-controls="vivi-site-search" aria-expanded="false"><span class="glyphicon glyphicon-search" aria-hidden="true"></span></button>
+                    <form class="navbar-form search-form hidden" id="vivi-site-search" action="https://vivicomi21.info/tim-kiem-nang-cao" method="get" role="search">
+                        <div class="form-group search-wrapper">
+                            <input type="text" name="keyword" placeholder="Tìm kiếm truyện..." class="search-txt" autocomplete="off" aria-label="Tên truyện cần tìm">
+                            <button type="button" class="search-btn turn-search-off" aria-label="Đóng tìm kiếm"><i class="glyphicon glyphicon-remove" aria-hidden="true"></i></button>
+                            <input type="submit" style="display: none">
+                            <div id="search-result"><ul class="most-views text-left"></ul></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="noti-mobile login-icon">
+                                            <button type="button" class="log-in-btn" data-toggle="modal" data-target="#info-modal" aria-haspopup="dialog" aria-controls="info-modal" aria-label="Đăng nhập" title="Đăng nhập"><span class="glyphicon glyphicon-log-in" aria-hidden="true"></span></button>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="modal fade" id="info-modal" tabindex="-1" role="dialog" style="display: none;">
+    <div class="modal-dialog modal-xs" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Đóng"><span aria-hidden="true">×</span></button>
+                <h4 class="modal-title">Đăng Nhập</h4>
+            </div>
+            <div class="modal-body">
+                <form name="loginform" id="loginform"><p class="login-username">
+				<label for="user_login">Địa chỉ email</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" placeholder="Email">
+			</p><p class="login-password">
+				<label for="user_pass">Mật khẩu</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" placeholder="Mật khẩu">
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever"> Tự động đăng nhập</label></p><p class="login-submit">
+				<input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Đăng nhập">
+			</p></form>            </div>
+            <div class="modal-footer">
+                <p class="help-block text-left"><a href="https://vivicomi21.info/dang-ky">Bạn chưa có tài khoản?</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+    <section class="container">
+    <div class="breadcrumb-scroller-container">
+        <ul class="breadcrumb dragscroll breadcrumb-scroller">
+            <li><a href="https://vivicomi21.info"><i class="glyphicon glyphicon-home"></i> Trang Chủ</a></li>
+            <li class="active"><a href="https://vivicomi21.info/tim-kiem-nang-cao?keyword=love">Tìm truyện love</a></li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-md-9">
+            <div class="none-box m-b-30">
+                <h1 class="blue-title">
+                    Tìm truyện love (15)
+                </h1>
+                                <div class="comic-list-page">
+                                        <div class="tags">
+                        <a href="https://vivicomi21.info/danh-sach/truyen-hot"><span class="glyphicon glyphicon-fire"></span> Hot Nhất</a>
+                        <a href="https://vivicomi21.info/danh-sach/xem-nhieu"><span class="glyphicon glyphicon-stats"></span> Xem<span class="hidden-xs"> Nhiều</span></a>
+                        <a class="owl-tag" href="https://vivicomi21.info/danh-sach/tron-bo"><span class="glyphicon glyphicon-ok"></span> Trọn Bộ</a>
+                    </div>
+                                        <div class="comic-list-page m-t-15">
+                        <div class="comic-list m-b-0">
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/love-game-ty-so-bang-khong" title="Love Game: Tỷ Số Bằng Không" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/love-game-ty-so-bang-khong.jpg" alt="Love Game: Tỷ Số Bằng Không" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/love-game-ty-so-bang-khong" title="Love Game: Tỷ Số Bằng Không">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Love Game: Tỷ Số Bằng Không
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/love-game-ty-so-bang-khong/chuong-33">Chap 33</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="176.9K">176.9K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="118">118</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/nang-tien-oc-dang-yeu-cua-toi" title="Nàng Tiên Ốc Đáng Yêu Của Tôi" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/nang-tien-oc-dang-yeu-cua-toi.jpg" alt="Nàng Tiên Ốc Đáng Yêu Của Tôi" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/nang-tien-oc-dang-yeu-cua-toi" title="Nàng Tiên Ốc Đáng Yêu Của Tôi">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Nàng Tiên Ốc Đáng Yêu Của Tôi
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/nang-tien-oc-dang-yeu-cua-toi/chuong-36">Chap 36</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="69.1K">69.1K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="103">103</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/kill-me-love-me" title="kill me love me" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/kill-me-love-me.jpg" alt="kill me love me" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/kill-me-love-me" title="kill me love me">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    kill me love me
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/kill-me-love-me/chuong-24">Chap 24</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="51.8K">51.8K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="52">52</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/novel-lovezero" title="[Novel] Love:Zero" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/novel-lovezero.jpg" alt="[Novel] Love:Zero" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/novel-lovezero" title="[Novel] Love:Zero">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    [Novel] Love:Zero
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/novel-lovezero/chuong-178">Chap 178</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="94.3K">94.3K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="17">17</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                2 tuần trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/lovezero" title="LOVE:ZERO" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/lovezero.jpg" alt="LOVE:ZERO" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/lovezero" title="LOVE:ZERO">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    LOVE:ZERO
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/lovezero/chuong-32">Chap 32</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="174K">174K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="177">177</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/nguoi-tinh-cua-con-no" title="Người Tình Của Con Nợ" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/nguoi-tinh-cua-con-no.jpg" alt="Người Tình Của Con Nợ" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/nguoi-tinh-cua-con-no" title="Người Tình Của Con Nợ">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Người Tình Của Con Nợ
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/nguoi-tinh-cua-con-no/chuong-18">Chap 18</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="27.7K">27.7K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="68">68</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/nhung-ngay-co-ba-la" title="Những Ngày Cỏ Ba Lá" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="https://loppytoon.com/storage/https://i.ibb.co/Nd5Wgwvp/nhung-ngay-co-ba-la.jpg" alt="Những Ngày Cỏ Ba Lá" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/nhung-ngay-co-ba-la" title="Những Ngày Cỏ Ba Lá">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Những Ngày Cỏ Ba Lá
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/nhung-ngay-co-ba-la/chuong-11">Chap 11</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="18.6K">18.6K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="14">14</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/act-like-you-love-me" title="Act Like You Love Me" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/act-like-you-love-me.jpg" alt="Act Like You Love Me" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/act-like-you-love-me" title="Act Like You Love Me">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Act Like You Love Me
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/act-like-you-love-me/chuong-49">Chap 49</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="8.4K">8.4K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="12">12</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/benh-yeu" title="Bệnh Yêu" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/benh-yeu.jpg" alt="Bệnh Yêu" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/benh-yeu" title="Bệnh Yêu">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Bệnh Yêu
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/benh-yeu/chuong-146">Chap 146</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="15.5K">15.5K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="6">6</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/chuyen-tinh-cua-ke-khac" title="Chuyện Tình Của Kẻ Khác" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/chuyen-tinh-cua-ke-khac.jpg" alt="Chuyện Tình Của Kẻ Khác" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/chuyen-tinh-cua-ke-khac" title="Chuyện Tình Của Kẻ Khác">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Chuyện Tình Của Kẻ Khác
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/chuyen-tinh-cua-ke-khac/chuong-37">Chap 37</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="5.6K">5.6K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="4">4</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/cong-anh-ma-chay" title="Cõng Anh Mà Chạy" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/cong-anh-ma-chay.jpg" alt="Cõng Anh Mà Chạy" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/cong-anh-ma-chay" title="Cõng Anh Mà Chạy">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Cõng Anh Mà Chạy
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/cong-anh-ma-chay/chuong-81">Chap 81</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="12.6K">12.6K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="13">13</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/18-khoai-lac-khong-ten" title="[18+] Khoái Lạc Không Tên" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/18-khoai-lac-khong-ten.jpg" alt="[18+] Khoái Lạc Không Tên" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/18-khoai-lac-khong-ten" title="[18+] Khoái Lạc Không Tên">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    [18+] Khoái Lạc Không Tên
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/18-khoai-lac-khong-ten/chuong-18">Chap 18</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="71.8K">71.8K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="55">55</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/soi-chi-tinh-yeu" title="Sợi Chỉ Tình Yêu" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/soi-chi-tinh-yeu.jpg" alt="Sợi Chỉ Tình Yêu" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/soi-chi-tinh-yeu" title="Sợi Chỉ Tình Yêu">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Sợi Chỉ Tình Yêu
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/soi-chi-tinh-yeu/chuong-79">Chap 79</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="12.2K">12.2K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="13">13</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/seasons-of-lovesome" title="Seasons of Lovesome" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/seasons-of-lovesome.jpg" alt="Seasons of Lovesome" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/seasons-of-lovesome" title="Seasons of Lovesome">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    Seasons of Lovesome
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/seasons-of-lovesome/chuong-80">Chap 80</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="17.3K">17.3K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="21">21</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                        <div class="comic-item" style="margin-bottom: 0">
+                                <div class="comic-item-box">
+                                    <div class="comic-img" style="position: relative; padding-bottom:140%">
+                                        <a href="https://vivicomi21.info/18-love-kitsch-crunch" title="[18+] Love Kitsch Crunch" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+                                            <img class="img-thumbnail lazy" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" data-src="/storage/thumbnails/18-love-kitsch-crunch.jpg" alt="[18+] Love Kitsch Crunch" width="300" height="404">
+                                        </a>
+                                    </div>
+                                    <div class="comic-title-link">
+                                        <div class="keywords-scroller-container">
+                                            <a href="https://vivicomi21.info/18-love-kitsch-crunch" title="[18+] Love Kitsch Crunch">
+                                                <h3 class="comic-title dragscroll keywords-scroller">
+                                                    [18+] Love Kitsch Crunch
+                                                </h3>
+                                            </a>
+                                        </div>
+                                        <div class="dragscroll keywords-scroller">
+                                                                                        <a class="comic-chapter" href="https://vivicomi21.info/18-love-kitsch-crunch/chuong-18">Chap 18</a>
+                                                                                        <span class="fas fa-eye m-l-10" title="Lượt xem"></span>
+                                            <span title="6.7K">6.7K</span>
+                                            <span class="fas fa-bookmark m-l-10" title="Lượt theo dõi"></span>
+                                            <span class="follow-count" title="10">10</span>
+                                            <span class="uptime m-l-5"><i class="glyphicon glyphicon-time"></i>
+                                                1 tháng trước
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                    </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="sidebar col-md-3">
+            <div class="widget">
+                <h3 class="blue-title margin-bottom-15px">Bảng Xếp Hạng</h3>
+                <div>
+                    <ul class="nav nav-tabs margin-bottom-15px">
+                        <li role="presentation" class="active"><a href="#day-charts" aria-controls="day-charts" role="tab" data-toggle="tab">Ngày</a></li>
+                        <li role="presentation"><a href="#week-charts" aria-controls="week-charts" role="tab" data-toggle="tab">Tuần</a></li>
+                        <li role="presentation"><a href="#month-charts" aria-controls="month-charts" role="tab" data-toggle="tab">Tháng</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="day-charts">
+    <ul class="most-views text-left">
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/hang-khung-cua-con-re-ti-phu.jpg" alt="Hàng Khủng Của Con Rể Tỉ Phú" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/hang-khung-cua-con-re-ti-phu" title="Hàng Khủng Của Con Rể Tỉ Phú">Hàng Khủng Của Con Rể Tỉ Phú</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="11.8K"></span> 11.8K</p>
+            <span class="hot-index hidden">
+                1
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/19-sua-dau-khieu-goi.jpg" alt="[19+] Sữa Dâu Khiêu Gợi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/19-sua-dau-khieu-goi" title="[19+] Sữa Dâu Khiêu Gợi">[19+] Sữa Dâu Khiêu Gợi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="8.4K"></span> 8.4K</p>
+            <span class="hot-index hidden">
+                2
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/19-dai-cong-tuoc-cho-ma-cua-toi.jpg" alt="[19+] Đại Công Tước Chó Má Của Tôi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/19-dai-cong-tuoc-cho-ma-cua-toi" title="[19+] Đại Công Tước Chó Má Của Tôi">[19+] Đại Công Tước Chó Má Của Tôi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="6.1K"></span> 6.1K</p>
+            <span class="hot-index hidden">
+                3
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/su-huu-dung-cua-ban-thoi-tho-au.jpg" alt="Sự Hữu Dụng Của Bạn Thời Thơ Ấu" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/su-huu-dung-cua-ban-thoi-tho-au" title="Sự Hữu Dụng Của Bạn Thời Thơ Ấu">Sự Hữu Dụng Của Bạn Thời Thơ Ấu</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="5.4K"></span> 5.4K</p>
+            <span class="hot-index hidden">
+                4
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/bi-mac-ket-trong-tro-choi-harem-nguoc-vo-vong.jpg" alt="Bị Mắc Kẹt Trong Trò Chơi Harem Ngược Vô Vọng" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/bi-mac-ket-trong-tro-choi-harem-nguoc-vo-vong" title="Bị Mắc Kẹt Trong Trò Chơi Harem Ngược Vô Vọng">Bị Mắc Kẹt Trong Trò Chơi Harem Ngược Vô Vọng</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="5.2K"></span> 5.2K</p>
+            <span class="hot-index hidden">
+                5
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/no-luc-cua-gia-su.jpg" alt="Nỗ Lực Của Gia Sư" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/no-luc-cua-gia-su" title="Nỗ Lực Của Gia Sư">Nỗ Lực Của Gia Sư</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="4.1K"></span> 4.1K</p>
+            <span class="hot-index hidden">
+                6
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/nguoi-chong-tren-danh-nghia-them-muon-toi.jpg" alt="Người Chồng Trên Danh Nghĩa Thèm Muốn Tôi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/nguoi-chong-tren-danh-nghia-them-muon-toi" title="Người Chồng Trên Danh Nghĩa Thèm Muốn Tôi">Người Chồng Trên Danh Nghĩa Thèm Muốn Tôi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="4K"></span> 4K</p>
+            <span class="hot-index hidden">
+                7
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/love-game-ty-so-bang-khong.jpg" alt="Love Game: Tỷ Số Bằng Không" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/love-game-ty-so-bang-khong" title="Love Game: Tỷ Số Bằng Không">Love Game: Tỷ Số Bằng Không</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="3.9K"></span> 3.9K</p>
+            <span class="hot-index hidden">
+                8
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/ke-hoach-trao-doi-me.jpg" alt="Kế Hoạch Trao Đổi Mẹ" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/ke-hoach-trao-doi-me" title="Kế Hoạch Trao Đổi Mẹ">Kế Hoạch Trao Đổi Mẹ</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="3.3K"></span> 3.3K</p>
+            <span class="hot-index hidden">
+                9
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/lan-nay-toi-se-sinh-con-voi-nguoi-dan-ong-khac.jpg" alt="Lần Này Tôi Sẽ Sinh Con Với Người Đàn Ông Khác" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/lan-nay-toi-se-sinh-con-voi-nguoi-dan-ong-khac" title="Lần Này Tôi Sẽ Sinh Con Với Người Đàn Ông Khác">Lần Này Tôi Sẽ Sinh Con Với Người Đàn Ông Khác</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="2.6K"></span> 2.6K</p>
+            <span class="hot-index hidden">
+                10
+            </span>
+        </li>
+            </ul>
+</div>
+                        <div role="tabpanel" class="tab-pane " id="week-charts">
+    <ul class="most-views text-left">
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/19-sua-dau-khieu-goi.jpg" alt="[19+] Sữa Dâu Khiêu Gợi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/19-sua-dau-khieu-goi" title="[19+] Sữa Dâu Khiêu Gợi">[19+] Sữa Dâu Khiêu Gợi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="33.3K"></span> 33.3K</p>
+            <span class="hot-index hidden">
+                1
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/hang-khung-cua-con-re-ti-phu.jpg" alt="Hàng Khủng Của Con Rể Tỉ Phú" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/hang-khung-cua-con-re-ti-phu" title="Hàng Khủng Của Con Rể Tỉ Phú">Hàng Khủng Của Con Rể Tỉ Phú</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="27.8K"></span> 27.8K</p>
+            <span class="hot-index hidden">
+                2
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/19-dai-cong-tuoc-cho-ma-cua-toi.jpg" alt="[19+] Đại Công Tước Chó Má Của Tôi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/19-dai-cong-tuoc-cho-ma-cua-toi" title="[19+] Đại Công Tước Chó Má Của Tôi">[19+] Đại Công Tước Chó Má Của Tôi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="22.5K"></span> 22.5K</p>
+            <span class="hot-index hidden">
+                3
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/su-huu-dung-cua-ban-thoi-tho-au.jpg" alt="Sự Hữu Dụng Của Bạn Thời Thơ Ấu" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/su-huu-dung-cua-ban-thoi-tho-au" title="Sự Hữu Dụng Của Bạn Thời Thơ Ấu">Sự Hữu Dụng Của Bạn Thời Thơ Ấu</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="19.8K"></span> 19.8K</p>
+            <span class="hot-index hidden">
+                4
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/bi-mac-ket-trong-tro-choi-harem-nguoc-vo-vong.jpg" alt="Bị Mắc Kẹt Trong Trò Chơi Harem Ngược Vô Vọng" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/bi-mac-ket-trong-tro-choi-harem-nguoc-vo-vong" title="Bị Mắc Kẹt Trong Trò Chơi Harem Ngược Vô Vọng">Bị Mắc Kẹt Trong Trò Chơi Harem Ngược Vô Vọng</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="19K"></span> 19K</p>
+            <span class="hot-index hidden">
+                5
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/love-game-ty-so-bang-khong.jpg" alt="Love Game: Tỷ Số Bằng Không" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/love-game-ty-so-bang-khong" title="Love Game: Tỷ Số Bằng Không">Love Game: Tỷ Số Bằng Không</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="14.6K"></span> 14.6K</p>
+            <span class="hot-index hidden">
+                6
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/nguoi-chong-tren-danh-nghia-them-muon-toi.jpg" alt="Người Chồng Trên Danh Nghĩa Thèm Muốn Tôi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/nguoi-chong-tren-danh-nghia-them-muon-toi" title="Người Chồng Trên Danh Nghĩa Thèm Muốn Tôi">Người Chồng Trên Danh Nghĩa Thèm Muốn Tôi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="12.9K"></span> 12.9K</p>
+            <span class="hot-index hidden">
+                7
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/no-luc-cua-gia-su.jpg" alt="Nỗ Lực Của Gia Sư" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/no-luc-cua-gia-su" title="Nỗ Lực Của Gia Sư">Nỗ Lực Của Gia Sư</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="12.1K"></span> 12.1K</p>
+            <span class="hot-index hidden">
+                8
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/lan-nay-toi-se-sinh-con-voi-nguoi-dan-ong-khac.jpg" alt="Lần Này Tôi Sẽ Sinh Con Với Người Đàn Ông Khác" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/lan-nay-toi-se-sinh-con-voi-nguoi-dan-ong-khac" title="Lần Này Tôi Sẽ Sinh Con Với Người Đàn Ông Khác">Lần Này Tôi Sẽ Sinh Con Với Người Đàn Ông Khác</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="9.3K"></span> 9.3K</p>
+            <span class="hot-index hidden">
+                9
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://vivicomi.top/storage/thumbnails/ke-hoach-trao-doi-me.jpg" alt="Kế Hoạch Trao Đổi Mẹ" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/ke-hoach-trao-doi-me" title="Kế Hoạch Trao Đổi Mẹ">Kế Hoạch Trao Đổi Mẹ</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="9.2K"></span> 9.2K</p>
+            <span class="hot-index hidden">
+                10
+            </span>
+        </li>
+            </ul>
+</div>
+                        <div role="tabpanel" class="tab-pane " id="month-charts">
+    <ul class="most-views text-left">
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18toi-da-an-thay-cho-chong.jpg" alt="〖18+〗Tôi Đã Ăn Thay Cho Chồng" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/18toi-da-an-thay-cho-chong" title="〖18+〗Tôi Đã Ăn Thay Cho Chồng">〖18+〗Tôi Đã Ăn Thay Cho Chồng</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="110"></span> 110</p>
+            <span class="hot-index hidden">
+                1
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18toi-nhat-duoc-con-ran-tren-duong-di-lam-ve.jpg" alt="〖18+〗Tôi Nhặt Được Con Rắn Trên Đường Đi Làm Về" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/18toi-nhat-duoc-con-ran-tren-duong-di-lam-ve" title="〖18+〗Tôi Nhặt Được Con Rắn Trên Đường Đi Làm Về">〖18+〗Tôi Nhặt Được Con Rắn Trên Đường Đi Làm Về</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="109"></span> 109</p>
+            <span class="hot-index hidden">
+                2
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://loppytoon.com/storage/https://i.ibb.co/hQjZv5p/c-ho-ng-t.jpg" alt="Chân dung của cố hoàng tử" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/chan-dung-cua-co-hoang-tu" title="Chân dung của cố hoàng tử">Chân dung của cố hoàng tử</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="108"></span> 108</p>
+            <span class="hot-index hidden">
+                3
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18truong-nhom-tai-sao-anh-lai-mac-do-ca-voi.jpg" alt="〖18+〗Trưởng Nhóm, Tại Sao Anh Lại Mặc Đồ Cá Voi!" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/18truong-nhom-tai-sao-anh-lai-mac-do-ca-voi" title="〖18+〗Trưởng Nhóm, Tại Sao Anh Lại Mặc Đồ Cá Voi!">〖18+〗Trưởng Nhóm, Tại Sao Anh Lại Mặc Đồ Cá Voi!</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="107"></span> 107</p>
+            <span class="hot-index hidden">
+                4
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18-khat-vong-cua-toi-khong-phai-la-toi-loi.jpg" alt="[18+] Khát Vọng Của Tôi Không Phải Là Tội Lỗi" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/18-khat-vong-cua-toi-khong-phai-la-toi-loi" title="[18+] Khát Vọng Của Tôi Không Phải Là Tội Lỗi">[18+] Khát Vọng Của Tôi Không Phải Là Tội Lỗi</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="90"></span> 90</p>
+            <span class="hot-index hidden">
+                5
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/vi-cac-nu-than-vi-psyche.jpg" alt="Vì Các Nữ Thần: Vì Psyche" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/vi-cac-nu-than-vi-psyche" title="Vì Các Nữ Thần: Vì Psyche">Vì Các Nữ Thần: Vì Psyche</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="86"></span> 86</p>
+            <span class="hot-index hidden">
+                6
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/red-shirt.jpg" alt="Red Shirt" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/red-shirt" title="Red Shirt">Red Shirt</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="82"></span> 82</p>
+            <span class="hot-index hidden">
+                7
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/18hen-gap-lai-trong-thoi-ky-rung-trung.jpg" alt="〖18+〗Hẹn Gặp Lại Trong Thời Kỳ Rụng Trứng" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/18hen-gap-lai-trong-thoi-ky-rung-trung" title="〖18+〗Hẹn Gặp Lại Trong Thời Kỳ Rụng Trứng">〖18+〗Hẹn Gặp Lại Trong Thời Kỳ Rụng Trứng</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="73"></span> 73</p>
+            <span class="hot-index hidden">
+                8
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="/storage/thumbnails/thanh-ly-sau-chia-tay.jpg" alt="Thanh lý sau chia tay" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/thanh-ly-sau-chia-tay" title="Thanh lý sau chia tay">Thanh lý sau chia tay</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="69"></span> 69</p>
+            <span class="hot-index hidden">
+                9
+            </span>
+        </li>
+                <li class="position-relative">
+            <img style="object-fit: cover" class="img-circle pull-left list-left-img lazy" data-src="https://loppytoon.com/storage/https://i.ibb.co/HZB5Fzs/tq9sqer107s71.jpg" alt="Nhà Điều Chế Nước Hoa Độc Quyền Của Bạo Chúa" src="/assets/images/thumb-default.jpg" onerror="this.onerror=null;this.src='/assets/images/thumb-default.jpg'" width="150" height="150">
+            <p class="super-title">
+                <a href="https://vivicomi21.info/nha-dieu-che-nuoc-hoa-doc-quyen-cua-bao-chua" title="Nhà Điều Chế Nước Hoa Độc Quyền Của Bạo Chúa">Nhà Điều Chế Nước Hoa Độc Quyền Của Bạo Chúa</a>
+            </p>
+            <p class="small-title"><span class="fas fa-eye" title="68"></span> 68</p>
+            <span class="hot-index hidden">
+                10
+            </span>
+        </li>
+            </ul>
+</div>
+                    </div>
+                </div>
+                <hr class="margin-bottom-15px">
+            </div>
+        </div>
+    </div>
+</section>
+    <footer class="vivi-footer" aria-label="Chân trang">
+    <div class="container vivi-footer__main">
+        <div class="vivi-footer__intro">
+            <a class="vivi-footer__brand" href="https://vivicomi21.info">
+                <span class="vivi-footer__panel-mark" aria-hidden="true"><i></i></span>
+                <span>ViViComi</span>
+            </a>
+            <p class="vivi-footer__description">Tìm một bộ truyện hợp gu, ghé đọc chương mới hoặc quay lại với câu chuyện còn dang dở trên ViViComi.</p>
+        </div>
+                    <nav aria-labelledby="vivi-footer-directory">
+                <h2 class="vivi-footer__heading" id="vivi-footer-directory">Khám phá truyện</h2>
+                <ul class="vivi-footer__list">
+                                            <li><a class="vivi-footer__link" href="/tim-kiem-nang-cao">Danh sách truyện</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/truyen-moi-cap-nhat">Truyện mới cập nhật</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/truyen-tranh-moi">Truyện mới đăng</a></li>
+                                            <li><a class="vivi-footer__link" href="/danh-sach/tron-bo">Truyện trọn bộ</a></li>
+                                    </ul>
+            </nav>
+                <nav aria-labelledby="vivi-footer-information">
+            <h2 class="vivi-footer__heading" id="vivi-footer-information">Thông tin &amp; chính sách</h2>
+            <ul class="vivi-footer__list">
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/gioi-thieu">Giới thiệu</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/dieu-khoan">Điều khoản sử dụng</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/chinh-sach-bao-mat">Chính sách bảo mật</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/dmca">DMCA</a></li>
+                                    <li><a class="vivi-footer__link" href="https://vivicomi21.info/lien-he">Liên hệ</a></li>
+                                <li><a class="site-fanpage-link"
+   data-fanpage-link href="https://www.facebook.com/profile.php?id=61596505054060">
+    <span class="site-fanpage-link__icon" aria-hidden="true">f</span>
+    <span class="site-fanpage-link__label">Facebook</span>
+</a>
+</li>
+            </ul>
+        </nav>
+                    <nav class="vivi-footer__hot" aria-labelledby="vivi-footer-hot">
+                <h2 class="vivi-footer__heading" id="vivi-footer-hot">Thể loại hot</h2>
+                <ul class="vivi-footer__list vivi-footer__chips">
+                                            <li><a class="vivi-footer__chip" href="/the-loai/manhwa">Manhwa</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/ngon-tinh">Ngôn Tình</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/18">18+</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/lang-man">Lãng Mạn</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/hien-dai">Hiện Đại</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/drama">Drama</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/au-co">Âu Cổ</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/tinh-cam">Tình Cảm</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/fantasy">Fantasy</a></li>
+                                            <li><a class="vivi-footer__chip" href="/the-loai/manga">Manga</a></li>
+                                    </ul>
+            </nav>
+            </div>
+    <div class="vivi-footer__base">
+        <div class="container vivi-footer__base-inner">
+            <p class="vivi-footer__copyright">© 2027 ViViComi</p>
+                    </div>
+    </div>
+        <!-- managed-footer-links -->
+                <div style="display:none">
+                            <a href="https://xoso66b.com.co">https://xoso66b.com.co</a>
+                            <a href="https://xoso66.land/">xoso66</a>
+                            <a href="https://shbet0b.com/">shbet</a>
+                            <a href="https://nettruyen.co.com/">nettruyen</a>
+                            <a href="https://xoso66ac.com/">xoso66</a>
+                            <a href="https://gmnc.info/">gmnc</a>
+                            <a href="https://taixiuonline.stream">tài xỉu online</a>
+                            <a href="https://sunwinvv.com/">sunwin</a>
+                            <a href="https://vip66.soccer/">vip66</a>
+                            <a href="https://coloquio.co/">66club</a>
+                            <a href="https://kqbd.online/">kqbd.online</a>
+                            <a href="https://hitclub68.top">hitclub</a>
+                            <a href="https://keonhacai18.pro/">https://keonhacai18.pro/</a>
+                            <a href="https://alo789.vip/">alo789</a>
+                            <a href="https://u888vip.org/">u888vip</a>
+                            <a href="https://bancadoithuong.za.com">Bắn cá đổi thưởng</a>
+                            <a href="https://ketquabongda.beauty/">https://ketquabongda.beauty/</a>
+                            <a href="https://taixiuonline.tech">tài xỉu</a>
+                            <a href="https://taixiuonline.stream">tài xỉu online</a>
+                            <a href="https://bongdalu.buzz/">bongdalu</a>
+                            <a href="https://sunwinmobile.com/">Sunwin</a>
+                            <a href="https://socolivetv365.net/">Socolive</a>
+                            <a href="https://apptaixiu.co">tài xỉu online</a>
+                            <a href="https://keonhacai28.net">kèo nhà cái</a>
+                            <a href="https://kqbd.com.mx/">https://kqbd.com.mx/</a>
+                            <a href="https://v9bety.ink/">v9bet</a>
+                            <a href="https://www.mobilehci09.org/">ดูบอลสด</a>
+                            <a href="https://go88.net/">go 88</a>
+                            <a href="https://win79.guide/">win79</a>
+                            <a href="https://win79.luxury/">win79</a>
+                            <a href="https://esta-usa.us.com/">bsports</a>
+                            <a href="https://go88gh.com/">go88</a>
+                            <a href="https://experts-univers.com/">xoilac</a>
+                            <a href="https://789bet.hair/">789bet</a>
+                            <a href="https://xoilac.africa.com">xoilac.africa.com</a>
+                            <a href="https://sutbongtv365.net/">SutbongTV</a>
+                            <a href="https://sunwinbv.com/">Sunwin</a>
+                            <a href="https://tylekeonhacai.football">tylekeonhacai.football</a>
+                            <a href="https://bongdalu.us.com/">https://bongdalu.us.com/</a>
+                            <a href="https://socolivetv247.tv/">Socolive TV</a>
+                            <a href="https://vnd88.cn.com/">VND88</a>
+                            <a href="https://tot88.network/">tot88</a>
+                            <a href="https://goaldaddy.io/">https://goaldaddy.io/</a>
+                            <a href="https://b52club.exposed">b52 club</a>
+                            <a href="https://8xbet1.vin/">8xbet</a>
+                            <a href="https://socolive.africa.com/">socolive.africa.com</a>
+                            <a href="https://taixiu38.com/">tài xỉu</a>
+                            <a href="https://www.scandinavie-vertalingen.nl/">Twin68</a>
+                            <a href="https://keonhacai5.xin">keonhacai</a>
+                            <a href="https://90phut.ad">90PHUT</a>
+                            <a href="https://web.sunwin.live/">sunwin</a>
+                            <a href="https://lodeonline.com.im/">đánh đề online</a>
+                            <a href="https://sunwinc.co.com/">sun win</a>
+                            <a href="https://xoso66vn.in/">xoso66</a>
+                            <a href="https://better-basic.com">https://m.better-basic.com/</a>
+                            <a href="https://okvnd.io/">tỷ lệ kèo</a>
+                            <a href="https://phimmoic.cc">phimmoi</a>
+                            <a href="https://danhbaidoithuongtienthat.com/">game bài đổi thưởng</a>
+                            <a href="https://qh88.chat">https://qh88.chat/</a>
+                            <a href="https://sunwinclub.homes">https://sunwinclub.homes</a>
+                            <a href="https://bongdaluvip.fit/">bongdalu</a>
+                            <a href="https://sonclub.org.mx">sonclub</a>
+                            <a href="https://sunwin6.io/">sun win</a>
+                            <a href="https://motchillwe.org/">motchill</a>
+                            <a href="https://bongdalu.skin">https://bongdalu.skin</a>
+                            <a href="https://789club8.io/">789 club</a>
+                            <a href="https://bongdalu23.eu.com/">kqbd</a>
+                            <a href="https://8xbet-website.com/">8xbet</a>
+                            <a href="https://officiallink8xbet.com/">8xbet</a>
+                            <a href="https://leogroup.io">kết quả bóng đá</a>
+                            <a href="https://rikvip.vote">rikvip</a>
+                            <a href="https://xocdia88.com.vc">xocdia88</a>
+                            <a href="https://lodeonlines.co">lô đề</a>
+                            <a href="https://m.betwin576.com">https://m.betwin576.com</a>
+                            <a href="https://bong88.co.com/">bong88</a>
+                            <a href="https://nowgoal.vip/">nowgoal</a>
+                            <a href="https://yeubongda.org">kèo nhà cái</a>
+                            <a href="https://hello88s.store">hello 88</a>
+                            <a href="https://socolive66.club">socolive</a>
+                            <a href="https://7778386.com/">HI88</a>
+                            <a href="https://b33t34.com">B33</a>
+                            <a href="https://taigo88club.biz/">Tải Go88</a>
+                            <a href="https://sunwin.live/">sunwin</a>
+                            <a href="https://motphim.mov/">phimmoi</a>
+                            <a href="https://sun-winclub.com/">Sunwin</a>
+                            <a href="https://phimmoii.win/">phimmoi</a>
+                            <a href="https://blueracer.io/">bongdalu</a>
+                            <a href="https://rakhoitv668.com/">RAKHOI</a>
+                            <a href="http://ybty9276.com">BTY</a>
+                            <a href="https://bongdaga.net/">daga</a>
+                            <a href="https://bongdavar.net/">tỷ lệ kèo nhà cái</a>
+                            <a href="https://hitclubes.com/">Hit club</a>
+                            <a href="https://zero-gpt.io/">kết quả bóng đá trực tuyến</a>
+                    </div>
+    </footer>
+    <div class="footer-tools-bar text-center hidden">
+        <div class="container">
+            <div class="auto-scroll-container">
+                <a href="https://vivicomi21.info" title="Về trang chủ"><span class="glyphicon glyphicon-home"></span></a>
+                <span class="divide-bar"></span>
+                                <span id="turn-light" class="fas fa-lightbulb" title="Chuyển sang sáng/tối"></span>
+            </div>
+        </div>
+    </div>
+    <div id="go-to-top" class="back-to-top" style="display: none;"><span class="glyphicon glyphicon-chevron-up" title="Trở lên trên"></span></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/19.1.3/lazyload.min.js" integrity="sha512-VMl48m6saA54JWGUPVnSqp9gDFdJ1XPIKHAI+SP05D93n+Ma5T8osuxhTnxNvFfc5zVF+bWbxmCCj4EbsWUVyg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        var lazyLoadInstance = new LazyLoad({
+            elements_selector: '.lazy:not([data-chapter-page])',
+        });
+    </script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js" id="jquery-js"></script>
+    <script src="https://vivicomi21.info/assets/js/bootstrap.min.js" type="text/javascript"></script>
+    <script>
+        $('#loginform').submit(function(e){
+            e.preventDefault();
+            var email = $('#user_login').val();
+            var password = $('#user_pass').val();
+            $.ajax({
+                url: "https://vivicomi21.info/auth-login",
+                type: "POST",
+                data: {
+                    email: email,
+                    password: password,
+                    _token: "a80cwfqBI9M30MW53hc55ZFTOpKlH7bJ4AyzVlxC"
+                },
+                success: function(data){
+                    if(data.status == 'success'){
+                                                window.location.href = "/";
+                                            }else{
+                        alert(data.message);
+                    }
+                }
+            });
+        });
+        $('#vivi-primary-menu').on('keydown', function (event) {
+            var toggle = $('.vivi-site-header .navbar-toggle');
+            if (event.which === 27 && toggle.is(':visible') && !$(event.target).closest('.dropdown.open').length) {
+                event.preventDefault();
+                $(this).collapse('hide');
+                toggle.trigger('focus');
+            }
+        });
+        document.addEventListener("DOMContentLoaded",(function(){const e=document.querySelector(".footer-tools-bar");let n=0;window.addEventListener("scroll",(function(){const o=window.scrollY;o>50&&o<n?e.classList.remove("hidden"):e.classList.add("hidden"),n=o}))}));
+    </script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const t=document.getElementById("turn-light"),e=document.getElementById("dark-mode-css");function l(){e.href="/assets/css/dark-v1.1.3.min.css",localStorage.setItem("theme","dark")}function a(){e.href="",localStorage.setItem("theme","light")}"dark"===localStorage.getItem("theme")?(l(),$("#turn-light").removeClass("fa-lightbulb").addClass("fa-moon")):(a(),$("#turn-light").removeClass("fa-moon").addClass("fa-lightbulb")),t.addEventListener("click",(function(){"dark"===localStorage.getItem("theme")?(a(),$("#turn-light").toggleClass("fa-lightbulb").toggleClass("fa-moon")):(l(),$("#turn-light").toggleClass("fa-lightbulb").toggleClass("fa-moon"))}))}));</script>
+    <script>document.addEventListener("DOMContentLoaded",(function(){const o=document.getElementById("go-to-top");window.addEventListener("scroll",(function(){window.scrollY>100?o.style.display="block":o.style.display="none"})),o.addEventListener("click",(function(){window.scrollTo({top:0,behavior:"smooth"})}))}));</script>
+    <script src="https://vivicomi21.info/assets/js/vivi-reader-v1.js" defer></script>
+    
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8e0ee6381d094c30b84a841648ed9cea","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>
